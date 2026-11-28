@@ -268,6 +268,8 @@ and main verification succeeds.
   behavior is the authoritative gate.
 - **Responsibilities:** Implementer closes the five findings; independent
   reviewer inspects the PR matrix and test diff.
+- **Branch HEAD (final corrections):** `a79f3d4029bc4fd62bb193c43e2b2274e59a8ce5`.
+  GitHub Actions on that commit were **pending** at handoff (not claimed PASS).
 - **Final review corrections (PR #648):** Replaced `toEqual` with
   `toStrictEqual` on captured evidence options; restored `Object.keys`
   assertions for root-only and limit-only forwards; assert
