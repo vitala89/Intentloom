@@ -91,7 +91,11 @@ physical lines. SCC membership remains `[3]` import-only and `[4, 27, 3]`
 re-export inclusive. At 2026-11-28 15:14 Europe/Berlin the Project Owner
 authorized that implementation under section 25.17 after accepting main
 verification of `6fe72e9`. The statement is later than the 15:13 merge and
-is not backdated. P1K.11 through P1K.17 have not started. P1 is not complete. Undo
+is not backdated. P1K.10 test-quality closure is merged (PR #648,
+`39ee6e847c3c0053710f9726519b1769b458bd80`). Documentation was not triggered
+for that SHA. P1K.11 Feature Planning Extraction is **PROPOSED** in section
+26 of the same system design. Implementation is not authorized. P1K.12
+through P1K.17 have not started. P1 is not complete. Undo
 U4 and Desktop Undo U5 have not started.
 
 ## How this tree is organized

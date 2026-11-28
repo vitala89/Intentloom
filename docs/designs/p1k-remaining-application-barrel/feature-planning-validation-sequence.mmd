@@ -1,0 +1,32 @@
+sequenceDiagram
+  participant Caller
+  participant Plan as planFeature
+  participant Validator as ArtifactValidator
+  participant Failure as ArtifactValidationFailure
+
+  Caller->>Plan: taskId and optional validator
+  alt taskId is falsy
+    Plan-->>Caller: throw Error task identifier is required
+  else taskId is nonempty
+    Plan->>Plan: create featureBrief and contextPack
+    alt validator is absent
+      Plan-->>Caller: pretty JSON string
+    else validator is present
+      Plan->>Validator: validate feature-brief compact JSON
+      alt feature-brief validate throws
+        Validator-->>Caller: same exception, context-pack not called
+      else feature-brief result returned
+        Plan->>Validator: validate context-pack compact JSON
+        alt context-pack validate throws
+          Validator-->>Caller: same exception, no failure class
+        else both results collected
+          alt any status is invalid
+            Plan->>Failure: invalid results in call order
+            Failure-->>Caller: throw ArtifactValidationFailure
+          else no invalid status
+            Plan-->>Caller: pretty JSON string
+          end
+        end
+      end
+    end
+  end

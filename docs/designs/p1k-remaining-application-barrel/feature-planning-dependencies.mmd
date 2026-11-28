@@ -1,0 +1,21 @@
+flowchart TB
+  command["CLI command.ts"]
+  planCli["CLI plan-command.ts"]
+  updateCli["CLI update-command.ts"]
+  barrel["application index.ts public re-export"]
+  leaf["feature-intent/plan-feature.ts"]
+  failure["artifact-validation-failure.ts"]
+  validator["@intentloom/validator ArtifactValidator type only"]
+  foundation["foundation-flow.ts"]
+  w10["feature-intent-w10.ts"]
+  intentPlan["feature-intent-plan.ts"]
+
+  command --> planCli
+  command --> updateCli
+  planCli --> barrel
+  updateCli --> barrel
+  barrel --> leaf
+  leaf --> failure
+  leaf -.-> validator
+  foundation --> w10
+  w10 --> intentPlan
