@@ -70,12 +70,14 @@ describe("P1K.10 timeline evidence option omission", () => {
       caseId: "release:omit",
     });
     expect(evidenceCalls).toHaveLength(1);
-    expect(evidenceCalls[0]).toEqual({ root: resolve(parent) });
-    expect(result.diagnostics).toEqual(["marker"]);
+    expect(evidenceCalls[0]).toStrictEqual({ root: resolve(parent) });
+    expect(Object.keys(evidenceCalls[0] ?? {})).toStrictEqual(["root"]);
+    expect(result.diagnostics).toStrictEqual(["marker"]);
     expect(result.diagnostics).not.toBe(evidenceDiagnostics);
+    expect(evidenceDiagnostics).toStrictEqual(["marker"]);
     const diagnosticsBeforeMutation = [...evidenceDiagnostics];
     evidenceDiagnostics.push("mutated-after-timeline");
-    expect(result.diagnostics).toEqual(diagnosticsBeforeMutation);
+    expect(result.diagnostics).toStrictEqual(diagnosticsBeforeMutation);
 
     evidenceCalls.splice(0);
     await timelineProject({
@@ -84,10 +86,14 @@ describe("P1K.10 timeline evidence option omission", () => {
       limit: 3,
     });
     expect(evidenceCalls).toHaveLength(1);
-    expect(evidenceCalls[0]).toEqual({
+    expect(evidenceCalls[0]).toStrictEqual({
       limit: 3,
       root: resolve(parent),
     });
+    expect(Object.keys(evidenceCalls[0] ?? {}).toSorted()).toStrictEqual([
+      "limit",
+      "root",
+    ]);
   });
 
   it("forwards every defined evidence option with exact objects", async () => {
@@ -103,7 +109,7 @@ describe("P1K.10 timeline evidence option omission", () => {
       run: explicitGitRunner,
     });
     expect(evidenceCalls).toHaveLength(1);
-    expect(evidenceCalls[0]).toEqual({
+    expect(evidenceCalls[0]).toStrictEqual({
       root: resolve(parent),
       limit: 7,
       timeoutMs: 900,
@@ -111,7 +117,7 @@ describe("P1K.10 timeline evidence option omission", () => {
       run: explicitGitRunner,
     });
     expect(evidenceCalls[0]?.run).toBe(explicitGitRunner);
-    expect(Object.keys(evidenceCalls[0] ?? {}).toSorted()).toEqual([
+    expect(Object.keys(evidenceCalls[0] ?? {}).toSorted()).toStrictEqual([
       "limit",
       "maxOutputBytes",
       "root",
@@ -129,8 +135,8 @@ describe("P1K.10 timeline evidence option omission", () => {
       run: undefined,
     });
     expect(evidenceCalls).toHaveLength(1);
-    expect(evidenceCalls[0]).toEqual({ root: resolve(parent) });
-    expect(Object.keys(evidenceCalls[0] ?? {})).toEqual(["root"]);
+    expect(evidenceCalls[0]).toStrictEqual({ root: resolve(parent) });
+    expect(Object.keys(evidenceCalls[0] ?? {})).toStrictEqual(["root"]);
   });
 
   it("collects evidence exactly once per successful timeline request", async () => {
@@ -155,6 +161,6 @@ describe("P1K.10 timeline evidence option omission", () => {
     await expect(
       timelineProject({ root: missing, caseId: "release:missing" }),
     ).rejects.toMatchObject({ clientErrorCode: "invalid_root" });
-    expect(evidenceCalls).toEqual([]);
+    expect(evidenceCalls).toStrictEqual([]);
   });
 });

@@ -232,7 +232,7 @@ Compatibility
 [46191287705](https://github.com/vitala89/Intentloom/actions/runs/46191287705),
 and Documentation
 [46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660).
-**P1K.10 test-quality closure is in review** (test-only; production
+**P1K.10 test-quality closure is in review** (PR #648; test-only; production
 architecture unchanged). Do not start P1K.11 until that pull request merges
 and main verification succeeds.
 
@@ -246,9 +246,12 @@ and main verification succeeds.
   is open for independent review with verified evidence.
 - **Design:** Reuses accepted section 25 architecture; no new System Design.
 - **Findings closed:**
-  1. Exact `collectGitEvidence` option forwarding and `GitRunner` identity.
+  1. Exact `collectGitEvidence` option forwarding (`toStrictEqual` plus
+     `Object.keys` for property presence), explicit `undefined` omission, and
+     `GitRunner` identity.
   2. Exactly one evidence collection per successful timeline call; none on
-     invalid root; diagnostics copied without mutating the source array.
+     invalid root; diagnostics copied (not aliased) and source
+     `evidenceDiagnostics` unchanged after `timelineProject`.
   3. Custom filesystem errors propagate by object identity (`rejects.toBe`).
   4. Instrumented `FileSystem` fails on unexpected `read` / `write` / `mkdir` /
      `remove` / `list` / `realpath` calls.
@@ -265,15 +268,21 @@ and main verification succeeds.
   behavior is the authoritative gate.
 - **Responsibilities:** Implementer closes the five findings; independent
   reviewer inspects the PR matrix and test diff.
+- **Final review corrections (PR #648):** Replaced `toEqual` with
+  `toStrictEqual` on captured evidence options; restored `Object.keys`
+  assertions for root-only and limit-only forwards; assert
+  `evidenceDiagnostics` is unchanged before post-call mutation test.
 - **Verification (local, macOS):** `pnpm exec vitest run`
   `tests/project-root-p1k10-characterization.test.ts`
   `tests/project-root-p1k10-evidence-options.test.ts`
   `tests/project-root-p1k10-structure.test.ts` `tests/project-timeline.test.ts`
   `tests/evidence-git.test.ts` — 5 files, 22 passed, 0 skipped. `pnpm verify`
-  (with repository hooks equivalent commands) — PASS. `git diff --check` — PASS.
+  — 400 files, 3374 passed, 3 skipped — PASS. `git diff --check` — PASS.
   Baseline production measurements unchanged: `index.ts` 742 effective / 777
   physical; leaf 64 / 69; SCC import `[3]`, re-export `[4, 27, 3]`.
-- **Next:** Independent review of the test-quality PR. After merge, reverified
+  Retrospective Stage A limitation unchanged (no `node_modules` in detached
+  worktree at `7e61e71`).
+- **Next:** Final independent review of PR #648. After merge, reverified
   `main`, then **P1K.11 Feature Planning Extraction — Design First**.
 
 ### 2026-11-28, P1K.10 post-merge record
