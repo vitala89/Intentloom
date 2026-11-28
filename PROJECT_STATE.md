@@ -1,10 +1,15 @@
 # Intentloom Project State
 
-Last verified: 2026-11-28 for merged P1K.10 project root and timeline
-extraction, PR #646, `fecace86f4baf4a532d4cdd358f2cfc1e4c74cf3`. That merge
-passed Documentation, CodeQL, and Compatibility. The parent main
-`6fe72e99f53be471d1941032c74ea37c8f8c2a41` (PR #645) had already passed those
-three workflows. The Project Owner accepted section 25.17 at 2026-11-28
+Last verified: 2026-11-28 for main `78ca237e360fcef5ac045d3ce0cf691159835890`
+(PR #647 post-merge documentation reconciliation) and in-flight P1K.10
+test-quality closure (test-only; no production change). P1K.10 extraction
+remains PR #646, `fecace86f4baf4a532d4cdd358f2cfc1e4c74cf3`. Main `78ca237`
+passed Documentation, CodeQL, and Compatibility
+([46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660),
+[46191287700](https://github.com/vitala89/Intentloom/actions/runs/46191287700),
+[46191287705](https://github.com/vitala89/Intentloom/actions/runs/46191287705)).
+The parent main `6fe72e99f53be471d1941032c74ea37c8f8c2a41` (PR #645) had
+already passed those three workflows before extraction. The Project Owner accepted section 25.17 at 2026-11-28
 13:20 Europe/Berlin, and at 2026-11-28 15:14 Europe/Berlin accepted the
 `6fe72e9` verification in place of a Documentation rerun on `26dfe51` and
 authorized the P1K.10 implementation. The 15:14 statement is later than the

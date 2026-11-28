@@ -27,11 +27,28 @@ async function tempDir(name: string): Promise<string> {
   return path;
 }
 
+type TrackedFilesystemMethod =
+  | "exists"
+  | "isSymbolicLink"
+  | "read"
+  | "write"
+  | "mkdir"
+  | "remove"
+  | "list"
+  | "realpath";
+
+function unexpectedFilesystemCall(
+  method: TrackedFilesystemMethod,
+  path: string,
+): never {
+  throw new Error(`unexpected filesystem call: ${method}(${path})`);
+}
+
 function filesystem(overrides: Partial<FileSystem> = {}): {
   fs: FileSystem;
-  calls: { method: "exists" | "isSymbolicLink"; path: string }[];
+  calls: { method: TrackedFilesystemMethod; path: string }[];
 } {
-  const calls: { method: "exists" | "isSymbolicLink"; path: string }[] = [];
+  const calls: { method: TrackedFilesystemMethod; path: string }[] = [];
   const fs: FileSystem = {
     async exists(path) {
       calls.push({ method: "exists", path });
@@ -43,12 +60,42 @@ function filesystem(overrides: Partial<FileSystem> = {}): {
       if (overrides.isSymbolicLink) return overrides.isSymbolicLink(path);
       return false;
     },
-    read: overrides.read ?? (async () => ""),
-    write: overrides.write ?? (async () => undefined),
-    mkdir: overrides.mkdir ?? (async () => undefined),
-    remove: overrides.remove ?? (async () => undefined),
-    list: overrides.list ?? (async () => []),
-    realpath: overrides.realpath ?? (async (path) => path),
+    read:
+      overrides.read ??
+      (async (path) => {
+        calls.push({ method: "read", path });
+        return unexpectedFilesystemCall("read", path);
+      }),
+    write:
+      overrides.write ??
+      (async (path) => {
+        calls.push({ method: "write", path });
+        unexpectedFilesystemCall("write", path);
+      }),
+    mkdir:
+      overrides.mkdir ??
+      (async (path) => {
+        calls.push({ method: "mkdir", path });
+        unexpectedFilesystemCall("mkdir", path);
+      }),
+    remove:
+      overrides.remove ??
+      (async (path) => {
+        calls.push({ method: "remove", path });
+        unexpectedFilesystemCall("remove", path);
+      }),
+    list:
+      overrides.list ??
+      (async (path) => {
+        calls.push({ method: "list", path });
+        return unexpectedFilesystemCall("list", path);
+      }),
+    realpath:
+      overrides.realpath ??
+      (async (path) => {
+        calls.push({ method: "realpath", path });
+        return unexpectedFilesystemCall("realpath", path);
+      }),
   };
   return { fs, calls };
 }
@@ -134,27 +181,29 @@ describe("P1K.10 project root characterization", () => {
   });
 
   it("propagates a custom exists failure and skips isSymbolicLink", async () => {
+    const existsError = new Error("exists-boom");
     const tracked = filesystem({
       exists: async () => {
-        throw new Error("exists-boom");
+        throw existsError;
       },
     });
-    await expect(
-      assertCanonicalProjectRoot("/proj", tracked.fs),
-    ).rejects.toThrow("exists-boom");
+    await expect(assertCanonicalProjectRoot("/proj", tracked.fs)).rejects.toBe(
+      existsError,
+    );
     expect(tracked.calls.map((call) => call.method)).toEqual(["exists"]);
   });
 
   it("propagates a custom isSymbolicLink failure after exists succeeds", async () => {
+    const linkError = new Error("link-boom");
     const tracked = filesystem({
       exists: async () => true,
       isSymbolicLink: async () => {
-        throw new Error("link-boom");
+        throw linkError;
       },
     });
-    await expect(
-      assertCanonicalProjectRoot("/proj", tracked.fs),
-    ).rejects.toThrow("link-boom");
+    await expect(assertCanonicalProjectRoot("/proj", tracked.fs)).rejects.toBe(
+      linkError,
+    );
     expect(tracked.calls.map((call) => call.method)).toEqual([
       "exists",
       "isSymbolicLink",
@@ -298,6 +347,28 @@ describe("P1K.10 project root characterization", () => {
       later,
     ]);
     expect(result.root).toBe(resolve(parent));
+
+    const tiedTimestamp = 99;
+    const higherId = "b".repeat(40);
+    const lowerId = "a".repeat(40);
+    const tieBreak = recordingRunner(
+      [
+        commitRecord(higherId, tiedTimestamp, "second-id.txt"),
+        commitRecord(lowerId, tiedTimestamp, "first-id.txt"),
+      ].join("\n"),
+    );
+    const tied = await timelineProject({
+      root: parent,
+      caseId: "release:tie-break",
+      run: tieBreak.run,
+    });
+    expect(tied.events.map((event) => event.commitId)).toEqual([
+      lowerId,
+      higherId,
+    ]);
+    expect(
+      tied.events.every((event) => event.timestamp === tiedTimestamp),
+    ).toBe(true);
 
     const bounded = recordingRunner(commitRecord(earlier, 1, "one.txt"));
     const limited = await timelineProject({

@@ -225,6 +225,56 @@ after the merge timestamp. It is not backdated. Neutron changes stay
 unauthorized. P1K.11 through P1K.17, Undo U4, and Desktop Undo U5 have not
 started. The next roadmap task is **P1K.11 Feature Planning Extraction**
 (design heading: Feature planning stub). Do not start it in this record.
+**P1K.10 post-merge documentation reconciliation is merged** (PR #647,
+`78ca237e360fcef5ac045d3ce0cf691159835890`). Main `78ca237` passed CodeQL
+[46191287700](https://github.com/vitala89/Intentloom/actions/runs/46191287700),
+Compatibility
+[46191287705](https://github.com/vitala89/Intentloom/actions/runs/46191287705),
+and Documentation
+[46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660).
+**P1K.10 test-quality closure is in review** (test-only; production
+architecture unchanged). Do not start P1K.11 until that pull request merges
+and main verification succeeds.
+
+### 2026-11-28, P1K.10 test-quality closure (test-only)
+
+- **Status:** **IN REVIEW.** Closes five independent post-merge review findings
+  on PR #646. No production edits.
+- **Triage:** 4/10 (blast radius 1, ambiguity 0, risk 1, verification 2,
+  unknowns 0). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  medium. Context budget: moderate. Delegation: none. Stop when the test-only PR
+  is open for independent review with verified evidence.
+- **Design:** Reuses accepted section 25 architecture; no new System Design.
+- **Findings closed:**
+  1. Exact `collectGitEvidence` option forwarding and `GitRunner` identity.
+  2. Exactly one evidence collection per successful timeline call; none on
+     invalid root; diagnostics copied without mutating the source array.
+  3. Custom filesystem errors propagate by object identity (`rejects.toBe`).
+  4. Instrumented `FileSystem` fails on unexpected `read` / `write` / `mkdir` /
+     `remove` / `list` / `realpath` calls.
+  5. Timeline tie-break: timestamp ascending, then commit ID ascending.
+- **Test strategy:** Strengthen existing
+  `tests/project-root-p1k10-characterization.test.ts` and
+  `tests/project-root-p1k10-evidence-options.test.ts` only. Isolated temp-dir
+  fixtures for missing-root evidence tests. Module mock stays limited to
+  evidence forwarding; real `GitRunner` seam covers sorting.
+- **Risks and limitations:** Retrospective run of the strengthened suites on
+  Stage A commit `7e61e7168fb04096d3b2d2cfede78a80092242ec` was not executed:
+  a detached worktree lacks `node_modules`; copying tests there without
+  `pnpm install` cannot load Vitest. Full `pnpm verify` on current `main`
+  behavior is the authoritative gate.
+- **Responsibilities:** Implementer closes the five findings; independent
+  reviewer inspects the PR matrix and test diff.
+- **Verification (local, macOS):** `pnpm exec vitest run`
+  `tests/project-root-p1k10-characterization.test.ts`
+  `tests/project-root-p1k10-evidence-options.test.ts`
+  `tests/project-root-p1k10-structure.test.ts` `tests/project-timeline.test.ts`
+  `tests/evidence-git.test.ts` — 5 files, 22 passed, 0 skipped. `pnpm verify`
+  (with repository hooks equivalent commands) — PASS. `git diff --check` — PASS.
+  Baseline production measurements unchanged: `index.ts` 742 effective / 777
+  physical; leaf 64 / 69; SCC import `[3]`, re-export `[4, 27, 3]`.
+- **Next:** Independent review of the test-quality PR. After merge, reverified
+  `main`, then **P1K.11 Feature Planning Extraction — Design First**.
 
 ### 2026-11-28, P1K.10 post-merge record
 
