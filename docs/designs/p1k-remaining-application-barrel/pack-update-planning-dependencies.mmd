@@ -1,0 +1,26 @@
+flowchart TB
+  updateCli["CLI update-command.ts"]
+  packTest["tests/cli-pack-update.test.ts"]
+  updateTest["tests/cli-update.test.ts"]
+  barrel["application index.ts"]
+  leaf["project-adoption/plan-pack-update.ts"]
+  delegate["governance-adoption-plan.ts"]
+  contracts["governance-adoption-contracts.ts"]
+  hostFs["host-file-system.ts"]
+  projectPath["project-path.js"]
+  coreAdoption["@intentloom/core/adoption planGovernanceAdoption"]
+  artifacts["governance-adoption-artifacts.ts"]
+
+  updateCli -->|"source import and runtime call"| barrel
+  packTest -->|"source import and direct call"| barrel
+  updateTest -->|"CLI integration"| updateCli
+  barrel -->|"direct re-export, no wrapper call"| leaf
+  leaf -->|"source import and runtime call"| delegate
+  leaf -->|"source import"| hostFs
+  leaf -.->|"type-only from core/adoption"| coreAdoption
+  leaf -.->|"type-only PlanPackUpdateOptions fields"| contracts
+  delegate -->|"source import and runtime call"| coreAdoption
+  delegate -->|"source import"| hostFs
+  delegate -->|"source import"| projectPath
+  delegate -->|"source import"| artifacts
+  delegate -.->|"type-only"| contracts

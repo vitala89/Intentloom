@@ -197,8 +197,14 @@ SHA succeeded. Implementation was authorized separately at 2026-11-29
 `feature-intent/plan-feature.ts`. Measured `index.ts` is 675 effective
 and 710 physical lines; the leaf is 68 effective and 69 physical lines.
 SCC membership remains `[3]` import-only and `[4, 27, 3]` re-export
-inclusive. The implementation is in review and is not merged. P1K.12
-through P1K.17 have not started.
+inclusive. P1K.11 implementation is merged (PR #650,
+`23f5176f31586518cb4d0825bdb7b3dbae682729`). Main verification succeeded:
+Documentation [46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
+CodeQL [46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
+Compatibility [46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515).
+P1K.12 Pack Update Planning Design First is **proposed** (section 27 of
+`docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`). It is not
+accepted and not implemented. P1K.13 through P1K.17 have not started.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the

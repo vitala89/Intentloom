@@ -101,8 +101,9 @@ authorized separately at 2026-11-29 13:46 Europe/Berlin. Measured
 `index.ts` after the extraction is 675 effective and 710 physical lines;
 `feature-intent/plan-feature.ts` is 68 effective and 69 physical lines.
 SCC membership remains `[3]` import-only and `[4, 27, 3]` re-export
-inclusive. The implementation is in review and is not merged. P1K.12
-through P1K.17 have not started. P1 is not complete. Undo
+inclusive. P1K.11 implementation is merged (PR #650, `23f5176`). P1K.12 Pack
+Update Planning Design First is **proposed** (section 27); not accepted or
+implemented. P1K.13 through P1K.17 have not started. P1 is not complete. Undo
 U4 and Desktop Undo U5 have not started.
 
 ## How this tree is organized

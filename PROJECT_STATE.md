@@ -1,6 +1,14 @@
 # Intentloom Project State
 
-Last verified: 2026-11-28 for main `78ca237e360fcef5ac045d3ce0cf691159835890`
+Last verified: 2026-11-29 for main `23f5176f31586518cb4d0825bdb7b3dbae682729`
+(P1K.11 merge PR #650) and in-flight P1K.12 Pack Update Planning Design
+First (documentation only). Documentation run
+[46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
+CodeQL run
+[46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
+and Compatibility run
+[46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515)
+succeeded on that SHA. Earlier verification note from 2026-11-28 for main `78ca237e360fcef5ac045d3ce0cf691159835890`
 (PR #647 post-merge documentation reconciliation) and in-flight P1K.10
 test-quality closure (test-only; no production change). P1K.10 extraction
 remains PR #646, `fecace86f4baf4a532d4cdd358f2cfc1e4c74cf3`. Main `78ca237`
@@ -1354,9 +1362,10 @@ lines; the leaf is 68 effective and 69 physical lines. `planFeature` remains
 66 effective and 66 physical lines, above the preferred 40-line budget and
 within the hard 80-line limit. Import-only SCC membership remains `[3]`;
 re-export SCC membership remains `[4, 27, 3]`. The leaf stays outside both.
-`quality-exceptions.json` is unchanged. The implementation pull request is
-open for independent review and is not merged. P1K.12 through P1K.17 have
-not started. P1 remains
+`quality-exceptions.json` is unchanged. P1K.11 implementation merged at
+`23f5176` (PR #650). P1K.12 Pack Update Planning Design First (section 27) is
+**proposed** in the design pull request; owner acceptance and implementation
+are unauthorized. P1K.13 through P1K.17 have not started. P1 remains
 incomplete. Transparent authorship reconciliation is merged as PR #642 at
 `f076e043b4331faf1c2610f450e1e6bf7437885c`.
 The 27-file component still contains

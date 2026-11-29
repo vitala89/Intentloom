@@ -244,18 +244,52 @@ those paths. Documentation for `39ee6e8` is **NOT APPLICABLE**. The latest
 successful Documentation run on `main` remains
 [46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660)
 on `78ca237e360fcef5ac045d3ce0cf691159835890`. **P1K.11 Feature Planning
-Extraction** is in independent review. Design PR #649 merged at
+Extraction** is merged (PR #650, `23f5176f31586518cb4d0825bdb7b3dbae682729`).
+Main verification: Documentation
+[46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
+CodeQL
+[46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
+Compatibility
+[46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515).
+**P1K.12 Pack Update Planning Design First** is in independent design review;
+implementation is unauthorized. Design PR #649 merged at
 2026-11-29 13:31:23 Europe/Berlin
 (`c72168aacb806acca05270d4720d45d7586a1b4e`). The Project Owner accepted
 all eleven section 26.17 rows at 13:31:01 Europe/Berlin, before that
 merge. Main verification of `c72168a` succeeded. Implementation was
-authorized separately at 2026-11-29 13:46 Europe/Berlin. P1K.12 has not
-started. The dated implementation record is the next entry.
+authorized separately at 2026-11-29 13:46 Europe/Berlin. The dated
+implementation record is below. P1K.12 design handoff is the next entry after
+P1K.11.
+
+### 2026-11-29, P1K.12 pack update planning — Design First
+
+- **Status:** **IN DESIGN REVIEW.** Documentation only. Section 27 **PROPOSED**.
+  Not merged. No production code or tests in this watch. Implementation
+  unauthorized until explicit owner acceptance of section 27.17 and a separate
+  implementation authorization after main verification of the design merge.
+- **Triage:** 5/10 (blast radius 0, ambiguity 0, risk 1, verification 2,
+  unknowns 2). Environment: Cursor. Recommended role: mid (Composer 2.5).
+  Reasoning effort: high. Context budget: moderate. Delegation: none. Approval:
+  explicit Project Owner design acceptance. Stop condition: validated
+  documentation-only Design PR ready for independent review.
+- **Base:** `main` at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11,
+  PR #650). Design extends
+  `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md` section 27.
+  Mermaid sources: `pack-update-planning-dependencies.mmd`,
+  `pack-update-planning-sequence.mmd`.
+- **Scope:** characterize `planPackUpdate` / `PlanPackUpdateOptions` for move to
+  `packages/application/src/project-adoption/plan-pack-update.ts`. Preserve dual
+  symlink checks, delegation contract, target-version semantics, operation
+  identity map, and existing `planId` behavior. Stage A/B tests planned only.
+- **Main verification cited:** Documentation 46288457468, CodeQL 46288457443,
+  Compatibility 46288457515 succeeded on `23f5176` before this design edit.
+- **Next:** Independent design review. Owner acceptance of section 27.17. Do not
+  implement, start P1K.13, or change runtime code without authorization.
 
 ### 2026-11-29, P1K.11 feature planning extraction
 
-- **Status:** **IN REVIEW.** Behavior-preserving move of `planFeature`.
-  Not merged. P1K.12 has not started.
+- **Status:** **MERGED** (PR #650, `23f5176f31586518cb4d0825bdb7b3dbae682729`).
+  Historical record for the implementation watch.
 - **Triage:** 6/10 (blast radius 2, ambiguity 0, risk 1, verification 2,
   unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning
   effort: high. Context budget: larger. Delegation: none. Grilling

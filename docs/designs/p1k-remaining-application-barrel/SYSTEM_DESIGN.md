@@ -146,7 +146,7 @@ from their new modules so CLI, daemon, and MCP keep importing
 | `ProjectTimeline`               | 303–306   |   4 |    4 | yes      | same                                             | re-export                       |
 | `ProjectRootError`              | 308–316   |   9 |    9 | yes      | same                                             | re-export                       |
 | `TransactionMetadata`           | 387–390   |   4 |    4 | private  | `generated-file/synchronize-generated-files.ts`  | no; it is an internal parameter |
-| `PlanPackUpdateOptions`         | 501–506   |   6 |    6 | yes      | `project-adoption/plan-pack-update.ts`           | re-export                       |
+| `PlanPackUpdateOptions`         | 375–380   |   6 |    6 | yes      | `project-adoption/plan-pack-update.ts`           | re-export                       |
 | `InteractiveWorkspaceState`     | 1635–1653 |  19 |   19 | yes      | `workspace/interactive-workspace-composition.ts` | re-export                       |
 | `WorkspaceProposalReviewResult` | 1852–1859 |   8 |    8 | yes      | `workspace/workspace-proposal-lifecycle.ts`      | re-export                       |
 
@@ -195,10 +195,10 @@ cycle edge.
 
 ### 3.3 Planning wrappers
 
-| Name             | Lines   | Eff | Phys | Export | Seam | Final barrel |
-| ---------------- | ------- | --: | ---: | ------ | ---- | ------------ |
-| `planFeature`    | 367–432 |  66 |   66 | yes    | no   | re-export    |
-| `planPackUpdate` | 508–548 |  38 |   41 | yes    | no   | re-export    |
+| Name             | Lines                                 | Eff | Phys | Export | Seam | Final barrel                       |
+| ---------------- | ------------------------------------- | --: | ---: | ------ | ---- | ---------------------------------- |
+| `planFeature`    | leaf `feature-intent/plan-feature.ts` |  66 |   66 | yes    | no   | re-export from barrel after P1K.11 |
+| `planPackUpdate` | 382–422                               |  38 |   41 | yes    | no   | re-export; section 27              |
 
 `planFeature` builds a fixed draft feature brief and context pack, optionally
 validates both with the injected `ArtifactValidator`, and returns pretty
@@ -2153,6 +2153,8 @@ tests first, then move code):
 | P1K.10 root validation and timeline     | `project-root-timeline-sequence.mmd`       | 25      |
 | P1K.11 feature planning dependencies    | `feature-planning-dependencies.mmd`        | 26      |
 | P1K.11 validation sequence              | `feature-planning-validation-sequence.mmd` | 26      |
+| P1K.12 pack update planning deps        | `pack-update-planning-dependencies.mmd`    | 27      |
+| P1K.12 pack update planning sequence    | `pack-update-planning-sequence.mmd`        | 27      |
 
 ## 24. P1K.9 workspace proposal lifecycle — Design First gate
 
@@ -4111,3 +4113,510 @@ followed at 2026-11-29 13:46 Europe/Berlin, after main verification of
 | 9   | Cyclic-component membership stays section 8.1, and the new leaf stays outside it                | accepted |
 | 10  | Stage A characterization is committed before the production extraction                          | accepted |
 | 11  | The implementation adds no unrelated runtime, schema, security, or product change               | accepted |
+
+## 27. P1K.12 Pack Update Planning — Design First gate
+
+Status: **PROPOSED** (this documentation pull request). Parent design PR #627
+remains the architectural roadmap. This section records behavior verified on
+`main` at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 implementation,
+PR #650) and the extraction contract for slice P1K.12 only. The design text
+did not accept itself. A pull request merge, green CI, or the parent roadmap
+does not accept the matrix in section 27.17.
+
+P1K.11 merged on 2026-11-29. Main verification of `23f5176` succeeded:
+Documentation run
+[46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
+CodeQL run
+[46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
+and Compatibility run
+[46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515)
+all completed successfully on the `main` push for PR #650.
+
+### 27.1 Problem and scope
+
+P1K.12 moves only `planPackUpdate` and `PlanPackUpdateOptions` from
+`packages/application/src/index.ts` into
+`packages/application/src/project-adoption/plan-pack-update.ts`, then
+re-exports both from the public application barrel.
+
+The move is behavior-preserving. The wrapper stays a read-only planning
+facade over `planProjectAdoption`, with an optional target pack version
+assignment.
+
+| Item                                  | This slice                                                      |
+| ------------------------------------- | --------------------------------------------------------------- |
+| Responsibility                        | `planPackUpdate` and `PlanPackUpdateOptions`                    |
+| Target                                | `packages/application/src/project-adoption/plan-pack-update.ts` |
+| Public surface                        | direct re-export from `index.ts`                                |
+| Compatibility tests already on `main` | `tests/cli-pack-update.test.ts`, `tests/cli-update.test.ts`     |
+| Estimated body removal                | 44 effective lines (interface 6, function 38)                   |
+| Estimated glue                        | about 4 effective lines (re-exports)                            |
+| Estimated net barrel reduction        | about 40 effective lines                                        |
+| Cyclic components                     | unchanged                                                       |
+
+Out of this slice: behavior changes, new root validation helpers,
+consolidating the two symlink checks, recomputing `planId`, CLI edits, schema
+changes, package export changes, Neutron, Daemon, Desktop, Approved Apply,
+Engineering Quality, Undo, and P1K.13+ work.
+
+### 27.2 Verified public contract
+
+Verified from `packages/application/src/index.ts` lines 375–422 on
+`23f5176`.
+
+```ts
+export interface PlanPackUpdateOptions {
+  readonly root: string;
+  readonly targetPackVersion?: string;
+  readonly validations?: readonly ValidationRequirement[];
+  readonly exceptions?: readonly AcceptedException[];
+}
+
+export async function planPackUpdate(
+  options: PlanPackUpdateOptions,
+  fs: FileSystem = nodeFileSystem,
+): Promise<AdoptionPlan>;
+```
+
+`ValidationRequirement` and `AcceptedException` are type-only imports from
+`@intentloom/core/adoption` on the barrel today. The leaf uses the same
+adoption types. `FileSystem` and the default `nodeFileSystem` come from
+`../host-file-system.js`.
+
+Preserved semantics:
+
+- Lexical `resolve(options.root)` via `node:path` `resolve`.
+- First symlink rejection with message
+  `pack update planning requires a non-symbolic explicit project root`.
+- Optional `validations` and `exceptions` forwarded only when
+  `!== undefined`, using the same object references.
+- The same `fs` instance passed through to `planProjectAdoption`.
+- `targetPackVersion` uses nullish coalescing: `options.targetPackVersion ?? "1.1.0"`.
+- No new normalization, root policy, or target-version validation.
+
+### 27.3 Root validation and delegated planning
+
+**First check (wrapper).** After `resolve(options.root)`, `planPackUpdate`
+awaits `fs.isSymbolicLink(root)`. On true, it throws `new Error` with the
+pack-update message above. No delegation occurs after this rejection.
+
+**Second check (delegate).** `planProjectAdoption` resolves `options.root`
+again (the wrapper passes the already-resolved string; `resolve` is idempotent
+for an absolute path) and awaits `fs.isSymbolicLink(root)` with message
+`adoption planning requires a non-symbolic explicit project root`.
+
+**Distinct cases:**
+
+| Case                                       | First check            | Second check            | Delegation                          |
+| ------------------------------------------ | ---------------------- | ----------------------- | ----------------------------------- |
+| Non-symlink root                           | passes                 | passes                  | yes                                 |
+| Symlink root                               | throws wrapper message | not reached             | no                                  |
+| Race: symlink only visible to second check | passes first           | throws delegate message | one call                            |
+| `fs.isSymbolicLink` throws                 | propagates same object | —                       | no if first; yes if during delegate |
+| `fs.list` / `fs.read` throws during scan   | first passed           | propagates              | delegate started                    |
+
+Do not replace either check with `assertCanonicalProjectRoot` or daemon root
+validation. Do not consolidate the two checks.
+
+**Delegated planner behavior** (wrapper does not duplicate this):
+
+- Defaults: `projectId ?? "project"`, `packId ?? "duty-watch"`,
+  `packVersion ?? "1.0.0"` inside `planProjectAdoption`.
+- `governanceArtifacts` lists the project root via `projectRelativePaths`,
+  skips `secretLikePath`, reads through `inside(root, path)`, and returns
+  `null` on read failure (artifact omitted, no throw).
+- Calls `planGovernanceAdoption` in `@intentloom/core/adoption` with collected
+  artifacts.
+
+### 27.4 Target version and plan transformation
+
+After delegation returns `basePlan`:
+
+1. `targetVersion = options.targetPackVersion ?? "1.1.0"`.
+2. If `basePlan.packVersion === targetVersion`, return **`basePlan`** (same
+   object reference).
+3. Otherwise build:
+
+```ts
+const updatedOperations = basePlan.operations.map((op) => {
+  if (op.kind === "map-existing" || op.kind === "create") {
+    return op;
+  }
+  return op;
+});
+
+return {
+  ...basePlan,
+  packVersion: targetVersion,
+  operations: updatedOperations,
+};
+```
+
+The `map` is a no-op for every operation kind: each branch returns the
+original operation reference. When versions differ, the result is a shallow
+copy with a new outer object and a new `operations` array, but operation
+elements keep their identities. Other fields (`planId`, `repositoryHash`,
+`mappings`, `findings`, and so on) are copied by spread from `basePlan`
+without mutation of `basePlan`.
+
+Explicit `targetPackVersion: ""` uses `??` only, so `""` is the target, not
+`"1.1.0"`.
+
+### 27.5 planId and repositoryHash consistency
+
+`planGovernanceAdoption` computes `planId` as
+`deterministicId("plan", planContent)` where `planContent.packVersion` is the
+**delegated** version (default `"1.0.0"` unless `PlanProjectAdoptionOptions`
+override it — `planPackUpdate` does not pass `packVersion`).
+
+When the wrapper changes `packVersion` on the returned plan without
+recomputing `planId`, `planId` can describe `"1.0.0"` while `packVersion` reads
+`"1.1.0"`. `repositoryHash` is artifact-derived and unchanged by the wrapper.
+
+`parseAdoptionPlan` requires non-empty `planId`, `packVersion`, and
+`repositoryHash` strings but does not validate cross-field consistency.
+`applyProjectAdoption` uses per-operation `expectedCurrentHash` staleness, not
+`planId` or `repositoryHash` equality, in `staleHashResult`.
+
+Record this as an **existing consistency concern / technical-debt candidate**,
+not a claimed security defect. This slice does not recompute identifiers or
+redesign plan integrity.
+
+### 27.6 Consumers
+
+| Location                                        | Relationship                                                                                       |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `packages/cli/src/update-command.ts`            | runtime import and `planPackUpdate({ root }, fileSystem)` on `--plan`                              |
+| `tests/cli-pack-update.test.ts`                 | direct `planPackUpdate` and CLI integration                                                        |
+| `tests/cli-update.test.ts`                      | CLI paths that touch update routing                                                                |
+| `tests/project-adoption-p1i3-structure.test.ts` | today expects function body and `planProjectAdoption(` in `index.ts`; Stage B relocates assertions |
+
+No runtime import under `apps/`, `packages/daemon/`, or Neutron for
+`planPackUpdate`. Documentation references in stabilization and handoff
+documents are not callers.
+
+`planProjectAdoption` remains a separate public export from the barrel
+(`export { planProjectAdoption }` from the existing import). Its identity is
+unchanged.
+
+### 27.7 CLI compatibility
+
+Preserve all `runUpdateCommand` behavior without editing CLI in this Design PR.
+
+**`update --plan`:** `planPackUpdate({ root }, fileSystem)` where `root` is
+`--root` or `cwd()`. JSON via `stableStringify(plan)`; human output via
+`formatGovernanceAdoptionPlan`. Optional `--output` writes through
+`resolveWithin` and `fileSystem.write` (CLI I/O, not application planning).
+`--strict` exit 3 when `automaticApplyAllowed` is false or findings include
+`ambiguous` or `conflicting`.
+
+**`update --apply`:** transactional apply of a plan file; unchanged.
+
+**Bare `update`:** still falls through to `planFeature`; not this slice.
+
+Catalog bootstrap, parser-error precedence, exit codes 0/2/3/4/5, and error
+messages stay as on `23f5176`.
+
+### 27.8 Dependency direction
+
+```mermaid
+flowchart TB
+  updateCli["CLI update-command.ts"]
+  packTest["tests/cli-pack-update.test.ts"]
+  updateTest["tests/cli-update.test.ts"]
+  barrel["application index.ts"]
+  leaf["project-adoption/plan-pack-update.ts"]
+  delegate["governance-adoption-plan.ts"]
+  contracts["governance-adoption-contracts.ts"]
+  hostFs["host-file-system.ts"]
+  projectPath["project-path.js"]
+  coreAdoption["@intentloom/core/adoption planGovernanceAdoption"]
+  artifacts["governance-adoption-artifacts.ts"]
+
+  updateCli -->|"source import and runtime call"| barrel
+  packTest -->|"source import and direct call"| barrel
+  updateTest -->|"CLI integration"| updateCli
+  barrel -->|"direct re-export, no wrapper call"| leaf
+  leaf -->|"source import and runtime call"| delegate
+  leaf -->|"source import"| hostFs
+  leaf -.->|"type-only from core/adoption"| coreAdoption
+  leaf -.->|"type-only PlanPackUpdateOptions fields"| contracts
+  delegate -->|"source import and runtime call"| coreAdoption
+  delegate -->|"source import"| hostFs
+  delegate -->|"source import"| projectPath
+  delegate -->|"source import"| artifacts
+  delegate -.->|"type-only"| contracts
+```
+
+Source: `pack-update-planning-dependencies.mmd`.
+
+Solid edges are source imports and runtime calls. Dotted edges are type-only.
+The barrel re-exports the leaf without a forwarding wrapper function.
+
+After extraction, `index.ts` may drop the `node:path` `resolve` import when
+`planPackUpdate` is the only caller (verified on `23f5176`). The leaf owns
+`resolve`.
+
+No reverse barrel imports, directory barrel under `project-adoption/`, new DI
+port, or new `package.json` export.
+
+### 27.9 Sequence
+
+```mermaid
+sequenceDiagram
+  participant Caller
+  participant Pack as planPackUpdate
+  participant Fs as FileSystem
+  participant Delegate as planProjectAdoption
+  participant Core as planGovernanceAdoption
+
+  Caller->>Pack: planPackUpdate options and optional fs
+  Pack->>Pack: resolve options.root lexically
+  Pack->>Fs: isSymbolicLink resolved root
+  alt root is symbolic link
+    Pack-->>Caller: throw Error pack update planning requires a non-symbolic explicit project root
+  else root is not a symlink
+    Pack->>Delegate: planProjectAdoption root validations exceptions and same fs
+    Delegate->>Delegate: resolve options.root lexically
+    Delegate->>Fs: isSymbolicLink resolved root
+    alt root is symbolic link
+      Delegate-->>Pack: throw Error adoption planning requires a non-symbolic explicit project root
+      Pack-->>Caller: same thrown Error object propagates
+    else root is not a symlink
+      Delegate->>Fs: list read and checksum governance artifacts read-only
+      alt fs method throws
+        Fs-->>Delegate: throw original exception
+        Delegate-->>Pack: same exception propagates
+        Pack-->>Caller: same exception propagates
+      else artifacts collected
+        Delegate->>Core: planGovernanceAdoption with defaults projectId packId packVersion 1.0.0
+        Core-->>Delegate: AdoptionPlan basePlan with planId and repositoryHash
+        Delegate-->>Pack: basePlan same object reference path
+        Pack->>Pack: targetVersion equals options.targetPackVersion ?? 1.1.0
+        alt basePlan.packVersion equals targetVersion
+          Pack-->>Caller: return basePlan same object reference
+        else versions differ
+          Pack->>Pack: map operations returning each original op reference
+          Pack-->>Caller: shallow copy new operations array updated packVersion other fields preserved planId unchanged
+        end
+      end
+    end
+  end
+```
+
+Source: `pack-update-planning-sequence.mmd`.
+
+Mermaid is sufficient: labeled module graph and one call order. Excalidraw and
+draw.io add no reviewable fact for this bounded move. Each fence matches its
+`.mmd` source. The documentation build does not render Mermaid; equality is
+not a rendering check unless someone runs an external renderer.
+
+### 27.10 Error and failure matrix
+
+| Case                                | Result                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| Symlink root at wrapper             | Wrapper `Error`; `planProjectAdoption` not called                         |
+| Symlink root at delegate only       | Delegate `Error`; propagates to caller                                    |
+| First `isSymbolicLink` throws       | Same exception object to caller; no delegation if thrown in wrapper       |
+| Delegate filesystem throw           | Same exception object through wrapper                                     |
+| Equal target and base `packVersion` | Original `basePlan` reference                                             |
+| Different versions                  | New plan object; new `operations` array; same operation object references |
+
+### 27.11 Architecture metrics and cycles
+
+**Baseline on `23f5176` (`measureProductionSource`):**
+
+| File                                  | Effective | Physical |
+| ------------------------------------- | --------- | -------- |
+| `packages/application/src/index.ts`   | 675       | 710      |
+| `PlanPackUpdateOptions`               | 6         | 6        |
+| `planPackUpdate` function             | 38        | 41       |
+| Combined slice (interface + function) | 44        | 49       |
+
+**Parent forecast (not observed post-move):**
+
+| Quantity            | Figure                           |
+| ------------------- | -------------------------------- |
+| Body removed        | 44 effective                     |
+| Re-export glue      | about 4 effective                |
+| Net reduction       | about 40 effective               |
+| Forecast `index.ts` | about 635 effective (`675 - 40`) |
+
+Implementation remeasures. This design does not claim 635 as observed.
+
+**Strongly connected components** (unchanged expectation):
+
+| Graph               | Sizes        | Notes                                 |
+| ------------------- | ------------ | ------------------------------------- |
+| Import-only         | `[3]`        | Neutron mutation trio per section 8.1 |
+| Re-export-inclusive | `[4, 27, 3]` | same member sets as section 8.1       |
+
+The new leaf must stay outside all components. `project-adoption/` modules
+do not import the barrel today (verified on `23f5176`).
+
+**Structure tests locking barrel at 675 / 710** (update in implementation PR to
+post-move measured size):
+
+- `tests/bounded-project-context-p1k6-structure.test.ts`
+- `tests/generated-file-transaction-p1i1-structure.test.ts`
+- `tests/legacy-subagent-task-record-p1j-structure.test.ts`
+- `tests/profile-store-p1k1-structure.test.ts`
+- `tests/project-adoption-p1i3-structure.test.ts`
+- `tests/project-lifecycle-p1i2-structure.test.ts`
+- `tests/project-root-p1k10-structure.test.ts`
+- `tests/plan-feature-p1k11-structure.test.ts`
+- `tests/role-delegation-p1k2-structure.test.ts`
+- `tests/security-adapter-p1k7-structure.test.ts`
+- `tests/security-audit-structure-p1h6.test.ts`
+- `tests/semantic-ranking-p1k5-structure.test.ts`
+- `tests/task-checkpoint-store-p1k4-structure.test.ts`
+- `tests/task-session-summary-store-p1k3-structure.test.ts`
+- `tests/workspace-conversation-p1k8-structure.test.ts`
+- `tests/workspace-read-model-p1h7-structure.test.ts`
+
+### 27.12 Security and filesystem trust boundaries
+
+Planning is read-only at the application layer: list, read, and checksum
+governance artifacts through the injected `FileSystem`. No `write`, `mkdir`,
+or `remove` in `planPackUpdate` or its delegate path for this operation.
+
+Trust boundaries:
+
+- Caller-supplied `root` and optional `fs` (CLI passes project root and may
+  inject a test filesystem).
+- Delegate excludes `secretLikePath` and swallows read failures per artifact.
+- CLI `--output` writes plan text; that is CLI responsibility, not the
+  application planner.
+
+Do not claim a security defect from `planId` / `packVersion` mismatch without
+operational evidence.
+
+Accessibility: **NOT APPLICABLE**. AI evaluation: **NOT APPLICABLE**. Product
+discovery: **NOT APPLICABLE**.
+
+### 27.13 Alternatives, SWOT, RACI, and RAID
+
+| Alternative                                   | Decision                                       |
+| --------------------------------------------- | ---------------------------------------------- |
+| Leave wrapper in `index.ts`                   | Rejected by parent roadmap                     |
+| Leaf `plan-pack-update.ts` + barrel re-export | **PROPOSED** selected shape                    |
+| Merge into `governance-adoption-plan.ts`      | Rejected; separate public pack-update contract |
+| New planning port or DI                       | Rejected                                       |
+| Single symlink check                          | Rejected; two messages are compatibility       |
+
+**SWOT:** Strengths — small leaf, existing CLI tests, clear delegate boundary.
+Weaknesses — duplicate symlink checks, no-op operation map, `planId` drift when
+version changes. Opportunities — Stage A locks delegation and identity before
+move. Threats — accidental `planId` recompute, barrel import cycle, weakened
+structure tests.
+
+**RACI:** Responsible — design author. Accountable — Project Owner for
+section 27.17. Consulted — independent design reviewer. Informed — next watch.
+
+**RAID:** Risk — behavior drift; mitigation Stage A then B. Risk — leaf imports
+barrel; mitigation structure tests. Assumption — `planProjectAdoption` defaults
+stay. Issue — `planId` vs `packVersion` consistency (section 27.5). Dependency
+— P1K.11 on `main` at `23f5176`.
+
+**Design-stage estimates** (planning figures, not observed):
+
+| Measure             | Estimate            |
+| ------------------- | ------------------- |
+| Human active effort | 5–10 minutes review |
+| AI agent execution  | 30–60 minutes       |
+| Calendar duration   | 1–2 hours           |
+
+### 27.14 Stage A — planned characterization tests
+
+**Not implemented in this Design PR.**
+
+Proposed file: `tests/plan-pack-update-p1k12-characterization.test.ts`
+
+Commit Stage A before production extraction. Use a test-level `vi.mock` (or
+equivalent) of `./project-adoption/governance-adoption-plan.js` for exact
+delegation arguments and reference identity — not a production injection port.
+
+Coverage requirements:
+
+- Relative and absolute `root` values after lexical `resolve`.
+- First vs second symlink check order and exact messages.
+- Propagated `fs` errors preserve object identity where the implementation
+  rethrows without wrapping.
+- Default `fs` (`nodeFileSystem`) when omitted.
+- Strict equality on delegated argument objects; optional property omission
+  (`validations` / `exceptions` only when defined).
+- Reference equality for forwarded `validations` and `exceptions` arrays.
+- Exactly one `planProjectAdoption` call after a passing first check; zero
+  after first-check rejection.
+- Target version: default `"1.1.0"`, explicit value, equal to base, different
+  from base, and explicit `""` via nullish semantics.
+- Same `basePlan` reference when versions match; new plan and operations array
+  when they differ; original operation references for every kind.
+- `planId`, `repositoryHash`, and other fields preserved on version change.
+- No mutation of the original `basePlan`.
+- No application-level write operations (mock fs records call types).
+- Keep `tests/cli-pack-update.test.ts` integration separate from mocked
+  delegation tests.
+
+**Symlink fixtures:** document platform limits (create real symlink fixtures
+where the OS permits; otherwise mock `isSymbolicLink`).
+
+### 27.15 Stage B — planned architecture tests
+
+**Not implemented in this Design PR.**
+
+Proposed file: `tests/plan-pack-update-p1k12-structure.test.ts`
+
+After extraction, assert:
+
+- Single owning implementation in `plan-pack-update.ts`.
+- Direct public re-export of function and type from `index.ts`.
+- `application.planPackUpdate ===` leaf export (function identity).
+- TypeScript public signature compatibility.
+- Allowed dependency direction; no `../index.js` or package self-import on leaf.
+- `applicationCycles` membership unchanged vs section 8.1.
+- `measureProductionSource` on barrel and leaf; barrel must not contain the
+  function body.
+- Existing CLI coverage still passes.
+
+Relocate assertions from `tests/project-adoption-p1i3-structure.test.ts` that
+today require `planPackUpdate` and inline `planProjectAdoption(` in `index.ts`
+to the new owning module **without reducing assertion strength**.
+
+### 27.16 Mandatory sequence and non-goals
+
+1. Design PR (this change).
+2. Independent design review.
+3. Explicit Project Owner acceptance of section 27.17.
+4. Owner merge.
+5. Main verification.
+6. Separate implementation authorization.
+7. Stage A.
+8. Production extraction.
+9. Stage B.
+10. Independent implementation review.
+11. Owner merge.
+
+This pull request stops at step 2.
+
+Non-goals: P1K.13+, production code, tests, schema, package exports, CI,
+`quality-exceptions.json`, Neutron, Daemon, Desktop, behavior changes.
+
+### 27.17 Design First acceptance matrix
+
+All rows **PROPOSED** until explicit Project Owner acceptance. Green CI does
+not accept them.
+
+| #   | Proposed decision                                                                          | Status   |
+| --- | ------------------------------------------------------------------------------------------ | -------- |
+| 1   | Section 27 records the public signature and options on `23f5176`                           | PROPOSED |
+| 2   | Both root symlink checks, order, and exact error messages stay                             | PROPOSED |
+| 3   | Default `nodeFileSystem` and delegated argument contract stay                              | PROPOSED |
+| 4   | Target-version nullish semantics and `"1.1.0"` default stay                                | PROPOSED |
+| 5   | Base-plan reference on version match; shallow copy and operation identity on mismatch stay | PROPOSED |
+| 6   | Existing `planId` and `repositoryHash` behavior without recomputation stays                | PROPOSED |
+| 7   | CLI `update --plan` / `--apply` / bare update compatibility in section 27.7 stays          | PROPOSED |
+| 8   | Ownership in `plan-pack-update.ts` and dependency direction in section 27.8 stay           | PROPOSED |
+| 9   | Cyclic-component membership stays section 8.1; new leaf stays outside                      | PROPOSED |
+| 10  | Stage A characterization commits before production extraction                              | PROPOSED |
+| 11  | Implementation adds no unrelated behavioral change                                         | PROPOSED |

@@ -1,0 +1,39 @@
+sequenceDiagram
+  participant Caller
+  participant Pack as planPackUpdate
+  participant Fs as FileSystem
+  participant Delegate as planProjectAdoption
+  participant Core as planGovernanceAdoption
+
+  Caller->>Pack: planPackUpdate options and optional fs
+  Pack->>Pack: resolve options.root lexically
+  Pack->>Fs: isSymbolicLink resolved root
+  alt root is symbolic link
+    Pack-->>Caller: throw Error pack update planning requires a non-symbolic explicit project root
+  else root is not a symlink
+    Pack->>Delegate: planProjectAdoption root validations exceptions and same fs
+    Delegate->>Delegate: resolve options.root lexically
+    Delegate->>Fs: isSymbolicLink resolved root
+    alt root is symbolic link
+      Delegate-->>Pack: throw Error adoption planning requires a non-symbolic explicit project root
+      Pack-->>Caller: same thrown Error object propagates
+    else root is not a symlink
+      Delegate->>Fs: list read and checksum governance artifacts read-only
+      alt fs method throws
+        Fs-->>Delegate: throw original exception
+        Delegate-->>Pack: same exception propagates
+        Pack-->>Caller: same exception propagates
+      else artifacts collected
+        Delegate->>Core: planGovernanceAdoption with defaults projectId packId packVersion 1.0.0
+        Core-->>Delegate: AdoptionPlan basePlan with planId and repositoryHash
+        Delegate-->>Pack: basePlan same object reference path
+        Pack->>Pack: targetVersion equals options.targetPackVersion ?? 1.1.0
+        alt basePlan.packVersion equals targetVersion
+          Pack-->>Caller: return basePlan same object reference
+        else versions differ
+          Pack->>Pack: map operations returning each original op reference
+          Pack-->>Caller: shallow copy new operations array updated packVersion other fields preserved planId unchanged
+        end
+      end
+    end
+  end
