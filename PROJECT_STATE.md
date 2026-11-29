@@ -1338,7 +1338,8 @@ at 2026-11-29 13:31:01 Europe/Berlin, before that merge. Documentation run
 46262718191, CodeQL run 46262718240, and Compatibility run 46262718209
 succeeded on that SHA, including `windows-latest` Node 22 and Node 24.
 Implementation was authorized separately at 2026-11-29 13:46 Europe/Berlin.
-Stage A is `081e22776fe2e0b15876afb61f8c2119de383032`. The extraction moves
+Stage A is `081e22776fe2e0b15876afb61f8c2119de383032`. The production
+move is `4f6b1034d637a6faeb1850c314c60f670584f582`. The extraction moves
 `planFeature` into `packages/application/src/feature-intent/plan-feature.ts`
 and re-exports it. Measured `index.ts` is 675 effective and 710 physical
 lines; the leaf is 68 effective and 69 physical lines. `planFeature` remains

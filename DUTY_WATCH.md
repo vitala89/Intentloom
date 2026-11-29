@@ -283,7 +283,8 @@ started. The dated implementation record is the next entry.
   `tests/plan-feature-p1k11-characterization.test.ts`. Node v22.23.4,
   pnpm 10.12.4. `pnpm exec vitest run` on that file: 1 file, 10 passed,
   0 skipped. The barrel was unchanged in that commit.
-- **Production extraction:** `planFeature` moved intact to
+- **Production extraction:** commit
+  `4f6b1034d637a6faeb1850c314c60f670584f582`. `planFeature` moved intact to
   `packages/application/src/feature-intent/plan-feature.ts`. The barrel
   re-exports it directly. `ArtifactValidationFailure` stays a direct
   re-export of the existing class. The unused `ArtifactValidator` import
