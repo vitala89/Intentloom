@@ -1324,8 +1324,16 @@ re-export SCC membership remains `[4, 27, 3]`. The leaf stays outside both.
 Stage A is `7e61e7168fb04096d3b2d2cfede78a80092242ec`. The production move is
 `0ffa4c7a222a11b6c5a3f2eb133c7b45339f7d3e`. Neutron files,
 `daemon-canonical-root.ts`, and `quality-exceptions.json` are unchanged.
-P1K.11 Feature Planning Extraction has not started. P1K.12 through P1K.17
-have not started. P1 remains
+P1K.10 test-quality closure is merged at
+`39ee6e847c3c0053710f9726519b1769b458bd80` (PR #648, 2026-11-28 23:55
+Europe/Berlin). That merge is tests and handoff documents. CodeQL run
+46199057050 and Compatibility run 46199057077 succeeded, including
+`windows-latest` Node 22 and Node 24. Documentation did not run for that
+SHA because the Pages workflow path filters exclude those files. The latest
+successful Documentation run remains 46191287660 on `78ca237`. P1K.11
+Feature Planning Extraction has a **PROPOSED** System Design in section 26
+of `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`.
+Implementation is not authorized. P1K.12 through P1K.17 have not started. P1 remains
 incomplete. Transparent authorship reconciliation is merged as PR #642 at
 `f076e043b4331faf1c2610f450e1e6bf7437885c`.
 The 27-file component still contains

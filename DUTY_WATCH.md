@@ -222,9 +222,8 @@ failure. At 2026-11-28 15:14 Europe/Berlin the Project Owner authorized the
 implementation under section 25.17 and accepted the `6fe72e9` verification
 in place of a Documentation rerun on `26dfe51`. That statement is one minute
 after the merge timestamp. It is not backdated. Neutron changes stay
-unauthorized. P1K.11 through P1K.17, Undo U4, and Desktop Undo U5 have not
-started. The next roadmap task is **P1K.11 Feature Planning Extraction**
-(design heading: Feature planning stub). Do not start it in this record.
+unauthorized. At that point P1K.11 had not started. P1K.12 through
+P1K.17, Undo U4, and Desktop Undo U5 have not started.
 **P1K.10 post-merge documentation reconciliation is merged** (PR #647,
 `78ca237e360fcef5ac045d3ce0cf691159835890`). Main `78ca237` passed CodeQL
 [46191287700](https://github.com/vitala89/Intentloom/actions/runs/46191287700),
@@ -232,13 +231,114 @@ Compatibility
 [46191287705](https://github.com/vitala89/Intentloom/actions/runs/46191287705),
 and Documentation
 [46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660).
-**P1K.10 test-quality closure is in review** (PR #648; test-only; production
-architecture unchanged). Do not start P1K.11 until that pull request merges
-and main verification succeeds.
+**P1K.10 test-quality closure is merged** (PR #648,
+`39ee6e847c3c0053710f9726519b1769b458bd80`, 2026-11-28 23:55 Europe/Berlin).
+The merge contains tests and handoff documents only. CodeQL
+[46199057050](https://github.com/vitala89/Intentloom/actions/runs/46199057050)
+succeeded. Compatibility
+[46199057077](https://github.com/vitala89/Intentloom/actions/runs/46199057077)
+succeeded, including `windows-latest` with Node 22 and Node 24. Documentation
+did not run for this SHA. `.github/workflows/docs.yml` triggers on `docs/**`,
+`README.md`, and `.github/workflows/docs.yml`, and PR #648 changed none of
+those paths. Documentation for `39ee6e8` is **NOT APPLICABLE**. The latest
+successful Documentation run on `main` remains
+[46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660)
+on `78ca237e360fcef5ac045d3ce0cf691159835890`. **P1K.11 Feature Planning
+Extraction — Design First** is proposed in section 26 of
+`docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`.
+Implementation is not authorized. Review corrections for the exact JSON
+example, the Stage A plan, and the sequence diagram are recorded below.
+Section 26.17 stays **PROPOSED**.
+
+### 2026-11-29, P1K.11 design review corrections
+
+- **Status:** **PROPOSED.** Documentation only on PR #649. Section 26.17
+  is not accepted. Implementation is not authorized.
+- **Triage:** 3/10 (blast radius 0, ambiguity 0, risk 0, verification 2,
+  unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  medium. Context budget: moderate. The routing table uses moderate for a
+  score of 3; the correction prompt said small. Delegation: none. Grilling
+  skipped: one reading of the review findings. Stop when the corrected
+  Design PR is ready for final independent review.
+- **Corrections:** the `task-1` example is the exact 1210-character
+  `JSON.stringify` string in a `text` fence. Stage A now requires strict
+  argument equality, distinct result and error identities, a valid result
+  with warnings, and the second-call throw path. The sequence diagram
+  returns validator results and throws to `planFeature`, which rejects the
+  `Promise`. The dependency diagram is a scoped view and includes the
+  `index.ts` → `inception-flow.ts` → `foundation-flow.ts` →
+  `feature-intent-w10.ts` re-export chain.
+- **Unchanged:** target module, public signature, direct re-export,
+  `ArtifactValidationFailure` identity, CLI compatibility, Feature Intent
+  separation, and cycle expectations. Historical P1K.9 and P1K.10 records
+  stay as written.
+- **Validation this correction:** Node v22.23.4, pnpm 10.12.4. `git diff --check`
+  PASS. `pnpm docs:build` exit 0 in 5.46s with the existing Rolldown warnings.
+  VitePress does not render Mermaid. `pnpm verify` exit 0: typecheck PASS;
+  lint PASS with existing warnings; format check PASS; 400 test files, 3374
+  passed, 3 skipped (Vitest 187.84s); build PASS. The exact `task-1` fence is
+  1210 characters and matches `JSON.stringify` with indent 2. Mermaid fences
+  match their `.mmd` sources. No production files and no new tests.
+- **Next:** Final independent design review. Do not implement.
+
+### 2026-11-29, P1K.11 feature planning extraction — Design First
+
+- **Status:** **PROPOSED.** Documentation only. `planFeature` stays in
+  `packages/application/src/index.ts`. Implementation is not authorized.
+- **Triage:** 4/10 (blast radius 0, ambiguity 0, risk 1, verification 2,
+  unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  medium. Context budget: moderate. Delegation: none. The preliminary score
+  of 6/10 counted blast radius 2 for a later code move. This pull request is
+  text only, so blast radius is 0 under
+  `docs/governance/AGENT_TASK_TRIAGE_POLICY.md`. Grilling skipped: one
+  reading, ambiguity 0, and the parent slice boundary is already written.
+  Route: `plan`. Skill set: Design First policy and the existing P1K system
+  design. Stop when the documentation-only Design PR is ready for
+  independent review.
+- **Main before this design:** `39ee6e847c3c0053710f9726519b1769b458bd80`
+  (PR #648, merged 2026-11-28 23:55 Europe/Berlin). Files: `DUTY_WATCH.md`,
+  `PROJECT_STATE.md`, and the two P1K.10 test files. No production code.
+- **Main checks for that SHA:**
+  - CodeQL [46199057050](https://github.com/vitala89/Intentloom/actions/runs/46199057050): **success** (completed 2026-11-28 23:57 Europe/Berlin).
+  - Compatibility [46199057077](https://github.com/vitala89/Intentloom/actions/runs/46199057077): **success** (completed 2026-11-29 00:04 Europe/Berlin). All six jobs succeeded, including `windows-latest` / Node 22 and `windows-latest` / Node 24. The earlier Windows Neutron durable-claim failure did not recur on this SHA.
+  - Documentation: **NOT APPLICABLE**. No workflow run exists for this SHA. Path filters in `.github/workflows/docs.yml` are `docs/**`, `README.md`, and `.github/workflows/docs.yml`. PR #648 did not change them. Latest successful Documentation run: [46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660) on `78ca237e360fcef5ac045d3ce0cf691159835890` (2026-11-28 22:22 Europe/Berlin). Historical Documentation run 46143717431 on `26dfe51` stays a failure.
+- **Design:** section 26 of
+  `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`, plus
+  `feature-planning-dependencies.mmd` and
+  `feature-planning-validation-sequence.mmd`. Status **PROPOSED**. No second
+  design folder. No production move.
+- **Measured on `39ee6e8`:** `index.ts` 742 effective / 777 physical.
+  `project-root.ts` 64 / 69. `planFeature` lines 367–432 are 66 / 66.
+  Import-only SCC `[3]`. Re-export SCC `[4, 27, 3]`, same members as section
+  8.1. Forecast after a later extraction is about 679 effective lines. That
+  figure is not an implementation result. Section 15's cell of 655 stays the
+  original running estimate.
+- **Behavior check:** a temporary Vitest probe executed `planFeature` for
+  empty, whitespace, and unusual identifiers, and for validator success,
+  invalid results, and thrown errors. The probe file was deleted and is not
+  in this pull request. Node v22.23.4. Vitest 5.0.0.
+- **Security:** task identifiers are copied into path-shaped strings. The
+  stub does not write them. No new authorization control. Accessibility, AI
+  evaluation, and product discovery are NOT APPLICABLE.
+- **Estimates, not observations:** human active effort 5–10 minutes; AI agent
+  execution effort 30–60 minutes; calendar duration 1–2 hours.
+- **Validation this watch:** Node v22.23.4, pnpm 10.12.4. `git diff --check`
+  PASS. `pnpm docs:build` exit 0 in 4.93s (VitePress 1.6.4) with the existing
+  Rolldown plugin warnings. `pnpm verify` exit 0: typecheck PASS; lint PASS
+  with existing warnings; format check PASS; 400 test files, 3374 passed, 3
+  skipped (Vitest 185.28s); build PASS; `git diff --check` PASS. The diff is
+  documentation only. Mermaid fences match their `.mmd` sources, including
+  four historical sources that were missing a final newline.
+- **RACI:** Responsible — this watch. Accountable — Project Owner.
+  Consulted — independent design reviewer. Informed — the next watch.
+- **Next:** Independent design review. Do not implement P1K.11, start
+  P1K.12, or edit Neutron, Daemon, or CLI behavior.
 
 ### 2026-11-28, P1K.10 test-quality closure (test-only)
 
-- **Status:** **IN REVIEW.** Closes five independent post-merge review findings
+- **Status:** **IN REVIEW** at the time of that watch. A later entry records
+  the merge of PR #648. This entry stays the in-review record. Closes five
+  independent post-merge review findings
   on PR #646. No production edits.
 - **Triage:** 4/10 (blast radius 1, ambiguity 0, risk 1, verification 2,
   unknowns 0). Environment: Cursor. Recommended role: mid. Reasoning effort:

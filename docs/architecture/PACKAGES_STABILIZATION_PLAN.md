@@ -188,8 +188,12 @@ project root and timeline. Measured `index.ts` is 742 effective and 777
 physical lines; `project-root.ts` is 64 effective and 69 physical lines.
 At 2026-11-28 15:14 Europe/Berlin the Project Owner authorized that
 implementation under section 25.17. The statement is later than the merge
-and is not backdated. P1K.11 through P1K.17 have not started. Section
-14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
+and is not backdated. P1K.10 test-quality closure is merged (PR #648,
+`39ee6e847c3c0053710f9726519b1769b458bd80`). P1K.11 Feature Planning
+Extraction is **PROPOSED** in section 26 of
+`docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`.
+Implementation is not authorized. P1K.12 through P1K.17 have not started.
+Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the
 post-extraction size.

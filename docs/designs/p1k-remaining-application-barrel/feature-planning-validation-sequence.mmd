@@ -1,0 +1,38 @@
+sequenceDiagram
+  participant Caller
+  participant Plan as planFeature
+  participant Validator as ArtifactValidator
+
+  Caller->>Plan: planFeature taskId and optional validator
+  alt taskId is falsy
+    Plan-->>Caller: rejected Promise, Error task identifier is required
+  else taskId is nonempty
+    Plan->>Plan: create featureBrief and contextPack
+    alt validator is absent
+      Plan-->>Caller: resolved Promise, formatted JSON string
+    else validator is present
+      Plan->>Validator: validate feature-brief compact JSON
+      alt feature-brief validate throws
+        Validator-->>Plan: throw original exception
+        Note over Plan: context-pack validate is not called
+        Plan-->>Caller: rejected Promise, same exception
+      else feature-brief result returned
+        Validator-->>Plan: feature-brief result
+        Plan->>Validator: validate context-pack compact JSON
+        alt context-pack validate throws
+          Validator-->>Plan: throw original exception
+          Note over Plan: no ArtifactValidationFailure
+          Plan-->>Caller: rejected Promise, same exception
+        else context-pack result returned
+          Validator-->>Plan: context-pack result
+          Plan->>Plan: collect both results, then keep status invalid
+          alt any collected status is invalid
+            Plan->>Plan: construct ArtifactValidationFailure
+            Plan-->>Caller: rejected Promise with that error
+          else no invalid status
+            Plan-->>Caller: resolved Promise, formatted JSON string
+          end
+        end
+      end
+    end
+  end
