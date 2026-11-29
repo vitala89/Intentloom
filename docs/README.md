@@ -93,8 +93,15 @@ authorized that implementation under section 25.17 after accepting main
 verification of `6fe72e9`. The statement is later than the 15:13 merge and
 is not backdated. P1K.10 test-quality closure is merged (PR #648,
 `39ee6e847c3c0053710f9726519b1769b458bd80`). Documentation was not triggered
-for that SHA. P1K.11 Feature Planning Extraction is **PROPOSED** in section
-26 of the same system design. Implementation is not authorized. P1K.12
+for that SHA. P1K.11 design is merged (PR #649,
+`c72168aacb806acca05270d4720d45d7586a1b4e`). Section 26.17 was accepted at
+2026-11-29 13:31:01 Europe/Berlin, before that merge. Documentation,
+CodeQL, and Compatibility succeeded on `c72168a`. Implementation was
+authorized separately at 2026-11-29 13:46 Europe/Berlin. Measured
+`index.ts` after the extraction is 675 effective and 710 physical lines;
+`feature-intent/plan-feature.ts` is 68 effective and 69 physical lines.
+SCC membership remains `[3]` import-only and `[4, 27, 3]` re-export
+inclusive. The implementation is in review and is not merged. P1K.12
 through P1K.17 have not started. P1 is not complete. Undo
 U4 and Desktop Undo U5 have not started.
 

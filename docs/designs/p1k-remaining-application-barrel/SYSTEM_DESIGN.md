@@ -1331,8 +1331,9 @@ the Option B recommendation in sections 6 and 8.
   Project Owner. Parent roadmap text is not that acceptance.
 - Non-goals: reading the repository or producing a real brief.
 - Acceptance: the JSON document shape and validator failure type stay.
-- Design First gate: section 26. Status **PROPOSED**. Implementation is
-  not authorized.
+- Design First gate: section 26. Accepted 2026-11-29 13:31:01
+  Europe/Berlin. Implementation was authorized separately at 2026-11-29
+  13:46 Europe/Berlin after main verification of `c72168a`.
 
 ### P1K.12 Pack update planning
 
@@ -3213,12 +3214,42 @@ need a freehand canvas.
 
 ## 26. P1K.11 Feature Planning Extraction — Design First gate
 
-Status: **PROPOSED**. Parent design PR #627 remains the architectural
-roadmap. This section records behavior verified on `main` at
+Status: **accepted 2026-11-29 13:31:01 Europe/Berlin**, before PR #649
+merged. Parent design PR #627 remains the architectural roadmap. This
+section records behavior verified on `main` at
 `39ee6e847c3c0053710f9726519b1769b458bd80` (P1K.10 test-quality closure,
-PR #648) and the extraction contract for slice P1K.11 only. It does not
-accept itself. A pull request merge, green CI, or the parent roadmap does
-not accept the matrix in section 26.17.
+PR #648) and the extraction contract for slice P1K.11 only. The design
+text did not accept itself. A pull request merge, green CI, or the parent
+roadmap does not accept the matrix in section 26.17.
+
+The Project Owner accepted all eleven section 26.17 rows at 2026-11-29
+13:31:01 Europe/Berlin in
+[PR #649 comment 7255868443](https://github.com/vitala89/Intentloom/pull/649#issuecomment-7255868443),
+reviewing design HEAD `2efd8b8ef9c5bb5afde0d92ca800ceb07708bbff`. That
+comment authorizes the design merge and says implementation needs a
+separate authorization after successful main verification. PR #649 merged
+at 2026-11-29 13:31:23 Europe/Berlin
+(`c72168aacb806acca05270d4720d45d7586a1b4e`). The merge tree is identical
+to that design HEAD. GitHub reviews on PR #649 were empty. This record
+does not add or backdate a review.
+
+Main verification of `c72168a` succeeded. Documentation run
+[46262718191](https://github.com/vitala89/Intentloom/actions/runs/46262718191)
+succeeded at 2026-11-29 13:32 Europe/Berlin. CodeQL run
+[46262718240](https://github.com/vitala89/Intentloom/actions/runs/46262718240)
+succeeded at 2026-11-29 13:33 Europe/Berlin. Compatibility run
+[46262718209](https://github.com/vitala89/Intentloom/actions/runs/46262718209)
+succeeded at 2026-11-29 13:39 Europe/Berlin. All six jobs succeeded,
+including `windows-latest` Node 22 and Node 24. `pnpm test` succeeded on
+both Windows jobs.
+
+On 2026-11-29 13:46 Europe/Berlin the Project Owner separately authorized
+P1K.11 implementation according to the approved section 26.17. That
+statement is later than the design acceptance and the main verification.
+It is not inferred from the design comment or the merge, and it is not
+backdated. Stage A is commit
+`081e22776fe2e0b15876afb61f8c2119de383032`, recorded before the production
+move.
 
 P1K.9 and P1K.10 process deviations stay historical facts in sections 24
 and 25 and in `DUTY_WATCH.md`. This section does not repeat them and does
@@ -3787,6 +3818,19 @@ line or two inside that "about". The implementation remeasures. This
 design does not claim 679 as an observed size. Physical lines start at
 777; the same net is about 714 physical lines, also a forecast.
 
+Observed with `measureProductionSource` after the move: `index.ts` is
+675 effective lines and 710 physical lines. The leaf
+`feature-intent/plan-feature.ts` is 68 effective lines and 69 physical
+lines. `planFeature` remains 66 effective lines and 66 physical lines.
+That is 67 effective lines below the 742 baseline. The forecast of about
+679 counted about 3 lines of glue against a 66-line removal. The move
+also deletes the unused `ArtifactValidator` type import and replaces the
+value import plus separate export of `ArtifactValidationFailure` with one
+direct re-export, which accounts for the further reduction. The 66-line
+function exceeds the preferred 40-line budget and stays within the hard
+80-line limit. It is not split, and `quality-exceptions.json` is not
+edited.
+
 `applicationCycles` on `39ee6e8` returned the same components as section
 8.1:
 
@@ -3801,9 +3845,10 @@ topology after the move: the same sizes and the same members. The new
 edges are barrel re-export to the leaf, and leaf value import to
 `artifact-validation-failure.ts`. Neither edge loops back to `index.ts`.
 
-These structure tests currently lock the barrel at 742 effective and 777
-physical lines. The implementation pull request updates those locks to
-the remeasured size. It does not change their other assertions:
+These structure tests locked the barrel at 742 effective and 777 physical
+lines before this extraction. The implementation updates those locks to
+the measured 675 effective and 710 physical lines. It does not change
+their other assertions:
 
 - `tests/bounded-project-context-p1k6-structure.test.ts`
 - `tests/generated-file-transaction-p1i1-structure.test.ts`
@@ -3851,7 +3896,8 @@ Product discovery: **NOT APPLICABLE**. No new product capability.
 | Merge it into `feature-intent-plan.ts` or `feature-intent-w10.ts` | Rejected. That file prepares Feature Intent alternatives and a W11-blocked plan. The stub is a different contract. A star export through `foundation-flow.ts` would also mix the two public paths |
 | Add a planning service or port                                    | Rejected. The parent roadmap asks for a leaf without a new abstraction, and the function has no second implementation                                                                             |
 
-The selected row stays **PROPOSED** until section 26.17 is accepted.
+The selected row was **PROPOSED** until section 26.17 was accepted on
+2026-11-29 13:31:01 Europe/Berlin.
 
 **SWOT:** Strengths — one function, one leaf, existing CLI tests, and a
 direct re-export. Weaknesses — the function is a 66-line stub over the
@@ -3876,7 +3922,9 @@ owner authorizes that separate task.
   Mitigation — Stage B forbids `../index.js` and `@intentloom/application`
   from the leaf, and compares `applicationCycles` to section 8.1.
 - Risk — a design merge is treated as owner acceptance. Mitigation —
-  section 26.17 stays **PROPOSED** until a dated Project Owner statement.
+  section 26.17 stayed **PROPOSED** until the dated Project Owner
+  statement at 2026-11-29 13:31:01 Europe/Berlin. Implementation waited
+  for the separate 13:46 Europe/Berlin authorization.
 - Assumption — `if (!taskId)` and synchronous `validate` remain the
   contract. Empty, whitespace, and unusual identifiers stay as section
   26.2 records them.
@@ -3886,9 +3934,9 @@ owner authorizes that separate task.
 - Issue — generated `plans/${taskId}` strings are not a filesystem
   policy. Recorded in section 26.12. No fix in this slice.
 - Dependency — P1K.10 implementation is on `main` at `fecace86`. P1K.10
-  test-quality closure is on `main` at `39ee6e8`. Implementation of
-  P1K.11 waits for owner acceptance of this section and a separate
-  authorization.
+  test-quality closure is on `main` at `39ee6e8`. P1K.11 implementation
+  waited for owner acceptance of this section and a separate
+  authorization. Both are recorded above.
 - Dependency — `ArtifactValidationFailure` remains the class in
   `artifact-validation-failure.ts`. CLI `instanceof` checks use the
   barrel export of that same class.
@@ -4043,19 +4091,23 @@ published Git history.
 
 ### 26.17 Design First acceptance matrix
 
-All rows are **PROPOSED**. None is accepted. The parent roadmap, green
-CI, and a future merge of this Design PR do not check these rows.
+The parent roadmap, green CI, and the merge of the Design PR do not check
+these rows. The Project Owner accepted all eleven rows at 2026-11-29
+13:31:01 Europe/Berlin in PR #649 comment 7255868443, before that pull
+request merged at 13:31:23. A separate implementation authorization
+followed at 2026-11-29 13:46 Europe/Berlin, after main verification of
+`c72168a` succeeded. Neither statement is backdated.
 
 | #   | Proposed decision                                                                               | Status   |
 | --- | ----------------------------------------------------------------------------------------------- | -------- |
-| 1   | Section 26 records the current signature and behavior on `39ee6e8`                              | PROPOSED |
-| 2   | Every JSON field and default in section 26.2 stays                                              | PROPOSED |
-| 3   | Validator order, argument objects, compact `source`, and the absent-validator path stay         | PROPOSED |
-| 4   | `ArtifactValidationFailure` keeps its class identity, message, and result objects               | PROPOSED |
-| 5   | Exceptions thrown by `validate` propagate unchanged, including first-call short-circuit         | PROPOSED |
-| 6   | CLI `plan` and `update` behavior in section 26.7 stays, including `--json` and bare `update`    | PROPOSED |
-| 7   | The target module and the dependency direction in sections 26.4 and 26.8 are the approved shape | PROPOSED |
-| 8   | The stub stays separate from `feature-intent-plan.ts` and workspace preparation                 | PROPOSED |
-| 9   | Cyclic-component membership stays section 8.1, and the new leaf stays outside it                | PROPOSED |
-| 10  | Stage A characterization is committed before the production extraction                          | PROPOSED |
-| 11  | The implementation adds no unrelated runtime, schema, security, or product change               | PROPOSED |
+| 1   | Section 26 records the current signature and behavior on `39ee6e8`                              | accepted |
+| 2   | Every JSON field and default in section 26.2 stays                                              | accepted |
+| 3   | Validator order, argument objects, compact `source`, and the absent-validator path stay         | accepted |
+| 4   | `ArtifactValidationFailure` keeps its class identity, message, and result objects               | accepted |
+| 5   | Exceptions thrown by `validate` propagate unchanged, including first-call short-circuit         | accepted |
+| 6   | CLI `plan` and `update` behavior in section 26.7 stays, including `--json` and bare `update`    | accepted |
+| 7   | The target module and the dependency direction in sections 26.4 and 26.8 are the approved shape | accepted |
+| 8   | The stub stays separate from `feature-intent-plan.ts` and workspace preparation                 | accepted |
+| 9   | Cyclic-component membership stays section 8.1, and the new leaf stays outside it                | accepted |
+| 10  | Stage A characterization is committed before the production extraction                          | accepted |
+| 11  | The implementation adds no unrelated runtime, schema, security, or product change               | accepted |

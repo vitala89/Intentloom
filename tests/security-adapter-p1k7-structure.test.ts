@@ -314,8 +314,8 @@ describe("P1K.7 security adapter structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 742,
-      physicalLines: 777,
+      effectiveCodeLines: 675,
+      physicalLines: 710,
     });
 
     expect(metricsByFile[securityModules[0]]).toMatchObject({
