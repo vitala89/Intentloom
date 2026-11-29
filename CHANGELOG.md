@@ -7,6 +7,17 @@ All notable changes are documented here. This project follows Keep a Changelog p
 Changes listed here are merged after the current release-preparation scope and
 are not included in the current npm artifact until a later release.
 
+- Extract `planFeature` into
+  `packages/application/src/feature-intent/plan-feature.ts` and re-export
+  the same function from `@intentloom/application`. No public API or CLI
+  behavior change. The Project Owner accepted section 26.17 at 2026-11-29
+  13:31:01 Europe/Berlin, before design PR #649 merged at 13:31:23
+  (`c72168aacb806acca05270d4720d45d7586a1b4e`). Documentation, CodeQL, and
+  Compatibility on that SHA succeeded. Implementation was authorized
+  separately at 2026-11-29 13:46 Europe/Berlin. Stage A is
+  `081e22776fe2e0b15876afb61f8c2119de383032`. This entry does not claim a
+  merge.
+
 - Extract project-root validation and release timeline construction into
   `packages/application/src/project-lifecycle/project-root.ts` and re-export
   the same class, functions, and types from `@intentloom/application`. No

@@ -244,11 +244,89 @@ those paths. Documentation for `39ee6e8` is **NOT APPLICABLE**. The latest
 successful Documentation run on `main` remains
 [46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660)
 on `78ca237e360fcef5ac045d3ce0cf691159835890`. **P1K.11 Feature Planning
-Extraction — Design First** is proposed in section 26 of
-`docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`.
-Implementation is not authorized. Review corrections for the exact JSON
-example, the Stage A plan, and the sequence diagram are recorded below.
-Section 26.17 stays **PROPOSED**.
+Extraction** is in independent review. Design PR #649 merged at
+2026-11-29 13:31:23 Europe/Berlin
+(`c72168aacb806acca05270d4720d45d7586a1b4e`). The Project Owner accepted
+all eleven section 26.17 rows at 13:31:01 Europe/Berlin, before that
+merge. Main verification of `c72168a` succeeded. Implementation was
+authorized separately at 2026-11-29 13:46 Europe/Berlin. P1K.12 has not
+started. The dated implementation record is the next entry.
+
+### 2026-11-29, P1K.11 feature planning extraction
+
+- **Status:** **IN REVIEW.** Behavior-preserving move of `planFeature`.
+  Not merged. P1K.12 has not started.
+- **Triage:** 6/10 (blast radius 2, ambiguity 0, risk 1, verification 2,
+  unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning
+  effort: high. Context budget: larger. Delegation: none. Grilling
+  skipped: one reading of accepted section 26. Stop when the
+  implementation pull request is ready for independent review.
+- **Gates:** Design acceptance is PR #649 comment 7255868443 at 2026-11-29
+  13:31:01 Europe/Berlin, design HEAD
+  `2efd8b8ef9c5bb5afde0d92ca800ceb07708bbff`, whose tree matches merge
+  `c72168aacb806acca05270d4720d45d7586a1b4e`. That comment authorizes the
+  design merge only. Main checks: Documentation
+  [46262718191](https://github.com/vitala89/Intentloom/actions/runs/46262718191)
+  success at 13:32 Europe/Berlin; CodeQL
+  [46262718240](https://github.com/vitala89/Intentloom/actions/runs/46262718240)
+  success at 13:33 Europe/Berlin; Compatibility
+  [46262718209](https://github.com/vitala89/Intentloom/actions/runs/46262718209)
+  success at 13:39 Europe/Berlin, all six jobs, including
+  `windows-latest` Node 22 and Node 24. `pnpm test` succeeded on both
+  Windows jobs. No Windows Neutron failure was observed on this SHA.
+  Separate implementation authorization: 2026-11-29 13:46 Europe/Berlin,
+  "the Project Owner explicitly authorized P1K.11 implementation according
+  to the approved Section 26.17." It is later than both the acceptance and
+  the successful main verification. It is not backdated.
+- **Stage A, before the production move:** commit
+  `081e22776fe2e0b15876afb61f8c2119de383032`. File:
+  `tests/plan-feature-p1k11-characterization.test.ts`. Node v22.23.4,
+  pnpm 10.12.4. `pnpm exec vitest run` on that file: 1 file, 10 passed,
+  0 skipped. The barrel was unchanged in that commit.
+- **Production extraction:** commit
+  `4f6b1034d637a6faeb1850c314c60f670584f582`. `planFeature` moved intact to
+  `packages/application/src/feature-intent/plan-feature.ts`. The barrel
+  re-exports it directly. `ArtifactValidationFailure` stays a direct
+  re-export of the existing class. The unused `ArtifactValidator` import
+  left the barrel. No wrapper, port, directory barrel, or package export.
+  The stub stays separate from `feature-intent-plan.ts` and the W10/W11
+  flow. CLI consumers are unchanged, including `--json` double encoding
+  and bare `update` fallthrough.
+- **Measurements:** `measureProductionSource` reports `index.ts` at 675
+  effective / 710 physical (was 742 / 777). The leaf is 68 effective / 69
+  physical. `planFeature` remains 66 effective / 66 physical. That exceeds
+  the preferred 40-line function budget and stays within the hard 80-line
+  limit. The function was not split. `quality-exceptions.json` was not
+  edited. The forecast of about 679 counted different glue. The observed
+  reduction is 67 effective lines.
+- **Cycles:** `applicationCycles(false)` is `[3]` and
+  `applicationCycles(true)` is `[4, 27, 3]`, with the same members as
+  section 8.1. `feature-intent/plan-feature.ts` is outside both.
+- **Security:** The task identifier is still copied into path-shaped
+  strings. The function still does not write them. No new authorization
+  control. Accessibility, AI evaluation, and product discovery are
+  **NOT APPLICABLE**.
+- **SWOT / RACI / RAID:** Section 26.13. Responsible — this watch.
+  Accountable — Project Owner. Consulted — independent implementation
+  reviewer. Informed — the next watch. Design-stage estimates in section
+  26.13 stay estimates for that design task. This watch did not keep a
+  separate stopwatch and does not invent an observed duration.
+- **Validation this watch:** Node v22.23.4, pnpm 10.12.4. `pnpm verify`
+  exit 0: typecheck PASS; lint PASS with 307 existing warnings and none in
+  the new leaf; format check PASS; 402 test files, 3388 passed, 3 skipped
+  (Vitest 186.21s); build PASS; `git diff --check` PASS. `pnpm docs:build`
+  exit 0 in 4.82s (VitePress 1.6.4) with the existing Rolldown plugin
+  warnings. VitePress does not render Mermaid. No Neutron failure was
+  observed in this local run.
+- **Hooks:** `core.hooksPath` points at the Cursor agent hook directory,
+  which dispatches to `.git/hooks` sample files and Cursor commit hooks.
+  Repository `.githooks` were not the active path. `pnpm hooks:install`
+  was not run, because it would replace that dispatcher. Staged checks
+  and `scripts/validate-commit-message.mjs` were run directly. The commit
+  hook appended `Co-authored-by: Vitalii <vitala89@users.noreply.github.com>`.
+- **Next:** Independent implementation review. Do not merge from this
+  watch. After merge and reverified `main`, the next task is **P1K.12
+  Pack Update Planning — Design First**. Do not start it here.
 
 ### 2026-11-29, P1K.11 design review corrections
 

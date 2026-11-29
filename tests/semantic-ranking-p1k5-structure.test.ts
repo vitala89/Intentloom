@@ -285,8 +285,8 @@ describe("P1K.5 semantic ranking structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 742,
-      physicalLines: 777,
+      effectiveCodeLines: 675,
+      physicalLines: 710,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1388);
     expect(indexMetrics.physicalLines).toBeLessThan(1483);

@@ -1331,9 +1331,24 @@ Europe/Berlin). That merge is tests and handoff documents. CodeQL run
 `windows-latest` Node 22 and Node 24. Documentation did not run for that
 SHA because the Pages workflow path filters exclude those files. The latest
 successful Documentation run remains 46191287660 on `78ca237`. P1K.11
-Feature Planning Extraction has a **PROPOSED** System Design in section 26
-of `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`.
-Implementation is not authorized. P1K.12 through P1K.17 have not started. P1 remains
+Feature Planning design is merged at
+`c72168aacb806acca05270d4720d45d7586a1b4e` (PR #649, 2026-11-29 13:31
+Europe/Berlin). The Project Owner accepted all eleven section 26.17 rows
+at 2026-11-29 13:31:01 Europe/Berlin, before that merge. Documentation run
+46262718191, CodeQL run 46262718240, and Compatibility run 46262718209
+succeeded on that SHA, including `windows-latest` Node 22 and Node 24.
+Implementation was authorized separately at 2026-11-29 13:46 Europe/Berlin.
+Stage A is `081e22776fe2e0b15876afb61f8c2119de383032`. The production
+move is `4f6b1034d637a6faeb1850c314c60f670584f582`. The extraction moves
+`planFeature` into `packages/application/src/feature-intent/plan-feature.ts`
+and re-exports it. Measured `index.ts` is 675 effective and 710 physical
+lines; the leaf is 68 effective and 69 physical lines. `planFeature` remains
+66 effective and 66 physical lines, above the preferred 40-line budget and
+within the hard 80-line limit. Import-only SCC membership remains `[3]`;
+re-export SCC membership remains `[4, 27, 3]`. The leaf stays outside both.
+`quality-exceptions.json` is unchanged. The implementation pull request is
+open for independent review and is not merged. P1K.12 through P1K.17 have
+not started. P1 remains
 incomplete. Transparent authorship reconciliation is merged as PR #642 at
 `f076e043b4331faf1c2610f450e1e6bf7437885c`.
 The 27-file component still contains

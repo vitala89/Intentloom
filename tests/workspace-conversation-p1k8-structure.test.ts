@@ -292,8 +292,8 @@ describe("P1K.8 workspace conversation store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 742,
-      physicalLines: 777,
+      effectiveCodeLines: 675,
+      physicalLines: 710,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(965);
     expect(indexMetrics.physicalLines).toBeLessThan(1023);

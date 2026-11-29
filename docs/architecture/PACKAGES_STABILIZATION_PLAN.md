@@ -189,10 +189,16 @@ physical lines; `project-root.ts` is 64 effective and 69 physical lines.
 At 2026-11-28 15:14 Europe/Berlin the Project Owner authorized that
 implementation under section 25.17. The statement is later than the merge
 and is not backdated. P1K.10 test-quality closure is merged (PR #648,
-`39ee6e847c3c0053710f9726519b1769b458bd80`). P1K.11 Feature Planning
-Extraction is **PROPOSED** in section 26 of
-`docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`.
-Implementation is not authorized. P1K.12 through P1K.17 have not started.
+`39ee6e847c3c0053710f9726519b1769b458bd80`). P1K.11 design is merged
+(PR #649, `c72168aacb806acca05270d4720d45d7586a1b4e`). Section 26.17 was
+accepted at 2026-11-29 13:31:01 Europe/Berlin. Main verification of that
+SHA succeeded. Implementation was authorized separately at 2026-11-29
+13:46 Europe/Berlin. It extracts `planFeature` into
+`feature-intent/plan-feature.ts`. Measured `index.ts` is 675 effective
+and 710 physical lines; the leaf is 68 effective and 69 physical lines.
+SCC membership remains `[3]` import-only and `[4, 27, 3]` re-export
+inclusive. The implementation is in review and is not merged. P1K.12
+through P1K.17 have not started.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the

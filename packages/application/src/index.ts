@@ -6,7 +6,6 @@ import {
   type AdoptionPlan,
   type ValidationRequirement,
 } from "@intentloom/core/adoption";
-import type { ArtifactValidator } from "@intentloom/validator";
 import { synchronizeDeclaredProjectPaths } from "./generated-file-sync-declared.js";
 import { commitOwnedGeneratedFiles } from "./generated-file/generated-file-transaction.js";
 import { isDeclaredPathsOnlySyncMode } from "./generated-file/sync-mode.js";
@@ -26,7 +25,6 @@ import { nodeFileSystem, type FileSystem } from "./host-file-system.js";
 import type { AdoptionProposal } from "./project-adoption/generated-file-adoption-contracts.js";
 import { adoptGeneratedFiles } from "./project-adoption/generated-file-adoption.js";
 import { planProjectAdoption } from "./project-adoption/governance-adoption-plan.js";
-import { ArtifactValidationFailure } from "./artifact-validation-failure.js";
 import { doctorProject } from "./project-lifecycle/doctor-project.js";
 import { inspectProject } from "./project-lifecycle/project-inspection.js";
 import { initProject } from "./project-lifecycle/project-init.js";
@@ -251,7 +249,7 @@ export {
   validateTaskSummary,
 };
 export type { Change, ChangeKind, Plan } from "./project-change.js";
-export { ArtifactValidationFailure };
+export { ArtifactValidationFailure } from "./artifact-validation-failure.js";
 export { doctorExitCode } from "./project-lifecycle/project-lifecycle-contracts.js";
 export { diffProject, doctorProject, initProject, inspectProject };
 export type {
@@ -364,72 +362,7 @@ export async function adoptProject(
   return adoptGeneratedFiles(options, fs, transactionOptions, syncProject);
 }
 
-export async function planFeature(
-  taskId: string,
-  validator?: ArtifactValidator,
-): Promise<string> {
-  if (!taskId) throw new Error("task identifier is required");
-  const featureBrief = {
-    schemaVersion: "1",
-    id: taskId,
-    title: taskId,
-    status: "draft",
-    priority: "medium",
-    effort: "m",
-    risk: "medium",
-    impact: "To be assessed",
-    ownerMode: "unassigned",
-    problem: "To be defined",
-    userValue: "To be defined",
-    goal: "Create an approved bounded implementation brief",
-    scope: [],
-    outOfScope: [],
-    acceptanceCriteria: [
-      "Acceptance criteria must be completed before approval",
-    ],
-    architectureBoundaries: [],
-    reuseCandidates: [],
-    contextPack: `plans/${taskId}-context.json`,
-    allowedFiles: [],
-    forbiddenFiles: [],
-    edgeCases: [],
-    verification: ["Define proportionate verification before implementation"],
-    liveVerification: false,
-    technicalDebtDecision: "none",
-    stopCondition: "Stop before implementation until the brief is approved",
-  };
-  const contextPack = {
-    schemaVersion: "1",
-    taskId,
-    mustRead: [],
-    readIfNeeded: [],
-    excluded: [],
-    forbiddenToChange: [],
-    relevantSourceAreas: [],
-    contextMode: "minimal",
-    expansionReasons: [],
-    fileBudget: 20,
-  };
-  if (validator) {
-    const results = [
-      validator.validate({
-        artifactType: "feature-brief",
-        documentPath: `plans/${taskId}.json`,
-        format: "json",
-        source: JSON.stringify(featureBrief),
-      }),
-      validator.validate({
-        artifactType: "context-pack",
-        documentPath: `plans/${taskId}-context.json`,
-        format: "json",
-        source: JSON.stringify(contextPack),
-      }),
-    ];
-    const invalid = results.filter((result) => result.status === "invalid");
-    if (invalid.length > 0) throw new ArtifactValidationFailure(invalid);
-  }
-  return JSON.stringify({ featureBrief, contextPack }, null, 2);
-}
+export { planFeature } from "./feature-intent/plan-feature.js";
 
 export { planProjectAdoption };
 export type {
