@@ -2,20 +2,23 @@ flowchart TB
   command["CLI command.ts"]
   planCli["CLI plan-command.ts"]
   updateCli["CLI update-command.ts"]
-  barrel["application index.ts public re-export"]
+  barrel["application index.ts"]
   leaf["feature-intent/plan-feature.ts"]
   failure["artifact-validation-failure.ts"]
-  validator["@intentloom/validator ArtifactValidator type only"]
+  validator["@intentloom/validator ArtifactValidator"]
+  inception["inception-flow.ts"]
   foundation["foundation-flow.ts"]
   w10["feature-intent-w10.ts"]
   intentPlan["feature-intent-plan.ts"]
 
-  command --> planCli
-  command --> updateCli
-  planCli --> barrel
-  updateCli --> barrel
-  barrel --> leaf
-  leaf --> failure
-  leaf -.-> validator
-  foundation --> w10
-  w10 --> intentPlan
+  command -->|"source import and runtime dispatch"| planCli
+  command -->|"source import and runtime dispatch"| updateCli
+  planCli -->|"source import and runtime call"| barrel
+  updateCli -->|"source import and runtime call"| barrel
+  barrel -->|"direct re-export, no wrapper call"| leaf
+  leaf -->|"source import"| failure
+  leaf -.->|"type-only import"| validator
+  barrel -->|"export star"| inception
+  inception -->|"export star"| foundation
+  foundation -->|"export star"| w10
+  w10 -->|"export star"| intentPlan

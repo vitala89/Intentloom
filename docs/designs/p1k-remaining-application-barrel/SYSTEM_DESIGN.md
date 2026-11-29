@@ -3346,9 +3346,16 @@ arrays stay empty. The two singleton string arrays stay those exact
 sentences. No repository inspection, model call, file read, or file write
 occurs inside the function. The `plans/...` strings are document metadata.
 
-Pretty JSON for `task-1`, the value resolved by `planFeature("task-1")`:
+Exact serialized string for `planFeature("task-1")`. The fence is `text`,
+the same convention `docs/designs/p1i3-existing-project-adoption/SYSTEM_DESIGN.md`
+uses for an exact body. A `json` fence is reformatted by Prettier: the
+singleton `verification` array collapses onto one line, and that form is
+1198 characters. `JSON.stringify(value, null, 2)` is 1210 characters and
+has no trailing newline. The text below is that 1210-character string.
+Stage A compares it with strict string equality to an expected value built
+independently of the returned string.
 
-```json
+```text
 {
   "featureBrief": {
     "schemaVersion": "1",
@@ -3374,7 +3381,9 @@ Pretty JSON for `task-1`, the value resolved by `planFeature("task-1")`:
     "allowedFiles": [],
     "forbiddenFiles": [],
     "edgeCases": [],
-    "verification": ["Define proportionate verification before implementation"],
+    "verification": [
+      "Define proportionate verification before implementation"
+    ],
     "liveVerification": false,
     "technicalDebtDecision": "none",
     "stopCondition": "Stop before implementation until the brief is approved"
@@ -3625,30 +3634,43 @@ flowchart TB
   command["CLI command.ts"]
   planCli["CLI plan-command.ts"]
   updateCli["CLI update-command.ts"]
-  barrel["application index.ts public re-export"]
+  barrel["application index.ts"]
   leaf["feature-intent/plan-feature.ts"]
   failure["artifact-validation-failure.ts"]
-  validator["@intentloom/validator ArtifactValidator type only"]
+  validator["@intentloom/validator ArtifactValidator"]
+  inception["inception-flow.ts"]
   foundation["foundation-flow.ts"]
   w10["feature-intent-w10.ts"]
   intentPlan["feature-intent-plan.ts"]
 
-  command --> planCli
-  command --> updateCli
-  planCli --> barrel
-  updateCli --> barrel
-  barrel --> leaf
-  leaf --> failure
-  leaf -.-> validator
-  foundation --> w10
-  w10 --> intentPlan
+  command -->|"source import and runtime dispatch"| planCli
+  command -->|"source import and runtime dispatch"| updateCli
+  planCli -->|"source import and runtime call"| barrel
+  updateCli -->|"source import and runtime call"| barrel
+  barrel -->|"direct re-export, no wrapper call"| leaf
+  leaf -->|"source import"| failure
+  leaf -.->|"type-only import"| validator
+  barrel -->|"export star"| inception
+  inception -->|"export star"| foundation
+  foundation -->|"export star"| w10
+  w10 -->|"export star"| intentPlan
 ```
 
 Source: `feature-planning-dependencies.mmd`.
 
-Solid arrows are value imports or direct calls. The dotted arrow is the
-type-only validator import. `foundation-flow.ts` and `feature-intent-plan.ts`
-stay on their own path. The new leaf does not connect to them.
+This is a scoped module view. It shows the `planFeature` consumers and the
+existing public Feature Intent re-export chain. It is not every export from
+`inception-flow.ts` or `foundation-flow.ts`.
+
+Edge labels name the relationship. `command.ts` source-imports
+`plan-command.ts` and `update-command.ts` and calls them at runtime. Those
+commands source-import `planFeature` from the barrel and call it at runtime.
+The barrel line into `plan-feature.ts` is a direct re-export, not a wrapper
+call. The leaf source-imports `ArtifactValidationFailure`. The dotted edge is
+a type-only import. The `export star` edges are the current public path:
+`index.ts` to `inception-flow.ts` to `foundation-flow.ts` to
+`feature-intent-w10.ts` to `feature-intent-plan.ts`. `planFeature` is not on
+that path, and this slice does not add it there.
 
 ### 26.9 Sequence
 
@@ -3657,29 +3679,35 @@ sequenceDiagram
   participant Caller
   participant Plan as planFeature
   participant Validator as ArtifactValidator
-  participant Failure as ArtifactValidationFailure
 
-  Caller->>Plan: taskId and optional validator
+  Caller->>Plan: planFeature taskId and optional validator
   alt taskId is falsy
-    Plan-->>Caller: throw Error task identifier is required
+    Plan-->>Caller: rejected Promise, Error task identifier is required
   else taskId is nonempty
     Plan->>Plan: create featureBrief and contextPack
     alt validator is absent
-      Plan-->>Caller: pretty JSON string
+      Plan-->>Caller: resolved Promise, formatted JSON string
     else validator is present
       Plan->>Validator: validate feature-brief compact JSON
       alt feature-brief validate throws
-        Validator-->>Caller: same exception, context-pack not called
+        Validator-->>Plan: throw original exception
+        Note over Plan: context-pack validate is not called
+        Plan-->>Caller: rejected Promise, same exception
       else feature-brief result returned
+        Validator-->>Plan: feature-brief result
         Plan->>Validator: validate context-pack compact JSON
         alt context-pack validate throws
-          Validator-->>Caller: same exception, no failure class
-        else both results collected
-          alt any status is invalid
-            Plan->>Failure: invalid results in call order
-            Failure-->>Caller: throw ArtifactValidationFailure
+          Validator-->>Plan: throw original exception
+          Note over Plan: no ArtifactValidationFailure
+          Plan-->>Caller: rejected Promise, same exception
+        else context-pack result returned
+          Validator-->>Plan: context-pack result
+          Plan->>Plan: collect both results, then keep status invalid
+          alt any collected status is invalid
+            Plan->>Plan: construct ArtifactValidationFailure
+            Plan-->>Caller: rejected Promise with that error
           else no invalid status
-            Plan-->>Caller: pretty JSON string
+            Plan-->>Caller: resolved Promise, formatted JSON string
           end
         end
       end
@@ -3689,11 +3717,22 @@ sequenceDiagram
 
 Source: `feature-planning-validation-sequence.mmd`.
 
-Mermaid is enough for this dependency graph and this sequence. Excalidraw
-and draw.io are not required: the diagrams are small labeled graphs of
-existing modules and one call order, and a freehand canvas would not add
-a reviewable fact. Each fence in this section is the same text as its
-`.mmd` source.
+`validate` returns its result to `planFeature`, or throws to `planFeature`.
+`planFeature` rejects its `Promise` with that same exception. A throw from
+the feature-brief call does not call context-pack validation. A throw from
+the context-pack call happens after the feature-brief call has returned.
+That path does not construct `ArtifactValidationFailure`. When both calls
+return, `planFeature` collects both results and then filters
+`status === "invalid"`. It constructs `ArtifactValidationFailure` with the
+invalid results and rejects with that error. The error class does not throw
+on its own. A successful call resolves with the formatted JSON string.
+
+Mermaid is enough for this scoped dependency view and this sequence.
+Excalidraw and draw.io are not required: the diagrams are labeled graphs of
+existing modules and one call order, and a freehand canvas would not add a
+reviewable fact. Each fence in this section is the same text as its `.mmd`
+source. This repository's documentation build does not render Mermaid, so
+source equality is not a rendering check.
 
 ### 26.10 Error and failure matrix
 
@@ -3910,27 +3949,39 @@ Cover:
 
 - The public signature remains callable as `(taskId, validator?)` and
   the resolved success value is a string.
-- The full feature-brief and context-pack key sets, key order, and every
-  default in section 26.2.
+- Build the expected feature brief and context pack in the test, apart
+  from the returned string. Assert every default in section 26.2, key
+  order, and the exact serialized string, including indentation and the
+  absence of a trailing newline. For `task-1`, that string is the
+  1210-character `text` block in section 26.2. Do not parse the output
+  and compare it with itself.
 - Identifier interpolation, including whitespace, `"0"`, a slash, `..`,
   quotes, and surrounding spaces.
-- Exact pretty JSON for a fixed identifier, including the absence of a
-  trailing newline.
 - `""` rejects with `Error("task identifier is required")` and the
   validator double is not called.
-- No validator: the double is not required and the JSON still returns.
+- Call `planFeature` with no validator and no project filesystem. The
+  JSON still returns. That assertion is about `planFeature` itself. A
+  caller-supplied validator may perform its own I/O; the test double
+  used here must not, and the no-validator call must not touch a project
+  directory. Returned paths exist only as strings in the JSON.
 - Successful validation: exactly two `validate` calls, feature-brief
-  then context-pack, argument objects equal to the expected four-field
-  objects, and `source` equal to the compact `JSON.stringify` of each
-  artifact.
-- First invalid, second invalid, and both invalid: `ArtifactValidationFailure`,
-  the barrel class identity, message `project artifact validation failed`,
-  and `results` holding the original objects in order.
-- A thrown validator error rejects as that same object.
-- A throw from the first call does not perform the second call.
-- Calling `planFeature` does not require a project directory. The
-  returned paths exist only as strings in the JSON and in the
-  `documentPath` arguments.
+  then context-pack. Each captured argument is strictly equal to an
+  expected object that owns only `artifactType`, `documentPath`,
+  `format`, and `source`. `skillPolicy` and `semanticContext` are absent.
+  `source` equals the compact `JSON.stringify` of that artifact.
+- First invalid, second invalid, and both invalid: exactly two calls in
+  each case. Use a distinct result object for each call. Assert
+  `ArtifactValidationFailure`, the barrel class identity, message
+  `project artifact validation failed`, and `results` holding those
+  original objects in order (`results[0] === first`, and
+  `results[1] === second` when both are invalid).
+- A `"valid"` result with a nonempty `warnings` array does not reject.
+- Use two distinct thrown errors. The rejection is that same object
+  (`rejects.toBe`). A throw from the first call performs no second call.
+  A throw from the second call performs exactly two calls. When the
+  first result is invalid and the second call throws, the rejection is
+  the original second-call exception and is not an
+  `ArtifactValidationFailure`.
 
 #### Stage B — architecture after extraction
 

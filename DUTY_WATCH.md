@@ -246,7 +246,40 @@ successful Documentation run on `main` remains
 on `78ca237e360fcef5ac045d3ce0cf691159835890`. **P1K.11 Feature Planning
 Extraction — Design First** is proposed in section 26 of
 `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`.
-Implementation is not authorized.
+Implementation is not authorized. Review corrections for the exact JSON
+example, the Stage A plan, and the sequence diagram are recorded below.
+Section 26.17 stays **PROPOSED**.
+
+### 2026-11-29, P1K.11 design review corrections
+
+- **Status:** **PROPOSED.** Documentation only on PR #649. Section 26.17
+  is not accepted. Implementation is not authorized.
+- **Triage:** 3/10 (blast radius 0, ambiguity 0, risk 0, verification 2,
+  unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  medium. Context budget: moderate. The routing table uses moderate for a
+  score of 3; the correction prompt said small. Delegation: none. Grilling
+  skipped: one reading of the review findings. Stop when the corrected
+  Design PR is ready for final independent review.
+- **Corrections:** the `task-1` example is the exact 1210-character
+  `JSON.stringify` string in a `text` fence. Stage A now requires strict
+  argument equality, distinct result and error identities, a valid result
+  with warnings, and the second-call throw path. The sequence diagram
+  returns validator results and throws to `planFeature`, which rejects the
+  `Promise`. The dependency diagram is a scoped view and includes the
+  `index.ts` → `inception-flow.ts` → `foundation-flow.ts` →
+  `feature-intent-w10.ts` re-export chain.
+- **Unchanged:** target module, public signature, direct re-export,
+  `ArtifactValidationFailure` identity, CLI compatibility, Feature Intent
+  separation, and cycle expectations. Historical P1K.9 and P1K.10 records
+  stay as written.
+- **Validation this correction:** Node v22.23.4, pnpm 10.12.4. `git diff --check`
+  PASS. `pnpm docs:build` exit 0 in 5.46s with the existing Rolldown warnings.
+  VitePress does not render Mermaid. `pnpm verify` exit 0: typecheck PASS;
+  lint PASS with existing warnings; format check PASS; 400 test files, 3374
+  passed, 3 skipped (Vitest 187.84s); build PASS. The exact `task-1` fence is
+  1210 characters and matches `JSON.stringify` with indent 2. Mermaid fences
+  match their `.mmd` sources. No production files and no new tests.
+- **Next:** Final independent design review. Do not implement.
 
 ### 2026-11-29, P1K.11 feature planning extraction — Design First
 
