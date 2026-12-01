@@ -472,6 +472,27 @@ This direction is documented in [Engineering Process Intelligence](docs/concepts
 
 Exit criteria: repeated, privacy-safe timelines produce deterministic workflow-variant and bottleneck reports without treating correlation as causation.
 
+## Planned strategic direction — AI-driven development lifecycle and collaboration
+
+Intentloom should evolve into a provider-neutral, local-first AI-driven
+software engineering framework for developers and agents working together
+across requirements, planning, design, implementation, testing, review,
+deployment, and continuous improvement.
+
+Reuse the Engineering Workspace W0–W12, Feature Intent, Neutron, approved
+transactions, engineering quality, conformance, evidence, and memory.
+Extend the existing [Enterprise Team Workflow and Notifications Plan](docs/roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#collaborative-delivery-extension)
+with a shared work graph, mixed human/agent assignment, isolated parallel
+execution, verified handoffs, requirements-to-test traceability, and
+provider-authoritative release/deployment evidence.
+
+Status: proposed roadmap extension; not an implementation milestone.
+The existing package-stabilization, release, and security gates retain
+their order. The first team pilot remains read-only. Each later execution,
+shared-state, or provider-write increment requires separate Design First
+approval and security review. No automatic merge, release, or deployment
+authority is implied.
+
 ## Other later candidates
 
 - More profiles and tool adapters.

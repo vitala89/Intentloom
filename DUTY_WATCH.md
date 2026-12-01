@@ -7308,6 +7308,20 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-01, AI-driven development lifecycle and collaboration roadmap
+
+- **Status:** proposed documentation only; independent review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/ai-driven-development-collaboration-roadmap`
+- **Objective:** Reconcile the existing product lifecycle, Neutron runtime and enterprise coordination roadmap with full-lifecycle human/agent teamwork.
+- **Baseline:** inspected main `23f5176f31586518cb4d0825bdb7b3dbae682729`, canonical architecture, roadmap, work/approval graph, enterprise plan, workspace capability matrix and package/test paths.
+- **Completed:** Proposed C1–C6 extensions in existing canonical documents, including traceability, assignments, handoffs, isolated parallel work, CI/deployment evidence, optional shared coordination and separately approved delivery actions.
+- **Not completed:** detailed system designs, ADRs, implementation, runtime validation, local formatting and hooks; no new functionality claimed.
+- **Triage:** 7/10 (blast radius 2, ambiguity 1, risk 1, verification 1, unknowns 2); frontier/high recommended, no delegation available. Stop at documentation review; no model switching.
+- **Decisions and assumptions:** keep active stabilization and release sequencing unchanged; first pilot read-only; no autonomous merge/deployment or shared-service implementation authorization.
+- **Validation:** inspected source files and preserved existing Duty Watch content; repository checks must be verified by the reviewer/CI.
+- **Next first action:** independently review this documentation PR and CI; continue existing stabilization plan. Obtain phase-specific Design First approval before any C1–C6 implementation.
+
 ### 2026-08-21, Desktop packaged sidecar build
 
 - **Status:** complete on branch; PR pending

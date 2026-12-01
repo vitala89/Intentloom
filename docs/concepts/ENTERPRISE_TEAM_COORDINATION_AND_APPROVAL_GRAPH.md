@@ -348,6 +348,47 @@ system must not notify every senior person for every change.
 12. The completed graph becomes auditable workflow evidence.
 ```
 
+## Mixed human and agent delivery
+
+Extend the existing work and approval graph to cover the software
+development lifecycle, not only pull-request routing. Link versioned
+requirements, acceptance criteria, design decisions, task dependencies,
+implementation artifacts, tests, reviews, releases, deployment observations,
+and post-deployment verification. Preserve distinct source authority and
+provenance for each artifact.
+
+A human, team, service account, or registered agent execution identity may be
+assigned an eligible task under explicit policy. An agent identity is a
+candidate execution subject, not a human reviewer or a grant of permissions.
+Record assignee, accountable human or team, capability grant, dependency state,
+base revision, input and output digests, evidence, and handoff status.
+Assignments and leases must be revocable; an expired or stale lease cannot
+authorize writes. Separate proposed, accepted, running, blocked, completed,
+verified, rejected and canceled states in the detailed design.
+
+Independent tasks may be scheduled in parallel using the existing Neutron
+scheduler for agents and a provider-backed assignment view for developers.
+Candidate isolation is a dedicated branch/worktree or sandbox per task,
+with explicit base revision, declared write scope, overlap detection, and
+reviewed integration. Never silently overwrite another participant's changes.
+Reconcile stale evidence and conflicting edits explicitly. The source Git
+provider retains authority over branch protection, review, and merge.
+
+Shared coordination must not synchronize private agent memory, prompts,
+credentials, or unreviewed local files by default. Share minimal, approved
+artifacts and provenance through an optional sync boundary; offline local
+operation remains supported. Detailed identity, event ordering, retention,
+concurrency and failure semantics require separate system design.
+
+Deployment is distinct from deploying the Intentloom coordination service.
+A target project's CI/CD evidence should link commit, build/test result,
+artifact digest, environment, approval, deployment result, health check, and
+rollback evidence. Initially ingest read-only exports or scoped read-only
+provider records. A later prepared deployment request would require a
+separate ADR, threat model, explicit approval, revalidation, least-privilege
+provider connection, idempotency and recovery. No agent can self-approve,
+merge, or deploy by virtue of completing a task.
+
 ## Notification system
 
 ### Notification classes

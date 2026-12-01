@@ -325,6 +325,41 @@ Model output, prompts, tool recommendations, external MCP data, and evaluator sc
 
 Any later custom Neutron model training requires benchmark evidence, licensed and provenance-complete data, explicit user opt-in for private contributions, derivative-model attribution, and separate safety and release review. Model training is not a prerequisite for the desktop agent workspace.
 
+## Future collaborative delivery boundary
+
+This is a proposed architecture direction, not a description of a shipped
+team runtime. The [enterprise coordination concept](../concepts/ENTERPRISE_TEAM_COORDINATION_AND_APPROVAL_GRAPH.md#mixed-human-and-agent-delivery)
+owns the work/approval graph; the [delivery extension](../roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#collaborative-delivery-extension)
+owns its staged roadmap. Engineering Workspace continues to own feature
+intent, design, and project planning. Neutron continues to own agent task
+execution, not organizational identity or approval authority.
+
+```mermaid
+flowchart TD
+    U[Developers and product owners] --> C[CLI / TUI / Desktop]
+    C --> A[Application use cases]
+    A --> W[Engineering Workspace]
+    A --> G[Proposed work and approval graph]
+    G --> R[Proposed responsibility and coordination]
+    G --> N[Neutron task graph and scheduler]
+    W --> G
+    N --> Q[Existing quality and evidence]
+    Q --> G
+    G --> H[Host approval and revalidation]
+    H --> T[Existing transaction boundary]
+    G --> E[Proposed CI and deployment evidence adapters]
+    E --> G
+```
+
+All clients consume versioned protocol results. Local state is the default;
+shared coordination is a separate opt-in boundary requiring identity,
+authorization, tenant isolation, conflict handling and retention design.
+Git hosts and CI/CD systems remain authoritative for their own actions and
+status. Agents receive scoped grants, never user credentials or implicit
+approval rights. An independently approved adapter would be needed for any
+external write. No network service, new package, persistence schema, or
+runtime mutation is authorized by this direction.
+
 ## Data flow and ownership
 
 1. A profile names canonical artifacts and parameters.
