@@ -17,7 +17,7 @@ flowchart TB
   barrel -->|"direct re-export, no wrapper call"| leaf
   leaf -->|"source import and runtime call"| delegate
   leaf -->|"source import"| hostFs
-  leaf -.->|"type-only PlanPackUpdateOptions and AdoptionPlan"| coreAdoption
+  leaf -.->|"type-only ValidationRequirement, AcceptedException, and AdoptionPlan"| coreAdoption
   delegate -->|"planGovernanceAdoption runtime call"| coreAdoption
   delegate -->|"source import"| hostFs
   delegate -->|"source import"| projectPath

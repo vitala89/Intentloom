@@ -4210,16 +4210,17 @@ for an absolute path) and awaits `fs.isSymbolicLink(root)` with message
 
 **Distinct cases:**
 
-| Case                                       | First check           | Second check          | What the caller observes                                               |
-| ------------------------------------------ | --------------------- | --------------------- | ---------------------------------------------------------------------- |
-| Non-symlink root                           | passes                | passes                | delegation and the artifact scan                                       |
-| Symlink root                               | new wrapper `Error`   | not reached           | pack-update message; `planProjectAdoption` not called                  |
-| Race: symlink only visible to second check | passes                | new delegate `Error`  | adoption-planning message; one delegation                              |
-| Wrapper `isSymbolicLink` throws            | same exception object | not reached           | propagated filesystem exception; no delegation                         |
-| Delegate `isSymbolicLink` throws           | passed                | same exception object | propagated filesystem exception                                        |
-| `fs.list` throws                           | passed                | passed                | same exception object; no per-artifact reads                           |
-| `fs.read` throws for one path              | passed                | passed                | that artifact omitted; scan continues; other artifacts still collected |
-| Secret-like path                           | passed                | passed                | omitted without `fs.read`                                              |
+| Case                                       | First check           | Second check          | What the caller observes                                                     |
+| ------------------------------------------ | --------------------- | --------------------- | ---------------------------------------------------------------------------- |
+| Non-symlink root                           | passes                | passes                | delegation and the artifact scan                                             |
+| Symlink root                               | new wrapper `Error`   | not reached           | pack-update message; `planProjectAdoption` not called                        |
+| Race: symlink only visible to second check | passes                | new delegate `Error`  | adoption-planning message; one delegation                                    |
+| Wrapper `isSymbolicLink` throws            | same exception object | not reached           | propagated filesystem exception; no delegation                               |
+| Delegate `isSymbolicLink` throws           | passed                | same exception object | propagated filesystem exception                                              |
+| `fs.list` throws                           | passed                | passed                | same exception object; the artifact loop does not start                      |
+| `fs.read` throws for one path              | passed                | passed                | `readGovernanceArtifact` returns null; that artifact omitted; scan continues |
+| `inside` throws in that same try           | passed                | passed                | same swallowed failure; `fs.read` is not called; scan continues              |
+| Secret-like path                           | passed                | passed                | `readGovernanceArtifact` returns null without `fs.read`                      |
 
 A wrapper symlink rejection and a delegate symlink rejection are different
 `new Error` values with different messages. A thrown `isSymbolicLink`,
@@ -4231,14 +4232,19 @@ message. The caller receives that same exception object.
 `planProjectAdoption` and `planPackUpdate`. The artifact loop does not start.
 
 `projectRelativePaths` then filters the entries. For each path,
-`readGovernanceArtifact` returns null for `secretLikePath` without calling
-`fs.read`. Otherwise it evaluates `fs.read(inside(root, path))` inside one
-`try`. Any throw from that `try`, including an `fs.read` rejection, returns
+`governanceArtifacts` calls `readGovernanceArtifact`. That function returns
+null for `secretLikePath` without calling `fs.read`. Otherwise it evaluates
+`fs.read(inside(root, path))` inside one `try`. Any throw from that `try`,
+including an `fs.read` rejection or an `inside` path-traversal throw, returns
 null. `governanceArtifacts` omits that artifact and continues with the next
 path. A swallowed artifact-read failure is not a propagated exception. A later
-readable artifact is still collected. `inside` throws for path traversal are
-in that same `try`, so they are omitted the same way; they are not `fs.list`
-failures.
+readable artifact is still collected, and `planGovernanceAdoption` still runs
+with the artifacts that were kept.
+
+`checksum`, `ownershipClassForPath`, and `roleCandidatesForPath` run after
+that `try`. A throw from one of them is not caught and is not a swallowed
+artifact-read failure. It propagates unchanged through `planProjectAdoption`
+and `planPackUpdate`.
 
 Do not replace either check with `assertCanonicalProjectRoot` or daemon root
 validation. Do not consolidate the two checks.
@@ -4361,7 +4367,7 @@ flowchart TB
   barrel -->|"direct re-export, no wrapper call"| leaf
   leaf -->|"source import and runtime call"| delegate
   leaf -->|"source import"| hostFs
-  leaf -.->|"type-only PlanPackUpdateOptions and AdoptionPlan"| coreAdoption
+  leaf -.->|"type-only ValidationRequirement, AcceptedException, and AdoptionPlan"| coreAdoption
   delegate -->|"planGovernanceAdoption runtime call"| coreAdoption
   delegate -->|"source import"| hostFs
   delegate -->|"source import"| projectPath
@@ -4373,9 +4379,11 @@ Source: `pack-update-planning-dependencies.mmd`.
 
 Solid edges are source imports and runtime calls. Dotted edges are type-only.
 The barrel re-exports the leaf without a forwarding wrapper function.
-`PlanPackUpdateOptions` uses `ValidationRequirement` and `AcceptedException`,
-and the function returns `AdoptionPlan`, all imported directly from
-`@intentloom/core/adoption`. The leaf has no edge to
+`PlanPackUpdateOptions` is declared in the leaf. It uses
+`ValidationRequirement` and `AcceptedException`, and the function returns
+`AdoptionPlan`. Those three names are the leaf's only
+`@intentloom/core/adoption` imports, and the dotted edge names them. The leaf
+does not import `PlanPackUpdateOptions` from core. The leaf has no edge to
 `governance-adoption-contracts.ts`. The delegate keeps its existing type-only
 dependency on `PlanProjectAdoptionOptions` from that contracts module, and its
 runtime call to `planGovernanceAdoption`.
@@ -4395,6 +4403,7 @@ sequenceDiagram
   participant Pack as planPackUpdate
   participant Fs as FileSystem
   participant Delegate as planProjectAdoption
+  participant Scan as readGovernanceArtifact
   participant Core as planGovernanceAdoption
 
   Caller->>Pack: planPackUpdate options and optional fs
@@ -4402,40 +4411,52 @@ sequenceDiagram
   Pack->>Fs: isSymbolicLink resolved root
   alt isSymbolicLink throws
     Fs-->>Pack: original exception
-    Pack-->>Caller: same exception object and no delegation
+    Pack-->>Caller: propagated filesystem exception and no delegation
   else root is a symbolic link
-    Pack-->>Caller: new Error pack update planning requires a non-symbolic explicit project root
+    Pack-->>Caller: wrapper symlink error
   else root is not a symlink
-    Pack->>Delegate: planProjectAdoption resolved root optional validations and exceptions and the same fs
+    Pack->>Delegate: same fs, resolved root, optional keys omitted when undefined
     Delegate->>Delegate: resolve options.root lexically
     Delegate->>Fs: isSymbolicLink resolved root
     alt isSymbolicLink throws
       Fs-->>Delegate: original exception
       Delegate-->>Pack: same exception object
-      Pack-->>Caller: same exception object
+      Pack-->>Caller: propagated filesystem exception
     else root is a symbolic link
-      Delegate-->>Pack: new Error adoption planning requires a non-symbolic explicit project root
+      Delegate-->>Pack: delegate symlink error
       Pack-->>Caller: same Error object
     else root is not a symlink
-      Delegate->>Fs: list root
+      Delegate->>Fs: governanceArtifacts awaits list root with no catch
       alt fs.list throws
         Fs-->>Delegate: original exception unchanged
         Delegate-->>Pack: same exception object
-        Pack-->>Caller: same exception object
+        Pack-->>Caller: propagated filesystem exception and the artifact loop does not start
       else entries returned
         loop each project-relative path
+          Delegate->>Scan: readGovernanceArtifact root path and the same fs
           alt secret-like path
-            Delegate->>Delegate: omit artifact without fs.read
+            Scan-->>Delegate: null and fs.read is not called
           else ordinary path
-            Delegate->>Fs: read inside root and path
-            alt fs.read throws
-              Delegate->>Delegate: catch omit this artifact and continue
-            else content returned
-              Delegate->>Delegate: keep artifact checksum ownership and role candidates
+            alt inside throws before read
+              Scan-->>Delegate: null from that try and fs.read is not called
+            else inside returns a path
+              Scan->>Fs: read the absolute path
+              alt fs.read throws
+                Fs-->>Scan: original rejection
+                Scan-->>Delegate: null caught by readGovernanceArtifact
+              else content returned
+                alt checksum, ownership, or role candidates throw
+                  Scan-->>Delegate: uncaught exception from after the try
+                  Delegate-->>Pack: same exception object
+                  Pack-->>Caller: propagated exception, not a swallowed read failure
+                else those calls return
+                  Scan-->>Delegate: artifact with checksum, ownership, and role candidates
+                end
+              end
             end
           end
         end
-        Delegate->>Core: planGovernanceAdoption defaults projectId packId packVersion 1.0.0
+        Delegate->>Core: planGovernanceAdoption with surviving artifacts and defaults
         Core-->>Delegate: AdoptionPlan basePlan
         Delegate-->>Pack: basePlan same object
         Pack->>Pack: targetVersion is options.targetPackVersion when present else 1.1.0
@@ -4457,24 +4478,42 @@ draw.io add no reviewable fact for this bounded move. Each fence matches its
 `.mmd` source. The documentation build does not render Mermaid; equality is
 not a rendering check unless someone runs an external renderer.
 
+The sequence uses the same four failure classes as section 27.10. A wrapper
+symlink error and a delegate symlink error are separate `new Error` values,
+and each one stops before the artifact scan. An `isSymbolicLink` throw and an
+`fs.list` throw are propagated filesystem exceptions: `governanceArtifacts`
+does not catch `fs.list`, and the original object reaches the caller. The
+artifact loop does not start after a list failure. `readGovernanceArtifact`
+returns null for a secret-like path, for an `inside` throw, and for an
+`fs.read` rejection. Those returns have no arrow to `planPackUpdate` or the
+caller. The loop continues, and `planGovernanceAdoption` receives only the
+artifacts that were kept. Checksum, ownership, and role candidates run only
+after a successful read. A throw from those calls is a separate alt: the
+original exception reaches the caller and is not the swallowed read failure.
+
 ### 27.10 Error and failure matrix
 
-| Case                                | Class                           | Result                                                                            |
-| ----------------------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
-| Symlink root at wrapper             | wrapper symlink error           | new wrapper `Error`; `planProjectAdoption` not called                             |
-| Symlink root at delegate only       | delegate symlink error          | new delegate `Error`; that same `Error` object reaches the caller                 |
-| Wrapper `isSymbolicLink` throws     | propagated filesystem exception | same exception object; no delegation                                              |
-| Delegate `isSymbolicLink` throws    | propagated filesystem exception | same exception object through the wrapper                                         |
-| `fs.list` throws                    | propagated filesystem exception | same exception object; artifact loop does not start                               |
-| `fs.read` throws for one path       | swallowed artifact-read failure | `readGovernanceArtifact` catches it; that artifact is omitted; scanning continues |
-| Secret-like path                    | omitted before read             | no `fs.read`; scanning continues                                                  |
-| Equal target and base `packVersion` | success                         | original `basePlan` reference                                                     |
-| Different versions                  | success                         | new plan object; new `operations` array; same operation object references         |
+| Case                                | Class                           | Result                                                                                                                         |
+| ----------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Symlink root at wrapper             | wrapper symlink error           | new wrapper `Error`; `planProjectAdoption` not called                                                                          |
+| Symlink root at delegate only       | delegate symlink error          | new delegate `Error`; that same `Error` object reaches the caller                                                              |
+| Wrapper `isSymbolicLink` throws     | propagated filesystem exception | same exception object; no delegation                                                                                           |
+| Delegate `isSymbolicLink` throws    | propagated filesystem exception | same exception object through the wrapper                                                                                      |
+| `fs.list` throws                    | propagated filesystem exception | same exception object; artifact loop does not start                                                                            |
+| `fs.read` throws for one path       | swallowed artifact-read failure | `readGovernanceArtifact` catches it and returns null; that artifact is omitted; scanning continues; the caller is not rejected |
+| `inside` throws in that same try    | swallowed artifact-read failure | the same catch returns null; `fs.read` is not called; scanning continues                                                       |
+| Secret-like path                    | omitted before read             | `readGovernanceArtifact` returns null before `fs.read`; scanning continues                                                     |
+| Equal target and base `packVersion` | success                         | original `basePlan` reference                                                                                                  |
+| Different versions                  | success                         | new plan object; new `operations` array; same operation object references                                                      |
 
 The four failure classes stay distinct. A symlink rejection is a new `Error`
 with the message for that layer. A propagated filesystem exception is the
-original thrown object, including `fs.list`. A swallowed artifact-read failure
-does not reject the planning promise.
+original thrown object, including an `isSymbolicLink` rejection and an
+`fs.list` rejection.
+A swallowed artifact-read failure, including an `inside` throw in that `try`,
+returns null from `readGovernanceArtifact` and does not reject the planning
+promise. A throw from `checksum`, ownership classification, or role-candidate
+selection is outside that `try`, so it is not this swallowed class.
 
 ### 27.11 Architecture metrics and cycles
 
@@ -4593,7 +4632,14 @@ equivalent) of `./project-adoption/governance-adoption-plan.js` for exact
 delegation arguments and reference identity — not a production injection port.
 
 Keep two groups in that file. Do not mix them, and do not fold either into
-`tests/cli-pack-update.test.ts`.
+`tests/cli-pack-update.test.ts`. Together they keep every characterization
+case already proposed for this slice: lexical root resolution, both symlink
+checks and their exact messages, propagated exception identity, the default
+filesystem, delegated argument identity, optional-property omission, reference
+equality of forwarded arrays, one-or-zero delegation, every target-version
+case including `""`, base-plan and operation identity, preserved `planId` and
+`repositoryHash`, no mutation of `basePlan`, and no `write`, `mkdir`, or
+`remove`. Cases that need the real scanner stay in the integration group.
 
 **Module-mocked delegation and identity.** `vi.mock` (or equivalent) of
 `./project-adoption/governance-adoption-plan.js`. These tests do not execute
@@ -4602,42 +4648,62 @@ the real scanner.
 - Relative and absolute `root` values after lexical `resolve`.
 - Exactly one `planProjectAdoption` call after a passing first check; zero
   after first-check rejection.
-- First symlink check: `isSymbolicLink` true throws the wrapper message and
-  does not call the delegate. `isSymbolicLink` throwing rejects with that same
-  exception object and does not call the delegate.
-- Default `fs` (`nodeFileSystem`) when omitted.
-- Unchanged filesystem reference: the `fs` object passed to `planPackUpdate`
-  is the same object passed to `planProjectAdoption`.
-- Exact optional-property omission: the delegated options object contains
-  `validations` only when the caller passed `validations !== undefined`, and
-  `exceptions` only when the caller passed `exceptions !== undefined`. An
-  omitted option is an absent key, not a key whose value is `undefined`.
-- Strict equality on those delegated argument objects. Reference equality for
-  forwarded `validations` and `exceptions` arrays.
+- First symlink check: `isSymbolicLink` true rejects with
+  `Error("pack update planning requires a non-symbolic explicit project root")`
+  and does not call the delegate.
+- Wrapper filesystem-error identity: `isSymbolicLink` rejects with a specific
+  object, `planPackUpdate` rejects with that same object (`rejects.toBe`),
+  and the delegate is not called.
+- Default `fs` (`nodeFileSystem`) when omitted. That omitted call passes the
+  `nodeFileSystem` reference itself as the delegate's filesystem argument.
+- Unchanged filesystem reference: when the caller passes an `fs` object, the
+  second argument of `planProjectAdoption` is that same object (`toBe`), not a
+  clone and not `nodeFileSystem`.
+- Exact optional-property omission: build the expected delegated object in the
+  test. It is exactly `{ root }` when both optionals are omitted, exactly
+  `{ root, validations }` when only `validations !== undefined`, exactly
+  `{ root, exceptions }` when only `exceptions !== undefined`, and exactly
+  `{ root, validations, exceptions }` when both are passed. Compare with
+  strict equality. An omitted option is an absent key, not a key whose value
+  is `undefined`. `targetPackVersion`, `projectId`, `packId`, and
+  `packVersion` are never keys on that object.
+- Reference equality for forwarded `validations` and `exceptions` arrays
+  (`toBe` on the array, not a deep copy).
 - Target version: default `"1.1.0"`, explicit value, equal to base, different
   from base, and explicit `""` via nullish semantics.
 - Same `basePlan` reference when versions match; new plan and operations array
   when they differ; original operation references for every kind.
 - `planId`, `repositoryHash`, and other fields preserved on version change.
 - No mutation of the original `basePlan`.
-- The mock filesystem records no `write`, `mkdir`, or `remove` calls.
+- The mock filesystem records zero `write`, zero `mkdir`, and zero `remove`
+  calls.
 
 **Real planner integration.** No module mock of `planProjectAdoption`. Use the
-real delegate and an injected `FileSystem`.
+real delegate and an injected `FileSystem`. These tests do not replace the
+delegation assertions above.
 
 - Second symlink check: `isSymbolicLink` returns false for the wrapper and
-  true for the delegate. The rejection is the delegate message. The wrapper
-  does not replace that `Error`.
-- Delegate `isSymbolicLink` throws: the same exception object reaches the
-  caller.
-- `fs.list` failure propagation: the rejection is the same exception object.
-  No artifact read runs after that throw.
-- `fs.read` failure omission and continued scanning: one path's `fs.read`
-  throws, another path reads. The thrown read does not reject planning. The
-  failed artifact is absent and the readable artifact is still collected.
-- A secret-like path is omitted without `fs.read`.
-- The injected filesystem records `list` and `read` where the scan requires
-  them, and records no `write`, `mkdir`, or `remove`.
+  true for the delegate. The rejection is
+  `Error("adoption planning requires a non-symbolic explicit project root")`.
+  The wrapper does not replace that `Error` (`rejects.toBe` on the delegate's
+  error object).
+- Delegate filesystem-error identity: `isSymbolicLink` throws on the delegate
+  call. The caller receives that same exception object (`rejects.toBe`).
+- `fs.list` failure propagation: the rejection is that same exception object
+  (`rejects.toBe`). No `read` runs after that throw.
+- `fs.read` failure omission and continued scanning: one ordinary path's
+  `read` throws and another ordinary path returns content. Planning fulfills.
+  The failed artifact is absent and the readable artifact is still collected.
+  The caught rejection is not the planning result.
+- `inside` failure omission: one path makes `inside` throw before `read`.
+  Planning fulfills, that artifact is absent, `read` is not called for that
+  path, and a later readable artifact is still collected.
+- A secret-like path is omitted without `fs.read`, and a later ordinary path
+  is still read.
+- Unchanged filesystem reference: `list` and `read` run on the injected
+  object, not on `nodeFileSystem`.
+- That injected filesystem records zero `write`, zero `mkdir`, and zero
+  `remove` calls.
 
 **Symlink fixtures:** document platform limits (create real symlink fixtures
 where the OS permits; otherwise mock `isSymbolicLink`). Real symlink fixtures
@@ -4665,16 +4731,32 @@ After extraction, assert:
 - `measureProductionSource` on barrel and leaf; barrel must not contain the
   function body.
 - Existing CLI coverage still passes.
-- Package-export preservation: `packages/application/package.json` `exports`
-  stays the current key set and the current targets. The keys are `.`,
-  `./model-adapter`, `./ollama-model-adapter`, `./neutron-runtime`,
-  `./neutron-n2`, `./neutron-context-assembly`, `./neutron-n4`,
-  `./neutron-scheduler`, `./neutron-graph-mutation`, `./neutron-session`,
-  `./engineering-assessment`, and `./engineering-quality`. `"."` stays
-  `./src/index.ts`. This slice adds no subpath. `planPackUpdate` remains
-  reachable only through the package root export. The existing `exports`
-  equality in `tests/project-adoption-p1i3-structure.test.ts` stays in that
-  file.
+- Package-export preservation. `packages/application/package.json` is not
+  edited. `planPackUpdate` stays reachable only through the package root.
+  The new structure test reads that file and asserts `exports` equals this
+  map, including key order:
+
+```json
+{
+  ".": "./src/index.ts",
+  "./model-adapter": "./src/model-adapter.ts",
+  "./ollama-model-adapter": "./src/ollama-model-adapter.ts",
+  "./neutron-runtime": "./src/neutron/neutron-runtime-contracts.ts",
+  "./neutron-n2": "./src/neutron/neutron-n2-loop.ts",
+  "./neutron-context-assembly": "./src/neutron/context/neutron-context-assembly.ts",
+  "./neutron-n4": "./src/neutron/tools/neutron-tool-router.ts",
+  "./neutron-scheduler": "./src/neutron/neutron-scheduler.ts",
+  "./neutron-graph-mutation": "./src/neutron/neutron-graph-mutation.ts",
+  "./neutron-session": "./src/neutron/session/neutron-session-runtime.ts",
+  "./engineering-assessment": "./src/engineering-assessment.ts",
+  "./engineering-quality": "./src/engineering-quality.ts"
+}
+```
+
+`Object.keys(exports)` equals those keys in that order, and each key's
+target equals the value above. The existing `Object.keys` equality in
+`tests/project-adoption-p1i3-structure.test.ts` stays in that file at its
+current strength. This slice does not move or weaken it.
 
 Relocate these assertions from `tests/project-adoption-p1i3-structure.test.ts`
 without reducing their strength:

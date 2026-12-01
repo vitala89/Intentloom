@@ -287,11 +287,18 @@ P1K.11.
   tests planned only. Section 27.17 remains **PROPOSED**.
 - **Main verification cited:** Documentation 46288457468, CodeQL 46288457443,
   Compatibility 46288457515 succeeded on `23f5176` before this design edit.
-- **Local verification of this correction:** `git diff --check` PASS.
+- **Local verification of the 2026-12-01 correction:** `git diff --check` PASS.
   `pnpm docs:build` PASS, build complete in 5.14s, with the existing Rolldown
   warnings. `pnpm verify` PASS: 402 files, 3388 passed, 3 skipped. Section 27
-  Mermaid fences match `pack-update-planning-dependencies.mmd` and
-  `pack-update-planning-sequence.mmd`, and both parse.
+  Mermaid fences matched the `.mmd` sources.
+- **Follow-up (2026-12-02 00:40 Europe/Berlin):** the sequence diagram names
+  `readGovernanceArtifact` as the catch for one `fs.read` or `inside` failure,
+  and `governanceArtifacts` as the uncaught `fs.list` site. The leaf edge names
+  `ValidationRequirement`, `AcceptedException`, and `AdoptionPlan`. Stage A
+  keeps mocked delegation separate from real planner integration. Stage B
+  locks the full package export map and leaves the existing p1i3 export
+  assertion in place. Section 27.17 remains **PROPOSED**. Evidence is the
+  2026-12-02 watch entry.
 - **Pull request CI:** the Documentation workflow does not run on pull
   requests. `.github/workflows/docs.yml` triggers on `push` to `main` and
   `workflow_dispatch` only. Compatibility, CodeQL, and Commit and change
@@ -7355,6 +7362,77 @@ Copy the template from `docs/templates/DUTY_WATCH_ENTRY.md` and place the newest
 entry directly below this section.
 
 ## Watch entries
+
+### 2026-12-02, P1K.12 design-review corrections
+
+- **Status:** partial. Documentation correction is ready for independent
+  design review. Section 27.17 remains **PROPOSED**. Not merged. No production
+  code, tests, or CI workflow edits.
+- **Agent/tool:** Cursor
+- **Branch:** `docs/p1k12-pack-update-planning-design`
+- **Commits:** this watch's commit on that branch
+- **Pull request:** https://github.com/vitala89/Intentloom/pull/651
+- **Objective:** Correct the remaining review findings in sections 27.3, 27.9,
+  27.10, 27.14, and 27.15, and in the two Mermaid sources.
+- **Completed:** `fs.list` failures stay uncaught in `governanceArtifacts` and
+  propagate unchanged. `readGovernanceArtifact` catches one `fs.read` or
+  `inside` failure, omits that artifact, and the scan continues. Wrapper
+  symlink errors, delegate symlink errors, propagated filesystem exceptions,
+  and swallowed artifact-read failures are separate in the text and the
+  sequence diagram. The leaf's type-only edge names `ValidationRequirement`,
+  `AcceptedException`, and `AdoptionPlan` from `@intentloom/core/adoption`.
+  The delegate keeps its `PlanProjectAdoptionOptions` edge. Stage A separates
+  module-mocked delegation from real planner integration and keeps the earlier
+  characterization cases. Stage B states the full `package.json` `exports` map
+  and relocates the pack-update source assertions without moving the existing
+  p1i3 export-key assertion. PR #652's Duty Watch entry and Project State
+  collaboration paragraph stay.
+- **Not completed:** independent review, owner acceptance of section 27.17,
+  merge, implementation, and pull-request CI for this commit. Those are the
+  next watch's checks, not results of this one.
+- **Triage:** 4/10 (blast radius 0, ambiguity 0, risk 1, verification 2,
+  unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  medium. Context budget: moderate. Delegation: none. Grilling skipped: one
+  reading of the review findings. Stop at independent design review.
+- **Files or packages changed:** `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`,
+  `pack-update-planning-dependencies.mmd`, `pack-update-planning-sequence.mmd`,
+  `PROJECT_STATE.md`, `DUTY_WATCH.md`.
+- **Validation:** `git diff --check` PASS. `pnpm docs:build` PASS, build
+  complete in 6.76s, with the existing Rolldown warnings. VitePress does not
+  render Mermaid. The section 27 fences equal the `.mmd` sources, and the
+  sequence `alt`/`loop`/`end` blocks balance. `pnpm verify` PASS at 00:40
+  Europe/Berlin (started 23:36 UTC, ended 23:40 UTC): typecheck PASS, oxlint
+  PASS with 307 existing warnings, format check PASS, 402 files, 3388 passed,
+  3 skipped, build PASS, `git diff --check` PASS. Repository `.githooks` are
+  not the active hook path. `pnpm hooks:install` was not run. The commit
+  message was validated with `scripts/validate-commit-message.mjs`.
+- **Decisions and assumptions:** planner source on `23f5176` is unchanged.
+  `checksum`, ownership, and role-candidate calls stay outside the read `try`,
+  so a throw there propagates. Section 27.17 is not accepted by this edit.
+- **Risks or compatibility impact:** none in runtime. An implementation that
+  follows the previous diagram would treat a single read failure as a rejected
+  plan.
+- **Open issues or blockers:** independent design review. Pull-request CI for
+  this commit is not yet recorded here.
+- **Next first action:** Review sections 27.3, 27.8, 27.9, 27.10, 27.14, and
+  27.15 against `planPackUpdate` and `readGovernanceArtifact` on `23f5176`.
+  Do not merge and do not start implementation.
+- **Evidence:** `packages/application/src/index.ts` lines 375–422 and
+  `packages/application/src/project-adoption/governance-adoption-plan.ts`.
+
+#### Duty completion checklist
+
+- [x] Formatter passed
+- [x] Markdown and lint checks passed when configured
+- [x] Relevant tests, type checks, builds, or compatibility checks passed
+- [x] Atomic commit policy and commit-message checks passed
+- [x] Repository hooks installed or equivalent commands run
+- [x] `git diff --check` passed
+- [x] Final diff reviewed
+- [x] `PROJECT_STATE.md` updated when applicable
+- [x] `DUTY_WATCH.md` handoff completed
+- [x] Related roadmap, ADR, changelog, migration, or reference docs updated
+- [x] Failed or unavailable checks recorded
 
 ### 2026-12-01, AI-driven development lifecycle and collaboration roadmap
 
