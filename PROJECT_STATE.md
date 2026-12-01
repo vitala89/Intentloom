@@ -2,7 +2,12 @@
 
 Last verified: 2026-11-29 for main `23f5176f31586518cb4d0825bdb7b3dbae682729`
 (P1K.11 merge PR #650) and in-flight P1K.12 Pack Update Planning Design
-First (documentation only). Documentation run
+First (documentation only). The design branch is reconciled onto main
+`9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Both that collaboration
+paragraph and this P1K.12 note are kept. Section 27.17 remains **PROPOSED**.
+Local checks for the design correction passed: `git diff --check`,
+`pnpm docs:build` (5.14s), and `pnpm verify` (402 files, 3388 passed, 3
+skipped). The Documentation workflow does not run on pull requests. Documentation run
 [46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
 CodeQL run
 [46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),

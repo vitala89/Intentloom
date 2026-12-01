@@ -272,17 +272,31 @@ P1K.11.
   Reasoning effort: high. Context budget: moderate. Delegation: none. Approval:
   explicit Project Owner design acceptance. Stop condition: validated
   documentation-only Design PR ready for independent review.
-- **Base:** `main` at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11,
-  PR #650). Design extends
-  `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md` section 27.
-  Mermaid sources: `pack-update-planning-dependencies.mmd`,
+- **Base:** reconciled onto `main` at
+  `9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Planner behavior remains
+  the source on `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11, PR #650).
+  PR #652's Duty Watch entry and Project State paragraph are preserved. Design
+  extends `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`
+  section 27. Mermaid sources: `pack-update-planning-dependencies.mmd`,
   `pack-update-planning-sequence.mmd`.
 - **Scope:** characterize `planPackUpdate` / `PlanPackUpdateOptions` for move to
   `packages/application/src/project-adoption/plan-pack-update.ts`. Preserve dual
-  symlink checks, delegation contract, target-version semantics, operation
-  identity map, and existing `planId` behavior. Stage A/B tests planned only.
+  symlink checks, list-error propagation, per-artifact read omission,
+  delegation contract, direct `@intentloom/core/adoption` types, target-version
+  semantics, operation identity map, and existing `planId` behavior. Stage A/B
+  tests planned only. Section 27.17 remains **PROPOSED**.
 - **Main verification cited:** Documentation 46288457468, CodeQL 46288457443,
   Compatibility 46288457515 succeeded on `23f5176` before this design edit.
+- **Local verification of this correction:** `git diff --check` PASS.
+  `pnpm docs:build` PASS, build complete in 5.14s, with the existing Rolldown
+  warnings. `pnpm verify` PASS: 402 files, 3388 passed, 3 skipped. Section 27
+  Mermaid fences match `pack-update-planning-dependencies.mmd` and
+  `pack-update-planning-sequence.mmd`, and both parse.
+- **Pull request CI:** the Documentation workflow does not run on pull
+  requests. `.github/workflows/docs.yml` triggers on `push` to `main` and
+  `workflow_dispatch` only. Compatibility, CodeQL, and Commit and change
+  policy do run on pull requests. Their results belong to the pull request
+  head and do not accept section 27.17.
 - **Next:** Independent design review. Owner acceptance of section 27.17. Do not
   implement, start P1K.13, or change runtime code without authorization.
 
