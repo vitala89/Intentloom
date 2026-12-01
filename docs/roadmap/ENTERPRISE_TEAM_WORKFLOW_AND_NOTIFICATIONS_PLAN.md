@@ -611,6 +611,96 @@ auditability.
 
 Exit gate: reports help improve the system and workflow without ranking people.
 
+## Collaborative delivery extension
+
+Proposed, dependent on existing roadmap and security gates; does not add a
+W13 or reorder the active stabilization plan. Phases C1–C6 below extend
+the enterprise phases rather than duplicate their contracts. Each is a
+candidate for a separate Design First PR, implementation PR, independent
+review and main verification. Detailed diagrams, schemas, storage and
+transport choices remain unapproved.
+
+### C1: lifecycle traceability and local work graph
+
+After enterprise phases 0–3, link Feature Intent requirements and acceptance
+criteria to approved design revisions, planned tasks, change artifacts, test
+evidence, review and release/deployment observations. Reuse the enterprise
+work graph and existing evidence/conformance; do not create a second graph
+engine. Exit gate: one read-only fixture traces a requirement to its test and
+deployment evidence, identifies missing or stale links, and never fabricates
+success.
+
+### C2: mixed human/agent assignments and handoffs
+
+After C1 and the responsibility resolver, define scoped assignment and
+accountability, dependencies, execution identity, capability grants, leases
+and handoff artifacts. Reuse Neutron N5 task-graph execution for agent work;
+human assignments remain distinct. Integrate with the existing Inbox/team
+queue. Exit gate: two developers and two agents can be represented in a
+deterministic local pilot; blocked dependencies and missing ownership are
+visible, and no agent can satisfy a human approval.
+
+### C3: bounded parallel work and integration
+
+After C2 and the applicable Neutron mutation/security gates, design isolation
+for simultaneous human and agent tasks (candidate: Git worktrees and scoped
+sandboxes), base-revision checks, write-scope overlap detection, cancellation,
+retries, lease recovery and explicit conflict resolution. Preserve host-only
+approval and transaction semantics. Exit gate: independent tasks complete
+without touching each other's work; conflicting or stale changes fail closed;
+reviewed integration preserves provider authority.
+
+### C4: quality and delivery evidence
+
+After C1, connect the existing quality packs, harness, conformance and test
+evidence with provider-authoritative checks, artifact identity, environment,
+deployment outcome, health verification and rollback observation. Start
+read-only and offline-capable; support explicit unknown and failed states.
+Exit gate: one staged deployment can be traced to the exact approved revision
+and test results; missing, stale or failed evidence never appears green.
+
+### C5: optional shared coordination
+
+After the enterprise identity/security prerequisites in phase 9 and C2,
+design authenticated, opt-in team synchronization with repository/tenant
+isolation, minimal disclosure, versioned events, offline reconciliation,
+revocation, retention and auditable conflict handling. No private memory or
+credentials are shared by default. Exit gate: two authorized workspaces see
+consistent shared task and review state across reconnects; unauthorized
+access, replay and cross-tenant leakage are rejected.
+
+### C6: separately approved delivery actions
+
+Only after C4 and the relevant security and identity gates, consider
+prepare/preview/approve/revalidate/apply operations for a specific CI/CD
+provider and environment. Provider policy and protected environments remain
+authoritative. Production actions require an independent explicit human
+authorization, least privilege, exact artifact/environment binding,
+idempotency, audit, post-deployment checks and a separately reviewed recovery
+or rollback procedure. Exit gate: a sandbox-only pilot proves denial,
+staleness, partial failure and recovery before any production capability is
+considered. No autonomous release, deployment or merge.
+
+### Pilot and quality gates
+
+Use a small cross-functional feature: a product owner supplies acceptance
+criteria, a developer approves the design, two developers and two agents
+work on separate dependency-aware tasks, and an independent reviewer checks
+the changes. Capture CI and staging evidence and a post-deployment result.
+In the initial pilot all external operations are read-only; simulated
+execution is explicitly labeled until the relevant execution gates pass.
+
+Test deterministic contracts and client parity, stale base revisions,
+duplicate events, concurrent claims, cancellations, lost leases, provider
+outages, missing evidence, unauthorized cross-project access, self-approval,
+and failed deployment/rollback observation. Include accessibility and
+keyboard operation for shared work views. Track risk and cost in the
+phase-specific design; avoid scoring individual employees.
+
+The first delivery decision remains a narrow read-only pilot after the
+current stabilization/release gates. Local-only collaboration is preferred
+before selecting shared storage or a hosted service.
+
 ## Pilot scenarios
 
 ### Scenario 1: cross-functional frontend change

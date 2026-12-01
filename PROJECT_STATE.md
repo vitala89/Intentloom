@@ -28,6 +28,14 @@ Intentloom is an independent, open-source, provider-neutral infrastructure
 framework for reliable agentic engineering workflows. Applye is a separate
 product consumer and is not part of Intentloom.
 
+Proposed strategic extension (2026-12-01; documentation review only):
+full-lifecycle human/agent collaboration, requirements-to-test traceability,
+and provider-authoritative deployment evidence are recorded in the
+[enterprise delivery extension](docs/roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#collaborative-delivery-extension).
+This does not claim implementation, supersede the active stabilization
+sequence, authorize a W13, or grant new runtime or external mutation
+permissions. Detailed Design First approval remains required.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,
