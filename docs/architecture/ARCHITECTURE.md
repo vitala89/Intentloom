@@ -423,6 +423,24 @@ isolated harness, never the source viewer or unrestricted shell. See the
 No full IDE, new storage dependency, external editor capture or execution
 authority is implied.
 
+### Future architecture navigation and extension discovery boundaries
+
+Architecture Live Sync consumes existing approved design artifacts and
+normalized observed/code-provider graphs. Application operations own
+source-to-component mappings, scope and revision validity; clients own
+selection and optional pane layout only. Inferred mappings are not
+canonical design changes. The unified Marketplace aggregates existing
+extension and quality catalog metadata; managed extension lifecycle,
+trust and capability policies remain authoritative.
+
+Progressive MCP discovery and optional Code Mode are candidate tool-router
+optimizations, not a new protocol or unrestricted execution authority.
+Neutron retains per-operation policy enforcement; a sandbox may only use
+typed, authorized host calls. See the
+[MCP concept](../concepts/PROJECT_CONNECTION_EVIDENCE_AND_MCP.md#future-progressive-mcp-discovery-and-code-mode).
+Do not approve new runtime, transport, executable marketplace or storage
+dependencies in this documentation increment.
+
 ## Data flow and ownership
 
 1. A profile names canonical artifacts and parameters.

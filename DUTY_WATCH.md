@@ -7308,13 +7308,36 @@ entry directly below this section.
 
 ## Watch entries
 
+### Architecture Live Sync, unified Marketplace and MCP discovery refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR head `3a20f992920599e21cba9cc72c6dcab428c08b98`. Inspected existing
+  workspace UX, graph, extension lifecycle, quality catalog, Desktop
+  ecosystem, MCP client and Neutron tool router documentation.
+- **Completed:** replace external product naming in current PR files
+  with Project Lantern; specify revision-bound source/architecture
+  navigation, unified catalog categories and capability-filtered
+  progressive MCP discovery with optional Code Mode evaluation.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** retain approved versus observed architecture, read-only
+  navigation first, reuse existing extension authorities, native typed
+  MCP before sandboxed orchestration, no automatic installs or new
+  execution authority. Preserve active stabilization order.
+- **Validation:** inspected source and preserved existing log except
+  requested naming substitution; local formatting, hooks and tests not
+  run. CI and independent review pending.
+- **Next first action:** review PR and CI; continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
+
 ### Engineering Academy and code intelligence refinement
 
 - **Status:** proposed documentation only; review and CI pending.
 - **Agent/tool:** ChatGPT, GitHub connector.
 - **Branch:** `docs/agent-and-team-builder` (PR #654).
-- **Baseline:** PR head `b45d491a8ad64cbcf0e9c7fa4fed029a3dbf3959`. Reviewed Unvibe public product
-  and FAQ pages, existing Desktop diff/review paths, workspace UX,
+- **Baseline:** PR head `b45d491a8ad64cbcf0e9c7fa4fed029a3dbf3959`. Reviewed Project Lantern learning concept, existing Desktop diff/review paths, workspace UX,
   engineering knowledge and architecture documents.
 - **Completed:** define source-bound explanation, evidence-backed rationale,
   quizzes, personal learning library and later isolated practice; link

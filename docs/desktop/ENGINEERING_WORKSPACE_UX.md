@@ -604,6 +604,31 @@ Use shared application/protocol operations; CLI/TUI can request explanations
 by explicit path and range. Proposed desktop editor integration and
 additional learning views require their own Design First review.
 
+### Future Architecture Live Sync
+
+Add an optional resizable Code / Architecture split view to Engineering
+Workspace. Both panes support collapse/restore, keyboard access and
+responsive single-pane navigation. The diagram can switch between approved
+design, observed graph and a reviewed comparison. Selecting code highlights
+matching diagram nodes and relevant edges; selecting a node offers linked
+files/symbols and reveals the chosen source. Show source and diagram
+revision, evidence, mapping confidence and stale/unmapped states.
+Synchronize selection without recursive navigation or automatic model calls.
+Start with existing diff/source viewers and read-only graph projections,
+not a new editor or diagramming engine.
+
+### Future unified Marketplace surface
+
+Expose one searchable Extensions / Marketplace view over existing catalog
+and managed-extension operations. Provide categories, source/publisher,
+version, license, compatibility, trust, permissions, installed/enabled
+status and project/agent scope. Include details and reviewed installation,
+update, disable, revocation and rollback previews. A connected MCP server
+shows available capabilities and whether native or progressive discovery
+is supported. A listing is not a permission grant or executable code.
+Use the same catalog and policy in CLI/TUI/Desktop; do not create a second
+trust store. See the [extension lifecycle](../concepts/EXTENSION_LIFECYCLE.md#future-unified-marketplace).
+
 ## Future Enterprise Team Workspace composition
 
 The enterprise capability is already specified separately by the Responsibility

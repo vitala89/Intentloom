@@ -183,6 +183,19 @@ The lockfile records the exact artifact, publisher, version, digest, license,
 host API compatibility, granted capabilities, configuration digest, and health
 state. Popularity must never be treated as trust.
 
+### Future unified Marketplace presentation
+
+D7 may present the existing extension catalog and quality-pack catalog
+through one categorized discovery surface rather than a separate Desktop
+marketplace authority. Include managed skills, agent/team templates, MCP
+connectors, knowledge providers, quality and learning packs, themes and
+approved integration adapters. Show previewed permissions and project/agent
+activation status; reuse existing install, trust, pinning and rollback
+operations. Metadata browsing and declarative contributions precede
+executable extensions. No open publishing, payments or automatic installs
+are required. See the
+[unified Marketplace concept](../concepts/EXTENSION_LIFECYCLE.md#future-unified-marketplace).
+
 ## Developer experience
 
 A future extension SDK should provide:

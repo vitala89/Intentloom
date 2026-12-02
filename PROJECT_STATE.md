@@ -68,6 +68,13 @@ quizzes and optional personal learning records; isolated practice and
 editor bridges require later design/security approval. Existing diff review
 and context assembly are foundations, not a shipped learning editor.
 
+Proposed refinement: Project Lantern names the human-learning concept.
+Architecture Live Sync adds revision-bound bidirectional source/diagram
+navigation; unified Marketplace composes existing extension/quality
+catalogs; progressive MCP discovery and optional Code Mode extend the
+existing tool-router optimization candidates. These are documentation
+proposals, not shipped features or implementation authority.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,

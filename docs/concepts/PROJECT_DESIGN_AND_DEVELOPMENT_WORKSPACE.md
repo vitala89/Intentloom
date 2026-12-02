@@ -263,11 +263,10 @@ It cannot approve its own plan or silently widen permissions.
 Proposed human-learning capability, distinct from Controlled Agent Learning.
 The goal is for engineers to understand, question and independently modify
 AI-generated or existing code, not simply accept an explanation as correct.
-Unvibe is an external product reference for selection-based explanations,
-follow-up questions, comprehension quizzes, learning libraries and Git
-change briefs (https://unvibe.site/ and https://unvibe.site/faq, reviewed
-2026-12-02). Adopt the general workflow, not its proprietary implementation,
-assets, branding or service dependency.
+Project Lantern is the internal codename for the proposed learning
+experience: selection-based explanations, follow-up questions,
+comprehension quizzes, learning libraries and Git change briefs.
+The feature remains an independently designed Intentloom capability.
 
 Start with the existing read-only review/diff surface and a bounded source
 viewer; do not build a replacement IDE as a prerequisite. Select a line,
@@ -309,6 +308,34 @@ bridges must be opt-in, selection-scoped and separately threat-reviewed.
 See the [workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-code-intelligence-and-learning)
 and [delivery gates](../roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#code-intelligence-and-human-learning).
 No runtime implementation or external provider access is authorized.
+
+## Future Architecture Live Sync
+
+Provide bidirectional navigation between a selected file, symbol or code
+range and the corresponding architecture components and dependencies.
+Reuse existing normalized observed graph, code knowledge providers,
+approved design artifacts, conformance evidence and stable work-graph
+references. Do not introduce a competing graph authority.
+
+Keep designed, observed and proposed architecture distinct. Map code to
+approved design elements using explicit versioned links, with inferred
+links labeled as candidates and unknown/ambiguous mappings visible.
+A mapping binds project/root, repository revision or working-tree snapshot,
+path, symbol/range, content digest and diagram/component revision. Many
+files may map to one component and vice versa. A new code revision
+invalidates affected mappings and explanations; use bounded incremental
+refresh and show pending, stale, unavailable and unmapped states.
+
+A split view can show code on one side and architecture on the other.
+Either pane may be hidden, restored or resized. Selecting a source location
+highlights related authorized nodes; selecting a node opens its related
+files or symbols, offering a chooser for ambiguous matches. Preserve
+selection and prevent feedback loops. Support dependency traversal and
+architecture explanations from the same authorized snapshot. A detected
+difference creates an evidence-backed drift finding or design proposal;
+it never silently rewrites the approved architecture. Start read-only
+with explicit refresh; later live file watching and graph updates require
+separate reliability, privacy, performance and Design First approval.
 
 ## Shared surface model
 

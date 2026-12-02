@@ -32,6 +32,34 @@ The lifecycle may cover:
 These categories may have different installation and execution mechanisms, but
 they should share one metadata, trust, compatibility, and update model.
 
+## Future unified Marketplace
+
+Present a single Intentloom Marketplace / Extensions surface over the
+existing managed extension lifecycle, quality catalog and desktop extension
+ecosystem. Categories are discovery facets, not independent trust systems:
+Agent Skills, agent/team templates, MCP servers and connectors, knowledge
+providers, quality/workflow/policy packs, AI-provider adapters, DevOps
+and observability integrations, developer/editor tools, themes and UI
+contributions, and learning packs. Reuse existing types and manifest
+versions; new types need an explicit compatibility review.
+
+Support search, filtering, details, installed/available/disabled status,
+source, publisher, license, pinned version, integrity, compatibility,
+permissions, dependencies, update channel and risk preview. A reviewed
+install does not automatically enable a capability for every agent or
+project. Assignment and activation remain separately scoped, revocable
+and auditable. Never embed credentials in manifests or agent definitions.
+Data-only packs and metadata discovery precede executable extensions.
+
+Start with a curated local catalog and optional approved registry discovery.
+Remote registries, private organization catalogs, payment or open publishing
+are separate future decisions. Preserve licensing and required attribution.
+The existing lifecycle owns install, update, rollback, disable, removal and
+revocation; no duplicate catalog database or trust store is required.
+A remote listing, connector schema or tool description is untrusted data.
+MCP capability discovery and Code Mode are governed separately by the
+[MCP concept](PROJECT_CONNECTION_EVIDENCE_AND_MCP.md#future-progressive-mcp-discovery-and-code-mode).
+
 ## Required manifest metadata
 
 Every managed external extension should declare at least:

@@ -128,6 +128,14 @@ invocation is checked against the selected root, session, role, capabilities,
 permissions, input schema, output schema, timeout, cancellation state, result
 limits, and audit requirements.
 
+Evaluate [progressive MCP discovery and Code Mode](../concepts/PROJECT_CONNECTION_EVIDENCE_AND_MCP.md#future-progressive-mcp-discovery-and-code-mode)
+as a future N4/N9 optimization. Start with capability-filtered catalog
+search and on-demand schemas followed by existing typed invocations.
+Preserve native MCP compatibility and account for discovery overhead.
+Any later isolated code orchestration requires separate authorization,
+per-subcall enforcement, bounded execution and independent evaluation;
+the router must never become a generic JavaScript or shell executor.
+
 ### Planner and Task Graph
 
 Represents work as a structured dependency graph. Each node records at least:

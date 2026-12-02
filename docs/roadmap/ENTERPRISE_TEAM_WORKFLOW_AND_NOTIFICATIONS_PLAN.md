@@ -786,6 +786,15 @@ and accessibility. Do not equate quiz completion with engineering ability.
 Each increment requires phase-specific Design First approval; the active
 stabilization sequence and current C1–C6 gates are unchanged.
 
+Architecture Live Sync refinement: under the existing C3/C4 proposal,
+add a read-only TypeScript fixture linking source ranges and symbols to
+approved design and observed graph nodes. Prove bidirectional selection,
+many-to-many mappings, revision invalidation, unmapped and ambiguous
+states, scope isolation and accessible optional split panes. An observed
+code change may yield a drift finding, not an automatic design rewrite.
+Defer file watching and automated graph refresh until separate performance
+and security design. See the [workspace concept](../concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-architecture-live-sync).
+
 ### C4: quality and delivery evidence
 
 After C1, connect the existing quality packs, harness, conformance and test

@@ -516,6 +516,15 @@ learning records and later isolated practice. Reuse existing code/diff
 review, Neutron context and knowledge graph; keep educational progress
 separate from engineering approvals. C3/C4 are candidate delivery gates.
 
+Further candidate capabilities: [Architecture Live Sync](docs/concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-architecture-live-sync)
+for optional synchronized source/architecture views and drift evidence;
+a [unified Marketplace](docs/concepts/EXTENSION_LIFECYCLE.md#future-unified-marketplace)
+over existing extension and quality catalogs; and
+[progressive MCP discovery / Code Mode](docs/concepts/PROJECT_CONNECTION_EVIDENCE_AND_MCP.md#future-progressive-mcp-discovery-and-code-mode)
+to reduce tool-context overhead. Reuse existing graph, extension,
+Neutron and policy boundaries; no new active phase or executable
+marketplace grant is implied.
+
 Status: proposed roadmap extension; not an implementation milestone.
 The existing package-stabilization, release, and security gates retain
 their order. The first team pilot remains read-only. Each later execution,
