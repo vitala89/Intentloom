@@ -7308,6 +7308,29 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-02, Agent and Team Builder roadmap refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder`
+- **Objective:** Enable user-defined agents, specialist groups and mixed
+  delivery teams as a proposed AI software factory capability.
+- **Baseline:** main `43819a8aedb40f52d31745772d308cd2fbce1194`; PR #653 merged.
+  Inspected local profile store, profile CLI, enterprise coordination and
+  Neutron execution boundaries.
+- **Completed:** extend C2 with agent definitions, flat memberships, reusable
+  templates and reviewed assignment previews; link C3 execution and C5
+  optional shared catalog. Document versioning, scope, revocation, budgets
+  and separation of membership from permission and approval.
+- **Triage:** 7/10 (blast radius 2, ambiguity 1, risk 1, verification 1,
+  unknowns 2); frontier/high recommended; no delegation. Stop at docs review.
+- **Validation:** inspected source and preserved existing Duty Watch content.
+  Local formatting, hooks and tests not run; CI and independent review pending.
+- **Decisions:** preserve C1–C6 and active stabilization order; flat memberships
+  first; no additional scheduler, automatic authority, or implementation.
+- **Next first action:** review docs PR and CI; continue existing stabilization.
+  Prepare phase-specific system designs before implementation.
+
 ### 2026-12-02, AI software factory planning refinement
 
 - **Status:** proposed documentation only; review and CI pending.

@@ -490,6 +490,11 @@ bounded code/test generation; the enterprise C1–C3 gates own this scope.
 The term AI software factory describes this product direction, not an
 autonomous delivery guarantee or a separate platform.
 
+The proposed C2 [Agent and Team Builder](docs/roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#agent-and-team-builder)
+extends this direction with reusable agent definitions, specialist groups,
+and cross-functional human/agent teams. Users can configure and compose teams
+without creating separate scheduling or permission systems.
+
 Status: proposed roadmap extension; not an implementation milestone.
 The existing package-stabilization, release, and security gates retain
 their order. The first team pilot remains read-only. Each later execution,

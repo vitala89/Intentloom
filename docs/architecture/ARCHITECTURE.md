@@ -343,6 +343,17 @@ never grant capabilities, approve its own plan or change a reviewed baseline.
 Generated code and tests remain proposals until the existing review, host
 approval, transaction and independent verification boundaries are satisfied.
 
+The proposed Agent and Team Builder is a client-facing composition of existing
+boundaries. Agent definitions reference versioned profile, model, skill and
+capability policies; the enterprise coordination layer owns group membership,
+responsibilities and team assignments. Neutron resolves a reviewed assignment
+into a bounded execution identity and runs it through the existing scheduler.
+A group is not an execution identity or permission grant. Each run binds the
+agent definition revision, project scope, authorized capabilities and budget;
+identity, secrets, approval and storage decisions remain behind the existing
+host and future shared-state trust boundaries. See the
+[agent composition concept](../concepts/ENTERPRISE_TEAM_COORDINATION_AND_APPROVAL_GRAPH.md#agent-and-team-composition).
+
 ```mermaid
 flowchart TD
     U[Developers and product owners] --> C[CLI / TUI / Desktop]

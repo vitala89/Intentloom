@@ -42,6 +42,12 @@ proposal generation and independent verification. Existing lifecycle,
 Neutron and enterprise boundaries remain authoritative. No new runtime
 capabilities or implementation authorization are implied.
 
+Proposed refinement (2026-12-02): C2 includes an Agent and Team Builder for
+reusable agent definitions, specialist groups, mixed delivery teams and
+assignment previews. C3 owns bounded execution integration; C5 owns optional
+shared catalog synchronization. Existing local profiles and Neutron scheduling
+are foundations, not a shipped team builder. No implementation authorization.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,

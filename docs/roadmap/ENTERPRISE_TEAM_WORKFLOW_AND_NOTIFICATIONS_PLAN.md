@@ -670,6 +670,46 @@ queue. Exit gate: two developers and two agents can be represented in a
 deterministic local pilot; blocked dependencies and missing ownership are
 visible, and no agent can satisfy a human approval.
 
+#### Agent and Team Builder
+
+Extend C2 with a local, provider-neutral builder over versioned agent
+definitions and the existing enterprise responsibility and membership graph.
+Reuse existing profiles, skill catalog, model adapter policies, memory
+boundaries and Neutron execution contracts; do not create a second scheduler
+or grant system.
+
+Candidate delivery slices:
+
+- Agent catalog: create, inspect, edit, duplicate, archive and version
+  reusable definitions with role, discipline, instructions, skill references,
+  model preferences, capability policy, output contract and budget.
+- Team composition: create, edit and archive named specialist groups and
+  cross-functional human/agent teams, reuse members across groups and save
+  reviewed templates. Start with flat memberships.
+- Assignment preview: select a team for a task, resolve eligible participants
+  and dependencies, show scope, unavailable members, capability conflicts and
+  advisory costs; permit human review and edits before approval.
+- Execution integration: after applicable Neutron and C3 security gates,
+  bind approved participant selections and exact definition/membership
+  revisions to the existing execution graph. Enforce concurrency and budget
+  limits, revocation, isolation, provenance and independent review.
+- Shared team catalog: defer cross-workspace synchronization to C5 and its
+  identity, tenant isolation, privacy and retention gates.
+
+The initial C2 gate remains local and read-only toward external systems.
+Demonstrate creation and versioning of definitions and flat groups in a
+disposable fixture, an agent referenced by two specialist/delivery teams,
+a mixed team, a reusable template, and a deterministic assignment preview.
+Reject unavailable or unauthorized participants, duplicate memberships and
+stale definitions; show unresolved ownership. Prove that membership does
+not increase capabilities or satisfy human approvals. No execution follows
+from a preview. Later C3 integration must demonstrate bounded runs, budget
+enforcement, revocation and no cross-project context leakage.
+
+Detailed schemas, persistence, lifecycle transitions, client views and
+tests need phase-specific Design First approval. The builder is part of
+the existing C2/C3/C5 milestones, not a new independent roadmap.
+
 ### C3: bounded parallel work and integration
 
 After C2 and the applicable Neutron mutation/security gates, design isolation

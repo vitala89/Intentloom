@@ -149,6 +149,15 @@ The delivery scope and acceptance gates are in the enterprise plan's
 [C1 requirements-to-task-graph extension](ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#requirements-to-task-graph-planning).
 This is a proposal, not a claim of implemented AI decomposition.
 
+For the proposed [Agent and Team Builder](ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#agent-and-team-builder),
+resolve reviewed group assignments into existing task-node roles and bounded
+execution identities. An agent definition is reusable configuration; each
+run uses an exact revision and a separate session. Group membership neither
+creates a runtime nor expands capabilities. Validate participant eligibility,
+assignment revisions, task grants and budgets before scheduling; preserve
+existing dependency, cancellation, isolation and provenance semantics.
+The enterprise layer owns membership and responsibility, not Neutron.
+
 ### Evaluator
 
 Evaluates both the proposed result and the execution process. It checks context
