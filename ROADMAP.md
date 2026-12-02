@@ -490,6 +490,13 @@ bounded code/test generation; the enterprise C1–C3 gates own this scope.
 The term AI software factory describes this product direction, not an
 autonomous delivery guarantee or a separate platform.
 
+Extend the existing Duty Watch concept with a proposed
+[operational watch and safety capability](docs/concepts/PORTABLE_DUTY_WATCH_ADOPTION.md#engineering-duty-watch-and-operational-safety):
+assigned watchkeepers, scheduled inspections, evidence-backed logs, continuous
+alert ingestion, incident handoff and bounded deterministic safety guards.
+Delivery is staged within the existing enterprise C2/C4/C5/C6 gates; this is
+not a new active milestone or authorization for production actions.
+
 The proposed C2 [Agent and Team Builder](docs/roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#agent-and-team-builder)
 extends this direction with reusable agent definitions, specialist groups,
 and cross-functional human/agent teams. Users can configure and compose teams

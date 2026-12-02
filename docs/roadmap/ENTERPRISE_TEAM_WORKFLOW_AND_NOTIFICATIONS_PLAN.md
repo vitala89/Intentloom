@@ -710,6 +710,15 @@ Detailed schemas, persistence, lifecycle transitions, client views and
 tests need phase-specific Design First approval. The builder is part of
 the existing C2/C3/C5 milestones, not a new independent roadmap.
 
+Project onboarding and settings: both new and existing project flows can
+create or select existing teams, assign individual agents separately or in
+combination, or skip setup. The agent editor supports description, prompts,
+versioned skills, model/provider preferences and scoped policies. Preview
+deduplicated effective membership and permissions; do not mutate a shared
+definition from a local assignment. Include project configuration and
+accessible parity in the C2 design and acceptance fixtures. See the
+[workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-project-agent-and-team-setup).
+
 ### C3: bounded parallel work and integration
 
 After C2 and the applicable Neutron mutation/security gates, design isolation
@@ -745,6 +754,44 @@ deployment outcome, health verification and rollback observation. Start
 read-only and offline-capable; support explicit unknown and failed states.
 Exit gate: one staged deployment can be traced to the exact approved revision
 and test results; missing, stale or failed evidence never appears green.
+
+#### Operational Duty Watch and safety
+
+Extend C4 with the proposed
+[operational Duty Watch](../concepts/PORTABLE_DUTY_WATCH_ADOPTION.md#engineering-duty-watch-and-operational-safety).
+Reuse existing inspection, evidence, conformance, security and runtime
+boundaries. C2 owns responsibility and delegation; C4 owns operational
+evidence and read-only inspections; C5 owns optional shared watch state;
+C6 and applicable runtime safety gates own separately authorized actions.
+
+Candidate increments, each requiring phase-specific design and verification:
+
+- Manual read-only rounds: configure scope and versioned checklists; collect
+  existing Doctor, security, CI, agent and service evidence; record findings,
+  missing data, responsible actor and acknowledged handover.
+- Scheduled rounds: after scheduling/security design, support configurable
+  morning/evening or other intervals, missed-run reporting, time zones,
+  cancellation, deduplication and bounded retries; no hidden background
+  service or guarantee while a local host is offline.
+- Continuous alert intake: use existing provider monitoring, explicit
+  threshold policies, freshness and severity, deduplicate alerts, route
+  incidents to accountable roles, and require evidence before resolution.
+- Local safety guards: deterministic enforcement independent of model output;
+  preserve runtime capability limits and add only separately approved,
+  bounded pause/cancel and emergency stop behaviors with verified recovery.
+- Preventive maintenance and shared watch: propose reviewed follow-up tasks
+  from recurring findings; optional cross-workspace state follows C5.
+- External protection: observe provider-native circuit breakers and recovery
+  first; separately designed C6 integrations may consider narrow, explicitly
+  preauthorized protective actions. No general production remediation grant.
+
+Initial C4 exit gate: a disposable fixture demonstrates a normal round,
+a stale/missing observation, a threshold violation, an acknowledged handover,
+an unresolved incident and a reviewed maintenance proposal. No production
+writes. Subsequent gates test missed/duplicate rounds, clock changes, stale
+and replayed alerts, alert storms, unavailable providers, budget overruns,
+unauthorized actions, partial failure, cancellation, recovery, privacy and
+client parity. An AI agent cannot clear an alarm or bypass a safety guard.
 
 ### C5: optional shared coordination
 

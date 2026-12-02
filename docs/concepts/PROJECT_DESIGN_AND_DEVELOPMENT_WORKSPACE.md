@@ -171,6 +171,24 @@ Candidate `Open Project` experience:
     `Prepare Migration` paths.
 11. Preview exact remediation or adoption plans before any write.
 
+## Future project team and agent configuration
+
+Both new and existing project entry modes should support optional team
+configuration: create or reuse named teams, assign one or more individual
+agents, combine both, or skip and work individually. The same setup is
+available later in project settings. Project-scoped assignments reference
+versioned catalog definitions without automatically changing shared teams or
+granting execution rights.
+
+Reuse the enterprise Agent and Team Builder and existing profile, skill and
+model policy boundaries. Configure agent description, instructions, skill
+references and model preferences; review project scope and effective
+capabilities separately. The optional Duty Watch configuration assigns a
+responsible person or agent and inspection policy. See the
+[workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-project-agent-and-team-setup).
+This is a proposed onboarding extension under C2/C4/C5, not a new W-phase
+or authorization to implement or mutate an adopted project.
+
 ## Development Workspace
 
 After a project exists or is opened, Intentloom should support an iterative

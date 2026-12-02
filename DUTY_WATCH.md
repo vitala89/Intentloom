@@ -7308,6 +7308,30 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-02, Agent/team onboarding and operational Duty Watch follow-up
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR #654 head `8d4acf70132706d60fadf1fd03ba2a818dd19a2b`.
+  Inspected workspace UX, project entry modes, portable Duty Watch,
+  Project Doctor and continuous security audit.
+- **Completed:** incorporate operational rounds, watch handover, alert
+  routing, deterministic safety guards and maintenance into existing
+  concept and C4 plan. Add optional team and agent setup to new/existing
+  project onboarding and settings, with reusable teams, individual
+  agents, prompt/skill/model configuration and reviewed scope.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** consolidate into PR #654 to avoid overlapping PRs.
+  Manual read-only watches first; no hidden scheduling or production
+  protection authority. Flat groups first, optional onboarding and no
+  automatic modification of shared definitions.
+- **Validation:** inspected source and preserved existing log content.
+  Local formatting, hooks and tests not run; CI and independent review
+  pending.
+- **Next first action:** review PR and CI, continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
 ### 2026-12-02, Agent and Team Builder roadmap refinement
 
 - **Status:** proposed documentation only; review and CI pending.

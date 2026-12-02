@@ -343,6 +343,20 @@ never grant capabilities, approve its own plan or change a reviewed baseline.
 Generated code and tests remain proposals until the existing review, host
 approval, transaction and independent verification boundaries are satisfied.
 
+For the proposed [operational Duty Watch](../concepts/PORTABLE_DUTY_WATCH_ADOPTION.md#engineering-duty-watch-and-operational-safety),
+reuse Project Doctor, security audits, engineering quality, evidence adapters,
+work/approval graph and Neutron runtime policy enforcement. A watch service
+would coordinate scoped inspection schedules and immutable evidence references;
+the enterprise responsibility resolver owns watch assignment and handover.
+External telemetry systems remain authoritative for production measurements
+and alerts. Deterministic host/runtime policy guards, not model reasoning,
+control local execution limits and fail-closed behavior. Any external
+protective action requires a separately reviewed provider-native mechanism,
+explicit scope, safety policy and authority. The model may explain findings
+and propose actions but cannot override guards or grant itself permissions.
+Scheduled execution, persistence, alert transport and recovery are future
+Design First decisions; local mode must show missed watches when offline.
+
 The proposed Agent and Team Builder is a client-facing composition of existing
 boundaries. Agent definitions reference versioned profile, model, skill and
 capability policies; the enterprise coordination layer owns group membership,
