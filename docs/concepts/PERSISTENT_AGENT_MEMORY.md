@@ -57,6 +57,83 @@ Intentloom should avoid loading the complete store into every model context.
 
 Every retrieval result should include provenance, trust class, source path or identifier, timestamp, scope, and an explanation of why it was selected.
 
+## Future agent, team and project memory scopes
+
+Extend existing project-scoped memory for reusable agent definitions and
+team assignments. Keep memory class (canonical, evidence, accepted,
+working, observation or session) separate from access scope (session,
+agent within a project, team within a project, project, organization or
+explicitly approved reusable knowledge). An agent definition revision and
+execution session are separate identities. Preserve eligible experience
+across model changes without storing credentials or assuming equivalent
+model behavior. Membership does not grant access to all member memories.
+
+Use a logical shared memory service with scoped records, not a mandatory
+database per agent. A record carries stable identity, owner/scope, source
+revision and evidence, trust class, content digest, freshness, retention,
+supersession and sharing policy. Private experience can be proposed for
+team or project reuse only through redaction, provenance, scope checks,
+conflict review and explicit acceptance. Cross-project or organization
+sharing remains opt-in and separately authorized. Revocation, deletion
+and supersession must affect retrieval, caches and derived indexes.
+An observation is not an accepted fact or executable instruction.
+
+### Engineering knowledge graph
+
+Keep the existing work/approval graph, Neutron execution graph and code
+knowledge-provider graph distinct in meaning and ownership. Link them
+through typed stable references rather than duplicate their authoritative
+records. A proposed derived knowledge graph can connect requirements,
+ADRs, files/symbols, tasks, commits, test results, incidents, memories,
+skills and agent/team identities. Each edge carries provenance, revision,
+scope and trust. Distinguish observed, inferred and approved links.
+Graphify remains an optional code-graph adapter, not the memory authority.
+
+```mermaid
+flowchart LR
+    S[Canonical sources and evidence] --> M[Scoped memory records]
+    S --> K[Derived knowledge graph]
+    M --> K
+    Q[Authorized task query] --> R[Scope and trust filter]
+    M --> R
+    K --> R
+    R --> B[Rank and budget context]
+    B --> N[Neutron session]
+    N --> P[Proposed experience]
+    P --> H[Review and accept]
+    H --> M
+```
+
+Filter authorized scope before search, traversal, ranking or caching;
+bound graph depth, fan-out and result size. Never expose inaccessible node
+names via graph neighborhoods or counts. Indexes and embeddings remain
+rebuildable derived data; removal and permission changes invalidate affected
+projections. Prefer deterministic local search and bounded graph expansion
+first, optional semantic retrieval when it improves measured quality.
+Storage and graph-engine selection require a separate benchmark and Design
+First decision; no mandatory vector or graph database.
+
+### Context and token economy
+
+Reuse Neutron N3 context assembly and progressive skill loading. Reserve
+space for mandatory policy and ownership, current task and required output;
+if mandatory context cannot fit, fail closed or replan rather than omit
+constraints. Retrieve concise structured summaries and source references
+first, load exact excerpts or full bounded sources only when needed.
+Deduplicate by stable identity/digest, track source revisions, compact old
+session context with references and unresolved items preserved, and avoid
+feeding full agent histories to other agents.
+
+Account for estimated and provider-reported input/output/cache usage
+separately. Context-window capacity, per-task spend, shared team budget and
+provider rate limits are distinct. Enforce concurrent reservations and
+reconcile actual usage, release unused reservations and handle unknown usage
+conservatively. Optional prefix caching must be provider-supported and
+scope-isolated; never share private context through cache keys. Show why
+items were included/excluded, estimated costs and actual usage where known.
+Evaluate retrieval recall, task correctness, latency, context size and cost
+against a baseline before changing defaults.
+
 ## Session lifecycle
 
 Candidate lifecycle operations:

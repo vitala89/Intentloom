@@ -450,6 +450,61 @@ It must not imply that architectural recommendations are automatically applied.
 `Prepare remediation` creates a reviewable plan. It must not mutate project code
 until the separate approval and transaction gates are satisfied.
 
+## Future project agent and team setup
+
+This is a proposed C2 onboarding extension, not a shipped Desktop feature.
+Both Create New Project and Open Existing Project converge on the same
+optional Team and Agents setup. New projects can configure it during
+onboarding without granting scaffold or execution authority; existing
+projects can configure it after read-only inspection or later in project
+settings without changing repository files merely by opening the project.
+The user may skip setup and work individually.
+
+```mermaid
+flowchart TD
+    N[Create New Project] --> S[Team and Agents setup]
+    E[Open Existing Project / read-only inspect] --> S
+    S --> T[Create or select existing team]
+    S --> A[Select or create individual agents]
+    S --> I[Skip / individual mode]
+    T --> P[Review project assignments]
+    A --> P
+    P --> W[Configure Duty Watch owner and schedule]
+    W --> R[Review and confirm scoped configuration]
+    I --> D[Engineering Workspace]
+    R --> D
+```
+
+Team selection supports creating a new specialist or cross-functional team,
+selecting one or more accessible existing teams, or assigning individual
+agents separately or alongside teams. Show the effective deduplicated roster,
+source membership, responsibility, project scope, and unresolved conflicts.
+Reusing a team must not silently alter its shared definition. Distinguish
+project-local bindings and explicit changes to shared catalog definitions.
+
+The agent editor supports name, description, role, instructions/system prompt,
+versioned skill selection or reviewed custom skills, provider/model or
+automatic routing preference, reasoning effort where supported, context and
+memory policy, capability restrictions, budget, timeout and expected outputs.
+Show provider availability and unsupported settings; never embed credentials
+in prompts or exportable configuration. Preview effective configuration,
+version revisions and explicitly confirm changes. Existing skill trust and
+instruction precedence remain authoritative.
+
+Project settings expose Teams, Agents, and Duty Watch after onboarding.
+Configure a human/agent watchkeeper, checklist and optional schedule, with
+manual rounds first and no implied background monitoring. Display effective
+permissions and costs as limits/estimates, not guarantees. Project assignment
+does not authorize execution or mutation. Execution follows approved plans
+and existing host/runtime policy. Shared team access, role editing and
+scheduling require their respective C3/C4/C5 gates.
+
+Use the same application operations for Desktop, CLI and TUI. Keep onboarding
+keyboard-accessible; preserve focus, clear errors and skip/back navigation.
+Detailed UI, contracts and storage require separate Design First approval.
+See the [C2 builder](../roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#agent-and-team-builder)
+and [operational Duty Watch](../concepts/PORTABLE_DUTY_WATCH_ADOPTION.md#engineering-duty-watch-and-operational-safety).
+
 ## Development Workspace UX
 
 After creation or opening, the project workspace should support repeated feature
@@ -519,6 +574,60 @@ Future route preview
 ```
 
 Route preview remains separate from actual review requests and provider writes.
+
+### Future Code Intelligence and Learning
+
+In the read-only file or diff viewer, selecting code exposes Explain,
+Why, Ask, Compare alternatives, Test me and Practice actions. A side panel
+shows source range/revision, explanation depth, linked evidence and
+uncertainty. A historical rationale is not invented when no design/task or
+Git evidence supports it. Show stale status after source changes and offer
+explicit refresh. A Learning Library may save lessons and personal progress
+without writing project files or sharing private learning data by default.
+
+```mermaid
+flowchart TD
+    V[Read-only file or diff viewer] --> S[Select code or symbol]
+    S --> E[Explain with bounded evidence]
+    E --> Q[Ask or compare alternatives]
+    E --> T[Quiz and feedback]
+    T --> P[Optional isolated practice]
+    E --> L[Personal learning library]
+    P --> L
+```
+
+Keep selectable code, keyboard navigation, focus, accessible syntax
+highlighting, screen-reader labels and streaming status usable. The
+first slice does not require full editor functionality. Practice is separate
+from the repository and does not apply its solution automatically.
+Use shared application/protocol operations; CLI/TUI can request explanations
+by explicit path and range. Proposed desktop editor integration and
+additional learning views require their own Design First review.
+
+### Future Architecture Live Sync
+
+Add an optional resizable Code / Architecture split view to Engineering
+Workspace. Both panes support collapse/restore, keyboard access and
+responsive single-pane navigation. The diagram can switch between approved
+design, observed graph and a reviewed comparison. Selecting code highlights
+matching diagram nodes and relevant edges; selecting a node offers linked
+files/symbols and reveals the chosen source. Show source and diagram
+revision, evidence, mapping confidence and stale/unmapped states.
+Synchronize selection without recursive navigation or automatic model calls.
+Start with existing diff/source viewers and read-only graph projections,
+not a new editor or diagramming engine.
+
+### Future unified Marketplace surface
+
+Expose one searchable Extensions / Marketplace view over existing catalog
+and managed-extension operations. Provide categories, source/publisher,
+version, license, compatibility, trust, permissions, installed/enabled
+status and project/agent scope. Include details and reviewed installation,
+update, disable, revocation and rollback previews. A connected MCP server
+shows available capabilities and whether native or progressive discovery
+is supported. A listing is not a permission grant or executable code.
+Use the same catalog and policy in CLI/TUI/Desktop; do not create a second
+trust store. See the [extension lifecycle](../concepts/EXTENSION_LIFECYCLE.md#future-unified-marketplace).
 
 ## Future Enterprise Team Workspace composition
 

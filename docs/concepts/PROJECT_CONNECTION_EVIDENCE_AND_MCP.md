@@ -339,6 +339,52 @@ external MCP result
 
 An external MCP server must not directly trigger adoption, sync, merge, release, or file mutation.
 
+## Future progressive MCP discovery and Code Mode
+
+Evaluate Cloudflare's Code Mode search-and-execute pattern as an optional
+MCP optimization, not a replacement protocol. References:
+[Cloudflare Code Mode](https://blog.cloudflare.com/code-mode-mcp/) and
+[server implementation guide](https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/).
+Cloudflare reports roughly 1,000 tool-description tokens and a 99.9 percent
+reduction for its large API; this is a provider-specific benchmark, not an
+Intentloom performance guarantee.
+
+Candidate sequence:
+
+1. Inventory registered tools outside the model context; retain native MCP
+   compatibility and explicit connector identity/capability discovery.
+2. Filter by project, agent, task, trust, permissions and connector scope
+   before exposing search results. Load concise metadata and exact schemas
+   on demand, cache by server identity/schema revision/scope and invalidate
+   on tool-list changes, revocation or policy changes.
+3. Start with typed native tool calls and compare baseline versus progressive
+   discovery on real task fixtures; no generated-code execution is necessary
+   for the first optimization.
+4. Only after a separate security decision, evaluate optional Code Mode
+   orchestration in a deny-by-default isolated execution environment.
+   Generated programs can use only approved typed broker functions, not
+   host eval, shell, unrestricted filesystem/network or direct credentials.
+   Enforce schema, capability, approval, quotas, timeouts, call count,
+   concurrency, result size, cancellation and provenance on each subcall.
+   Search must not perform mutations. No batching may bypass per-operation
+   approval or suppress an external side effect.
+5. For provider-native Code Mode endpoints, require sufficient enforceable
+   operation scope, audit evidence and trustworthy per-call authorization.
+   If a provider cannot demonstrate those properties, keep it unavailable
+   for affected operations or use native narrow calls. Do not assume a
+   generic execute tool is safe simply because it is advertised as sandboxed.
+
+Keep tool results untrusted, redact secrets and isolate credentials in the
+host/connector. Handle malicious descriptors, schema changes, unsupported
+capabilities, partial failure, retries, revocation and cancellation.
+Bound intermediate results and return only relevant verified references;
+do not expose unauthorized tool names through search or counts.
+Measure schema/discovery tokens, input/output/cache usage, latency, success,
+cost, unauthorized call rejection and failure recovery against native MCP.
+Use the simplest option that demonstrates a net benefit. Read-only first;
+no new transport, runtime, hosted sandbox or production mutation authority
+is approved. Detailed design and threat review remain mandatory.
+
 ## Transport strategy
 
 ### Phase 1: local stdio

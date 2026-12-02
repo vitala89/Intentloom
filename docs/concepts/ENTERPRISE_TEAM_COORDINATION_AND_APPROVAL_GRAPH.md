@@ -389,6 +389,49 @@ separate ADR, threat model, explicit approval, revalidation, least-privilege
 provider connection, idempotency and recovery. No agent can self-approve,
 merge, or deploy by virtue of completing a task.
 
+### Agent and team composition
+
+The proposed builder lets users create, inspect, edit, version, duplicate,
+archive and reuse agent definitions and compose them into named groups.
+An agent definition is reusable configuration, not a running process or a
+human identity. It references instructions, role and discipline, skill
+versions, model/provider preferences, context policy, allowed capabilities,
+output contracts and advisory budgets. Existing local agent profiles are a
+starting point, not proof that the full builder exists. A run or session
+has a distinct execution identity and references an exact definition revision.
+
+Support specialist groups (Frontend Engineers, Backend Engineers, Quality
+Engineering, DevOps Engineers) and cross-functional delivery teams (Team 1,
+Team 2) composed of humans and agents. An agent definition may be referenced
+by multiple groups. Membership and responsibility are explicit, scoped and
+versioned; they do not grant repository, network, tool, secret or approval
+access. Begin with flat memberships; nested groups are a later candidate
+requiring explicit cycle and inheritance semantics. Provide optional reusable
+team templates and a reviewed team composition, not copied agent identities.
+
+A team can receive a proposed task assignment. The existing responsibility
+resolver must resolve it to eligible participants, accounting for discipline,
+project scope, availability, dependencies and execution budgets. Any suggested
+coordinator remains a scoped agent, not an unrestricted manager. Effective
+capabilities must not exceed the intersection of host policy, project policy,
+approved task grant and agent policy. No delegation may widen them. A group
+assignment must not launch every member implicitly; the reviewed execution
+plan selects the required participants and dependencies.
+
+Use existing Neutron scheduling for agent runs. Record exact agent definition
+revision, group/assignment revision, task, selected provider/model, context
+provenance and results. Membership changes must be revalidated for new runs;
+revocation prevents new unauthorized work and requires fail-closed handling
+of affected in-flight operations. Shared memory remains scoped and reviewed;
+a shared definition does not imply shared private sessions or credentials.
+An authoring agent cannot satisfy an independent approval requirement through
+another team membership.
+
+Detailed storage, identity, migration, membership concurrency, permissions,
+cost limits, lifecycle, client accessibility and external-agent adapters
+require separate Design First review. No new runtime or external write is
+authorized by this proposal.
+
 ## Notification system
 
 ### Notification classes

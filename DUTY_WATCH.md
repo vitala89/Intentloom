@@ -7308,6 +7308,132 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-02, PR #654 formatting repair
+
+- **Status:** formatting repair; CI verification pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Baseline:** PR head `2ad4aa7872fc6432d69820b9e0c90c7d788be8b6`.
+- **Finding:** Compatibility failed at `pnpm format:check` for
+  `DUTY_WATCH.md`; typecheck and lint passed.
+- **Completed:** normalize extra blank lines between recent entries and
+  wrap the long learning-concept entry. Preserve prior log history.
+- **Validation:** inspected CI logs; local Prettier unavailable.
+  CI must confirm formatting, build and tests.
+- **Next first action:** verify CI on the new PR head before owner merge.
+
+### Architecture Live Sync, unified Marketplace and MCP discovery refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR head `3a20f992920599e21cba9cc72c6dcab428c08b98`. Inspected existing
+  workspace UX, graph, extension lifecycle, quality catalog, Desktop
+  ecosystem, MCP client and Neutron tool router documentation.
+- **Completed:** replace external product naming in current PR files
+  with Project Lantern; specify revision-bound source/architecture
+  navigation, unified catalog categories and capability-filtered
+  progressive MCP discovery with optional Code Mode evaluation.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** retain approved versus observed architecture, read-only
+  navigation first, reuse existing extension authorities, native typed
+  MCP before sandboxed orchestration, no automatic installs or new
+  execution authority. Preserve active stabilization order.
+- **Validation:** inspected source and preserved existing log except
+  requested naming substitution; local formatting, hooks and tests not
+  run. CI and independent review pending.
+- **Next first action:** review PR and CI; continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
+### Engineering Academy and code intelligence refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR head `b45d491a8ad64cbcf0e9c7fa4fed029a3dbf3959`. Reviewed Project Lantern
+  learning concept, existing Desktop diff/review paths, workspace UX,
+  engineering knowledge and architecture documents.
+- **Completed:** define source-bound explanation, evidence-backed rationale,
+  quizzes, personal learning library and later isolated practice; link
+  proposed C3/C4 delivery gates and client UX.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** reuse read-only review/viewer first, no replacement IDE,
+  mandatory external service, automatic project writes, or employee scoring.
+  Separate human learning from agent memory and approval. Preserve active
+  stabilization order; later execution requires separate design.
+- **Validation:** inspected source paths and preserved existing log content.
+  Local formatting, hooks and tests not run; CI and independent review
+  pending.
+- **Next first action:** review PR and CI; continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
+### Agent intelligence and controlled learning refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR head `cc2c088fd29344379e2b3282857a7372143100ad`. Inspected persistent memory,
+  controlled learning L1–L8, N3 budget allocator, lexical memory retrieval,
+  semantic ranking and Graphify adapter.
+- **Completed:** define scoped memory, derived graph links, context/spend
+  controls and reviewed agent improvement. Extend canonical memory,
+  learning, Neutron, enterprise and architecture documents.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** local deterministic retrieval first, no mandatory graph
+  database, no automatic skill/prompt activation or model-weight training.
+  Keep C2/C3/C5 and current stabilization sequencing.
+- **Validation:** inspected source and preserved existing log content.
+  Local formatting, hooks and tests not run; CI and independent review
+  pending.
+- **Next first action:** review PR and CI; continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
+### 2026-12-02, Agent/team onboarding and operational Duty Watch follow-up
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR #654 head `8d4acf70132706d60fadf1fd03ba2a818dd19a2b`.
+  Inspected workspace UX, project entry modes, portable Duty Watch,
+  Project Doctor and continuous security audit.
+- **Completed:** incorporate operational rounds, watch handover, alert
+  routing, deterministic safety guards and maintenance into existing
+  concept and C4 plan. Add optional team and agent setup to new/existing
+  project onboarding and settings, with reusable teams, individual
+  agents, prompt/skill/model configuration and reviewed scope.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** consolidate into PR #654 to avoid overlapping PRs.
+  Manual read-only watches first; no hidden scheduling or production
+  protection authority. Flat groups first, optional onboarding and no
+  automatic modification of shared definitions.
+- **Validation:** inspected source and preserved existing log content.
+  Local formatting, hooks and tests not run; CI and independent review
+  pending.
+- **Next first action:** review PR and CI, continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
+### 2026-12-02, Agent and Team Builder roadmap refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder`
+- **Objective:** Enable user-defined agents, specialist groups and mixed
+  delivery teams as a proposed AI software factory capability.
+- **Baseline:** main `43819a8aedb40f52d31745772d308cd2fbce1194`; PR #653 merged.
+  Inspected local profile store, profile CLI, enterprise coordination and
+  Neutron execution boundaries.
+- **Completed:** extend C2 with agent definitions, flat memberships, reusable
+  templates and reviewed assignment previews; link C3 execution and C5
+  optional shared catalog. Document versioning, scope, revocation, budgets
+  and separation of membership from permission and approval.
+- **Triage:** 7/10 (blast radius 2, ambiguity 1, risk 1, verification 1,
+  unknowns 2); frontier/high recommended; no delegation. Stop at docs review.
+- **Validation:** inspected source and preserved existing Duty Watch content.
+  Local formatting, hooks and tests not run; CI and independent review pending.
+- **Decisions:** preserve C1–C6 and active stabilization order; flat memberships
+  first; no additional scheduler, automatic authority, or implementation.
+- **Next first action:** review docs PR and CI; continue existing stabilization.
+  Prepare phase-specific system designs before implementation.
+
 ### 2026-12-02, AI software factory planning refinement
 
 - **Status:** proposed documentation only; review and CI pending.

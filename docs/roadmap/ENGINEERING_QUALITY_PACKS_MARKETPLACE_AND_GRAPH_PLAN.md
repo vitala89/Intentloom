@@ -688,6 +688,12 @@ proven.
 An unrestricted executable marketplace is not required for the product to be
 useful.
 
+The future unified Marketplace presentation may aggregate quality packs
+with other managed extension categories under the existing lifecycle.
+Quality catalog phases and executable marketplace approval gates remain
+authoritative; the shared UI does not relax them. See the
+[extension concept](../concepts/EXTENSION_LIFECYCLE.md#future-unified-marketplace).
+
 ## Catalog metadata
 
 Candidate entry fields:

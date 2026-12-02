@@ -171,6 +171,24 @@ Candidate `Open Project` experience:
     `Prepare Migration` paths.
 11. Preview exact remediation or adoption plans before any write.
 
+## Future project team and agent configuration
+
+Both new and existing project entry modes should support optional team
+configuration: create or reuse named teams, assign one or more individual
+agents, combine both, or skip and work individually. The same setup is
+available later in project settings. Project-scoped assignments reference
+versioned catalog definitions without automatically changing shared teams or
+granting execution rights.
+
+Reuse the enterprise Agent and Team Builder and existing profile, skill and
+model policy boundaries. Configure agent description, instructions, skill
+references and model preferences; review project scope and effective
+capabilities separately. The optional Duty Watch configuration assigns a
+responsible person or agent and inspection policy. See the
+[workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-project-agent-and-team-setup).
+This is a proposed onboarding extension under C2/C4/C5, not a new W-phase
+or authorization to implement or mutate an adopted project.
+
 ## Development Workspace
 
 After a project exists or is opened, Intentloom should support an iterative
@@ -239,6 +257,85 @@ but deterministic Intentloom systems remain authoritative for:
 
 The agent may reason, propose, edit within granted scope, and explain failures.
 It cannot approve its own plan or silently widen permissions.
+
+## Future Code Intelligence and Engineering Academy
+
+Proposed human-learning capability, distinct from Controlled Agent Learning.
+The goal is for engineers to understand, question and independently modify
+AI-generated or existing code, not simply accept an explanation as correct.
+Project Lantern is the internal codename for the proposed learning
+experience: selection-based explanations, follow-up questions,
+comprehension quizzes, learning libraries and Git change briefs.
+The feature remains an independently designed Intentloom capability.
+
+Start with the existing read-only review/diff surface and a bounded source
+viewer; do not build a replacement IDE as a prerequisite. Select a line,
+symbol, expression, file range or changed hunk and request an explanation.
+Offer plain-language and deeper technical levels, walkthrough, alternatives
+and trade-offs, edge cases, follow-up questions and relevant test examples.
+Distinguish what the code does from why it was chosen. The latter must cite
+an applicable requirement, approved design/ADR, task, commit or recorded
+review when available. Otherwise label the rationale as inference or unknown;
+never fabricate historical author or agent intent.
+
+Bind every explanation to a project, revision or proposal digest, source
+range and content digest. Use authorized bounded context, skill references,
+code graph and accepted engineering evidence. Display provenance, uncertainty,
+and stale results when the source changes. The model cannot approve a code
+change or treat a lesson as an accepted architecture decision.
+
+A learner may request a short quiz, predict an output, explain a trade-off,
+find an error, or implement an alternative in a separate practice workspace.
+Show feedback and references. Start with deterministic non-executing quizzes
+and worked examples; later execute learner code only in an explicitly
+approved isolated harness with bounded CPU, memory, time and tool/network
+access, no production secrets, and no project writes. Distinguish generated
+test suggestions from actually executed tests.
+
+An optional personal Learning Library stores source-bound lessons, learner
+notes, attempts and review reminders with visible retention/export/deletion
+controls. Keep learning history separate from agent memory, project approval
+and employee performance evaluation. Only explicitly reviewed, redacted
+knowledge may be proposed for shared memory. Quiz success is neither a code
+review nor an authorization. Team participation is opt-in; no individual
+productivity scoring or mandatory surveillance.
+
+Extend the same typed explanation contract later to architecture diagrams,
+ADRs, API contracts, test failures and operational incidents. Begin with
+TypeScript/JavaScript examples and existing project review paths; other
+languages and editor integrations follow measured demand. External editor
+bridges must be opt-in, selection-scoped and separately threat-reviewed.
+See the [workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-code-intelligence-and-learning)
+and [delivery gates](../roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#code-intelligence-and-human-learning).
+No runtime implementation or external provider access is authorized.
+
+## Future Architecture Live Sync
+
+Provide bidirectional navigation between a selected file, symbol or code
+range and the corresponding architecture components and dependencies.
+Reuse existing normalized observed graph, code knowledge providers,
+approved design artifacts, conformance evidence and stable work-graph
+references. Do not introduce a competing graph authority.
+
+Keep designed, observed and proposed architecture distinct. Map code to
+approved design elements using explicit versioned links, with inferred
+links labeled as candidates and unknown/ambiguous mappings visible.
+A mapping binds project/root, repository revision or working-tree snapshot,
+path, symbol/range, content digest and diagram/component revision. Many
+files may map to one component and vice versa. A new code revision
+invalidates affected mappings and explanations; use bounded incremental
+refresh and show pending, stale, unavailable and unmapped states.
+
+A split view can show code on one side and architecture on the other.
+Either pane may be hidden, restored or resized. Selecting a source location
+highlights related authorized nodes; selecting a node opens its related
+files or symbols, offering a chooser for ambiguous matches. Preserve
+selection and prevent feedback loops. Support dependency traversal and
+architecture explanations from the same authorized snapshot. A detected
+difference creates an evidence-backed drift finding or design proposal;
+it never silently rewrites the approved architecture. Start read-only
+with explicit refresh; later live file watching and graph updates require
+separate reliability, privacy, performance and Design First approval.
 
 ## Shared surface model
 

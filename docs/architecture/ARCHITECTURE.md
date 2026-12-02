@@ -343,6 +343,31 @@ never grant capabilities, approve its own plan or change a reviewed baseline.
 Generated code and tests remain proposals until the existing review, host
 approval, transaction and independent verification boundaries are satisfied.
 
+For the proposed [operational Duty Watch](../concepts/PORTABLE_DUTY_WATCH_ADOPTION.md#engineering-duty-watch-and-operational-safety),
+reuse Project Doctor, security audits, engineering quality, evidence adapters,
+work/approval graph and Neutron runtime policy enforcement. A watch service
+would coordinate scoped inspection schedules and immutable evidence references;
+the enterprise responsibility resolver owns watch assignment and handover.
+External telemetry systems remain authoritative for production measurements
+and alerts. Deterministic host/runtime policy guards, not model reasoning,
+control local execution limits and fail-closed behavior. Any external
+protective action requires a separately reviewed provider-native mechanism,
+explicit scope, safety policy and authority. The model may explain findings
+and propose actions but cannot override guards or grant itself permissions.
+Scheduled execution, persistence, alert transport and recovery are future
+Design First decisions; local mode must show missed watches when offline.
+
+The proposed Agent and Team Builder is a client-facing composition of existing
+boundaries. Agent definitions reference versioned profile, model, skill and
+capability policies; the enterprise coordination layer owns group membership,
+responsibilities and team assignments. Neutron resolves a reviewed assignment
+into a bounded execution identity and runs it through the existing scheduler.
+A group is not an execution identity or permission grant. Each run binds the
+agent definition revision, project scope, authorized capabilities and budget;
+identity, secrets, approval and storage decisions remain behind the existing
+host and future shared-state trust boundaries. See the
+[agent composition concept](../concepts/ENTERPRISE_TEAM_COORDINATION_AND_APPROVAL_GRAPH.md#agent-and-team-composition).
+
 ```mermaid
 flowchart TD
     U[Developers and product owners] --> C[CLI / TUI / Desktop]
@@ -368,6 +393,53 @@ status. Agents receive scoped grants, never user credentials or implicit
 approval rights. An independently approved adapter would be needed for any
 external write. No network service, new package, persistence schema, or
 runtime mutation is authorized by this direction.
+
+### Future agent intelligence and memory boundary
+
+Reuse existing memory, skill, evidence and Neutron context authorities.
+The proposed scoped memory service manages records and acceptance;
+derived search and graph projections are rebuildable. Enterprise
+coordination supplies reviewed scope/membership references, not blanket
+memory access. Neutron assembles a bounded context for each execution
+identity and exact task revision. Learning proposals remain inactive
+until independent evaluation and human approval through existing
+transaction boundaries; deterministic host policy owns enforcement.
+See [persistent memory](../concepts/PERSISTENT_AGENT_MEMORY.md#future-agent-team-and-project-memory-scopes)
+and [controlled learning](../concepts/CONTROLLED_AGENT_LEARNING_AND_PROCEDURAL_MEMORY.md#future-controlled-agent-improvement-loop).
+No storage technology, new package, autonomous training or activation
+is approved by this direction.
+
+### Future human learning boundary
+
+Engineering Academy is a proposed presentation/use-case capability reusing
+bounded source inspection, review evidence, knowledge-provider adapters
+and Neutron context. The selected source revision, range and digest bind
+explanations and lessons. The application owns authorization and provenance;
+clients only render and request structured operations. Personal learning
+records are separate from accepted agent/project memory and approval
+records. Later practice execution must use an independently approved
+isolated harness, never the source viewer or unrestricted shell. See the
+[workspace concept](../concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-code-intelligence-and-engineering-academy).
+No full IDE, new storage dependency, external editor capture or execution
+authority is implied.
+
+### Future architecture navigation and extension discovery boundaries
+
+Architecture Live Sync consumes existing approved design artifacts and
+normalized observed/code-provider graphs. Application operations own
+source-to-component mappings, scope and revision validity; clients own
+selection and optional pane layout only. Inferred mappings are not
+canonical design changes. The unified Marketplace aggregates existing
+extension and quality catalog metadata; managed extension lifecycle,
+trust and capability policies remain authoritative.
+
+Progressive MCP discovery and optional Code Mode are candidate tool-router
+optimizations, not a new protocol or unrestricted execution authority.
+Neutron retains per-operation policy enforcement; a sandbox may only use
+typed, authorized host calls. See the
+[MCP concept](../concepts/PROJECT_CONNECTION_EVIDENCE_AND_MCP.md#future-progressive-mcp-discovery-and-code-mode).
+Do not approve new runtime, transport, executable marketplace or storage
+dependencies in this documentation increment.
 
 ## Data flow and ownership
 

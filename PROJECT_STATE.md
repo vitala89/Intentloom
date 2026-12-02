@@ -42,6 +42,39 @@ proposal generation and independent verification. Existing lifecycle,
 Neutron and enterprise boundaries remain authoritative. No new runtime
 capabilities or implementation authorization are implied.
 
+Proposed refinement (2026-12-02): extend portable Duty Watch with operational
+rounds, assigned watchkeepers, evidence-backed logs, alert routing, incident
+handover and deterministic safety guards. C2/C4/C5/C6 retain ownership of
+responsibility, evidence, shared state and separately approved actions.
+No scheduled monitor, production protection or new runtime authority is
+claimed or authorized.
+
+Proposed refinement (2026-12-02): C2 includes an Agent and Team Builder for
+reusable agent definitions, specialist groups, mixed delivery teams and
+assignment previews. C3 owns bounded execution integration; C5 owns optional
+shared catalog synchronization. Existing local profiles and Neutron scheduling
+are foundations, not a shipped team builder. No implementation authorization.
+
+Proposed refinement: agent intelligence extends existing memory and
+controlled learning with scoped agent/team experience, derived knowledge
+graph references, token and spend controls, and independently evaluated
+human-approved improvements. Existing L1–L8 and N3 are foundations, not
+evidence of a shipped multi-agent learning system. No new runtime or
+autonomous learning authority is implied.
+
+Proposed refinement: Engineering Academy complements controlled agent
+learning with source-bound code explanations, evidence-based rationale,
+quizzes and optional personal learning records; isolated practice and
+editor bridges require later design/security approval. Existing diff review
+and context assembly are foundations, not a shipped learning editor.
+
+Proposed refinement: Project Lantern names the human-learning concept.
+Architecture Live Sync adds revision-bound bidirectional source/diagram
+navigation; unified Marketplace composes existing extension/quality
+catalogs; progressive MCP discovery and optional Code Mode extend the
+existing tool-router optimization candidates. These are documentation
+proposals, not shipped features or implementation authority.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,

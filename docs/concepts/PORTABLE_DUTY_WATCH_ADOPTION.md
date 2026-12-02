@@ -156,3 +156,88 @@ Applye already has mature AIF-era governance. Its intended role mapping is:
 
 An Applye adoption must therefore map and enhance these files, not create
 competing defaults.
+
+## Engineering Duty Watch and operational safety
+
+Proposed product direction; not an implemented monitoring service. Extend
+the existing portable handover concept with an operational watch for a
+software factory, inspired by engineering rounds and protective automation.
+The existing repository duty log remains a handover source, not a telemetry
+database. Preserve adopted project-owned log mappings; export concise
+reviewed summaries rather than rewriting the existing history.
+
+### Watch assignment and inspection
+
+A project owner configures watch scopes, responsible human or agent roles,
+delegation, shift schedule and time zone, inspection checklist, evidence
+sources and escalation policy. Morning/evening rounds are examples, not
+mandatory hours. Manual rounds and offline evidence import are first.
+Later scheduling must be opt-in, bounded, and explicit about missed or
+overlapping runs, daylight-saving changes, downtime, cancellation and
+unavailable sources. It must not pretend to run while the local host is off.
+
+Reuse existing Project Doctor, security audit, quality/conformance, task
+graph, provider and release evidence. Candidate read-only connectors can
+observe service health, latency, errors, database and queue saturation,
+backup/restore evidence, deployments, CI, agent task health, budget usage
+and security alerts. Prometheus, Grafana-compatible sources or existing
+provider monitoring may supply evidence; do not build a replacement
+observability stack or assume these integrations are implemented.
+
+Each inspection record includes stable watch/run ID, project/environment,
+responsible actor and role, checklist/policy revision, timestamps, observed
+values with units and source provenance, severity and freshness, missing
+or unavailable observations, related incidents/actions and handover status.
+Preserve append-only history or equivalent auditable corrections. Never
+report healthy when a required observation is stale, absent or unsupported.
+The receiving watchkeeper acknowledges the handover and unresolved items;
+acknowledgement is not remediation or an approval.
+
+### Alarms, incidents and safety guards
+
+Scheduled rounds complement, rather than replace, event-driven detection.
+Ingest provider alerts through approved read-only connectors and route
+them using existing responsibility, inbox, notification and work graph
+boundaries. Track open, acknowledged, mitigated and resolved incidents;
+deduplicate alerts and escalate unacknowledged critical events. Resolution
+requires verified evidence and, where required, independent human review.
+
+Separate observation, notification, protection and recovery. Warning and
+critical thresholds are project/environment-specific, versioned and
+reviewed, with units, evaluation windows, freshness, hysteresis or
+cooldown, and explicit unknown state. Use deterministic evaluation for
+enforcement; AI may explain findings, suggest runbooks and draft incident
+tasks, but does not choose or bypass safety limits during execution.
+
+Existing local runtime capability, time, concurrency and budget constraints
+remain authoritative. Candidate safeguards include denying an unauthorized
+tool or write, suspending new agent dispatch, bounded cancellation of an
+affected task, retry caps and a manual emergency stop. Never imply that a
+stop can undo completed external side effects. Preserve in-flight transaction
+integrity, evidence, and recovery state. Resuming requires fresh validation
+and a reviewed authorization where policy requires it.
+
+Production circuit breakers, failover, traffic shedding or rollback belong
+to the affected service or provider-native control plane. Intentloom first
+observes their state. A later integration may invoke a narrowly scoped,
+explicitly preauthorized deterministic protective action only after separate
+Design First approval, threat review and sandbox proof. Define blast radius,
+idempotency, rate limits, recovery, escalation and safe failure. No generic
+shell, self-approved deployment, automatic production restart, data deletion
+or unrestricted remediation is authorized. Safety-critical enforcement
+must not depend on an LLM, UI, network connection or a scheduled AI round.
+
+### Preventive maintenance and privacy
+
+Turn recurring evidence-backed findings into reviewed maintenance tasks:
+dependency and certificate expiry, backup verification, recurring CI
+failures, resource saturation, security drift and agent cost anomalies.
+Assign an owner and due date through the existing work graph; distinguish
+suggestion from approved work. Keep secrets and personal activity out of
+logs, enforce least privilege, retention and scope separation, and prohibit
+individual productivity surveillance.
+
+The staged plan and exit gates are maintained in the
+[enterprise delivery extension](../roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#operational-duty-watch-and-safety).
+Detailed contracts, state transitions, scheduling, persistence, provider
+adapters and protective actions require separate Design First review.
