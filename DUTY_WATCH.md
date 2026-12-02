@@ -7387,7 +7387,6 @@ entry directly below this section.
 - **Next first action:** review PR and CI; continue existing stabilization;
   obtain phase-specific Design First approval before implementation.
 
-
 ### 2026-12-02, Agent/team onboarding and operational Duty Watch follow-up
 
 - **Status:** proposed documentation only; review and CI pending.
