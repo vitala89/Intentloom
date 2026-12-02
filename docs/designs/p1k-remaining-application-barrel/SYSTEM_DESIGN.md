@@ -4121,7 +4121,8 @@ remains the architectural roadmap. This section records behavior verified on
 `main` at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 implementation,
 PR #650) and the extraction contract for slice P1K.12 only. That planner
 source is unchanged on `main` at `9d2a9741d99123f11c5e45fb473e984e5ca14e0d`
-(PR #652, documentation only). This correction rebases onto that main. The
+(PR #652, documentation only) and at `43819a8aedb40f52d31745772d308cd2fbce1194`
+(PR #653, documentation only). This correction rebases onto that main. The
 design text did not accept itself. A pull request merge, green CI, or the
 parent roadmap does not accept the matrix in section 27.17.
 
@@ -4231,15 +4232,19 @@ message. The caller receives that same exception object.
 `fs.list(root)` with no catch. A rejection propagates unchanged through
 `planProjectAdoption` and `planPackUpdate`. The artifact loop does not start.
 
-`projectRelativePaths` then filters the entries. For each path,
-`governanceArtifacts` calls `readGovernanceArtifact`. That function returns
-null for `secretLikePath` without calling `fs.read`. Otherwise it evaluates
-`fs.read(inside(root, path))` inside one `try`. Any throw from that `try`,
-including an `fs.read` rejection or an `inside` path-traversal throw, returns
-null. `governanceArtifacts` omits that artifact and continues with the next
-path. A swallowed artifact-read failure is not a propagated exception. A later
-readable artifact is still collected, and `planGovernanceAdoption` still runs
-with the artifacts that were kept.
+`projectRelativePaths` then filters the entries. Paths that normalize to `""`,
+`".."`, any `"../"` prefix, or an ignored scan path are dropped and never reach
+`readGovernanceArtifact`, so an ordinary `fs.list` fixture cannot drive an
+`inside` path-traversal throw through the scan loop. For each path that
+survives that filter, `governanceArtifacts` calls `readGovernanceArtifact`.
+That function returns null for `secretLikePath` without calling `fs.read`.
+Otherwise it evaluates `fs.read(inside(root, path))` inside one `try`. Any throw
+from that `try`, including an `fs.read` rejection or an `inside`
+path-traversal throw for a kept relative path, returns null.
+`governanceArtifacts` omits that artifact and continues with the next path. A
+swallowed artifact-read failure is not a propagated exception. A later readable
+artifact is still collected, and `planGovernanceAdoption` still runs with the
+artifacts that were kept.
 
 `checksum`, `ownershipClassForPath`, and `roleCandidatesForPath` run after
 that `try`. A throw from one of them is not caught and is not a swallowed
@@ -4680,7 +4685,13 @@ the real scanner.
 
 **Real planner integration.** No module mock of `planProjectAdoption`. Use the
 real delegate and an injected `FileSystem`. These tests do not replace the
-delegation assertions above.
+delegation assertions above. `projectRelativePaths` filters traversal-shaped
+list entries before `readGovernanceArtifact` calls `inside`, so Stage A must
+not prescribe a real-planner fixture whose sole purpose is to make `inside`
+throw before `read`. The shared `try`/`catch` shape for `inside` stays in
+sections 27.3, 27.10, and the sequence diagram; integration coverage for
+swallowed artifact-read failures uses an ordinary kept path whose `fs.read`
+throws.
 
 - Second symlink check: `isSymbolicLink` returns false for the wrapper and
   true for the delegate. The rejection is
@@ -4691,13 +4702,11 @@ delegation assertions above.
   call. The caller receives that same exception object (`rejects.toBe`).
 - `fs.list` failure propagation: the rejection is that same exception object
   (`rejects.toBe`). No `read` runs after that throw.
-- `fs.read` failure omission and continued scanning: one ordinary path's
-  `read` throws and another ordinary path returns content. Planning fulfills.
-  The failed artifact is absent and the readable artifact is still collected.
-  The caught rejection is not the planning result.
-- `inside` failure omission: one path makes `inside` throw before `read`.
-  Planning fulfills, that artifact is absent, `read` is not called for that
-  path, and a later readable artifact is still collected.
+- `fs.read` failure omission and continued scanning: one ordinary path that
+  survives `projectRelativePaths` has `read` throw and another ordinary kept
+  path returns content. Planning fulfills. The failed artifact is absent and
+  the readable artifact is still collected. The caught rejection is not the
+  planning result.
 - A secret-like path is omitted without `fs.read`, and a later ordinary path
   is still read.
 - Unchanged filesystem reference: `list` and `read` run on the injected

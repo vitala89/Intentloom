@@ -334,6 +334,15 @@ owns its staged roadmap. Engineering Workspace continues to own feature
 intent, design, and project planning. Neutron continues to own agent task
 execution, not organizational identity or approval authority.
 
+For the proposed requirements-to-task-graph bridge, Engineering Workspace
+owns requirement versions, acceptance criteria and design approval. The
+enterprise work graph owns traceability, human/agent assignments and shared
+handoffs. Neutron owns validated execution-graph projections, scheduling and
+bounded agent execution. A planning model may propose a structured graph,
+never grant capabilities, approve its own plan or change a reviewed baseline.
+Generated code and tests remain proposals until the existing review, host
+approval, transaction and independent verification boundaries are satisfied.
+
 ```mermaid
 flowchart TD
     U[Developers and product owners] --> C[CLI / TUI / Desktop]

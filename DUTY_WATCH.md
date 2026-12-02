@@ -7373,7 +7373,9 @@ entry directly below this section.
 - **Commits:** this watch's commit on that branch
 - **Pull request:** https://github.com/vitala89/Intentloom/pull/651
 - **Objective:** Correct the remaining review findings in sections 27.3, 27.9,
-  27.10, 27.14, and 27.15, and in the two Mermaid sources.
+  27.10, 27.14, and 27.15, and in the two Mermaid sources; merge `main` at
+  `43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653) while keeping PR #652
+  and PR #653 roadmap and architecture edits.
 - **Completed:** `fs.list` failures stay uncaught in `governanceArtifacts` and
   propagate unchanged. `readGovernanceArtifact` catches one `fs.read` or
   `inside` failure, omits that artifact, and the scan continues. Wrapper
@@ -7382,43 +7384,37 @@ entry directly below this section.
   sequence diagram. The leaf's type-only edge names `ValidationRequirement`,
   `AcceptedException`, and `AdoptionPlan` from `@intentloom/core/adoption`.
   The delegate keeps its `PlanProjectAdoptionOptions` edge. Stage A separates
-  module-mocked delegation from real planner integration and keeps the earlier
-  characterization cases. Stage B states the full `package.json` `exports` map
-  and relocates the pack-update source assertions without moving the existing
-  p1i3 export-key assertion. PR #652's Duty Watch entry and Project State
-  collaboration paragraph stay.
+  module-mocked delegation from real planner integration, documents that
+  `projectRelativePaths` drops traversal-shaped list entries before `inside`, and
+  does not prescribe an unreachable `inside` integration fixture. Stage B states
+  the full `package.json` `exports` map and relocates the pack-update source
+  assertions without moving the existing p1i3 export-key assertion. PR #652's
+  and PR #653's Duty Watch entries, `PROJECT_STATE.md` collaboration and
+  refinement paragraphs, and merged roadmap or architecture edits are kept.
 - **Not completed:** independent review, owner acceptance of section 27.17,
-  merge, implementation, and pull-request CI for this commit. Those are the
-  next watch's checks, not results of this one.
+  merge, and implementation. Pull-request CI for the final merge head is
+  recorded in PR #651 after push.
 - **Triage:** 4/10 (blast radius 0, ambiguity 0, risk 1, verification 2,
   unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning effort:
   medium. Context budget: moderate. Delegation: none. Grilling skipped: one
   reading of the review findings. Stop at independent design review.
 - **Files or packages changed:** `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`,
   `pack-update-planning-dependencies.mmd`, `pack-update-planning-sequence.mmd`,
-  `PROJECT_STATE.md`, `DUTY_WATCH.md`.
-- **Validation:** `git diff --check` PASS. `pnpm docs:build` PASS, build
-  complete in 6.76s, with the existing Rolldown warnings. VitePress does not
-  render Mermaid. The section 27 fences equal the `.mmd` sources, and the
-  sequence `alt`/`loop`/`end` blocks balance. `pnpm verify` PASS at 00:40
-  Europe/Berlin (started 23:36 UTC, ended 23:40 UTC): typecheck PASS, oxlint
-  PASS with 307 existing warnings, format check PASS, 402 files, 3388 passed,
-  3 skipped, build PASS, `git diff --check` PASS. Repository `.githooks` are
-  not the active hook path. `pnpm hooks:install` was not run. The commit
-  message was validated with `scripts/validate-commit-message.mjs`.
+  `PROJECT_STATE.md`, `DUTY_WATCH.md`, and files merged from `main` for PR #653.
+- **Validation:** recorded in PR #651 quality evidence for the merge head.
 - **Decisions and assumptions:** planner source on `23f5176` is unchanged.
   `checksum`, ownership, and role-candidate calls stay outside the read `try`,
   so a throw there propagates. Section 27.17 is not accepted by this edit.
 - **Risks or compatibility impact:** none in runtime. An implementation that
   follows the previous diagram would treat a single read failure as a rejected
   plan.
-- **Open issues or blockers:** independent design review. Pull-request CI for
-  this commit is not yet recorded here.
+- **Open issues or blockers:** independent design review.
 - **Next first action:** Review sections 27.3, 27.8, 27.9, 27.10, 27.14, and
   27.15 against `planPackUpdate` and `readGovernanceArtifact` on `23f5176`.
   Do not merge and do not start implementation.
-- **Evidence:** `packages/application/src/index.ts` lines 375–422 and
-  `packages/application/src/project-adoption/governance-adoption-plan.ts`.
+- **Evidence:** `packages/application/src/index.ts` lines 375–422,
+  `packages/application/src/project-adoption/governance-adoption-plan.ts`, and
+  `packages/application/src/project-scan-exclusions.ts` (`projectRelativePaths`).
 
 #### Duty completion checklist
 
@@ -7433,6 +7429,32 @@ entry directly below this section.
 - [x] `DUTY_WATCH.md` handoff completed
 - [x] Related roadmap, ADR, changelog, migration, or reference docs updated
 - [x] Failed or unavailable checks recorded
+
+### 2026-12-02, AI software factory planning refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/requirements-to-task-graph`
+- **Objective:** Explicitly cover AI-assisted requirements decomposition and
+  bounded code/test generation in the existing full-lifecycle team roadmap.
+- **Baseline:** main `9d2a9741d99123f11c5e45fb473e984e5ca14e0d`; PR #652 merged.
+  Inspected Feature Intent plan implementation, Neutron task-graph tests,
+  architecture, Engineering Workspace, Neutron and enterprise roadmaps.
+- **Finding:** the inspected Feature Intent planner returns fixed review
+  steps; Neutron has graph validation. A complete AI-assisted bridge from
+  high-level requirements to editable engineering task proposals is not
+  demonstrated by those components.
+- **Completed:** document C1 planning and C3 code/test proposal acceptance
+  gates and clarify architectural ownership. No duplicate graph or scheduler.
+- **Triage:** 7/10 (blast radius 2, ambiguity 1, risk 1, verification 1,
+  unknowns 2); frontier/high recommended; no delegation. Stop at docs review.
+- **Validation:** inspected source and preserved existing Duty Watch content.
+  Local formatting, hooks and tests not run; CI and independent review pending.
+- **Decisions:** retain C1–C6 and active stabilization order; no W13 or new
+  implementation authority. Existing Design First and human approval gates
+  remain unchanged.
+- **Next first action:** review documentation PR and CI; continue existing
+  stabilization. Prepare phase-specific system designs before implementation.
 
 ### 2026-12-01, AI-driven development lifecycle and collaboration roadmap
 

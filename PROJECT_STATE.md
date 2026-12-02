@@ -1,13 +1,16 @@
 # Intentloom Project State
 
-Last verified: 2026-11-29 for main `23f5176f31586518cb4d0825bdb7b3dbae682729`
-(P1K.11 merge PR #650) and in-flight P1K.12 Pack Update Planning Design
-First (documentation only). The design branch is reconciled onto main
-`9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Both that collaboration
-paragraph and this P1K.12 note are kept. Section 27.17 remains **PROPOSED**.
-Local checks for the 2026-12-02 design correction passed at 00:40
-Europe/Berlin: `git diff --check`, `pnpm docs:build` (build complete in
-6.76s), and `pnpm verify` (402 files, 3388 passed, 3 skipped). The
+Last verified: 2026-12-02 for in-flight P1K.12 Pack Update Planning Design
+First (documentation only, PR #651) reconciled onto main
+`43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653) atop
+`9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Planner behavior on main
+remains at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 merge PR #650).
+The collaboration paragraph (PR #652) and the 2026-12-02 refinement paragraph
+(PR #653) are kept. Section 27.17 remains **PROPOSED**. Local checks for the
+2026-12-02 merge reconciliation are recorded in PR #651 for the branch head.
+Earlier local checks for the design correction passed at 00:40 Europe/Berlin:
+`git diff --check`, `pnpm docs:build` (build complete in 6.76s), and
+`pnpm verify` (402 files, 3388 passed, 3 skipped). The
 Documentation workflow does not run on pull requests. Documentation run
 [46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
 CodeQL run
@@ -49,6 +52,12 @@ and provider-authoritative deployment evidence are recorded in the
 This does not claim implementation, supersede the active stabilization
 sequence, authorize a W13, or grant new runtime or external mutation
 permissions. Detailed Design First approval remains required.
+
+Proposed refinement (2026-12-02): C1 explicitly includes AI-assisted
+requirements-to-task-graph planning; C3 includes bounded code and test
+proposal generation and independent verification. Existing lifecycle,
+Neutron and enterprise boundaries remain authoritative. No new runtime
+capabilities or implementation authorization are implied.
 
 ## Repository model
 

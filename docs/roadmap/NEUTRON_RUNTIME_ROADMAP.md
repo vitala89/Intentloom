@@ -133,6 +133,22 @@ Represents work as a structured dependency graph. Each node records at least:
 - retry and cancellation policy;
 - context, token, and execution budgets.
 
+The future requirements-to-task-graph bridge should turn approved Feature
+Intent and architecture inputs into a reviewable, versioned task proposal.
+It must reuse the canonical enterprise work graph and validated Neutron
+execution graph rather than introduce another scheduler. Proposed tasks
+carry requirement and acceptance-criterion references, dependencies, expected
+artifacts, scope, verification steps, role and budget estimates. Deterministic
+validation rejects missing or circular dependencies and detects stale inputs
+and uncovered criteria. Human review can split, merge, edit or reject tasks;
+accepted revisions are bound to their source digests. Subsequent changes
+invalidate affected approvals and require revalidation. A plan alone grants
+no execution or mutation capability.
+
+The delivery scope and acceptance gates are in the enterprise plan's
+[C1 requirements-to-task-graph extension](ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#requirements-to-task-graph-planning).
+This is a proposal, not a claim of implemented AI decomposition.
+
 ### Evaluator
 
 Evaluates both the proposed result and the execution process. It checks context
