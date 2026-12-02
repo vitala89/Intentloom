@@ -202,9 +202,19 @@ inclusive. P1K.11 implementation is merged (PR #650,
 Documentation [46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
 CodeQL [46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
 Compatibility [46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515).
-P1K.12 Pack Update Planning Design First is **proposed** (section 27 of
-`docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`). It is not
-accepted and not implemented. P1K.13 through P1K.17 have not started.
+P1K.12 Pack Update Planning design is merged (PR #651,
+`a787faf0524414b63a4e65ad0335bb07bd65aa3d`, 2026-12-02 23:20:06
+Europe/Berlin). The Project Owner accepted section 27.17 after that merge.
+The Compatibility workflow changes in PR #651 are an accepted scope
+deviation. Main verification of `a787faf` succeeded and made the conditional
+implementation authorization effective. The extraction is in review, not
+merged. Stage A is `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production
+move is `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. Measured `index.ts` is
+629 effective and 659 physical lines; `plan-pack-update.ts` is 52 effective
+and 57 physical lines. `planPackUpdate` is 38 effective and 41 physical
+lines. SCC membership remains `[3]` import-only and `[4, 27, 3]` re-export
+inclusive, with the same members as section 8.1. The leaf stays outside
+both. P1K.13 through P1K.17 have not started.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the

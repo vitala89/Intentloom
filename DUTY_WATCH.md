@@ -251,15 +251,27 @@ CodeQL
 [46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
 Compatibility
 [46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515).
-**P1K.12 Pack Update Planning Design First** is in independent design review;
-implementation is unauthorized. Design PR #649 merged at
+**P1K.12 Pack Update Planning** design merged as PR #651
+(`a787faf0524414b63a4e65ad0335bb07bd65aa3d`, 2026-12-02 23:20:06
+Europe/Berlin). The Project Owner accepted all eleven section 27.17
+decisions after that merge, in the supervising conversation. There is no
+GitHub review identifier and no exact acceptance timestamp in this
+repository. The Compatibility workflow changes in that pull request are an
+accepted scope deviation. Main verification succeeded: Documentation
+46983897938, CodeQL 46983897891, and Compatibility 46983897990, which
+completed at 2026-12-02 23:37:38 Europe/Berlin. All six operating-system and
+Node.js combinations passed, including their test steps. Conditional
+implementation authorization became effective then. The extraction is in
+review and is not merged. Stage A is
+`a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move is
+`da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. Design PR #649 merged at
 2026-11-29 13:31:23 Europe/Berlin
 (`c72168aacb806acca05270d4720d45d7586a1b4e`). The Project Owner accepted
 all eleven section 26.17 rows at 13:31:01 Europe/Berlin, before that
 merge. Main verification of `c72168a` succeeded. Implementation was
 authorized separately at 2026-11-29 13:46 Europe/Berlin. The dated
-implementation record is below. P1K.12 design handoff is the next entry after
-P1K.11.
+implementation record is below. The newest watch entry is the P1K.12
+implementation handoff.
 
 ### 2026-11-29, P1K.12 pack update planning — Design First
 
@@ -7362,6 +7374,132 @@ Copy the template from `docs/templates/DUTY_WATCH_ENTRY.md` and place the newest
 entry directly below this section.
 
 ## Watch entries
+
+### 2026-12-02, P1K.12 pack update planning extraction
+
+- **Status:** in review. Not merged. Behavior-preserving extraction of
+  `planPackUpdate` and `PlanPackUpdateOptions`.
+- **Agent/tool:** Cursor. Session model was not switched. Triage role is mid.
+- **Branch:** `refactor/p1k12-pack-update-planning`
+- **Commits:** Stage A `a677ac769776a379cd003ef5e08a2cc51c194ba8`. Production
+  extraction `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`.
+- **Pull request:** opened from this branch for independent implementation
+  review. The owner merges. This watch does not merge.
+- **Objective:** Extract only `planPackUpdate` and `PlanPackUpdateOptions`
+  into `packages/application/src/project-adoption/plan-pack-update.ts` and
+  re-export them from the application barrel.
+- **Completed:** Stage A characterization passed against the original barrel
+  before the production commit. The function and interface moved intact.
+  Both symlink checks, nullish target-version semantics, the no-op operation
+  map, and the existing `planId` behavior stay. Stage B checks one owner,
+  direct re-exports, function identity, package exports, and section 8.1
+  cycle membership. Sixteen barrel-size locks now record 629 effective and
+  659 physical lines.
+- **Not completed:** independent implementation review, owner merge, and
+  post-merge main verification. P1K.13 has not started. Pull request CI is
+  not yet recorded in this entry.
+- **Triage:** 6/10 (blast radius 2, ambiguity 0, risk 1, verification 2,
+  unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  high. Context budget: larger. Delegation: none. Grilling skipped: one
+  reading of accepted section 27, and the owner authorized implementation.
+  Stop when the implementation pull request is ready for independent review.
+- **Authorization:** Design PR #651 merged at 2026-12-02 23:20:06
+  Europe/Berlin (`a787faf0524414b63a4e65ad0335bb07bd65aa3d`). After that merge
+  the Project Owner accepted all eleven section 27.17 decisions and the
+  Compatibility workflow changes in PR #651. The acceptance is in the
+  supervising conversation. There is no GitHub review identifier and no exact
+  acceptance timestamp. Acceptance was after the merge, not before it. PR
+  #651 is not documentation-only. Implementation was conditionally authorized
+  upon successful verification of `a787faf`. Documentation
+  [46983897938](https://github.com/vitala89/Intentloom/actions/runs/46983897938),
+  CodeQL
+  [46983897891](https://github.com/vitala89/Intentloom/actions/runs/46983897891),
+  and Compatibility
+  [46983897990](https://github.com/vitala89/Intentloom/actions/runs/46983897990)
+  succeeded. Compatibility completed at 2026-12-02 23:37:38 Europe/Berlin.
+  All six operating-system and Node.js combinations passed, including their
+  test steps. That success made the authorization effective.
+- **Measurements:** `measureProductionSource` reports `index.ts` at 629
+  effective / 659 physical (was 675 / 710). The leaf is 52 effective / 57
+  physical. `planPackUpdate` is 38 effective / 41 physical, within the
+  preferred 40-line function budget. `PlanPackUpdateOptions` remains 6
+  effective lines. The parent forecast of about 635 effective barrel lines
+  is not the measurement. `quality-exceptions.json` was not edited.
+- **Cycles:** `applicationCycles(false)` equals the section 8.1 import-only
+  member set, size `[3]`. `applicationCycles(true)` equals the section 8.1
+  re-export member sets, sizes `[4, 27, 3]`. The comparison is the full
+  member arrays. `project-adoption/plan-pack-update.ts` is outside both.
+- **Stage A evidence:** Node v22.23.5, pnpm 10.12.4, Vitest 5.0.0.
+  `pnpm exec vitest run tests/plan-pack-update-p1k12-characterization.test.ts`
+  before extraction: 1 file, 21 passed, 0 skipped. The same command passed
+  again after extraction. A post-extraction run of the characterization,
+  structure, P1I.3, pack-update CLI, update CLI, and P1K.11 structure tests
+  was 7 files, 54 passed, 0 skipped.
+- **Test organization:** mocked delegation and real planner integration stay
+  in one file. `vi.doMock` reloads a fresh graph and does not replace the
+  static `planPackUpdate` binding used by the integration group. The
+  delegate symlink `Error` is asserted by class and message. No production
+  hook exposes that object. Linux created the real symlink fixture for the
+  wrapper rejection. The second check uses a sequenced `isSymbolicLink`
+  double.
+- **Technical debt:** `planId` still describes the delegated pack version
+  when the wrapper changes `packVersion`. This slice does not recompute it.
+- **Preserved scope:** PR #652, PR #653, and PR #654 roadmap extensions stay.
+  Their implementation is outside this task. CLI production code, Neutron,
+  Daemon, Desktop, core adoption, package exports, CI, and
+  `quality-exceptions.json` are unchanged. Accessibility, AI evaluation, and
+  product discovery are **NOT APPLICABLE**.
+- **Files or packages changed:** `packages/application/src/index.ts`,
+  `packages/application/src/project-adoption/plan-pack-update.ts`, the P1K.12
+  characterization and structure tests, sixteen barrel-size locks,
+  `PROJECT_STATE.md`, `DUTY_WATCH.md`, `CHANGELOG.md`, `docs/README.md`,
+  `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`, and section 27 of the
+  existing system design.
+- **Validation:** Node v22.23.5, pnpm 10.12.4. `pnpm verify` exit 0:
+  typecheck PASS; lint PASS with 307 existing warnings and none in the new
+  leaf or P1K.12 tests; format check PASS; 404 test files, 3413 passed, 3
+  skipped (Vitest 240.45s); build PASS; `git diff --check` PASS. `pnpm
+docs:build` exit 0 in 6.13s (VitePress 1.6.4) with the existing Rolldown
+  plugin warnings. VitePress does not render Mermaid. No Neutron failure was
+  observed in this local run. The 3 skipped tests are the pre-existing skips.
+- **Decisions and assumptions:** Section 27.17 is accepted. The operation map
+  and both symlink checks stay, including the branches that return the
+  original operation. No dependency-injection port was added.
+- **Risks or compatibility impact:** Public behavior is preserved. The
+  `planId` / `packVersion` mismatch remains. The characterization file is 636
+  physical lines, above the 400-line preferred test target and under the
+  700-line hard limit, because section 27.14 keeps both groups in one file.
+- **Open issues or blockers:** independent review and owner merge. Pull
+  request CI results follow the final head.
+- **Next first action:** Independent implementation review. Do not merge from
+  this watch. After owner merge and successful main verification, the next
+  task is **P1K.13 — Workspace Composition — Design First**. Do not start it
+  here.
+- **Hooks:** `core.hooksPath` points at the Cursor agent hook directory. It
+  dispatches to `.git/hooks`, which does not contain the repository
+  `.githooks`, and then to the Cursor commit hooks. `pnpm hooks:install` was
+  not run, because it would replace that dispatcher. Equivalent checks were
+  `pnpm exec node scripts/validate-staged.mjs` and
+  `pnpm exec node scripts/validate-commit-message.mjs` before each commit.
+  The Cursor commit-msg hook appended
+  `Co-authored-by: Vitalii <vitala89@users.noreply.github.com>`.
+- **Evidence:** commits named above. `pnpm verify` and `pnpm docs:build`
+  results in Validation. Pull request CI is checked against the final head
+  after push.
+
+#### Duty completion checklist
+
+- [x] Formatter passed
+- [x] Markdown and lint checks passed when configured
+- [x] Relevant tests, type checks, builds, or compatibility checks passed
+- [x] Atomic commit policy and commit-message checks passed
+- [x] Repository hooks installed or equivalent commands run
+- [x] `git diff --check` passed
+- [x] Final diff reviewed
+- [x] `PROJECT_STATE.md` updated when applicable
+- [x] `DUTY_WATCH.md` handoff completed
+- [x] Related roadmap, ADR, changelog, migration, or reference docs updated
+- [x] Failed or unavailable checks recorded
 
 ### 2026-12-02, P1K.12 design reconciled onto main `b4cfb09`
 
