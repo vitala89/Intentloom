@@ -62,6 +62,12 @@ human-approved improvements. Existing L1–L8 and N3 are foundations, not
 evidence of a shipped multi-agent learning system. No new runtime or
 autonomous learning authority is implied.
 
+Proposed refinement: Engineering Academy complements controlled agent
+learning with source-bound code explanations, evidence-based rationale,
+quizzes and optional personal learning records; isolated practice and
+editor bridges require later design/security approval. Existing diff review
+and context assembly are foundations, not a shipped learning editor.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,

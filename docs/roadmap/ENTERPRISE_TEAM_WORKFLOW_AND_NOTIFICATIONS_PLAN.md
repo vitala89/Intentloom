@@ -755,6 +755,37 @@ independent code and test tasks with traceability and reviewed handoffs;
 a failing test or out-of-scope change is rejected. External write, merge
 and deployment remain subject to their own separately approved gates.
 
+#### Code Intelligence and human learning
+
+Proposed complementary capability under C3/C4, not a dependency for the
+existing delivery pilot. Reuse review artifacts, code knowledge providers,
+Neutron bounded context, evidence, and the agentic harness. Follow the
+[Engineering Academy concept](../concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-code-intelligence-and-engineering-academy).
+
+- Start with read-only code/diff selection, source-bound explanation,
+  evidence-based why, depth selection and follow-up questions.
+- Add quiz and personal lesson records; support output prediction,
+  conceptual questions and comparison of alternatives. No project mutation
+  or approval from learning actions.
+- Later add isolated practice tasks and independently validated test
+  execution under separately approved harness/security limits.
+- Extend explanation sources to architecture, contracts, tests and
+  incident records. Optional external editor bridges need scope and
+  privacy review; shared learning knowledge follows existing C5 gates.
+
+Initial exit gate: a TypeScript fixture can explain a selected expression,
+differentiate documented rationale from unknown rationale, cite exact
+source revisions, and provide an answerable quiz. Detect changed code,
+unauthorized paths, secrets, unavailable provider and misleading source
+instructions. Show stale explanations as stale; no automatic code changes,
+approval, hidden telemetry or private learning-history sharing. Later
+practice gate proves sandbox isolation, execution limits and no production
+credential access. Measure answer correctness, grounding, context cost
+and accessibility. Do not equate quiz completion with engineering ability.
+
+Each increment requires phase-specific Design First approval; the active
+stabilization sequence and current C1–C6 gates are unchanged.
+
 ### C4: quality and delivery evidence
 
 After C1, connect the existing quality packs, harness, conformance and test

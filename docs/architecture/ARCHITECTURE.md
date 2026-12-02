@@ -409,6 +409,20 @@ and [controlled learning](../concepts/CONTROLLED_AGENT_LEARNING_AND_PROCEDURAL_M
 No storage technology, new package, autonomous training or activation
 is approved by this direction.
 
+### Future human learning boundary
+
+Engineering Academy is a proposed presentation/use-case capability reusing
+bounded source inspection, review evidence, knowledge-provider adapters
+and Neutron context. The selected source revision, range and digest bind
+explanations and lessons. The application owns authorization and provenance;
+clients only render and request structured operations. Personal learning
+records are separate from accepted agent/project memory and approval
+records. Later practice execution must use an independently approved
+isolated harness, never the source viewer or unrestricted shell. See the
+[workspace concept](../concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-code-intelligence-and-engineering-academy).
+No full IDE, new storage dependency, external editor capture or execution
+authority is implied.
+
 ## Data flow and ownership
 
 1. A profile names canonical artifacts and parameters.

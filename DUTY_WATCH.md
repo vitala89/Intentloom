@@ -7308,6 +7308,29 @@ entry directly below this section.
 
 ## Watch entries
 
+### Engineering Academy and code intelligence refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR head `b45d491a8ad64cbcf0e9c7fa4fed029a3dbf3959`. Reviewed Unvibe public product
+  and FAQ pages, existing Desktop diff/review paths, workspace UX,
+  engineering knowledge and architecture documents.
+- **Completed:** define source-bound explanation, evidence-backed rationale,
+  quizzes, personal learning library and later isolated practice; link
+  proposed C3/C4 delivery gates and client UX.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** reuse read-only review/viewer first, no replacement IDE,
+  mandatory external service, automatic project writes, or employee scoring.
+  Separate human learning from agent memory and approval. Preserve active
+  stabilization order; later execution requires separate design.
+- **Validation:** inspected source paths and preserved existing log content.
+  Local formatting, hooks and tests not run; CI and independent review
+  pending.
+- **Next first action:** review PR and CI; continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
+
 ### Agent intelligence and controlled learning refinement
 
 - **Status:** proposed documentation only; review and CI pending.

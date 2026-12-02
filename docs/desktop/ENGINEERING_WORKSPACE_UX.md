@@ -575,6 +575,35 @@ Future route preview
 
 Route preview remains separate from actual review requests and provider writes.
 
+### Future Code Intelligence and Learning
+
+In the read-only file or diff viewer, selecting code exposes Explain,
+Why, Ask, Compare alternatives, Test me and Practice actions. A side panel
+shows source range/revision, explanation depth, linked evidence and
+uncertainty. A historical rationale is not invented when no design/task or
+Git evidence supports it. Show stale status after source changes and offer
+explicit refresh. A Learning Library may save lessons and personal progress
+without writing project files or sharing private learning data by default.
+
+```mermaid
+flowchart TD
+    V[Read-only file or diff viewer] --> S[Select code or symbol]
+    S --> E[Explain with bounded evidence]
+    E --> Q[Ask or compare alternatives]
+    E --> T[Quiz and feedback]
+    T --> P[Optional isolated practice]
+    E --> L[Personal learning library]
+    P --> L
+```
+
+Keep selectable code, keyboard navigation, focus, accessible syntax
+highlighting, screen-reader labels and streaming status usable. The
+first slice does not require full editor functionality. Practice is separate
+from the repository and does not apply its solution automatically.
+Use shared application/protocol operations; CLI/TUI can request explanations
+by explicit path and range. Proposed desktop editor integration and
+additional learning views require their own Design First review.
+
 ## Future Enterprise Team Workspace composition
 
 The enterprise capability is already specified separately by the Responsibility

@@ -258,6 +258,58 @@ but deterministic Intentloom systems remain authoritative for:
 The agent may reason, propose, edit within granted scope, and explain failures.
 It cannot approve its own plan or silently widen permissions.
 
+## Future Code Intelligence and Engineering Academy
+
+Proposed human-learning capability, distinct from Controlled Agent Learning.
+The goal is for engineers to understand, question and independently modify
+AI-generated or existing code, not simply accept an explanation as correct.
+Unvibe is an external product reference for selection-based explanations,
+follow-up questions, comprehension quizzes, learning libraries and Git
+change briefs (https://unvibe.site/ and https://unvibe.site/faq, reviewed
+2026-12-02). Adopt the general workflow, not its proprietary implementation,
+assets, branding or service dependency.
+
+Start with the existing read-only review/diff surface and a bounded source
+viewer; do not build a replacement IDE as a prerequisite. Select a line,
+symbol, expression, file range or changed hunk and request an explanation.
+Offer plain-language and deeper technical levels, walkthrough, alternatives
+and trade-offs, edge cases, follow-up questions and relevant test examples.
+Distinguish what the code does from why it was chosen. The latter must cite
+an applicable requirement, approved design/ADR, task, commit or recorded
+review when available. Otherwise label the rationale as inference or unknown;
+never fabricate historical author or agent intent.
+
+Bind every explanation to a project, revision or proposal digest, source
+range and content digest. Use authorized bounded context, skill references,
+code graph and accepted engineering evidence. Display provenance, uncertainty,
+and stale results when the source changes. The model cannot approve a code
+change or treat a lesson as an accepted architecture decision.
+
+A learner may request a short quiz, predict an output, explain a trade-off,
+find an error, or implement an alternative in a separate practice workspace.
+Show feedback and references. Start with deterministic non-executing quizzes
+and worked examples; later execute learner code only in an explicitly
+approved isolated harness with bounded CPU, memory, time and tool/network
+access, no production secrets, and no project writes. Distinguish generated
+test suggestions from actually executed tests.
+
+An optional personal Learning Library stores source-bound lessons, learner
+notes, attempts and review reminders with visible retention/export/deletion
+controls. Keep learning history separate from agent memory, project approval
+and employee performance evaluation. Only explicitly reviewed, redacted
+knowledge may be proposed for shared memory. Quiz success is neither a code
+review nor an authorization. Team participation is opt-in; no individual
+productivity scoring or mandatory surveillance.
+
+Extend the same typed explanation contract later to architecture diagrams,
+ADRs, API contracts, test failures and operational incidents. Begin with
+TypeScript/JavaScript examples and existing project review paths; other
+languages and editor integrations follow measured demand. External editor
+bridges must be opt-in, selection-scoped and separately threat-reviewed.
+See the [workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-code-intelligence-and-learning)
+and [delivery gates](../roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#code-intelligence-and-human-learning).
+No runtime implementation or external provider access is authorized.
+
 ## Shared surface model
 
 The required dependency direction is:

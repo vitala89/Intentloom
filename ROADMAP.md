@@ -509,6 +509,13 @@ retrieval and token/spend controls, evaluated versioned improvement and
 human-approved activation. Preserve the existing C2/C3/C5 and security
 gates; no separate scheduler or model-weight training.
 
+Complement agent learning with a proposed human-facing
+[Engineering Academy and Code Intelligence](docs/concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-code-intelligence-and-engineering-academy):
+selection-based explanations, evidence-backed rationale, quizzes, personal
+learning records and later isolated practice. Reuse existing code/diff
+review, Neutron context and knowledge graph; keep educational progress
+separate from engineering approvals. C3/C4 are candidate delivery gates.
+
 Status: proposed roadmap extension; not an implementation milestone.
 The existing package-stabilization, release, and security gates retain
 their order. The first team pilot remains read-only. Each later execution,
