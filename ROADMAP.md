@@ -484,7 +484,11 @@ transactions, engineering quality, conformance, evidence, and memory.
 Extend the existing [Enterprise Team Workflow and Notifications Plan](docs/roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#collaborative-delivery-extension)
 with a shared work graph, mixed human/agent assignment, isolated parallel
 execution, verified handoffs, requirements-to-test traceability, and
-provider-authoritative release/deployment evidence.
+provider-authoritative release/deployment evidence. Explicitly include a
+reviewable AI-assisted requirements-to-task-graph planning capability and
+bounded code/test generation; the enterprise C1–C3 gates own this scope.
+The term AI software factory describes this product direction, not an
+autonomous delivery guarantee or a separate platform.
 
 Status: proposed roadmap extension; not an implementation milestone.
 The existing package-stabilization, release, and security gates retain

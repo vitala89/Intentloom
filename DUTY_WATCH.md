@@ -7308,6 +7308,32 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-02, AI software factory planning refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/requirements-to-task-graph`
+- **Objective:** Explicitly cover AI-assisted requirements decomposition and
+  bounded code/test generation in the existing full-lifecycle team roadmap.
+- **Baseline:** main `9d2a9741d99123f11c5e45fb473e984e5ca14e0d`; PR #652 merged.
+  Inspected Feature Intent plan implementation, Neutron task-graph tests,
+  architecture, Engineering Workspace, Neutron and enterprise roadmaps.
+- **Finding:** the inspected Feature Intent planner returns fixed review
+  steps; Neutron has graph validation. A complete AI-assisted bridge from
+  high-level requirements to editable engineering task proposals is not
+  demonstrated by those components.
+- **Completed:** document C1 planning and C3 code/test proposal acceptance
+  gates and clarify architectural ownership. No duplicate graph or scheduler.
+- **Triage:** 7/10 (blast radius 2, ambiguity 1, risk 1, verification 1,
+  unknowns 2); frontier/high recommended; no delegation. Stop at docs review.
+- **Validation:** inspected source and preserved existing Duty Watch content.
+  Local formatting, hooks and tests not run; CI and independent review pending.
+- **Decisions:** retain C1–C6 and active stabilization order; no W13 or new
+  implementation authority. Existing Design First and human approval gates
+  remain unchanged.
+- **Next first action:** review documentation PR and CI; continue existing
+  stabilization. Prepare phase-specific system designs before implementation.
+
 ### 2026-12-01, AI-driven development lifecycle and collaboration roadmap
 
 - **Status:** proposed documentation only; independent review and CI pending.
