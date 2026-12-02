@@ -7308,6 +7308,19 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-02, PR #654 formatting repair
+
+- **Status:** formatting repair; CI verification pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Baseline:** PR head `2ad4aa7872fc6432d69820b9e0c90c7d788be8b6`.
+- **Finding:** Compatibility failed at `pnpm format:check` for
+  `DUTY_WATCH.md`; typecheck and lint passed.
+- **Completed:** normalize extra blank lines between recent entries and
+  wrap the long learning-concept entry. Preserve prior log history.
+- **Validation:** inspected CI logs; local Prettier unavailable.
+  CI must confirm formatting, build and tests.
+- **Next first action:** verify CI on the new PR head before owner merge.
+
 ### Architecture Live Sync, unified Marketplace and MCP discovery refinement
 
 - **Status:** proposed documentation only; review and CI pending.
@@ -7331,13 +7344,13 @@ entry directly below this section.
 - **Next first action:** review PR and CI; continue existing stabilization;
   obtain phase-specific Design First approval before implementation.
 
-
 ### Engineering Academy and code intelligence refinement
 
 - **Status:** proposed documentation only; review and CI pending.
 - **Agent/tool:** ChatGPT, GitHub connector.
 - **Branch:** `docs/agent-and-team-builder` (PR #654).
-- **Baseline:** PR head `b45d491a8ad64cbcf0e9c7fa4fed029a3dbf3959`. Reviewed Project Lantern learning concept, existing Desktop diff/review paths, workspace UX,
+- **Baseline:** PR head `b45d491a8ad64cbcf0e9c7fa4fed029a3dbf3959`. Reviewed Project Lantern
+  learning concept, existing Desktop diff/review paths, workspace UX,
   engineering knowledge and architecture documents.
 - **Completed:** define source-bound explanation, evidence-backed rationale,
   quizzes, personal learning library and later isolated practice; link
@@ -7352,7 +7365,6 @@ entry directly below this section.
   pending.
 - **Next first action:** review PR and CI; continue existing stabilization;
   obtain phase-specific Design First approval before implementation.
-
 
 ### Agent intelligence and controlled learning refinement
 
