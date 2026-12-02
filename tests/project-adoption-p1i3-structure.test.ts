@@ -15,6 +15,7 @@ const modules = [
   "project-adoption/governance-adoption-contracts.ts",
   "project-adoption/governance-adoption-artifacts.ts",
   "project-adoption/governance-adoption-plan.ts",
+  "project-adoption/plan-pack-update.ts",
   "project-adoption/governance-adoption-apply.ts",
 ] as const;
 
@@ -153,8 +154,12 @@ describe("P1I.3 existing project adoption structure", () => {
     expect(indexSource).toMatch(
       /return adoptGeneratedFiles\(\s*options,\s*fs,\s*transactionOptions,\s*syncProject\s*[,)]/,
     );
-    expect(indexSource).toMatch(/export async function planPackUpdate\(/);
-    expect(indexSource).toMatch(/planProjectAdoption\(/);
+    expect(indexSource).not.toMatch(/export async function planPackUpdate\(/);
+    expect(indexSource).not.toMatch(/planProjectAdoption\(/);
+    expect(indexSource).toContain("export { planProjectAdoption }");
+    expect(indexSource).toContain(
+      'from "./project-adoption/plan-pack-update.js"',
+    );
     expect(indexSource).toMatch(
       /export \{ applyProjectAdoption \} from "\.\/project-adoption\/governance-adoption-apply\.js"/,
     );
@@ -267,8 +272,8 @@ describe("P1I.3 existing project adoption structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 675,
-      physicalLines: 710,
+      effectiveCodeLines: 629,
+      physicalLines: 659,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(2561);
     expect(indexMetrics.physicalLines).toBeLessThan(2736);
