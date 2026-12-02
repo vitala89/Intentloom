@@ -4930,6 +4930,12 @@ Typecheck passed. Lint passed with 307 existing warnings and none in the new
 leaf or P1K.12 tests. Format check passed. Vitest reported 404 files, 3413
 passed, and 3 skipped in 240.45s. Build passed. `git diff --check` passed.
 `pnpm docs:build` exited 0 in 6.13s with the existing Rolldown plugin
-warnings. VitePress does not render Mermaid. Pull request CI is recorded
-against the final head when those workflows complete. Documentation does not
-run on pull requests.
+warnings. VitePress does not render Mermaid. Compatibility run
+[46993907291](https://github.com/vitala89/Intentloom/actions/runs/46993907291)
+on `16ddec5` failed in `pnpm test` on `windows-latest` Node 22 and Node 24.
+The characterization expected the POSIX string `"/project"` where
+`resolve("/project")` is drive-qualified. Ubuntu passed. `macos-latest` Node
+22 was cancelled before any step, and Node 24 was skipped because it needs
+that job. That is runner acquisition, not a product failure. The follow-up
+characterization expects the resolved path. Documentation does not run on
+pull requests. CI configuration was not changed.

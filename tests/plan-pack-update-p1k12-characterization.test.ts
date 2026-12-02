@@ -38,6 +38,9 @@ import type { PlanProjectAdoptionOptions } from "../packages/application/src/pro
  * delegate-only rejection stays a sequenced isSymbolicLink double: both
  * checks see the same resolved root, so one real symlink cannot pass the
  * first check and fail the second.
+ *
+ * Expectations use node:path resolve. On Windows, resolve("/project") is
+ * drive-qualified, so the delegated root is not the POSIX string "/project".
  */
 
 const plannerModule =
@@ -46,6 +49,8 @@ const wrapperMessage =
   "pack update planning requires a non-symbolic explicit project root";
 const delegateMessage =
   "adoption planning requires a non-symbolic explicit project root";
+const suppliedRoot = "/project";
+const resolvedRoot = resolve(suppliedRoot);
 const forbiddenDelegationKeys = [
   "targetPackVersion",
   "projectId",
@@ -273,14 +278,14 @@ describe("P1K.12 planPackUpdate module-mocked delegation", () => {
     delegatedBasePlan = basePlan("1.1.0");
     const fs = recordingFs({});
     const options = {
-      root: "/project",
+      root: suppliedRoot,
       validations: undefined,
       exceptions: undefined,
       targetPackVersion: undefined,
     } as PlanPackUpdateOptions;
     await loaded.planPackUpdate(options, fs);
     expect(delegationCalls).toHaveLength(1);
-    expectDelegatedOptions(delegationCalls[0]!.options, { root: "/project" });
+    expectDelegatedOptions(delegationCalls[0]!.options, { root: resolvedRoot });
     expect(mutationCount(fs.sequence)).toBe(0);
   });
 
@@ -316,7 +321,7 @@ describe("P1K.12 planPackUpdate module-mocked delegation", () => {
     const fs = recordingFs({});
     await loaded.planPackUpdate(
       {
-        root: "/project",
+        root: suppliedRoot,
         ...(row.validations !== undefined
           ? { validations: row.validations }
           : {}),
@@ -324,7 +329,7 @@ describe("P1K.12 planPackUpdate module-mocked delegation", () => {
       },
       fs,
     );
-    const expected: PlanProjectAdoptionOptions = { root: "/project" };
+    const expected: PlanProjectAdoptionOptions = { root: resolvedRoot };
     if (row.validations !== undefined) expected.validations = row.validations;
     if (row.exceptions !== undefined) expected.exceptions = row.exceptions;
     expect(delegationCalls).toHaveLength(1);
@@ -339,12 +344,17 @@ describe("P1K.12 planPackUpdate module-mocked delegation", () => {
     const exceptions: AcceptedException[] = [];
     const fs = recordingFs({});
     await loaded.planPackUpdate(
-      { root: "/project", validations, exceptions, targetPackVersion: "9.9.9" },
+      {
+        root: suppliedRoot,
+        validations,
+        exceptions,
+        targetPackVersion: "9.9.9",
+      },
       fs,
     );
     expect(delegationCalls).toHaveLength(1);
     expectDelegatedOptions(delegationCalls[0]!.options, {
-      root: "/project",
+      root: resolvedRoot,
       validations,
       exceptions,
     });
@@ -379,21 +389,21 @@ describe("P1K.12 planPackUpdate module-mocked delegation", () => {
         throw failure;
       },
     });
-    await expect(loaded.planPackUpdate({ root: "/project" }, fs)).rejects.toBe(
-      failure,
-    );
+    await expect(
+      loaded.planPackUpdate({ root: suppliedRoot }, fs),
+    ).rejects.toBe(failure);
     expect(delegationCalls).toHaveLength(0);
-    expect(fs.sequence).toEqual(["symlink:/project"]);
+    expect(fs.sequence).toEqual([`symlink:${resolvedRoot}`]);
     expect(mutationCount(fs.sequence)).toBe(0);
   });
 
   it("passes nodeFileSystem when fs is omitted", async () => {
     const loaded = await loadMockedPlanPackUpdate();
     delegatedBasePlan = basePlan("1.1.0");
-    const result = await loaded.planPackUpdate({ root: "/project" });
+    const result = await loaded.planPackUpdate({ root: suppliedRoot });
     expect(delegationCalls).toHaveLength(1);
     expect(delegationCalls[0]!.fs).toBe(loaded.nodeFileSystem);
-    expect(delegationCalls[0]!.options).toStrictEqual({ root: "/project" });
+    expect(delegationCalls[0]!.options).toStrictEqual({ root: resolvedRoot });
     expect(result).toBe(delegatedBasePlan);
   });
 });
@@ -458,14 +468,16 @@ describe("P1K.12 planPackUpdate target-version identity", () => {
       const before = JSON.stringify(base);
       const fs = recordingFs({});
       const options = {
-        root: "/project",
+        root: suppliedRoot,
         ...(explicitUndefined || targetPackVersion !== undefined
           ? { targetPackVersion }
           : {}),
       } as PlanPackUpdateOptions;
       const result = await loaded.planPackUpdate(options, fs);
       expect(delegationCalls).toHaveLength(1);
-      expectDelegatedOptions(delegationCalls[0]!.options, { root: "/project" });
+      expectDelegatedOptions(delegationCalls[0]!.options, {
+        root: resolvedRoot,
+      });
       expect(delegationCalls[0]!.fs).toBe(fs);
       expectVersionResult(result, base, expected, before);
       expect(mutationCount(fs.sequence)).toBe(0);
@@ -503,7 +515,7 @@ describe("P1K.12 planPackUpdate real planner integration", () => {
         return checks > 1;
       },
     });
-    const error = await planPackUpdate({ root: "/project" }, fs).then(
+    const error = await planPackUpdate({ root: suppliedRoot }, fs).then(
       () => {
         throw new Error("planPackUpdate fulfilled");
       },
@@ -513,7 +525,10 @@ describe("P1K.12 planPackUpdate real planner integration", () => {
     expect(error).not.toBeInstanceOf(TypeError);
     expect((error as Error).constructor).toBe(Error);
     expect((error as Error).message).toBe(delegateMessage);
-    expect(fs.sequence).toEqual(["symlink:/project", "symlink:/project"]);
+    expect(fs.sequence).toEqual([
+      `symlink:${resolvedRoot}`,
+      `symlink:${resolvedRoot}`,
+    ]);
     expect(mutationCount(fs.sequence)).toBe(0);
   });
 
@@ -527,10 +542,13 @@ describe("P1K.12 planPackUpdate real planner integration", () => {
         return false;
       },
     });
-    await expect(planPackUpdate({ root: "/project" }, fs)).rejects.toBe(
+    await expect(planPackUpdate({ root: suppliedRoot }, fs)).rejects.toBe(
       failure,
     );
-    expect(fs.sequence).toEqual(["symlink:/project", "symlink:/project"]);
+    expect(fs.sequence).toEqual([
+      `symlink:${resolvedRoot}`,
+      `symlink:${resolvedRoot}`,
+    ]);
     expect(mutationCount(fs.sequence)).toBe(0);
   });
 
@@ -545,13 +563,13 @@ describe("P1K.12 planPackUpdate real planner integration", () => {
         throw new Error("read should not run");
       },
     });
-    await expect(planPackUpdate({ root: "/project" }, fs)).rejects.toBe(
+    await expect(planPackUpdate({ root: suppliedRoot }, fs)).rejects.toBe(
       failure,
     );
     expect(fs.sequence).toEqual([
-      "symlink:/project",
-      "symlink:/project",
-      "list:/project",
+      `symlink:${resolvedRoot}`,
+      `symlink:${resolvedRoot}`,
+      `list:${resolvedRoot}`,
     ]);
     expect(mutationCount(fs.sequence)).toBe(0);
   });
@@ -576,13 +594,16 @@ describe("P1K.12 planPackUpdate real planner integration", () => {
         "DUTY_WATCH.md",
       ],
       read: async (path) => {
-        if (path.endsWith("/BROKEN.md")) throw readFailure;
-        if (path.endsWith("/AGENT_START_HERE.md")) return entryContent;
-        if (path.endsWith("/DUTY_WATCH.md")) return watchContent;
+        if (path === resolve(resolvedRoot, "BROKEN.md")) throw readFailure;
+        if (path === resolve(resolvedRoot, "AGENT_START_HERE.md")) {
+          return entryContent;
+        }
+        if (path === resolve(resolvedRoot, "DUTY_WATCH.md"))
+          return watchContent;
         throw new Error(`unexpected read ${path}`);
       },
     });
-    const result = await planPackUpdate({ root: "/project" }, fs);
+    const result = await planPackUpdate({ root: suppliedRoot }, fs);
     const expectedBase = planGovernanceAdoption({
       projectId: "project",
       packId: "duty-watch",
@@ -603,12 +624,12 @@ describe("P1K.12 planPackUpdate real planner integration", () => {
       ],
     });
     expect(fs.sequence).toEqual([
-      "symlink:/project",
-      "symlink:/project",
-      "list:/project",
-      "read:/project/AGENT_START_HERE.md",
-      "read:/project/BROKEN.md",
-      "read:/project/DUTY_WATCH.md",
+      `symlink:${resolvedRoot}`,
+      `symlink:${resolvedRoot}`,
+      `list:${resolvedRoot}`,
+      `read:${resolve(resolvedRoot, "AGENT_START_HERE.md")}`,
+      `read:${resolve(resolvedRoot, "BROKEN.md")}`,
+      `read:${resolve(resolvedRoot, "DUTY_WATCH.md")}`,
     ]);
     expect(result.planId).toBe(expectedBase.planId);
     expect(result.repositoryHash).toBe(expectedBase.repositoryHash);

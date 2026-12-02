@@ -7455,6 +7455,24 @@ entry directly below this section.
   `PROJECT_STATE.md`, `DUTY_WATCH.md`, `CHANGELOG.md`, `docs/README.md`,
   `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`, and section 27 of the
   existing system design.
+- **CI on `16ddec5`:** Compatibility run
+  [46993907291](https://github.com/vitala89/Intentloom/actions/runs/46993907291)
+  failed. `windows-latest` Node 22 (job 143868000874) and Node 24 (job 143868000937) reached `pnpm test` and failed 18 characterization
+  assertions: `resolve("/project")` is `D:\project` on Windows, and the
+  tests expected the POSIX string. Ubuntu Node 22 and Node 24 passed.
+  `macos-latest` Node 22 (job 143868000281) was cancelled before any step
+  (`runner_id` 0, empty steps) at 2026-12-03 00:36 Europe/Berlin. Node 24
+  was skipped because it needs that job. That cancellation is runner
+  acquisition, not a product-test failure. Governance
+  [46993907229](https://github.com/vitala89/Intentloom/actions/runs/46993907229),
+  CodeQL
+  [46993907181](https://github.com/vitala89/Intentloom/actions/runs/46993907181),
+  Desktop SEA
+  [46993907154](https://github.com/vitala89/Intentloom/actions/runs/46993907154),
+  and the harness benchmark
+  [46993907227](https://github.com/vitala89/Intentloom/actions/runs/46993907227)
+  succeeded. The follow-up test commit expects `resolve("/project")`. CI
+  configuration was not changed.
 - **Validation:** Node v22.23.5, pnpm 10.12.4. `pnpm verify` exit 0:
   typecheck PASS; lint PASS with 307 existing warnings and none in the new
   leaf or P1K.12 tests; format check PASS; 404 test files, 3413 passed, 3
