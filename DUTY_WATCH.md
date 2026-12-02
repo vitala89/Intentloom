@@ -244,18 +244,73 @@ those paths. Documentation for `39ee6e8` is **NOT APPLICABLE**. The latest
 successful Documentation run on `main` remains
 [46191287660](https://github.com/vitala89/Intentloom/actions/runs/46191287660)
 on `78ca237e360fcef5ac045d3ce0cf691159835890`. **P1K.11 Feature Planning
-Extraction** is in independent review. Design PR #649 merged at
+Extraction** is merged (PR #650, `23f5176f31586518cb4d0825bdb7b3dbae682729`).
+Main verification: Documentation
+[46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
+CodeQL
+[46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
+Compatibility
+[46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515).
+**P1K.12 Pack Update Planning Design First** is in independent design review;
+implementation is unauthorized. Design PR #649 merged at
 2026-11-29 13:31:23 Europe/Berlin
 (`c72168aacb806acca05270d4720d45d7586a1b4e`). The Project Owner accepted
 all eleven section 26.17 rows at 13:31:01 Europe/Berlin, before that
 merge. Main verification of `c72168a` succeeded. Implementation was
-authorized separately at 2026-11-29 13:46 Europe/Berlin. P1K.12 has not
-started. The dated implementation record is the next entry.
+authorized separately at 2026-11-29 13:46 Europe/Berlin. The dated
+implementation record is below. P1K.12 design handoff is the next entry after
+P1K.11.
+
+### 2026-11-29, P1K.12 pack update planning — Design First
+
+- **Status:** **IN DESIGN REVIEW.** Documentation only. Section 27 **PROPOSED**.
+  Not merged. No production code or tests in this watch. Implementation
+  unauthorized until explicit owner acceptance of section 27.17 and a separate
+  implementation authorization after main verification of the design merge.
+- **Triage:** 5/10 (blast radius 0, ambiguity 0, risk 1, verification 2,
+  unknowns 2). Environment: Cursor. Recommended role: mid (Composer 2.5).
+  Reasoning effort: high. Context budget: moderate. Delegation: none. Approval:
+  explicit Project Owner design acceptance. Stop condition: validated
+  documentation-only Design PR ready for independent review.
+- **Base:** reconciled onto `main` at
+  `9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Planner behavior remains
+  the source on `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11, PR #650).
+  PR #652's Duty Watch entry and Project State paragraph are preserved. Design
+  extends `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`
+  section 27. Mermaid sources: `pack-update-planning-dependencies.mmd`,
+  `pack-update-planning-sequence.mmd`.
+- **Scope:** characterize `planPackUpdate` / `PlanPackUpdateOptions` for move to
+  `packages/application/src/project-adoption/plan-pack-update.ts`. Preserve dual
+  symlink checks, list-error propagation, per-artifact read omission,
+  delegation contract, direct `@intentloom/core/adoption` types, target-version
+  semantics, operation identity map, and existing `planId` behavior. Stage A/B
+  tests planned only. Section 27.17 remains **PROPOSED**.
+- **Main verification cited:** Documentation 46288457468, CodeQL 46288457443,
+  Compatibility 46288457515 succeeded on `23f5176` before this design edit.
+- **Local verification of the 2026-12-01 correction:** `git diff --check` PASS.
+  `pnpm docs:build` PASS, build complete in 5.14s, with the existing Rolldown
+  warnings. `pnpm verify` PASS: 402 files, 3388 passed, 3 skipped. Section 27
+  Mermaid fences matched the `.mmd` sources.
+- **Follow-up (2026-12-02 00:40 Europe/Berlin):** the sequence diagram names
+  `readGovernanceArtifact` as the catch for one `fs.read` or `inside` failure,
+  and `governanceArtifacts` as the uncaught `fs.list` site. The leaf edge names
+  `ValidationRequirement`, `AcceptedException`, and `AdoptionPlan`. Stage A
+  keeps mocked delegation separate from real planner integration. Stage B
+  locks the full package export map and leaves the existing p1i3 export
+  assertion in place. Section 27.17 remains **PROPOSED**. Evidence is the
+  2026-12-02 watch entry.
+- **Pull request CI:** the Documentation workflow does not run on pull
+  requests. `.github/workflows/docs.yml` triggers on `push` to `main` and
+  `workflow_dispatch` only. Compatibility, CodeQL, and Commit and change
+  policy do run on pull requests. Their results belong to the pull request
+  head and do not accept section 27.17.
+- **Next:** Independent design review. Owner acceptance of section 27.17. Do not
+  implement, start P1K.13, or change runtime code without authorization.
 
 ### 2026-11-29, P1K.11 feature planning extraction
 
-- **Status:** **IN REVIEW.** Behavior-preserving move of `planFeature`.
-  Not merged. P1K.12 has not started.
+- **Status:** **MERGED** (PR #650, `23f5176f31586518cb4d0825bdb7b3dbae682729`).
+  Historical record for the implementation watch.
 - **Triage:** 6/10 (blast radius 2, ambiguity 0, risk 1, verification 2,
   unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning
   effort: high. Context budget: larger. Delegation: none. Grilling
@@ -7308,6 +7363,38 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-02, P1K.12 design reconciled onto main `b4cfb09`
+
+- **Status:** partial. Documentation merge only. Section 27.17 remains
+  **PROPOSED**. Not merged. No production code or tests.
+- **Agent/tool:** Cursor
+- **Branch:** `docs/p1k12-pack-update-planning-design`
+- **Pull request:** https://github.com/vitala89/Intentloom/pull/651
+- **Objective:** Merge `origin/main` `b4cfb09c5fa895be89b4bb0dd14dc76de05626f3`
+  (PR #654) and classify conflicts.
+- **Completed:** The only conflict was `DUTY_WATCH.md`. Both sides inserted
+  new 2026-12-02 entries at the top of the log. PR #654 entries are kept
+  above the earlier P1K.12 correction entry. `PROJECT_STATE.md` auto-merged:
+  the P1K.12 verification header and the P1K.11-merged / P1K.12-proposed
+  status stay, and the PR #654 refinement paragraphs are added. Planner
+  source on `main` is unchanged. Section 27 now also names PR #654 as
+  documentation-only.
+- **Not completed:** independent design review, owner acceptance of section
+  27.17, and implementation.
+- **Triage:** 2/10 (blast radius 1, ambiguity 0, risk 0, verification 1,
+  unknowns 0). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  low. Delegation: none. Stop after the merge commit.
+- **Files or packages changed:** `DUTY_WATCH.md`, `PROJECT_STATE.md`,
+  `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`, plus the
+  documentation files brought in from PR #654.
+- **Validation:** `git diff --check` and Prettier on the resolved files.
+- **Decisions and assumptions:** No conflicting product intent. PR #654 is
+  proposed documentation and does not accept section 27.17.
+- **Open issues or blockers:** independent design review.
+- **Next first action:** Review section 27 against `planPackUpdate` on
+  `23f5176`. Do not merge and do not start implementation.
+- **Evidence:** merge of `b4cfb09c5fa895be89b4bb0dd14dc76de05626f3`.
+
 ### 2026-12-02, PR #654 formatting repair
 
 - **Status:** formatting repair; CI verification pending.
@@ -7433,6 +7520,73 @@ entry directly below this section.
   first; no additional scheduler, automatic authority, or implementation.
 - **Next first action:** review docs PR and CI; continue existing stabilization.
   Prepare phase-specific system designs before implementation.
+
+### 2026-12-02, P1K.12 design-review corrections
+
+- **Status:** partial. Documentation correction is ready for independent
+  design review. Section 27.17 remains **PROPOSED**. Not merged. No production
+  code, tests, or CI workflow edits.
+- **Agent/tool:** Cursor
+- **Branch:** `docs/p1k12-pack-update-planning-design`
+- **Commits:** this watch's commit on that branch
+- **Pull request:** https://github.com/vitala89/Intentloom/pull/651
+- **Objective:** Correct the remaining review findings in sections 27.3, 27.9,
+  27.10, 27.14, and 27.15, and in the two Mermaid sources; merge `main` at
+  `43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653) while keeping PR #652
+  and PR #653 roadmap and architecture edits.
+- **Completed:** `fs.list` failures stay uncaught in `governanceArtifacts` and
+  propagate unchanged. `readGovernanceArtifact` catches one `fs.read` or
+  `inside` failure, omits that artifact, and the scan continues. Wrapper
+  symlink errors, delegate symlink errors, propagated filesystem exceptions,
+  and swallowed artifact-read failures are separate in the text and the
+  sequence diagram. The leaf's type-only edge names `ValidationRequirement`,
+  `AcceptedException`, and `AdoptionPlan` from `@intentloom/core/adoption`.
+  The delegate keeps its `PlanProjectAdoptionOptions` edge. Stage A separates
+  module-mocked delegation from real planner integration, documents that
+  `projectRelativePaths` drops traversal-shaped list entries before `inside`, and
+  does not prescribe an unreachable `inside` integration fixture. Stage B states
+  the full `package.json` `exports` map and relocates the pack-update source
+  assertions without moving the existing p1i3 export-key assertion. PR #652's
+  and PR #653's Duty Watch entries, `PROJECT_STATE.md` collaboration and
+  refinement paragraphs, and merged roadmap or architecture edits are kept.
+- **Not completed:** independent review, owner acceptance of section 27.17,
+  merge, and implementation. Pull-request CI for the final merge head is
+  recorded in PR #651 after push.
+- **Triage:** 4/10 (blast radius 0, ambiguity 0, risk 1, verification 2,
+  unknowns 1). Environment: Cursor. Recommended role: mid. Reasoning effort:
+  medium. Context budget: moderate. Delegation: none. Grilling skipped: one
+  reading of the review findings. Stop at independent design review.
+- **Files or packages changed:** `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`,
+  `pack-update-planning-dependencies.mmd`, `pack-update-planning-sequence.mmd`,
+  `PROJECT_STATE.md`, `DUTY_WATCH.md`, and files merged from `main` for PR #653.
+- **Validation:** recorded in PR #651 quality evidence for the merge head.
+- **Decisions and assumptions:** planner source on `23f5176` is unchanged.
+  `checksum`, ownership, and role-candidate calls stay outside the read `try`,
+  so a throw there propagates. Section 27.17 is not accepted by this edit.
+- **Risks or compatibility impact:** none in runtime. An implementation that
+  follows the previous diagram would treat a single read failure as a rejected
+  plan.
+- **Open issues or blockers:** independent design review.
+- **Next first action:** Review sections 27.3, 27.8, 27.9, 27.10, 27.14, and
+  27.15 against `planPackUpdate` and `readGovernanceArtifact` on `23f5176`.
+  Do not merge and do not start implementation.
+- **Evidence:** `packages/application/src/index.ts` lines 375–422,
+  `packages/application/src/project-adoption/governance-adoption-plan.ts`, and
+  `packages/application/src/project-scan-exclusions.ts` (`projectRelativePaths`).
+
+#### Duty completion checklist
+
+- [x] Formatter passed
+- [x] Markdown and lint checks passed when configured
+- [x] Relevant tests, type checks, builds, or compatibility checks passed
+- [x] Atomic commit policy and commit-message checks passed
+- [x] Repository hooks installed or equivalent commands run
+- [x] `git diff --check` passed
+- [x] Final diff reviewed
+- [x] `PROJECT_STATE.md` updated when applicable
+- [x] `DUTY_WATCH.md` handoff completed
+- [x] Related roadmap, ADR, changelog, migration, or reference docs updated
+- [x] Failed or unavailable checks recorded
 
 ### 2026-12-02, AI software factory planning refinement
 

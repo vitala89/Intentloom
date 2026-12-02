@@ -1,6 +1,25 @@
 # Intentloom Project State
 
-Last verified: 2026-11-28 for main `78ca237e360fcef5ac045d3ce0cf691159835890`
+Last verified: 2026-12-02 for in-flight P1K.12 Pack Update Planning Design
+First (documentation only, PR #651) reconciled onto main
+`b4cfb09c5fa895be89b4bb0dd14dc76de05626f3` (PR #654) atop
+`43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653) atop
+`9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Planner behavior on main
+remains at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 merge PR #650).
+The collaboration paragraph (PR #652), the 2026-12-02 refinement paragraph
+(PR #653), and the PR #654 refinement paragraphs are kept. Section 27.17
+remains **PROPOSED**. Local checks for the
+2026-12-02 merge reconciliation are recorded in PR #651 for the branch head.
+Earlier local checks for the design correction passed at 00:40 Europe/Berlin:
+`git diff --check`, `pnpm docs:build` (build complete in 6.76s), and
+`pnpm verify` (402 files, 3388 passed, 3 skipped). The
+Documentation workflow does not run on pull requests. Documentation run
+[46288457468](https://github.com/vitala89/Intentloom/actions/runs/46288457468),
+CodeQL run
+[46288457443](https://github.com/vitala89/Intentloom/actions/runs/46288457443),
+and Compatibility run
+[46288457515](https://github.com/vitala89/Intentloom/actions/runs/46288457515)
+succeeded on that SHA. Earlier verification note from 2026-11-28 for main `78ca237e360fcef5ac045d3ce0cf691159835890`
 (PR #647 post-merge documentation reconciliation) and in-flight P1K.10
 test-quality closure (test-only; no production change). P1K.10 extraction
 remains PR #646, `fecace86f4baf4a532d4cdd358f2cfc1e4c74cf3`. Main `78ca237`
@@ -1393,9 +1412,10 @@ lines; the leaf is 68 effective and 69 physical lines. `planFeature` remains
 66 effective and 66 physical lines, above the preferred 40-line budget and
 within the hard 80-line limit. Import-only SCC membership remains `[3]`;
 re-export SCC membership remains `[4, 27, 3]`. The leaf stays outside both.
-`quality-exceptions.json` is unchanged. The implementation pull request is
-open for independent review and is not merged. P1K.12 through P1K.17 have
-not started. P1 remains
+`quality-exceptions.json` is unchanged. P1K.11 implementation merged at
+`23f5176` (PR #650). P1K.12 Pack Update Planning Design First (section 27) is
+**proposed** in the design pull request; owner acceptance and implementation
+are unauthorized. P1K.13 through P1K.17 have not started. P1 remains
 incomplete. Transparent authorship reconciliation is merged as PR #642 at
 `f076e043b4331faf1c2610f450e1e6bf7437885c`.
 The 27-file component still contains
