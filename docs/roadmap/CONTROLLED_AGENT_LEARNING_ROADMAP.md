@@ -176,6 +176,35 @@ The following require separate ADRs, threat reviews, and product justification:
 - training-data trajectory export;
 - hosted memory or agent services.
 
+## Future agent intelligence and team learning extension
+
+Proposed refinement, not a reopened L1–L8 milestone or implementation grant.
+Integrate with enterprise C2/C3/C5 and Neutron context assembly. Stage
+independent design/review gates for:
+
+- Scoped agent experience: stable agent identity, project-bound private
+  memory, accepted team/project sharing and exact revision provenance.
+- Bounded retrieval: local lexical search, optional semantic ranking and
+  derived graph references, progressive loading, compaction, token and
+  concurrent spend accounting. Measure quality and cost against baseline.
+- Reviewed improvement: collect task evidence and propose prompt, skill,
+  memory or routing revisions; sandbox evaluation against independent
+  held-out fixtures, explicit approval, versioned activation and rollback.
+- Learning control center: expose pending proposals, evaluation evidence,
+  budgets, pause/disable and rollback, and optional later scheduled
+  proposal generation under operational Duty Watch. No automatic activation.
+- Shared knowledge: C5 identity/privacy and explicit consent gates before
+  optional team/organization synchronization or cross-project reuse.
+
+Exit gates: two agents can retain distinct experience without cross-scope
+leakage; an approved lesson can be shared and traced to its source; a model
+change preserves eligible memory; an unauthorized graph traversal and
+stale cache are rejected; concurrent task budgets cannot silently overrun;
+an improvement proposal that regresses on held-out tests is rejected;
+an accepted revision can be rolled back with provenance preserved.
+No model fine-tuning, hosted storage, background execution or external
+provider access is authorized by this extension.
+
 ## Explicit non-goals
 
 - cloning Hermes Agent or a general personal assistant;

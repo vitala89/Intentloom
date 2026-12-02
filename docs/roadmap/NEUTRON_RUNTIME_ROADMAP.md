@@ -112,6 +112,15 @@ The engine must enforce context budgets, trust classification, secret filtering,
 and source-level provenance. It must not send an unbounded repository dump to a
 model.
 
+For the proposed [scoped memory and knowledge graph](../concepts/PERSISTENT_AGENT_MEMORY.md#future-agent-team-and-project-memory-scopes),
+extend N3 to resolve authorized agent, team and project records for an
+exact task/definition revision. Use scope-first retrieval, bounded graph
+references, deduplication, progressive skills and source-aware compaction.
+Keep task and team spend reservations separate from context limits;
+reconcile actual provider usage where available. Do not truncate mandatory
+policy or retrieve other agents' private sessions by default. Existing
+N3 and N5 remain the canonical context and execution boundaries.
+
 ### Tool Router
 
 Exposes narrow typed tools rather than generic command execution. Every

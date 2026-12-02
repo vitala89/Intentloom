@@ -719,6 +719,15 @@ definition from a local assignment. Include project configuration and
 accessible parity in the C2 design and acceptance fixtures. See the
 [workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-project-agent-and-team-setup).
 
+Agent intelligence refinement: agent definitions reference scoped memory
+and learning policy, not private transcripts or credentials. C2 designs
+memory scope and review controls; C3 integrates bounded retrieval and
+reviewed learning with existing execution, and C5 governs shared memory
+synchronization. Reuse the
+[controlled learning plan](CONTROLLED_AGENT_LEARNING_ROADMAP.md#future-agent-intelligence-and-team-learning-extension)
+and [persistent memory concept](../concepts/PERSISTENT_AGENT_MEMORY.md#future-agent-team-and-project-memory-scopes).
+No separate memory authority or autonomous activation.
+
 ### C3: bounded parallel work and integration
 
 After C2 and the applicable Neutron mutation/security gates, design isolation

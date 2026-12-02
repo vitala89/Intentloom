@@ -394,6 +394,21 @@ approval rights. An independently approved adapter would be needed for any
 external write. No network service, new package, persistence schema, or
 runtime mutation is authorized by this direction.
 
+### Future agent intelligence and memory boundary
+
+Reuse existing memory, skill, evidence and Neutron context authorities.
+The proposed scoped memory service manages records and acceptance;
+derived search and graph projections are rebuildable. Enterprise
+coordination supplies reviewed scope/membership references, not blanket
+memory access. Neutron assembles a bounded context for each execution
+identity and exact task revision. Learning proposals remain inactive
+until independent evaluation and human approval through existing
+transaction boundaries; deterministic host policy owns enforcement.
+See [persistent memory](../concepts/PERSISTENT_AGENT_MEMORY.md#future-agent-team-and-project-memory-scopes)
+and [controlled learning](../concepts/CONTROLLED_AGENT_LEARNING_AND_PROCEDURAL_MEMORY.md#future-controlled-agent-improvement-loop).
+No storage technology, new package, autonomous training or activation
+is approved by this direction.
+
 ## Data flow and ownership
 
 1. A profile names canonical artifacts and parameters.

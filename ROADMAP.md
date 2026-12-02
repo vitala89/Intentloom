@@ -502,6 +502,13 @@ extends this direction with reusable agent definitions, specialist groups,
 and cross-functional human/agent teams. Users can configure and compose teams
 without creating separate scheduling or permission systems.
 
+Extend existing memory and learning foundations with
+[agent intelligence and team learning](docs/roadmap/CONTROLLED_AGENT_LEARNING_ROADMAP.md#future-agent-intelligence-and-team-learning-extension):
+agent-specific experience, reviewed shared knowledge, bounded graph-assisted
+retrieval and token/spend controls, evaluated versioned improvement and
+human-approved activation. Preserve the existing C2/C3/C5 and security
+gates; no separate scheduler or model-weight training.
+
 Status: proposed roadmap extension; not an implementation milestone.
 The existing package-stabilization, release, and security gates retain
 their order. The first team pilot remains read-only. Each later execution,

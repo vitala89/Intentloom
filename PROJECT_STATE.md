@@ -55,6 +55,13 @@ assignment previews. C3 owns bounded execution integration; C5 owns optional
 shared catalog synchronization. Existing local profiles and Neutron scheduling
 are foundations, not a shipped team builder. No implementation authorization.
 
+Proposed refinement: agent intelligence extends existing memory and
+controlled learning with scoped agent/team experience, derived knowledge
+graph references, token and spend controls, and independently evaluated
+human-approved improvements. Existing L1–L8 and N3 are foundations, not
+evidence of a shipped multi-agent learning system. No new runtime or
+autonomous learning authority is implied.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,

@@ -7308,6 +7308,28 @@ entry directly below this section.
 
 ## Watch entries
 
+### Agent intelligence and controlled learning refinement
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Branch:** `docs/agent-and-team-builder` (PR #654).
+- **Baseline:** PR head `cc2c088fd29344379e2b3282857a7372143100ad`. Inspected persistent memory,
+  controlled learning L1–L8, N3 budget allocator, lexical memory retrieval,
+  semantic ranking and Graphify adapter.
+- **Completed:** define scoped memory, derived graph links, context/spend
+  controls and reviewed agent improvement. Extend canonical memory,
+  learning, Neutron, enterprise and architecture documents.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** local deterministic retrieval first, no mandatory graph
+  database, no automatic skill/prompt activation or model-weight training.
+  Keep C2/C3/C5 and current stabilization sequencing.
+- **Validation:** inspected source and preserved existing log content.
+  Local formatting, hooks and tests not run; CI and independent review
+  pending.
+- **Next first action:** review PR and CI; continue existing stabilization;
+  obtain phase-specific Design First approval before implementation.
+
+
 ### 2026-12-02, Agent/team onboarding and operational Duty Watch follow-up
 
 - **Status:** proposed documentation only; review and CI pending.

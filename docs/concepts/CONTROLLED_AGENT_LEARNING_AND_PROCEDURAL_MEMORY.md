@@ -187,6 +187,48 @@ Examples may include:
 
 Cross-profile or cross-project retrieval is denied by default and requires an explicit operation-scoped grant.
 
+## Future controlled agent improvement loop
+
+Extend existing L1–L8 with agent-definition and team-scoped experience.
+This is application-level learning through memory, skill and configuration
+revisions, not model-weight training or unrestricted self-modification.
+The active agent keeps an immutable version of instructions, selected
+skills, model settings and capability policy for each run.
+
+After a completed or explicitly reviewed task, an opt-in learner may
+summarize the outcome, collect verified tests and reviewer feedback,
+classify errors and propose a memory, prompt, skill or routing revision.
+Keep failed attempts and unresolved hypotheses labeled. A proposal includes
+the before/after diff, supporting evidence, intended scope, privacy
+impact and rollback target. Do not treat repeated behavior or model
+self-assessment as proof.
+
+Evaluate candidates in an isolated sandbox using versioned fixtures,
+held-out scenarios and independent review. Compare baseline and candidate
+for correctness, regression rate, evidence grounding, tool selection,
+capability compliance, token/cost and latency. Reject policy violations
+even if aggregate scores improve. The authoring agent cannot approve its
+own proposal, modify the evaluator or select only favorable evidence.
+Record uncertainty and insufficient sample size; do not reward raw task
+counts or individual employee productivity.
+
+The initial learning mode is manual proposal, evaluation and explicit
+human approval. Later opt-in automatic proposal generation may be
+scheduled under Duty Watch, within quotas and existing runtime controls.
+No automatic activation of prompts, skills, policies or capability
+changes is authorized. Activation pins the accepted revision, invalidates
+stale context/plans as applicable, and supports staged evaluation and
+rollback to the previous known-good configuration. A deterministic host
+guard can suspend learning or dispatch when limits are breached; resuming
+requires revalidation. Independent human approval remains mandatory for
+security policy, permissions, external side effects and any training
+or cross-project disclosure. No hidden model training or uploads.
+
+User-facing controls should include learning mode, pending proposals,
+evaluation comparison, memory scope, review history, pause and rollback.
+Reuse existing learning, memory and transaction authorities; do not
+introduce an independent self-improvement runtime.
+
 ## Interrupt, pause, and redirect
 
 Long-running agent work should be interruptible without discarding structured state.
