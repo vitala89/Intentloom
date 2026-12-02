@@ -36,6 +36,12 @@ This does not claim implementation, supersede the active stabilization
 sequence, authorize a W13, or grant new runtime or external mutation
 permissions. Detailed Design First approval remains required.
 
+Proposed refinement (2026-12-02): C1 explicitly includes AI-assisted
+requirements-to-task-graph planning; C3 includes bounded code and test
+proposal generation and independent verification. Existing lifecycle,
+Neutron and enterprise boundaries remain authoritative. No new runtime
+capabilities or implementation authorization are implied.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,

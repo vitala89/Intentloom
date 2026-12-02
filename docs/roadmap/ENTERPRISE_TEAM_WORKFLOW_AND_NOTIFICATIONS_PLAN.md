@@ -630,6 +630,36 @@ engine. Exit gate: one read-only fixture traces a requirement to its test and
 deployment evidence, identifies missing or stale links, and never fabricates
 success.
 
+#### Requirements-to-task-graph planning
+
+Extend C1 with a provider-neutral planning operation that accepts a
+versioned product brief, Feature Intent, acceptance criteria, project
+constraints, and the approved system design. An AI model may propose
+epics, features and actionable engineering tasks; the application owns
+validation and traceability. Keep deterministic planning available where
+appropriate. The task graph must be editable and reviewable before execution.
+
+Each proposed task should link to its source requirement/criterion and
+design revision and describe its scope, dependencies, expected artifacts,
+definition of done, required capabilities, suggested assignee/role, and
+test or verification steps. Estimates of effort, model usage and cost are
+advisory. Preserve unknowns instead of inventing requirements.
+
+Validate missing or circular dependencies, duplicate identifiers, uncovered
+criteria, incompatible contracts, overlapping write scopes, and stale source
+revisions. Allow humans to split, merge, reprioritize, reject or edit tasks.
+Version the accepted plan and record the actor and evidence. A requirement
+change must identify affected tasks and invalidate stale approvals, not
+silently overwrite accepted work. Project task and Neutron execution graphs
+are linked projections, not independent sources of organizational truth.
+
+Additional C1 exit gate: given a fixture product brief and approved design,
+produce a structured task proposal covering every acceptance criterion or
+explicitly flag gaps. Demonstrate human edits, validation failures, and
+replanning against a changed requirement. No execution or permission grant
+follows from a planning result. Detailed contracts and AI evaluation
+datasets require separate Design First approval.
+
 ### C2: mixed human/agent assignments and handoffs
 
 After C1 and the responsibility resolver, define scoped assignment and
@@ -649,6 +679,23 @@ retries, lease recovery and explicit conflict resolution. Preserve host-only
 approval and transaction semantics. Exit gate: independent tasks complete
 without touching each other's work; conflicting or stale changes fail closed;
 reviewed integration preserves provider authority.
+
+#### Bounded code and test generation
+
+After C1–C2 and the applicable Neutron and host mutation gates, demonstrate
+one approved task producing a scoped code patch and a test proposal.
+Generate tests against the accepted requirements and contracts, run allowed
+checks through the existing harness and quality adapters, and capture exact
+revision, results and provenance. Distinguish generated tests from executed
+and independently verified tests. A passing test run alone does not approve
+a change; missing checks, regressions or unauthorized edits block integration.
+Use reviewed transactions and provider-authoritative CI evidence. The system
+must not weaken tests or quality policy to obtain a passing outcome.
+
+Additional C3 exit gate: a small two-developer/two-agent pilot completes
+independent code and test tasks with traceability and reviewed handoffs;
+a failing test or out-of-scope change is rejected. External write, merge
+and deployment remain subject to their own separately approved gates.
 
 ### C4: quality and delivery evidence
 
