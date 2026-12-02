@@ -4937,5 +4937,11 @@ The characterization expected the POSIX string `"/project"` where
 `resolve("/project")` is drive-qualified. Ubuntu passed. `macos-latest` Node
 22 was cancelled before any step, and Node 24 was skipped because it needs
 that job. That is runner acquisition, not a product failure. The follow-up
-characterization expects the resolved path. Documentation does not run on
-pull requests. CI configuration was not changed.
+characterization expects the resolved path. On
+`b9ecb00dc5d08848a5666cb906b6487cfe6a9834`, Compatibility run
+[46996737420](https://github.com/vitala89/Intentloom/actions/runs/46996737420)
+succeeded at 2026-12-03 00:50 Europe/Berlin. All six operating-system and
+Node.js jobs passed, including `pnpm test`. Governance run 46996737392,
+CodeQL run 46996737385, Desktop SEA run 46996737393, and harness benchmark
+run 46996737698 also succeeded. Documentation does not run on pull requests.
+Dependency review did not run. CI configuration was not changed.

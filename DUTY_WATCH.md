@@ -7473,6 +7473,20 @@ entry directly below this section.
   [46993907227](https://github.com/vitala89/Intentloom/actions/runs/46993907227)
   succeeded. The follow-up test commit expects `resolve("/project")`. CI
   configuration was not changed.
+- **CI on `b9ecb00`:** all applicable checks succeeded. Compatibility run
+  [46996737420](https://github.com/vitala89/Intentloom/actions/runs/46996737420)
+  completed at 2026-12-03 00:50 Europe/Berlin. All six jobs passed, including
+  `pnpm test`: ubuntu Node 22 and Node 24, windows Node 22 and Node 24, and
+  macos Node 22 and Node 24. Governance
+  [46996737392](https://github.com/vitala89/Intentloom/actions/runs/46996737392),
+  CodeQL
+  [46996737385](https://github.com/vitala89/Intentloom/actions/runs/46996737385),
+  Desktop SEA
+  [46996737393](https://github.com/vitala89/Intentloom/actions/runs/46996737393),
+  and the harness benchmark
+  [46996737698](https://github.com/vitala89/Intentloom/actions/runs/46996737698)
+  succeeded. Documentation does not run on pull requests. Dependency review
+  did not run because dependency manifests did not change.
 - **Validation:** Node v22.23.5, pnpm 10.12.4. `pnpm verify` exit 0:
   typecheck PASS; lint PASS with 307 existing warnings and none in the new
   leaf or P1K.12 tests; format check PASS; 404 test files, 3413 passed, 3
