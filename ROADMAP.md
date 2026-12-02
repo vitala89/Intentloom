@@ -490,6 +490,41 @@ bounded code/test generation; the enterprise C1–C3 gates own this scope.
 The term AI software factory describes this product direction, not an
 autonomous delivery guarantee or a separate platform.
 
+Extend the existing Duty Watch concept with a proposed
+[operational watch and safety capability](docs/concepts/PORTABLE_DUTY_WATCH_ADOPTION.md#engineering-duty-watch-and-operational-safety):
+assigned watchkeepers, scheduled inspections, evidence-backed logs, continuous
+alert ingestion, incident handoff and bounded deterministic safety guards.
+Delivery is staged within the existing enterprise C2/C4/C5/C6 gates; this is
+not a new active milestone or authorization for production actions.
+
+The proposed C2 [Agent and Team Builder](docs/roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#agent-and-team-builder)
+extends this direction with reusable agent definitions, specialist groups,
+and cross-functional human/agent teams. Users can configure and compose teams
+without creating separate scheduling or permission systems.
+
+Extend existing memory and learning foundations with
+[agent intelligence and team learning](docs/roadmap/CONTROLLED_AGENT_LEARNING_ROADMAP.md#future-agent-intelligence-and-team-learning-extension):
+agent-specific experience, reviewed shared knowledge, bounded graph-assisted
+retrieval and token/spend controls, evaluated versioned improvement and
+human-approved activation. Preserve the existing C2/C3/C5 and security
+gates; no separate scheduler or model-weight training.
+
+Complement agent learning with a proposed human-facing
+[Engineering Academy and Code Intelligence](docs/concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-code-intelligence-and-engineering-academy):
+selection-based explanations, evidence-backed rationale, quizzes, personal
+learning records and later isolated practice. Reuse existing code/diff
+review, Neutron context and knowledge graph; keep educational progress
+separate from engineering approvals. C3/C4 are candidate delivery gates.
+
+Further candidate capabilities: [Architecture Live Sync](docs/concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-architecture-live-sync)
+for optional synchronized source/architecture views and drift evidence;
+a [unified Marketplace](docs/concepts/EXTENSION_LIFECYCLE.md#future-unified-marketplace)
+over existing extension and quality catalogs; and
+[progressive MCP discovery / Code Mode](docs/concepts/PROJECT_CONNECTION_EVIDENCE_AND_MCP.md#future-progressive-mcp-discovery-and-code-mode)
+to reduce tool-context overhead. Reuse existing graph, extension,
+Neutron and policy boundaries; no new active phase or executable
+marketplace grant is implied.
+
 Status: proposed roadmap extension; not an implementation milestone.
 The existing package-stabilization, release, and security gates retain
 their order. The first team pilot remains read-only. Each later execution,

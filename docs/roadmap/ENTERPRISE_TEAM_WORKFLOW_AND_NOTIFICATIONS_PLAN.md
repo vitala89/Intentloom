@@ -670,6 +670,64 @@ queue. Exit gate: two developers and two agents can be represented in a
 deterministic local pilot; blocked dependencies and missing ownership are
 visible, and no agent can satisfy a human approval.
 
+#### Agent and Team Builder
+
+Extend C2 with a local, provider-neutral builder over versioned agent
+definitions and the existing enterprise responsibility and membership graph.
+Reuse existing profiles, skill catalog, model adapter policies, memory
+boundaries and Neutron execution contracts; do not create a second scheduler
+or grant system.
+
+Candidate delivery slices:
+
+- Agent catalog: create, inspect, edit, duplicate, archive and version
+  reusable definitions with role, discipline, instructions, skill references,
+  model preferences, capability policy, output contract and budget.
+- Team composition: create, edit and archive named specialist groups and
+  cross-functional human/agent teams, reuse members across groups and save
+  reviewed templates. Start with flat memberships.
+- Assignment preview: select a team for a task, resolve eligible participants
+  and dependencies, show scope, unavailable members, capability conflicts and
+  advisory costs; permit human review and edits before approval.
+- Execution integration: after applicable Neutron and C3 security gates,
+  bind approved participant selections and exact definition/membership
+  revisions to the existing execution graph. Enforce concurrency and budget
+  limits, revocation, isolation, provenance and independent review.
+- Shared team catalog: defer cross-workspace synchronization to C5 and its
+  identity, tenant isolation, privacy and retention gates.
+
+The initial C2 gate remains local and read-only toward external systems.
+Demonstrate creation and versioning of definitions and flat groups in a
+disposable fixture, an agent referenced by two specialist/delivery teams,
+a mixed team, a reusable template, and a deterministic assignment preview.
+Reject unavailable or unauthorized participants, duplicate memberships and
+stale definitions; show unresolved ownership. Prove that membership does
+not increase capabilities or satisfy human approvals. No execution follows
+from a preview. Later C3 integration must demonstrate bounded runs, budget
+enforcement, revocation and no cross-project context leakage.
+
+Detailed schemas, persistence, lifecycle transitions, client views and
+tests need phase-specific Design First approval. The builder is part of
+the existing C2/C3/C5 milestones, not a new independent roadmap.
+
+Project onboarding and settings: both new and existing project flows can
+create or select existing teams, assign individual agents separately or in
+combination, or skip setup. The agent editor supports description, prompts,
+versioned skills, model/provider preferences and scoped policies. Preview
+deduplicated effective membership and permissions; do not mutate a shared
+definition from a local assignment. Include project configuration and
+accessible parity in the C2 design and acceptance fixtures. See the
+[workspace UX](../desktop/ENGINEERING_WORKSPACE_UX.md#future-project-agent-and-team-setup).
+
+Agent intelligence refinement: agent definitions reference scoped memory
+and learning policy, not private transcripts or credentials. C2 designs
+memory scope and review controls; C3 integrates bounded retrieval and
+reviewed learning with existing execution, and C5 governs shared memory
+synchronization. Reuse the
+[controlled learning plan](CONTROLLED_AGENT_LEARNING_ROADMAP.md#future-agent-intelligence-and-team-learning-extension)
+and [persistent memory concept](../concepts/PERSISTENT_AGENT_MEMORY.md#future-agent-team-and-project-memory-scopes).
+No separate memory authority or autonomous activation.
+
 ### C3: bounded parallel work and integration
 
 After C2 and the applicable Neutron mutation/security gates, design isolation
@@ -697,6 +755,46 @@ independent code and test tasks with traceability and reviewed handoffs;
 a failing test or out-of-scope change is rejected. External write, merge
 and deployment remain subject to their own separately approved gates.
 
+#### Code Intelligence and human learning
+
+Proposed complementary capability under C3/C4, not a dependency for the
+existing delivery pilot. Reuse review artifacts, code knowledge providers,
+Neutron bounded context, evidence, and the agentic harness. Follow the
+[Engineering Academy concept](../concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-code-intelligence-and-engineering-academy).
+
+- Start with read-only code/diff selection, source-bound explanation,
+  evidence-based why, depth selection and follow-up questions.
+- Add quiz and personal lesson records; support output prediction,
+  conceptual questions and comparison of alternatives. No project mutation
+  or approval from learning actions.
+- Later add isolated practice tasks and independently validated test
+  execution under separately approved harness/security limits.
+- Extend explanation sources to architecture, contracts, tests and
+  incident records. Optional external editor bridges need scope and
+  privacy review; shared learning knowledge follows existing C5 gates.
+
+Initial exit gate: a TypeScript fixture can explain a selected expression,
+differentiate documented rationale from unknown rationale, cite exact
+source revisions, and provide an answerable quiz. Detect changed code,
+unauthorized paths, secrets, unavailable provider and misleading source
+instructions. Show stale explanations as stale; no automatic code changes,
+approval, hidden telemetry or private learning-history sharing. Later
+practice gate proves sandbox isolation, execution limits and no production
+credential access. Measure answer correctness, grounding, context cost
+and accessibility. Do not equate quiz completion with engineering ability.
+
+Each increment requires phase-specific Design First approval; the active
+stabilization sequence and current C1–C6 gates are unchanged.
+
+Architecture Live Sync refinement: under the existing C3/C4 proposal,
+add a read-only TypeScript fixture linking source ranges and symbols to
+approved design and observed graph nodes. Prove bidirectional selection,
+many-to-many mappings, revision invalidation, unmapped and ambiguous
+states, scope isolation and accessible optional split panes. An observed
+code change may yield a drift finding, not an automatic design rewrite.
+Defer file watching and automated graph refresh until separate performance
+and security design. See the [workspace concept](../concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md#future-architecture-live-sync).
+
 ### C4: quality and delivery evidence
 
 After C1, connect the existing quality packs, harness, conformance and test
@@ -705,6 +803,44 @@ deployment outcome, health verification and rollback observation. Start
 read-only and offline-capable; support explicit unknown and failed states.
 Exit gate: one staged deployment can be traced to the exact approved revision
 and test results; missing, stale or failed evidence never appears green.
+
+#### Operational Duty Watch and safety
+
+Extend C4 with the proposed
+[operational Duty Watch](../concepts/PORTABLE_DUTY_WATCH_ADOPTION.md#engineering-duty-watch-and-operational-safety).
+Reuse existing inspection, evidence, conformance, security and runtime
+boundaries. C2 owns responsibility and delegation; C4 owns operational
+evidence and read-only inspections; C5 owns optional shared watch state;
+C6 and applicable runtime safety gates own separately authorized actions.
+
+Candidate increments, each requiring phase-specific design and verification:
+
+- Manual read-only rounds: configure scope and versioned checklists; collect
+  existing Doctor, security, CI, agent and service evidence; record findings,
+  missing data, responsible actor and acknowledged handover.
+- Scheduled rounds: after scheduling/security design, support configurable
+  morning/evening or other intervals, missed-run reporting, time zones,
+  cancellation, deduplication and bounded retries; no hidden background
+  service or guarantee while a local host is offline.
+- Continuous alert intake: use existing provider monitoring, explicit
+  threshold policies, freshness and severity, deduplicate alerts, route
+  incidents to accountable roles, and require evidence before resolution.
+- Local safety guards: deterministic enforcement independent of model output;
+  preserve runtime capability limits and add only separately approved,
+  bounded pause/cancel and emergency stop behaviors with verified recovery.
+- Preventive maintenance and shared watch: propose reviewed follow-up tasks
+  from recurring findings; optional cross-workspace state follows C5.
+- External protection: observe provider-native circuit breakers and recovery
+  first; separately designed C6 integrations may consider narrow, explicitly
+  preauthorized protective actions. No general production remediation grant.
+
+Initial C4 exit gate: a disposable fixture demonstrates a normal round,
+a stale/missing observation, a threshold violation, an acknowledged handover,
+an unresolved incident and a reviewed maintenance proposal. No production
+writes. Subsequent gates test missed/duplicate rounds, clock changes, stale
+and replayed alerts, alert storms, unavailable providers, budget overruns,
+unauthorized actions, partial failure, cancellation, recovery, privacy and
+client parity. An AI agent cannot clear an alarm or bypass a safety guard.
 
 ### C5: optional shared coordination
 

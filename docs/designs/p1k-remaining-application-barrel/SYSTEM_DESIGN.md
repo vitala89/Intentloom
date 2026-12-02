@@ -4121,8 +4121,9 @@ remains the architectural roadmap. This section records behavior verified on
 `main` at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 implementation,
 PR #650) and the extraction contract for slice P1K.12 only. That planner
 source is unchanged on `main` at `9d2a9741d99123f11c5e45fb473e984e5ca14e0d`
-(PR #652, documentation only) and at `43819a8aedb40f52d31745772d308cd2fbce1194`
-(PR #653, documentation only). This correction rebases onto that main. The
+(PR #652, documentation only), at `43819a8aedb40f52d31745772d308cd2fbce1194`
+(PR #653, documentation only), and at `b4cfb09c5fa895be89b4bb0dd14dc76de05626f3`
+(PR #654, documentation only). This correction rebases onto that main. The
 design text did not accept itself. A pull request merge, green CI, or the
 parent roadmap does not accept the matrix in section 27.17.
 

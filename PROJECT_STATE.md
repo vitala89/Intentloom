@@ -2,11 +2,13 @@
 
 Last verified: 2026-12-02 for in-flight P1K.12 Pack Update Planning Design
 First (documentation only, PR #651) reconciled onto main
+`b4cfb09c5fa895be89b4bb0dd14dc76de05626f3` (PR #654) atop
 `43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653) atop
 `9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Planner behavior on main
 remains at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 merge PR #650).
-The collaboration paragraph (PR #652) and the 2026-12-02 refinement paragraph
-(PR #653) are kept. Section 27.17 remains **PROPOSED**. Local checks for the
+The collaboration paragraph (PR #652), the 2026-12-02 refinement paragraph
+(PR #653), and the PR #654 refinement paragraphs are kept. Section 27.17
+remains **PROPOSED**. Local checks for the
 2026-12-02 merge reconciliation are recorded in PR #651 for the branch head.
 Earlier local checks for the design correction passed at 00:40 Europe/Berlin:
 `git diff --check`, `pnpm docs:build` (build complete in 6.76s), and
@@ -58,6 +60,39 @@ requirements-to-task-graph planning; C3 includes bounded code and test
 proposal generation and independent verification. Existing lifecycle,
 Neutron and enterprise boundaries remain authoritative. No new runtime
 capabilities or implementation authorization are implied.
+
+Proposed refinement (2026-12-02): extend portable Duty Watch with operational
+rounds, assigned watchkeepers, evidence-backed logs, alert routing, incident
+handover and deterministic safety guards. C2/C4/C5/C6 retain ownership of
+responsibility, evidence, shared state and separately approved actions.
+No scheduled monitor, production protection or new runtime authority is
+claimed or authorized.
+
+Proposed refinement (2026-12-02): C2 includes an Agent and Team Builder for
+reusable agent definitions, specialist groups, mixed delivery teams and
+assignment previews. C3 owns bounded execution integration; C5 owns optional
+shared catalog synchronization. Existing local profiles and Neutron scheduling
+are foundations, not a shipped team builder. No implementation authorization.
+
+Proposed refinement: agent intelligence extends existing memory and
+controlled learning with scoped agent/team experience, derived knowledge
+graph references, token and spend controls, and independently evaluated
+human-approved improvements. Existing L1–L8 and N3 are foundations, not
+evidence of a shipped multi-agent learning system. No new runtime or
+autonomous learning authority is implied.
+
+Proposed refinement: Engineering Academy complements controlled agent
+learning with source-bound code explanations, evidence-based rationale,
+quizzes and optional personal learning records; isolated practice and
+editor bridges require later design/security approval. Existing diff review
+and context assembly are foundations, not a shipped learning editor.
+
+Proposed refinement: Project Lantern names the human-learning concept.
+Architecture Live Sync adds revision-bound bidirectional source/diagram
+navigation; unified Marketplace composes existing extension/quality
+catalogs; progressive MCP discovery and optional Code Mode extend the
+existing tool-router optimization candidates. These are documentation
+proposals, not shipped features or implementation authority.
 
 ## Repository model
 

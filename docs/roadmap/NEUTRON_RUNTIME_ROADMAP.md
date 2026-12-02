@@ -112,12 +112,29 @@ The engine must enforce context budgets, trust classification, secret filtering,
 and source-level provenance. It must not send an unbounded repository dump to a
 model.
 
+For the proposed [scoped memory and knowledge graph](../concepts/PERSISTENT_AGENT_MEMORY.md#future-agent-team-and-project-memory-scopes),
+extend N3 to resolve authorized agent, team and project records for an
+exact task/definition revision. Use scope-first retrieval, bounded graph
+references, deduplication, progressive skills and source-aware compaction.
+Keep task and team spend reservations separate from context limits;
+reconcile actual provider usage where available. Do not truncate mandatory
+policy or retrieve other agents' private sessions by default. Existing
+N3 and N5 remain the canonical context and execution boundaries.
+
 ### Tool Router
 
 Exposes narrow typed tools rather than generic command execution. Every
 invocation is checked against the selected root, session, role, capabilities,
 permissions, input schema, output schema, timeout, cancellation state, result
 limits, and audit requirements.
+
+Evaluate [progressive MCP discovery and Code Mode](../concepts/PROJECT_CONNECTION_EVIDENCE_AND_MCP.md#future-progressive-mcp-discovery-and-code-mode)
+as a future N4/N9 optimization. Start with capability-filtered catalog
+search and on-demand schemas followed by existing typed invocations.
+Preserve native MCP compatibility and account for discovery overhead.
+Any later isolated code orchestration requires separate authorization,
+per-subcall enforcement, bounded execution and independent evaluation;
+the router must never become a generic JavaScript or shell executor.
 
 ### Planner and Task Graph
 
@@ -148,6 +165,15 @@ no execution or mutation capability.
 The delivery scope and acceptance gates are in the enterprise plan's
 [C1 requirements-to-task-graph extension](ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#requirements-to-task-graph-planning).
 This is a proposal, not a claim of implemented AI decomposition.
+
+For the proposed [Agent and Team Builder](ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#agent-and-team-builder),
+resolve reviewed group assignments into existing task-node roles and bounded
+execution identities. An agent definition is reusable configuration; each
+run uses an exact revision and a separate session. Group membership neither
+creates a runtime nor expands capabilities. Validate participant eligibility,
+assignment revisions, task grants and budgets before scheduling; preserve
+existing dependency, cancellation, isolation and provenance semantics.
+The enterprise layer owns membership and responsibility, not Neutron.
 
 ### Evaluator
 
