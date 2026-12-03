@@ -337,6 +337,11 @@ it never silently rewrites the approved architecture. Start read-only
 with explicit refresh; later live file watching and graph updates require
 separate reliability, privacy, performance and Design First approval.
 
+The proposed [Inloom studio](../inloom/README.md) owns the optional
+editor experience. It consumes these workspace and graph capabilities
+through existing typed operations; it does not duplicate their domain
+ownership or create a separate AI platform.
+
 ## Shared surface model
 
 The required dependency direction is:

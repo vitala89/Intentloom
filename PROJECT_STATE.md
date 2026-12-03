@@ -94,6 +94,11 @@ catalogs; progressive MCP discovery and optional Code Mode extend the
 existing tool-router optimization candidates. These are documentation
 proposals, not shipped features or implementation authority.
 
+Proposed future Inloom direction: optional embedded editor with independent
+host ports, measured engine selection and native evolution if justified.
+See [Inloom documentation](docs/inloom/README.md). No runtime change,
+legacy repository migration or P1K.12 sequencing change is authorized.
+
 ## Repository model
 
 The selected direction is one public monorepo. The CLI, daemon, protocol, SDK,
