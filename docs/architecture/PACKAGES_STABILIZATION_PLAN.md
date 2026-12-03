@@ -207,14 +207,21 @@ P1K.12 Pack Update Planning design is merged (PR #651,
 Europe/Berlin). The Project Owner accepted section 27.17 after that merge.
 The Compatibility workflow changes in PR #651 are an accepted scope
 deviation. Main verification of `a787faf` succeeded and made the conditional
-implementation authorization effective. The extraction is in review, not
-merged. Stage A is `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production
+implementation authorization effective. The extraction merged as PR #655
+(`89fbcd7c7656be0d6a37b06f1b70b575f19b2749`, 2026-12-03 22:02 Europe/Berlin).
+Stage A is `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production
 move is `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. Measured `index.ts` is
 629 effective and 659 physical lines; `plan-pack-update.ts` is 52 effective
 and 57 physical lines. `planPackUpdate` is 38 effective and 41 physical
 lines. SCC membership remains `[3]` import-only and `[4, 27, 3]` re-export
 inclusive, with the same members as section 8.1. The leaf stays outside
-both. P1K.13 through P1K.17 have not started.
+both. Compatibility on `89fbcd7` did not fully pass: five jobs passed,
+including `pnpm test`, and `macos-latest / Node 24` was cancelled with
+runner id 0 and no steps. That job is not counted as a pass. PR #657
+(`3d641e4`) is documentation only, and current main passed Documentation,
+CodeQL, and all six Compatibility jobs. P1K.13 design is proposed in
+section 28 and is not implementation authorization. P1K.14 through P1K.17
+have not started.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the

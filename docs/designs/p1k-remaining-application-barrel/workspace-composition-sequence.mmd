@@ -1,0 +1,41 @@
+sequenceDiagram
+  participant Caller
+  participant Binding as getInteractiveWorkspaceState
+  participant Assemble as assembleInteractiveWorkspaceState
+  participant Inspect as inspectProject
+  participant Doctor as doctorProject
+  participant Diff as diffProject
+  participant Timeline as timelineProject
+  participant Audit as getSecurityAuditReport
+  participant Sessions as listAgentSessions
+
+  Caller->>Binding: options and optional fs
+  alt fs omitted or undefined
+    Binding->>Binding: fs is nodeFileSystem
+  else caller supplied fs
+    Binding->>Binding: forward that FileSystem object
+  end
+  Binding->>Assemble: same options object, same fs, four canonical ports
+  par concurrent reads
+    Assemble->>Inspect: root and fs
+    Inspect-->>Assemble: ProjectInspection
+  and
+    Assemble->>Doctor: root, profile generic, adapters codex, and fs
+    Doctor-->>Assemble: DoctorPlan
+  and
+    Assemble->>Diff: root, profile generic, adapters codex, dryRun true, and fs
+    Diff-->>Assemble: Plan
+  and
+    Assemble->>Timeline: root, caseId tui-timeline, limit 50
+    Note over Timeline: timelineProject receives no filesystem argument
+    Timeline-->>Assemble: ProjectTimeline
+  and
+    Assemble->>Audit: root and fs
+    Audit-->>Assemble: stored report or null
+  and
+    Assemble->>Sessions: root and fs
+    Sessions-->>Assemble: readonly sessions
+  end
+  Note over Assemble: activeView defaults to inspect inside the assembler
+  Assemble-->>Binding: InteractiveWorkspaceState
+  Binding-->>Caller: same promise result
