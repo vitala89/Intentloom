@@ -629,6 +629,14 @@ is supported. A listing is not a permission grant or executable code.
 Use the same catalog and policy in CLI/TUI/Desktop; do not create a second
 trust store. See the [extension lifecycle](../concepts/EXTENSION_LIFECYCLE.md#future-unified-marketplace).
 
+### Future Inloom editor
+
+The [optional Inloom studio](../inloom/README.md) evolves the read-only
+viewer into manual editing and later AI-assisted workflows. Preserve
+the same Architecture Live Sync and learning surfaces, keyboard access,
+revision-aware conflicts and offline editing. The editor engine remains
+a benchmarked candidate; no additional Desktop shell is implied.
+
 ## Future Enterprise Team Workspace composition
 
 The enterprise capability is already specified separately by the Responsibility

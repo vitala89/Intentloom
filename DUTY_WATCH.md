@@ -7363,6 +7363,23 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-03, Inloom embedded studio strategy
+
+- **Status:** proposed documentation only; review and CI pending.
+- **Agent/tool:** ChatGPT, GitHub connector.
+- **Baseline:** main `a787faf0524414b63a4e65ad0335bb07bd65aa3d`.
+- **Completed:** reviewed legacy editor strategy and public candidate
+  documentation; proposed editor boundary, benchmark gates, roadmap
+  and scope-specific guidance under `docs/inloom/`.
+- **Triage:** 7/10; frontier/high recommended, no delegation; docs only.
+- **Decisions:** CodeMirror first prototype, Monaco comparison; native
+  research remains optional. No private source transfer or dependency
+  adoption. Preserve active stabilization and owner approval gates.
+- **Validation:** inspected source and preserved previous log; local
+  formatting, hooks and tests not run. Independent review and CI pending.
+- **Next first action:** review documentation and CI, continue active
+  milestone; obtain phase-specific approval before Inloom implementation.
+
 ### 2026-12-02, P1K.12 design reconciled onto main `b4cfb09`
 
 - **Status:** partial. Documentation merge only. Section 27.17 remains
