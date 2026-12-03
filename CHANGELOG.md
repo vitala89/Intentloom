@@ -23,8 +23,13 @@ are not included in the current npm artifact until a later release.
   2026-12-02 23:37:38 Europe/Berlin, and that success made conditional
   implementation authorization effective. Stage A is
   `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move is
-  `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. This entry does not claim a
-  merge.
+  `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. Implementation PR #655 merged
+  at 2026-12-03 22:02 Europe/Berlin
+  (`89fbcd7c7656be0d6a37b06f1b70b575f19b2749`). Compatibility on that commit
+  failed as a workflow: five jobs passed, including `pnpm test`, and
+  `macos-latest / Node 24` was cancelled with runner id 0 and no steps.
+  That cancellation is not a product pass. Current main `3d641e4` later
+  passed all six Compatibility jobs.
 
 - Extract `planFeature` into
   `packages/application/src/feature-intent/plan-feature.ts` and re-export

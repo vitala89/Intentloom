@@ -1,0 +1,38 @@
+flowchart TB
+  cliUi["CLI ui-command.ts"]
+  cliNeutron["CLI neutron-command.ts"]
+  cliBarrel["CLI index.ts star re-export"]
+  barrel["application index.ts"]
+  readModel["interactive-workspace-read-model.ts"]
+  inspect["project-inspection.ts"]
+  doctor["doctor-project.ts"]
+  diff["project-plan.ts"]
+  timeline["project-root.ts"]
+  conversations["workspace-conversation-store.ts"]
+  tasks["legacy-subagent-task-record.ts"]
+  audit["security-audit-report-store.ts"]
+  sessions["agent-session.ts"]
+  host["host-file-system.ts"]
+
+  cliUi -->|"getInteractiveWorkspaceState"| barrel
+  cliNeutron -->|"syncLocalWorkspaceState"| barrel
+  cliBarrel -->|"export star"| barrel
+  barrel -->|"value import of both assemblers"| readModel
+  barrel -->|"passes inspectProject doctorProject diffProject timelineProject"| readModel
+  barrel -->|"passes inspectProject doctorProject listWorkspaceConversations listNeutronSubagentTasks"| readModel
+  barrel --> inspect
+  barrel --> doctor
+  barrel --> diff
+  barrel --> timeline
+  barrel --> conversations
+  barrel --> tasks
+  barrel --> host
+  readModel -->|"calls injected ports"| inspect
+  readModel -->|"calls injected ports"| doctor
+  readModel -->|"calls injected ports"| diff
+  readModel -->|"calls injected ports"| timeline
+  readModel -->|"calls injected ports"| conversations
+  readModel -->|"calls injected ports"| tasks
+  readModel --> audit
+  readModel --> sessions
+  readModel --> host

@@ -7375,6 +7375,82 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-03, P1K.13 workspace composition design
+
+- **Status:** design proposed. Not implementation authorization. Pull
+  request opened for independent review. Not merged.
+- **Agent/tool:** Cursor. Session model was not switched. Triage role is mid.
+- **Branch:** `docs/p1k13-workspace-composition-design`
+- **Baseline:** `main` `3d641e4a8a6b066ade281ce53b215d4a522b5b39`, after the
+  gate below.
+- **Objective:** Design First for extracting `InteractiveWorkspaceState`,
+  `getInteractiveWorkspaceState`, and `syncLocalWorkspaceState` from the
+  application barrel. No production move.
+- **Completed:** Re-measured the barrel at 629 effective and 659 physical
+  lines. Re-measured strongly connected components and confirmed section 8.1
+  membership, not only the sizes `[3]` and `[4, 27, 3]`. Confirmed the port
+  owners do not reach `index.ts`. Recommended Alternative B: two workspace
+  leaves and direct barrel re-exports. Wrote section 28, five Mermaid
+  sources, the pending owner matrix, and Stage A/B test design. Reconciled
+  the merged P1K.12 extraction and the documentation-only PR #657 without
+  rewriting earlier Duty Watch entries and without marking the cancelled
+  macOS job as passed.
+- **Not completed:** Project Owner acceptance of section 28.18. Separate
+  implementation authorization. P1K.13 production extraction. P1K.14 and
+  later slices. Inloom, AI Software Factory, Agent Intelligence, and
+  Project Lantern implementation.
+- **Triage:** 5/10 after discovery (blast radius 2, ambiguity 1, risk 0,
+  verification 2, unknowns 0). Environment: Cursor. Recommended role: mid.
+  Reasoning effort: high. Context budget: larger. Delegation: none.
+  Approval required: yes. Grilling questions that the repository can answer
+  are answered in section 28.19. Owner decisions stay pending.
+- **Feasibility:** feasible. No leaf needs to import the application barrel.
+- **Forecast, not a measurement:** simulated barrel 574 effective and 602
+  physical lines. Interactive leaf 59/61. Sync leaf 20/21. The historical
+  569 estimate is not the lock.
+- **Current-main gate:** Documentation
+  [47211188128](https://github.com/vitala89/Intentloom/actions/runs/47211188128)
+  succeeded at 2026-12-03 22:52 Europe/Berlin. CodeQL
+  [47211188193](https://github.com/vitala89/Intentloom/actions/runs/47211188193)
+  succeeded at 2026-12-03 22:53 Europe/Berlin. Compatibility
+  [47211188122](https://github.com/vitala89/Intentloom/actions/runs/47211188122)
+  succeeded at 2026-12-03 23:13 Europe/Berlin. All six jobs passed, including
+  `pnpm test`. `macos-latest / Node 24` job 144638772061 ran on runner
+  1000037592 and is not the cancelled job from `89fbcd7`.
+- **P1K.12 merge record:** PR #655, `89fbcd7c7656be0d6a37b06f1b70b575f19b2749`,
+  2026-12-03 22:02 Europe/Berlin. Compatibility run 47202449502 failed as a
+  workflow. Five jobs passed their tests. `macos-latest / Node 24` was
+  cancelled, runner id 0, no steps, 2026-12-03 22:21–22:36 Europe/Berlin.
+  Not a product regression and not a successful test run.
+- **PR #657:** documentation only (`CHANGELOG.md`, `DUTY_WATCH.md`,
+  `README.md`, `ROADMAP.md`, `docs/index.md`). Merge
+  `3d641e4a8a6b066ade281ce53b215d4a522b5b39` at 2026-12-03 22:51
+  Europe/Berlin.
+- **Validation:** Node v22.23.5, pnpm 10.12.4. `pnpm docs:build` exit 0
+  in 5.88s with the existing Rolldown warnings. VitePress does not render
+  Mermaid. Mermaid 12.4.1 `parse` accepted the five diagrams. `pnpm verify`
+  exit 0: typecheck PASS, lint PASS with 307 existing warnings, format
+  check PASS, Vitest 404 files / 3413 passed / 3 skipped in 203.88s, build
+  PASS, `git diff --check` PASS. Accessibility, product analytics, and AI
+  evaluation are **NOT APPLICABLE**.
+- **Next first action:** independent Master Agent review. The Project Owner
+  accepts or rejects section 28.18. Do not implement P1K.13 from this design
+  pull request.
+
+#### Duty completion checklist
+
+- [x] Formatter passed
+- [x] Markdown and lint checks passed when configured
+- [x] Relevant tests, type checks, builds, or compatibility checks passed
+- [x] Atomic commit policy and commit-message checks passed
+- [x] Repository hooks installed or equivalent commands run
+- [x] `git diff --check` passed
+- [x] Final diff reviewed
+- [x] `PROJECT_STATE.md` updated when applicable
+- [x] `DUTY_WATCH.md` handoff completed
+- [x] Related changelog updated
+- [x] Failed or unavailable checks recorded
+
 ### 2026-12-03, public description refresh
 
 - **Status:** complete for the documentation change; pull request not merged.

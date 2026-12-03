@@ -1,7 +1,8 @@
 # Intentloom Project State
 
-Last verified: 2026-12-02 for in-review P1K.12 Pack Update Planning
-implementation. Design PR #651 merged at 2026-12-02 23:20:06 Europe/Berlin
+Last verified: 2026-12-03 for merged P1K.12, the documentation-only public
+refresh, and the proposed P1K.13 design. Main is
+`3d641e4a8a6b066ade281ce53b215d4a522b5b39`. Design PR #651 merged at 2026-12-02 23:20:06 Europe/Berlin
 as `a787faf0524414b63a4e65ad0335bb07bd65aa3d`, on top of
 `b4cfb09c5fa895be89b4bb0dd14dc76de05626f3` (PR #654),
 `43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653), and
@@ -22,7 +23,24 @@ and Compatibility run
 succeeded. Compatibility completed at 2026-12-02 23:37:38 Europe/Berlin.
 All six operating-system and Node.js combinations passed, including their
 test steps. That success made the conditional authorization effective. The
-implementation pull request stays in review until the owner merges it.
+implementation later merged as PR #655
+(`89fbcd7c7656be0d6a37b06f1b70b575f19b2749`, 2026-12-03 22:02
+Europe/Berlin). Compatibility run
+[47202449502](https://github.com/vitala89/Intentloom/actions/runs/47202449502)
+on that commit finished as a workflow failure: five jobs passed, including
+their test steps, and `macos-latest / Node 24` was cancelled with runner id
+0 and no executed steps. That cancellation is not a product regression and
+not a successful test run. PR #657 then merged the documentation-only
+refresh as `3d641e4` at 2026-12-03 22:51 Europe/Berlin. Documentation run
+[47211188128](https://github.com/vitala89/Intentloom/actions/runs/47211188128),
+CodeQL run
+[47211188193](https://github.com/vitala89/Intentloom/actions/runs/47211188193),
+and Compatibility run
+[47211188122](https://github.com/vitala89/Intentloom/actions/runs/47211188122)
+succeeded on `3d641e4`. All six Compatibility jobs passed, including
+`pnpm test`. Compatibility completed at 2026-12-03 23:13 Europe/Berlin.
+P1K.13 design is proposed in section 28 and is not implementation
+authorization.
 The collaboration paragraph (PR #652), the 2026-12-02 refinement paragraph
 (PR #653), and the PR #654 refinement paragraphs are kept. Stage A is
 `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move is
@@ -1451,8 +1469,16 @@ lines; the leaf is 52 effective and 57 physical lines. `planPackUpdate`
 is 38 effective and 41 physical lines. Import-only SCC membership remains
 `[3]`; re-export SCC membership remains `[4, 27, 3]`, with the same members
 as section 8.1. The leaf stays outside both. `quality-exceptions.json` is
-unchanged. The implementation is in review and is not merged. P1K.13
-through P1K.17 have not started. P1 remains
+unchanged. The implementation merged as PR #655
+(`89fbcd7c7656be0d6a37b06f1b70b575f19b2749`, 2026-12-03 22:02
+Europe/Berlin). Compatibility on that commit finished as a workflow
+failure: five jobs
+passed, including `pnpm test`, and `macos-latest / Node 24` was cancelled
+with runner id 0 and no steps. That cancellation stays cancelled. Current
+main `3d641e4` (PR #657, documentation only, 2026-12-03 22:51 Europe/Berlin)
+passed Documentation, CodeQL, and Compatibility, including all six test
+steps. P1K.13 design is proposed and is not authorized for implementation.
+P1K.14 through P1K.17 have not started. P1 remains
 incomplete. Transparent authorship reconciliation is merged as PR #642 at
 `f076e043b4331faf1c2610f450e1e6bf7437885c`.
 The 27-file component still contains

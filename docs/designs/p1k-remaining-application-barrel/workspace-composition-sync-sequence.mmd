@@ -1,0 +1,47 @@
+sequenceDiagram
+  participant Caller
+  participant Binding as syncLocalWorkspaceState
+  participant Assemble as assembleLocalWorkspaceSyncState
+  participant Inspect as inspectProject
+  participant Doctor as doctorProject
+  participant Audit as getSecurityAuditReport
+  participant Conversations as listWorkspaceConversations
+  participant Tasks as listNeutronSubagentTasks
+
+  Caller->>Binding: options and optional fs
+  alt fs omitted or undefined
+    Binding->>Binding: fs is nodeFileSystem
+  else caller supplied fs
+    Binding->>Binding: forward that FileSystem object
+  end
+  Binding->>Assemble: same options object, same fs, four canonical ports
+  Assemble->>Inspect: root and fs
+  alt inspectProject rejects
+    Inspect-->>Assemble: rejection
+    Assemble-->>Binding: same rejection
+    Binding-->>Caller: propagated rejection and later ports are not called
+  else inspection returned
+    Inspect-->>Assemble: inspection with readiness
+    Assemble->>Doctor: root, profile generic, adapters codex, and fs
+    alt doctorProject rejects
+      Doctor-->>Assemble: rejection
+      Assemble-->>Binding: same rejection
+      Binding-->>Caller: propagated rejection
+    else doctor returned
+      Doctor-->>Assemble: DoctorPlan
+      Assemble->>Audit: root and fs
+      alt getSecurityAuditReport rejects
+        Audit-->>Assemble: rejection
+        Assemble-->>Binding: same rejection
+        Binding-->>Caller: propagated rejection and conversations are not listed
+      else report returned or missing
+        Audit-->>Assemble: report or null
+        Assemble->>Conversations: root and fs
+        Conversations-->>Assemble: conversation records
+        Assemble->>Tasks: root and fs
+        Tasks-->>Assemble: task records
+        Assemble-->>Binding: LocalWorkspaceSyncState
+        Binding-->>Caller: same promise result
+      end
+    end
+  end

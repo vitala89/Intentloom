@@ -106,13 +106,20 @@ design is merged (PR #651, `a787faf`, 2026-12-02 23:20:06 Europe/Berlin).
 The Project Owner accepted section 27.17 after that merge. The Compatibility
 workflow changes in PR #651 are an accepted scope deviation. Main
 verification of `a787faf` succeeded, which made conditional implementation
-authorization effective. The extraction is in review
-(`da8e74927a53ce1f4bf388d3e34ee4030aa10c78`, after Stage A
-`a677ac769776a379cd003ef5e08a2cc51c194ba8`). Measured `index.ts` is 629
+authorization effective. The extraction merged as PR #655
+(`89fbcd7c7656be0d6a37b06f1b70b575f19b2749`, 2026-12-03 22:02 Europe/Berlin),
+after Stage A `a677ac769776a379cd003ef5e08a2cc51c194ba8` and production move
+`da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. Measured `index.ts` is 629
 effective and 659 physical lines; `plan-pack-update.ts` is 52 effective
 and 57 physical lines. SCC membership remains `[3]` import-only and
-`[4, 27, 3]` re-export inclusive. It is not merged. P1K.13 through P1K.17
-have not started. P1 is not complete. Undo
+`[4, 27, 3]` re-export inclusive. Compatibility on `89fbcd7` failed as a
+workflow because `macos-latest / Node 24` was cancelled with runner id 0
+and no steps. Five other jobs passed, including `pnpm test`. That
+cancellation is not a pass. PR #657 (`3d641e4`, 2026-12-03 22:51
+Europe/Berlin) changed documentation only. Current main passed
+Documentation, CodeQL, and all six Compatibility jobs, including tests.
+P1K.13 design is proposed in section 28 and is not implementation
+authorization. P1K.14 through P1K.17 have not started. P1 is not complete. Undo
 U4 and Desktop Undo U5 have not started.
 
 ## How this tree is organized

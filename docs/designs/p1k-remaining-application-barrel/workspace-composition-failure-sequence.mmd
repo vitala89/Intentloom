@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant Caller
+  participant Interactive as getInteractiveWorkspaceState
+  participant Sync as syncLocalWorkspaceState
+  participant Assemble as assembler
+
+  Note over Caller, Assemble: Caught interactive readers still resolve
+  Caller->>Interactive: getInteractiveWorkspaceState
+  Interactive->>Assemble: same options, fs, and ports
+  Assemble-->>Interactive: snapshot with null or an empty session list
+  Interactive-->>Caller: resolved snapshot
+
+  Note over Caller, Assemble: doctorProject rejection propagates
+  Caller->>Interactive: getInteractiveWorkspaceState
+  Interactive->>Assemble: same options, fs, and ports
+  Assemble-->>Interactive: doctor rejection
+  Interactive-->>Caller: same rejection
+
+  Note over Caller, Assemble: sync rejection stops later awaits
+  Caller->>Sync: syncLocalWorkspaceState
+  Sync->>Assemble: same options, fs, and ports
+  Assemble-->>Sync: rejection from the current await
+  Sync-->>Caller: same rejection and later ports are not called
