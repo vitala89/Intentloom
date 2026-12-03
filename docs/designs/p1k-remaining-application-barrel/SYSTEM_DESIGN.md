@@ -6117,10 +6117,11 @@ warning. VitePress does not render Mermaid. `pnpm verify` exited 0.
 Typecheck passed. Lint passed with 307 existing warnings and none in the
 design files. Format check passed. Vitest 5.0.0 reported 404 files, 3413
 passed, and 3 skipped in 203.88s. Build passed. `git diff --check` passed
-as the last step of `pnpm verify`. This paragraph and the Duty Watch
-checklist were added after that run. Prettier left both files unchanged, and
-a second `git diff --check` exited 0. Typecheck, lint, tests, and build were
-not re-run for those sentences. Accessibility, product analytics, and AI
+as the last step of `pnpm verify`. This paragraph was added after that run.
+Prettier left the file unchanged, and a second `git diff --check` exited 0.
+The pre-push hook then ran `pnpm verify` again on the committed tree. It
+exited 0. Vitest reported 404 files, 3413 passed, and 3 skipped in 198.61s.
+Accessibility, product analytics, and AI
 evaluation are **NOT APPLICABLE** for the reasons in section 28.10. No
 production source, executable test, package export, CI workflow, or
 `quality-exceptions.json` file is in this diff.

@@ -7431,8 +7431,10 @@ entry directly below this section.
   Mermaid. Mermaid 12.4.1 `parse` accepted the five diagrams. `pnpm verify`
   exit 0: typecheck PASS, lint PASS with 307 existing warnings, format
   check PASS, Vitest 404 files / 3413 passed / 3 skipped in 203.88s, build
-  PASS, `git diff --check` PASS. Accessibility, product analytics, and AI
-  evaluation are **NOT APPLICABLE**.
+  PASS, `git diff --check` PASS. The pre-push hook ran `pnpm verify` again
+  on the committed tree and exited 0 (Vitest 198.61s, same counts).
+  Accessibility, product analytics, and AI evaluation are **NOT
+  APPLICABLE**.
 - **Next first action:** independent Master Agent review. The Project Owner
   accepts or rejects section 28.18. Do not implement P1K.13 from this design
   pull request.
