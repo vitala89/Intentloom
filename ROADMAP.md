@@ -3,8 +3,8 @@
 ## Near-term release path
 
 The milestones below are compatibility and evidence gates, not promised dates.
-Intentloom remains alpha until the generated configuration, schemas, and
-adoption workflow have been exercised in multiple real projects.
+The published stable npm release is `intentloom@1.0.2`. Current `main` is ahead
+of that artifact. See the [release state](docs/releases/RELEASE_STATE.md).
 
 | Milestone                      | Focus                                                                     | Exit gate                                                                                                                             | Gate status                                                                                                            |
 | ------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |

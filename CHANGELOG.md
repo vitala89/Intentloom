@@ -7,6 +7,11 @@ All notable changes are documented here. This project follows Keep a Changelog p
 Changes listed here are merged after the current release-preparation scope and
 are not included in the current npm artifact until a later release.
 
+- Refreshed the public repository README intro, documentation site hero, and
+  roadmap opening so they distinguish the published npm CLI (`1.0.2`) from
+  current `main`, and mark the Inloom studio and full-lifecycle collaboration
+  work as planned. No product behavior or npm package changed.
+
 - Extract `planFeature` into
   `packages/application/src/feature-intent/plan-feature.ts` and re-export
   the same function from `@intentloom/application`. No public API or CLI
