@@ -4,7 +4,7 @@
 
 <h1 align="center">Intentloom</h1>
 
-<p align="center"><strong>Define engineering intent once, then validate and synchronize it across AI coding tools.</strong></p>
+<p align="center"><strong>Local-first, provider-neutral framework for developers and agents that share one engineering intent.</strong></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/intentloom"><img src="https://img.shields.io/npm/v/intentloom?label=npm" alt="npm version"></a>
@@ -24,19 +24,53 @@
 
 ---
 
-Intentloom is a vendor-neutral framework and local toolchain for defining,
-validating, and synchronizing engineering intent across AI-assisted development
-workflows. It turns a canonical catalog of policies, workflows, templates,
-schemas, and skills into deterministic, reviewable tool-specific guidance.
+Intentloom lets a team define engineering intent once: policies, workflows,
+templates, schemas and skills. The published Command Line Interface (CLI), the
+`intentloom` package on npm, validates that catalog and synchronizes it to
+Artificial Intelligence (AI) coding tools such as Claude Code, OpenAI Codex,
+Cursor and GitHub Copilot. Writes are previewable and non-destructive:
+project-owned files are not silently replaced. The same repository also contains
+a local daemon, a Model Context Protocol (MCP) server, a read-only Terminal
+User Interface (TUI) and a Desktop application; those surfaces build from
+source and are not published as installable artifacts. The documented product
+direction is a local-first framework where people and agents work together
+across the software lifecycle, with an optional embedded development studio
+named Inloom. That direction is planned. It is not a shipped product and it
+does not mean automatic delivery.
 
-**Status:** stable · **Current release:** `1.0.2` (npm `latest`) · **Node.js:** `>=22`
+**Status:** the stable npm release is `1.0.2`. Current `main` is ahead of that
+package. See the [release state](docs/releases/RELEASE_STATE.md). Node.js
+`>=22`. See the [support policy](docs/releases/SUPPORT_POLICY_V1.md) for the
+v1 compatibility and deprecation contract.
 
-Intentloom is local and offline-first. It does not send telemetry and does not
-make hidden runtime network requests. See the
-[release state](docs/releases/RELEASE_STATE.md) for the authoritative boundary
-between the published npm artifact and what is merged into `main`, and the
-[support policy](docs/releases/SUPPORT_POLICY_V1.md) for the v1 compatibility
-and deprecation contract.
+## What works today
+
+- A canonical catalog of policies, workflows, templates, schemas and skills,
+  rendered through adapters for Claude Code, Codex, Cursor and GitHub Copilot.
+- The published CLI: initialize, adopt, update, plan, preview, diff,
+  synchronize and run a read-only doctor check, with transactional writes and
+  ownership tracking.
+- On `main` only, not on the published npm artifact: project inspection and
+  evidence, engineering conformance and quality packs, Agent Workspace modes,
+  memory and security review surfaces, Neutron foundations with reviewed
+  apply, plus the local daemon, stdio MCP server, read-only TUI and the
+  Desktop application at milestone `0.6.0-beta.1` (not distributed as a
+  build).
+- Offline-first operation: no telemetry and no hidden runtime network
+  requests.
+
+## What's next
+
+- Finish the in-progress application package stabilization on `main` (P1K).
+- Planned, documentation only: full-lifecycle human and agent collaboration,
+  including a shared work graph, requirements-to-task-graph planning, a team
+  builder and operational Duty Watch.
+- Planned, documentation only: an optional Inloom embedded studio inside the
+  existing Desktop application, with manual editing first and reviewed AI
+  assistance later.
+- Later candidates: Engineering Academy, Architecture Live Sync, a unified
+  Marketplace, Streamable HTTP MCP transport, and Project Sable. A newer npm
+  publish is not decided.
 
 ## Why Intentloom?
 
@@ -318,21 +352,20 @@ pnpm build
 pnpm vitest run
 ```
 
-The latest verified local result on `main` is **87 test files, 753 passed, 3
-expected skips, and 0 failures** (2026-07-31). Package verification also checks
+Do not treat a dated local test count in this README as current. The
+[release state](docs/releases/RELEASE_STATE.md) is the authority for what is
+published on npm versus what is merged into `main`. Run the local checks above
+before relying on a verification result. Package verification also checks
 byte-identical archives and isolated npm and pnpm local-tarball installs. Hosted
 CI runs the declared checks on Linux, macOS, and Windows for Node.js 22 and 24,
 plus CodeQL and dependency review.
 
 ## Roadmap
 
-v1.0 delivers the stable compatibility contract over the canonical catalog,
-adapter contracts, validation, non-destructive adoption, deterministic
-synchronization, evidence and conformance, and the agent, memory, and workspace
-surfaces. Later candidates include live provider connections, external MCP
-evidence ingestion, managed extension installation, HTTP MCP transport, and a
-distributed Desktop application. See the [roadmap](ROADMAP.md) for the current
-scope and explicit non-goals.
+The published `1.0.2` package carries the v1 compatibility contract. Current
+`main` is ahead of that artifact. Planned work and later candidates, including
+full-lifecycle collaboration and the optional Inloom studio, are recorded in
+the [roadmap](ROADMAP.md). Those items are planned, not shipped.
 
 ## Contributing
 

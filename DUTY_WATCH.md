@@ -7375,6 +7375,67 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-03, public description refresh
+
+- **Status:** complete for the documentation change; pull request not merged.
+- **Agent/tool:** Cursor, GitHub connector.
+- **Branch:** `docs/description-refresh-2026-12-03`
+- **Commits:** `396138d81335f35a4f4835266d9adad9565ec54f` (README, docs
+  hero, roadmap, changelog). Duty Watch recorded in a follow-up commit on
+  the same branch.
+- **Pull request:** opened against `main` after this handoff; not merged.
+- **Objective:** Align the public README, docs hero, and roadmap opening with
+  the current product direction, without overclaiming planned work or the
+  published npm artifact.
+- **Completed:** Replaced the README title tagline and intro with the approved
+  product introductory text, including What works today and What's
+  next. Removed the stale "Status: stable" line and the 2026-07-31 test count
+  of 753 passing tests. Replaced the incorrect docs homepage slogan
+  "Instant insights. Right on time." with the new tagline. Replaced the
+  stale ROADMAP opening that said Intentloom remains alpha. Added this
+  changelog and Duty Watch record.
+- **Not completed:** GitHub About and topics are repository metadata, not
+  files in this pull request. npm package description was intentionally not
+  changed. The pull request is not merged.
+- **Files or packages changed:** `README.md`, `docs/index.md`, `ROADMAP.md`,
+  `CHANGELOG.md`, `DUTY_WATCH.md`.
+- **Validation:** documentation-only Markdown edits. Formatter and CI results
+  to be recorded after the pull request checks run. No production code or
+  tests were changed. `pnpm verify` was not run because this change does not
+  alter application behavior.
+- **Decisions and assumptions:** Newer approved docs from 2026-12-01 to
+  2026-12-03 define the product direction. Planned work is labeled planned.
+  The published CLI remains `intentloom@1.0.2`. No test count was invented
+  to replace the stale 753 figure.
+- **Risks or compatibility impact:** none for runtime or the published
+  package. Readers of the README will see a broader direction and a clearer
+  split between npm and `main`.
+- **Open issues or blockers:** initial Compatibility run 47149292393 had
+  five successful jobs and a cancelled macOS / Node 24 job with no steps.
+  Reconciled the documentation with main `89fbcd7` (PR #655), retaining
+  both changelog entries and all Duty Watch history. CI on the reconciled
+  head remains pending; no local verification was run for this reconciliation.
+- **Next first action:** independent review of the pull request; do not merge
+  unless the Project Owner asks.
+- **Triage:** 2/10 (blast radius 1, ambiguity 0, risk 0, verification 1,
+  unknowns 0). Environment: Cursor. Docs only. No delegation.
+
+#### Duty completion checklist
+
+- [ ] Formatter passed
+- [ ] Markdown and lint checks passed when configured
+- [ ] Relevant tests, type checks, builds, or compatibility checks passed
+      (full compatibility pending on the reconciled head)
+- [ ] Atomic commit policy and commit-message checks passed
+- [ ] Repository hooks installed or equivalent commands run
+- [ ] `git diff --check` passed
+- [x] Final diff reviewed
+- [x] `PROJECT_STATE.md` updated when applicable (not required; product
+      identity already records the December 2026 direction)
+- [x] `DUTY_WATCH.md` handoff completed
+- [x] Related changelog updated
+- [x] Failed or unavailable checks recorded
+
 ### 2026-12-03, Inloom embedded studio strategy
 
 - **Status:** proposed documentation only; review and CI pending.

@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "Intentloom"
-  text: "Instant insights. Right on time."
+  text: "Local-first, provider-neutral framework for developers and agents that share one engineering intent."
   tagline: "Independent, provider-neutral infrastructure framework for reliable agentic engineering workflows."
   actions:
     - theme: brand
