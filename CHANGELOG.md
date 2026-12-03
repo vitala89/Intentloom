@@ -12,6 +12,20 @@ are not included in the current npm artifact until a later release.
   current `main`, and mark the Inloom studio and full-lifecycle collaboration
   work as planned. No product behavior or npm package changed.
 
+- Extract `planPackUpdate` and `PlanPackUpdateOptions` into
+  `packages/application/src/project-adoption/plan-pack-update.ts` and
+  re-export the same function and type from `@intentloom/application`. No
+  public API or CLI behavior change. Design PR #651 merged at 2026-12-02
+  23:20:06 Europe/Berlin (`a787faf0524414b63a4e65ad0335bb07bd65aa3d`). The
+  Project Owner accepted section 27.17 after that merge. The Compatibility
+  workflow changes in PR #651 are an accepted scope deviation. Main
+  verification of `a787faf` succeeded, including Compatibility completion at
+  2026-12-02 23:37:38 Europe/Berlin, and that success made conditional
+  implementation authorization effective. Stage A is
+  `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move is
+  `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. This entry does not claim a
+  merge.
+
 - Extract `planFeature` into
   `packages/application/src/feature-intent/plan-feature.ts` and re-export
   the same function from `@intentloom/application`. No public API or CLI

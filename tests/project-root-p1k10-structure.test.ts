@@ -148,8 +148,8 @@ describe("P1K.10 project root and timeline structure", () => {
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     const leafMetrics = measureProductionSource(leafSource, leafPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 675,
-      physicalLines: 710,
+      effectiveCodeLines: 629,
+      physicalLines: 659,
     });
     expect(leafMetrics).toMatchObject({
       effectiveCodeLines: 64,

@@ -1348,6 +1348,8 @@ the Option B recommendation in sections 6 and 8.
 - Non-goals: making the operation map rewrite `map-existing` or `create`.
 - Acceptance: default target version stays `"1.1.0"`; symlink roots still
   throw the current error.
+- Implementation is in review. Measured sizes are in section 27.18. The line
+  figures in this list remain the design forecast.
 
 ### P1K.13 Workspace composition bindings
 
@@ -4116,16 +4118,35 @@ followed at 2026-11-29 13:46 Europe/Berlin, after main verification of
 
 ## 27. P1K.12 Pack Update Planning — Design First gate
 
-Status: **PROPOSED** (this documentation pull request). Parent design PR #627
-remains the architectural roadmap. This section records behavior verified on
-`main` at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 implementation,
-PR #650) and the extraction contract for slice P1K.12 only. That planner
-source is unchanged on `main` at `9d2a9741d99123f11c5e45fb473e984e5ca14e0d`
-(PR #652, documentation only), at `43819a8aedb40f52d31745772d308cd2fbce1194`
-(PR #653, documentation only), and at `b4cfb09c5fa895be89b4bb0dd14dc76de05626f3`
-(PR #654, documentation only). This correction rebases onto that main. The
-design text did not accept itself. A pull request merge, green CI, or the
-parent roadmap does not accept the matrix in section 27.17.
+Status: section 27.17 is **ACCEPTED** after design PR #651 merged. The
+extraction is **IN REVIEW** and is not merged. Parent design PR #627 remains
+the architectural roadmap. This section records behavior verified on `main`
+at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 implementation, PR #650)
+and the extraction contract for slice P1K.12 only. That planner source is
+unchanged on `main` at `9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652,
+documentation only), at `43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653,
+documentation only), and at `b4cfb09c5fa895be89b4bb0dd14dc76de05626f3` (PR
+#654, documentation only). Design PR #651 then merged at 2026-12-02 23:20:06
+Europe/Berlin as `a787faf0524414b63a4e65ad0335bb07bd65aa3d`. The design text
+did not accept itself. A pull request merge, green CI, or the parent roadmap
+does not accept the matrix in section 27.17.
+
+The Project Owner accepted all eleven section 27.17 decisions after that
+merge, and accepted the Compatibility workflow changes included in PR #651.
+The acceptance is in the supervising conversation. This repository does not
+record a GitHub review identifier or an exact acceptance timestamp.
+Acceptance was after the merge, not before it. PR #651 is not
+documentation-only: the Compatibility workflow change is an accepted scope
+deviation. Earlier handoff text that described the design work as
+documentation-only remains in the historical Duty Watch entries and is not
+rewritten. Implementation was conditionally authorized upon
+successful verification of `a787faf`. Documentation run 46983897938, CodeQL
+run 46983897891, and Compatibility run 46983897990 succeeded. Compatibility
+completed at 2026-12-02 23:37:38 Europe/Berlin. All six operating-system and
+Node.js combinations passed, including their test steps. That success made
+the conditional authorization effective. No further owner authorization was
+required for this bounded extraction. Observed implementation results are in
+section 27.18. The implementation stays in review until the owner merges it.
 
 P1K.11 merged on 2026-11-29. Main verification of `23f5176` succeeded:
 Documentation run
@@ -4543,6 +4564,21 @@ selection is outside that `try`, so it is not this swallowed class.
 
 Implementation remeasures. This design does not claim 635 as observed.
 
+**Observed after extraction** (`measureProductionSource` on
+`da8e74927a53ce1f4bf388d3e34ee4030aa10c78`):
+
+| File                                | Effective | Physical |
+| ----------------------------------- | --------: | -------: |
+| `packages/application/src/index.ts` |       629 |      659 |
+| `plan-pack-update.ts`               |        52 |       57 |
+| `planPackUpdate` function           |        38 |       41 |
+| `PlanPackUpdateOptions` declaration |         6 |        6 |
+
+The observed barrel is 629 effective lines, not the forecast of about 635.
+The reduction from 675 is 46 effective lines. `quality-exceptions.json` was
+not edited. The function remains 38 effective lines, inside the preferred
+40-line budget.
+
 **Strongly connected components** (unchanged expectation):
 
 | Graph               | Sizes        | Notes                                 |
@@ -4629,7 +4665,8 @@ stay. Issue — `planId` vs `packVersion` consistency (section 27.5). Dependency
 
 ### 27.14 Stage A — planned characterization tests
 
-**Not implemented in this Design PR.**
+**Not implemented in this Design PR.** The implementation pull request adds
+this suite. Results are in section 27.18.
 
 Proposed file: `tests/plan-pack-update-p1k12-characterization.test.ts`
 
@@ -4722,7 +4759,8 @@ cover the wrapper rejection. The delegate-only rejection remains the sequenced
 
 ### 27.15 Stage B — planned architecture tests
 
-**Not implemented in this Design PR.**
+**Not implemented in this Design PR.** The implementation pull request adds
+this suite. Results are in section 27.18.
 
 Proposed file: `tests/plan-pack-update-p1k12-structure.test.ts`
 
@@ -4796,24 +4834,114 @@ without reducing their strength:
 
 This pull request stops at step 2.
 
-Non-goals: P1K.13+, production code, tests, schema, package exports, CI,
-`quality-exceptions.json`, Neutron, Daemon, Desktop, behavior changes.
+The list above is the design-time gate. The actual order differed. PR #651
+merged before owner acceptance. The owner then accepted section 27.17 and
+the Compatibility workflow deviation, conditionally authorized
+implementation, and main verification of `a787faf` succeeded. This
+implementation pull request stops at step 10, independent implementation
+review. It is not merged. The non-goals below still apply to behavior,
+schema, package exports, CI, and later slices.
+
+Design-PR non-goals, preserved as history: P1K.13+, production code, tests,
+schema, package exports, CI, `quality-exceptions.json`, Neutron, Daemon,
+Desktop, and behavior changes. The implementation pull request was
+separately authorized to add this extraction and its tests. It still does
+not change behavior, schema, package exports, CI, `quality-exceptions.json`,
+Neutron, Daemon, Desktop, or start P1K.13.
 
 ### 27.17 Design First acceptance matrix
 
-All rows **PROPOSED** until explicit Project Owner acceptance. Green CI does
-not accept them.
+The rows below were **PROPOSED** in the design pull request. Green CI did
+not accept them. The Project Owner accepted all eleven after PR #651 merged
+at 2026-12-02 23:20:06 Europe/Berlin. The evidence is the supervising
+conversation. There is no GitHub review identifier and no exact acceptance
+timestamp in this repository. That acceptance was after the merge, not
+before it. It includes the Compatibility workflow changes in PR #651 as a
+scope deviation.
 
 | #   | Proposed decision                                                                          | Status   |
 | --- | ------------------------------------------------------------------------------------------ | -------- |
-| 1   | Section 27 records the public signature and options on `23f5176`                           | PROPOSED |
-| 2   | Both root symlink checks, order, and exact error messages stay                             | PROPOSED |
-| 3   | Default `nodeFileSystem` and delegated argument contract stay                              | PROPOSED |
-| 4   | Target-version nullish semantics and `"1.1.0"` default stay                                | PROPOSED |
-| 5   | Base-plan reference on version match; shallow copy and operation identity on mismatch stay | PROPOSED |
-| 6   | Existing `planId` and `repositoryHash` behavior without recomputation stays                | PROPOSED |
-| 7   | CLI `update --plan` / `--apply` / bare update compatibility in section 27.7 stays          | PROPOSED |
-| 8   | Ownership in `plan-pack-update.ts` and dependency direction in section 27.8 stay           | PROPOSED |
-| 9   | Cyclic-component membership stays section 8.1; new leaf stays outside                      | PROPOSED |
-| 10  | Stage A characterization commits before production extraction                              | PROPOSED |
-| 11  | Implementation adds no unrelated behavioral change                                         | PROPOSED |
+| 1   | Section 27 records the public signature and options on `23f5176`                           | ACCEPTED |
+| 2   | Both root symlink checks, order, and exact error messages stay                             | ACCEPTED |
+| 3   | Default `nodeFileSystem` and delegated argument contract stay                              | ACCEPTED |
+| 4   | Target-version nullish semantics and `"1.1.0"` default stay                                | ACCEPTED |
+| 5   | Base-plan reference on version match; shallow copy and operation identity on mismatch stay | ACCEPTED |
+| 6   | Existing `planId` and `repositoryHash` behavior without recomputation stays                | ACCEPTED |
+| 7   | CLI `update --plan` / `--apply` / bare update compatibility in section 27.7 stays          | ACCEPTED |
+| 8   | Ownership in `plan-pack-update.ts` and dependency direction in section 27.8 stay           | ACCEPTED |
+| 9   | Cyclic-component membership stays section 8.1; new leaf stays outside                      | ACCEPTED |
+| 10  | Stage A characterization commits before production extraction                              | ACCEPTED |
+| 11  | Implementation adds no unrelated behavioral change                                         | ACCEPTED |
+
+### 27.18 Implementation record
+
+The extraction is in review. It is not merged.
+
+| Item                  | Record                                                          |
+| --------------------- | --------------------------------------------------------------- |
+| Stage A commit        | `a677ac769776a379cd003ef5e08a2cc51c194ba8`                      |
+| Production extraction | `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`                      |
+| Stage A file          | `tests/plan-pack-update-p1k12-characterization.test.ts`         |
+| Stage B file          | `tests/plan-pack-update-p1k12-structure.test.ts`                |
+| Leaf                  | `packages/application/src/project-adoption/plan-pack-update.ts` |
+| Barrel                | direct re-export; no forwarding wrapper                         |
+
+Stage A ran against the original barrel implementation before the production
+commit. Node v22.23.5, pnpm 10.12.4, Vitest 5.0.0. `pnpm exec vitest run
+tests/plan-pack-update-p1k12-characterization.test.ts` passed: 1 file, 21
+tests, 0 skipped. The same file passed again after extraction. Related CLI
+and adoption tests stayed green in that post-extraction run: 7 files, 54
+tests, 0 skipped (`plan-pack-update` characterization and structure,
+`project-adoption-p1i3` behavior and structure, `cli-pack-update`,
+`cli-update`, and `plan-feature-p1k11-structure`).
+
+Mocked delegation and real planner integration stay in one characterization
+file. `vi.doMock` loads a fresh module graph. The integration group calls the
+static `planPackUpdate` binding, which that mock does not replace. A second
+file was not required. The delegate constructs its symlink `Error`
+internally. No existing seam exposes that object before propagation, and no
+production hook was added. That case asserts `Error` class and the exact
+adoption-planning message. Injected filesystem rejections use `rejects.toBe`.
+Linux created the real symlink fixture for the wrapper rejection. The
+delegate-only rejection remains a sequenced `isSymbolicLink` double because
+both checks see the same resolved root.
+
+`applicationCycles(false)` equals the section 8.1 import-only member set:
+the Neutron mutation trio. `applicationCycles(true)` equals the section 8.1
+re-export member sets: the four extension-update files, the 27-file Approved
+Apply component that still contains `index.ts`, and the same Neutron trio.
+The structure test compares those arrays, not only the sizes `[3]` and
+`[4, 27, 3]`. `project-adoption/plan-pack-update.ts` is outside every
+component. The public `planProjectAdoption` export is the same function as
+the delegate leaf. Package export keys, order, and targets are unchanged.
+There is no `project-adoption` directory barrel. `quality-exceptions.json`
+is unchanged.
+
+`planId` is still the delegated plan's identifier. A changed `packVersion`
+does not recompute it. That consistency concern remains technical debt.
+
+Accessibility, AI evaluation, and product discovery are **NOT APPLICABLE**.
+CLI production code, Neutron, Daemon, Desktop, core adoption planning, and
+CI configuration were not modified. The accepted Compatibility changes from
+PR #651 remain the baseline.
+
+Local verification on Node v22.23.5 and pnpm 10.12.4: `pnpm verify` exit 0.
+Typecheck passed. Lint passed with 307 existing warnings and none in the new
+leaf or P1K.12 tests. Format check passed. Vitest reported 404 files, 3413
+passed, and 3 skipped in 240.45s. Build passed. `git diff --check` passed.
+`pnpm docs:build` exited 0 in 6.13s with the existing Rolldown plugin
+warnings. VitePress does not render Mermaid. Compatibility run
+[46993907291](https://github.com/vitala89/Intentloom/actions/runs/46993907291)
+on `16ddec5` failed in `pnpm test` on `windows-latest` Node 22 and Node 24.
+The characterization expected the POSIX string `"/project"` where
+`resolve("/project")` is drive-qualified. Ubuntu passed. `macos-latest` Node
+22 was cancelled before any step, and Node 24 was skipped because it needs
+that job. That is runner acquisition, not a product failure. The follow-up
+characterization expects the resolved path. On
+`b9ecb00dc5d08848a5666cb906b6487cfe6a9834`, Compatibility run
+[46996737420](https://github.com/vitala89/Intentloom/actions/runs/46996737420)
+succeeded at 2026-12-03 00:50 Europe/Berlin. All six operating-system and
+Node.js jobs passed, including `pnpm test`. Governance run 46996737392,
+CodeQL run 46996737385, Desktop SEA run 46996737393, and harness benchmark
+run 46996737698 also succeeded. Documentation does not run on pull requests.
+Dependency review did not run. CI configuration was not changed.

@@ -101,9 +101,18 @@ authorized separately at 2026-11-29 13:46 Europe/Berlin. Measured
 `index.ts` after the extraction is 675 effective and 710 physical lines;
 `feature-intent/plan-feature.ts` is 68 effective and 69 physical lines.
 SCC membership remains `[3]` import-only and `[4, 27, 3]` re-export
-inclusive. P1K.11 implementation is merged (PR #650, `23f5176`). P1K.12 Pack
-Update Planning Design First is **proposed** (section 27); not accepted or
-implemented. P1K.13 through P1K.17 have not started. P1 is not complete. Undo
+inclusive. P1K.11 implementation is merged (PR #650, `23f5176`). P1K.12
+design is merged (PR #651, `a787faf`, 2026-12-02 23:20:06 Europe/Berlin).
+The Project Owner accepted section 27.17 after that merge. The Compatibility
+workflow changes in PR #651 are an accepted scope deviation. Main
+verification of `a787faf` succeeded, which made conditional implementation
+authorization effective. The extraction is in review
+(`da8e74927a53ce1f4bf388d3e34ee4030aa10c78`, after Stage A
+`a677ac769776a379cd003ef5e08a2cc51c194ba8`). Measured `index.ts` is 629
+effective and 659 physical lines; `plan-pack-update.ts` is 52 effective
+and 57 physical lines. SCC membership remains `[3]` import-only and
+`[4, 27, 3]` re-export inclusive. It is not merged. P1K.13 through P1K.17
+have not started. P1 is not complete. Undo
 U4 and Desktop Undo U5 have not started.
 
 ## How this tree is organized
