@@ -1,14 +1,32 @@
 # Intentloom Project State
 
-Last verified: 2026-12-02 for in-flight P1K.12 Pack Update Planning Design
-First (documentation only, PR #651) reconciled onto main
-`b4cfb09c5fa895be89b4bb0dd14dc76de05626f3` (PR #654) atop
-`43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653) atop
-`9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). Planner behavior on main
-remains at `23f5176f31586518cb4d0825bdb7b3dbae682729` (P1K.11 merge PR #650).
+Last verified: 2026-12-02 for in-review P1K.12 Pack Update Planning
+implementation. Design PR #651 merged at 2026-12-02 23:20:06 Europe/Berlin
+as `a787faf0524414b63a4e65ad0335bb07bd65aa3d`, on top of
+`b4cfb09c5fa895be89b4bb0dd14dc76de05626f3` (PR #654),
+`43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653), and
+`9d2a9741d99123f11c5e45fb473e984e5ca14e0d` (PR #652). After that merge the
+Project Owner accepted all eleven section 27.17 decisions and the
+Compatibility workflow changes in PR #651. The acceptance is in the
+supervising conversation. This repository has no GitHub review identifier
+and no exact acceptance timestamp for it. Acceptance was after the merge,
+not before it. PR #651 is not documentation-only: the Compatibility
+workflow change is an accepted scope deviation. Implementation was
+conditionally authorized upon successful verification of `a787faf`.
+Documentation run
+[46983897938](https://github.com/vitala89/Intentloom/actions/runs/46983897938),
+CodeQL run
+[46983897891](https://github.com/vitala89/Intentloom/actions/runs/46983897891),
+and Compatibility run
+[46983897990](https://github.com/vitala89/Intentloom/actions/runs/46983897990)
+succeeded. Compatibility completed at 2026-12-02 23:37:38 Europe/Berlin.
+All six operating-system and Node.js combinations passed, including their
+test steps. That success made the conditional authorization effective. The
+implementation pull request stays in review until the owner merges it.
 The collaboration paragraph (PR #652), the 2026-12-02 refinement paragraph
-(PR #653), and the PR #654 refinement paragraphs are kept. Section 27.17
-remains **PROPOSED**. Local checks for the
+(PR #653), and the PR #654 refinement paragraphs are kept. Stage A is
+`a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move is
+`da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. Local checks for the
 2026-12-02 merge reconciliation are recorded in PR #651 for the branch head.
 Earlier local checks for the design correction passed at 00:40 Europe/Berlin:
 `git diff --check`, `pnpm docs:build` (build complete in 6.76s), and
@@ -1418,9 +1436,23 @@ lines; the leaf is 68 effective and 69 physical lines. `planFeature` remains
 within the hard 80-line limit. Import-only SCC membership remains `[3]`;
 re-export SCC membership remains `[4, 27, 3]`. The leaf stays outside both.
 `quality-exceptions.json` is unchanged. P1K.11 implementation merged at
-`23f5176` (PR #650). P1K.12 Pack Update Planning Design First (section 27) is
-**proposed** in the design pull request; owner acceptance and implementation
-are unauthorized. P1K.13 through P1K.17 have not started. P1 remains
+`23f5176` (PR #650). P1K.12 design merged at
+`a787faf0524414b63a4e65ad0335bb07bd65aa3d` (PR #651, 2026-12-02 23:20:06
+Europe/Berlin). The Project Owner accepted all eleven section 27.17 rows
+after that merge. The Compatibility workflow edits in PR #651 are an
+accepted scope deviation. Main verification of `a787faf` succeeded, and
+that success made the conditional implementation authorization effective.
+Stage A is `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move
+is `da8e74927a53ce1f4bf388d3e34ee4030aa10c78`. It moves `planPackUpdate`
+and `PlanPackUpdateOptions` into
+`packages/application/src/project-adoption/plan-pack-update.ts` and
+re-exports them. Measured `index.ts` is 629 effective and 659 physical
+lines; the leaf is 52 effective and 57 physical lines. `planPackUpdate`
+is 38 effective and 41 physical lines. Import-only SCC membership remains
+`[3]`; re-export SCC membership remains `[4, 27, 3]`, with the same members
+as section 8.1. The leaf stays outside both. `quality-exceptions.json` is
+unchanged. The implementation is in review and is not merged. P1K.13
+through P1K.17 have not started. P1 remains
 incomplete. Transparent authorship reconciliation is merged as PR #642 at
 `f076e043b4331faf1c2610f450e1e6bf7437885c`.
 The 27-file component still contains

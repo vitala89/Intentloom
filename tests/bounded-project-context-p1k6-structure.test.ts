@@ -294,8 +294,8 @@ describe("P1K.6 bounded project context structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 675,
-      physicalLines: 710,
+      effectiveCodeLines: 629,
+      physicalLines: 659,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1064);
     expect(indexMetrics.physicalLines).toBeLessThan(1138);

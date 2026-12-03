@@ -1,11 +1,5 @@
 // Private project-operation layer. It must remain independent of CLI/process code.
-import { resolve } from "node:path";
 import type { GeneratedFile } from "@intentloom/core";
-import {
-  type AcceptedException,
-  type AdoptionPlan,
-  type ValidationRequirement,
-} from "@intentloom/core/adoption";
 import { synchronizeDeclaredProjectPaths } from "./generated-file-sync-declared.js";
 import { commitOwnedGeneratedFiles } from "./generated-file/generated-file-transaction.js";
 import { isDeclaredPathsOnlySyncMode } from "./generated-file/sync-mode.js";
@@ -371,55 +365,10 @@ export type {
   PlanProjectAdoptionOptions,
 } from "./project-adoption/governance-adoption-contracts.js";
 export { applyProjectAdoption } from "./project-adoption/governance-adoption-apply.js";
-
-export interface PlanPackUpdateOptions {
-  readonly root: string;
-  readonly targetPackVersion?: string;
-  readonly validations?: readonly ValidationRequirement[];
-  readonly exceptions?: readonly AcceptedException[];
-}
-
-export async function planPackUpdate(
-  options: PlanPackUpdateOptions,
-  fs: FileSystem = nodeFileSystem,
-): Promise<AdoptionPlan> {
-  const root = resolve(options.root);
-  if (await fs.isSymbolicLink(root)) {
-    throw new Error(
-      "pack update planning requires a non-symbolic explicit project root",
-    );
-  }
-  const basePlan = await planProjectAdoption(
-    {
-      root,
-      ...(options.validations !== undefined
-        ? { validations: options.validations }
-        : {}),
-      ...(options.exceptions !== undefined
-        ? { exceptions: options.exceptions }
-        : {}),
-    },
-    fs,
-  );
-
-  const targetVersion = options.targetPackVersion ?? "1.1.0";
-  if (basePlan.packVersion === targetVersion) {
-    return basePlan;
-  }
-
-  const updatedOperations = basePlan.operations.map((op) => {
-    if (op.kind === "map-existing" || op.kind === "create") {
-      return op;
-    }
-    return op;
-  });
-
-  return {
-    ...basePlan,
-    packVersion: targetVersion,
-    operations: updatedOperations,
-  };
-}
+export {
+  planPackUpdate,
+  type PlanPackUpdateOptions,
+} from "./project-adoption/plan-pack-update.js";
 
 export { parseSkillProgressive } from "./skills/skill-progressive-parse.js";
 export { discoverSkills, getSkillAtLevel } from "./skills/skill-discovery.js";
