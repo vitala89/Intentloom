@@ -441,6 +441,15 @@ typed, authorized host calls. See the
 Do not approve new runtime, transport, executable marketplace or storage
 dependencies in this documentation increment.
 
+### Future Inloom editor boundary
+
+The proposed [Inloom architecture](../inloom/ARCHITECTURE.md) isolates
+document interaction and replaceable editor engines behind host ports.
+Desktop composes the editor; Core, CLI and MCP do not depend on it.
+Reuse existing application operations and approved Apply for agent
+changes. Native services and standalone extraction require separate
+evidence-based design decisions.
+
 ## Data flow and ownership
 
 1. A profile names canonical artifacts and parameters.

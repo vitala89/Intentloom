@@ -532,6 +532,14 @@ shared-state, or provider-write increment requires separate Design First
 approval and security review. No automatic merge, release, or deployment
 authority is implied.
 
+## Planned optional Inloom development studio
+
+See [Inloom strategy and roadmap](docs/inloom/README.md) for the optional
+embedded editor, measured engine selection and future native evolution.
+Keep the existing Desktop host and shared Neutron, evidence, graph and
+extension authorities. Core, CLI and MCP remain editor-independent.
+No implementation or active milestone change is authorized.
+
 ## Other later candidates
 
 - More profiles and tool adapters.

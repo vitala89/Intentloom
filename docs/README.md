@@ -195,6 +195,12 @@ implementation. They do not change the active roadmap.
 - [Project Sable](concepts/PROJECT_SABLE.md) — a possible later platform
   direction. Status: FUTURE IDEA — NOT APPROVED FOR IMPLEMENTATION.
 
+## Inloom development studio
+
+[Inloom documentation](inloom/README.md) is the scope-specific index for the
+proposed optional editor, technology evaluation, performance and delivery
+gates. Repository-wide architecture and governance remain authoritative.
+
 ## Repository governance
 
 - [Contributing guide](../CONTRIBUTING.md)
