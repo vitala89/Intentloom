@@ -16,7 +16,8 @@ state only. Replace it; do not append to it. Detail lives in
 - **Stage:** personal experimental project. Packages stabilization program P1
   to P6 is active, current slice P1K. See `PROJECT_STATE.md` "Project stage".
 - **P1K.12:** merged (PR #655).
-- **P1K.13:** design merged (PR #658, `7911573`), corrected (PR #661).
+- **P1K.13:** design merged (PR #658, `7911573`), corrected (PR #661), now in
+  `docs/designs/p1k13-workspace-composition/`.
   Section 28.18 rows 1 to 10 accepted on 2026-12-04 (PR #663). Row 11 is
   pending. Implementation is not authorized. P1K.14 to P1K.17 not started.
 - **Meridian local traceability:** design merged (PR #660). Independent review
@@ -85,6 +86,26 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, one design file per P1K slice
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/p1k-design-per-slice`, stacked on the documentation
+  size audit pull request.
+- **Objective:** audit recommendation 1: stop appending every P1K slice gate to
+  one 6,285-line design file.
+- **Completed:** sections 22 and 24 to 28 moved unchanged, with their Mermaid
+  sources, to `docs/designs/p1k7-*`, `p1k9-*` through `p1k13-*`. Section
+  numbers are kept, so "section 28.18" still points into the P1K.13 file. The
+  program design keeps sections 1 to 21, the diagram index with updated paths,
+  and a pointer stub per moved section. `docs/README.md` lost 90 lines of P1
+  status narrative, now archived in `docs/archive/packages-stabilization/`,
+  and gained a table of all designs.
+- **Validation:** a line comparison shows no lost lines; only the 16
+  diagram-path lines differ. `pnpm verify` PASS (405 files, 3421 passed, 3
+  skipped). `pnpm docs:build` PASS.
+- **Next first action:** Project Owner review of this pull request.
 
 ### 2026-12-05, documentation size audit
 
@@ -275,32 +296,3 @@ month, newest first. They are history, not current authority.
   #661.
 - **Next first action:** at the time, Owner decision on section 28.18.
 - **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
-
-### 2026-12-04, Meridian local traceability design
-
-- **Status:** design prepared for independent review and Project Owner approval.
-- **Agent/tool:** Codex, for the Project Owner.
-- **Branch:** `docs/meridian-local-traceability`.
-- **Commits / Pull request:** see the documentation change that adds this entry.
-- **Objective:** prepare the local C1 pilot and phase handoff for collaborative delivery.
-- **Completed:** a System Design with ownership, revision-bound evidence,
-  failure flows, test strategy, accessibility criteria and delivery exit gates.
-  The existing enterprise plan links to the design.
-- **Not completed:** independent review, final design approval and implementation.
-- **Files or packages changed:** System Design, enterprise plan and this handoff.
-- **Validation:** see the design PR for checks on the proposed documentation.
-- **Decisions and assumptions:** the Project Owner authorized planning and
-  deferred cloud data and execution. CLI is the suggested first client.
-  The requirements fixture and implementation contract await approval.
-- **Risks or compatibility impact:** documentation-only. The pilot design
-  identifies stale evidence, ownership and legacy artifact compatibility risks.
-- **Open issues or blockers:** confirm the current stabilization and enterprise
-  prerequisites, the independent reviewer and the explicit approval reference.
-  At the baseline SHA, Windows Node 24 timed out in the setup hook of
-  `tests/adapter-packed-process.test.ts`. One macOS job was cancelled and the
-  other was skipped. See [Compatibility run 47391527373](https://github.com/vitala89/Intentloom/actions/runs/47391527373).
-- **Next first action:** independently review the design against current main.
-  Once approved, verify the prerequisites and record the Owner-authorized slice
-  before starting its implementation.
-- **Evidence:** baseline `26bb7862` and the
-  [Meridian System Design](docs/designs/meridian-local-traceability/SYSTEM_DESIGN.md).
