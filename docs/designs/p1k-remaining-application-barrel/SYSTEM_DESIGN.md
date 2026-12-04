@@ -5344,6 +5344,18 @@ existing import-and-export pairs for `inspectProject`, `doctorProject`,
 and the conversation functions. Those pairs are still used by the public
 re-exports. This slice does not convert them to `export { ... } from`.
 
+The exact edit for `LocalWorkspaceSyncState` is this. Today the barrel has
+one import block from the read model (lines 518–522 on `e377b29`, two
+assemblers plus `type LocalWorkspaceSyncState`) and a separate
+`export type { LocalWorkspaceSyncState };` (line 534). After the move the
+whole import block is deleted, and line 534 becomes
+`export type { LocalWorkspaceSyncState } from
+"./workspace/interactive-workspace-read-model.js";`. The barrel keeps no
+local binding of that type. The barrel line count in section 28.12 assumes
+this form. The P1H.7 structure assertion
+`toContain("export type { LocalWorkspaceSyncState }")` accepts it, so that
+assertion does not need to change.
+
 Two local type imports become unused once the interface leaves the barrel,
 and lint would reject them:
 
@@ -5700,7 +5712,7 @@ Work breakdown:
 3. Stage A characterization, committed before the production move.
 4. Add the two leaves, re-export them, and delete only the unused type
    imports named in section 28.7.
-5. Stage B structural assertions, including the sixteen barrel-size locks.
+5. Stage B structural assertions, including the seventeen barrel-size locks.
 6. `pnpm verify` and pull-request review. The owner merges.
 
 SWOT, for this extraction rather than for a generic refactor:
@@ -5708,7 +5720,7 @@ SWOT, for this extraction rather than for a generic refactor:
 - Strength: the P1H.7 seam and the later leaf moves already removed the
   reason to keep the bindings on the barrel. Closures measured in section
   28.7 do not reach `index.ts`.
-- Weakness: the barrel remains above 400 effective lines after the forecast 574. Sixteen structure tests repeat the same size lock. The public
+- Weakness: the barrel remains above 400 effective lines after the forecast 574. Seventeen structure tests repeat the same size lock. The public
   snapshot type still duplicates the private view union.
 - Opportunity: P1K.17 can delete the remaining value-import preamble only
   after this body, the engineering-quality retarget, and the adoption
@@ -5807,7 +5819,7 @@ session. Calendar duration is not estimated. The future extraction is a
 small structural move: two new files, a barrel re-export, unused type-import
 deletion, and characterization plus structure tests. Relative size is
 smaller than P1K.12's planning rules and similar in verification weight
-because `pnpm verify` and the sixteen barrel locks still run. Confidence is
+because `pnpm verify` and the seventeen barrel locks still run. Confidence is
 high on the dependency direction and medium on the mock split, which is why
 Stage A is specified before the move. This session's reading and writing are
 observed execution of the design, not an estimate of the implementation.
@@ -5847,11 +5859,15 @@ Acceptance for a future implementation, not met by this pull request:
 - Both new files are outside every component.
 - P1J still asserts the four port keys and the canonical function identities,
   with the source path moved to `local-workspace-sync.ts`.
-- The sixteen barrel-size locks use the observed measurement.
+- The seventeen barrel-size locks use the observed measurement. Section
+  28.16 lists them.
 - `tests/application-neutron-topology.test.ts` is unchanged and passes.
 - `quality-exceptions.json` is unchanged.
 - CLI ui and Neutron sync tests pass.
 - No behavior outside this slice changes.
+- Both new test files respect the budget in section 28.16.
+- Section 28.22 is filled with observed values, and `PROJECT_STATE.md`,
+  `DUTY_WATCH.md`, `CHANGELOG.md`, and the stabilization plan match them.
 
 Stop conditions:
 
@@ -5915,6 +5931,37 @@ assembler or port. Do not add a production hook so a test can see a private
 port. P1K.12's `vi.doMock` note applies if a static import would capture the
 real assembler before the mock: reload a fresh graph, and keep a
 call-through case that is not mocked away.
+
+Test file budget. `CODE_QUALITY_STANDARDS.md` section 3 prefers at most 400
+lines per test file and sets 700 physical lines as the hard limit for a new
+test file. The scenario list above is long, and the P1K.12 characterization
+file reached 636 lines. One file stays the default. If the file passes 400
+physical lines, split it at the scenario boundary and do not compress
+assertions:
+
+- `tests/workspace-composition-p1k13-characterization.test.ts`: option and
+  `fs` forwarding, port keys, order and identity, and the `activeView` and
+  `projectId` defaults.
+- `tests/workspace-composition-p1k13-failure-characterization.test.ts`: the
+  interactive catch matrix, sync propagation, the `runContinuousSecurityAudit`
+  absence, and the memory-filesystem mutation counts.
+
+Both files are committed before the production move and pass against the
+original barrel. Stage B follows the same rule. A file above 700 physical
+lines needs the exception record in `CODE_QUALITY_STANDARDS.md` section 7.
+The Stage A and Stage B commits record the measured line counts.
+
+Filesystem scope of the mutation counts. `timelineProject` takes no
+`FileSystem`. It resolves the root through the host `nodeFileSystem` default
+in `assertCanonicalProjectRoot` and then runs git through
+`@intentloom/evidence-git`. The memory-filesystem counters therefore observe
+only the injected `FileSystem`. They do not observe that host and git path.
+On a memory root such as `/project`, the real call usually rejects with
+`ProjectRootError` and `timeline` is `null`. The success branch of the
+timeline port stays covered by the injected-port tests in
+`tests/workspace-read-model-p1h7.test.ts`, not by Stage A through the public
+binding. Stage A records this scope and does not claim a host-level zero-write
+proof.
 
 ### 28.16 Stage B structural verification
 
@@ -6125,3 +6172,101 @@ Accessibility, product analytics, and AI
 evaluation are **NOT APPLICABLE** for the reasons in section 28.10. No
 production source, executable test, package export, CI workflow, or
 `quality-exceptions.json` file is in this diff.
+
+### 28.21 Independent review and post-merge record
+
+Section 28 stays **PROPOSED**. Every row of section 28.18 stays **PENDING**.
+This subsection records an independent read-only review of the merged design
+and the main verification that section 28.14 step 3 refers to. It does not
+accept a row and it does not authorize implementation.
+
+Review: 2026-12-04, Claude Code (Claude Sonnet 5.5), at the Project Owner's
+request, against `main` `e377b29c973d078c85fbcbfd4d457a56e316cb23`. Code and
+tests on `main` are unchanged since the design baseline `3d641e4`. Only
+documentation changed in `7911573`, `26bb786`, and `e377b29`. No branch named
+for a P1K.13 implementation exists on `origin`, and no pull request for one is
+open.
+
+The review confirmed these design claims against the code:
+
+- the barrel lines for the interface and both bindings, and the exact port
+  objects and key order;
+- the callers: `packages/cli/src/ui-command.ts` and
+  `packages/cli/src/neutron-command.ts` only, with no production reference in
+  daemon, MCP server, or Desktop;
+- the closure sizes in section 28.7, none of which reaches `index.ts`, and
+  the section 8.1 cycle sizes `[3]` and `[4, 27, 3]`;
+- the twelve package export keys and the seventeen barrel-size locks;
+- that the five fenced Mermaid blocks equal the five `.mmd` files.
+
+Main verification by commit. Times are Europe/Berlin.
+
+| Commit    | Workflow      | Run         | Result  | Note                                                                                                                                                                                                  |
+| --------- | ------------- | ----------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `7911573` | Compatibility | 47229566929 | success | design merge (PR #658). All six jobs and their `pnpm test` steps passed. Completed 2026-12-04 00:55                                                                                                   |
+| `7911573` | CodeQL        | 47229566861 | success |                                                                                                                                                                                                       |
+| `7911573` | Documentation | 47229566657 | success |                                                                                                                                                                                                       |
+| `26bb786` | Compatibility | 47391527373 | failure | PR #659. `windows-latest / Node 24` failed in `pnpm test` (hook timeout in `tests/adapter-packed-process.test.ts`). `macos-latest / Node 22` cancelled, runner id 0. `macos-latest / Node 24` skipped |
+| `26bb786` | CodeQL        | 47391527403 | success |                                                                                                                                                                                                       |
+| `26bb786` | Documentation | 47391527337 | success |                                                                                                                                                                                                       |
+| `e377b29` | Compatibility | 47409489334 | success | PR #660. All six jobs and their `pnpm test` steps passed. Completed 2026-12-04 20:50                                                                                                                  |
+| `e377b29` | CodeQL        | 47409489498 | success |                                                                                                                                                                                                       |
+| `e377b29` | Documentation | 47409489345 | success |                                                                                                                                                                                                       |
+
+The `26bb786` failure is a Windows setup-hook timeout and a macOS runner
+acquisition failure, not a product assertion. It is recorded as a failure and
+is not counted as a pass. The next main commit, `e377b29`, passed all six jobs.
+No product code differs between those commits.
+
+Local checks on `e377b29`, Node v22.23.5 and pnpm 10.12.4: twelve existing test
+files named in section 28.16 passed, 98 tests. `pnpm verify` exited 0 with
+lint at 307 existing warnings, Vitest at 404 files, 3413 passed, and 3 skipped
+in 216.56s, a passing build, and a passing `git diff --check`. The working tree
+stayed clean.
+
+Not verified by the review: the 574, 59, and 20 line forecasts in section
+28.12, type checking and lint of the proposed leaves, and Mermaid parsing.
+Stage A and Stage B tests do not exist yet.
+
+The review raised these points. This documentation pull request resolves them:
+
+- Section 28.14 counted sixteen barrel-size locks in four places, while
+  section 28.16 listed seventeen. The file search gives seventeen, and the
+  text now says seventeen everywhere.
+- The design had no test-file budget. Section 28.15 now sets one, with a
+  split point.
+- The edit to the `LocalWorkspaceSyncState` import and export was
+  ambiguous. Section 28.7 now states it.
+- The mutation counts do not observe the host and git path of
+  `timelineProject`. Section 28.15 now says so.
+- The design had no implementation record or post-merge reconciliation, which
+  section 27.18 and 27.19 had for P1K.12. Section 28.22 reserves them.
+- `PROJECT_STATE.md` still named `3d641e4` as main and did not record the
+  design merge or the `26bb786` failure. It is reconciled in this pull
+  request.
+
+Row 11 stays **PENDING**. Main verification of the design merge commit
+`7911573` is recorded above. The statement that authorizes implementation is
+still the Project Owner's, and it must name a verified commit.
+
+### 28.22 Implementation record and post-merge reconciliation
+
+Reserved for the implementation pull request. No implementation exists, so no
+value is recorded here. The pull request that implements P1K.13 fills this
+subsection with observed values only and keeps section 28.21 as written.
+
+The implementation record names:
+
+- the Stage A commit or commits, the Stage A test file or files, and their
+  measured line counts;
+- the production extraction commit and the two leaves;
+- the Stage A command, its commit, and its result before and after the move;
+- the observed `index.ts` and leaf measurements from `measureProductionSource`;
+- the `applicationCycles(false)` and `applicationCycles(true)` member arrays
+  compared with section 8.1;
+- `pnpm verify` on the final head, and the pull request CI by job and run id.
+
+The post-merge reconciliation names the merge commit and its time, the CI runs
+on that commit by job, and any cancelled or failed job, recorded as such. It
+updates `PROJECT_STATE.md`, `DUTY_WATCH.md`, `CHANGELOG.md`, and the
+stabilization plan.
