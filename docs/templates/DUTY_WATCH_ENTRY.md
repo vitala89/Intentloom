@@ -1,45 +1,28 @@
 # Duty Watch Entry Template
 
+Keep an entry at or under 40 lines. Size limits and rotation are in
+[Documentation boundaries](../governance/DOCUMENTATION_BOUNDARIES.md).
+
 ```md
 ### YYYY-MM-DD, concise watch title
 
 - **Status:** complete | partial | blocked | rolled back
 - **Agent/tool:**
-- **Branch:**
-- **Commits:**
-- **Pull request:**
+- **Branch / PR:**
 - **Objective:**
 - **Completed:**
-- **Not completed:**
-- **Files or packages changed:**
-- **Validation:**
-- **Decisions and assumptions:**
-- **Risks or compatibility impact:**
-- **Open issues or blockers:**
+- **Validation:** commands and results, or a link to the pull request
+- **Not completed / risks:**
 - **Next first action:**
-- **Evidence:**
-
-#### Duty completion checklist
-
-- [ ] Formatter passed
-- [ ] Markdown and lint checks passed when configured
-- [ ] Relevant tests, type checks, builds, or compatibility checks passed
-- [ ] Atomic commit policy and commit-message checks passed
-- [ ] Repository hooks installed or equivalent commands run
-- [ ] `git diff --check` passed
-- [ ] Final diff reviewed
-- [ ] `PROJECT_STATE.md` updated when applicable
-- [ ] `DUTY_WATCH.md` handoff completed
-- [ ] Related roadmap, ADR, changelog, migration, or reference docs updated
-- [ ] Failed or unavailable checks recorded
 ```
 
 ## Quality rules
 
 - Use facts that can be checked in the repository.
-- Name exact commands and results where practical.
+- Name exact commands and results where practical. Put long run lists and
+  measurements in the pull request and link them.
 - Distinguish completed work from proposed work.
 - Make the next first action specific and executable.
 - Do not include secrets, personal data, or hidden model reasoning.
-- Keep historical entries. Correct mistakes with an explicit follow-up note
-  rather than silently rewriting history.
+- Keep historical entries. Correct mistakes with a new entry rather than
+  silently rewriting history.

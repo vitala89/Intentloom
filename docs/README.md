@@ -17,6 +17,7 @@ Start here before designing, implementing, or refactoring.
 | Task triage                                           | [Agent task triage](governance/AGENT_TASK_TRIAGE_POLICY.md)                                 |
 | Design-before-implementation gate                     | [Design-first policy](governance/DESIGN_FIRST_POLICY.md)                                    |
 | Accessibility of user-facing interfaces               | [Accessibility](governance/ACCESSIBILITY.md)                                                |
+| Size limits for state and handoff records             | [Documentation boundaries](governance/DOCUMENTATION_BOUNDARIES.md)                          |
 | Release readiness and publication                     | [Release process](releases/RELEASE_PROCESS.md)                                              |
 | Accepted decisions                                    | [ADRs](decisions/)                                                                          |
 | Product scope                                         | [Roadmap](../ROADMAP.md) and current [roadmap material](roadmap/NEUTRON_RUNTIME_ROADMAP.md) |
@@ -130,6 +131,7 @@ U4 and Desktop Undo U5 have not started.
 - [Roadmap](../ROADMAP.md) and [docs/roadmap/](roadmap/) — current planning. Active plans stay here.
 - [Releases](releases/) and [dogfooding records](releases/dogfooding/) — what shipped and what was exercised.
 - [Archive](archive/implementation-plans/README.md) — historical implementation plans. Not current authority.
+- [Duty Watch archive](journal/duty-watch/README.md) — older Duty Watch entries by month. Not current authority.
 - Guides, reference, concepts, specs, desktop, compatibility, audits, security, and journal remain beside those categories.
 
 ## Start here

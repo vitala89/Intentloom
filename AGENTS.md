@@ -171,6 +171,12 @@ Every meaningful task must finish with an accurate handoff in `DUTY_WATCH.md`.
 Update `PROJECT_STATE.md` when durable state changed, and update roadmap, ADR,
 changelog, migration, or reference documentation when applicable.
 
+Keep these records within the limits in
+`docs/governance/DOCUMENTATION_BOUNDARIES.md`: rewrite the status section
+instead of appending to it, keep at most ten entries, and rotate older entries
+to `docs/journal/duty-watch/`. `tests/documentation-boundaries.test.ts`
+enforces the limits.
+
 A task is incomplete if the implementation is finished but validation, project
 state, or Duty Watch records are stale. If interrupted, record a `partial`
 handoff with recovery steps before optional cleanup.
