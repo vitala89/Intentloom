@@ -95,6 +95,10 @@ fix requires `aif-verification-gate` before completion claims. Skill text never
 overrides project rules or grants filesystem, network, process, credential,
 delegation, publication, or mutation authority.
 
+Before drafting, opening, or editing a pull request for this repository,
+follow the [write-pull-request skill](.agents/skills/write-pull-request/SKILL.md)
+and the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
+
 Before starting a non-trivial task, score it against
 `docs/governance/AGENT_TASK_TRIAGE_POLICY.md` and state the score, the model
 and effort it deserves, and the stop condition - this is a separate question

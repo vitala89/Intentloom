@@ -7371,6 +7371,19 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-04, concise English pull request descriptions
+
+- **Status:** documentation follow-up for PR #664.
+- **Triage:** 4/10 (blast radius 2, verification 2), mid/medium.
+- **Completed:** added the repository-local `write-pull-request` skill and
+  routed PR work to it through `AGENTS.md` and the closing checklist. The PR
+  template prompts for the purpose, changes and observed validation. It leaves
+  plan, design, approval and handoff detail in linked source records.
+- **Validation:** see PR #664 for staged checks, documentation build and
+  full verification evidence on the follow-up revision.
+- **Next first action:** independently review the English rule, skill and
+  template on PR #664.
+
 ### 2026-12-04, English-only repository content
 
 - **Status:** complete for the documentation change. Pull request opened. Not
