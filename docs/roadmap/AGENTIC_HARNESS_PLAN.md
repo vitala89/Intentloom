@@ -1,5 +1,7 @@
 # Agentic Evaluation and Execution Harness Development Plan
 
+Status: active. H0 to H4 are complete and the bounded H5 to H9 work is merged; real network, local-model, and CLI-agent integrations remain conditional.
+
 ## Status
 
 Phases H0-H4 are complete. The bounded H5 core is implemented with

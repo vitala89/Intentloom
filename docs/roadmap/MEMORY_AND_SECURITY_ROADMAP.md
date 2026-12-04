@@ -1,5 +1,7 @@
 # Memory and Security Roadmap
 
+Status: active. M1 to M4 and S1 to S5 are implemented; later expansions remain future work.
+
 Candidates M1–M4 and S1–S5 are implemented in `main` and included in the
 published `0.4.0-beta.1` prerelease. This roadmap supplement records their
 completed scope and the later expansions that remain future Intentloom product

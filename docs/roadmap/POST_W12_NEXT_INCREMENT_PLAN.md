@@ -1,5 +1,7 @@
 # Post-W12 Next Increment Plan
 
+Status: active. P0 to P3 are complete; P4 needs a separate maintainer brief; post-P4 candidates are listed here.
+
 ## Status
 
 P0–P3 are complete on `main`. **P3 S8 External Specialized Pack Lifecycle:
@@ -156,11 +158,11 @@ from this document.
 
 ## Sources
 
-- `docs/roadmap/ENGINEERING_WORKSPACE_IMPLEMENTATION_PLAN.md`
+- `docs/archive/roadmap/ENGINEERING_WORKSPACE_IMPLEMENTATION_PLAN.md`
 - `docs/roadmap/ENGINEERING_WORKSPACE_CAPABILITY_MATRIX.md`
 - `docs/roadmap/NEUTRON_RUNTIME_ROADMAP.md`
 - `docs/roadmap/SPECIALIZED_ENGINEERING_PACKS_PLAN.md`
-- `docs/roadmap/CLI_COMMAND_TS_DECOMPOSITION.md`
+- `docs/archive/roadmap/CLI_COMMAND_TS_DECOMPOSITION.md`
 - `docs/releases/RELEASE_STATE.md`
 - `PROJECT_STATE.md`
 - `DUTY_WATCH.md` current watch

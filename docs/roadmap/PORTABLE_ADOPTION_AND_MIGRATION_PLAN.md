@@ -1,5 +1,7 @@
 # Portable Adoption and Migration Plan
 
+Status: complete. Phases 1 to 6 are implemented (`adopt --plan`, `adopt --apply`, `update`, `conformance`, `sync`, `diff`); the commands under consideration are not.
+
 This plan turns Duty Watch from repository-local governance into a reusable
 Intentloom capability for existing projects.
 

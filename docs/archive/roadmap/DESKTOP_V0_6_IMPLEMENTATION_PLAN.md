@@ -1,5 +1,9 @@
 # Desktop v0.6 Implementation Plan
 
+> Archived on 2026-12-05: this plan is complete and is kept here unchanged as
+> history, not current authority. Only relative links were updated for the new
+> location. Current state is in [`PROJECT_STATE.md`](../../../PROJECT_STATE.md).
+
 Status: active implementation baseline.
 
 Milestone: `v0.6.0-beta.1`.
@@ -242,7 +246,7 @@ validated daemon information without project mutation.
 
 ## Phase 3: Design system implementation
 
-Use the approved [Desktop design brief](../desktop/DESIGN_BRIEF.md) and System
+Use the approved [Desktop design brief](../../desktop/DESIGN_BRIEF.md) and System
 Designer handoff.
 
 ### Foundations

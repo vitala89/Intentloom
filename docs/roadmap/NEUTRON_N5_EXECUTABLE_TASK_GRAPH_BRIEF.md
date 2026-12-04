@@ -1,5 +1,7 @@
 # Neutron N5 — Executable Task Graph and Subagents Maintainer Brief
 
+Status: complete. The N5 runtime milestone is merged. Its constraints still apply.
+
 ## Status
 
 **Slice 1 implemented** in `@intentloom/application/neutron-scheduler` (graph

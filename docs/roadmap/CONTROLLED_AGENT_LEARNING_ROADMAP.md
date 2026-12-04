@@ -1,5 +1,7 @@
 # Controlled Agent Learning Roadmap
 
+Status: active. L1 to L8 are implemented; the later candidates remain future work.
+
 Candidates L1–L8 are implemented in `main` and included in the published
 `0.4.0-beta.1` prerelease. This supplement retains their scope and exit gates
 as historical evidence; only the later candidates remain future work. The

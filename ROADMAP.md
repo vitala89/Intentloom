@@ -198,7 +198,7 @@ extension, or autonomous feature block.
 
 The full implementation sequence, verified starting inventory, PR breakdown,
 security boundaries, and exit gates are defined in the
-[Desktop v0.6 implementation plan](docs/roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md).
+[Desktop v0.6 implementation plan](docs/archive/roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md).
 The product and visual-system requirements are defined in the
 [Desktop design brief](docs/desktop/DESIGN_BRIEF.md).
 

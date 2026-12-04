@@ -1,5 +1,7 @@
 # Neutron N6 — Desktop Mutation Host Flow (Security + Architecture Brief)
 
+Status: complete. D1 to D5 and DL are merged; Undo stays unauthorized here. Its security constraints still apply.
+
 ## Status
 
 **D1 — READ-ONLY AUTHORITATIVE MUTATION REVIEW TRANSPORT: IMPLEMENTED AND MERGED**
@@ -68,7 +70,7 @@ Authoritative implementation and tests remain truth. Related:
 
 - [`NEUTRON_RUNTIME_ROADMAP.md`](NEUTRON_RUNTIME_ROADMAP.md) §N5.5–§N6
 - [`NEUTRON_MUTATION_ROUTING_BRIEF.md`](NEUTRON_MUTATION_ROUTING_BRIEF.md)
-- [`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md)
+- [`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](../archive/roadmap/NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md)
 - [`NEUTRON_N6_DESKTOP_READONLY_BRIEF.md`](NEUTRON_N6_DESKTOP_READONLY_BRIEF.md)
 - [`NEUTRON_N5_EXECUTABLE_TASK_GRAPH_BRIEF.md`](NEUTRON_N5_EXECUTABLE_TASK_GRAPH_BRIEF.md)
 - [`ADR-0042`](../decisions/ADR-0042-desktop-stack-and-daemon-distribution.md)

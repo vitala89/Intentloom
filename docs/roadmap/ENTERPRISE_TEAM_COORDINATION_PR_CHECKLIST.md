@@ -1,5 +1,7 @@
 # Enterprise Team Coordination Review Checklist
 
+Status: reference. Review checklist for enterprise coordination work.
+
 Use this checklist before converting the enterprise coordination pull request
 from draft or implementing any runtime capability.
 

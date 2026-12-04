@@ -1,5 +1,7 @@
 # Neutron N6 — Desktop Neutron Workspace (Read-Only Maintainer Brief)
 
+Status: complete. N6 slices 1 to 5 are merged. Its constraints still apply.
+
 ## Status
 
 **N6 Slices 1–5 implemented** (read-only Desktop Neutron, including mutation

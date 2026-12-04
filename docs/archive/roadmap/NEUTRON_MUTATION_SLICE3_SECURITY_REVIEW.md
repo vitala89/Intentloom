@@ -1,5 +1,9 @@
 # Neutron Mutation Slice 3 — Security Readiness Review
 
+> Archived on 2026-12-05: this plan is complete and is kept here unchanged as
+> history, not current authority. Only relative links were updated for the new
+> location. Current state is in [`PROJECT_STATE.md`](../../../PROJECT_STATE.md).
+
 Historical status (2026-09-13): **NO-GO** for Mutation Routing Slice 3
 (Single Approved Transaction Apply) on pre-2.5 contracts.
 
@@ -125,7 +129,7 @@ digest.
 
 `synchronizeGeneratedFiles` (`packages/application/src/index.ts`) is the inner
 writer for Approved Apply. Proven behavior (see
-[`GENERATED_FILES.md`](../reference/GENERATED_FILES.md) and tests):
+[`GENERATED_FILES.md`](../../reference/GENERATED_FILES.md) and tests):
 
 - Pre-write collision and `noncanonicalPathPlan` fail without entering the
   write loop.
@@ -631,7 +635,7 @@ Apply again. N5 node retry must not call host Apply.
 ## 13. Crash / unknown-state model
 
 Honest bound (same as
-[`DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md`](DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md)):
+[`DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md`](../../roadmap/DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md)):
 
 Slice 3 **may** guarantee handled-error rollback when the process stays
 alive and rollback succeeds.
@@ -944,9 +948,9 @@ Approval consumption belongs in the claim → executing → applied machine
 
 ## References
 
-- [`NEUTRON_MUTATION_ROUTING_BRIEF.md`](NEUTRON_MUTATION_ROUTING_BRIEF.md)
-- [`NEUTRON_RUNTIME_ROADMAP.md`](NEUTRON_RUNTIME_ROADMAP.md)
-- [`ADR-0053-approved-apply-transaction-engine.md`](../decisions/ADR-0053-approved-apply-transaction-engine.md)
-- [`GENERATED_FILES.md`](../reference/GENERATED_FILES.md)
-- [`DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md`](DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md)
-- [`NEUTRON_N6_DESKTOP_READONLY_BRIEF.md`](NEUTRON_N6_DESKTOP_READONLY_BRIEF.md)
+- [`NEUTRON_MUTATION_ROUTING_BRIEF.md`](../../roadmap/NEUTRON_MUTATION_ROUTING_BRIEF.md)
+- [`NEUTRON_RUNTIME_ROADMAP.md`](../../roadmap/NEUTRON_RUNTIME_ROADMAP.md)
+- [`ADR-0053-approved-apply-transaction-engine.md`](../../decisions/ADR-0053-approved-apply-transaction-engine.md)
+- [`GENERATED_FILES.md`](../../reference/GENERATED_FILES.md)
+- [`DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md`](../../roadmap/DESKTOP_ADOPTION_PRE_APPLY_SECURITY_REVIEW.md)
+- [`NEUTRON_N6_DESKTOP_READONLY_BRIEF.md`](../../roadmap/NEUTRON_N6_DESKTOP_READONLY_BRIEF.md)

@@ -1,5 +1,7 @@
 # Project Bootstrap, Guardian, and Interactive CLI Plan
 
+Status: planned. Not implemented as described here.
+
 ## Status
 
 Planned product increment. This document does not add a valid command alias,

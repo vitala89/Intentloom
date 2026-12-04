@@ -1,5 +1,7 @@
 # Foundation Workshop Implementation Plan
 
+Status: active. Foundation workshop code exists in `packages/application`; the plan as a whole is not complete.
+
 ## Status
 
 Implementation roadmap for the Foundation Workshop and Evolutionary

@@ -1,7 +1,6 @@
 # Desktop Existing-Project Adoption: Pre-Apply Security Review
 
-Status: accepted review for the next bounded implementation slice. This document
-does not implement Apply.
+Status: complete. Accepted review; bounded adoption Apply is implemented (PRs #337 to #353). Its security constraints still apply.
 
 Date: 2026-08-19.
 
@@ -503,7 +502,7 @@ consumer-repo audit files; claiming crash atomicity.
 - ADR-0008 versioned local protocol
 - ADR-0009 daemon security (1 MiB messages, auth, local IPC)
 - ADR-0053 Approved Apply transaction engine
-- `docs/roadmap/DESKTOP_EXISTING_PROJECT_ADOPTION_PLAN.md` slices C4–E
+- `docs/archive/roadmap/DESKTOP_EXISTING_PROJECT_ADOPTION_PLAN.md` slices C4–E
 - `packages/application/src/existing-project-adoption-approval.ts`
 - `packages/application/src/existing-project-adoption-prepared-plan-revalidate.ts`
 - `packages/application/src/index.ts` (`synchronizeGeneratedFiles`,

@@ -1,5 +1,9 @@
 # Engineering Workspace Implementation Plan
 
+> Archived on 2026-12-05: this plan is complete and is kept here unchanged as
+> history, not current authority. Only relative links were updated for the new
+> location. Current state is in [`PROJECT_STATE.md`](../../../PROJECT_STATE.md).
+
 ## Status
 
 Planned product increment. This plan coordinates implementation of the Project
@@ -88,7 +92,7 @@ changes require explicit coordination and fixture updates.
 ## Capability state baseline
 
 The evidence-backed capability matrix lives in
-[`ENGINEERING_WORKSPACE_CAPABILITY_MATRIX.md`](ENGINEERING_WORKSPACE_CAPABILITY_MATRIX.md).
+[`ENGINEERING_WORKSPACE_CAPABILITY_MATRIX.md`](../../roadmap/ENGINEERING_WORKSPACE_CAPABILITY_MATRIX.md).
 Revalidate that document against current `main` before each implementation phase.
 
 The table below is a planning baseline only and may lag `main`.
@@ -550,7 +554,7 @@ The first useful public Project Design and Development Workspace should require:
 
 P1 (2026-08-16): the two real-dogfood bullets are **deferred** to the
 maintainer. Fixture and composed-path evidence is recorded in
-[`docs/releases/dogfooding/2026-08-16-workspace-public-gate.md`](../releases/dogfooding/2026-08-16-workspace-public-gate.md).
+[`docs/releases/dogfooding/2026-08-16-workspace-public-gate.md`](../../releases/dogfooding/2026-08-16-workspace-public-gate.md).
 Do not treat fixture tests as a real-project walkthrough.
 
 Bounded coding-agent execution may remain a later gate if its permission and

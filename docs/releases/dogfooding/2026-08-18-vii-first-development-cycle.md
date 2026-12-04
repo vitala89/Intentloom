@@ -181,7 +181,7 @@ all defects of this development PR.
 | `instruction-files-conflicting`           | Intentloom diagnostic (open) | Still present; non-blocking because installation is healthy and diff is clean. Candidate for a separate taxonomy/scanner investigation. Do not claim it is fixed. |
 
 Desktop existing-project adoption remains a proposed follow-up
-([DESKTOP_EXISTING_PROJECT_ADOPTION_PLAN.md](../../roadmap/DESKTOP_EXISTING_PROJECT_ADOPTION_PLAN.md),
+([DESKTOP_EXISTING_PROJECT_ADOPTION_PLAN.md](../../archive/roadmap/DESKTOP_EXISTING_PROJECT_ADOPTION_PLAN.md),
 Intentloom PR #332). Core adoption defects from this campaign are closed; the
 Desktop mutation path is not implemented.
 

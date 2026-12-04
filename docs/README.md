@@ -69,6 +69,7 @@ Each Design First task has its own folder under `designs/`.
 - [Roadmap](../ROADMAP.md) and [docs/roadmap/](roadmap/) — current planning. Active plans stay here.
 - [Releases](releases/) and [dogfooding records](releases/dogfooding/) — what shipped and what was exercised.
 - [Archive](archive/implementation-plans/README.md) — historical implementation plans. Not current authority.
+- [Roadmap archive](archive/roadmap/README.md) — completed roadmap plans and reviews. Not current authority.
 - [Duty Watch archive](journal/duty-watch/README.md) — older Duty Watch entries by month. Not current authority.
 - [Project State archive](journal/project-state/2026-12-04.md) — the full earlier `PROJECT_STATE.md`. Not current authority.
 - Guides, reference, concepts, specs, desktop, compatibility, audits, security, and journal remain beside those categories.
@@ -91,9 +92,9 @@ Each Design First task has its own folder under `designs/`.
 ## Product and platform directions
 
 - [Desktop documentation](desktop/README.md)
-- [Desktop v0.6 implementation plan](roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md)
+- [Desktop v0.6 implementation plan](archive/roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md)
 - [Project Design and Development Workspace](concepts/PROJECT_DESIGN_AND_DEVELOPMENT_WORKSPACE.md)
-- [Engineering Workspace Implementation Plan](roadmap/ENGINEERING_WORKSPACE_IMPLEMENTATION_PLAN.md)
+- [Engineering Workspace Implementation Plan](archive/roadmap/ENGINEERING_WORKSPACE_IMPLEMENTATION_PLAN.md)
 - [Engineering Workspace Principles](governance/ENGINEERING_WORKSPACE_PRINCIPLES.md)
 - [Core and Client Parallel Development Protocol](governance/CORE_CLIENT_PARALLEL_DEVELOPMENT_PROTOCOL.md)
 - [Engineering Workspace Desktop, CLI, and TUI UX](desktop/ENGINEERING_WORKSPACE_UX.md)
@@ -126,7 +127,7 @@ Each Design First task has its own folder under `designs/`.
 - [Neutron N3 Context Assembly Brief](roadmap/NEUTRON_N3_CONTEXT_ASSEMBLY_BRIEF.md)
 - [Neutron N5 Executable Task Graph Brief](roadmap/NEUTRON_N5_EXECUTABLE_TASK_GRAPH_BRIEF.md)
 - [Neutron Mutation Routing Brief](roadmap/NEUTRON_MUTATION_ROUTING_BRIEF.md)
-- [Neutron Mutation Slice 3 Security Review](roadmap/NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md)
+- [Neutron Mutation Slice 3 Security Review](archive/roadmap/NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md)
 - [Neutron N6 Desktop Read-Only Brief](roadmap/NEUTRON_N6_DESKTOP_READONLY_BRIEF.md)
 - [Persistent Agent Memory](concepts/PERSISTENT_AGENT_MEMORY.md)
 - [Controlled Agent Learning and Procedural Memory](concepts/CONTROLLED_AGENT_LEARNING_AND_PROCEDURAL_MEMORY.md)

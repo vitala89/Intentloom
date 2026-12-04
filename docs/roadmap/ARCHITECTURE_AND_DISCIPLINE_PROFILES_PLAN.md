@@ -1,5 +1,7 @@
 # Architecture and Discipline Profiles Plan
 
+Status: planned. Candidate product model; no configuration field, command, or schema yet.
+
 ## Status
 
 Planned product increment linked to

@@ -1,5 +1,7 @@
 # Configurable Engineering Standards Plan
 
+Status: planned. No new configuration field or command yet.
+
 ## Status
 
 Planned product increment. This document does not add a new valid configuration

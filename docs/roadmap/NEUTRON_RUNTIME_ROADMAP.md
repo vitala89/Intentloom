@@ -1,5 +1,7 @@
 # Neutron Runtime Roadmap
 
+Status: active. Runtime roadmap for Neutron; see each linked brief for its own status.
+
 ## Purpose
 
 Neutron is the provider-neutral engineering-agent runtime behind Intentloom. It
@@ -398,7 +400,7 @@ claimed approval. Model `grantedApprovals` cannot mutate.
 No Desktop Approve/Apply UX.
 
 **Slice 3 security review (historical NO-GO)**
-([`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md))
+([`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](../archive/roadmap/NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md))
 documented why unmodified Slice 2 Apply was unsafe. Slice 2.5 and Slice 3
 closed those blockers. **Slice 4 implemented** (verification + rollback
 evidence). **Slice 5 implemented** (N5 proposal/review integration; host

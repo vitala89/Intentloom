@@ -1,5 +1,7 @@
 # Desktop Extension Ecosystem Roadmap
 
+Status: active. Declarative and sandboxed contribution surfaces D2 to D5 are merged (PR #161); later levels remain future.
+
 ## Status
 
 Candidate roadmap. This document defines the staged path for third-party themes,

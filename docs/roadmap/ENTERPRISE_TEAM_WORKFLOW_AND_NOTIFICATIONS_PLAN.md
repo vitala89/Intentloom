@@ -1,5 +1,7 @@
 # Enterprise Team Workflow and Notifications Plan
 
+Status: planned. Documentation only; the Meridian local pilot design is in `docs/designs/meridian-local-traceability/`.
+
 ## Status
 
 Planned product increment. The current branch adds documentation only. It does

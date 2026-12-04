@@ -242,7 +242,7 @@ packaged Desktop work is considered ready.
 
 ## References
 
-- [Desktop v0.6 implementation plan](../roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md)
+- [Desktop v0.6 implementation plan](../archive/roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md)
 - [Desktop design brief](../desktop/DESIGN_BRIEF.md)
 - [ADR-0032: Second Client Daemon Protocol Contracts](ADR-0032-second-client-daemon-protocol-contracts.md)
 - [ADR-0033: Interactive Surfaces](ADR-0033-interactive-surfaces-tui-and-desktop-shell.md)
