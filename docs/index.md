@@ -20,4 +20,6 @@ features:
     details: Zero hidden network telemetry, local-first evidence processing, and deterministic execution contracts.
   - title: Managed Extension Lifecycle
     details: Strict capability grant enforcement across filesystem, subprocess execution, and network boundaries.
+  - title: Experimental, In Active Development
+    details: A personal project. Early code was written by AI agents without rules on purpose; the current phase fixes it under written rules and Design First. Only the CLI is published, and the Desktop screens are first sketches.
 ---

@@ -7375,6 +7375,58 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-04, project stage and Desktop design status documentation
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code (Claude Opus 5.5), for the Project Owner.
+- **Branch:** `docs/project-stage-and-desktop-design-status`
+- **Commits:** one documentation commit on this branch.
+- **Pull request:** opened from this branch.
+- **Objective:** state in the public documentation that Intentloom is a
+  personal experimental project, that its early code was written by agents
+  without rules on purpose, that the current phase tests agents under the
+  written rules and Design First, and that the Desktop screens are first
+  sketches without a final UI and UX design system.
+- **Completed:** new "Project stage" section in `README.md`; a sketch note in
+  the "What works today" Desktop line; a context paragraph at the top of
+  `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`; design status in
+  `docs/desktop/README.md`; a clarification under the approval line of
+  `docs/desktop/DESIGN_BRIEF.md`; a dated note in
+  `docs/desktop/V0_6_READINESS_AUDIT.md` that keeps the audit text as
+  written; a feature card on the documentation home page; a "Project stage"
+  section in `PROJECT_STATE.md`.
+- **Not completed:** the Desktop design handoff itself; any code change.
+  Earlier Duty Watch entries were not rewritten.
+- **Files or packages changed:** documentation only, eight files including
+  this one.
+- **Validation:** see the pull request description for the exact results of
+  `pnpm format:check`, `pnpm docs:build`, `git diff --check`, and
+  `pnpm verify`.
+- **Decisions and assumptions:** the two-phase experiment and the Desktop
+  design status are the Project Owner's own statements of 2026-12-04. The
+  exact boundary between the phase without rules and the phase with rules is
+  not dated in this entry.
+- **Risks or compatibility impact:** none. No behavior, contract, package or
+  release change.
+- **Open issues or blockers:** none.
+- **Next first action:** Project Owner review of the pull request.
+- **Evidence:** the diff of this branch against `main`
+  `79115732fcb099d86b8b0850e7ba2fee17029261`.
+
+#### Duty completion checklist
+
+- [x] Formatter passed
+- [x] Markdown and lint checks passed when configured
+- [x] Relevant tests, type checks, builds, or compatibility checks passed
+- [x] Atomic commit policy and commit-message checks passed
+- [ ] Repository hooks installed or equivalent commands run
+- [x] `git diff --check` passed
+- [x] Final diff reviewed
+- [x] `PROJECT_STATE.md` updated when applicable
+- [x] `DUTY_WATCH.md` handoff completed
+- [x] Related roadmap, ADR, changelog, migration, or reference docs updated
+- [x] Failed or unavailable checks recorded
+
 ### 2026-12-03, P1K.13 workspace composition design
 
 - **Status:** design proposed. Not implementation authorization. Pull

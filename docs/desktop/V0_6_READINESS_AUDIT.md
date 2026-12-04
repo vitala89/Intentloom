@@ -6,6 +6,11 @@ Date: 2026-08-08
 
 Author: Antigravity AI Agent
 
+> Note added 2026-12-04: this audit verifies technical scope. It is not a
+> visual design sign-off. The Desktop screens are first sketches, and the
+> final UI and UX design and the design system are not defined yet. See the
+> [Desktop documentation](README.md). The audit text below is kept as written.
+
 ## Executive Summary
 
 The `v0.6.0-beta.1` milestone delivers the first official desktop application client and transactional execution engine for Intentloom, built over Tauri 2 + React 19 + Vite 8 and backed by the authenticated local daemon (`intentloomd`).
