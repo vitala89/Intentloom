@@ -72,6 +72,10 @@ guess; require an ADR or explicit maintainer decision.
   harness prefixes such as `codex/`, `claude/`, `agent/`, or `bot/`.
 - Never invent completed work, test outcomes, releases, versions, pull requests,
   milestones, or repository state.
+- Write all repository content in English: documentation, code comments,
+  commit messages, branch names, pull request titles and descriptions, and
+  handoff records. The language of the conversation with the Project Owner
+  does not change this. Do not quote non-English text. Record it in English.
 
 ## Task routing and curated skills
 
