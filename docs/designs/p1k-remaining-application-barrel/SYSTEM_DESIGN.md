@@ -2679,15 +2679,12 @@ was not rerun.
 The implementation is merged as PR #646 at 2026-11-28 15:13 Europe/Berlin
 (`fecace86f4baf4a532d4cdd358f2cfc1e4c74cf3`). Documentation, CodeQL, and
 Compatibility on that merge commit succeeded. At 2026-11-28 15:14
-Europe/Berlin the Project Owner issued a later statement. Original Russian:
-
-> Как Project Owner принимаю успешную верификацию актуального main 6fe72e99f53be471d1941032c74ea37c8f8c2a41 вместо повторной проверки предыдущего SHA 26dfe51. Исторический сбой GitHub Pages сохраняем в документации. Разрешаю реализацию P1K.10 согласно утверждённому Section 25.17. Подготовь следующий промпт агенту.
-
-English translation: As Project Owner, I accept the successful verification
-of current main `6fe72e99f53be471d1941032c74ea37c8f8c2a41` instead of
-rechecking the previous SHA `26dfe51`. The historical GitHub Pages failure
-stays in the documentation. I authorize the P1K.10 implementation according
-to the approved Section 25.17. Prepare the next agent prompt.
+Europe/Berlin the Project Owner issued a later statement: As Project Owner, I
+accept the successful verification of current main
+`6fe72e99f53be471d1941032c74ea37c8f8c2a41` instead of rechecking the
+previous SHA `26dfe51`. The historical GitHub Pages failure stays in the
+documentation. I authorize the P1K.10 implementation according to the
+approved Section 25.17. Prepare the next agent prompt.
 
 That statement accepts the `6fe72e9` verification in place of a Documentation
 rerun on `26dfe51` and authorizes this slice under section 25.17. It is one

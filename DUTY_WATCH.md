@@ -551,12 +551,8 @@ implementation handoff.
   high. Context budget: large. Delegation: none. The unknown resolved:
   `main` had moved from `6fe72e9` to `fecace8`, and the accepted design was
   already implemented there.
-- **Owner statement time:** 2026-11-28 15:14 Europe/Berlin. Original
-  Russian, preserved:
-
-  > Как Project Owner принимаю успешную верификацию актуального main 6fe72e99f53be471d1941032c74ea37c8f8c2a41 вместо повторной проверки предыдущего SHA 26dfe51. Исторический сбой GitHub Pages сохраняем в документации. Разрешаю реализацию P1K.10 согласно утверждённому Section 25.17. Подготовь следующий промпт агенту.
-
-- **English translation of that statement:** As Project Owner, I accept the
+- **Owner statement time:** 2026-11-28 15:14 Europe/Berlin.
+- **Owner statement:** As Project Owner, I accept the
   successful verification of current main
   `6fe72e99f53be471d1941032c74ea37c8f8c2a41` instead of rechecking the
   previous SHA `26dfe51`. The historical GitHub Pages failure stays in the
@@ -7374,6 +7370,26 @@ Copy the template from `docs/templates/DUTY_WATCH_ENTRY.md` and place the newest
 entry directly below this section.
 
 ## Watch entries
+
+### 2026-12-04, English-only repository content
+
+- **Status:** complete for the documentation change. Pull request opened. Not
+  merged.
+- **Agent/tool:** Claude Code (Claude Sonnet 5.5), for the Project Owner.
+- **Branch:** `docs/english-only-repository`
+- **Triage:** 1/10, documentation only. Stop condition: validated change with
+  an open pull request.
+- **Owner decision:** repository content is English only.
+- **Completed:** a scan of every tracked text file found Cyrillic text in two
+  places, `DUTY_WATCH.md` (P1K.10 post-merge record) and section 25 of the
+  P1K design (P1K.10 implementation record). Both held the same Owner
+  statement. Both now carry only the English wording. The date, time, and
+  meaning of the statement are unchanged. `AGENTS.md` now says that all
+  repository content is written in English.
+- **Verification:** the scan finds no Cyrillic text in tracked files after the
+  change. `git diff --check` PASS. `pnpm verify` PASS: 404 test files, 3413
+  passed, 3 skipped; typecheck, lint, format check, and build succeeded.
+- **Next:** review and merge by the Project Owner.
 
 ### 2026-12-04, P1K.13 design review corrections
 
