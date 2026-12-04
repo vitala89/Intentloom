@@ -5868,7 +5868,7 @@ Acceptance for a future implementation, not met by this pull request:
 - `quality-exceptions.json` is unchanged.
 - CLI ui and Neutron sync tests pass.
 - No behavior outside this slice changes.
-- Both new test files respect the budget in section 28.16.
+- All new Stage A and Stage B test files respect the budget in section 28.15.
 - Section 28.22 is filled with observed values, and `PROJECT_STATE.md`,
   `DUTY_WATCH.md`, `CHANGELOG.md`, and the stabilization plan match them.
 
@@ -5949,8 +5949,9 @@ assertions:
   interactive catch matrix, sync propagation, the `runContinuousSecurityAudit`
   absence, and the memory-filesystem mutation counts.
 
-Both files are committed before the production move and pass against the
-original barrel. Stage B follows the same rule. A file above 700 physical
+Commit every Stage A file before the production move and run the complete
+Stage A suite against the original barrel and again after the move.
+Stage B follows the same file budget. A file above 700 physical
 lines needs the exception record in `CODE_QUALITY_STANDARDS.md` section 7.
 The Stage A and Stage B commits record the measured line counts.
 
@@ -6034,10 +6035,14 @@ That list is the complete set of files that currently lock
 An earlier handoff said sixteen. This design uses the file search, not that
 count. Do not add another barrel-size lock.
 
-Future validation commands, after the implementation exists:
+Run Stage A before the production move and rerun the same files after it.
+Use the first command for the single-file suite. If Stage A is split,
+use the second command so the failure scenarios run on both revisions.
+Run the structure suite and full verification after the production move.
 
-```text
+```sh
 pnpm exec vitest run tests/workspace-composition-p1k13-characterization.test.ts
+pnpm exec vitest run tests/workspace-composition-p1k13-characterization.test.ts tests/workspace-composition-p1k13-failure-characterization.test.ts
 pnpm exec vitest run tests/workspace-composition-p1k13-structure.test.ts tests/workspace-read-model-p1h7.test.ts tests/workspace-read-model-p1h7-structure.test.ts tests/legacy-subagent-task-record-p1j-structure.test.ts tests/legacy-subagent-task-record-p1j-characterization.test.ts tests/workspace-conversation-p1k8-structure.test.ts tests/security-audit-behavior-p1h6.test.ts tests/interactive-ui.test.ts tests/cli-neutron.test.ts tests/neutron-orchestration.test.ts tests/v1-client-surface-equivalence.test.ts tests/v1-compatibility-contract.test.ts tests/application-neutron-topology.test.ts
 pnpm verify
 ```

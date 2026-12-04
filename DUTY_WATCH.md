@@ -7422,6 +7422,11 @@ entry directly below this section.
   28.22 reserves the implementation record and post-merge reconciliation.
   `PROJECT_STATE.md` and the stabilization plan now record the design merge
   `7911573`, the later main commits, and their CI.
+- **Review follow-up:** the Stage A commands cover the single-file and split
+  suites before and after the extraction. The acceptance checklist points to
+  the test budget in section 28.15. Scope is documentation only. Triage:
+  3/10 (blast radius 1, verification 2), mid/medium. This follow-up ends with
+  verification of the documentation changes and the stacked approval record.
 - **Not completed:** Project Owner decision on section 28.18 (every row is
   still **PENDING**). The statement that authorizes implementation. The P1K.13
   implementation, Stage A, and Stage B. P1K.14 and later slices. Meridian.
