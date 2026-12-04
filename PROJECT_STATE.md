@@ -66,8 +66,9 @@ and Compatibility run
 [47409489334](https://github.com/vitala89/Intentloom/actions/runs/47409489334)
 succeeded, with all six jobs passing. Code and tests are unchanged since
 `3d641e4`. An independent review of the merged design is recorded in section
-28.21. Section 28.18 is still pending, and implementation of P1K.13 is not
-authorized. No P1K.13 implementation branch or pull request exists.
+28.21. The Project Owner accepted rows 1 through 10 of section 28.18 at
+2026-12-04 22:11 Europe/Berlin, in the supervising conversation. Row 11 is
+still pending, and implementation of P1K.13 is not authorized. No P1K.13 implementation branch or pull request exists.
 The collaboration paragraph (PR #652), the 2026-12-02 refinement paragraph
 (PR #653), and the PR #654 refinement paragraphs are kept. Stage A is
 `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move is
