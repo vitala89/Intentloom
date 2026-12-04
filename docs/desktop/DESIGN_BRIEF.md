@@ -2,6 +2,11 @@
 
 Status: approved by maintainer on 2026-07-27.
 
+That approval covers this design assignment, not a finished design. On
+2026-12-04 the handoff described below has not been delivered. The Desktop
+screens on `main` are first sketches, and the design system is not defined
+yet.
+
 Product stage: `v0.6.0-beta.1`.
 
 Primary platforms: macOS, Windows, and Linux.

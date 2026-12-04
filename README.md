@@ -43,6 +43,35 @@ package. See the [release state](docs/releases/RELEASE_STATE.md). Node.js
 `>=22`. See the [support policy](docs/releases/SUPPORT_POLICY_V1.md) for the
 v1 compatibility and deprecation contract.
 
+## Project stage
+
+Intentloom is a personal, experimental open-source project in active
+development. Apart from the published CLI, everything on `main` can still
+change.
+
+The repository is also an experiment in AI-assisted engineering, in two
+phases:
+
+1. **Agents without rules.** The early code was written by AI coding agents on
+   purpose without instructions, rules or architecture guidance, to see how
+   agents behave on their own. The mistakes are visible in the history: an
+   oversized application barrel with unrelated responsibilities, oversized
+   files, and import cycles.
+2. **Agents with rules (current phase).** The agents now work under written
+   rules: [`AGENTS.md`](AGENTS.md), the
+   [Design First policy](docs/governance/DESIGN_FIRST_POLICY.md) with an
+   approved design before implementation, task triage, file and function
+   budgets, atomic commits, and a Duty Watch handoff after every task. The
+   [packages stabilization program](docs/architecture/PACKAGES_STABILIZATION_PLAN.md)
+   fixes the earlier mistakes one reviewed step at a time. It also tests how
+   agents handle decomposition, design and architecture work under these
+   rules.
+
+The Desktop application is in development. Its screens are first sketches
+that check how individual parts work. The final UI and UX design and the
+design system are not defined yet. See the
+[Desktop documentation](docs/desktop/README.md).
+
 ## What works today
 
 - A canonical catalog of policies, workflows, templates, schemas and skills,
@@ -55,7 +84,7 @@ v1 compatibility and deprecation contract.
   memory and security review surfaces, Neutron foundations with reviewed
   apply, plus the local daemon, stdio MCP server, read-only TUI and the
   Desktop application at milestone `0.6.0-beta.1` (not distributed as a
-  build).
+  build; its screens are first sketches, not a final UI design).
 - Offline-first operation: no telemetry and no hidden runtime network
   requests.
 

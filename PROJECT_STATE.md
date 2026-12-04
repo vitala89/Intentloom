@@ -143,6 +143,23 @@ and future official Desktop application are intended to evolve in the same
 public repository unless a documented legal, operational, or lifecycle boundary
 later justifies separation.
 
+## Project stage
+
+Recorded 2026-12-04 from the Project Owner. Intentloom is a personal,
+experimental project in active development. Its early code was written by AI
+coding agents on purpose without instructions, rules or architecture
+guidance, to observe how agents behave on their own. The current phase tests
+the same agents under written rules, Design First, file and function budgets
+and the Duty Watch handoff. The packages stabilization program (P1 to P6,
+currently P1K) fixes the mistakes from the first phase and is part of that
+experiment.
+
+Desktop is in development. The current screens are first sketches that check
+how individual parts work. The final UI and UX design and the design system
+are not defined, and the design brief handoff has not been delivered. The
+`v0.6.0-beta.1` milestone and its readiness audit cover technical scope, not
+visual design.
+
 ## Current phase
 
 `v0.5.0-beta.1` is released through Git tag and npm `next`. The `v0.6.0-beta.1`

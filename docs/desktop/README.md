@@ -1,6 +1,14 @@
 # Intentloom Desktop
 
-Status: `v0.6.0-beta.1` milestone complete.
+Status: `v0.6.0-beta.1` milestone complete. The milestone covers technical
+scope. It is not a finished visual design.
+
+Design status (2026-12-04): Desktop is in development. The current screens
+are first sketches that check how individual parts work, such as the daemon
+connection and the review surfaces. The final UI and UX design and the design
+system are not defined yet. The [design brief](DESIGN_BRIEF.md) is the approved
+assignment for that design work. Its engineering handoff has not been
+delivered.
 
 Intentloom Desktop is the official local graphical client for the existing
 Intentloom platform. It is built over the standalone authenticated daemon and

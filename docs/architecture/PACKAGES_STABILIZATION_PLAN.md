@@ -1,5 +1,14 @@
 # Packages architecture stabilization (P1–P6)
 
+Context: the early code in `packages/` was written by AI coding agents on
+purpose without instructions, rules or architecture guidance, as an
+experiment in how agents behave on their own. This program fixes the
+resulting mistakes, such as the oversized application barrel with unrelated
+responsibilities and the import cycles. It is also the second half of that
+experiment: the same kind of work, done by agents under the current rules,
+Design First, and file and function budgets. See the project stage section
+in the [README](../../README.md#project-stage).
+
 Status: **P1A audit merged** (PR #557,
 `ded6e0a7031d31f3181e22d0495418552aa60745`). **P1B** extracts the six
 conformance summary operations into
