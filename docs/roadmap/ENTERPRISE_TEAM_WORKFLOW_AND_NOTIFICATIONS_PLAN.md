@@ -866,6 +866,13 @@ considered. No autonomous release, deployment or merge.
 
 ### Pilot and quality gates
 
+The [Meridian local traceability pilot](../designs/meridian-local-traceability/SYSTEM_DESIGN.md)
+proposes the first C1 milestone in one local repository. It defines the
+requirements-to-review evidence path, test plan and handoff for later
+C2–C4 work. Implementation requires explicit Design First approval and the
+existing stabilization and enterprise prerequisites. Cloud data and cloud
+execution are deferred. C5 and C6 carry the optional future directions.
+
 Use a small cross-functional feature: a product owner supplies acceptance
 criteria, a developer approves the design, two developers and two agents
 work on separate dependency-aware tasks, and an independent reviewer checks
