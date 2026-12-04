@@ -7,6 +7,13 @@ All notable changes are documented here. This project follows Keep a Changelog p
 Changes listed here are merged after the current release-preparation scope and
 are not included in the current npm artifact until a later release.
 
+- Corrected the P1K.13 workspace composition design after independent review:
+  one barrel-lock count, a test file budget, the exact barrel edit, a review
+  and main-verification record, and a reserved implementation record. Updated
+  `PROJECT_STATE.md` and the stabilization plan for the design merge
+  (`7911573`) and the later main commits. Documentation only. Section 28.18 is
+  still pending and P1K.13 implementation is not authorized.
+
 - Refreshed the public repository README intro, documentation site hero, and
   roadmap opening so they distinguish the published npm CLI (`1.0.2`) from
   current `main`, and mark the Inloom studio and full-lifecycle collaboration

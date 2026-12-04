@@ -1,8 +1,9 @@
 # Intentloom Project State
 
-Last verified: 2026-12-03 for merged P1K.12, the documentation-only public
-refresh, and the proposed P1K.13 design. Main is
-`3d641e4a8a6b066ade281ce53b215d4a522b5b39`. Design PR #651 merged at 2026-12-02 23:20:06 Europe/Berlin
+Last verified: 2026-12-04 for the merged P1K.13 design (PR #658) and the
+documentation-only changes after it. Main is
+`e377b29c973d078c85fbcbfd4d457a56e316cb23`. The text below records earlier
+states and is kept as history. Design PR #651 merged at 2026-12-02 23:20:06 Europe/Berlin
 as `a787faf0524414b63a4e65ad0335bb07bd65aa3d`, on top of
 `b4cfb09c5fa895be89b4bb0dd14dc76de05626f3` (PR #654),
 `43819a8aedb40f52d31745772d308cd2fbce1194` (PR #653), and
@@ -41,6 +42,32 @@ succeeded on `3d641e4`. All six Compatibility jobs passed, including
 `pnpm test`. Compatibility completed at 2026-12-03 23:13 Europe/Berlin.
 P1K.13 design is proposed in section 28 and is not implementation
 authorization.
+PR #658 merged the P1K.13 design as
+`79115732fcb099d86b8b0850e7ba2fee17029261` at 2026-12-04 00:40 Europe/Berlin.
+On that commit Documentation run
+[47229566657](https://github.com/vitala89/Intentloom/actions/runs/47229566657),
+CodeQL run
+[47229566861](https://github.com/vitala89/Intentloom/actions/runs/47229566861),
+and Compatibility run
+[47229566929](https://github.com/vitala89/Intentloom/actions/runs/47229566929)
+succeeded. All six Compatibility jobs passed, including `pnpm test`.
+Compatibility completed at 2026-12-04 00:55 Europe/Berlin. PR #659 merged as
+`26bb7862af86768830c778f6780e8837269faaf8`. Compatibility run
+[47391527373](https://github.com/vitala89/Intentloom/actions/runs/47391527373)
+on it failed: `windows-latest / Node 24` failed in `pnpm test` on a hook
+timeout in `tests/adapter-packed-process.test.ts`, `macos-latest / Node 22`
+was cancelled with runner id 0, and `macos-latest / Node 24` was skipped. It
+is recorded as a failure and is not counted as a pass. PR #660 then merged as
+`e377b29c973d078c85fbcbfd4d457a56e316cb23`. Documentation run
+[47409489345](https://github.com/vitala89/Intentloom/actions/runs/47409489345),
+CodeQL run
+[47409489498](https://github.com/vitala89/Intentloom/actions/runs/47409489498),
+and Compatibility run
+[47409489334](https://github.com/vitala89/Intentloom/actions/runs/47409489334)
+succeeded, with all six jobs passing. Code and tests are unchanged since
+`3d641e4`. An independent review of the merged design is recorded in section
+28.21. Section 28.18 is still pending, and implementation of P1K.13 is not
+authorized. No P1K.13 implementation branch or pull request exists.
 The collaboration paragraph (PR #652), the 2026-12-02 refinement paragraph
 (PR #653), and the PR #654 refinement paragraphs are kept. Stage A is
 `a677ac769776a379cd003ef5e08a2cc51c194ba8`. The production move is
@@ -1492,9 +1519,9 @@ Europe/Berlin). Compatibility on that commit finished as a workflow
 failure: five jobs
 passed, including `pnpm test`, and `macos-latest / Node 24` was cancelled
 with runner id 0 and no steps. That cancellation stays cancelled. Current
-main `3d641e4` (PR #657, documentation only, 2026-12-03 22:51 Europe/Berlin)
-passed Documentation, CodeQL, and Compatibility, including all six test
-steps. P1K.13 design is proposed and is not authorized for implementation.
+main at that time, `3d641e4` (PR #657, documentation only, 2026-12-03
+22:51 Europe/Berlin), passed Documentation, CodeQL, and Compatibility,
+including all six test steps. P1K.13 design is proposed and is not authorized for implementation.
 P1K.14 through P1K.17 have not started. P1 remains
 incomplete. Transparent authorship reconciliation is merged as PR #642 at
 `f076e043b4331faf1c2610f450e1e6bf7437885c`.
