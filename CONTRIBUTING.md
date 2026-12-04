@@ -77,7 +77,9 @@ limit, reason, scope, responsible area, and expiry or review trigger.
 5. Run `pnpm verify:staged` before committing and `pnpm verify` before pushing.
 6. Open a pull request with its scope, validation, architecture impact,
    decomposition evidence, exceptions, and changelog impact.
-7. Update `CHANGELOG.md` in the same PR when the change is user-visible.
+7. Update `CHANGELOG.md` in the same PR when the change is user-visible. Keep
+   internal refactors, design documents, and governance out of it; see
+   [Documentation boundaries](docs/governance/DOCUMENTATION_BOUNDARIES.md).
 8. Merge only after required checks and review pass.
 9. Verify the resulting `main` commit before beginning release work. Merge does
    not establish release readiness. Follow

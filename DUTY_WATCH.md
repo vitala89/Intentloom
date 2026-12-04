@@ -86,6 +86,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-05, CHANGELOG limited to user-visible changes
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/changelog-user-visible`, stacked on the
+  `PROJECT_STATE` snapshot pull request.
+- **Objective:** remove internal notes from `CHANGELOG.md` and keep it short.
+- **Completed:** `[Unreleased]` went from 444 lines and 79 items to under 100
+  lines under Added, Changed, and Fixed. Removed internal refactors with no
+  public change, design and governance notes, ADR and plan additions, and
+  test-only fixtures, as the Project Owner decided; they stay in Git history
+  and pull requests. Kept user-visible items, condensed without merge and
+  branch detail. Released versions are unchanged. New 150-line limit in
+  `DOCUMENTATION_BOUNDARIES.md`, the boundary test, and `CONTRIBUTING.md`.
+  The oldest Duty Watch entry rotated out; its original was already in
+  `2026-12.md`.
+- **Validation:** the boundary test fails on the old file and passes on the
+  new one. `pnpm verify` PASS (405 files, 3421 passed, 3 skipped).
+  `pnpm docs:build` PASS.
+- **Next first action:** Project Owner review of this pull request.
+
 ### 2026-12-04, PROJECT_STATE snapshot
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -277,19 +298,4 @@ month, newest first. They are history, not current authority.
   page.
 - **Validation:** `pnpm verify` and `pnpm docs:build` passed; details in the
   pull request.
-- **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
-
-### 2026-12-03, P1K.13 workspace composition design
-
-- **Status:** design proposed (recorded before PR #658 merged). Not
-  implementation authorization.
-- **Agent/tool:** Cursor.
-- **Branch:** `docs/p1k13-workspace-composition-design`
-- **Completed:** section 28 of the P1K design: Alternative B (two workspace
-  leaves with direct barrel re-exports), measurements, SCC check, five
-  Mermaid sources, the owner matrix, and the Stage A/B test design.
-- **Validation:** `pnpm verify` passed (404 files, 3413 passed, 3 skipped);
-  `pnpm docs:build` passed; Mermaid parse accepted all five diagrams.
-- **Next first action:** at the time, independent review and Owner decision on
-  section 28.18.
 - **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).

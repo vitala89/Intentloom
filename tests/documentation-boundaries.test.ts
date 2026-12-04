@@ -7,6 +7,7 @@ const DUTY_WATCH_STATUS_MAX_LINES = 40;
 const DUTY_WATCH_MAX_ENTRIES = 10;
 const DUTY_WATCH_ENTRY_MAX_LINES = 40;
 const PROJECT_STATE_MAX_LINES = 250;
+const CHANGELOG_UNRELEASED_MAX_LINES = 150;
 
 const ENTRY_HEADING = /^### (\d{4}-\d{2}-\d{2}),/;
 
@@ -81,5 +82,18 @@ describe("PROJECT_STATE.md boundaries", () => {
   it("stays a short snapshot", () => {
     const lines = readRoot("PROJECT_STATE.md");
     expect(lines.length).toBeLessThanOrEqual(PROJECT_STATE_MAX_LINES);
+  });
+});
+
+describe("CHANGELOG.md boundaries", () => {
+  it("keeps the Unreleased section short", () => {
+    const lines = readRoot("CHANGELOG.md");
+    const start = lines.indexOf("## [Unreleased]");
+    expect(start).toBeGreaterThanOrEqual(0);
+    const next = lines.findIndex(
+      (line, i) => i > start && line.startsWith("## ["),
+    );
+    const end = next === -1 ? lines.length : next;
+    expect(end - start).toBeLessThanOrEqual(CHANGELOG_UNRELEASED_MAX_LINES);
   });
 });
