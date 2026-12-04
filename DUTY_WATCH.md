@@ -7386,8 +7386,7 @@ entry directly below this section.
   owner decision with an open pull request.
 - **Owner decision:** at 2026-12-04 22:11 Europe/Berlin, in the supervising
   conversation, the Project Owner accepted rows 1 through 10 of section 28.18
-  with the statement "Принимаю строки 1–10 §28.18". The rows were accepted as
-  written. There is no GitHub review identifier for it.
+  in an explicit statement. The rows were accepted as written. There is no GitHub review identifier for it.
 - **Completed:** `SYSTEM_DESIGN.md` section 28 status line, section 28.1 note,
   section 28.18 intro, acceptance record and rows 1 through 10 now read
   **ACCEPTED**. Section 28.21 keeps its review wording and points to the

@@ -6098,8 +6098,8 @@ Implementation still needs the separate statement in row 11, after main
 verification of the design merge.
 
 **Acceptance record.** The Project Owner accepted rows 1 through 10 in the
-supervising conversation at 2026-12-04 22:11 Europe/Berlin, with the
-statement "Принимаю строки 1–10 §28.18". That was after design PR #658 merged
+supervising conversation at 2026-12-04 22:11 Europe/Berlin, in an explicit
+statement that accepted those rows. That was after design PR #658 merged
 (`7911573`) and after the independent review in section 28.21. The rows were
 accepted as written. Their text has not changed since the design merge. This
 repository has no GitHub review identifier for the acceptance. Row 11 was
