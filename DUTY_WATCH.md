@@ -33,9 +33,9 @@ state only. Replace it; do not append to it. Detail lives in
 - **Governance (2026-12-04):** tool attribution lines are permitted (PR #662).
   Repository content is English only, and pull requests follow the
   `write-pull-request` skill (PR #664).
-- **Documentation cleanup:** PRs #665 to #673 are open and stacked; merge them
-  in order. They add the limits in `DOCUMENTATION_BOUNDARIES.md` and two
-  boundary tests.
+- **Documentation cleanup:** #665 is merged. #674, #675, #676, and #669 to
+  #673 are open and stacked; merge them in that order. They complete the
+  limits in `DOCUMENTATION_BOUNDARIES.md` and add a second boundary test.
 - **Next first action:** the Project Owner merges the cleanup PRs and decides
   section 28.18 row 11 by naming a verified design-merge commit. Until then,
   do not start P1K.13.
@@ -111,8 +111,8 @@ month, newest first. They are history, not current authority.
   exception, a missing status line, a second status section).
   `pnpm verify` PASS (406 files, 3428 passed, 3 skipped). `pnpm docs:build`
   PASS.
-- **Next first action:** Project Owner review and merge of #665 to this pull
-  request, in order.
+- **Next first action:** Project Owner review and merge of #674, #675, #676,
+  and #669 to this pull request, in order.
 
 ### 2026-12-05, ROADMAP.md headings refreshed
 
