@@ -7375,6 +7375,75 @@ entry directly below this section.
 
 ## Watch entries
 
+### 2026-12-04, P1K.13 design review corrections
+
+- **Status:** complete for the documentation change. Pull request opened. Not
+  merged.
+- **Agent/tool:** Claude Code (Claude Sonnet 5.5), for the Project Owner.
+- **Branch:** `docs/p1k13-design-review-fixes`
+- **Commits:** `3a9d8da` (section 28 corrections) and one commit for the state
+  and handoff records.
+- **Pull request:** opened from this branch.
+- **Objective:** apply the corrections from the independent read-only review of
+  the merged P1K.13 design, at the Project Owner's request.
+- **Completed:** section 28 now says seventeen barrel-size locks everywhere,
+  sets a test file budget with a split point, states the exact
+  `LocalWorkspaceSyncState` barrel edit, and notes that the memory filesystem
+  counters do not observe the `timelineProject` host and git path. New section
+  28.21 records the review and the main verification by commit. New section
+  28.22 reserves the implementation record and post-merge reconciliation.
+  `PROJECT_STATE.md` and the stabilization plan now record the design merge
+  `7911573`, the later main commits, and their CI.
+- **Not completed:** Project Owner decision on section 28.18 (every row is
+  still **PENDING**). The statement that authorizes implementation. The P1K.13
+  implementation, Stage A, and Stage B. P1K.14 and later slices. Meridian.
+- **Files or packages changed:** `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`,
+  `PROJECT_STATE.md`, `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`,
+  `CHANGELOG.md`, and this handoff. No production source, test, package
+  export, CI workflow, or `quality-exceptions.json` file changed.
+- **Validation:** see the pull request description for the exact results of
+  `pnpm format:check`, `pnpm docs:build`, `git diff --check`, and
+  `pnpm verify`.
+- **Main verification of the design merge:** on `7911573`, Compatibility run
+  47229566929, CodeQL run 47229566861, and Documentation run 47229566657
+  succeeded, with all six Compatibility jobs passing. On `26bb786`,
+  Compatibility run 47391527373 failed: Windows Node 24 hook timeout in
+  `tests/adapter-packed-process.test.ts`, macOS Node 22 cancelled with runner
+  id 0, macOS Node 24 skipped. It is not counted as a pass. On `e377b29`, all
+  three workflows succeeded.
+- **Decisions and assumptions:** the Project Owner agreed to the review's
+  recommended fixes and to this pull request. That agreement does not accept a
+  section 28.18 row and does not authorize implementation. The review's CI gap
+  (no recorded verification of `7911573`) was closed from the GitHub Actions
+  runs above.
+- **Risks or compatibility impact:** documentation only. The Windows hook
+  timeout can recur and would need a recorded rerun before a later
+  authorization.
+- **Open issues or blockers:** Project Owner decision on section 28.18 and a
+  separate implementation statement that names a verified commit.
+- **Next first action:** Project Owner reviews this pull request and the
+  section 28.18 rows. Do not start P1K.13 implementation until the Owner names
+  the verified commit.
+- **Triage:** 3/10 (blast radius 1, ambiguity 0, risk 0, verification 2,
+  unknowns 0). Environment: Claude Code. Recommended role: mid. Reasoning
+  effort: medium. Delegation: none. Docs only.
+- **Evidence:** the diff of this branch against `main`
+  `e377b29c973d078c85fbcbfd4d457a56e316cb23`.
+
+#### Duty completion checklist
+
+- [x] Formatter passed
+- [x] Markdown and lint checks passed when configured
+- [x] Relevant tests, type checks, builds, or compatibility checks passed
+- [x] Atomic commit policy and commit-message checks passed
+- [ ] Repository hooks installed or equivalent commands run
+- [x] `git diff --check` passed
+- [x] Final diff reviewed
+- [x] `PROJECT_STATE.md` updated when applicable
+- [x] `DUTY_WATCH.md` handoff completed
+- [x] Related roadmap, ADR, changelog, migration, or reference docs updated
+- [x] Failed or unavailable checks recorded
+
 ### 2026-12-04, Meridian local traceability design
 
 - **Status:** design prepared for independent review and Project Owner approval.

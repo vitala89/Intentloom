@@ -227,9 +227,11 @@ inclusive, with the same members as section 8.1. The leaf stays outside
 both. Compatibility on `89fbcd7` did not fully pass: five jobs passed,
 including `pnpm test`, and `macos-latest / Node 24` was cancelled with
 runner id 0 and no steps. That job is not counted as a pass. PR #657
-(`3d641e4`) is documentation only, and current main passed Documentation,
-CodeQL, and all six Compatibility jobs. P1K.13 design is proposed in
-section 28 and is not implementation authorization. P1K.14 through P1K.17
+(`3d641e4`) is documentation only, and main at that time passed
+Documentation, CodeQL, and all six Compatibility jobs. The P1K.13 design
+merged as PR #658 (`7911573`), and Compatibility, CodeQL, and Documentation
+passed on it. The design is proposed in section 28, section 28.18 is still
+pending, and it is not implementation authorization. P1K.14 through P1K.17
 have not started.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
