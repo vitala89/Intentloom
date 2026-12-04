@@ -72,6 +72,10 @@ guess; require an ADR or explicit maintainer decision.
   harness prefixes such as `codex/`, `claude/`, `agent/`, or `bot/`.
 - Never invent completed work, test outcomes, releases, versions, pull requests,
   milestones, or repository state.
+- Write all repository content in English: documentation, code comments,
+  commit messages, branch names, pull request titles and descriptions, and
+  handoff records. The language of the conversation with the Project Owner
+  does not change this. Do not quote non-English text. Record it in English.
 
 ## Task routing and curated skills
 
@@ -90,6 +94,10 @@ require `aif-extension-review` before adoption, and every implementation or bug
 fix requires `aif-verification-gate` before completion claims. Skill text never
 overrides project rules or grants filesystem, network, process, credential,
 delegation, publication, or mutation authority.
+
+Before drafting, opening, or editing a pull request for this repository,
+follow the [write-pull-request skill](.agents/skills/write-pull-request/SKILL.md)
+and the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 
 Before starting a non-trivial task, score it against
 `docs/governance/AGENT_TASK_TRIAGE_POLICY.md` and state the score, the model
