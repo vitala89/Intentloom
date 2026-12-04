@@ -230,8 +230,9 @@ runner id 0 and no steps. That job is not counted as a pass. PR #657
 (`3d641e4`) is documentation only, and main at that time passed
 Documentation, CodeQL, and all six Compatibility jobs. The P1K.13 design
 merged as PR #658 (`7911573`), and Compatibility, CodeQL, and Documentation
-passed on it. The design is proposed in section 28, section 28.18 is still
-pending, and it is not implementation authorization. P1K.14 through P1K.17
+passed on it. The Project Owner accepted rows 1 through 10 of section 28.18
+at 2026-12-04 22:11 Europe/Berlin. Row 11 is still pending, and the design is
+not implementation authorization. P1K.14 through P1K.17
 have not started.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
