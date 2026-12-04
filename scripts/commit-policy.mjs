@@ -20,11 +20,5 @@ export function validateCommitMessage(message, label = "commit") {
       `${label}: use <type>(<scope>): <summary> with a supported Conventional Commit type`,
     );
   }
-  if (
-    /generated\s*(with|by)\s+/i.test(message) ||
-    /made\s+with\s+/i.test(message)
-  ) {
-    errors.push(`${label}: generated-with attribution is not allowed`);
-  }
   return errors;
 }
