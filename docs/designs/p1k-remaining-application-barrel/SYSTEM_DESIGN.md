@@ -4998,10 +4998,11 @@ documentation only. Current-main verification of that commit is section
 
 ## 28. P1K.13 workspace composition bindings — Design First gate
 
-Status: **PROPOSED**. This section is the Design First gate for slice P1K.13
-only. It does not authorize implementation. Merging this design, a previous
-roadmap approval, and the task prompt that requested this section are not
-owner acceptance of section 28.18. The parent roadmap in sections 9 and 10
+Status: rows 1 through 10 of section 28.18 are **ACCEPTED**. Row 11 is
+**PENDING**. This section is the Design First gate for slice P1K.13 only. It
+does not authorize implementation. The acceptance record is in section 28.18.
+Merging this design, a previous roadmap approval, and the task prompt that
+requested this section were not owner acceptance of section 28.18. The parent roadmap in sections 9 and 10
 remains the sequencing sketch. Section 28 is the verified contract.
 
 Feasibility verdict: **feasible**. Alternative B is the recommended
@@ -5037,8 +5038,10 @@ graph, consumers, and measurements were read from this checkout. The sum
 stays 5. Ambiguity stays 1: alternatives A, B, and C were compared, and the
 import graph leaves one safe default. This is still an architectural choice,
 so the grilling workflow applies. Questions that the repository can answer
-are answered below. Decisions that belong to the Project Owner stay
-**PENDING** in section 28.18. Silence is not acceptance.
+are answered below. Decisions that belong to the Project Owner were
+**PENDING** in section 28.18 when this design was written. Section 28.18
+records which rows the Project Owner has since accepted. Silence is not
+acceptance.
 
 ### 28.2 Problem and scope
 
@@ -6083,25 +6086,33 @@ Non-goals:
 
 ### 28.18 Owner approval matrix
 
-Every row is **PENDING**. Green CI on this design does not accept a row.
-The Project Owner accepts or rejects each row explicitly. Acceptance of
-this matrix is not implementation authorization. Implementation still needs
-the separate statement in row 11, after main verification of the design
-merge.
+Rows 1 through 10 are **ACCEPTED**. Row 11 is **PENDING**. Green CI on this
+design did not accept a row. The Project Owner accepts or rejects each row
+explicitly. Acceptance of this matrix is not implementation authorization.
+Implementation still needs the separate statement in row 11, after main
+verification of the design merge.
 
-| #   | Proposed decision                                                                                                                                                                                                      | Rationale                                                                                                        | Evidence                                                      | Status  |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------- |
-| 1   | Extract only `InteractiveWorkspaceState`, `getInteractiveWorkspaceState`, and `syncLocalWorkspaceState`                                                                                                                | Those are the remaining composition bindings. The assemblers and `LocalWorkspaceSyncState` already have an owner | Section 28.2 and the current barrel lines 536–577 and 633–643 | PENDING |
-| 2   | Own the interactive type and function in `workspace/interactive-workspace-composition.ts`, and own `syncLocalWorkspaceState` in `workspace/local-workspace-sync.ts`. Leave `LocalWorkspaceSyncState` on the read model | The port sets differ. The P1H.7 reason for keeping the snapshot type on the barrel is obsolete                   | Section 28.6 and the owner modules measured in section 28.7   | PENDING |
-| 3   | Adopt Alternative B and reject A and C                                                                                                                                                                                 | Direct owner imports do not reach the barrel, so another injection seam is not required                          | Section 28.11 and the closure table in section 28.7           | PENDING |
-| 4   | Preserve the public names, options, defaults, return types, active-view literals, nullability, and readonly contracts through direct barrel re-exports                                                                 | Callers import `@intentloom/application`. The re-export is the leaf function                                     | Section 28.4 and section 28.8                                 | PENDING |
-| 5   | Preserve both port objects, key order, and canonical function identity                                                                                                                                                 | A wrapper would change which function the assembler calls while tests of the assembler still pass                | Section 28.7 and the P1J four-port assertion                  | PENDING |
-| 6   | Forbid a leaf import of the application barrel. Keep section 8.1 membership unchanged. Keep both new files outside every component                                                                                     | Measured closures do not include `index.ts`. A barrel import would enlarge the 27-file component                 | Section 28.7 and section 28.13                                | PENDING |
-| 7   | Commit Stage A characterization before the production move, covering the contracts in section 28.15                                                                                                                    | The move is behavior-preserving only if the public binding is locked first                                       | Section 28.15. This design adds no test                       | PENDING |
-| 8   | Stage B checks ownership, direct re-exports, function identity, unchanged package exports, exact SCC members, the relocated four-port assertion, observed barrel size, and unchanged Neutron topology                  | Path updates must not weaken the contracts                                                                       | Section 28.16                                                 | PENDING |
-| 9   | Preserve current error propagation, filesystem defaults, read-model audit reads, and the absence of `runContinuousSecurityAudit` on these paths                                                                        | The bindings do not catch and do not call `FileSystem` methods. The assembler behavior stays                     | Section 28.9 and section 28.10                                | PENDING |
-| 10  | Limit the future implementation to section 28.17. Roll back by reverting those commits. Do not start later slices                                                                                                      | The public API does not change, so rollback has no migration                                                     | Section 28.17                                                 | PENDING |
-| 11  | Do not authorize implementation by this design, by its merge, or by main verification alone. Implementation starts only after a later Project Owner statement that names the verified design-merge commit              | P1K.11 and P1K.12 required a separate authorization after design acceptance and main verification                | Section 28.14 and section 28.17                               | PENDING |
+**Acceptance record.** The Project Owner accepted rows 1 through 10 in the
+supervising conversation at 2026-12-04 22:11 Europe/Berlin, with the
+statement "Принимаю строки 1–10 §28.18". That was after design PR #658 merged
+(`7911573`) and after the independent review in section 28.21. The rows were
+accepted as written. Their text has not changed since the design merge. This
+repository has no GitHub review identifier for the acceptance. Row 11 was
+not accepted and no statement authorizing implementation exists.
+
+| #   | Proposed decision                                                                                                                                                                                                      | Rationale                                                                                                        | Evidence                                                      | Status   |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | -------- |
+| 1   | Extract only `InteractiveWorkspaceState`, `getInteractiveWorkspaceState`, and `syncLocalWorkspaceState`                                                                                                                | Those are the remaining composition bindings. The assemblers and `LocalWorkspaceSyncState` already have an owner | Section 28.2 and the current barrel lines 536–577 and 633–643 | ACCEPTED |
+| 2   | Own the interactive type and function in `workspace/interactive-workspace-composition.ts`, and own `syncLocalWorkspaceState` in `workspace/local-workspace-sync.ts`. Leave `LocalWorkspaceSyncState` on the read model | The port sets differ. The P1H.7 reason for keeping the snapshot type on the barrel is obsolete                   | Section 28.6 and the owner modules measured in section 28.7   | ACCEPTED |
+| 3   | Adopt Alternative B and reject A and C                                                                                                                                                                                 | Direct owner imports do not reach the barrel, so another injection seam is not required                          | Section 28.11 and the closure table in section 28.7           | ACCEPTED |
+| 4   | Preserve the public names, options, defaults, return types, active-view literals, nullability, and readonly contracts through direct barrel re-exports                                                                 | Callers import `@intentloom/application`. The re-export is the leaf function                                     | Section 28.4 and section 28.8                                 | ACCEPTED |
+| 5   | Preserve both port objects, key order, and canonical function identity                                                                                                                                                 | A wrapper would change which function the assembler calls while tests of the assembler still pass                | Section 28.7 and the P1J four-port assertion                  | ACCEPTED |
+| 6   | Forbid a leaf import of the application barrel. Keep section 8.1 membership unchanged. Keep both new files outside every component                                                                                     | Measured closures do not include `index.ts`. A barrel import would enlarge the 27-file component                 | Section 28.7 and section 28.13                                | ACCEPTED |
+| 7   | Commit Stage A characterization before the production move, covering the contracts in section 28.15                                                                                                                    | The move is behavior-preserving only if the public binding is locked first                                       | Section 28.15. This design adds no test                       | ACCEPTED |
+| 8   | Stage B checks ownership, direct re-exports, function identity, unchanged package exports, exact SCC members, the relocated four-port assertion, observed barrel size, and unchanged Neutron topology                  | Path updates must not weaken the contracts                                                                       | Section 28.16                                                 | ACCEPTED |
+| 9   | Preserve current error propagation, filesystem defaults, read-model audit reads, and the absence of `runContinuousSecurityAudit` on these paths                                                                        | The bindings do not catch and do not call `FileSystem` methods. The assembler behavior stays                     | Section 28.9 and section 28.10                                | ACCEPTED |
+| 10  | Limit the future implementation to section 28.17. Roll back by reverting those commits. Do not start later slices                                                                                                      | The public API does not change, so rollback has no migration                                                     | Section 28.17                                                 | ACCEPTED |
+| 11  | Do not authorize implementation by this design, by its merge, or by main verification alone. Implementation starts only after a later Project Owner statement that names the verified design-merge commit              | P1K.11 and P1K.12 required a separate authorization after design acceptance and main verification                | Section 28.14 and section 28.17                               | PENDING  |
 
 ### 28.19 Questions resolved from the repository
 
@@ -6175,8 +6186,9 @@ production source, executable test, package export, CI workflow, or
 
 ### 28.21 Independent review and post-merge record
 
-Section 28 stays **PROPOSED**. Every row of section 28.18 stays **PENDING**.
-This subsection records an independent read-only review of the merged design
+At the time of this review, section 28 was **PROPOSED** and every row of
+section 28.18 was **PENDING**. Section 28.18 records the later acceptance of
+rows 1 through 10. This subsection records an independent read-only review of the merged design
 and the main verification that section 28.14 step 3 refers to. It does not
 accept a row and it does not authorize implementation.
 
@@ -6245,8 +6257,7 @@ The review raised these points. This documentation pull request resolves them:
   design merge or the `26bb786` failure. It is reconciled in this pull
   request.
 
-Row 11 stays **PENDING**. Main verification of the design merge commit
-`7911573` is recorded above. The statement that authorizes implementation is
+Row 11 stays **PENDING**, including after the acceptance of rows 1 through 10. Main verification of the design merge commit `7911573` is recorded above. The statement that authorizes implementation is
 still the Project Owner's, and it must name a verified commit.
 
 ### 28.22 Implementation record and post-merge reconciliation
