@@ -223,18 +223,19 @@ requires a reviewable repository state and truthful handoff.
 
 ## 10. Relieve the watch
 
-The final Duty Watch entry must contain:
+The final Duty Watch entry follows the
+[entry template](../templates/DUTY_WATCH_ENTRY.md) and the limits in
+[Documentation boundaries](DOCUMENTATION_BOUNDARIES.md). It contains:
 
 - status: complete, partial, blocked, or rolled back;
-- branch, commits, and pull request;
+- branch and pull request;
 - what was completed;
-- what was intentionally not completed;
-- validations and their results;
-- code-budget exceptions and decomposition follow-ups;
-- decisions and assumptions;
-- blockers and warnings;
-- one concrete next first action;
-- evidence links or identifiers.
+- validations and their results, or a link to them;
+- what was not completed, and risks or code-budget exceptions;
+- one concrete next first action.
+
+Update the "Current watch status" section when the present state changed, and
+rotate the oldest entry to the archive when the file would hold more than ten.
 
 A new agent must be able to continue without reconstructing the previous session
 from chat history.
