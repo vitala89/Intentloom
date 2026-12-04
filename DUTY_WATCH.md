@@ -24,8 +24,9 @@ state only. Replace it; do not append to it. Detail lives in
 - **Desktop:** in development. Screens are first sketches. Final design system
   and design brief handoff not delivered.
 - **Neutron and Undo:** N5, N6 slices 1 to 5, mutation slices 1 to 5.1, Desktop
-  mutation D1 to D3 and DL, Undo U1 to U3, and R1 to R4C are merged. Undo U4
-  and Desktop Undo U5 not started. R4A topology is frozen.
+  mutation D1 to D5 and DL, verification recovery V1, Undo U1 to U3, and R1 to
+  R4D are merged. Undo U4 and Desktop Undo U5 not started. R4A topology is
+  frozen.
 - **Releases:** npm `latest` is `1.0.2`, `next` is `1.0.0`. The next published
   version is undecided. See `docs/releases/RELEASE_STATE.md`.
 - **Governance (2026-12-04):** tool attribution lines are permitted (PR #662).
