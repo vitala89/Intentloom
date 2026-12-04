@@ -9,7 +9,7 @@ in a condition that the next watch can safely understand and continue.
 
 ## Current watch status
 
-Updated 2026-12-04. Main: `5dc2bd6` (PR #664). This section holds the present
+Updated 2026-12-05. Main: `5dc2bd6` (PR #664). This section holds the present
 state only. Replace it; do not append to it. Detail lives in
 [`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
 
@@ -33,8 +33,12 @@ state only. Replace it; do not append to it. Detail lives in
 - **Governance (2026-12-04):** tool attribution lines are permitted (PR #662).
   Repository content is English only, and pull requests follow the
   `write-pull-request` skill (PR #664).
-- **Next first action:** the Project Owner decides section 28.18 row 11 by
-  naming a verified design-merge commit. Until then, do not start P1K.13.
+- **Documentation cleanup:** PRs #665 to #673 are open and stacked; merge them
+  in order. They add the limits in `DOCUMENTATION_BOUNDARIES.md` and two
+  boundary tests.
+- **Next first action:** the Project Owner merges the cleanup PRs and decides
+  section 28.18 row 11 by naming a verified design-merge commit. Until then,
+  do not start P1K.13.
 
 Older status text is kept unchanged in
 [`docs/journal/duty-watch/status-history-2026-12-04.md`](docs/journal/duty-watch/status-history-2026-12-04.md).
@@ -86,6 +90,29 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, documentation boundaries for the docs tree
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/extend-documentation-boundaries`, stacked on the
+  `ROADMAP.md` pull request.
+- **Objective:** audit recommendation 5: make the cleanup permanent for the
+  whole `docs/` tree, not only the root records.
+- **Completed:** `DOCUMENTATION_BOUNDARIES.md` now also covers design
+  documents (one folder per task, at most 1,500 lines, two non-growing dated
+  exceptions), roadmap status lines and archiving, `ROADMAP.md` (650 lines),
+  the stabilization plan (one status section of 40 lines, 1,500 lines total),
+  and `docs/README.md` (200 lines). New
+  `tests/documentation-structure-boundaries.test.ts` enforces them.
+  `AGENTS.md`, `DESIGN_FIRST_POLICY.md`, and the workflow checklist carry the
+  rule to start new work in a new file and rewrite status sections.
+- **Validation:** the new test fails on deliberately broken copies (a grown
+  exception, a missing status line, a second status section).
+  `pnpm verify` PASS (406 files, 3428 passed, 3 skipped). `pnpm docs:build`
+  PASS.
+- **Next first action:** Project Owner review and merge of #665 to this pull
+  request, in order.
 
 ### 2026-12-05, ROADMAP.md headings refreshed
 
@@ -275,16 +302,3 @@ month, newest first. They are history, not current authority.
   branch base `e377b29` plus this change: 404 test files, 3414 passed, 3
   skipped; typecheck, lint, format check, and build succeeded.
 - **Next:** independent review and merge by the Project Owner.
-
-### 2026-12-04, concise English pull request descriptions
-
-- **Status:** documentation follow-up for PR #664.
-- **Triage:** 4/10 (blast radius 2, verification 2), mid/medium.
-- **Completed:** added the repository-local `write-pull-request` skill and
-  routed PR work to it through `AGENTS.md` and the closing checklist. The PR
-  template prompts for the purpose, changes and observed validation. It leaves
-  plan, design, approval and handoff detail in linked source records.
-- **Validation:** see PR #664 for staged checks, documentation build and
-  full verification evidence on the follow-up revision.
-- **Next first action:** independently review the English rule, skill and
-  template on PR #664.

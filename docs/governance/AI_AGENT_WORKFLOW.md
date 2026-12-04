@@ -156,6 +156,8 @@ Before creating the final commit or opening a pull request, confirm:
       no fabricated attribution;
 - [ ] `PROJECT_STATE.md` was updated when durable state changed;
 - [ ] `DUTY_WATCH.md` contains an accurate handoff;
+- [ ] status sections were rewritten, not extended, and documentation stays
+      within [Documentation boundaries](DOCUMENTATION_BOUNDARIES.md);
 - [ ] roadmap, ADR, changelog, migration, and reference documents were updated
       when applicable;
 - [ ] failed or unavailable validation is explicitly recorded;
