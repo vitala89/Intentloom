@@ -87,6 +87,23 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-05, stabilization plan status table
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/stabilization-plan-status`, stacked on the
+  per-slice design pull request.
+- **Objective:** audit recommendation 2: replace the 302-line status opening
+  and the 2,137-line slice records in the packages stabilization plan.
+- **Completed:** the plan now opens with one status table (a row per slice
+  group, with state, pull requests, and design link). The old opening and the
+  P1B to P1K.1 records of section 11 moved unchanged to
+  `docs/archive/packages-stabilization/`. Section 11 keeps its rules and the
+  "not a single PR" guidance. The plan went from 3,796 to about 1,430 lines.
+- **Validation:** a line comparison finds no lost lines. `pnpm verify` PASS
+  (405 files, 3421 passed, 3 skipped). `pnpm docs:build` PASS.
+- **Next first action:** Project Owner review of this pull request.
+
 ### 2026-12-05, one design file per P1K slice
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -280,19 +297,3 @@ month, newest first. They are history, not current authority.
   P1K.14 through P1K.17, have not started.
 - **Next:** review and merge #661 and this pull request. Then the Project Owner
   decides row 11.
-
-### 2026-12-04, P1K.13 design review corrections
-
-- **Status:** complete for the documentation change (recorded before PR #661
-  merged).
-- **Agent/tool:** Claude Code, for the Project Owner.
-- **Branch / PR:** `docs/p1k13-design-review-fixes`, PR #661.
-- **Completed:** section 28 corrections from the independent review: seventeen
-  barrel-size locks, a test file budget, the exact `LocalWorkspaceSyncState`
-  edit, and new sections 28.21 (review and main CI) and 28.22 (reserved
-  implementation record). `PROJECT_STATE.md` and the stabilization plan
-  record the design merge `7911573`.
-- **Validation:** `pnpm verify` and `pnpm docs:build` passed; details in PR
-  #661.
-- **Next first action:** at the time, Owner decision on section 28.18.
-- **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
