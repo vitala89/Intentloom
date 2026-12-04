@@ -1,34 +1,37 @@
 # Roadmap
 
+Each section heading below names its state: completed, implemented, active,
+planned, or later. Current state is in [`PROJECT_STATE.md`](PROJECT_STATE.md).
+When a milestone finishes, change its heading and status line in the same pull
+request; see [Documentation boundaries](docs/governance/DOCUMENTATION_BOUNDARIES.md).
+
 ## Near-term release path
 
 The milestones below are compatibility and evidence gates, not promised dates.
 The published stable npm release is `intentloom@1.0.2`. Current `main` is ahead
 of that artifact. See the [release state](docs/releases/RELEASE_STATE.md).
 
-| Milestone                      | Focus                                                                     | Exit gate                                                                                                                             | Gate status                                                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `0.1.0-alpha.4`                | Documentation consistency and release hygiene                             | Architecture, release, versioning, and public-status documents agree with the repository and verified release evidence                | Historical gate; included in `0.1.0-beta.1`                                                                            |
-| `0.1.0-alpha.5`                | Fixture depth and adapter compatibility                                   | Expanded snapshot and packed-CLI coverage across supported adapters and representative project fixtures                               | Historical gate; included in `0.1.0-beta.1`                                                                            |
-| `0.1.0-beta.1`                 | Compatibility-freeze candidate                                            | Explicit API/schema/output compatibility statement, migration policy, and successful dogfooding evidence                              | Released 2026-07-23 as Git tag `v0.1.0-beta.1` and npm `intentloom@0.1.0-beta.1` under `next`                          |
-| `0.2.0-beta.1`                 | Connected project, evidence, MCP & conformance                            | Read-only inspection, local Git timeline, provider imports, release analysis, stdio MCP server, and release conformance               | Released 2026-07-24 as npm `intentloom@0.2.0-beta.1` under `next`                                                      |
-| `0.3.0-beta.1`                 | Engineering conformance and extension governance                          | Engineering Conformance Engine and managed-extension schemas/governance                                                               | Released 2026-07-24 as npm `intentloom@0.3.0-beta.1` under `next`                                                      |
-| `0.4.0-beta.1`                 | Controlled learning, memory/security, workspace, and Neutron foundations  | Candidates L1–L8, M1–M4, S1–S5, workspace modes, and local Neutron foundations                                                        | Released 2026-07-25 as Git tag `v0.4.0-beta.1` and npm `intentloom@0.4.0-beta.1` under `next`                          |
-| `v0.5.0-beta.1`                | Engineering Process Intelligence increment                                | Workflow variants, durations, conformance trends, repetition, and transition intervals                                                | Released 2026-07-27 as Git tag `v0.5.0-beta.1` and npm `intentloom@0.5.0-beta.1` under `next`                          |
-| `v0.6.0-beta.1`                | Desktop vertical slice and TUI parity                                     | Packaged Tauri 2 read-only project flow over daemon contracts, followed by TUI parity and cross-platform evidence                     | Implementation and readiness audit complete; release/tag authorization remains explicit                                |
-| `1.0.0`                        | Stable compatibility contract                                             | Stable release criteria, documented support policy, verified upgrade path, and maintained compatibility commitments                   | Released 2026-07-30 as Git tag `v1.0.0`; patch release `v1.0.2` published 2026-08-02                                   |
-| `post-v1.0 read-only evidence` | Live provider, external MCP, and extension capability boundaries          | Provider isolation, explicit credentials/allowlists, untrusted evidence, and capability validation are implemented; hardening remains | Implementation slice merged in PR #160 (`3713b15`); hardening gate active                                              |
-| `post-v1.0 curated skills`     | Project-aware routing, discovery, verification, and external-skill review | First-party skills are provider-neutral and generated safely; structured routing and managed import require later evidence gates      | Initial catalog slice implemented; adapter dogfooding and managed import remain planned                                |
-| `post-v1.0 agentic harness`    | Reproducible agent evaluation, isolated execution, scoring, and replay    | Versioned scenarios, deterministic gates, executor conformance, durable traces, and adversarial corpus pass before mutation expansion | H1-H9 evidence, benchmark design, and PR #235 compatibility reconciliation merged; runner hardening and parity planned |
+| Milestone                      | Focus                                                                     | Exit gate                                                                                                                             | Gate status                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `0.1.0-alpha.4`                | Documentation consistency and release hygiene                             | Architecture, release, versioning, and public-status documents agree with the repository and verified release evidence                | Historical gate; included in `0.1.0-beta.1`                                                   |
+| `0.1.0-alpha.5`                | Fixture depth and adapter compatibility                                   | Expanded snapshot and packed-CLI coverage across supported adapters and representative project fixtures                               | Historical gate; included in `0.1.0-beta.1`                                                   |
+| `0.1.0-beta.1`                 | Compatibility-freeze candidate                                            | Explicit API/schema/output compatibility statement, migration policy, and successful dogfooding evidence                              | Released 2026-07-23 as Git tag `v0.1.0-beta.1` and npm `intentloom@0.1.0-beta.1` under `next` |
+| `0.2.0-beta.1`                 | Connected project, evidence, MCP & conformance                            | Read-only inspection, local Git timeline, provider imports, release analysis, stdio MCP server, and release conformance               | Released 2026-07-24 as npm `intentloom@0.2.0-beta.1` under `next`                             |
+| `0.3.0-beta.1`                 | Engineering conformance and extension governance                          | Engineering Conformance Engine and managed-extension schemas/governance                                                               | Released 2026-07-24 as npm `intentloom@0.3.0-beta.1` under `next`                             |
+| `0.4.0-beta.1`                 | Controlled learning, memory/security, workspace, and Neutron foundations  | Candidates L1–L8, M1–M4, S1–S5, workspace modes, and local Neutron foundations                                                        | Released 2026-07-25 as Git tag `v0.4.0-beta.1` and npm `intentloom@0.4.0-beta.1` under `next` |
+| `v0.5.0-beta.1`                | Engineering Process Intelligence increment                                | Workflow variants, durations, conformance trends, repetition, and transition intervals                                                | Released 2026-07-27 as Git tag `v0.5.0-beta.1` and npm `intentloom@0.5.0-beta.1` under `next` |
+| `v0.6.0-beta.1`                | Desktop vertical slice and TUI parity                                     | Packaged Tauri 2 read-only project flow over daemon contracts, followed by TUI parity and cross-platform evidence                     | Implementation and readiness audit complete; release/tag authorization remains explicit       |
+| `1.0.0`                        | Stable compatibility contract                                             | Stable release criteria, documented support policy, verified upgrade path, and maintained compatibility commitments                   | Released 2026-07-30 as Git tag `v1.0.0`; patch release `v1.0.2` published 2026-08-02          |
+| `post-v1.0 read-only evidence` | Live provider, external MCP, and extension capability boundaries          | Provider isolation, explicit credentials/allowlists, untrusted evidence, and capability validation are implemented; hardening remains | Merged in PR #160 (`3713b15`); hardening gate closed                                          |
+| `post-v1.0 curated skills`     | Project-aware routing, discovery, verification, and external-skill review | First-party skills are provider-neutral and generated safely; structured routing and managed import require later evidence gates      | Initial catalog slice implemented; adapter dogfooding and managed import remain planned       |
+| `post-v1.0 agentic harness`    | Reproducible agent evaluation, isolated execution, scoring, and replay    | Versioned scenarios, deterministic gates, executor conformance, durable traces, and adversarial corpus pass before mutation expansion | H1 to H9 merged; H9 hardening audit closed; real integrations conditional                     |
 
-Architecture stabilization for the current repository is Desktop R1–R3 and
-Backend R4A (application), R4B (protocol), R4C (validator and daemon), and
-R4D (repository and documentation hygiene). R1–R4C and the daemon startup
-signal fix (PR #555) are merged. R4D is the documentation increment in
-progress and does not add a product phase. The next authorized product
-increment is Undo U4, independent post-Undo verification, already named in
-[the Neutron runtime roadmap](docs/roadmap/NEUTRON_RUNTIME_ROADMAP.md).
-U4 is not started here. Desktop Undo U5 is not started.
+Architecture stabilization R1 to R4D is complete (Desktop R1 to R3, Backend
+R4A to R4D, PR #556). The active program is
+[packages stabilization](docs/architecture/PACKAGES_STABILIZATION_PLAN.md).
+Undo U4, independent post-Undo verification, is named in
+[the Neutron runtime roadmap](docs/roadmap/NEUTRON_RUNTIME_ROADMAP.md) and has
+not started. Desktop Undo U5 has not started.
 
 Before the first beta, Intentloom needed at least three real dogfooding scenarios: a
 minimal project, a TypeScript project, and a sanitized existing-project example
@@ -333,7 +336,11 @@ Current status: allowlist, bounded records, schema-shaped normalization, and
 still requires adversarial fixtures proving project isolation, redaction, and
 that external results cannot grant authority or cause mutation.
 
-## Active next milestone — Read-only evidence hardening gate
+## Completed milestone — Read-only evidence hardening gate
+
+Status: complete. The hardening audit is closed and verified on `main`; see
+[`READ_ONLY_EVIDENCE_HARDENING_AUDIT.md`](docs/releases/READ_ONLY_EVIDENCE_HARDENING_AUDIT.md).
+The text below records the gate as it was defined.
 
 Complete the provider and external-MCP implementation slices before activating
 any mutating MCP or agent capability. The gate is intentionally read-only and
@@ -356,7 +363,12 @@ ordering, and rate-limit body isolation. The active follow-up closes the CLI
 `evidence fetch` parser gap and adds endpoint-wide pagination/rate-limit plus
 CLI/provider JSON-equivalence contracts; the broader exit gate remains open.
 
-## Planned milestone — Agentic evaluation and execution harness
+## Implemented milestone — Agentic evaluation and execution harness
+
+Status: implemented. H0 to H9 are merged and the H9 hardening audit is closed;
+see [`H9_HARNESS_HARDENING_AUDIT.md`](docs/releases/H9_HARNESS_HARDENING_AUDIT.md).
+Real network, local-model, and CLI-agent integrations remain conditional. The
+text below records the milestone as it was planned.
 
 After the read-only evidence hardening gate, Intentloom will turn curated-skill
 dogfooding and security invariants into versioned scenarios executed through a
@@ -394,6 +406,11 @@ mutation, install a third-party runtime, or change the active next increment.
 
 ## Later candidate — Safe MCP and agent mutation
 
+Status: partly implemented. Host-only approved-transaction Apply exists for
+Neutron mutation proposals and the Desktop Approve & Apply flow, behind the
+boundary below. Mutating MCP tools and agent-initiated writes remain later
+candidates.
+
 Mutating MCP tools and agent operations may be considered only after read-only operations, conformance, and the reviewed plan protocol are stable.
 
 Required boundary:
@@ -410,7 +427,11 @@ External evidence, prompts, recommendations, model output, or endpoint reachabil
 
 Exit criteria: a prepared plan is rejected for changed root, ownership, state, digest, expiry, permission, or capability scope; approved applies use the existing transactional rollback guarantee; no other signal is accepted as approval.
 
-## In progress — Managed external extensions
+## Completed milestone — Managed external extensions
+
+Status: complete. Phases E1 to E8 are implemented; see the
+[Managed Extension Lifecycle Plan](docs/roadmap/MANAGED_EXTENSION_LIFECYCLE_PLAN.md).
+The text below records the milestone as it was planned.
 
 Intentloom should support optional Agent Skills, MCP servers, knowledge providers,
 adapters, and other tool integrations through a shared vendor-neutral lifecycle.
