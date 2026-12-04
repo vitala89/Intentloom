@@ -86,6 +86,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-05, documentation size audit
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/documentation-size-audit`, stacked on the CHANGELOG
+  pull request.
+- **Objective:** review `docs/` for the same growth problem, report only, as
+  the Project Owner decided.
+- **Completed:** `docs/audits/DOCUMENTATION_SIZE_AUDIT.md` with five findings
+  and five recommended follow-up pull requests: one design file per P1K
+  slice, a short status in the stabilization plan, status headers and an
+  archive for finished roadmap briefs, refreshed `ROADMAP.md` headings, and
+  extended boundaries with tests. Nothing in `docs/` was moved or rewritten.
+  The oldest Duty Watch entry rotated out; its original was already in
+  `2026-12.md`.
+- **Validation:** figures were recounted from the tree. `pnpm verify` PASS
+  (405 files, 3421 passed, 3 skipped). `pnpm docs:build` PASS.
+- **Next first action:** the Project Owner chooses which recommendations to
+  approve.
+
 ### 2026-12-05, CHANGELOG limited to user-visible changes
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -284,18 +304,3 @@ month, newest first. They are history, not current authority.
   before starting its implementation.
 - **Evidence:** baseline `26bb7862` and the
   [Meridian System Design](docs/designs/meridian-local-traceability/SYSTEM_DESIGN.md).
-
-### 2026-12-04, project stage and Desktop design status documentation
-
-- **Status:** complete (recorded before the pull request merged).
-- **Agent/tool:** Claude Code, for the Project Owner.
-- **Branch:** `docs/project-stage-and-desktop-design-status`
-- **Completed:** documented that Intentloom is a personal experimental project,
-  that early code was written by agents without rules on purpose, that the
-  current phase tests agents under written rules, and that Desktop screens are
-  first sketches without a final design system. Touched `README.md`,
-  `PROJECT_STATE.md`, the stabilization plan, Desktop docs, and the docs home
-  page.
-- **Validation:** `pnpm verify` and `pnpm docs:build` passed; details in the
-  pull request.
-- **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
