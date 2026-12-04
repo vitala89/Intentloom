@@ -86,6 +86,25 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-04, PROJECT_STATE snapshot
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/project-state-snapshot`, stacked on the Duty Watch
+  rotation pull request.
+- **Objective:** turn `PROJECT_STATE.md` (1,551 lines of history) back into a
+  snapshot of the present state.
+- **Completed:** the old file moved unchanged to
+  `docs/journal/project-state/2026-12-04.md`. The new file (under 170 lines)
+  covers identity, repository model, stage, releases, what is implemented,
+  active focus, invariants, and open blockers. New limit: at most 250 lines,
+  in `DOCUMENTATION_BOUNDARIES.md` and the boundary test. The oldest Duty
+  Watch entry rotated out; its full original was already in `2026-12.md`.
+- **Validation:** facts in the snapshot were checked against the old file and
+  the harness plan. `pnpm verify` PASS (405 files, 3420 passed, 3 skipped).
+  `pnpm docs:build` PASS.
+- **Next first action:** Project Owner review of this pull request.
+
 ### 2026-12-04, Duty Watch rotation and size boundaries
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -273,16 +292,4 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build` passed; Mermaid parse accepted all five diagrams.
 - **Next first action:** at the time, independent review and Owner decision on
   section 28.18.
-- **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
-
-### 2026-12-03, public description refresh
-
-- **Status:** complete for the documentation change (recorded before the pull
-  request merged).
-- **Agent/tool:** Cursor.
-- **Branch:** `docs/description-refresh-2026-12-03`
-- **Completed:** new README intro, docs home tagline, and ROADMAP opening that
-  separate the published npm CLI (`1.0.2`) from current `main`. Removed the
-  stale "Status: stable" line and the old test count.
-- **Validation:** documentation only; `pnpm verify` was not run.
 - **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).

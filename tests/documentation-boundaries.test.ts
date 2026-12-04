@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 const DUTY_WATCH_STATUS_MAX_LINES = 40;
 const DUTY_WATCH_MAX_ENTRIES = 10;
 const DUTY_WATCH_ENTRY_MAX_LINES = 40;
+const PROJECT_STATE_MAX_LINES = 250;
 
 const ENTRY_HEADING = /^### (\d{4}-\d{2}-\d{2}),/;
 
@@ -73,5 +74,12 @@ describe("DUTY_WATCH.md boundaries", () => {
   it("orders entries newest first", () => {
     const dates = starts.map((i) => ENTRY_HEADING.exec(lines[i])?.[1] ?? "");
     expect(dates).toEqual([...dates].sort().reverse());
+  });
+});
+
+describe("PROJECT_STATE.md boundaries", () => {
+  it("stays a short snapshot", () => {
+    const lines = readRoot("PROJECT_STATE.md");
+    expect(lines.length).toBeLessThanOrEqual(PROJECT_STATE_MAX_LINES);
   });
 });
