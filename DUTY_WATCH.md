@@ -9,7 +9,7 @@ in a condition that the next watch can safely understand and continue.
 
 ## Current watch status
 
-Updated 2026-12-05. Main: `4d06d9f` (PR #677). This section holds the present
+Updated 2026-12-05. Main: `3b6947b` (PR #678). This section holds the present
 state only. Replace it; do not append to it. Detail lives in
 [`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
 
@@ -32,8 +32,9 @@ state only. Replace it; do not append to it. Detail lives in
 - **Governance:** tool attribution lines are permitted (PR #662).
   Repository content is English only, and pull requests follow the
   `write-pull-request` skill (PR #664). Naming conventions are enforced
-  on main (PR #677). One agent reading list is in review
-  (PR #678).
+  on main (PR #677). One agent reading list is on main (PR #678).
+  ADR-0045 to ADR-0050 name the Project Owner as decider; that correction
+  is in review on `docs/adr-deciders-project-owner`.
 - **Next first action:** the Project Owner decides section 28.18 row 11 by
   naming a verified design-merge commit. Until then, do not start P1K.13.
 
@@ -87,6 +88,29 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, ADR deciders are the Project Owner
+
+- **Status:** complete for the documentation change. Pull request opened. Not
+  merged.
+- **Agent/tool:** Cursor Grok 4.7, for the Project Owner.
+- **Branch / PR:** `docs/adr-deciders-project-owner`.
+- **Objective:** remove invented decision makers from ADRs without changing the
+  decisions.
+- **Completed:** ADR-0045 through ADR-0050 now name the Project Owner
+  (@vitala89) as decider. Consulted lines that named invented bodies were
+  removed. A search of `docs/`, `README.md`, `ROADMAP.md`, and `CHANGELOG.md`
+  found no other Architecture Board, Security Board, Desktop Team, Layout
+  Architect, or Steering attribution. `docs/decisions/README.md` records the
+  Status, Date, and Deciders header for new ADRs.
+- **Validation:** `pnpm verify` passed: 406 test files, 3445 passed, 3
+  skipped. Typecheck, lint, format check, build, and `git diff --check`
+  succeeded. `pnpm docs:build` passed.
+- **Not completed / risks:** decision text is unchanged. Author lines that name
+  Intentloom Maintainers or a named person were left in place. P1K.13 was not
+  touched.
+- **Next first action:** Project Owner review of the pull request for
+  `docs/adr-deciders-project-owner`.
 
 ### 2026-12-05, one agent reading list
 
@@ -279,32 +303,3 @@ month, newest first. They are history, not current authority.
   #661.
 - **Next first action:** at the time, Owner decision on section 28.18.
 - **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
-
-### 2026-12-04, Meridian local traceability design
-
-- **Status:** design prepared for independent review and Project Owner approval.
-- **Agent/tool:** Codex, for the Project Owner.
-- **Branch:** `docs/meridian-local-traceability`.
-- **Commits / Pull request:** see the documentation change that adds this entry.
-- **Objective:** prepare the local C1 pilot and phase handoff for collaborative delivery.
-- **Completed:** a System Design with ownership, revision-bound evidence,
-  failure flows, test strategy, accessibility criteria and delivery exit gates.
-  The existing enterprise plan links to the design.
-- **Not completed:** independent review, final design approval and implementation.
-- **Files or packages changed:** System Design, enterprise plan and this handoff.
-- **Validation:** see the design PR for checks on the proposed documentation.
-- **Decisions and assumptions:** the Project Owner authorized planning and
-  deferred cloud data and execution. CLI is the suggested first client.
-  The requirements fixture and implementation contract await approval.
-- **Risks or compatibility impact:** documentation-only. The pilot design
-  identifies stale evidence, ownership and legacy artifact compatibility risks.
-- **Open issues or blockers:** confirm the current stabilization and enterprise
-  prerequisites, the independent reviewer and the explicit approval reference.
-  At the baseline SHA, Windows Node 24 timed out in the setup hook of
-  `tests/adapter-packed-process.test.ts`. One macOS job was cancelled and the
-  other was skipped. See [Compatibility run 47391527373](https://github.com/vitala89/Intentloom/actions/runs/47391527373).
-- **Next first action:** independently review the design against current main.
-  Once approved, verify the prerequisites and record the Owner-authorized slice
-  before starting its implementation.
-- **Evidence:** baseline `26bb7862` and the
-  [Meridian System Design](docs/designs/meridian-local-traceability/SYSTEM_DESIGN.md).
