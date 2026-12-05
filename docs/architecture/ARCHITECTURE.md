@@ -14,15 +14,20 @@ The catalog is the sole source of reusable engineering meaning. The resolver sel
 
 ```text
 apps/
-  desktop/       Tauri presentation adapter
+  desktop/             Tauri presentation adapter: read surfaces and host-mediated Approve and Apply
 packages/
-  core/          Canonical model, resolver, schemas, rendering contracts
-  adapters/      Shared adapter interfaces and target implementations
-  application/   Application and use-case boundary
-  cli/           Public local command surface and process adapter
-  daemon/        Private local-IPC process adapter
-  protocol/      Private versioned local wire contract
-  validator/     Structural validation and drift detection
+  core/                Canonical model, resolver, schemas, rendering contracts
+  adapters/            Shared adapter interfaces and target implementations
+  application/         Application and use-case boundary
+  cli/                 Public local command surface and process adapter
+  daemon/              Private local-IPC process adapter
+  protocol/            Private versioned local wire contract
+  validator/           Structural validation and drift detection
+  mcp-server/          Local stdio MCP server (`intentloom-mcp`)
+  evidence-provider/   GitHub and GitLab provider evidence import
+  evidence-git/        Local Git commit evidence
+  evidence-checker/    Project-pinned ESLint discovery and bounded checker execution
+  evidence-analysis/   Release evidence and engineering conformance analysis
 catalog/
   skills/ policies/ workflows/ templates/ schemas/
 profiles/ examples/ tests/ docs/ scripts/
@@ -42,7 +47,8 @@ and are not current roadmap authority. The documentation index is
 
 ## Dependency direction
 
-Workspace dependencies follow the packages as they are declared:
+Runtime calls follow this direction. The last step names the workspace
+packages `@intentloom/application` declares in `dependencies`:
 
 ```text
 Desktop client
@@ -53,15 +59,23 @@ authenticated local daemon
         ↓
 application use cases
         ↓
-core, validator, protocol, adapters, and evidence packages
+adapters, core, evidence-analysis, evidence-checker,
+evidence-git, protocol, validator
 ```
 
-`@intentloom/desktop` depends on `@intentloom/protocol` and the Tauri API. It
-does not depend on application, core, or daemon. `@intentloom/daemon` depends
-on application and protocol. `@intentloom/application` depends on core,
-validator, protocol, adapters, and the evidence packages. `@intentloom/validator`
-depends on core and protocol. Protocol and core do not depend on other
-workspace packages.
+These are the `dependencies` and `devDependencies` in each package.json:
+
+- `@intentloom/desktop` workspace dependency: `@intentloom/protocol`. Other dependencies: `@tauri-apps/api`, `react`, `react-dom`, `@fontsource-variable/geist`, and `@fontsource-variable/jetbrains-mono`.
+- `@intentloom/daemon` dependencies: `@intentloom/application` and `@intentloom/protocol`.
+- `intentloom` (`packages/cli`) declares no `dependencies`. Its `devDependencies` are `@intentloom/application`, `@intentloom/evidence-analysis`, `@intentloom/evidence-git`, and `@intentloom/evidence-provider`.
+- `@intentloom/mcp-server` declares no `dependencies`. Its `devDependencies` are `@intentloom/application`, `@intentloom/evidence-analysis`, `@intentloom/evidence-git`, and `@intentloom/evidence-provider`.
+- `@intentloom/application` dependencies: `@intentloom/adapters`, `@intentloom/core`, `@intentloom/evidence-analysis`, `@intentloom/evidence-checker`, `@intentloom/evidence-git`, `@intentloom/protocol`, `@intentloom/validator`, and `yaml`.
+- `@intentloom/adapters` dependencies: `@intentloom/core`.
+- `@intentloom/validator` dependencies: `@intentloom/core`, `@intentloom/protocol`, `ajv`, and `yaml`.
+- `@intentloom/evidence-analysis` dependencies: `@intentloom/protocol`.
+- `@intentloom/evidence-checker` dependencies: `@intentloom/protocol`.
+- `@intentloom/evidence-git`, `@intentloom/evidence-provider`, and `@intentloom/protocol` declare no dependencies.
+- `@intentloom/core` dependencies: `yaml`.
 
 Protocol is the versioned contract shared by the desktop client and the daemon.
 It is not a process sitting between the daemon and application. The daemon maps
@@ -190,6 +204,10 @@ application use cases
 
 The desktop client speaks `@intentloom/protocol`. Tauri carries that local
 call. The daemon authenticates the session and dispatches the request.
+Read surfaces use this path. Neutron Approve and Apply is host-mediated:
+the Tauri command `approve_and_apply_neutron_mutation` accepts
+`intentloom.neutron.mutation.approveAndApply.v1` and forwards it to the
+authenticated daemon after explicit approval.
 
 ## Agent and Neutron boundary
 
