@@ -133,6 +133,7 @@ U4 and Desktop Undo U5 have not started.
 - [Roadmap](../ROADMAP.md) and [docs/roadmap/](roadmap/) — current planning. Active plans stay here.
 - [Releases](releases/) and [dogfooding records](releases/dogfooding/) — what shipped and what was exercised.
 - [Archive](archive/implementation-plans/README.md) — historical implementation plans. Not current authority.
+- [Archived v0.2 plans](archive/plans/README.md) — historical plans previously tracked under `docs/plans/`. Not current authority. `docs/plans/` stays ignored for local plans.
 - [Duty Watch archive](journal/duty-watch/README.md) — older Duty Watch entries by month. Not current authority.
 - [Project State archive](journal/project-state/2026-12-04.md) — the full earlier `PROJECT_STATE.md`. Not current authority.
 - Guides, reference, concepts, specs, desktop, compatibility, audits, security, and journal remain beside those categories.
