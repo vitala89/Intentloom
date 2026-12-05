@@ -98,5 +98,5 @@ test results, versions, pull requests, or repository state.
 
 For a new feature, an integration, or a boundary change, follow
 `docs/governance/DESIGN_FIRST_POLICY.md` before production code. The
-behavior-preserving refactor track in that policy applies only when its
-status reads Accepted.
+behavior-preserving refactor track in that policy is in force. Its status
+is Accepted by the Project Owner on 2026-12-05.

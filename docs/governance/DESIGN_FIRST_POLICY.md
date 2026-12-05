@@ -46,7 +46,7 @@ Design and implementation stay in separate pull requests for every change that r
 
 ## Behavior-preserving refactor track
 
-Status: Proposed
+Status: Accepted by the Project Owner on 2026-12-05
 
 This track is authorized only when the status line above reads Accepted. The
 Project Owner sets that status by editing the line. While the status reads
