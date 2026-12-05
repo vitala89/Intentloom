@@ -45,6 +45,19 @@ changes. Do not add CI run lists, merge timestamps, or session detail; link the
 pull request or design document instead. When a rewrite drops text that still
 matters as history, move it unchanged to `docs/journal/project-state/`.
 
+## `CHANGELOG.md`
+
+| Part                   | Limit             |
+| ---------------------- | ----------------- |
+| `[Unreleased]` section | at most 150 lines |
+
+List only changes that users of the CLI, daemon, Desktop, packages, or catalog
+can see, under Added, Changed, and Fixed. One or two lines per change, without
+merge commits, branch names, or CI runs. Internal refactors with no public
+change, design documents, governance, and test-only changes do not go here;
+their record is the pull request and `DUTY_WATCH.md`. A release moves the
+section under its version heading, which resets the count.
+
 ## Changing a limit
 
 A limit changes only by a Project Owner decision, recorded in this document and

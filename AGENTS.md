@@ -175,7 +175,7 @@ Keep these records within the limits in
 `docs/governance/DOCUMENTATION_BOUNDARIES.md`: rewrite the status section
 instead of appending to it, keep at most ten entries, and rotate older entries
 to `docs/journal/duty-watch/`. Keep `PROJECT_STATE.md` a snapshot of at most
-250 lines. `tests/documentation-boundaries.test.ts`
+250 lines, and keep `CHANGELOG.md` to user-visible changes. `tests/documentation-boundaries.test.ts`
 enforces the limits.
 
 A task is incomplete if the implementation is finished but validation, project
