@@ -590,7 +590,7 @@ functionally identical.
 - Added `intentloom conformance` CLI command with `--policy`, `--timeline`, `--case-id`, `--case-type`, and `--json` flags.
 - Added `intentloom_engineering_conformance` tool to `@intentloom/mcp-server`.
 - Added ADR-0021 (`ADR-0021-managed-extension-lifecycle-and-manifest.md`) and Managed Extension Lifecycle Specification (`MANAGED_EXTENSION_LIFECYCLE_V0_3_SPEC.md`) defining `urn:aif:schema:extension-manifest:1` and `urn:aif:schema:extension-lock:1`.
-- Added v0.3 candidate release readiness audit (`docs/audits/V0_3_RELEASE_READINESS.md`).
+- Added v0.3 candidate release readiness audit (`docs/archive/audits/V0_3_RELEASE_READINESS.md`).
 
 ## [0.2.0-beta.1] - 2026-07-24
 
@@ -603,7 +603,7 @@ functionally identical.
 - Added local `stdio` MCP server (`intentloom mcp serve --stdio`) exposing typed read-only tools for inspection, doctor, timeline, and release analysis (`v0.2.5`).
 - Added release conformance evaluation engine (`evaluateReleaseConformance`) and recorded dogfooding evidence (`v0.2.8`).
 - Added vendor-neutral managed extension lifecycle documentation for optional Agent Skills, MCP servers, knowledge providers, adapters, and external tool integrations.
-- Recorded the `0.2.0-beta.1` technical release readiness audit in `docs/audits/V0_2_RELEASE_READINESS.md`.
+- Recorded the `0.2.0-beta.1` technical release readiness audit in `docs/archive/audits/V0_2_RELEASE_READINESS.md`.
 
 ## [0.1.0-beta.1] - 2026-07-23
 

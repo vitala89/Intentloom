@@ -134,6 +134,7 @@ U4 and Desktop Undo U5 have not started.
 - [Releases](releases/) and [dogfooding records](releases/dogfooding/) — what shipped and what was exercised.
 - [Archive](archive/implementation-plans/README.md) — historical implementation plans. Not current authority.
 - [Archived v0.2 plans](archive/plans/README.md) — historical plans previously tracked under `docs/plans/`. Not current authority. `docs/plans/` stays ignored for local plans.
+- [Archived v0 readiness audits](archive/audits/README.md) — historical v0.1 through v0.5 readiness records. Not current authority.
 - [Duty Watch archive](journal/duty-watch/README.md) — older Duty Watch entries by month. Not current authority.
 - [Project State archive](journal/project-state/2026-12-04.md) — the full earlier `PROJECT_STATE.md`. Not current authority.
 - Guides, reference, concepts, specs, desktop, compatibility, audits, security, and journal remain beside those categories.
@@ -142,7 +143,7 @@ U4 and Desktop Undo U5 have not started.
 
 - [Getting Started](guides/GETTING_STARTED.md)
 - [Release state](releases/RELEASE_STATE.md)
-- [v0.5 readiness audit](audits/V0_5_RELEASE_READINESS.md)
+- [v0.5 readiness audit](archive/audits/V0_5_RELEASE_READINESS.md)
 - [v1.0 readiness audit](releases/V1_0_READINESS_AUDIT.md)
 - [v1.0 support policy](releases/SUPPORT_POLICY_V1.md)
 - [CLI reference](reference/CLI.md)

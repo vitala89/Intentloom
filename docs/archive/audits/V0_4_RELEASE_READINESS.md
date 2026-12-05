@@ -46,5 +46,5 @@ This audit's recommendation was completed after the audit snapshot: the
 repository was synchronized to `0.4.0-beta.1`, tagged as `v0.4.0-beta.1`, and
 published to npm under `next` on 2026-07-25. The current registry state is
 `latest=0.1.0-alpha.3` and `next=0.4.0-beta.1`. This document remains the
-historical readiness audit; [`docs/releases/RELEASE_STATE.md`](../releases/RELEASE_STATE.md)
+historical readiness audit; [`docs/releases/RELEASE_STATE.md`](../../releases/RELEASE_STATE.md)
 is the current capability and release-status source of truth.

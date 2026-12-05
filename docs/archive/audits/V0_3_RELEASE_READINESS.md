@@ -30,8 +30,8 @@ are verified.
 - **Verification**: 6 dedicated unit tests covering passing cases, missing steps,
   out-of-order steps, skip-if-absent steps, unverifiable evidence, and empty
   timelines.
-- **ADR**: [ADR-0020](../decisions/ADR-0020-engineering-workflow-policy-and-conformance.md)
-- **Spec**: [ENGINEERING_CONFORMANCE_V0_3_SPEC.md](../specs/ENGINEERING_CONFORMANCE_V0_3_SPEC.md)
+- **ADR**: [ADR-0020](../../decisions/ADR-0020-engineering-workflow-policy-and-conformance.md)
+- **Spec**: [ENGINEERING_CONFORMANCE_V0_3_SPEC.md](../../specs/ENGINEERING_CONFORMANCE_V0_3_SPEC.md)
 - **Exit Criteria**: Met in `main` (PR #36).
 
 ### 2. v0.3 — `intentloom conformance` CLI Command
@@ -42,7 +42,7 @@ are verified.
   `evaluateEngineeringConformance` through the application-operation boundary.
 - **Verification**: 2 integration tests covering JSON output and human-readable
   output paths using fixture data.
-- **ADR**: [ADR-0016](../decisions/ADR-0016-release-analysis-cli.md)
+- **ADR**: [ADR-0016](../../decisions/ADR-0016-release-analysis-cli.md)
 - **Exit Criteria**: Met in `main` (PR #37).
 
 ### 3. v0.3 — `intentloom_engineering_conformance` MCP Tool
@@ -54,14 +54,14 @@ are verified.
   in `handleMcpRequest`.
 - **Verification**: 7 MCP server tests including `tools/list` registration check
   and `tools/call` invocation assertions.
-- **ADR**: [ADR-0017](../decisions/ADR-0017-mcp-stdio-analysis-boundary.md),
-  [ADR-0020](../decisions/ADR-0020-engineering-workflow-policy-and-conformance.md)
+- **ADR**: [ADR-0017](../../decisions/ADR-0017-mcp-stdio-analysis-boundary.md),
+  [ADR-0020](../../decisions/ADR-0020-engineering-workflow-policy-and-conformance.md)
 - **Exit Criteria**: Met in `main` (PR #38).
 
 ### 4. v0.3 — ADR-0021 and Managed Extension Lifecycle Architecture
 
 - **Implementation**: Created
-  [ADR-0021](../decisions/ADR-0021-managed-extension-lifecycle-and-manifest.md)
+  [ADR-0021](../../decisions/ADR-0021-managed-extension-lifecycle-and-manifest.md)
   establishing the vendor-neutral governance model for external extensions
   (Agent Skills, MCP servers, knowledge providers, adapters, policy packs).
   Defines the capability scoping model, pinned lockfile requirement, pre-adoption
@@ -73,7 +73,7 @@ are verified.
 ### 5. v0.3 — Managed Extension Lifecycle Specification (Full)
 
 - **Implementation**: Created full
-  [MANAGED_EXTENSION_LIFECYCLE_V0_3_SPEC.md](../specs/MANAGED_EXTENSION_LIFECYCLE_V0_3_SPEC.md)
+  [MANAGED_EXTENSION_LIFECYCLE_V0_3_SPEC.md](../../specs/MANAGED_EXTENSION_LIFECYCLE_V0_3_SPEC.md)
   covering: 6 extension categories, manifest schema
   (`urn:aif:schema:extension-manifest:1`), lockfile schema
   (`urn:aif:schema:extension-lock:1`), legal and attribution boundaries (8
