@@ -32,8 +32,8 @@ state only. Replace it; do not append to it. Detail lives in
 - **Governance:** tool attribution lines are permitted (PR #662).
   Repository content is English only, and pull requests follow the
   `write-pull-request` skill (PR #664). Naming conventions are enforced
-  on main (PR #677). One agent reading list is in review on
-  `docs/consolidate-agent-entry-points`.
+  on main (PR #677). One agent reading list is in review
+  (PR #678).
 - **Next first action:** the Project Owner decides section 28.18 row 11 by
   naming a verified design-merge commit. Until then, do not start P1K.13.
 
@@ -92,7 +92,7 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor cloud agent.
-- **Branch:** `docs/consolidate-agent-entry-points`
+- **Branch / PR:** `docs/consolidate-agent-entry-points`, PR #678.
 - **Objective:** replace the three startup reading lists with one tiered list.
 - **Completed:** `AGENT_START_HERE.md` is the only list. `AGENTS.md` is
   obligations and links (79 lines). Cursor rules point at that list. Design
@@ -105,8 +105,9 @@ month, newest first. They are history, not current authority.
   passed.
 - **Not completed / risks:** the refactor track stays Proposed until the
   Project Owner sets its status to Accepted. P1K.13 was not changed.
-- **Next first action:** review the pull request. If that track should be in
-  force, change its status line from Proposed to Accepted.
+- **Next first action:** review
+  [PR #678](https://github.com/vitala89/Intentloom/pull/678). If that track
+  should be in force, change its status line from Proposed to Accepted.
 
 ### 2026-12-05, naming conventions and enforcement
 
