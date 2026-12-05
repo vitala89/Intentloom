@@ -62,7 +62,7 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `fix/windows-durable-fs-contention`.
+- **Branch / PR:** `fix/windows-durable-fs-contention`, PR #683.
 - **Objective:** keep one concurrent durable apply on Windows without
   treating gate removal as a held lock.
 - **Completed:** exclusive create, parent mkdir, directory gates, and
@@ -75,8 +75,8 @@ month, newest first. They are history, not current authority.
   Typecheck, lint, format check, and build succeeded.
 - **Not completed / risks:** Linux did not reproduce the original Windows
   assertion. The Windows Node 24 job is the confirmation.
-- **Next first action:** review the pull request for
-  `fix/windows-durable-fs-contention`.
+- **Next first action:** review
+  [PR #683](https://github.com/vitala89/Intentloom/pull/683).
 
 ### 2026-12-05, repository document hygiene
 
