@@ -9,7 +9,7 @@ in a condition that the next watch can safely understand and continue.
 
 ## Current watch status
 
-Updated 2026-12-05. Main: `3596ffa` (PR #679). This section holds the present
+Updated 2026-12-05. Main: `da41f72` (PR #680). This section holds the present
 state only. Replace it; do not append to it. Detail lives in
 [`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
 
@@ -88,6 +88,32 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, repository document hygiene
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `docs/repository-hygiene`.
+- **Objective:** remove tracked IDE files, archive tracked plans and
+  historical v0 readiness audits, and index unimplemented directions.
+- **Completed:** removed tracked `.idea/` and ignored it. Moved eight
+  `docs/plans/` files to `docs/archive/plans/` with `git mv`; `docs/plans/`
+  stays ignored. Moved `docs/audits/V0_*_RELEASE_READINESS.md` to
+  `docs/archive/audits/`. Moved `docs/inloom/` and Project Sable to
+  `docs/vision/` because those documents describe no merged behavior.
+  Engineering Academy, Project Lantern, Architecture Live Sync, and the
+  unified Marketplace stay in documents that also describe existing
+  behavior; `docs/vision/README.md` links them. `PROJECT_STATE.md` points
+  at that index. Recorded main as `da41f72` (PR #680). P1K.13 was not
+  changed. The oldest Duty Watch entry was rotated unchanged.
+- **Validation:** `pnpm verify` passed (407 files, 3446 passed, 3 skipped).
+  Typecheck, lint, format check, build, and `git diff --check` succeeded.
+  `pnpm docs:build` passed in 5.55s. Staged checks passed on each commit.
+- **Not completed / risks:** Duty Watch journal prose still names the old
+  paths. Those sentences are chronological records. VitePress
+  `ignoreDeadLinks` remains true. Other audits stay in `docs/audits/`.
+- **Next first action:** review the pull request for
+  `docs/repository-hygiene`.
 
 ### 2026-12-05, architecture package list matches the workspace
 
@@ -284,30 +310,3 @@ month, newest first. They are history, not current authority.
   change. `git diff --check` PASS. `pnpm verify` PASS: 404 test files, 3413
   passed, 3 skipped; typecheck, lint, format check, and build succeeded.
 - **Next:** review and merge by the Project Owner.
-
-### 2026-12-04, P1K.13 section 28.18 rows 1-10 accepted
-
-- **Status:** complete for the documentation change. Pull request opened. Not
-  merged. Stacked on the pull request for `docs/p1k13-design-review-fixes`
-  (#661) so the diff shows only this record.
-- **Agent/tool:** Claude Code (Claude Sonnet 5.5), for the Project Owner.
-- **Branch:** `docs/p1k13-owner-acceptance-rows-1-10`
-- **Triage:** 1/10, documentation only. Stop condition: validated record of the
-  owner decision with an open pull request.
-- **Owner decision:** at 2026-12-04 22:11 Europe/Berlin, in the supervising
-  conversation, the Project Owner accepted rows 1 through 10 of section 28.18
-  in an explicit statement. The rows were accepted as written. There is no GitHub review identifier for it.
-- **Completed:** `SYSTEM_DESIGN.md` section 28 status line, section 28.1 note,
-  section 28.18 intro, acceptance record and rows 1 through 10 now read
-  **ACCEPTED**. Section 28.21 keeps its review wording and points to the
-  acceptance. `PROJECT_STATE.md` and the stabilization plan carry the same
-  state.
-- **Local verification:** `git diff --check` PASS. `pnpm verify` PASS: 404 test
-  files, 3413 passed, 3 skipped; typecheck, lint, format check, and build
-  succeeded.
-- **Not completed, by design:** row 11 stays **PENDING**. No statement
-  authorizes implementation. The Project Owner must name a verified commit
-  (`7911573` or `e377b29`) in a separate statement. P1K.13 implementation, and
-  P1K.14 through P1K.17, have not started.
-- **Next:** review and merge #661 and this pull request. Then the Project Owner
-  decides row 11.
