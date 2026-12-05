@@ -1,5 +1,7 @@
 # Engineering Quality Packs, Marketplace, and Graph Plan
 
+Status: complete. Phases Q1 to Q18 are merged (PRs #257 to #275).
+
 ## Status
 
 Implementation roadmap for Engineering Quality Packs, Checker Adapters, a curated

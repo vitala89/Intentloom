@@ -1,5 +1,7 @@
 # Specialized Engineering Packs Plan
 
+Status: active. S1, S2, and the S8 external pack lifecycle are merged; other phases remain future.
+
 ## Status
 
 Planned extension to `CONFIGURABLE_ENGINEERING_STANDARDS_PLAN.md` and

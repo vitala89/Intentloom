@@ -1,5 +1,7 @@
 # Local AI Runtime and Capability Platform
 
+Status: planned. Future direction; documentation only.
+
 ## Status
 
 Future roadmap direction. Documentation only. This plan does not authorize implementation, dependency installation, model downloads, new network access, Desktop mutation UX, or changes to the active Neutron delivery sequence.

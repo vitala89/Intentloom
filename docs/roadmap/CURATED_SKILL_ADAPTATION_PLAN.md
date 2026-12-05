@@ -1,5 +1,7 @@
 # Curated Skill Adaptation and Routing Plan
 
+Status: active. C1 to C6 are implemented; C7 remains future.
+
 ## Status
 
 Phases C1-C6 are implemented in the canonical catalog and application

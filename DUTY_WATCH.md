@@ -87,6 +87,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-05, roadmap status lines and archive
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/roadmap-status-headers`, stacked on the stabilization
+  plan pull request.
+- **Objective:** audit recommendation 3: make the state of every roadmap file
+  visible and move finished plans out of `docs/roadmap/`.
+- **Completed:** every file in `docs/roadmap/` now starts with
+  `Status: planned | active | complete | reference` and one sentence. Six
+  finished plans (CLI decomposition, Desktop adoption, Desktop v0.6,
+  Engineering Workspace, Slice 3 security review, v1.0 compatibility) moved
+  unchanged to `docs/archive/roadmap/` with an index and an archive note;
+  only their relative links changed. Links to them were updated across the
+  repository. Completed Neutron briefs stay in place because their security
+  constraints still apply.
+- **Validation:** `pnpm verify` PASS (405 files, 3421 passed, 3 skipped).
+  `pnpm docs:build` PASS.
+- **Next first action:** Project Owner review of this pull request.
+
 ### 2026-12-05, stabilization plan status table
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -270,30 +290,3 @@ month, newest first. They are history, not current authority.
   change. `git diff --check` PASS. `pnpm verify` PASS: 404 test files, 3413
   passed, 3 skipped; typecheck, lint, format check, and build succeeded.
 - **Next:** review and merge by the Project Owner.
-
-### 2026-12-04, P1K.13 section 28.18 rows 1-10 accepted
-
-- **Status:** complete for the documentation change. Pull request opened. Not
-  merged. Stacked on the pull request for `docs/p1k13-design-review-fixes`
-  (#661) so the diff shows only this record.
-- **Agent/tool:** Claude Code (Claude Sonnet 5.5), for the Project Owner.
-- **Branch:** `docs/p1k13-owner-acceptance-rows-1-10`
-- **Triage:** 1/10, documentation only. Stop condition: validated record of the
-  owner decision with an open pull request.
-- **Owner decision:** at 2026-12-04 22:11 Europe/Berlin, in the supervising
-  conversation, the Project Owner accepted rows 1 through 10 of section 28.18
-  in an explicit statement. The rows were accepted as written. There is no GitHub review identifier for it.
-- **Completed:** `SYSTEM_DESIGN.md` section 28 status line, section 28.1 note,
-  section 28.18 intro, acceptance record and rows 1 through 10 now read
-  **ACCEPTED**. Section 28.21 keeps its review wording and points to the
-  acceptance. `PROJECT_STATE.md` and the stabilization plan carry the same
-  state.
-- **Local verification:** `git diff --check` PASS. `pnpm verify` PASS: 404 test
-  files, 3413 passed, 3 skipped; typecheck, lint, format check, and build
-  succeeded.
-- **Not completed, by design:** row 11 stays **PENDING**. No statement
-  authorizes implementation. The Project Owner must name a verified commit
-  (`7911573` or `e377b29`) in a separate statement. P1K.13 implementation, and
-  P1K.14 through P1K.17, have not started.
-- **Next:** review and merge #661 and this pull request. Then the Project Owner
-  decides row 11.

@@ -1,5 +1,7 @@
 # Neutron Mutation Routing — Maintainer Brief
 
+Status: complete. Mutation slices 1 to 5.1 are merged. Its security constraints still apply.
+
 ## Status
 
 **Slice 2 implemented** — host-side semantic authorization and
@@ -26,7 +28,7 @@ execution remains unauthorized.
 
 The Slice 3 security review remains the historical **NO-GO** for Apply on
 pre-2.5 contracts:
-[`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md).
+[`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](../archive/roadmap/NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md).
 
 Write tools, generic shell, host rollback execution / Undo, optional N3
 Slice 5, and P4l17 remain unauthorized until a later explicit maintainer
@@ -695,7 +697,7 @@ verification retry is verification-only. Host rollback
 execution remain unauthorized. Desktop host-flow brief:
 [`NEUTRON_N6_DESKTOP_MUTATION_HOST_BRIEF.md`](NEUTRON_N6_DESKTOP_MUTATION_HOST_BRIEF.md).
 See
-[`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md)
+[`NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md`](../archive/roadmap/NEUTRON_MUTATION_SLICE3_SECURITY_REVIEW.md)
 for the historical pre-2.5 Apply blockers.
 
 ### Slice 1 — contracts and validators only (implemented)

@@ -1,5 +1,7 @@
 # Managed Extension Lifecycle Implementation Plan
 
+Status: complete. Phases E1 to E8 are implemented.
+
 ## Status
 
 Phases E1-E8 are implemented. Phase E4 Update Discovery & Migration Pipeline

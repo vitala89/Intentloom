@@ -1,5 +1,7 @@
 # Project Inception and Scaffolding Plan
 
+Status: complete. Phases I1 to I10 are merged (PR #167).
+
 ## Status
 
 Planned product increment. The current documentation branch does not implement

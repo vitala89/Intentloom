@@ -1,5 +1,7 @@
 # Neutron N3 — Context Assembly Maintainer Brief
 
+Status: complete. Slices 1 to 4 are merged; optional Slice 5 is not authorized. Its constraints still apply.
+
 ## Status
 
 Planning artifact with **Slice 1 implemented** (contract + validator extension),

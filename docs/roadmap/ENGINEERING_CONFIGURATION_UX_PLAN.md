@@ -1,5 +1,7 @@
 # Engineering Configuration UX Plan
 
+Status: planned. Not implemented as described here.
+
 ## Status
 
 Planned user experience for the quality, architecture, technology-pack, and

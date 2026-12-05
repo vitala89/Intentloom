@@ -1,5 +1,9 @@
 # CLI `command.ts` decomposition plan
 
+> Archived on 2026-12-05: this plan is complete and is kept here unchanged as
+> history, not current authority. Only relative links were updated for the new
+> location. Current state is in [`PROJECT_STATE.md`](../../../PROJECT_STATE.md).
+
 ## Status
 
 **COMPLETE (2026-08-29).** The controlled-learning extraction sequence P4l1–P4l16

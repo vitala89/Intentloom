@@ -19,7 +19,7 @@ TypeScript-first core, application operations, or transaction engine.
 
 1. [v0.6.0-beta.1 Readiness Audit](V0_6_READINESS_AUDIT.md)
 2. [Desktop design brief](DESIGN_BRIEF.md)
-3. [Desktop v0.6 implementation plan](../roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md)
+3. [Desktop v0.6 implementation plan](../archive/roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md)
 4. [ADR-0042: Desktop Stack and Self-Contained Daemon Distribution](../decisions/ADR-0042-desktop-stack-and-daemon-distribution.md)
 5. [Self-contained daemon SEA feasibility spike](SEA_FEASIBILITY_SPIKE.md)
 6. [Phase 1 client contracts](PHASE1_CONTRACTS.md)

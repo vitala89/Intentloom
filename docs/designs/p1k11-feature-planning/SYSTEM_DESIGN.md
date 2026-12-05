@@ -384,7 +384,7 @@ Repository search for `planFeature` on `39ee6e8`:
 
 Documentation mentions in `DUTY_WATCH.md`, `PROJECT_STATE.md`,
 `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`,
-`docs/roadmap/CLI_COMMAND_TS_DECOMPOSITION.md`, and earlier design
+`docs/archive/roadmap/CLI_COMMAND_TS_DECOMPOSITION.md`, and earlier design
 documents are references, not runtime callers.
 
 No import exists under `apps/`, `packages/daemon/`, or

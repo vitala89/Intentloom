@@ -1,5 +1,7 @@
 # Agentic Harness H9 Hardening Audit
 
+Status: complete. The H9 hardening audit is closed; see `docs/releases/H9_HARNESS_HARDENING_AUDIT.md`.
+
 ## Status
 
 Audit updated on 2026-08-06 against `main` at `ab7bbe1`, including PR #233

@@ -1,5 +1,9 @@
 # Desktop Existing-Project Adoption Plan
 
+> Archived on 2026-12-05: this plan is complete and is kept here unchanged as
+> history, not current authority. Only relative links were updated for the new
+> location. Current state is in [`PROJECT_STATE.md`](../../../PROJECT_STATE.md).
+
 Status: proposed post-v0.6 product follow-up — **complete on `main` at `a9ad998`
 (PR #353)**.
 
@@ -70,14 +74,14 @@ The Vii dogfooding exercise proved that this flow is valuable because onboarding
 It also exposed bugs that were fixed in Core before Desktop adoption is attempted, including Nx/profile confusion, `.nx/cache` scan noise, over-broad documentation ambiguity, and formatting-sensitive generated JSON drift.
 
 A later CLI-only record,
-[2026-08-18-vii-first-development-cycle.md](../releases/dogfooding/2026-08-18-vii-first-development-cycle.md),
+[2026-08-18-vii-first-development-cycle.md](../../releases/dogfooding/2026-08-18-vii-first-development-cycle.md),
 shows one real post-adoption development cycle on Vii with healthy doctor and
 empty diff. That evidence informs this plan. It does not implement Desktop
 adoption or close this follow-up.
 
 A 2026-08-19 Vii-derived disposable dogfood of the Desktop adoption RPC chain
 is recorded in
-[2026-08-19-vii-desktop-full-adoption.md](../releases/dogfooding/2026-08-19-vii-desktop-full-adoption.md).
+[2026-08-19-vii-desktop-full-adoption.md](../../releases/dogfooding/2026-08-19-vii-desktop-full-adoption.md).
 It does **not** close Slice F or the packaged Desktop exit criteria.
 
 ## User journey
@@ -483,10 +487,10 @@ Prove parity across CLI, daemon, Desktop, and TUI where applicable using the sam
 
 **Status:** complete. Daemon/protocol dogfood against a Vii pre-adoption clone
 is recorded in
-[2026-08-19-vii-desktop-full-adoption.md](../releases/dogfooding/2026-08-19-vii-desktop-full-adoption.md).
+[2026-08-19-vii-desktop-full-adoption.md](../../releases/dogfooding/2026-08-19-vii-desktop-full-adoption.md).
 Final maintainer packaged/dev Desktop verification on adopted
 `vii-desktop-final` is recorded in
-[2026-08-21-vii-desktop-adoption-completion.md](../releases/dogfooding/2026-08-21-vii-desktop-adoption-completion.md).
+[2026-08-21-vii-desktop-adoption-completion.md](../../releases/dogfooding/2026-08-21-vii-desktop-adoption-completion.md).
 
 ## Exit criteria
 

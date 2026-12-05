@@ -23,7 +23,7 @@ Before changing anything:
    docs/governance/AI_AGENT_WORKFLOW.md.
 4. Read docs/desktop/README.md.
 5. Read docs/desktop/DESIGN_BRIEF.md.
-6. Read docs/roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md completely.
+6. Read docs/archive/roadmap/DESKTOP_V0_6_IMPLEMENTATION_PLAN.md completely.
 7. Read ADR-0032 through ADR-0035, the Interactive Surfaces concept, the Public
    Monorepo Evolution Plan, the architecture document, protocol, daemon,
    application, CLI, TUI, and relevant tests.

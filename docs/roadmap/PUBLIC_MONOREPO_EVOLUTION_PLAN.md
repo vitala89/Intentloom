@@ -1,5 +1,7 @@
 # Public Monorepo Evolution Plan
 
+Status: active. Long-term repository direction; structural changes happen only on their triggers.
+
 ## Status
 
 This document records the preferred long-term repository and product-development direction for Intentloom.

@@ -1,5 +1,7 @@
 # Engineering Workspace Capability Matrix
 
+Status: complete. W0 exit-gate evidence, revalidated 2026-08-11. W0 to W12 are complete; do not read this matrix as current status.
+
 ## Status
 
 Evidence-backed W0 exit gate for the Project Design and Development Workspace.

@@ -1,5 +1,7 @@
 # Engineering Assessments Implementation Plan
 
+Status: active. Parts of engineering assessment exist in `packages/application`; the plan as a whole is not complete.
+
 ## Status
 
 Documentation-only implementation roadmap for the open-source Engineering

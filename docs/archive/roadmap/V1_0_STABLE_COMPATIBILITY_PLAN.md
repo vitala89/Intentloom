@@ -1,5 +1,9 @@
 # v1.0 Stable Compatibility Milestone Plan
 
+> Archived on 2026-12-05: this plan is complete and is kept here unchanged as
+> history, not current authority. Only relative links were updated for the new
+> location. Current state is in [`PROJECT_STATE.md`](../../../PROJECT_STATE.md).
+
 Status: active release-gate plan. Phases 1–4 are merged and validated on
 `main`; Phase 5 is open. Date: 2026-07-28.
 

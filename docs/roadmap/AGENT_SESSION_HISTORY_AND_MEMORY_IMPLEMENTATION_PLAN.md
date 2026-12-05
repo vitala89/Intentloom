@@ -1,5 +1,7 @@
 # Agent Session History and Memory Implementation Plan
 
+Status: planned. Not implemented as described here.
+
 ## Status
 
 Implementation roadmap for the Agent Session History and Memory Experience.

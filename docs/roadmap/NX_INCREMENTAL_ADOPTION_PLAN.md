@@ -1,5 +1,7 @@
 # Nx Incremental Adoption Plan for Intentloom
 
+Status: planned. No Nx configuration exists in the repository.
+
 ## Status
 
 Planned repository-tooling increment. The current documentation branch does not
