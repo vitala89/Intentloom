@@ -93,7 +93,7 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/architecture-repository-structure`.
+- **Branch / PR:** `docs/architecture-repository-structure`, PR #680.
 - **Objective:** make the architecture structure and README layout match the
   workspace and the Desktop host.
 - **Completed:** the architecture structure lists all 12 workspace packages
@@ -110,8 +110,8 @@ month, newest first. They are history, not current authority.
   structure section. The Tauri host also registers other daemon methods;
   this record names Neutron D4 Approve and Apply. Architecture text did not
   previously call Desktop read-only; the README layout did.
-- **Next first action:** review the pull request for
-  `docs/architecture-repository-structure`.
+- **Next first action:** review
+  [PR #680](https://github.com/vitala89/Intentloom/pull/680).
 
 ### 2026-12-05, ADR deciders are the Project Owner
 
