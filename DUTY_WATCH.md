@@ -87,6 +87,24 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-05, ROADMAP.md headings refreshed
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Claude Code, for the Project Owner.
+- **Branch / PR:** `docs/roadmap-headings`, stacked on the roadmap status pull
+  request.
+- **Objective:** audit recommendation 4: stop `ROADMAP.md` from labelling
+  finished work as active, planned, or in progress.
+- **Completed:** the read-only evidence hardening gate and managed external
+  extensions are now "Completed milestone", the agentic harness is
+  "Implemented milestone", and safe mutation says it is partly implemented.
+  Each changed section has a status line with its evidence; the original text
+  below it is kept. The near-term table and the architecture paragraph match
+  `PROJECT_STATE.md`. A note at the top says how headings name state.
+- **Validation:** `pnpm verify` PASS (405 files, 3421 passed, 3 skipped).
+  `pnpm docs:build` PASS.
+- **Next first action:** Project Owner review of this pull request.
+
 ### 2026-12-05, roadmap status lines and archive
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -270,23 +288,3 @@ month, newest first. They are history, not current authority.
   full verification evidence on the follow-up revision.
 - **Next first action:** independently review the English rule, skill and
   template on PR #664.
-
-### 2026-12-04, English-only repository content
-
-- **Status:** complete for the documentation change. Pull request opened. Not
-  merged.
-- **Agent/tool:** Claude Code (Claude Sonnet 5.5), for the Project Owner.
-- **Branch:** `docs/english-only-repository`
-- **Triage:** 1/10, documentation only. Stop condition: validated change with
-  an open pull request.
-- **Owner decision:** repository content is English only.
-- **Completed:** a scan of every tracked text file found Cyrillic text in two
-  places, `DUTY_WATCH.md` (P1K.10 post-merge record) and section 25 of the
-  P1K design (P1K.10 implementation record). Both held the same Owner
-  statement. Both now carry only the English wording. The date, time, and
-  meaning of the statement are unchanged. `AGENTS.md` now says that all
-  repository content is written in English.
-- **Verification:** the scan finds no Cyrillic text in tracked files after the
-  change. `git diff --check` PASS. `pnpm verify` PASS: 404 test files, 3413
-  passed, 3 skipped; typecheck, lint, format check, and build succeeded.
-- **Next:** review and merge by the Project Owner.
