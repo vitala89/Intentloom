@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, Windows durable file contention
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `fix/windows-durable-fs-contention`.
+- **Objective:** keep one concurrent durable apply on Windows without
+  treating gate removal as a held lock.
+- **Completed:** exclusive create, parent mkdir, directory gates, and
+  atomic replace use a bounded backoff (5 ms doubling to a 200 ms cap,
+  2 s budget). `EPERM` or `EBUSY` while a gate directory still exists is
+  a retry, not a held gate. `EEXIST` still means another caller holds it.
+  P1K.13 was not changed.
+- **Validation:** durable contention tests and the D4 approve-and-apply
+  suite passed. `pnpm verify` passed: 408 files, 3453 passed, 3 skipped.
+  Typecheck, lint, format check, and build succeeded.
+- **Not completed / risks:** Linux did not reproduce the original Windows
+  assertion. The Windows Node 24 job is the confirmation.
+- **Next first action:** review the pull request for
+  `fix/windows-durable-fs-contention`.
+
 ### 2026-12-05, repository document hygiene
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -276,16 +296,3 @@ month, newest first. They are history, not current authority.
   branch base `e377b29` plus this change: 404 test files, 3414 passed, 3
   skipped; typecheck, lint, format check, and build succeeded.
 - **Next:** independent review and merge by the Project Owner.
-
-### 2026-12-04, concise English pull request descriptions
-
-- **Status:** documentation follow-up for PR #664.
-- **Triage:** 4/10 (blast radius 2, verification 2), mid/medium.
-- **Completed:** added the repository-local `write-pull-request` skill and
-  routed PR work to it through `AGENTS.md` and the closing checklist. The PR
-  template prompts for the purpose, changes and observed validation. It leaves
-  plan, design, approval and handoff detail in linked source records.
-- **Validation:** see PR #664 for staged checks, documentation build and
-  full verification evidence on the follow-up revision.
-- **Next first action:** independently review the English rule, skill and
-  template on PR #664.
