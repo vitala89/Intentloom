@@ -7,43 +7,13 @@ The metaphor is a ship's watch: every agent accepts responsibility for the
 current state, records what happened during the watch, and leaves the repository
 in a condition that the next watch can safely understand and continue.
 
-## Current watch status
-
-Updated 2026-12-05. Main: `3596ffa` (PR #679). This section holds the present
-state only. Replace it; do not append to it. Detail lives in
-[`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
-
-- **Stage:** personal experimental project. Packages stabilization program P1
-  to P6 is active, current slice P1K. See `PROJECT_STATE.md` "Project stage".
-- **P1K.12:** merged (PR #655).
-- **P1K.13:** design merged (PR #658, `7911573`), corrected (PR #661).
-  Section 28.18 rows 1 to 10 accepted on 2026-12-04 (PR #663). Row 11 is
-  pending. Implementation is not authorized. P1K.14 to P1K.17 not started.
-- **Meridian local traceability:** design merged (PR #660). Independent review
-  and Owner approval pending. No implementation.
-- **Desktop:** in development. Screens are first sketches. Final design system
-  and design brief handoff not delivered. The Tauri host registers Neutron
-  Approve and Apply behind explicit approval.
-- **Neutron and Undo:** N5, N6 slices 1 to 5, mutation slices 1 to 5.1, Desktop
-  mutation D1 to D5 and DL, verification recovery V1, Undo U1 to U3, and R1 to
-  R4D are merged. Undo U4 and Desktop Undo U5 not started. R4A topology is
-  frozen.
-- **Releases:** npm `latest` is `1.0.2`, `next` is `1.0.0`. The next published
-  version is undecided. See `docs/releases/RELEASE_STATE.md`.
-- **Governance:** tool attribution lines are permitted (PR #662).
-  Repository content is English only, and pull requests follow the
-  `write-pull-request` skill (PR #664). Naming conventions are enforced
-  on main (PR #677). One agent reading list is on main (PR #678).
-  ADR-0045 to ADR-0050 name the Project Owner as decider (PR #679).
-- **Next first action:** the Project Owner decides section 28.18 row 11 by
-  naming a verified design-merge commit. Until then, do not start P1K.13.
-
-Older status text is kept unchanged in
-[`docs/journal/duty-watch/status-history-2026-12-04.md`](docs/journal/duty-watch/status-history-2026-12-04.md).
+Present state belongs in [`PROJECT_STATE.md`](PROJECT_STATE.md). This file
+holds handoff entries only.
 
 ## Watch rules
 
-- Read the latest entry and the status section before starting work.
+- Read [`PROJECT_STATE.md`](PROJECT_STATE.md) and the latest entry before
+  starting work. Do not add a status section to this file.
 - Verify important claims against code, Git history, pull requests, releases,
   and CI.
 - Never overwrite historical entries to hide mistakes or overwrite unfinished
@@ -65,8 +35,7 @@ These limits are canonical in
 [`docs/governance/DOCUMENTATION_BOUNDARIES.md`](docs/governance/DOCUMENTATION_BOUNDARIES.md)
 and enforced by `tests/documentation-boundaries.test.ts`.
 
-- **Status section:** at most 40 non-blank lines. One bullet per active stream,
-  present state only. Rewrite it; never append history to it.
+- **No status section.** Present state belongs in `PROJECT_STATE.md`.
 - **Entries:** at most 10 in this file, newest first, only under
   "Watch entries". When a new entry would make 11, move the oldest entry
   unchanged to `docs/journal/duty-watch/YYYY-MM.md` for its month, newest

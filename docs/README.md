@@ -23,7 +23,8 @@ then use this index to resolve a document the list names.
 | Release readiness and publication                     | [Release process](releases/RELEASE_PROCESS.md)                                              |
 | Accepted decisions                                    | [ADRs](decisions/)                                                                          |
 | Product scope                                         | [Roadmap](../ROADMAP.md) and current [roadmap material](roadmap/NEUTRON_RUNTIME_ROADMAP.md) |
-| Operational state                                     | [Project state](../PROJECT_STATE.md) and [Duty Watch](../DUTY_WATCH.md)                     |
+| Current state                                         | [Project state](../PROJECT_STATE.md)                                                        |
+| Handoff log                                           | [Duty Watch](../DUTY_WATCH.md)                                                              |
 
 `DDD_ARCHITECTURE.md`, `UBIQUITOUS_LANGUAGE.md`, `ARCHITECTURE_GUIDELINES.md`,
 `BACKEND_ARCHITECTURE.md`, `FRONTEND_ARCHITECTURE.md`, `CODE_STYLE.md`, and

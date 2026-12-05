@@ -14,8 +14,9 @@ not substitute guessed filenames or rules remembered from another repository.
 Read these before planning or editing any task:
 
 1. `PROJECT_STATE.md` for the phase and active milestone.
-2. In `DUTY_WATCH.md`, the current watch status and the latest entry under
-   "Watch entries". Leave older entries unread unless this task needs them.
+2. In `DUTY_WATCH.md`, the latest entry under "Watch entries". Leave older
+   entries unread unless this task needs them. Present state is in
+   `PROJECT_STATE.md`, read above.
 3. `docs/governance/NAMING_CONVENTIONS.md`.
 4. The budget and test checklists in
    `docs/governance/CODE_QUALITY_STANDARDS.md`: sections "3. Code size
