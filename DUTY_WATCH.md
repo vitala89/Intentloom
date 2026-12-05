@@ -7,43 +7,13 @@ The metaphor is a ship's watch: every agent accepts responsibility for the
 current state, records what happened during the watch, and leaves the repository
 in a condition that the next watch can safely understand and continue.
 
-## Current watch status
-
-Updated 2026-12-05. Main: `3596ffa` (PR #679). This section holds the present
-state only. Replace it; do not append to it. Detail lives in
-[`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
-
-- **Stage:** personal experimental project. Packages stabilization program P1
-  to P6 is active, current slice P1K. See `PROJECT_STATE.md` "Project stage".
-- **P1K.12:** merged (PR #655).
-- **P1K.13:** design merged (PR #658, `7911573`), corrected (PR #661).
-  Section 28.18 rows 1 to 10 accepted on 2026-12-04 (PR #663). Row 11 is
-  pending. Implementation is not authorized. P1K.14 to P1K.17 not started.
-- **Meridian local traceability:** design merged (PR #660). Independent review
-  and Owner approval pending. No implementation.
-- **Desktop:** in development. Screens are first sketches. Final design system
-  and design brief handoff not delivered. The Tauri host registers Neutron
-  Approve and Apply behind explicit approval.
-- **Neutron and Undo:** N5, N6 slices 1 to 5, mutation slices 1 to 5.1, Desktop
-  mutation D1 to D5 and DL, verification recovery V1, Undo U1 to U3, and R1 to
-  R4D are merged. Undo U4 and Desktop Undo U5 not started. R4A topology is
-  frozen.
-- **Releases:** npm `latest` is `1.0.2`, `next` is `1.0.0`. The next published
-  version is undecided. See `docs/releases/RELEASE_STATE.md`.
-- **Governance:** tool attribution lines are permitted (PR #662).
-  Repository content is English only, and pull requests follow the
-  `write-pull-request` skill (PR #664). Naming conventions are enforced
-  on main (PR #677). One agent reading list is on main (PR #678).
-  ADR-0045 to ADR-0050 name the Project Owner as decider (PR #679).
-- **Next first action:** the Project Owner decides section 28.18 row 11 by
-  naming a verified design-merge commit. Until then, do not start P1K.13.
-
-Older status text is kept unchanged in
-[`docs/journal/duty-watch/status-history-2026-12-04.md`](docs/journal/duty-watch/status-history-2026-12-04.md).
+Present state belongs in [`PROJECT_STATE.md`](PROJECT_STATE.md). This file
+holds handoff entries only.
 
 ## Watch rules
 
-- Read the latest entry and the status section before starting work.
+- Read [`PROJECT_STATE.md`](PROJECT_STATE.md) and the latest entry before
+  starting work. Do not add a status section to this file.
 - Verify important claims against code, Git history, pull requests, releases,
   and CI.
 - Never overwrite historical entries to hide mistakes or overwrite unfinished
@@ -65,8 +35,7 @@ These limits are canonical in
 [`docs/governance/DOCUMENTATION_BOUNDARIES.md`](docs/governance/DOCUMENTATION_BOUNDARIES.md)
 and enforced by `tests/documentation-boundaries.test.ts`.
 
-- **Status section:** at most 40 non-blank lines. One bullet per active stream,
-  present state only. Rewrite it; never append history to it.
+- **No status section.** Present state belongs in `PROJECT_STATE.md`.
 - **Entries:** at most 10 in this file, newest first, only under
   "Watch entries". When a new entry would make 11, move the oldest entry
   unchanged to `docs/journal/duty-watch/YYYY-MM.md` for its month, newest
@@ -88,6 +57,36 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, separate index, state, and handoff records
+
+- **Status:** complete for the documentation change. Pull request opened.
+  Not merged.
+- **Agent/tool:** Cursor Grok 4.7, for the Project Owner.
+- **Branch:** `docs/separate-index-state-handoff`.
+- **Objective:** keep the documentation index, current state, and handoff
+  log in separate records.
+- **Owner decision:** `PROJECT_STATE.md` holds current state.
+  `DUTY_WATCH.md` holds handoff entries only.
+- **Completed:** the index status narrative moved unchanged to
+  `docs/journal/docs-index-status.md` and is linked once from
+  `docs/README.md`. The state header is `Last verified: 2026-12-05`, with
+  no commit or pull request. Governance facts that were only in the removed
+  status block are in project state, including the merged ADR decider
+  correction. The reading list, workflow, boundaries, and boundary test no
+  longer tell agents to write status into Duty Watch. The oldest entry
+  rotated unchanged into `docs/journal/duty-watch/2026-12.md`. P1K.13 was
+  not changed.
+- **Validation:** `pnpm verify` passed (407 files, 3447 passed, 3 skipped).
+  Typecheck, lint, format check, build, and `git diff --check` succeeded.
+  Staged checks passed. `pnpm docs:build` completed in 5.20s.
+- **Not completed / risks:** the archived index narrative still describes
+  P1K.13 design as proposed. Current state is `PROJECT_STATE.md`. Section
+  28.18 row 11 stays pending.
+- **Next first action:** review the pull request for
+  `docs/separate-index-state-handoff`. The Project Owner decides section
+  28.18 row 11 by naming a verified design-merge commit. Until then, do not
+  start P1K.13.
 
 ### 2026-12-05, architecture package list matches the workspace
 
@@ -284,30 +283,3 @@ month, newest first. They are history, not current authority.
   change. `git diff --check` PASS. `pnpm verify` PASS: 404 test files, 3413
   passed, 3 skipped; typecheck, lint, format check, and build succeeded.
 - **Next:** review and merge by the Project Owner.
-
-### 2026-12-04, P1K.13 section 28.18 rows 1-10 accepted
-
-- **Status:** complete for the documentation change. Pull request opened. Not
-  merged. Stacked on the pull request for `docs/p1k13-design-review-fixes`
-  (#661) so the diff shows only this record.
-- **Agent/tool:** Claude Code (Claude Sonnet 5.5), for the Project Owner.
-- **Branch:** `docs/p1k13-owner-acceptance-rows-1-10`
-- **Triage:** 1/10, documentation only. Stop condition: validated record of the
-  owner decision with an open pull request.
-- **Owner decision:** at 2026-12-04 22:11 Europe/Berlin, in the supervising
-  conversation, the Project Owner accepted rows 1 through 10 of section 28.18
-  in an explicit statement. The rows were accepted as written. There is no GitHub review identifier for it.
-- **Completed:** `SYSTEM_DESIGN.md` section 28 status line, section 28.1 note,
-  section 28.18 intro, acceptance record and rows 1 through 10 now read
-  **ACCEPTED**. Section 28.21 keeps its review wording and points to the
-  acceptance. `PROJECT_STATE.md` and the stabilization plan carry the same
-  state.
-- **Local verification:** `git diff --check` PASS. `pnpm verify` PASS: 404 test
-  files, 3413 passed, 3 skipped; typecheck, lint, format check, and build
-  succeeded.
-- **Not completed, by design:** row 11 stays **PENDING**. No statement
-  authorizes implementation. The Project Owner must name a verified commit
-  (`7911573` or `e377b29`) in a separate statement. P1K.13 implementation, and
-  P1K.14 through P1K.17, have not started.
-- **Next:** review and merge #661 and this pull request. Then the Project Owner
-  decides row 11.

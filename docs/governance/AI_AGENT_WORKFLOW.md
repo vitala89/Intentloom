@@ -109,6 +109,9 @@ reason, scope, owner or responsible area, and expiry or review trigger.
 
 Before declaring completion:
 
+Present state goes in `PROJECT_STATE.md`. `DUTY_WATCH.md` receives the handoff
+entry only. Do not add a status section there.
+
 - update `PROJECT_STATE.md` when durable state changed;
 - append a Duty Watch entry describing work, evidence, unfinished items, and the
   exact next action;
@@ -226,8 +229,9 @@ The final Duty Watch entry follows the
 - what was not completed, and risks or code-budget exceptions;
 - one concrete next first action.
 
-Update the "Current watch status" section when the present state changed, and
-rotate the oldest entry to the archive when the file would hold more than ten.
+Update `PROJECT_STATE.md` when the present state changed. Do not add a status
+section to `DUTY_WATCH.md`. Rotate the oldest entry to the archive when the
+file would hold more than ten.
 
 A new agent must be able to continue without reconstructing the previous session
 from chat history.

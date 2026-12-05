@@ -3,10 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 // Limits are canonical in docs/governance/DOCUMENTATION_BOUNDARIES.md.
-const DUTY_WATCH_STATUS_MAX_LINES = 40;
 const DUTY_WATCH_MAX_ENTRIES = 10;
 const DUTY_WATCH_ENTRY_MAX_LINES = 40;
 const PROJECT_STATE_MAX_LINES = 250;
+const LAST_VERIFIED = /^Last verified: \d{4}-\d{2}-\d{2}\.$/;
 
 const ENTRY_HEADING = /^### (\d{4}-\d{2}-\d{2}),/;
 
@@ -33,15 +33,11 @@ function entryStarts(lines: string[], from: number, to: number): number[] {
 
 describe("DUTY_WATCH.md boundaries", () => {
   const lines = readRoot("DUTY_WATCH.md");
-  const [statusFrom, statusTo] = sectionRange(lines, "## Current watch status");
   const [entriesFrom, entriesTo] = sectionRange(lines, "## Watch entries");
   const starts = entryStarts(lines, entriesFrom, entriesTo);
 
-  it("keeps the status section short", () => {
-    const nonBlank = lines
-      .slice(statusFrom, statusTo)
-      .filter((line) => line.trim() !== "");
-    expect(nonBlank.length).toBeLessThanOrEqual(DUTY_WATCH_STATUS_MAX_LINES);
+  it("has no current watch status section", () => {
+    expect(lines.includes("## Current watch status")).toBe(false);
   });
 
   it("keeps entries only under Watch entries", () => {
@@ -78,8 +74,14 @@ describe("DUTY_WATCH.md boundaries", () => {
 });
 
 describe("PROJECT_STATE.md boundaries", () => {
+  const lines = readRoot("PROJECT_STATE.md");
+
   it("stays a short snapshot", () => {
-    const lines = readRoot("PROJECT_STATE.md");
     expect(lines.length).toBeLessThanOrEqual(PROJECT_STATE_MAX_LINES);
+  });
+
+  it("records the verification date without a commit or pull request", () => {
+    const verified = lines.find((line) => line.startsWith("Last verified:"));
+    expect(verified).toMatch(LAST_VERIFIED);
   });
 });
