@@ -2,8 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-08-01
-- **Deciders:** Intentloom Architecture Board
-- **Consulted:** Desktop Team, Settings Architect, Security Team
+- **Deciders:** Project Owner (@vitala89)
 
 ---
 
