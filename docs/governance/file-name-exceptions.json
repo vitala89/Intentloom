@@ -45,7 +45,6 @@
     "tests/memory-security-m4.test.ts",
     "tests/memory-security-s1.test.ts",
     "tests/memory-security-s2.test.ts",
-    "tests/memory-security-s3.test.ts",
     "tests/memory-security-s4.test.ts",
     "tests/memory-security-s5.test.ts",
     "tests/neutron-mutation-slice5-apply.test.ts",

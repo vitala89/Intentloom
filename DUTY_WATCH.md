@@ -101,8 +101,13 @@ month, newest first. They are history, not current authority.
   skipped). Staged checks, the docs build, and the temporary-index checks
   passed. The full run used pinned pnpm 10.12.4 directly after the Corepack
   shim failed to resolve pnpm outside the checkout.
-- **Next first action:** review the naming-policy pull request and its
-  Governance check.
+- **Review follow-up:** allowlisted technical path segments and removed the
+  obsolete exception for `tests/memory-security-s3.test.ts`. The current list
+  has 118 milestone-code paths, 5 dumping-ground basenames, and 14 layer-suffix
+  violations. The updated `pnpm verify` passed (406 files, 3,445 tests passed,
+  3 skipped). Staged checks and the docs build also passed.
+- **Next first action:** review [PR #677](https://github.com/vitala89/Intentloom/pull/677)
+  and its Governance check.
 
 ### 2026-12-04, PROJECT_STATE snapshot
 

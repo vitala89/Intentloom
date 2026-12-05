@@ -66,16 +66,20 @@ case-insensitive patterns:
   optional letter.
 - `#` followed by one or more digits.
 
-Version segments such as `v1` and `v2.10.3` are allowed. Review other uses of
-milestone codes, including exported names, export subpaths, and test titles,
-during code review.
+The technical segments `e2e`, `l10n`, `s3`, `d3`, `w3c`, `h264`, `h265`,
+`p256`, `p384`, and `p521` are allowed as whole segments, case-insensitively.
+For example, `e2e/` and `w3c-trace.ts` pass, while `foo-w3.ts` fails.
+Version segments such as `v1` and `v2.10.3` are also allowed.
+
+Review other uses of milestone codes, including exported names, export
+subpaths, and test titles, during code review.
 
 The [file name checker](../../scripts/check-file-names.mjs) scans Git-tracked
 paths under `packages/`, `apps/`, and `tests/` from the index. It runs in
 `pnpm verify:staged` and in Governance CI. The
 [grandfather list](file-name-exceptions.json) records existing violations by
 rule and exact path. Remove its entry in the same change that removes or
-renames a violating path. New entries are forbidden. A violating directory
+renames a violating path, or makes that path compliant. New entries are forbidden. A violating directory
 is listed once while it contains tracked files.
 
 ## Repository examples

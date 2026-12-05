@@ -6,6 +6,18 @@ const scope = ["packages", "apps", "tests"];
 const exceptionPath = "docs/governance/file-name-exceptions.json";
 const milestone =
   /^(?:[cdehlmnqrsuw][0-9]+[a-z]?|p[0-9]+(?:[a-z][0-9]*[a-z]?)?|(?:phase|slice|ticket|pr)[0-9]+[a-z]?|#[0-9]+)$/i;
+const technicalSegments = new Set([
+  "e2e",
+  "l10n",
+  "s3",
+  "d3",
+  "w3c",
+  "h264",
+  "h265",
+  "p256",
+  "p384",
+  "p521",
+]);
 const genericBasenames = new Set([
   "utils",
   "util",
@@ -37,7 +49,13 @@ export function collectViolations(paths) {
     if (parts.length < 2 || !scope.includes(parts[0])) continue;
 
     for (const [index, name] of parts.entries()) {
-      if (name.split(/[-_.]/).some((segment) => milestone.test(segment))) {
+      const segments = name.toLowerCase().split(/[-_.]/);
+      if (
+        segments.some(
+          (segment) =>
+            !technicalSegments.has(segment) && milestone.test(segment),
+        )
+      ) {
         violations["milestone-code"].add(parts.slice(0, index + 1).join("/"));
       }
     }

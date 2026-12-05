@@ -30,6 +30,26 @@ describe("tracked file naming policy", () => {
     ).toEqual(collectViolations([]));
   });
 
+  it.each([
+    "apps/desktop/e2e/workspace.test.ts",
+    "apps/desktop/src/l10n-copy.ts",
+    "apps/desktop/src/s3-adapter.ts",
+    "apps/desktop/src/d3-chart.ts",
+    "apps/desktop/src/w3c-trace.ts",
+    "apps/desktop/src/h264-encoder.ts",
+    "apps/desktop/src/h265-encoder.ts",
+    "apps/desktop/src/p256-signature.ts",
+    "apps/desktop/src/p384-signature.ts",
+    "apps/desktop/src/P521-signature.ts",
+  ])("allows the technical segment in %s", (path) => {
+    expect(collectViolations([path])["milestone-code"]).toEqual([]);
+  });
+
+  it("still rejects a milestone segment beside a technical segment", () => {
+    const file = "apps/desktop/e2e/foo-w3.ts";
+    expect(collectViolations([file])["milestone-code"]).toEqual([file]);
+  });
+
   it("checks bare file basenames and keeps meaningful role suffixes", () => {
     const names = [
       "utils",
