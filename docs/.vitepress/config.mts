@@ -7,8 +7,13 @@ export default defineConfig({
   base: "/Intentloom/",
   cleanUrls: true,
   ignoreDeadLinks: true,
-  // Duty Watch and project state archives are verbatim history, not site pages.
-  srcExclude: ["journal/duty-watch/**", "journal/project-state/**"],
+  // Verbatim history is not a site page: Duty Watch, project state, and the
+  // documentation index status narrative.
+  srcExclude: [
+    "journal/duty-watch/**",
+    "journal/project-state/**",
+    "journal/docs-index-status.md",
+  ],
 
   themeConfig: {
     nav: [
