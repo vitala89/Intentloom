@@ -132,6 +132,7 @@ U4 and Desktop Undo U5 have not started.
 - [Releases](releases/) and [dogfooding records](releases/dogfooding/) — what shipped and what was exercised.
 - [Archive](archive/implementation-plans/README.md) — historical implementation plans. Not current authority.
 - [Duty Watch archive](journal/duty-watch/README.md) — older Duty Watch entries by month. Not current authority.
+- [Project State archive](journal/project-state/2026-12-04.md) — the full earlier `PROJECT_STATE.md`. Not current authority.
 - Guides, reference, concepts, specs, desktop, compatibility, audits, security, and journal remain beside those categories.
 
 ## Start here

@@ -33,6 +33,18 @@ and add the month to `docs/journal/duty-watch/README.md` when the file is new.
 
 Entries follow the [entry template](../templates/DUTY_WATCH_ENTRY.md).
 
+## `PROJECT_STATE.md`
+
+| Part       | Limit             |
+| ---------- | ----------------- |
+| Whole file | at most 250 lines |
+
+The file is a snapshot of the present: releases, what is implemented, active
+focus, invariants, and open blockers. Rewrite the affected line when state
+changes. Do not add CI run lists, merge timestamps, or session detail; link the
+pull request or design document instead. When a rewrite drops text that still
+matters as history, move it unchanged to `docs/journal/project-state/`.
+
 ## Changing a limit
 
 A limit changes only by a Project Owner decision, recorded in this document and
