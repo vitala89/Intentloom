@@ -93,7 +93,7 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/repository-hygiene`.
+- **Branch / PR:** `docs/repository-hygiene`, PR #682.
 - **Objective:** remove tracked IDE files, archive tracked plans and
   historical v0 readiness audits, and index unimplemented directions.
 - **Completed:** removed tracked `.idea/` and ignored it. Moved eight
@@ -112,8 +112,8 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Duty Watch journal prose still names the old
   paths. Those sentences are chronological records. VitePress
   `ignoreDeadLinks` remains true. Other audits stay in `docs/audits/`.
-- **Next first action:** review the pull request for
-  `docs/repository-hygiene`.
+- **Next first action:** review
+  [PR #682](https://github.com/vitala89/Intentloom/pull/682).
 
 ### 2026-12-05, architecture package list matches the workspace
 
