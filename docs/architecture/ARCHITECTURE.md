@@ -461,7 +461,7 @@ dependencies in this documentation increment.
 
 ### Future Inloom editor boundary
 
-The proposed [Inloom architecture](../inloom/ARCHITECTURE.md) isolates
+The proposed [Inloom architecture](../vision/inloom/ARCHITECTURE.md) isolates
 document interaction and replaceable editor engines behind host ports.
 Desktop composes the editor; Core, CLI and MCP do not depend on it.
 Reuse existing application operations and approved Apply for agent

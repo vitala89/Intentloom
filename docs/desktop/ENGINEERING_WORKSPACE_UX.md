@@ -631,7 +631,7 @@ trust store. See the [extension lifecycle](../concepts/EXTENSION_LIFECYCLE.md#fu
 
 ### Future Inloom editor
 
-The [optional Inloom studio](../inloom/README.md) evolves the read-only
+The [optional Inloom studio](../vision/inloom/README.md) evolves the read-only
 viewer into manual editing and later AI-assisted workflows. Preserve
 the same Architecture Live Sync and learning surfaces, keyboard access,
 revision-aware conflicts and offline editing. The editor engine remains

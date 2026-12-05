@@ -534,7 +534,7 @@ authority is implied.
 
 ## Planned optional Inloom development studio
 
-See [Inloom strategy and roadmap](docs/inloom/README.md) for the optional
+See [Inloom strategy and roadmap](docs/vision/inloom/README.md) for the optional
 embedded editor, measured engine selection and future native evolution.
 Keep the existing Desktop host and shared Neutron, evidence, graph and
 extension authorities. Core, CLI and MCP remain editor-independent.
@@ -568,7 +568,7 @@ This section is not a milestone, a sprint, or a current implementation phase.
 Nothing here changes the priorities, exit gates, or sequencing above. No
 timeline or delivery commitment is implied.
 
-- [Project Sable](docs/concepts/PROJECT_SABLE.md).
+- [Project Sable](docs/vision/PROJECT_SABLE.md).
   Status: **FUTURE IDEA — NOT APPROVED FOR IMPLEMENTATION**. A possible later
   direction for engineers who integrate AI agents with an organization's
   existing systems. Development is not considered until the current roadmap
