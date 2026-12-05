@@ -11,6 +11,7 @@ Start here before designing, implementing, or refactoring.
 | Domain language                                       | [Domain modeling](governance/DOMAIN_MODELING.md)                                            |
 | Engineering boundaries and safety                     | [Engineering principles](governance/ENGINEERING_PRINCIPLES.md)                              |
 | File budgets, decomposition, and testing              | [Code quality standards](governance/CODE_QUALITY_STANDARDS.md)                              |
+| Naming conventions                                    | [Naming conventions](governance/NAMING_CONVENTIONS.md)                                      |
 | Desktop and React                                     | [React best practices](governance/REACT_BEST_PRACTICES.md)                                  |
 | Agent workflow                                        | [AI agent workflow](governance/AI_AGENT_WORKFLOW.md)                                        |
 | Repository engineering lifecycle                      | [Engineering lifecycle](governance/ENGINEERING_LIFECYCLE.md)                                |

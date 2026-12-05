@@ -34,8 +34,8 @@ a test seam, lifecycle separation, or demonstrated duplication.
   rules in every adapter.
 - Prefer pure functions and explicit inputs for deterministic behavior.
 - Keep side effects behind narrow, typed interfaces.
-- Avoid generic `utils`, `helpers`, `common`, or `manager` modules that collect
-  unrelated responsibilities.
+- Follow the [naming conventions](NAMING_CONVENTIONS.md) for responsibility-based
+  paths, public names, and tests.
 - A barrel file may re-export cohesive public contracts, but it must not become
   the implementation home for unrelated subsystems.
 

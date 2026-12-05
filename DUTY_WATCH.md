@@ -9,7 +9,7 @@ in a condition that the next watch can safely understand and continue.
 
 ## Current watch status
 
-Updated 2026-12-04. Main: `5dc2bd6` (PR #664). This section holds the present
+Updated 2026-12-05. Base main: `0b60d58` (PR #674). This section holds the present
 state only. Replace it; do not append to it. Detail lives in
 [`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
 
@@ -31,7 +31,8 @@ state only. Replace it; do not append to it. Detail lives in
   version is undecided. See `docs/releases/RELEASE_STATE.md`.
 - **Governance (2026-12-04):** tool attribution lines are permitted (PR #662).
   Repository content is English only, and pull requests follow the
-  `write-pull-request` skill (PR #664).
+  `write-pull-request` skill (PR #664). The naming convention and tracked
+  path checks are on `chore/enforce-naming-conventions` for review.
 - **Next first action:** the Project Owner decides section 28.18 row 11 by
   naming a verified design-merge commit. Until then, do not start P1K.13.
 
@@ -85,6 +86,23 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, naming conventions and enforcement
+
+- **Status:** complete locally and ready for Project Owner review.
+- **Agent/tool:** Codex Cloud.
+- **Branch:** `chore/enforce-naming-conventions`.
+- **Completed:** documented naming rules and added a tracked-path check to
+  staged verification and Governance CI. The initial list records 119
+  milestone-code paths, 5 dumping-ground basenames, and 14 layer-suffix
+  violations. The checker enforces shrink-only exceptions. The full
+  original of the rotated entry is already in the December archive.
+- **Validation:** `pnpm verify` passed (406 files, 3,434 tests passed, 3
+  skipped). Staged checks, the docs build, and the temporary-index checks
+  passed. The full run used pinned pnpm 10.12.4 directly after the Corepack
+  shim failed to resolve pnpm outside the checkout.
+- **Next first action:** review the naming-policy pull request and its
+  Governance check.
 
 ### 2026-12-04, PROJECT_STATE snapshot
 
@@ -277,19 +295,4 @@ month, newest first. They are history, not current authority.
   page.
 - **Validation:** `pnpm verify` and `pnpm docs:build` passed; details in the
   pull request.
-- **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
-
-### 2026-12-03, P1K.13 workspace composition design
-
-- **Status:** design proposed (recorded before PR #658 merged). Not
-  implementation authorization.
-- **Agent/tool:** Cursor.
-- **Branch:** `docs/p1k13-workspace-composition-design`
-- **Completed:** section 28 of the P1K design: Alternative B (two workspace
-  leaves with direct barrel re-exports), measurements, SCC check, five
-  Mermaid sources, the owner matrix, and the Stage A/B test design.
-- **Validation:** `pnpm verify` passed (404 files, 3413 passed, 3 skipped);
-  `pnpm docs:build` passed; Mermaid parse accepted all five diagrams.
-- **Next first action:** at the time, independent review and Owner decision on
-  section 28.18.
 - **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).

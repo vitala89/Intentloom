@@ -104,6 +104,10 @@ history.
 These statements must be revalidated against code, tags, CI, and Git history
 before a new release or implementation milestone is declared complete.
 
+## Repository governance
+
+- [Naming conventions](docs/governance/NAMING_CONVENTIONS.md) define responsibility-based names. Governance CI and staged checks enforce tracked path rules with a shrink-only exception list.
+
 ## Active focus
 
 1. **P1K.13 workspace composition bindings.** Design merged (PR #658,
