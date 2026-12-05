@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-05. Main: `3b6947b` (PR #678).
+Last verified: 2026-12-05. Main: `3596ffa` (PR #679).
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design

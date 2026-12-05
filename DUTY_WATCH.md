@@ -9,7 +9,7 @@ in a condition that the next watch can safely understand and continue.
 
 ## Current watch status
 
-Updated 2026-12-05. Main: `3b6947b` (PR #678). This section holds the present
+Updated 2026-12-05. Main: `3596ffa` (PR #679). This section holds the present
 state only. Replace it; do not append to it. Detail lives in
 [`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
 
@@ -22,7 +22,8 @@ state only. Replace it; do not append to it. Detail lives in
 - **Meridian local traceability:** design merged (PR #660). Independent review
   and Owner approval pending. No implementation.
 - **Desktop:** in development. Screens are first sketches. Final design system
-  and design brief handoff not delivered.
+  and design brief handoff not delivered. The Tauri host registers Neutron
+  Approve and Apply behind explicit approval.
 - **Neutron and Undo:** N5, N6 slices 1 to 5, mutation slices 1 to 5.1, Desktop
   mutation D1 to D5 and DL, verification recovery V1, Undo U1 to U3, and R1 to
   R4D are merged. Undo U4 and Desktop Undo U5 not started. R4A topology is
@@ -33,8 +34,7 @@ state only. Replace it; do not append to it. Detail lives in
   Repository content is English only, and pull requests follow the
   `write-pull-request` skill (PR #664). Naming conventions are enforced
   on main (PR #677). One agent reading list is on main (PR #678).
-  ADR-0045 to ADR-0050 name the Project Owner as decider; that correction
-  is in review on `docs/adr-deciders-project-owner`.
+  ADR-0045 to ADR-0050 name the Project Owner as decider (PR #679).
 - **Next first action:** the Project Owner decides section 28.18 row 11 by
   naming a verified design-merge commit. Until then, do not start P1K.13.
 
@@ -88,6 +88,30 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, architecture package list matches the workspace
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `docs/architecture-repository-structure`.
+- **Objective:** make the architecture structure and README layout match the
+  workspace and the Desktop host.
+- **Completed:** the architecture structure lists all 12 workspace packages
+  and states each package.json dependency. README layout adds
+  `evidence-checker` and names `applye-adoption-report`. Desktop is read
+  surfaces plus host-mediated Approve and Apply
+  (`approve_and_apply_neutron_mutation`). The new structure test fails when
+  a direct child of `packages/` or `apps/` is missing from that section.
+  P1K.13 was not changed.
+- **Validation:** `pnpm verify` passed on `1ba6593` (407 files, 3446 passed,
+  3 skipped). Typecheck, lint, format check, build, and `git diff --check`
+  succeeded. Staged checks passed on that commit.
+- **Not completed / risks:** the guard covers directory names in the
+  structure section. The Tauri host also registers other daemon methods;
+  this record names Neutron D4 Approve and Apply. Architecture text did not
+  previously call Desktop read-only; the README layout did.
+- **Next first action:** review the pull request for
+  `docs/architecture-repository-structure`.
 
 ### 2026-12-05, ADR deciders are the Project Owner
 
@@ -287,19 +311,3 @@ month, newest first. They are history, not current authority.
   P1K.14 through P1K.17, have not started.
 - **Next:** review and merge #661 and this pull request. Then the Project Owner
   decides row 11.
-
-### 2026-12-04, P1K.13 design review corrections
-
-- **Status:** complete for the documentation change (recorded before PR #661
-  merged).
-- **Agent/tool:** Claude Code, for the Project Owner.
-- **Branch / PR:** `docs/p1k13-design-review-fixes`, PR #661.
-- **Completed:** section 28 corrections from the independent review: seventeen
-  barrel-size locks, a test file budget, the exact `LocalWorkspaceSyncState`
-  edit, and new sections 28.21 (review and main CI) and 28.22 (reserved
-  implementation record). `PROJECT_STATE.md` and the stabilization plan
-  record the design merge `7911573`.
-- **Validation:** `pnpm verify` and `pnpm docs:build` passed; details in PR
-  #661.
-- **Next first action:** at the time, Owner decision on section 28.18.
-- **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).
