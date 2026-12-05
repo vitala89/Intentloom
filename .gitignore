@@ -16,6 +16,9 @@ catalog/**/dist/
 # Local-only Intentloom planning material. Never commit by accident.
 .intentloom-private/
 docs/plans/
+
+# JetBrains IDE project files.
+.idea/
 docs/architecture/CURRENT_SYSTEM_INVENTORY.md
 graphify-out/
 docs/.vitepress/dist/
