@@ -106,7 +106,8 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P1K.13 workspace composition bindings.** Design merged (PR #658,
+1. **P1K.13 workspace composition bindings.**
+   [Design](docs/designs/p1k13-workspace-composition/SYSTEM_DESIGN.md) merged (PR #658,
    `7911573`) and corrected (PR #661). Section 28.18 rows 1 to 10 accepted on
    2026-12-04 (PR #663). Row 11 is pending: implementation needs a separate
    Project Owner statement that names a verified design-merge commit.
