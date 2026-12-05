@@ -1,10 +1,11 @@
 # Documentation Boundaries
 
-Operational records are read by every agent at the start of every task. When
-they grow without limit, agents read history instead of the current state, and
-the records stop being useful. This document sets hard limits for those
-records. `tests/documentation-boundaries.test.ts` enforces them, so a pull
-request that breaks a limit fails `pnpm verify` and CI.
+Operational records and documentation are read by every agent at the start of
+every task. When they grow without limit, agents read history instead of the
+current state, and the records stop being useful. This document sets hard
+limits. `tests/documentation-boundaries.test.ts` (root records) and
+`tests/documentation-structure-boundaries.test.ts` (the `docs/` tree) enforce
+them, so a pull request that breaks a limit fails `pnpm verify` and CI.
 
 ## Principles
 
@@ -15,7 +16,10 @@ request that breaks a limit fails `pnpm verify` and CI.
   the original.
 - Put long evidence (CI run lists, measurements, review tables) in the pull
   request description or the design document, and link it.
-- Archives are history, not current authority.
+- Archives are history, not current authority. Do not edit archived text
+  except to repair a link.
+- New work gets a new file. Do not append a new task, slice, or phase to an
+  existing document because it is related.
 
 ## `DUTY_WATCH.md`
 
@@ -57,6 +61,43 @@ merge commits, branch names, or CI runs. Internal refactors with no public
 change, design documents, governance, and test-only changes do not go here;
 their record is the pull request and `DUTY_WATCH.md`. A release moves the
 section under its version heading, which resets the count.
+
+## Design documents
+
+| Part                              | Limit                                 |
+| --------------------------------- | ------------------------------------- |
+| One Design First task             | its own folder `docs/designs/<slug>/` |
+| `docs/designs/*/SYSTEM_DESIGN.md` | at most 1,500 lines                   |
+
+Never add another task's Design First gate to an existing design. A program
+design may link its slice designs; it does not contain them. When a design
+needs more than 1,500 lines, split it by concern inside its folder.
+
+Approved exceptions. They may not grow; the next pull request that edits one
+of them must bring it under the limit or record why it cannot.
+
+| File                                                             | Measured on 2026-12-05 | Reason                                           | Responsible area |
+| ---------------------------------------------------------------- | ---------------------: | ------------------------------------------------ | ---------------- |
+| `docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md` |            1,919 lines | Program design for P1K, written before this rule | Packages program |
+| `docs/designs/p1i3-existing-project-adoption/SYSTEM_DESIGN.md`   |            1,505 lines | Merged design, written before this rule          | Packages program |
+
+## Roadmap and plans
+
+- Every file in `docs/roadmap/` has a line
+  `Status: planned | active | complete | superseded | reference.` with one
+  sentence, within its first five lines. Update it in the same pull request
+  that changes the state.
+- When a plan is complete and holds no rule that still applies, move it
+  unchanged to `docs/archive/roadmap/` and list it in that folder's README.
+- `ROADMAP.md` headings name their state (completed, implemented, active,
+  planned, later). `ROADMAP.md` stays at or under 650 lines.
+- The packages stabilization plan keeps one "Status" section of at most 40
+  non-blank lines and stays at or under 1,500 lines.
+
+## Indexes
+
+`docs/README.md` is an index: links and one-line descriptions, at most 200
+lines. Status narrative belongs in `PROJECT_STATE.md`.
 
 ## Changing a limit
 

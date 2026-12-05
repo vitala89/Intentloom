@@ -171,12 +171,14 @@ Every meaningful task must finish with an accurate handoff in `DUTY_WATCH.md`.
 Update `PROJECT_STATE.md` when durable state changed, and update roadmap, ADR,
 changelog, migration, or reference documentation when applicable.
 
-Keep these records within the limits in
-`docs/governance/DOCUMENTATION_BOUNDARIES.md`: rewrite the status section
-instead of appending to it, keep at most ten entries, and rotate older entries
-to `docs/journal/duty-watch/`. Keep `PROJECT_STATE.md` a snapshot of at most
-250 lines, and keep `CHANGELOG.md` to user-visible changes. `tests/documentation-boundaries.test.ts`
-enforces the limits.
+Keep records and documentation within the limits in
+`docs/governance/DOCUMENTATION_BOUNDARIES.md`: rewrite status sections instead
+of appending to them, keep at most ten Duty Watch entries and rotate older ones
+to `docs/journal/duty-watch/`, keep `PROJECT_STATE.md` a snapshot of at most
+250 lines, keep `CHANGELOG.md` to user-visible changes, give every roadmap file
+a `Status:` line, and start new work in a new file instead of appending to a
+related one. `tests/documentation-boundaries.test.ts` and
+`tests/documentation-structure-boundaries.test.ts` enforce the limits.
 
 A task is incomplete if the implementation is finished but validation, project
 state, or Duty Watch records are stale. If interrupted, record a `partial`
@@ -189,4 +191,4 @@ rather than silently rewriting it.
 
 ## Design First diagram requirement
 
-For new features, integrations and material architecture changes, follow `docs/governance/DESIGN_FIRST_POLICY.md`. Before implementation, create and obtain explicit maintainer approval for a System Design with editable diagrams in `docs/designs/<task-slug>/`. Excalidraw (`.excalidraw`) and draw.io (`.drawio`) require paired SVG previews; Mermaid may be `.md`/`.mmd`. Choose only formats that add value. Preserve existing DDD boundaries, canonical architecture and ADRs. Keep design and implementation PRs separate.
+For new features, integrations and material architecture changes, follow `docs/governance/DESIGN_FIRST_POLICY.md`. Each Design First task gets its own folder; never append a new task to an existing design. Before implementation, create and obtain explicit maintainer approval for a System Design with editable diagrams in `docs/designs/<task-slug>/`. Excalidraw (`.excalidraw`) and draw.io (`.drawio`) require paired SVG previews; Mermaid may be `.md`/`.mmd`. Choose only formats that add value. Preserve existing DDD boundaries, canonical architecture and ADRs. Keep design and implementation PRs separate.

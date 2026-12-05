@@ -54,7 +54,7 @@ This document supplements rather than replaces `docs/governance/AI_AGENT_WORKFLO
 
 ## Diagram sources and previews
 
-New task-specific System Designs belong in `docs/designs/<task-slug>/`; link existing approved designs in their original location rather than duplicating them. Choose only the formats useful for the task, optionally combining them:
+New task-specific System Designs belong in `docs/designs/<task-slug>/`; link existing approved designs in their original location rather than duplicating them. Each Design First task gets its own folder: never append a new task's or slice's gate to an existing design, even a related program design. Size limits are in [Documentation boundaries](DOCUMENTATION_BOUNDARIES.md). Choose only the formats useful for the task, optionally combining them:
 
 - Excalidraw `.excalidraw` for architecture sketches and wireframes; include a corresponding `.svg` preview.
 - diagrams.net `.drawio` for detailed components, integrations and deployment; include a corresponding `.svg` preview.
