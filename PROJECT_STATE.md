@@ -1,10 +1,10 @@
 # Intentloom Project State
 
-Last verified: 2026-12-05. Main: `da41f72` (PR #680).
+Last verified: 2026-12-05.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
-documents. Size limits are in
+documents. `DUTY_WATCH.md` holds handoff entries only. Size limits are in
 [Documentation boundaries](docs/governance/DOCUMENTATION_BOUNDARIES.md). The
 full earlier text of this file is kept unchanged in
 [`docs/journal/project-state/2026-12-04.md`](docs/journal/project-state/2026-12-04.md).
@@ -42,7 +42,8 @@ experiment.
 
 Desktop is in development. The current screens are first sketches that check
 how individual parts work. The final UI and UX design and the design system
-are not defined, and the design brief handoff has not been delivered.
+are not defined, and the design brief handoff has not been delivered. The
+Tauri host registers Neutron Approve and Apply behind explicit approval.
 
 ## Releases
 
@@ -98,6 +99,12 @@ before a new release or implementation milestone is declared complete.
 ## Repository governance
 
 - [Naming conventions](docs/governance/NAMING_CONVENTIONS.md) define responsibility-based names. Governance CI and staged checks enforce tracked path rules with a shrink-only exception list.
+- Tool attribution lines are permitted. Repository text is English. Pull
+  requests follow the
+  [write-pull-request skill](.agents/skills/write-pull-request/SKILL.md).
+- Agents start from one reading list,
+  [AGENT_START_HERE.md](AGENT_START_HERE.md).
+- ADR-0045 through ADR-0050 name the Project Owner as decider.
 
 ## Active focus
 

@@ -8,9 +8,11 @@ request that breaks a limit fails `pnpm verify` and CI.
 
 ## Principles
 
+- `PROJECT_STATE.md` holds the present state. `DUTY_WATCH.md` holds handoff
+  entries only. Do not write current status into `DUTY_WATCH.md`.
 - A state file describes the present. History goes to an archive or stays in
   Git, pull requests, and design documents.
-- Rewrite a status section; never append history to it.
+- Rewrite the present state in `PROJECT_STATE.md`. Do not append history to it.
 - Move content unchanged when archiving. Do not summarize history in place of
   the original.
 - Put long evidence (CI run lists, measurements, review tables) in the pull
@@ -19,12 +21,14 @@ request that breaks a limit fails `pnpm verify` and CI.
 
 ## `DUTY_WATCH.md`
 
-| Part                   | Limit                                       |
-| ---------------------- | ------------------------------------------- |
-| "Current watch status" | at most 40 non-blank lines                  |
-| Entries in the file    | at most 10, newest first                    |
-| One entry              | at most 40 lines                            |
-| Where entries live     | only under "Watch entries", never elsewhere |
+| Part                | Limit                                       |
+| ------------------- | ------------------------------------------- |
+| Entries in the file | at most 10, newest first                    |
+| One entry           | at most 40 lines                            |
+| Where entries live  | only under "Watch entries", never elsewhere |
+
+`DUTY_WATCH.md` has no current-status section. Present state belongs in
+`PROJECT_STATE.md`.
 
 Rotation: when a new entry would make 11, move the oldest entry unchanged to
 `docs/journal/duty-watch/YYYY-MM.md` for the month in its heading. Keep newest
@@ -38,6 +42,9 @@ Entries follow the [entry template](../templates/DUTY_WATCH_ENTRY.md).
 | Part       | Limit             |
 | ---------- | ----------------- |
 | Whole file | at most 250 lines |
+
+The header line is `Last verified: YYYY-MM-DD`. It names the date of the last
+check and does not include a commit hash or a pull request number.
 
 The file is a snapshot of the present: releases, what is implemented, active
 focus, invariants, and open blockers. Rewrite the affected line when state
