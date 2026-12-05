@@ -9,7 +9,7 @@ in a condition that the next watch can safely understand and continue.
 
 ## Current watch status
 
-Updated 2026-12-05. Base main: `0b60d58` (PR #674). This section holds the present
+Updated 2026-12-05. Main: `4d06d9f` (PR #677). This section holds the present
 state only. Replace it; do not append to it. Detail lives in
 [`PROJECT_STATE.md`](PROJECT_STATE.md) and the linked records.
 
@@ -29,10 +29,11 @@ state only. Replace it; do not append to it. Detail lives in
   frozen.
 - **Releases:** npm `latest` is `1.0.2`, `next` is `1.0.0`. The next published
   version is undecided. See `docs/releases/RELEASE_STATE.md`.
-- **Governance (2026-12-04):** tool attribution lines are permitted (PR #662).
+- **Governance:** tool attribution lines are permitted (PR #662).
   Repository content is English only, and pull requests follow the
-  `write-pull-request` skill (PR #664). The naming convention and tracked
-  path checks are on `chore/enforce-naming-conventions` for review.
+  `write-pull-request` skill (PR #664). Naming conventions are enforced
+  on main (PR #677). One agent reading list is in review
+  (PR #678).
 - **Next first action:** the Project Owner decides section 28.18 row 11 by
   naming a verified design-merge commit. Until then, do not start P1K.13.
 
@@ -86,6 +87,27 @@ Older entries and the earlier status text are in
 month, newest first. They are history, not current authority.
 
 ## Watch entries
+
+### 2026-12-05, one agent reading list
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor cloud agent.
+- **Branch / PR:** `docs/consolidate-agent-entry-points`, PR #678.
+- **Objective:** replace the three startup reading lists with one tiered list.
+- **Completed:** `AGENT_START_HERE.md` is the only list. `AGENTS.md` is
+  obligations and links (79 lines). Cursor rules point at that list. Design
+  First gains a Proposed behavior-preserving refactor track. Always-tier byte
+  sizes are in the pull request. The condensed 2026-12-04 project-stage entry
+  left this file; its full original was already in
+  `docs/journal/duty-watch/2026-12.md`.
+- **Validation:** `pnpm verify` passed on `0d40db1` (406 files, 3445 passed,
+  3 skipped). After this handoff, `tests/documentation-boundaries.test.ts`
+  passed.
+- **Not completed / risks:** the refactor track stays Proposed until the
+  Project Owner sets its status to Accepted. P1K.13 was not changed.
+- **Next first action:** review
+  [PR #678](https://github.com/vitala89/Intentloom/pull/678). If that track
+  should be in force, change its status line from Proposed to Accepted.
 
 ### 2026-12-05, naming conventions and enforcement
 
@@ -286,18 +308,3 @@ month, newest first. They are history, not current authority.
   before starting its implementation.
 - **Evidence:** baseline `26bb7862` and the
   [Meridian System Design](docs/designs/meridian-local-traceability/SYSTEM_DESIGN.md).
-
-### 2026-12-04, project stage and Desktop design status documentation
-
-- **Status:** complete (recorded before the pull request merged).
-- **Agent/tool:** Claude Code, for the Project Owner.
-- **Branch:** `docs/project-stage-and-desktop-design-status`
-- **Completed:** documented that Intentloom is a personal experimental project,
-  that early code was written by agents without rules on purpose, that the
-  current phase tests agents under written rules, and that Desktop screens are
-  first sketches without a final design system. Touched `README.md`,
-  `PROJECT_STATE.md`, the stabilization plan, Desktop docs, and the docs home
-  page.
-- **Validation:** `pnpm verify` and `pnpm docs:build` passed; details in the
-  pull request.
-- **Full original entry:** [`docs/journal/duty-watch/2026-12.md`](docs/journal/duty-watch/2026-12.md).

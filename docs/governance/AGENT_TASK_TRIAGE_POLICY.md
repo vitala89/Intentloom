@@ -76,12 +76,14 @@ acts on**, not a setting the agent applies to itself.
 
 **Cursor** (verified from this repository's `.cursor/rules/*.mdc`):
 always-apply carriers are `.cursor/rules/session-start.mdc`,
-`.cursor/rules/task-triage.mdc`, and `.cursor/rules/grilling.mdc`. The first two
-point at this file and at `AGENT_START_HERE.md`; they must not copy the rubric
-or routing table. `grilling.mdc` points at `.agents/skills/grilling/SKILL.md`
-and must not copy that interview.
-Model and effort are the user's picker. The agent prints the required verdict
-above, including the role (`cheapest`, `mid`, or `frontier`), and continues.
+`.cursor/rules/task-triage.mdc`, and `.cursor/rules/grilling.mdc`.
+`session-start.mdc` points at the single reading list in `AGENT_START_HERE.md`.
+`task-triage.mdc` points at this file when that list includes non-trivial
+routing. Neither copies the rubric or the routing table. `grilling.mdc` points
+at `.agents/skills/grilling/SKILL.md` and must not copy that interview.
+Model and effort are the user's picker. When the reading list includes
+non-trivial routing, the agent prints the required verdict above, including
+the role (`cheapest`, `mid`, or `frontier`), and continues.
 Cite a concrete model identifier only when this session's tool schema lists it.
 Do not assume a context-window size. Do not spawn subagents unless the user
 asked. Do not switch the session model.
@@ -92,9 +94,10 @@ to this same canon rather than duplicating the table.
 
 ## Required verdict
 
-Print this block before planning or editing, and again after a material scope
-change. Carriers point here. They do not keep a second copy of the rubric or
-the routing table.
+Read this document when the tiered list in `AGENT_START_HERE.md` includes
+non-trivial routing. Then print this block before planning or editing, and
+again after a material scope change. Carriers point here. They do not keep a
+second copy of the rubric or the routing table.
 
 ```text
 Task:

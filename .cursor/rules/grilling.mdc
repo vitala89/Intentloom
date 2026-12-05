@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Grilling (this repository)
 
+The only reading list is `AGENT_START_HERE.md`. This file does not add another.
+
 After session-start and triage, if this task is new design, a new feature with
 more than one honest approach, an architectural choice, or triage Ambiguity = 2,
 read `.agents/skills/grilling/SKILL.md` and run that interview **before**

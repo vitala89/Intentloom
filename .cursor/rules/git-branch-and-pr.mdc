@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Branch, commit, pull request
 
+The only reading list is `AGENT_START_HERE.md`. This file does not add another.
+
 - Never commit on `main` or `v*`. If work is on local `main`, move it to
   `<type>/<short-kebab>` first (`feat`, `fix`, `docs`, `chore`, …).
 - Forbidden branch prefixes: `cursor/`, `claude/`, `codex/`, `agent/`, `bot/`.

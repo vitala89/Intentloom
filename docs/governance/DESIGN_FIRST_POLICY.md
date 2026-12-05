@@ -4,7 +4,7 @@ Status: proposed. Applies to Intentloom features, integrations, and material arc
 
 ## Mandatory sequence
 
-1. **Discover:** read `AGENTS.md`, `AGENT_START_HERE.md`, `docs/README.md`, canonical architecture/governance documents, relevant ADRs, current code and tests. Identify existing boundaries and avoid duplicate guidance.
+1. **Discover:** follow the tiered reading list in `AGENT_START_HERE.md` for this scope, then read `docs/README.md`, relevant ADRs, current code, and tests. Identify existing boundaries and avoid duplicate guidance.
 2. **Design:** prepare a reviewable System Design document before writing implementation code. Put new feature-specific designs under `docs/designs/<task-slug>/`; link existing canonical designs without duplicating them. Reuse existing ADRs; write a new ADR only for durable unresolved decisions.
 3. **Review:** obtain explicit maintainer approval of the design. A design PR must not contain feature implementation. Record alternatives, trade-offs and unresolved questions.
 4. **Implement:** only after approval, open a separate implementation PR linking the approved design and ADRs. Any material design deviation requires an updated review before proceeding.
@@ -36,13 +36,33 @@ Planning fields added to this policy do not, by themselves, revoke a design the 
 
 ## Scope and exceptions
 
-Full design review is required for new features, external integrations, cross-boundary behavior, public contracts, persistence changes, security-sensitive changes, and substantial refactors. Small documentation edits, isolated test maintenance, and trivial fixes with no architectural impact may use a short impact statement instead. The author must justify the classification. Ambiguous cases use design review.
+Full design review is required for new features, external integrations, cross-boundary behavior, public contracts, persistence changes, security-sensitive changes, and substantial refactors. The behavior-preserving refactor track below is a narrower case, and it applies only when that section's status is Accepted. Small documentation edits, isolated test maintenance, and trivial fixes with no architectural impact may use a short impact statement instead. The author must justify the classification. Ambiguous cases use design review.
 
 An urgent fix may use an abbreviated design and expedited explicit approval, and must still describe its boundary, risk, and verification. No agent may self-approve or treat silence as approval.
 
 Before explicit owner approval, the allowed work is repository investigation, running existing tests, planning baseline characterization, and writing the test design. Do not start new feature implementation, a migration, or new feature tests before that approval. A material deviation from an approved design needs a new review and approval before the implementation continues.
 
 Design and implementation stay in separate pull requests for every change that requires this gate.
+
+## Behavior-preserving refactor track
+
+Status: Accepted by the Project Owner on 2026-12-05
+
+This track is authorized only when the status line above reads Accepted. The
+Project Owner sets that status by editing the line. While the status reads
+Proposed, substantial refactors stay on the full gate in Scope and exceptions.
+
+When the status is Accepted, a refactor that changes no runtime behavior and
+no public contract may skip the separate design pull request. The
+implementation pull request must include all three of the following:
+
+- characterization tests that lock the behavior being refactored;
+- a before/after structure summary;
+- the measured file metrics.
+
+New features, integrations, and boundary changes keep the full gate: the
+mandatory sequence, a separate design pull request, and explicit maintainer
+approval.
 
 ## PR checklist
 

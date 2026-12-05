@@ -1,81 +1,102 @@
 # Intentloom Agent Entry Point
 
-This is the mandatory starting point for every AI agent and human contributor
-working in this repository.
+This file is the only mandatory reading list for every agent and contributor.
+Do not keep a second list in `AGENTS.md`, `.cursor/rules/`, or another
+document. `AGENTS.md` states standing obligations. It is not a startup index.
+If you opened `AGENTS.md` first, follow this list and do not restart it.
 
-## Before any task
+Do not begin implementation from the user prompt alone. The documentation
+index is `docs/README.md`. Use it to resolve a document this list names. Do
+not substitute guessed filenames or rules remembered from another repository.
 
-Read, in order:
+## Always
 
-1. `AGENTS.md`
-2. `PROJECT_STATE.md`
-3. `DUTY_WATCH.md`
-4. `docs/governance/ENGINEERING_PRINCIPLES.md`
-5. `docs/governance/CODE_QUALITY_STANDARDS.md`
-6. `docs/governance/DOMAIN_MODELING.md`
-7. `docs/governance/AI_AGENT_WORKFLOW.md`
-8. `docs/governance/ENGINEERING_LIFECYCLE.md` for the repository lifecycle
-9. `docs/governance/DESIGN_FIRST_POLICY.md` for the mandatory design-before-implementation gate
-10. `docs/governance/ACCESSIBILITY.md` when the task changes a user-facing interface
-11. The relevant specification, ADRs, roadmap documents, package documentation,
-    technology-specific governance, and code for the requested task
+Read these before planning or editing any task:
 
-Do not begin implementation from the user prompt alone. `AGENTS.md` requires
-the architecture preflight below. `docs/README.md` is the documentation index
-and source-of-truth map. Do not substitute guessed filenames or remembered
-rules from another repository.
+1. `PROJECT_STATE.md` for the phase and active milestone.
+2. In `DUTY_WATCH.md`, the current watch status and the latest entry under
+   "Watch entries". Leave older entries unread unless this task needs them.
+3. `docs/governance/NAMING_CONVENTIONS.md`.
+4. The budget and test checklists in
+   `docs/governance/CODE_QUALITY_STANDARDS.md`: sections "3. Code size
+   budgets" and "4. Function and method budgets", and section "5.
+   Testability requirements" through its opening checklist. Stop before
+   "Test planning before implementation".
+5. `AGENTS.md` for standing obligations. It does not contain a reading list.
+
+## By scope
+
+Read the rows that match the task. Skip the rest.
+
+- Packages, architecture, or domain behavior:
+  `docs/architecture/ARCHITECTURE.md` and
+  `docs/governance/DOMAIN_MODELING.md`.
+- Desktop UI: `docs/governance/REACT_BEST_PRACTICES.md` and
+  `docs/governance/ACCESSIBILITY.md`.
+- A new feature, an integration, or a boundary change:
+  `docs/governance/DESIGN_FIRST_POLICY.md`.
+- Commits and pull requests: the Authorship transition in
+  `docs/governance/ENGINEERING_LIFECYCLE.md`, and
+  `.agents/skills/write-pull-request/SKILL.md`.
+- Non-trivial routing: `docs/governance/AGENT_TASK_TRIAGE_POLICY.md`. Print
+  its verdict before planning or editing. Do not copy the rubric.
+
+## On demand
+
+Read these only when the task needs them:
+
+- The rest of `docs/governance/ENGINEERING_LIFECYCLE.md` (SWOT, RACI, RAID,
+  and planning).
+- Other governance documents, including
+  `docs/governance/ENGINEERING_PRINCIPLES.md` and
+  `docs/governance/AI_AGENT_WORKFLOW.md`.
+- The specification, ADRs, roadmap, package docs, and code for this task.
 
 ## Required opening check
 
-Before changing files, state internally or in the task plan:
+Before changing files, record:
 
 - the current project phase and active milestone;
-- the last completed duty watch entry;
+- the latest Duty Watch entry;
 - how the task fits the roadmap;
-- which canonical architecture/governance documents apply to the affected scope;
-- which architectural boundaries it may affect and the required dependency
-  direction;
-- the owning bounded context and established ubiquitous-language terms when
-  domain behavior is affected;
-- the current size and responsibilities of touched implementation files;
-- the applicable file/function budgets and planned extraction points for any
-  oversized file;
-- the relevant frontend, backend, TypeScript, React, Rust, Tauri, security, or
-  other technology guidance and required tests;
-- which validations and documentation updates will be required;
-- whether a material architecture decision is unanswered by existing docs and
-  therefore requires an ADR or explicit maintainer decision rather than a guess;
+- which canonical documents from the tiers above apply;
+- which architectural boundaries and dependency direction the task may affect;
+- the owning language terms when domain behavior changes;
+- the current size of touched implementation files, the budgets in the Always
+  tier, and the extraction point for any oversized file;
+- the technology guidance and tests this scope requires;
+- whether an unanswered durable architecture choice needs an ADR or an
+  explicit maintainer decision;
 - whether grilling applies (new design, competing approaches, architecture, or
   Ambiguity = 2) per `docs/governance/MATT_POCOCK_SKILLS_ADOPTION.md`.
 
-If repository evidence conflicts with `PROJECT_STATE.md` or `DUTY_WATCH.md`,
-stop treating those files as authoritative, inspect Git history, pull requests,
-tests, and code, then correct the stale state as part of the task.
+If `PROJECT_STATE.md` or `DUTY_WATCH.md` conflicts with Git history, pull
+requests, tests, or CI, treat that evidence as truth and correct the stale
+record in the same task.
 
 ## Required closing check
 
-A task is not complete until the agent has:
+A task is complete only when the agent has:
 
 - implemented or documented the requested change;
-- run the relevant validation;
-- reviewed the resulting diff;
-- confirmed the implementation follows the canonical architecture documents
-  identified during preflight, or documented the accepted decision that changes
-  them;
-- confirmed that new or substantially changed files satisfy the code-quality
-  budgets, or documented an approved exception;
-- avoided growth of existing oversized files, or recorded the required
-  decomposition evidence and follow-up;
-- updated `PROJECT_STATE.md` when the durable current state changed;
-- appended or updated `DUTY_WATCH.md` with the completed work and next handoff;
-- updated roadmap, ADR, migration notes, or changelog when applicable;
-- confirmed the atomic-commit protocol and ran the repository hooks or their
-  equivalent commands;
-- created commits and a pull request according to repository workflow.
+- run the relevant validation and reviewed the diff;
+- followed the canonical documents for this scope, or recorded an accepted
+  decision that changes them;
+- kept new or substantially changed files inside the code-quality budgets, or
+  recorded an approved exception;
+- avoided growth of an oversized file, or recorded the decomposition follow-up;
+- updated `PROJECT_STATE.md` when durable state changed;
+- updated `DUTY_WATCH.md` with the handoff;
+- updated roadmap, ADR, migration, or changelog documents when they apply;
+- used atomic commits and the repository hooks or the same commands;
+- opened the pull request with the repository workflow.
 
-Never claim completion without evidence. Never invent completed milestones, test
-results, versions, pull requests, or repository state.
+Never claim completion without evidence. Never invent completed milestones,
+test results, versions, pull requests, or repository state.
 
 ## Diagram preflight
 
-Before non-trivial implementation, check `docs/governance/DESIGN_FIRST_POLICY.md` and the approved System Design under `docs/designs/<task-slug>/` (or an existing canonical design location). Check editable diagrams, paired SVG previews for Excalidraw/draw.io, and Mermaid renderability as applicable. Stop for explicit maintainer design approval before changing production code.
+For a new feature, an integration, or a boundary change, follow
+`docs/governance/DESIGN_FIRST_POLICY.md` before production code. The
+behavior-preserving refactor track in that policy is in force. Its status
+is Accepted by the Project Owner on 2026-12-05.

@@ -1,7 +1,8 @@
 # Intentloom documentation
 
 This is the documentation index and the architecture source-of-truth map.
-Start here before designing, implementing, or refactoring.
+Agents follow the tiered reading list in [`AGENT_START_HERE.md`](../AGENT_START_HERE.md),
+then use this index to resolve a document the list names.
 
 ## Source of truth
 
