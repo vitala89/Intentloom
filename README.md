@@ -318,13 +318,18 @@ packages/
 ├── mcp-server/          MCP server (`intentloom-mcp`)
 ├── evidence-provider/   provider evidence contracts
 ├── evidence-git/        local Git evidence
+├── evidence-checker/    project-pinned ESLint discovery and bounded checker execution
 └── evidence-analysis/   evidence analysis and release analysis
-apps/desktop/            Tauri 2 read-only Desktop client and design system
-examples/                minimal, typescript, angular-tauri, adoption report
+apps/desktop/            Tauri 2 Desktop client: read surfaces and host-mediated Approve and Apply
+examples/                minimal, typescript, angular-tauri, applye-adoption-report
 tests/                   cross-package test suite
 docs/                    architecture, governance, decisions, roadmap, releases, archive
 scripts/                 repository tooling
 ```
+
+The Desktop client shows read surfaces and sends Neutron Approve and Apply
+through the Tauri host command `approve_and_apply_neutron_mutation` after
+explicit approval.
 
 ## Architecture and safety
 
