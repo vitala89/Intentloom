@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Architecture boundaries
 
+The only reading list is `AGENT_START_HERE.md`. This file does not add another.
+
 Canon (do not fork a second handbook):
 `docs/governance/ENGINEERING_PRINCIPLES.md`,
 `docs/governance/CODE_QUALITY_STANDARDS.md`,
