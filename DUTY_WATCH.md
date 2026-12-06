@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `test/structure-quality-exception-ownership`
+- **Branch / PR:** `test/structure-quality-exception-ownership`,
+  [PR #688](https://github.com/vitala89/Intentloom/pull/688).
 - **Objective:** stop structure tests from pinning the quality-exceptions
   file.
 - **Completed:** Twelve structure tests no longer hash
@@ -79,8 +80,8 @@ month, newest first. They are history, not current authority.
   in the pull request.
 - **Not completed / risks:** Slice-name text checks stay. Tests outside
   the structure files were not changed.
-- **Next first action:** review the pull request for
-  `test/structure-quality-exception-ownership`.
+- **Next first action:** review
+  [PR #688](https://github.com/vitala89/Intentloom/pull/688).
 
 ### 2026-12-06, file-size baseline ratchet
 
