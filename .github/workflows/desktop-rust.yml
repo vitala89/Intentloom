@@ -41,7 +41,7 @@ jobs:
             fi
           done
           apt_options=(
-            -o Acquire::Retries=0
+            -o Acquire::Retries=3
             -o Acquire::http::Timeout=10
             -o Acquire::https::Timeout=10
           )
