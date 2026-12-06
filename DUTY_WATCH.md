@@ -62,7 +62,7 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `ci/desktop-rust-checks`
+- **Branch / PR:** `ci/desktop-rust-checks`, PR #686.
 - **Objective:** run `cargo fmt`, Clippy, and `cargo test` for the Tauri crate
   in CI.
 - **Completed:** formatted `daemon_launch.rs`. `Cargo.toml` forbids
@@ -80,7 +80,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** GitHub has not run this workflow yet. The SEA
   feasibility job still packages through `tauri build` and does not run these
   checks.
-- **Next first action:** review the pull request and its Desktop Rust check.
+- **Next first action:** review
+  [PR #686](https://github.com/vitala89/Intentloom/pull/686)
+  and its Desktop Rust check.
 
 ### 2026-12-06, package source layout
 
