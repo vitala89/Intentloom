@@ -1,79 +1,65 @@
-import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
+import { defineConfig } from "vitest/config";
+import { classifyTests } from "./scripts/vitest-projects.mjs";
+import { workspaceViteAliases } from "./scripts/workspace-source-aliases.mjs";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
+const projects = classifyTests(root);
+const desktopReact = new URL(
+  "./apps/desktop/node_modules/react/",
+  import.meta.url,
+);
+
+function desktopModule(path: string) {
+  return fileURLToPath(new URL(path, desktopReact));
+}
+
+const serial = { fileParallelism: false } as const;
 
 export default defineConfig({
   resolve: {
     alias: {
-      "@intentloom/core/adoption": fileURLToPath(
-        new URL("./packages/core/src/adoption.ts", import.meta.url),
-      ),
-      "@intentloom/core": fileURLToPath(
-        new URL("./packages/core/src/index.ts", import.meta.url),
-      ),
-      "@intentloom/adapters": fileURLToPath(
-        new URL("./packages/adapters/src/index.ts", import.meta.url),
-      ),
-      "@intentloom/validator/neutron-session": fileURLToPath(
-        new URL(
-          "./packages/validator/src/neutron/session/neutron-session-rpc.ts",
-          import.meta.url,
-        ),
-      ),
-      "@intentloom/validator/neutron-runtime-n2": fileURLToPath(
-        new URL(
-          "./packages/validator/src/neutron/runtime/neutron-runtime-n2.ts",
-          import.meta.url,
-        ),
-      ),
-      "@intentloom/validator": fileURLToPath(
-        new URL("./packages/validator/src/index.ts", import.meta.url),
-      ),
-      "@intentloom/protocol": fileURLToPath(
-        new URL("./packages/protocol/src/index.ts", import.meta.url),
-      ),
-      "@intentloom/application/neutron-session": fileURLToPath(
-        new URL(
-          "./packages/application/src/neutron/session/neutron-session-runtime.ts",
-          import.meta.url,
-        ),
-      ),
-      "@intentloom/application/model-adapter": fileURLToPath(
-        new URL("./packages/application/src/model-adapter.ts", import.meta.url),
-      ),
-      "@intentloom/application/ollama-model-adapter": fileURLToPath(
-        new URL(
-          "./packages/application/src/ollama-model-adapter.ts",
-          import.meta.url,
-        ),
-      ),
-      "@intentloom/application": fileURLToPath(
-        new URL("./packages/application/src/index.ts", import.meta.url),
-      ),
-      "@intentloom/cli": fileURLToPath(
-        new URL("./packages/cli/src/index.ts", import.meta.url),
-      ),
-      react: fileURLToPath(
-        new URL("./apps/desktop/node_modules/react", import.meta.url),
-      ),
-      "react/jsx-runtime": fileURLToPath(
-        new URL(
-          "./apps/desktop/node_modules/react/jsx-runtime.js",
-          import.meta.url,
-        ),
-      ),
-      "react-dom/server": fileURLToPath(
-        new URL(
-          "./apps/desktop/node_modules/react-dom/server.node.js",
-          import.meta.url,
-        ),
-      ),
+      ...workspaceViteAliases(root),
+      // Desktop component tests render with the Desktop React copy. These
+      // pins are not workspace package exports.
+      react: desktopModule("."),
+      "react/jsx-runtime": desktopModule("jsx-runtime.js"),
+      "react-dom/server": desktopModule("../react-dom/server.node.js"),
     },
   },
   test: {
-    include: ["tests/**/*.test.ts"],
-    // Process suites build and pack the same CLI artifact; serialize files so
-    // version synchronization cannot race another build's package writes.
-    fileParallelism: false,
     testTimeout: 15000,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          include: projects.unit,
+          fileParallelism: true,
+          // `vi.mock` of `node:fs/promises` in project-lifecycle tests does not
+          // stay per file when workers are shared, so unit keeps isolation.
+          isolate: true,
+          sequence: { groupOrder: 0 },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "integration",
+          include: projects.integration,
+          ...serial,
+          sequence: { groupOrder: 1 },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "process",
+          include: projects.process,
+          ...serial,
+          sequence: { groupOrder: 2 },
+        },
+      },
+    ],
   },
 });

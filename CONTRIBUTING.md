@@ -44,6 +44,27 @@ Use concise Markdown, state assumptions and unresolved choices explicitly, and
 cite primary documentation for claims about provider or framework behavior.
 Avoid duplicating canonical content: link to the owning document.
 
+## Test runner
+
+Workspace package `exports` point at TypeScript source. A second `source`
+condition would repeat that path. `scripts/workspace-source-aliases.mjs`
+derives one alias map from those exports. Vitest and the Desktop Vite config
+use the full map. `tsconfig.base.json` `paths` use the same map for the
+package entry specifiers the composite build resolves that way. Putting
+every export into `paths` pulls each source file into one program and breaks
+composite `rootDir`. `tests/workspace-source-aliases.test.ts` fails when a
+path disagrees with the export it came from. Vitest also pins `react` and
+`react-dom/server` to `apps/desktop/node_modules` so component tests render
+one React copy. Those pins are not package exports.
+
+`scripts/vitest-projects.mjs` classifies files by what they execute. A file
+that spawns the packed CLI or the daemon executable is the `process` project.
+A file that spawns any other child process is `integration`. In-process files
+are `unit`, including tests that import more than one workspace package,
+because they do not build or pack the CLI. `unit` runs files in parallel.
+`integration` and `process` run serially, in that order, after `unit`, so
+they do not overlap the shared `pnpm build` and `pnpm pack`.
+
 ## Validation
 
 Run the repository's relevant checks, then run `git diff --check`. Documentation
