@@ -52,7 +52,11 @@ requests must add tests and fixtures appropriate to changed schemas or adapters.
 
 Also review formatted file and function budgets, dependency direction, and any
 applicable domain checks. Rust changes should run `cargo fmt`, relevant tests,
-and selected Clippy checks. Tauri changes require an explicit review of
+and selected Clippy checks. The Desktop Rust workflow
+(`.github/workflows/desktop-rust.yml`) runs `cargo fmt --check`,
+`cargo clippy --all-targets -- -D warnings`, and `cargo test` for
+`apps/desktop/src-tauri` on pull requests and on pushes to `main` when
+`apps/desktop/**` or that workflow file changes. Tauri changes require an explicit review of
 capabilities, permissions, scopes, IPC validation, and the native command
 allowlist.
 
