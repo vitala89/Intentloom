@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, file-size baseline ratchet
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `chore/ratchet-file-size-baselines`.
+- **Objective:** lower grandfathered file-size baselines to the measured size
+  and fail when a baseline stays above that measurement.
+- **Completed:** Application `index.ts` is 629 effective and 659 physical.
+  Daemon `index.ts` is 1023 and 1050. Removed `command.ts` and `App.tsx`,
+  both within the 400 and 700 limits. The check allows 5 lines of slack and
+  runs in `pnpm verify`. P1K.13 was not changed. The oldest Duty Watch entry
+  rotated unchanged. The before/after table is in the pull request.
+- **Validation:** `pnpm verify` passed: 409 files, 3469 passed, 3 skipped.
+  Typecheck, lint, format check, build, and `git diff --check` succeeded.
+  Staged checks passed on both commits.
+- **Not completed / risks:** Design documents still cite the old 6,764 / 7,151
+  ceiling as the program-start record. The `exceptions` array was not edited.
+- **Next first action:** review the pull request for
+  `chore/ratchet-file-size-baselines`.
+
 ### 2026-12-06, Desktop Rust CI
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -276,25 +296,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** review
   [PR #678](https://github.com/vitala89/Intentloom/pull/678). If that track
   should be in force, change its status line from Proposed to Accepted.
-
-### 2026-12-05, naming conventions and enforcement
-
-- **Status:** complete locally and ready for Project Owner review.
-- **Agent/tool:** Codex Cloud.
-- **Branch:** `chore/enforce-naming-conventions`.
-- **Completed:** documented naming rules and added a tracked-path check to
-  staged verification and Governance CI. The initial list records 119
-  milestone-code paths, 5 dumping-ground basenames, and 14 layer-suffix
-  violations. The checker enforces shrink-only exceptions. The full
-  original of the rotated entry is already in the December archive.
-- **Validation:** `pnpm verify` passed (406 files, 3,434 tests passed, 3
-  skipped). Staged checks, the docs build, and the temporary-index checks
-  passed. The full run used pinned pnpm 10.12.4 directly after the Corepack
-  shim failed to resolve pnpm outside the checkout.
-- **Review follow-up:** allowlisted technical path segments and removed the
-  obsolete exception for `tests/memory-security-s3.test.ts`. The current list
-  has 118 milestone-code paths, 5 dumping-ground basenames, and 14 layer-suffix
-  violations. The updated `pnpm verify` passed (406 files, 3,445 tests passed,
-  3 skipped). Staged checks and the docs build also passed.
-- **Next first action:** review [PR #677](https://github.com/vitala89/Intentloom/pull/677)
-  and its Governance check.
