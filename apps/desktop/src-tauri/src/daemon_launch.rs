@@ -235,7 +235,9 @@ mod tests {
             &spec,
             io::Error::new(io::ErrorKind::NotFound, "No such file or directory"),
         );
-        assert!(error.message.contains("failed to launch Node for debug daemon"));
+        assert!(error
+            .message
+            .contains("failed to launch Node for debug daemon"));
         assert!(!error.message.contains("packaged daemon"));
     }
 }
