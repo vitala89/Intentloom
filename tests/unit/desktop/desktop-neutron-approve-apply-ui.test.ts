@@ -21,7 +21,7 @@ import { initialMutationReviewUiState } from "../../../apps/desktop/src/neutron/
 describe("Desktop Approve & Apply control", () => {
   it("enables the mutation button only for a current review", async () => {
     const user = userEvent.setup();
-    const onSubmit = vi.fn();
+    const onSubmit = vi.fn<() => void>();
     const enabled = render(
       approveControl("current", { pending: false, settled: false }, onSubmit),
     );

@@ -413,15 +413,17 @@ describe("post-D5 verification-only retry", () => {
 
   it("shows Retry verification only for eligible authoritative states", async () => {
     const user = userEvent.setup();
-    const onRetry = vi.fn();
+    const onRetry = vi.fn<() => void>();
     const failed = render(retryControl("verification-failed", true, onRetry));
-    const retry = screen.getByRole("button", { name: "Retry verification" });
-    expect(retry).toBeEnabled();
+    const retryButton = screen.getByRole("button", {
+      name: "Retry verification",
+    });
+    expect(retryButton).toBeEnabled();
     expect(screen.queryByText("Undo")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Retry Apply" }),
     ).not.toBeInTheDocument();
-    await user.click(retry);
+    await user.click(retryButton);
     expect(onRetry).toHaveBeenCalledOnce();
     expect(await axe(failed.container)).toHaveNoViolations();
     failed.unmount();
