@@ -62,7 +62,7 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/package-source-layout`.
+- **Branch / PR:** `docs/package-source-layout`, PR #685.
 - **Objective:** define package source layout and enforce it. No source files
   move.
 - **Completed:** Source layout is in `NAMING_CONVENTIONS.md`, linked from
@@ -77,7 +77,8 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** `tests/` stays flat. The target table is guidance
   for a later move. Six context `index.ts` barrels and existing unprefixed
   modules stay. The checker does not flag them.
-- **Next first action:** review the pull request for this branch.
+- **Next first action:** review
+  [PR #685](https://github.com/vitala89/Intentloom/pull/685).
 
 ### 2026-12-06, Windows durable file contention
 
