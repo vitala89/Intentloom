@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `chore/ratchet-file-size-baselines`.
+- **Branch / PR:** `chore/ratchet-file-size-baselines`,
+  [PR #687](https://github.com/vitala89/Intentloom/pull/687).
 - **Objective:** lower grandfathered file-size baselines to the measured size
   and fail when a baseline stays above that measurement.
 - **Completed:** Application `index.ts` is 629 effective and 659 physical.
@@ -75,8 +76,8 @@ month, newest first. They are history, not current authority.
   Staged checks passed on both commits.
 - **Not completed / risks:** Design documents still cite the old 6,764 / 7,151
   ceiling as the program-start record. The `exceptions` array was not edited.
-- **Next first action:** review the pull request for
-  `chore/ratchet-file-size-baselines`.
+- **Next first action:** review
+  [PR #687](https://github.com/vitala89/Intentloom/pull/687).
 
 ### 2026-12-06, Desktop Rust CI
 
