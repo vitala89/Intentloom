@@ -81,7 +81,9 @@ month, newest first. They are history, not current authority.
   Coverage passed in 133.44s with those counts. Same machine. Per-package
   numbers are in the pull request.
 - **Not completed / risks:** Thresholds can fail if coverage drops more
-  than two points. Process files still run `pnpm build` and pack.
+  than two points. Process files still run `pnpm build` and pack. The
+  baseline measurement allows 60s because coverage instrumentation
+  exceeds the 15s default on Ubuntu.
 - **Next first action:** review the open pull request.
 
 ### 2026-12-06, package dependency and cycle enforcement
