@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, structure tests and quality exceptions
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `test/structure-quality-exception-ownership`,
+  [PR #688](https://github.com/vitala89/Intentloom/pull/688).
+- **Objective:** stop structure tests from pinning the quality-exceptions
+  file.
+- **Completed:** Twelve structure tests no longer hash
+  `docs/governance/quality-exceptions.json` or require its 629 / 659
+  baseline text. Each asserts that the files it owns are absent from
+  `exceptions` and `grandfatheredBaselines`. Other assertions stay. A
+  scratch commit lowered the application index baseline from 629 to 628.
+  All 19 structure files passed, 27 tests, and that commit was dropped.
+  P1K.13 was not changed. The oldest Duty Watch entry rotated unchanged.
+  PR #687 is merged at `6cecb4f`.
+- **Validation:** `pnpm verify` passed on `2bb931c`: 409 files, 3469
+  passed, 3 skipped. Typecheck, lint, format check, build, and
+  `git diff --check` succeeded. Staged checks passed. The scratch run is
+  in the pull request.
+- **Not completed / risks:** Slice-name text checks stay. Tests outside
+  the structure files were not changed.
+- **Next first action:** review
+  [PR #688](https://github.com/vitala89/Intentloom/pull/688).
+
 ### 2026-12-06, file-size baseline ratchet
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -276,24 +301,3 @@ month, newest first. They are history, not current authority.
   touched.
 - **Next first action:** Project Owner review of the pull request for
   `docs/adr-deciders-project-owner`.
-
-### 2026-12-05, one agent reading list
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor cloud agent.
-- **Branch / PR:** `docs/consolidate-agent-entry-points`, PR #678.
-- **Objective:** replace the three startup reading lists with one tiered list.
-- **Completed:** `AGENT_START_HERE.md` is the only list. `AGENTS.md` is
-  obligations and links (79 lines). Cursor rules point at that list. Design
-  First gains a Proposed behavior-preserving refactor track. Always-tier byte
-  sizes are in the pull request. The condensed 2026-12-04 project-stage entry
-  left this file; its full original was already in
-  `docs/journal/duty-watch/2026-12.md`.
-- **Validation:** `pnpm verify` passed on `0d40db1` (406 files, 3445 passed,
-  3 skipped). After this handoff, `tests/documentation-boundaries.test.ts`
-  passed.
-- **Not completed / risks:** the refactor track stays Proposed until the
-  Project Owner sets its status to Accepted. P1K.13 was not changed.
-- **Next first action:** review
-  [PR #678](https://github.com/vitala89/Intentloom/pull/678). If that track
-  should be in force, change its status line from Proposed to Accepted.

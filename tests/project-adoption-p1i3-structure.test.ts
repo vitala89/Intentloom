@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import * as application from "../packages/application/src/index.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 import { applicationCycles } from "./application-source-cycles.js";
+import { qualityExceptionPathsFor } from "./quality-exception-ownership.js";
 
 const sourceRoot = "packages/application/src";
 
@@ -185,8 +186,11 @@ describe("P1I.3 existing project adoption structure", () => {
       "utf8",
     );
     expect(exceptions).not.toContain("project-adoption");
-    expect(exceptions).toContain('"effectiveCodeLines": 629');
-    expect(exceptions).toContain('"physicalLines": 659');
+    expect(
+      qualityExceptionPathsFor(
+        modules.map((relativePath) => `${sourceRoot}/${relativePath}`),
+      ),
+    ).toEqual([]);
 
     const packageJson = JSON.parse(
       readFileSync("packages/application/package.json", "utf8"),

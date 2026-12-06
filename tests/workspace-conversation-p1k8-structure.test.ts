@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -6,6 +5,7 @@ import * as application from "../packages/application/src/index.js";
 import * as conversationLeaf from "../packages/application/src/workspace/workspace-conversation-store.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 import { applicationCycles } from "./application-source-cycles.js";
+import { qualityExceptionPathsFor } from "./quality-exception-ownership.js";
 
 const sourceRoot = "packages/application/src";
 const leafPath = `${sourceRoot}/workspace/workspace-conversation-store.ts`;
@@ -233,9 +233,7 @@ describe("P1K.8 workspace conversation store structure", () => {
       "utf8",
     );
     expect(exceptions).not.toContain("workspace-conversation-store");
-    expect(createHash("sha256").update(exceptions).digest("hex")).toBe(
-      "00ac5cf01392f531f9640975839236cd44a17e2ca7ad8811ec66533fee34a9ba",
-    );
+    expect(qualityExceptionPathsFor([leafPath])).toEqual([]);
 
     const packageJson = JSON.parse(
       readFileSync("packages/application/package.json", "utf8"),
