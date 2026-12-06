@@ -31,7 +31,7 @@ Canonical guidance used for this design:
 - `docs/architecture/ARCHITECTURE.md` for the application use-case
   boundary. Clients call `@intentloom/application`. Application code
   does not import the CLI, daemon, MCP server, or Desktop.
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md` for the P1H
+- `docs/architecture/packages-stabilization/index-group-leaves.md` for the P1H
   order. Policy and sandbox are the next group after findings and
   SARIF. Continuous audit and the interactive workspace read model
   are later groups.

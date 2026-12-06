@@ -55,7 +55,7 @@ Canonical guidance used for this design:
 - `docs/architecture/ARCHITECTURE.md`. Clients call
   `@intentloom/application`. Application code does not import the CLI,
   daemon, MCP server, or Desktop.
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`, section P1I. This
+- `docs/architecture/packages-stabilization/transaction-and-lifecycle.md`, section P1I. This
   slice moves `adoptProject`, `planProjectAdoption`, and
   `applyProjectAdoption`, and retargets the Approved Apply type imports
   that keep `index.ts` in import cycle 1.

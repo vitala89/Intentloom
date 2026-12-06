@@ -91,7 +91,7 @@ history.
 - **Architecture stabilization:** Desktop R1 to R3 and Backend R4A to R4D
   complete. R4A Neutron topology is frozen.
 - **Packages stabilization P1:** P1A to P1K.12 merged. See
-  [`PACKAGES_STABILIZATION_PLAN.md`](docs/architecture/PACKAGES_STABILIZATION_PLAN.md).
+  [`packages stabilization plan`](docs/architecture/packages-stabilization/README.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
 before a new release or implementation milestone is declared complete.

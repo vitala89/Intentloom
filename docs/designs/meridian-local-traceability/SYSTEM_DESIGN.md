@@ -252,4 +252,4 @@ and authorizations.
 - [Accessibility](../../governance/ACCESSIBILITY.md)
 - [Approved Apply ADR](../../decisions/ADR-0053-approved-apply-transaction-engine.md)
 - [Versioned local protocol ADR](../../decisions/ADR-0008-versioned-local-protocol.md)
-- [Packages stabilization](../../architecture/PACKAGES_STABILIZATION_PLAN.md)
+- [Packages stabilization](../../architecture/packages-stabilization/README.md)

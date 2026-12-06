@@ -100,6 +100,31 @@ month, newest first. They are history, not current authority.
 - **Next first action:** review
   [PR #683](https://github.com/vitala89/Intentloom/pull/683).
 
+### 2026-12-06, packages stabilization plan split by phase
+
+- **Status:** complete for the documentation change. Pull request opened.
+  Not merged.
+- **Agent/tool:** Cursor Grok 4.7, for the Project Owner.
+- **Branch / PR:** `docs/split-packages-stabilization-plan`
+- **Objective:** split the packages stabilization plan so an agent can read
+  one phase, and record proposed audit follow-up slices.
+- **Completed:** plan text moved unchanged into
+  `docs/architecture/packages-stabilization/`. Largest phase file is 573
+  lines. The old path is a pointer. Indexes and design citations point at
+  the phase files. Proposed slices for fixtures, milestone names, CLI
+  presentation, and import cycles await the Project Owner's number and
+  approval. P1K.13 stage text was left unchanged. One canonical-constraint
+  path in the remaining-barrel design now points at the index.
+- **Validation:** `pnpm verify` passed on `9e81639`: 407 test files, 3447
+  passed, 3 skipped. Typecheck, lint, format check, build, and
+  `git diff --check` succeeded. Staged checks passed. The paragraph check
+  is in the pull request.
+- **Not completed / risks:** slice files keep their original wording,
+  including earlier "not merged" sentences. Current status is the index.
+  The proposed slices are not approved.
+- **Next first action:** review the pull request. The Project Owner assigns
+  numbers and approval. P1K.13 section 28.18 row 11 stays pending.
+
 ### 2026-12-05, repository document hygiene
 
 - **Status:** complete. Pull request opened. Not merged.
