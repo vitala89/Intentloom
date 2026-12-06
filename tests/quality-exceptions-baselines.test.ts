@@ -132,6 +132,8 @@ describe("grandfathered baseline ratchet", () => {
     );
   });
 
+  // v8 coverage instruments the TypeScript scanner. On the Ubuntu coverage
+  // job this pass of the grandfathered files exceeds the 15s default.
   it("matches the recorded baselines to the measured files", () => {
     const measured = new Map(
       grandfatheredBaselines.map((entry) => [
@@ -145,5 +147,5 @@ describe("grandfathered baseline ratchet", () => {
         measurements: measured,
       }),
     ).toEqual([]);
-  });
+  }, 60_000);
 });

@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, Vitest projects and coverage
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `perf/vitest-projects-coverage`,
+  [PR #690](https://github.com/vitala89/Intentloom/pull/690).
+- **Objective:** speed up the suite without changing test behavior, and
+  record v8 coverage.
+- **Completed:** Unit files run in parallel. Integration is the two files
+  that spawn git or a repository script. Process is the six files that
+  spawn the packed CLI or daemon, still serial, after unit. Vitest uses
+  the full export alias map. Desktop Vite uses only the
+  `@intentloom/protocol` entries. Composite tsconfig paths stay the entry
+  subset of that map. Per-package thresholds sit two
+  points under the measured floors. Ubuntu Node 22 runs
+  `pnpm test:coverage` and uploads the report. `isolate: false` failed
+  `project-lifecycle` and `project-adoption` mocks, so unit stays isolated.
+  P1K.13 was not changed. The oldest Duty Watch entry rotated unchanged.
+- **Validation:** Before: 409 files, 3469 passed, 3 skipped, 199.47s.
+  `pnpm verify` passed: 412 files, 3476 passed, 3 skipped, test 95.04s.
+  Coverage passed in 133.44s with those counts. Same machine. Per-package
+  numbers are in the pull request.
+- **Not completed / risks:** Thresholds can fail if coverage drops more
+  than two points. Process files still run `pnpm build` and pack. The
+  baseline measurement allows 60s because coverage instrumentation
+  exceeds the 15s default on Ubuntu.
+- **Next first action:** review the open pull request.
+
 ### 2026-12-06, package dependency and cycle enforcement
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -285,27 +313,3 @@ month, newest first. They are history, not current authority.
   `docs/separate-index-state-handoff`. The Project Owner decides section
   28.18 row 11 by naming a verified design-merge commit. Until then, do not
   start P1K.13.
-
-### 2026-12-05, architecture package list matches the workspace
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/architecture-repository-structure`, PR #680.
-- **Objective:** make the architecture structure and README layout match the
-  workspace and the Desktop host.
-- **Completed:** the architecture structure lists all 12 workspace packages
-  and states each package.json dependency. README layout adds
-  `evidence-checker` and names `applye-adoption-report`. Desktop is read
-  surfaces plus host-mediated Approve and Apply
-  (`approve_and_apply_neutron_mutation`). The new structure test fails when
-  a direct child of `packages/` or `apps/` is missing from that section.
-  P1K.13 was not changed.
-- **Validation:** `pnpm verify` passed on `1ba6593` (407 files, 3446 passed,
-  3 skipped). Typecheck, lint, format check, build, and `git diff --check`
-  succeeded. Staged checks passed on that commit.
-- **Not completed / risks:** the guard covers directory names in the
-  structure section. The Tauri host also registers other daemon methods;
-  this record names Neutron D4 Approve and Apply. Architecture text did not
-  previously call Desktop read-only; the README layout did.
-- **Next first action:** review
-  [PR #680](https://github.com/vitala89/Intentloom/pull/680).
