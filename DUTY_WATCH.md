@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `perf/vitest-projects-coverage`.
+- **Branch / PR:** `perf/vitest-projects-coverage`,
+  [PR #690](https://github.com/vitala89/Intentloom/pull/690).
 - **Objective:** speed up the suite without changing test behavior, and
   record v8 coverage.
 - **Completed:** Unit files run in parallel. Integration is the two files
@@ -80,8 +81,8 @@ month, newest first. They are history, not current authority.
   numbers are in the pull request.
 - **Not completed / risks:** Thresholds can fail if coverage drops more
   than two points. Process files still run `pnpm build` and pack.
-- **Next first action:** review the pull request for
-  `perf/vitest-projects-coverage`.
+- **Next first action:** review
+  [PR #690](https://github.com/vitala89/Intentloom/pull/690).
 
 ### 2026-12-06, package dependency and cycle enforcement
 
