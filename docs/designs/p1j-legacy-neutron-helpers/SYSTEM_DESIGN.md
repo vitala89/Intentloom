@@ -97,7 +97,7 @@ that file.
 Canonical guidance used for the recommendation:
 
 - `docs/architecture/ARCHITECTURE.md` for the frozen Neutron layout
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md` for the P1J boundary
+- `docs/architecture/packages-stabilization/legacy-neutron-helpers.md` for the P1J boundary
 - `docs/governance/DESIGN_FIRST_POLICY.md`
 - `docs/governance/DOMAIN_MODELING.md` for Agent Workspace versus
   Neutron Execution

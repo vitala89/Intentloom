@@ -1,0 +1,362 @@
+# Audit follow-up slices (Proposed)
+
+The Project Owner assigns the number and the approval for each slice.
+Status for every slice below is **Proposed**. This section records scope.
+P1K.13 and every other stage stay as they are.
+
+Names and the grandfather list follow
+[naming conventions](../../governance/NAMING_CONVENTIONS.md). The lists below
+were checked against the repository on 2026-12-06. Every path exists.
+Production paths and test paths come from
+[`file-name-exceptions.json`](../../governance/file-name-exceptions.json).
+Cycle members were measured the same day with the static relative-import
+scan in `tests/application-source-cycles.ts`: a TypeScript scan of `.ts` and
+`.tsx` files, resolved to a file, then a strong-component search. A component
+is reported when it contains more than one file. Import edges and re-export
+edges are reported separately. This documentation change does not modify
+those source trees.
+
+## Move test fixtures out of application source
+
+**Scope.** Move the fixture modules that live under
+`packages/application/src` into `tests/`. Fixture catalogs are test data.
+Application source stops re-exporting them.
+
+**Affected files.**
+
+- `packages/application/src/bounded-execution-fixtures.ts`
+- `packages/application/src/continuous-loop-fixtures.ts`
+- `packages/application/src/existing-project-fixtures.ts`
+- `packages/application/src/feature-intent/feature-intent-fixtures.ts`
+- `packages/application/src/foundation/foundation-fixtures.ts`
+- `packages/application/src/harness/harness-benchmark-fixtures.ts`
+- `packages/application/src/inception/inception-fixtures.ts`
+
+These modules re-export or import those fixtures:
+
+- `packages/application/src/bounded-execution-w11.ts`
+- `packages/application/src/continuous-loop-w12.ts`
+- `packages/application/src/existing-project-w9.ts`
+- `packages/application/src/feature-intent/feature-intent-w10.ts`
+- `packages/application/src/foundation/foundation-w2.ts`
+- `packages/application/src/harness/harness-benchmark-sample.ts`
+- `packages/application/src/inception/inception-w1.ts`
+- `tests/application-host-file-system.test.ts`
+
+**Acceptance criteria.**
+
+- The seven fixture modules live under `tests/`.
+- `packages/application/src` has no file whose stem ends in `-fixtures`.
+- Application production modules do not import or re-export those fixture catalogs.
+- The `layer-suffix` grandfather entries for the seven fixture paths are removed in the same change.
+- Existing fixture behavior tests still pass.
+
+**Status.** Proposed.
+
+## Rename milestone-named production files and export subpaths
+
+**Scope.** Rename production files whose names carry a roadmap or milestone
+code, and rename the export subpaths that carry one. Responsibility names
+replace the codes. Public behavior stays the same. Callers of a renamed
+subpath move with the subpath.
+
+**Affected files.**
+
+- `packages/application/src/bounded-execution-w11.ts`
+- `packages/application/src/continuous-loop-w12.ts`
+- `packages/application/src/existing-project-w9.ts`
+- `packages/application/src/feature-intent/feature-intent-w10.ts`
+- `packages/application/src/foundation-w8.ts`
+- `packages/application/src/foundation/foundation-w2.ts`
+- `packages/application/src/foundation/foundation-w3.ts`
+- `packages/application/src/foundation/foundation-w4.ts`
+- `packages/application/src/foundation/foundation-w6.ts`
+- `packages/application/src/foundation/foundation-w7.ts`
+- `packages/application/src/inception/inception-w1.ts`
+- `packages/application/src/neutron/context/neutron-n2-context-hook.ts`
+- `packages/application/src/neutron/context/neutron-n3-prompt-context.ts`
+- `packages/application/src/neutron/neutron-n2-loop.ts`
+- `packages/validator/src/neutron/runtime/neutron-runtime-n2.ts`
+- `packages/validator/src/neutron/runtime/neutron-runtime-n3.ts`
+
+Export subpaths:
+
+- `packages/application/package.json` subpath `./neutron-n2`, target `./src/neutron/neutron-n2-loop.ts`
+- `packages/application/package.json` subpath `./neutron-n4`, target `./src/neutron/tools/neutron-tool-router.ts`
+- `packages/validator/package.json` subpath `./neutron-runtime-n2`, target `./src/neutron/runtime/neutron-runtime-n2.ts`
+- `packages/validator/package.json` subpath `./neutron-runtime-n3`, target `./src/neutron/runtime/neutron-runtime-n3.ts`
+
+**Acceptance criteria.**
+
+- Those production paths use responsibility names and no longer match the milestone-code rule.
+- The four subpath keys use responsibility names. Their targets still export the same symbols.
+- The `milestone-code` grandfather entries for the sixteen production paths are removed in the same change.
+- `pnpm verify` passes.
+
+**Status.** Proposed.
+
+## Rename milestone-named tests
+
+**Scope.** Rename milestone-coded paths under `tests/` to responsibility
+names. This includes test files and the snapshot, fixture, and support paths
+the same rule already flags.
+
+**Affected files.**
+
+- `tests/__snapshots__/neutron-n3-n2-pre-turn.test.ts.snap`
+- `tests/bounded-project-context-p1k6-characterization.test.ts`
+- `tests/bounded-project-context-p1k6-structure.test.ts`
+- `tests/controlled-learning-l1.test.ts`
+- `tests/controlled-learning-l2.test.ts`
+- `tests/controlled-learning-l3.test.ts`
+- `tests/controlled-learning-l4.test.ts`
+- `tests/controlled-learning-l5.test.ts`
+- `tests/controlled-learning-l6.test.ts`
+- `tests/controlled-learning-l7.test.ts`
+- `tests/controlled-learning-l8.test.ts`
+- `tests/engineering-quality-specialized-pack-s8-apply.test.ts`
+- `tests/engineering-quality-specialized-pack-s8-lock.test.ts`
+- `tests/engineering-quality-specialized-pack-s8.test.ts`
+- `tests/engineering-quality-specialized-pack-s8d-protocol.test.ts`
+- `tests/engineering-quality-specialized-pack-s8e-doctor-local.test.ts`
+- `tests/engineering-quality-specialized-pack-s8e-doctor-parity.test.ts`
+- `tests/engineering-quality-specialized-pack-s8e-doctor.test.ts`
+- `tests/fixtures/harness/c4-dogfooding.json`
+- `tests/generated-file-transaction-p1i1-structure.test.ts`
+- `tests/harness-h9-evidence-contract.test.ts`
+- `tests/legacy-subagent-task-record-p1j-characterization.test.ts`
+- `tests/legacy-subagent-task-record-p1j-structure.test.ts`
+- `tests/memory-security-m1.test.ts`
+- `tests/memory-security-m2.test.ts`
+- `tests/memory-security-m3.test.ts`
+- `tests/memory-security-m4.test.ts`
+- `tests/memory-security-s1.test.ts`
+- `tests/memory-security-s2.test.ts`
+- `tests/memory-security-s4.test.ts`
+- `tests/memory-security-s5.test.ts`
+- `tests/neutron-mutation-slice5-apply.test.ts`
+- `tests/neutron-mutation-slice5-candidate.test.ts`
+- `tests/neutron-mutation-slice5-capability-integration.test.ts`
+- `tests/neutron-mutation-slice5-capability.test.ts`
+- `tests/neutron-mutation-slice5-graph.test.ts`
+- `tests/neutron-mutation-slice5-stale.test.ts`
+- `tests/neutron-mutation-slice5-support.ts`
+- `tests/neutron-n2-ollama.test.ts`
+- `tests/neutron-n3-context-assembly.test.ts`
+- `tests/neutron-n3-context-contract.test.ts`
+- `tests/neutron-n3-context-state.test.ts`
+- `tests/neutron-n3-n2-pre-turn.test.ts`
+- `tests/neutron-n4-memory-tool.test.ts`
+- `tests/neutron-n4-readonly-tools.test.ts`
+- `tests/neutron-n4-tool-router.test.ts`
+- `tests/neutron-n5-aggregation.test.ts`
+- `tests/neutron-n5-cancellation-timeout.test.ts`
+- `tests/neutron-n5-concurrency.test.ts`
+- `tests/neutron-n5-leases.test.ts`
+- `tests/neutron-n5-node-execution.test.ts`
+- `tests/neutron-n5-retry.test.ts`
+- `tests/neutron-n5-scheduling.test.ts`
+- `tests/neutron-n5-stale-state.test.ts`
+- `tests/neutron-n5-task-graph.test.ts`
+- `tests/neutron-n6-activity-projection.test.ts`
+- `tests/neutron-n6-graph-projection.test.ts`
+- `tests/neutron-n6-mutation-proposal-projection.test.ts`
+- `tests/plan-feature-p1k11-characterization.test.ts`
+- `tests/plan-feature-p1k11-structure.test.ts`
+- `tests/plan-pack-update-p1k12-characterization.test.ts`
+- `tests/plan-pack-update-p1k12-structure.test.ts`
+- `tests/profile-store-p1k1-characterization.test.ts`
+- `tests/profile-store-p1k1-structure.test.ts`
+- `tests/project-adoption-p1i3-evaluation-order.test.ts`
+- `tests/project-adoption-p1i3-structure.test.ts`
+- `tests/project-adoption-p1i3.test.ts`
+- `tests/project-lifecycle-p1i2-structure.test.ts`
+- `tests/project-lifecycle-p1i2.test.ts`
+- `tests/project-root-p1k10-characterization.test.ts`
+- `tests/project-root-p1k10-evidence-options.test.ts`
+- `tests/project-root-p1k10-structure.test.ts`
+- `tests/role-delegation-p1k2-characterization.test.ts`
+- `tests/role-delegation-p1k2-structure.test.ts`
+- `tests/sarif-security-import-p1h4b.test.ts`
+- `tests/security-adapter-p1k7-characterization.test.ts`
+- `tests/security-adapter-p1k7-structure.test.ts`
+- `tests/security-audit-behavior-p1h6.test.ts`
+- `tests/security-audit-structure-p1h6.test.ts`
+- `tests/security-finding-store-p1h4a.test.ts`
+- `tests/security-policy-baseline-p1h5a.test.ts`
+- `tests/security-sandbox-evaluation-p1h5b.test.ts`
+- `tests/security-sandbox-policy-p1h5b.test.ts`
+- `tests/semantic-ranking-p1k5-characterization.test.ts`
+- `tests/semantic-ranking-p1k5-structure.test.ts`
+- `tests/skill-catalog-read-p1h3a.test.ts`
+- `tests/skill-mutation-p1h3c.test.ts`
+- `tests/skill-procedural-memory-p1h3c.test.ts`
+- `tests/skill-proposal-evaluation-p1h3b.test.ts`
+- `tests/specialized-pack-s8e-doctor-fixture.ts`
+- `tests/task-checkpoint-store-p1k4-characterization.test.ts`
+- `tests/task-checkpoint-store-p1k4-structure.test.ts`
+- `tests/task-session-summary-store-p1k3-characterization.test.ts`
+- `tests/task-session-summary-store-p1k3-structure.test.ts`
+- `tests/workspace-conversation-p1k8-characterization.test.ts`
+- `tests/workspace-conversation-p1k8-structure.test.ts`
+- `tests/workspace-proposal-p1k9-characterization.test.ts`
+- `tests/workspace-proposal-p1k9-port.test.ts`
+- `tests/workspace-proposal-p1k9-structure.test.ts`
+- `tests/workspace-read-model-p1h7-fixtures.ts`
+- `tests/workspace-read-model-p1h7-structure.test.ts`
+- `tests/workspace-read-model-p1h7.test.ts`
+
+**Acceptance criteria.**
+
+- Each path above has a responsibility name and no longer matches the milestone-code rule.
+- The `milestone-code` grandfather entries for these `tests/` paths are removed in the same change.
+- The renamed tests cover the same behavior they cover now.
+- `pnpm verify` passes.
+
+**Status.** Proposed.
+
+## Move CLI presentation to the CLI package
+
+**Scope.** Move exit-code mapping and stdout/stderr rendering from
+`@intentloom/application` to `packages/cli`. Architecture already gives that
+rendering to the CLI. The move is three slices. Application does not gain a
+dependency on the CLI package.
+
+These files mention `exitCode` and stay in application. They are process
+results, policy results, or activity text, and they are outside these three
+slices: `packages/application/src/graphify-adapter.ts`,
+`packages/application/src/existing-project-workspace.ts`,
+`packages/application/src/security/security-policy-evaluation.ts`, and
+`packages/application/src/neutron/session/neutron-session-activity.ts`.
+`packages/application/src/engineering-quality/clippy-report.ts` adapts
+checker output and stays with that adapter.
+
+### Foundation and inception renderers
+
+**Scope.** Move the foundation and inception command renderers.
+
+**Affected files.**
+
+- `packages/application/src/foundation/foundation-cli.ts`
+- `packages/application/src/foundation/foundation-scaffold-cli.ts`
+- `packages/application/src/inception/inception-cli.ts`
+
+**Acceptance criteria.**
+
+- Those modules live under `packages/cli`.
+- Application code does not import `packages/cli`.
+- Exit codes and stdout/stderr text for these commands stay the same.
+- The `layer-suffix` grandfather entries for these three paths are removed in the same change.
+- `pnpm verify` passes.
+
+**Status.** Proposed.
+
+### Workspace family renderers
+
+**Scope.** Move the workspace command renderers for existing-project
+adoption, feature intent, bounded execution, and the continuous loop.
+
+**Affected files.**
+
+- `packages/application/src/existing-project-workspace-cli.ts`
+- `packages/application/src/feature-intent/feature-intent-workspace-cli.ts`
+- `packages/application/src/bounded-execution-workspace-cli.ts`
+- `packages/application/src/continuous-loop-workspace-cli.ts`
+
+**Acceptance criteria.**
+
+- Those modules live under `packages/cli`.
+- Application code does not import `packages/cli`.
+- Exit codes and stdout/stderr text for these commands stay the same.
+- The `layer-suffix` grandfather entries for these four paths are removed in the same change.
+- `pnpm verify` passes.
+
+**Status.** Proposed.
+
+### Engineering quality renderers
+
+**Scope.** Move the engineering-quality command renderers and the two
+barrels that only re-export them.
+
+**Affected files.**
+
+- `packages/application/src/engineering-quality/cli-checkers-graph.ts`
+- `packages/application/src/engineering-quality/cli-quality-standards.ts`
+- `packages/application/src/engineering-quality/cli-specialized-packs.ts`
+- `packages/application/src/engineering-quality/cli-specialized-packs-external.ts`
+- `packages/application/src/engineering-quality/cli-commands.ts`
+- `packages/application/src/cli-quality-entry.ts`
+
+**Acceptance criteria.**
+
+- Those modules live under `packages/cli`.
+- Application code does not import `packages/cli`.
+- Exit codes and stdout/stderr text for these commands stay the same.
+- `pnpm verify` passes.
+
+**Status.** Proposed.
+
+## Remove import cycles in protocol, validator, CLI, and Desktop
+
+**Scope.** Remove the measured import cycles in `@intentloom/protocol`,
+`@intentloom/validator`, `packages/cli`, and `apps/desktop/src`. The Project
+Owner may assign a separate number to each tree. Application cycles,
+including the Neutron mutation trio recorded by
+`tests/application-neutron-topology.test.ts`, are outside this slice.
+
+**Affected files.**
+
+Protocol, import edges:
+
+- `packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval.ts`
+- `packages/protocol/src/neutron/mutation/neutron-mutation.ts`
+- `packages/protocol/src/neutron/mutation/status/neutron-mutation-status-result-body.ts`
+- `packages/protocol/src/neutron/mutation/status/neutron-mutation-status-result.ts`
+- `packages/protocol/src/neutron/mutation/undo/neutron-mutation-undo-execution-check.ts`
+- `packages/protocol/src/neutron/mutation/undo/neutron-mutation-undo-execution.ts`
+
+Protocol, additional files that join a cycle when re-exports count:
+
+- `packages/protocol/src/extension-lifecycle.ts`
+- `packages/protocol/src/extension-sandbox.ts`
+- `packages/protocol/src/extension-update.ts`
+- `packages/protocol/src/harness-scenarios.ts`
+- `packages/protocol/src/harness-surfaces.ts`
+- `packages/protocol/src/harness.ts`
+- `packages/protocol/src/neutron/mutation/review/neutron-mutation-review-artifact.ts`
+
+Validator has no import-only cycle. One re-export cycle remains:
+
+- `packages/validator/src/harness-scenarios.ts`
+- `packages/validator/src/harness.ts`
+
+CLI, import edges and re-export edges (the same four components):
+
+- `packages/cli/src/command.ts`
+- `packages/cli/src/context-command.ts`
+- `packages/cli/src/rank-command.ts`
+- `packages/cli/src/engineering-workspace-command.ts`
+- `packages/cli/src/engineering-workspace-foundation-scaffold.ts`
+- `packages/cli/src/harness-benchmark-command.ts`
+- `packages/cli/src/harness-command.ts`
+- `packages/cli/src/security-command.ts`
+- `packages/cli/src/security-findings-command.ts`
+- `packages/cli/src/security-operations-command.ts`
+
+Desktop, import edges and re-export edges (one component):
+
+- `apps/desktop/src/desktop-client-facade.ts`
+- `apps/desktop/src/desktop-client-neutron-approve-apply.ts`
+- `apps/desktop/src/desktop-client-neutron-review.ts`
+- `apps/desktop/src/desktop-client-neutron-status.ts`
+- `apps/desktop/src/desktop-client-neutron-verification-retry.ts`
+- `apps/desktop/src/desktop-client-specialized-pack-external.ts`
+- `apps/desktop/src/desktop-client.ts`
+
+**Acceptance criteria.**
+
+- A fresh run of the same scan reports no component larger than one file in those four trees, for import edges and for re-export edges, unless the Project Owner records a named exception.
+- Public behavior of protocol, validator, CLI, and Desktop stays the same.
+- `pnpm verify` passes.
+
+**Status.** Proposed.

@@ -107,7 +107,7 @@ Later slices must not grow those components.
 
 Canonical constraints used here, without restating them:
 
-- `docs/architecture/ARCHITECTURE.md` and `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`
+- `docs/architecture/ARCHITECTURE.md` and `docs/architecture/packages-stabilization/README.md`
 - `docs/governance/DESIGN_FIRST_POLICY.md`
 - `docs/governance/CODE_QUALITY_STANDARDS.md`: 250 preferred file lines, 400
   hard file lines, 40 preferred function lines, 80 hard function lines

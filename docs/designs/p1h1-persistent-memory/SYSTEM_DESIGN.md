@@ -50,7 +50,7 @@ Desktop Undo U5, and every later P1H group.
 - `docs/governance/CODE_QUALITY_STANDARDS.md`
 - `docs/governance/DOMAIN_MODELING.md`
 - `docs/architecture/ARCHITECTURE.md`
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`
+- `docs/architecture/packages-stabilization/README.md`
 - `docs/decisions/ADR-0007-private-application-operation-boundary.md`
 - `docs/decisions/ADR-0024-accepted-persistent-memory.md`
 - `docs/decisions/ADR-0025-semantic-memory-retrieval.md`
