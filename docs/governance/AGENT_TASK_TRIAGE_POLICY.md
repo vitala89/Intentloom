@@ -25,13 +25,13 @@ replaces the other.
 
 ## Rubric (Intentloom-specific axis wording)
 
-| Axis             | 0                       | 1                                                               | 2                                                                                                                                                                                                                                                                              |
-| ---------------- | ----------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Blast radius** | one file, or text only  | 2-5 files                                                       | 6+ files, or a change to `catalog/` (canonical spec, ADR-0001), a package's public barrel (`packages/*/src/index.ts` and equivalent entry points), the local daemon protocol (ADR-0008), the MCP stdio boundary (ADR-0017), or `apps/desktop/src-tauri` capability/IPC surface |
-| **Ambiguity**    | one honest reading      | small gaps, safe defaults exist                                 | two readings that lead to materially different work                                                                                                                                                                                                                            |
-| **Risk**         | none                    | user-visible behaviour                                          | privacy, security, a migration, money, irreversible, or outward-facing (release, publish, adapter export)                                                                                                                                                                      |
-| **Verification** | nothing to run          | `pnpm typecheck`, `pnpm lint` (oxlint), or a scoped `pnpm test` | the full `pnpm verify` gate (`typecheck && lint && format:check && test && build && git diff --check`), Rust checks (`cargo fmt`/`cargo test`/Clippy) for `apps/desktop/src-tauri`, or a manual walkthrough                                                                    |
-| **Unknowns**     | area known, paths given | a few targeted reads                                            | needs discovery or a map before planning (matches `aif-task-router`'s `discover` route)                                                                                                                                                                                        |
+| Axis             | 0                       | 1                                                                                  | 2                                                                                                                                                                                                                                                                              |
+| ---------------- | ----------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Blast radius** | one file, or text only  | 2-5 files                                                                          | 6+ files, or a change to `catalog/` (canonical spec, ADR-0001), a package's public barrel (`packages/*/src/index.ts` and equivalent entry points), the local daemon protocol (ADR-0008), the MCP stdio boundary (ADR-0017), or `apps/desktop/src-tauri` capability/IPC surface |
+| **Ambiguity**    | one honest reading      | small gaps, safe defaults exist                                                    | two readings that lead to materially different work                                                                                                                                                                                                                            |
+| **Risk**         | none                    | user-visible behaviour                                                             | privacy, security, a migration, money, irreversible, or outward-facing (release, publish, adapter export)                                                                                                                                                                      |
+| **Verification** | nothing to run          | `pnpm typecheck`, `pnpm lint` (oxlint), `pnpm deps:check`, or a scoped `pnpm test` | the full `pnpm verify` gate (`typecheck && lint && deps:check && format:check && test && build && git diff --check`), Rust checks (`cargo fmt`/`cargo test`/Clippy) for `apps/desktop/src-tauri`, or a manual walkthrough                                                      |
+| **Unknowns**     | area known, paths given | a few targeted reads                                                               | needs discovery or a map before planning (matches `aif-task-router`'s `discover` route)                                                                                                                                                                                        |
 
 ## Routing table (portable, by role)
 
@@ -155,13 +155,15 @@ intentionally does not freeze model names or context limits.
   changes, `aif-extension-review` before adopting any external skill or
   plugin. All three are required by `AGENTS.md` regardless of triage score.
 - **Verification axis 2 -> run `pnpm verify` locally.** `.githooks/pre-push`
-  runs that command: `typecheck`, `lint`, `format:check`, `test`, `build`, and
-  `git diff --check`, as defined in `package.json`. The Governance workflow
-  does not run it. Governance validates the commit range and the diff
-  (whitespace and production-file budgets) through
-  `scripts/validate-commit-range.mjs` and `scripts/validate-diff.mjs`.
-  Compatibility CI runs typecheck, lint, format check, build, and test on its
-  matrix. It does not run `git diff --check`. Manual quality checks, including
+  runs that command: `typecheck`, `lint`, `deps:check`, `format:check`, `test`,
+  `build`, and `git diff --check`, as defined in `package.json`. The Governance
+  workflow does not run it. Governance validates the commit range, diff
+  (whitespace and production-file budgets), tracked file names, and package
+  dependencies/cycles through `scripts/validate-commit-range.mjs`,
+  `scripts/validate-diff.mjs`, `scripts/check-file-names.mjs`, and
+  `scripts/check-dependencies.mjs`. Compatibility CI runs typecheck, lint,
+  `deps:check`, format check, build, and test on its matrix. It does not run
+  `git diff --check`. Manual quality checks, including
   accessibility, and the release checks in `docs/releases/` are separate
   again. Triage does not invent a gate and does not collapse these into one
   workflow.
