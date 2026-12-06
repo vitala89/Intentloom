@@ -68,9 +68,10 @@ month, newest first. They are history, not current authority.
   record v8 coverage.
 - **Completed:** Unit files run in parallel. Integration is the two files
   that spawn git or a repository script. Process is the six files that
-  spawn the packed CLI or daemon, still serial, after unit. Aliases for
-  Vitest and Desktop Vite come from package exports. Composite tsconfig
-  paths stay the entry subset of that map. Per-package thresholds sit two
+  spawn the packed CLI or daemon, still serial, after unit. Vitest uses
+  the full export alias map. Desktop Vite uses only the
+  `@intentloom/protocol` entries. Composite tsconfig paths stay the entry
+  subset of that map. Per-package thresholds sit two
   points under the measured floors. Ubuntu Node 22 runs
   `pnpm test:coverage` and uploads the report. `isolate: false` failed
   `project-lifecycle` and `project-adoption` mocks, so unit stays isolated.
@@ -81,8 +82,7 @@ month, newest first. They are history, not current authority.
   numbers are in the pull request.
 - **Not completed / risks:** Thresholds can fail if coverage drops more
   than two points. Process files still run `pnpm build` and pack.
-- **Next first action:** review
-  [PR #690](https://github.com/vitala89/Intentloom/pull/690).
+- **Next first action:** review the open pull request.
 
 ### 2026-12-06, package dependency and cycle enforcement
 

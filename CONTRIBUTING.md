@@ -48,8 +48,9 @@ Avoid duplicating canonical content: link to the owning document.
 
 Workspace package `exports` point at TypeScript source. A second `source`
 condition would repeat that path. `scripts/workspace-source-aliases.mjs`
-derives one alias map from those exports. Vitest and the Desktop Vite config
-use the full map. `tsconfig.base.json` `paths` use the same map for the
+derives one alias map from those exports. Vitest uses the full map. The
+Desktop Vite config uses only the `@intentloom/protocol` entries from it.
+`tsconfig.base.json` `paths` use the same map for the
 package entry specifiers the composite build resolves that way. Putting
 every export into `paths` pulls each source file into one program and breaks
 composite `rootDir`. `tests/workspace-source-aliases.test.ts` fails when a

@@ -3,10 +3,12 @@ import { join } from "node:path";
 
 // Package exports are the only alias source. They already point at TypeScript
 // source, so a custom "source" condition would repeat the same path.
-// Vitest and the Desktop Vite config use the full derived map. tsc keeps
-// paths only for the entry specifiers it resolves that way; every path value
-// still has to match this map. tests/workspace-source-aliases.test.ts fails
-// when a path disagrees with its export.
+// Vitest uses the full derived map. The Desktop Vite config uses only the
+// `@intentloom/protocol` entries, because Desktop may import that package
+// and not the others. tsc keeps paths only for the entry specifiers it
+// resolves that way; every path value still has to match this map.
+// tests/workspace-source-aliases.test.ts fails when a path disagrees with
+// its export.
 
 const workspaceRoots = ["packages", "apps"];
 const skippedExportKeys = new Set(["./package.json"]);
@@ -74,5 +76,15 @@ export function workspaceViteAliases(root) {
         specifier,
         join(root, relativePath),
       ]),
+  );
+}
+
+export function desktopViteAliases(root) {
+  return Object.fromEntries(
+    Object.entries(workspaceViteAliases(root)).filter(
+      ([specifier]) =>
+        specifier === "@intentloom/protocol" ||
+        specifier.startsWith("@intentloom/protocol/"),
+    ),
   );
 }

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  desktopViteAliases,
   workspaceSourceAliases,
   workspaceViteAliases,
 } from "../scripts/workspace-source-aliases.mjs";
@@ -38,6 +39,18 @@ describe("workspace source aliases", () => {
     }
     expect(Object.keys(workspaceViteAliases(root)).toSorted()).toEqual(
       Object.keys(aliases),
+    );
+    const desktop = desktopViteAliases(root);
+    expect(Object.keys(desktop).length).toBeGreaterThan(0);
+    expect(
+      Object.keys(desktop).every(
+        (specifier) =>
+          specifier === "@intentloom/protocol" ||
+          specifier.startsWith("@intentloom/protocol/"),
+      ),
+    ).toBe(true);
+    expect(desktop["@intentloom/protocol"]).toBe(
+      join(root, aliases["@intentloom/protocol"]),
     );
   });
 

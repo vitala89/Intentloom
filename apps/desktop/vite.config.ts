@@ -12,7 +12,7 @@ export default defineConfig(async () => {
   return {
     plugins: [react()],
     resolve: {
-      alias: aliases.workspaceViteAliases(repoRoot),
+      alias: aliases.desktopViteAliases(repoRoot),
     },
     clearScreen: false,
     server: {
