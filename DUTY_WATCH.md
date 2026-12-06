@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `test/desktop-interactive-harness`.
+- **Branch / PR:** `test/desktop-interactive-harness`,
+  [PR #691](https://github.com/vitala89/Intentloom/pull/691).
 - **Objective:** give Desktop its own jsdom Vitest project and interactive tests.
 - **Completed:** `tests/unit/desktop/**` is excluded from `classifyTests` and
   owned only by the jsdom project. `tests/architecture/desktop/**` stays on
@@ -80,8 +81,8 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** axe skips color-contrast because jsdom has no
   canvas. Other `desktop-*` tests that do not import Desktop source stayed
   in `tests/`.
-- **Next first action:** review the pull request for
-  `test/desktop-interactive-harness`.
+- **Next first action:** review
+  [PR #691](https://github.com/vitala89/Intentloom/pull/691).
 
 ### 2026-12-06, Vitest projects and coverage
 
