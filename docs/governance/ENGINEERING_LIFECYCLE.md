@@ -303,6 +303,14 @@ policy. It is not the local pre-push command.
 - Compatibility matrix. `.github/workflows/compatibility.yml` runs on pull
   requests and on pushes. Each job runs typecheck, lint, format check, build,
   and test. It does not run `git diff --check`.
+- Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and
+  on pushes to `main` when `apps/desktop/**` or that workflow file changes.
+  On Ubuntu it installs the current Tauri 2 Linux prerequisites, then runs
+  `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and
+  `cargo test` in `apps/desktop/src-tauri`. The debug launch test expects
+  `packages/daemon/dist/intentloomd.cjs`, so the job typechecks the workspace
+  and runs `scripts/build-daemon.mjs` before the Rust commands. It does not
+  run `pnpm verify`.
 - Manual quality checks. Accessibility evidence, assistive-technology passes,
   and other checks that have no workflow remain manual.
 - Release validation. The release checklist and the manual `release.yml`
@@ -311,10 +319,10 @@ policy. It is not the local pre-push command.
 
 ## CI observations
 
-These observations are recommendations. Workflow files, branch protection, and
-billing are unchanged until the owner approves a separate change. Do not weaken
-a mandatory check to save work. Duplicated jobs are duplicated compute. This
-repository does not contain account invoices, so no billable charge is stated.
+These observations describe the workflows below. Branch protection and billing
+are unchanged. Do not weaken a mandatory check to save work. Duplicated jobs
+are duplicated compute. This repository does not contain account invoices, so
+no billable charge is stated.
 
 | Workflow                      | When it runs                                                                 | Role today                                       | Compute note                                                                                         |
 | ----------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
@@ -322,6 +330,7 @@ repository does not contain account invoices, so no billable charge is stated.
 | `compatibility.yml`           | Every pull request and every push                                            | Typecheck, lint, format, build, and test         | Three operating systems and two Node versions (six jobs). Both events can run the same commit twice. |
 | `codeql.yml`                  | Pull requests to `main`, pushes to `main`, Mondays 02:30 UTC, manual         | JavaScript/TypeScript and Actions analysis       | Two language jobs. The schedule runs even when nothing changed. It stays; it is the security scan.   |
 | `dependency-review.yml`       | Pull requests that touch dependency manifests                                | Dependency review                                | Path-filtered. Automated.                                                                            |
+| `desktop-rust.yml`            | Pull requests and pushes to `main` that touch Desktop or this workflow       | Tauri fmt, Clippy, and cargo test                | One Ubuntu job. Path-filtered. Builds the debug daemon bundle before the Rust commands.              |
 | `desktop-sea-feasibility.yml` | Manual, and pull requests touching Desktop, daemon, protocol, or application | Ubuntu, macOS, and Windows packaging feasibility | Path filter is broad. Three hosted runners.                                                          |
 | `docs.yml`                    | Pushes to `main` that touch docs, plus manual                                | GitHub Pages                                     | Not a pull-request gate.                                                                             |
 | `harness-benchmark.yml`       | Manual, and pull requests touching harness paths                             | Benchmark matrix, `continue-on-error: true`      | Six jobs that do not fail the pull request. Reporting only.                                          |

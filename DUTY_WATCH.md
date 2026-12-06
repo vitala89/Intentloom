@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, Desktop Rust CI
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `ci/desktop-rust-checks`, PR #686.
+- **Objective:** run `cargo fmt`, Clippy, and `cargo test` for the Tauri crate
+  in CI.
+- **Completed:** formatted `daemon_launch.rs`. `Cargo.toml` forbids
+  `unsafe_code` and warns on Clippy `all`. The restriction group stays off.
+  No new allows. `.github/workflows/desktop-rust.yml` runs those checks on
+  Ubuntu for pull requests and pushes to `main` when `apps/desktop/**` or the
+  workflow changes. It installs the Tauri 2 Linux packages from the
+  prerequisites page checked on 2026-12-06, and builds the debug daemon bundle
+  first. The lifecycle and CONTRIBUTING name the job. P1K.13 was not changed.
+- **Validation:** rustc 1.100.1. `cargo fmt --check` passed.
+  `cargo clippy --all-targets -- -D warnings` passed with no findings.
+  `cargo test` passed 28 tests after the daemon bundle build. `pnpm verify`
+  passed: 408 files, 3460 passed, 3 skipped. Typecheck, lint, format check,
+  build, and `git diff --check` succeeded. Staged checks passed.
+- **Not completed / risks:** GitHub has not run this workflow yet. The SEA
+  feasibility job still packages through `tauri build` and does not run these
+  checks.
+- **Next first action:** review
+  [PR #686](https://github.com/vitala89/Intentloom/pull/686)
+  and its Desktop Rust check.
+
 ### 2026-12-06, package source layout
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -272,22 +298,3 @@ month, newest first. They are history, not current authority.
   3 skipped). Staged checks and the docs build also passed.
 - **Next first action:** review [PR #677](https://github.com/vitala89/Intentloom/pull/677)
   and its Governance check.
-
-### 2026-12-04, PROJECT_STATE snapshot
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Claude Code, for the Project Owner.
-- **Branch / PR:** `docs/project-state-snapshot`, stacked on the Duty Watch
-  rotation pull request.
-- **Objective:** turn `PROJECT_STATE.md` (1,551 lines of history) back into a
-  snapshot of the present state.
-- **Completed:** the old file moved unchanged to
-  `docs/journal/project-state/2026-12-04.md`. The new file (under 170 lines)
-  covers identity, repository model, stage, releases, what is implemented,
-  active focus, invariants, and open blockers. New limit: at most 250 lines,
-  in `DOCUMENTATION_BOUNDARIES.md` and the boundary test. The oldest Duty
-  Watch entry rotated out; its full original was already in `2026-12.md`.
-- **Validation:** facts in the snapshot were checked against the old file and
-  the harness plan. `pnpm verify` PASS (405 files, 3420 passed, 3 skipped).
-  `pnpm docs:build` PASS.
-- **Next first action:** Project Owner review of this pull request.
