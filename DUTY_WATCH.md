@@ -58,6 +58,37 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, package dependency and cycle enforcement
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Google Antigravity (Gemini 4 Carbon).
+- **Branch / PR:** `chore/enforce-dependency-cycles-and-layers`.
+- **Objective:** enforce import and re-export cycles across `packages/` and
+  `apps/desktop/src` and workspace layer rules via `pnpm deps:check` in
+  `verify` and CI without adding `dependency-cruiser` or upgrading TypeScript.
+- **Completed:** generalized `tests/application-source-cycles.ts` into
+  `scripts/check-dependencies.mjs` using the TypeScript 7 scanner (including
+  regex rescanning and cross-package cycle checks). Recorded all 16 existing
+  cycle components as shrink-only named exceptions in
+  `docs/governance/dependency-exceptions.json` (`application` 3 -> P1/R4A;
+  `protocol` 5, `validator` 2, `cli` 4, `desktop` 1, `evidence-provider` 1 ->
+  `audit-follow-up-slices.md`). Replaced the hand-maintained manifest list in
+  `ARCHITECTURE.md` with the layer rules, added the `evidence-provider` and
+  `validator` barrel cycles plus the TS 7.1 `dependency-cruiser` backlog note
+  to `audit-follow-up-slices.md`, and wired `pnpm deps:check` into `verify`,
+  Governance CI, and Compatibility CI. P1K.13 was not changed. PR #688 is
+  merged at `ddb7d25`. The oldest Duty Watch entry rotated unchanged.
+- **Validation:** `pnpm verify` passed on `e671c2d`: 410 test files, 3483
+  passed, 3 skipped. Typecheck, oxlint, `pnpm deps:check`,
+  `node scripts/check-dependencies.mjs --base main`, Prettier, build, and
+  `git diff --check` succeeded. Staged checks and commit/diff range checks
+  passed. Duplicating `*topology*` and `*structure*` tests are listed in the PR.
+- **Not completed / risks:** duplicating `*topology*` and `*structure*`
+  tests stay in place per task scope. `dependency-cruiser` remains deferred
+  until a stable `typescript >= 7.1` release.
+- **Next first action:** review the pull request for
+  `chore/enforce-dependency-cycles-and-layers`.
+
 ### 2026-12-06, structure tests and quality exceptions
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -278,26 +309,3 @@ month, newest first. They are history, not current authority.
   previously call Desktop read-only; the README layout did.
 - **Next first action:** review
   [PR #680](https://github.com/vitala89/Intentloom/pull/680).
-
-### 2026-12-05, ADR deciders are the Project Owner
-
-- **Status:** complete for the documentation change. Pull request opened. Not
-  merged.
-- **Agent/tool:** Cursor Grok 4.7, for the Project Owner.
-- **Branch / PR:** `docs/adr-deciders-project-owner`.
-- **Objective:** remove invented decision makers from ADRs without changing the
-  decisions.
-- **Completed:** ADR-0045 through ADR-0050 now name the Project Owner
-  (@vitala89) as decider. Consulted lines that named invented bodies were
-  removed. A search of `docs/`, `README.md`, `ROADMAP.md`, and `CHANGELOG.md`
-  found no other Architecture Board, Security Board, Desktop Team, Layout
-  Architect, or Steering attribution. `docs/decisions/README.md` records the
-  Status, Date, and Deciders header for new ADRs.
-- **Validation:** `pnpm verify` passed: 406 test files, 3445 passed, 3
-  skipped. Typecheck, lint, format check, build, and `git diff --check`
-  succeeded. `pnpm docs:build` passed.
-- **Not completed / risks:** decision text is unchanged. Author lines that name
-  Intentloom Maintainers or a named person were left in place. P1K.13 was not
-  touched.
-- **Next first action:** Project Owner review of the pull request for
-  `docs/adr-deciders-project-owner`.
