@@ -28,7 +28,7 @@ Verified before this design:
   `Plan`, `Change`, and `ChangeKind` live in
   `packages/application/src/project-change.ts`.
 - P1I.2 is the next roadmap milestone in
-  `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`.
+  `docs/architecture/packages-stabilization/transaction-and-lifecycle.md`.
 - Open pull requests at the start were Dependabot updates. None edit
   project lifecycle operations. No overlapping P1I.2 pull request exists.
 - P1I.3, P1J, Undo U4, and Desktop Undo U5 have not started.
@@ -45,7 +45,7 @@ Canonical guidance used for this design:
 - `docs/architecture/ARCHITECTURE.md`. Clients call
   `@intentloom/application`. Application code does not import the CLI,
   daemon, MCP server, or Desktop.
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`, section P1I. This
+- `docs/architecture/packages-stabilization/transaction-and-lifecycle.md`, section P1I. This
   slice moves `initProject`, `syncProject`, `diffProject`,
   `doctorProject`, and `inspectProject`. The following slice moves
   adoption and retargets the Approved Apply import that keeps `index.ts`

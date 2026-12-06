@@ -48,7 +48,7 @@ U4, and Desktop Undo U5.
 - `docs/governance/CODE_QUALITY_STANDARDS.md`
 - `docs/governance/DOMAIN_MODELING.md`
 - `docs/architecture/ARCHITECTURE.md`
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`
+- `docs/architecture/packages-stabilization/README.md`
 - `docs/decisions/ADR-0007-private-application-operation-boundary.md`
 - `docs/roadmap/FOUNDATION_WORKSHOP_IMPLEMENTATION_PLAN.md` (historical
   operation names only)

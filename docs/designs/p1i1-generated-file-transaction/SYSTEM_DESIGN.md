@@ -48,7 +48,7 @@ Canonical guidance used for this design:
 - `docs/architecture/ARCHITECTURE.md` for the application use-case
   boundary. Clients call `@intentloom/application`. Application code
   does not import the CLI, daemon, MCP server, or Desktop.
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`, section P1I.
+- `docs/architecture/packages-stabilization/transaction-and-lifecycle.md`, section P1I.
   The first implementation PR is the generated-file transaction.
   Lifecycle operations are the following PR. Adoption, and the
   Approved Apply import retarget that removes `index.ts` from cycle

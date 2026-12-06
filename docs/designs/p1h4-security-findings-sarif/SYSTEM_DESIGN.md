@@ -15,7 +15,7 @@ Canonical guidance used for this design:
 
 - `docs/architecture/ARCHITECTURE.md` for the application use-case
   boundary and dependency direction.
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md` for the P1H order.
+- `docs/architecture/packages-stabilization/index-group-leaves.md` for the P1H order.
 - `docs/governance/DESIGN_FIRST_POLICY.md`,
   `docs/governance/AI_AGENT_WORKFLOW.md`,
   `docs/governance/ENGINEERING_PRINCIPLES.md`,

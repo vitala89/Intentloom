@@ -471,7 +471,7 @@ Consulted canon:
 - `docs/governance/CODE_QUALITY_STANDARDS.md`
 - `docs/governance/DOMAIN_MODELING.md`
 - `docs/architecture/ARCHITECTURE.md`
-- `docs/architecture/PACKAGES_STABILIZATION_PLAN.md`
+- `docs/architecture/packages-stabilization/README.md`
 - `docs/decisions/ADR-0007-private-application-operation-boundary.md`
 - `docs/decisions/ADR-0051-curated-skill-routing-and-external-method-adaptation.md`
 - `docs/concepts/CONTROLLED_AGENT_LEARNING_AND_PROCEDURAL_MEMORY.md`

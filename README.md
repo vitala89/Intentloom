@@ -62,7 +62,7 @@ phases:
    [Design First policy](docs/governance/DESIGN_FIRST_POLICY.md) with an
    approved design before implementation, task triage, file and function
    budgets, atomic commits, and a Duty Watch handoff after every task. The
-   [packages stabilization program](docs/architecture/PACKAGES_STABILIZATION_PLAN.md)
+   [packages stabilization program](docs/architecture/packages-stabilization/README.md)
    fixes the earlier mistakes one reviewed step at a time. It also tests how
    agents handle decomposition, design and architecture work under these
    rules.

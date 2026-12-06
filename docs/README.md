@@ -39,6 +39,7 @@ It is history, not current authority.
 ## How this tree is organized
 
 - [Architecture](architecture/ARCHITECTURE.md) — current structure and ownership.
+- [Packages stabilization](architecture/packages-stabilization/README.md) — phase index for the packages program.
 - [Governance](governance/) — principles, domain language, quality, and agent workflow.
 - [Decisions](decisions/) — accepted ADRs. Historical decisions stay historical.
 - [Roadmap](../ROADMAP.md) and [docs/roadmap/](roadmap/) — current planning. Active plans stay here.
