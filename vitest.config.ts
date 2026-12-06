@@ -10,39 +10,34 @@ import { workspaceViteAliases } from "./scripts/workspace-source-aliases.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const projects = classifyTests(root);
 
-function desktopPackage(path: string) {
+function desktopPackage(name: string) {
   return fileURLToPath(
-    new URL(`./apps/desktop/node_modules/${path}`, import.meta.url),
+    new URL(`./apps/desktop/node_modules/${name}`, import.meta.url),
   );
 }
 
-function desktopTestAliases() {
-  const pins: Record<string, string> = {
-    ...workspaceViteAliases(root),
-    react: desktopPackage("react"),
-    "react/jsx-runtime": desktopPackage("react/jsx-runtime.js"),
-    "react/jsx-dev-runtime": desktopPackage("react/jsx-dev-runtime.js"),
-    "react-dom": desktopPackage("react-dom"),
-    "react-dom/client": desktopPackage("react-dom/client.js"),
-    "react-dom/server": desktopPackage("react-dom/server.node.js"),
-    "@testing-library/react": desktopPackage(
-      "@testing-library/react/dist/@testing-library/react.esm.js",
+function packageDirectoryAlias(specifier: string, directory: string) {
+  const escaped = specifier.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  return [
+    { find: new RegExp(`^${escaped}$`, "u"), replacement: directory },
+    {
+      find: new RegExp(`^${escaped}/(.*)$`, "u"),
+      replacement: `${directory}/$1`,
+    },
+  ];
+}
+
+function desktopRuntimeAliases() {
+  // Dedupe resolves from the workspace root. React and the Tauri API are
+  // installed only in the Desktop package, so pin those package directories.
+  return [
+    ...packageDirectoryAlias("react", desktopPackage("react")),
+    ...packageDirectoryAlias("react-dom", desktopPackage("react-dom")),
+    ...packageDirectoryAlias(
+      "@tauri-apps/api",
+      desktopPackage("@tauri-apps/api"),
     ),
-    "@testing-library/user-event": desktopPackage(
-      "@testing-library/user-event/dist/esm/index.js",
-    ),
-    "@testing-library/jest-dom/vitest": desktopPackage(
-      "@testing-library/jest-dom/dist/vitest.mjs",
-    ),
-    "vitest-axe": desktopPackage("vitest-axe/dist/index.js"),
-    "vitest-axe/matchers": desktopPackage("vitest-axe/dist/matchers.js"),
-    "@tauri-apps/api/mocks": desktopPackage("@tauri-apps/api/mocks.js"),
-    "@tauri-apps/api/core": desktopPackage("@tauri-apps/api/core.js"),
-  };
-  return Object.entries(pins).map(([find, replacement]) => ({
-    find: new RegExp(`^${find.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}$`, "u"),
-    replacement,
-  }));
+  ];
 }
 
 function coverageThresholds() {
@@ -110,7 +105,7 @@ export default defineConfig({
           environment: "jsdom",
           include: desktopTestInclude,
           setupFiles: ["tests/unit/desktop/desktop-test-setup.ts"],
-          alias: desktopTestAliases(),
+          alias: desktopRuntimeAliases(),
           fileParallelism: true,
           isolate: true,
           sequence: { groupOrder: 0 },

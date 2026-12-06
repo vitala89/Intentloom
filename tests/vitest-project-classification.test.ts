@@ -59,7 +59,8 @@ describe("Vitest project classification", () => {
     expect(config.match(/alias: workspaceViteAliases\(root\),/gu)).toHaveLength(
       1,
     );
-    expect(config).toContain("alias: desktopTestAliases()");
+    expect(config).toContain("alias: desktopRuntimeAliases()");
+    expect(config).not.toContain("/dist/");
     expect(projects.unit).toContain(
       "tests/architecture/desktop/desktop-feature-boundaries.test.ts",
     );

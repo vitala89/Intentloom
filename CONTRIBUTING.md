@@ -58,10 +58,11 @@ path disagrees with the export it came from.
 
 `scripts/vitest-projects.mjs` classifies files by what they execute.
 `tests/unit/desktop/**` is excluded from that classification. The Desktop
-Vitest project owns those files alone, with environment `jsdom`, and pins
-`react`, `react-dom`, Testing Library, `vitest-axe`, and `@tauri-apps/api`
-to `apps/desktop/node_modules`. The root config does not pin them. Those
-pins are not package exports. A file that spawns the packed CLI or the
+Vitest project owns those files alone, with environment `jsdom`.
+`jsdom`, Testing Library, and `vitest-axe` are root devDependencies because
+those tests live under `tests/`. React and `@tauri-apps/api` stay installed
+in `apps/desktop` and resolve to those package directories. A file that
+spawns the packed CLI or the
 daemon executable is the `process` project. A file that spawns any other
 child process is `integration`. Other in-process files are `unit`,
 including tests that import more than one workspace package, because they
