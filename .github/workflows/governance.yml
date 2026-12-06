@@ -40,3 +40,8 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node scripts/check-file-names.mjs --base "$BASE_SHA"
+
+      - name: Validate package dependencies and import cycles
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-dependencies.mjs --base "$BASE_SHA"

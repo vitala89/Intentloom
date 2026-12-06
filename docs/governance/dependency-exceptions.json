@@ -1,0 +1,182 @@
+{
+  "cycles": [
+    {
+      "name": "desktop-client-facade",
+      "root": "apps/desktop/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "desktop-client-facade.ts",
+        "desktop-client-neutron-approve-apply.ts",
+        "desktop-client-neutron-review.ts",
+        "desktop-client-neutron-status.ts",
+        "desktop-client-neutron-verification-retry.ts",
+        "desktop-client-specialized-pack-external.ts",
+        "desktop-client.ts"
+      ]
+    },
+    {
+      "name": "application-extension-update",
+      "root": "packages/application/src",
+      "followUp": "docs/architecture/packages-stabilization/README.md",
+      "files": [
+        "apply-extension-update.ts",
+        "discover-and-apply-extension-update.ts",
+        "extension-update-files.ts",
+        "propose-and-apply-extension-adoption.ts"
+      ]
+    },
+    {
+      "name": "application-root-barrel",
+      "root": "packages/application/src",
+      "followUp": "docs/architecture/packages-stabilization/README.md",
+      "files": [
+        "approved-apply-engine.ts",
+        "bounded-execution-apply.ts",
+        "bounded-execution-w11.ts",
+        "bounded-execution-workspace-cli.ts",
+        "bounded-execution-workspace.ts",
+        "engineering-quality-entry.ts",
+        "engineering-quality/cli-specialized-packs-external.ts",
+        "engineering-quality/index.ts",
+        "engineering-quality/specialized-pack-external-apply.ts",
+        "engineering-quality/specialized-pack-external-viewmodel.ts",
+        "existing-project-adoption-apply-gates.ts",
+        "existing-project-adoption-apply-health.ts",
+        "existing-project-adoption-apply.ts",
+        "existing-project-adoption-approval.ts",
+        "existing-project-adoption-decisions.ts",
+        "existing-project-adoption-plan.ts",
+        "existing-project-adoption-prepared-plan-revalidate.ts",
+        "existing-project-adoption-prepared-plan.ts",
+        "existing-project-w9.ts",
+        "existing-project-workspace-cli.ts",
+        "existing-project-workspace.ts",
+        "foundation-flow.ts",
+        "harness/harness-benchmark-sample.ts",
+        "harness/harness-benchmark.ts",
+        "harness/harness.ts",
+        "inception-flow.ts",
+        "index.ts"
+      ]
+    },
+    {
+      "name": "application-neutron-mutation-apply-verification",
+      "root": "packages/application/src",
+      "followUp": "docs/architecture/packages-stabilization/README.md",
+      "files": [
+        "neutron/mutation/apply/neutron-mutation-apply-durable-record.ts",
+        "neutron/mutation/apply/neutron-mutation-apply-store.ts",
+        "neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts"
+      ]
+    },
+    {
+      "name": "cli-command-context-rank",
+      "root": "packages/cli/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": ["command.ts", "context-command.ts", "rank-command.ts"]
+    },
+    {
+      "name": "cli-engineering-workspace-scaffold",
+      "root": "packages/cli/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "engineering-workspace-command.ts",
+        "engineering-workspace-foundation-scaffold.ts"
+      ]
+    },
+    {
+      "name": "cli-harness-benchmark",
+      "root": "packages/cli/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": ["harness-benchmark-command.ts", "harness-command.ts"]
+    },
+    {
+      "name": "cli-security-commands",
+      "root": "packages/cli/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "security-command.ts",
+        "security-findings-command.ts",
+        "security-operations-command.ts"
+      ]
+    },
+    {
+      "name": "evidence-provider-barrel",
+      "root": "packages/evidence-provider/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "cache.ts",
+        "credentials.ts",
+        "index.ts",
+        "live-github.ts",
+        "live-gitlab.ts",
+        "live-pages.ts",
+        "live.ts",
+        "mcp-ingest.ts"
+      ]
+    },
+    {
+      "name": "protocol-extension-lifecycle",
+      "root": "packages/protocol/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "extension-lifecycle.ts",
+        "extension-sandbox.ts",
+        "extension-update.ts"
+      ]
+    },
+    {
+      "name": "protocol-harness",
+      "root": "packages/protocol/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": ["harness-scenarios.ts", "harness-surfaces.ts", "harness.ts"]
+    },
+    {
+      "name": "protocol-neutron-mutation-contracts",
+      "root": "packages/protocol/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "neutron/mutation/approval/neutron-mutation-approval.ts",
+        "neutron/mutation/neutron-mutation.ts",
+        "neutron/mutation/review/neutron-mutation-review-artifact.ts"
+      ]
+    },
+    {
+      "name": "protocol-neutron-mutation-status",
+      "root": "packages/protocol/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "neutron/mutation/status/neutron-mutation-status-result-body.ts",
+        "neutron/mutation/status/neutron-mutation-status-result.ts"
+      ]
+    },
+    {
+      "name": "protocol-neutron-mutation-undo",
+      "root": "packages/protocol/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "neutron/mutation/undo/neutron-mutation-undo-execution-check.ts",
+        "neutron/mutation/undo/neutron-mutation-undo-execution.ts"
+      ]
+    },
+    {
+      "name": "validator-extension-barrel",
+      "root": "packages/validator/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": [
+        "extension-inspection.ts",
+        "extension-resolution.ts",
+        "extension-update-review.ts",
+        "extension-update.ts",
+        "extension.ts",
+        "index.ts"
+      ]
+    },
+    {
+      "name": "validator-harness",
+      "root": "packages/validator/src",
+      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
+      "files": ["harness-scenarios.ts", "harness.ts"]
+    }
+  ]
+}

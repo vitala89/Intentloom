@@ -295,14 +295,16 @@ These checks stay separate. The Governance workflow is the commit and diff
 policy. It is not the local pre-push command.
 
 - Local pre-push. `.githooks/pre-push` runs `pnpm verify`. `package.json`
-  defines that as typecheck, lint, format check, test, build, and
+  defines that as typecheck, lint, `deps:check`, format check, test, build, and
   `git diff --check`.
 - Automated commit and diff policy. `.github/workflows/governance.yml` runs on
-  pull requests. It validates the commit range and the diff (whitespace and
-  production-file budgets). It does not run the test suite or the build.
+  pull requests. It validates the commit range, diff (whitespace and
+  production-file budgets), tracked file names, and package dependencies/import
+  cycles against the pull-request base. It does not run the test suite or the
+  build.
 - Compatibility matrix. `.github/workflows/compatibility.yml` runs on pull
-  requests and on pushes. Each job runs typecheck, lint, format check, build,
-  and test. It does not run `git diff --check`.
+  requests and on pushes. Each job runs typecheck, lint, `deps:check`, format
+  check, build, and test. It does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and
   on pushes to `main` when `apps/desktop/**` or that workflow file changes.
   On Ubuntu it installs the current Tauri 2 Linux prerequisites, then runs
@@ -326,8 +328,8 @@ no billable charge is stated.
 
 | Workflow                      | When it runs                                                                 | Role today                                       | Compute note                                                                                         |
 | ----------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `governance.yml`              | Every pull request                                                           | Commit text and production-file budgets          | One Ubuntu job. It does not run `pnpm verify`.                                                       |
-| `compatibility.yml`           | Every pull request and every push                                            | Typecheck, lint, format, build, and test         | Three operating systems and two Node versions (six jobs). Both events can run the same commit twice. |
+| `governance.yml`              | Every pull request                                                           | Commit text, file budgets, file names, and deps  | One Ubuntu job. It does not run `pnpm verify`.                                                       |
+| `compatibility.yml`           | Every pull request and every push                                            | Typecheck, lint, deps, format, build, and test   | Three operating systems and two Node versions (six jobs). Both events can run the same commit twice. |
 | `codeql.yml`                  | Pull requests to `main`, pushes to `main`, Mondays 02:30 UTC, manual         | JavaScript/TypeScript and Actions analysis       | Two language jobs. The schedule runs even when nothing changed. It stays; it is the security scan.   |
 | `dependency-review.yml`       | Pull requests that touch dependency manifests                                | Dependency review                                | Path-filtered. Automated.                                                                            |
 | `desktop-rust.yml`            | Pull requests and pushes to `main` that touch Desktop or this workflow       | Tauri fmt, Clippy, and cargo test                | One Ubuntu job. Path-filtered. Builds the debug daemon bundle before the Rust commands.              |

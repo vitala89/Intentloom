@@ -101,6 +101,12 @@ before a new release or implementation milestone is declared complete.
 - [Naming conventions](docs/governance/NAMING_CONVENTIONS.md) define
   responsibility-based names and package source layout. Governance CI and
   staged checks enforce tracked path rules with a shrink-only exception list.
+- `pnpm deps:check` (`scripts/check-dependencies.mjs`) enforces import and
+  re-export cycles across `packages/` and `apps/desktop/src` plus workspace
+  layer direction from [Architecture](docs/architecture/ARCHITECTURE.md),
+  using shrink-only temporary cycle exceptions in
+  `docs/governance/dependency-exceptions.json`. It runs in `pnpm verify`,
+  Governance CI, and Compatibility CI.
 - Tool attribution lines are permitted. Repository text is English. Pull
   requests follow the
   [write-pull-request skill](.agents/skills/write-pull-request/SKILL.md).

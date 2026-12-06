@@ -9,12 +9,13 @@ Names and the grandfather list follow
 were checked against the repository on 2026-12-06. Every path exists.
 Production paths and test paths come from
 [`file-name-exceptions.json`](../../governance/file-name-exceptions.json).
-Cycle members were measured the same day with the static relative-import
-scan in `tests/application-source-cycles.ts`: a TypeScript scan of `.ts` and
-`.tsx` files, resolved to a file, then a strong-component search. A component
-is reported when it contains more than one file. Import edges and re-export
-edges are reported separately. This documentation change does not modify
-those source trees.
+Cycle members were measured on 2026-12-06 with the TypeScript 7 scanner in
+[`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs)
+(generalized from `tests/application-source-cycles.ts` with regex literal
+rescanning so full files are tokenized), resolved to files within each package
+`src/` tree, then grouped by strong-component search. A component is reported
+when it contains more than one file, recording both import edges and re-export
+edges in [`dependency-exceptions.json`](../../governance/dependency-exceptions.json).
 
 ## Move test fixtures out of application source
 
@@ -296,13 +297,14 @@ barrels that only re-export them.
 
 **Status.** Proposed.
 
-## Remove import cycles in protocol, validator, CLI, and Desktop
+## Remove import cycles in protocol, validator, CLI, Desktop, and evidence-provider
 
-**Scope.** Remove the measured import cycles in `@intentloom/protocol`,
-`@intentloom/validator`, `packages/cli`, and `apps/desktop/src`. The Project
-Owner may assign a separate number to each tree. Application cycles,
-including the Neutron mutation trio recorded by
-`tests/application-neutron-topology.test.ts`, are outside this slice.
+**Scope.** Remove the measured import and re-export cycles in
+`@intentloom/protocol`, `@intentloom/validator`, `packages/cli`,
+`apps/desktop/src`, and `@intentloom/evidence-provider`. The Project Owner may
+assign a separate number to each tree. Application cycles, including the
+Neutron mutation trio recorded by `tests/application-neutron-topology.test.ts`,
+are outside this slice and belong to `P1` and `R4A`.
 
 **Affected files.**
 
@@ -325,10 +327,16 @@ Protocol, additional files that join a cycle when re-exports count:
 - `packages/protocol/src/harness.ts`
 - `packages/protocol/src/neutron/mutation/review/neutron-mutation-review-artifact.ts`
 
-Validator has no import-only cycle. One re-export cycle remains:
+Validator has no import-only cycle. Two re-export cycles remain:
 
 - `packages/validator/src/harness-scenarios.ts`
 - `packages/validator/src/harness.ts`
+- `packages/validator/src/extension-inspection.ts`
+- `packages/validator/src/extension-resolution.ts`
+- `packages/validator/src/extension-update-review.ts`
+- `packages/validator/src/extension-update.ts`
+- `packages/validator/src/extension.ts`
+- `packages/validator/src/index.ts`
 
 CLI, import edges and re-export edges (the same four components):
 
@@ -353,10 +361,38 @@ Desktop, import edges and re-export edges (one component):
 - `apps/desktop/src/desktop-client-specialized-pack-external.ts`
 - `apps/desktop/src/desktop-client.ts`
 
+Evidence provider has no import-only cycle. One re-export cycle remains (eight files):
+
+- `packages/evidence-provider/src/cache.ts`
+- `packages/evidence-provider/src/credentials.ts`
+- `packages/evidence-provider/src/index.ts`
+- `packages/evidence-provider/src/live-github.ts`
+- `packages/evidence-provider/src/live-gitlab.ts`
+- `packages/evidence-provider/src/live-pages.ts`
+- `packages/evidence-provider/src/live.ts`
+- `packages/evidence-provider/src/mcp-ingest.ts`
+
 **Acceptance criteria.**
 
-- A fresh run of the same scan reports no component larger than one file in those four trees, for import edges and for re-export edges, unless the Project Owner records a named exception.
-- Public behavior of protocol, validator, CLI, and Desktop stays the same.
+- `pnpm deps:check` reports no cycle component in those five trees, for import edges and for re-export edges, and the corresponding temporary entries are removed from `docs/governance/dependency-exceptions.json` in the same change.
+- Public behavior of protocol, validator, CLI, Desktop, and evidence-provider stays the same.
 - `pnpm verify` passes.
 
 **Status.** Proposed.
+
+## Revisit dependency-cruiser after stable TypeScript 7.1
+
+**Context.** `dependency-cruiser` 18.9 rejects `typescript` 7.0.x because native
+TypeScript 7 extraction requires `typescript >= 7.1` (only beta/RC on npm on
+2026-12-06), and its `swc` parser option is deprecated. Until a stable
+TypeScript 7.1 release is adopted, `scripts/check-dependencies.mjs` enforces
+cycle detection (import and re-export edges) and workspace layer direction with
+the installed TypeScript 7 scanner and no added dependency.
+
+**Scope.** After the workspace upgrades to a stable `typescript >= 7.1` release,
+revisit `dependency-cruiser` to evaluate whether migrating
+`scripts/check-dependencies.mjs` and `docs/governance/dependency-exceptions.json`
+simplifies maintenance while keeping identical layer rules, type-import and
+re-export cycle coverage, and shrink-only exception enforcement.
+
+**Status.** Proposed (blocked on stable `typescript >= 7.1`).
