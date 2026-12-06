@@ -304,7 +304,9 @@ policy. It is not the local pre-push command.
   build.
 - Compatibility matrix. `.github/workflows/compatibility.yml` runs on pull
   requests and on pushes. Each job runs typecheck, lint, `deps:check`, format
-  check, build, and test. It does not run `git diff --check`.
+  check, and build. Ubuntu Node 22 then runs `pnpm test:coverage` and uploads
+  the `coverage` directory. Every other matrix cell runs `pnpm test`. The
+  workflow does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and
   on pushes to `main` when `apps/desktop/**` or that workflow file changes.
   On Ubuntu it installs the current Tauri 2 Linux prerequisites, then runs

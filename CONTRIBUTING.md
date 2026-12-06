@@ -64,6 +64,10 @@ are `unit`, including tests that import more than one workspace package,
 because they do not build or pack the CLI. `unit` runs files in parallel.
 `integration` and `process` run serially, in that order, after `unit`, so
 they do not overlap the shared `pnpm build` and `pnpm pack`.
+`pnpm test:coverage` collects v8 coverage. Each package threshold in
+`scripts/coverage-thresholds.json` is the measured percentage rounded down,
+then lowered by 2 points. Compatibility CI runs that command on Ubuntu Node
+22 and uploads the report.
 
 ## Validation
 

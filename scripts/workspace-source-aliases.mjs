@@ -57,7 +57,7 @@ export function workspaceSourceAliases(root) {
     }
   }
   return Object.fromEntries(
-    Object.entries(aliases).sort(([left], [right]) =>
+    Object.entries(aliases).toSorted(([left], [right]) =>
       left.localeCompare(right),
     ),
   );
@@ -66,7 +66,7 @@ export function workspaceSourceAliases(root) {
 export function workspaceViteAliases(root) {
   return Object.fromEntries(
     Object.entries(workspaceSourceAliases(root))
-      .sort(
+      .toSorted(
         ([left], [right]) =>
           right.length - left.length || left.localeCompare(right),
       )

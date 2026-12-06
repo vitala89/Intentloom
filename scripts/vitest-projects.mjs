@@ -85,6 +85,8 @@ export function classifyTests(root) {
     const kind = kindFor(sources[0], sources.slice(1).join("\n"));
     projects[kind].push(toPosix(root, file));
   }
-  for (const name of Object.keys(projects)) projects[name].sort();
+  for (const name of Object.keys(projects)) {
+    projects[name] = projects[name].toSorted();
+  }
   return projects;
 }

@@ -1,0 +1,80 @@
+{
+  "apps/desktop/src/**": {
+    "lines": 30,
+    "statements": 30,
+    "functions": 28,
+    "branches": 25
+  },
+  "packages/adapters/src/**": {
+    "lines": 96,
+    "statements": 94,
+    "functions": 98,
+    "branches": 90
+  },
+  "packages/application/src/**": {
+    "lines": 88,
+    "statements": 86,
+    "functions": 93,
+    "branches": 78
+  },
+  "packages/cli/src/**": {
+    "lines": 82,
+    "statements": 82,
+    "functions": 79,
+    "branches": 74
+  },
+  "packages/core/src/**": {
+    "lines": 82,
+    "statements": 82,
+    "functions": 85,
+    "branches": 75
+  },
+  "packages/daemon/src/**": {
+    "lines": 75,
+    "statements": 73,
+    "functions": 76,
+    "branches": 67
+  },
+  "packages/evidence-analysis/src/**": {
+    "lines": 94,
+    "statements": 94,
+    "functions": 93,
+    "branches": 87
+  },
+  "packages/evidence-checker/src/**": {
+    "lines": 63,
+    "statements": 62,
+    "functions": 71,
+    "branches": 58
+  },
+  "packages/evidence-git/src/**": {
+    "lines": 95,
+    "statements": 95,
+    "functions": 98,
+    "branches": 88
+  },
+  "packages/evidence-provider/src/**": {
+    "lines": 90,
+    "statements": 88,
+    "functions": 94,
+    "branches": 85
+  },
+  "packages/mcp-server/src/**": {
+    "lines": 74,
+    "statements": 73,
+    "functions": 81,
+    "branches": 65
+  },
+  "packages/protocol/src/**": {
+    "lines": 72,
+    "statements": 72,
+    "functions": 85,
+    "branches": 65
+  },
+  "packages/validator/src/**": {
+    "lines": 71,
+    "statements": 70,
+    "functions": 93,
+    "branches": 67
+  }
+}

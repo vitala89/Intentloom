@@ -14,8 +14,8 @@ describe("workspace source aliases", () => {
   it("points every derived alias at a source file", () => {
     expect(Object.keys(aliases).length).toBeGreaterThan(0);
     for (const [specifier, relativePath] of Object.entries(aliases)) {
-      expect(specifier.startsWith("@intentloom/"), specifier).toBe(true);
-      expect(existsSync(join(root, relativePath)), relativePath).toBe(true);
+      expect(specifier.startsWith("@intentloom/")).toBe(true);
+      expect(existsSync(join(root, relativePath))).toBe(true);
     }
   });
 
@@ -32,11 +32,11 @@ describe("workspace source aliases", () => {
       "@intentloom/protocol",
       "@intentloom/validator",
     ];
-    expect(Object.keys(paths).sort()).toEqual(compositeEntries);
+    expect(Object.keys(paths).toSorted()).toEqual(compositeEntries);
     for (const specifier of compositeEntries) {
       expect(paths[specifier]).toEqual([`./${aliases[specifier]}`]);
     }
-    expect(Object.keys(workspaceViteAliases(root)).sort()).toEqual(
+    expect(Object.keys(workspaceViteAliases(root)).toSorted()).toEqual(
       Object.keys(aliases),
     );
   });

@@ -21,7 +21,7 @@ describe("Vitest project classification", () => {
       file.split(/[/\\]/u).join("/"),
     );
     expect(new Set(all).size).toBe(all.length);
-    expect(all.slice().sort()).toEqual(discovered.sort());
+    expect(all.toSorted()).toEqual(discovered.toSorted());
   });
 
   it("keeps packed CLI and daemon spawns in the process project", () => {

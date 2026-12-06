@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import { classifyTests } from "./scripts/vitest-projects.mjs";
@@ -12,6 +13,15 @@ const desktopReact = new URL(
 
 function desktopModule(path: string) {
   return fileURLToPath(new URL(path, desktopReact));
+}
+
+function coverageThresholds() {
+  return JSON.parse(
+    readFileSync(
+      new URL("./scripts/coverage-thresholds.json", import.meta.url),
+      "utf8",
+    ),
+  );
 }
 
 const serial = { fileParallelism: false } as const;
@@ -29,6 +39,16 @@ export default defineConfig({
   },
   test: {
     testTimeout: 15000,
+    coverage: {
+      provider: "v8",
+      reporter: ["text-summary", "json-summary", "json", "html"],
+      include: [
+        "packages/*/src/**/*.{ts,tsx}",
+        "apps/desktop/src/**/*.{ts,tsx}",
+      ],
+      exclude: ["**/*.d.ts"],
+      thresholds: coverageThresholds(),
+    },
     projects: [
       {
         extends: true,
