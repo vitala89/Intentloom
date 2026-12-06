@@ -67,19 +67,21 @@ adapters, core, evidence-analysis, evidence-checker,
 evidence-git, protocol, validator
 ```
 
-These are the `dependencies` and `devDependencies` in each package.json:
+Package manifests remain the single source of declared dependencies. `pnpm deps:check`
+([`scripts/check-dependencies.mjs`](../../scripts/check-dependencies.mjs)) enforces
+import and re-export cycles across `packages/` and `apps/desktop/src` together with
+these layer rules:
 
-- `@intentloom/desktop` workspace dependency: `@intentloom/protocol`. Other dependencies: `@tauri-apps/api`, `react`, `react-dom`, `@fontsource-variable/geist`, and `@fontsource-variable/jetbrains-mono`.
-- `@intentloom/daemon` dependencies: `@intentloom/application` and `@intentloom/protocol`.
-- `intentloom` (`packages/cli`) declares no `dependencies`. Its `devDependencies` are `@intentloom/application`, `@intentloom/evidence-analysis`, `@intentloom/evidence-git`, and `@intentloom/evidence-provider`.
-- `@intentloom/mcp-server` declares no `dependencies`. Its `devDependencies` are `@intentloom/application`, `@intentloom/evidence-analysis`, `@intentloom/evidence-git`, and `@intentloom/evidence-provider`.
-- `@intentloom/application` dependencies: `@intentloom/adapters`, `@intentloom/core`, `@intentloom/evidence-analysis`, `@intentloom/evidence-checker`, `@intentloom/evidence-git`, `@intentloom/protocol`, `@intentloom/validator`, and `yaml`.
-- `@intentloom/adapters` dependencies: `@intentloom/core`.
-- `@intentloom/validator` dependencies: `@intentloom/core`, `@intentloom/protocol`, `ajv`, and `yaml`.
-- `@intentloom/evidence-analysis` dependencies: `@intentloom/protocol`.
-- `@intentloom/evidence-checker` dependencies: `@intentloom/protocol`.
-- `@intentloom/evidence-git`, `@intentloom/evidence-provider`, and `@intentloom/protocol` declare no dependencies.
-- `@intentloom/core` dependencies: `yaml`.
+- `@intentloom/desktop` (`apps/desktop/src`) imports only `@intentloom/protocol` and its own source.
+- `@intentloom/protocol` and `@intentloom/core` import no workspace package.
+- `@intentloom/validator` imports only `@intentloom/core` and `@intentloom/protocol` among workspace packages.
+- `@intentloom/application` never imports `intentloom` (`packages/cli`), `@intentloom/daemon`, `@intentloom/mcp-server`, or `@intentloom/desktop`.
+- Production and tooling modules outside `tests/` never import from `tests/`.
+
+Known cycle components are recorded as named temporary exceptions in
+[`docs/governance/dependency-exceptions.json`](../governance/dependency-exceptions.json).
+That list is shrink-only: exceptions may be shrunk or removed as cycles are broken,
+never added.
 
 Protocol is the versioned contract shared by the desktop client and the daemon.
 It is not a process sitting between the daemon and application. The daemon maps
