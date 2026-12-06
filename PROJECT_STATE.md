@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-05.
+Last verified: 2026-12-06.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -98,7 +98,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Repository governance
 
-- [Naming conventions](docs/governance/NAMING_CONVENTIONS.md) define responsibility-based names. Governance CI and staged checks enforce tracked path rules with a shrink-only exception list.
+- [Naming conventions](docs/governance/NAMING_CONVENTIONS.md) define
+  responsibility-based names and package source layout. Governance CI and
+  staged checks enforce tracked path rules with a shrink-only exception list.
 - Tool attribution lines are permitted. Repository text is English. Pull
   requests follow the
   [write-pull-request skill](.agents/skills/write-pull-request/SKILL.md).

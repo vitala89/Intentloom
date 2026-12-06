@@ -17,7 +17,8 @@ Read these before planning or editing any task:
 2. In `DUTY_WATCH.md`, the latest entry under "Watch entries". Leave older
    entries unread unless this task needs them. Present state is in
    `PROJECT_STATE.md`, read above.
-3. `docs/governance/NAMING_CONVENTIONS.md`.
+3. `docs/governance/NAMING_CONVENTIONS.md`, including
+   [Source layout](docs/governance/NAMING_CONVENTIONS.md#source-layout).
 4. The budget and test checklists in
    `docs/governance/CODE_QUALITY_STANDARDS.md`: sections "3. Code size
    budgets" and "4. Function and method budgets", and section "5.

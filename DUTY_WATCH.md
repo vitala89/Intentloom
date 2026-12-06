@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, package source layout
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `docs/package-source-layout`, PR #685.
+- **Objective:** define package source layout and enforce it. No source files
+  move.
+- **Completed:** Source layout is in `NAMING_CONVENTIONS.md`, linked from
+  `AGENT_START_HERE.md` and `ARCHITECTURE.md`. Context directories have no
+  `index.ts` (the Neutron rule). New kebab-case modules keep a context-path
+  prefix. The file name checker grandfathers 3 forbidden directories, 318
+  loose files, 0 depth violations, and 40 test-kind suffixes. P1K.13 was not
+  changed. The oldest Duty Watch entry was rotated unchanged. Main's
+  plan-split handoff stays. The Duty Watch rotation entry was rotated
+  unchanged so the file stays at ten entries.
+- **Validation:** `pnpm verify` passed: 408 files, 3460 passed, 3 skipped.
+  Typecheck, lint, format check, build, and `git diff --check` succeeded.
+  Staged checks passed on the layout commit.
+- **Not completed / risks:** `tests/` stays flat. The target table is guidance
+  for a later move. Six context `index.ts` barrels and existing unprefixed
+  modules stay. The checker does not flag them.
+- **Next first action:** review
+  [PR #685](https://github.com/vitala89/Intentloom/pull/685).
+
 ### 2026-12-06, Windows durable file contention
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -266,27 +290,4 @@ month, newest first. They are history, not current authority.
 - **Validation:** facts in the snapshot were checked against the old file and
   the harness plan. `pnpm verify` PASS (405 files, 3420 passed, 3 skipped).
   `pnpm docs:build` PASS.
-- **Next first action:** Project Owner review of this pull request.
-
-### 2026-12-04, Duty Watch rotation and size boundaries
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Claude Code, for the Project Owner.
-- **Branch:** `docs/duty-watch-rotation`
-- **Objective:** shrink `DUTY_WATCH.md` (16,667 lines, 572 entries) and stop it
-  from growing again, at the Project Owner's request.
-- **Completed:** 563 older entries moved unchanged to
-  `docs/journal/duty-watch/YYYY-MM.md`; the old status text moved unchanged to
-  `status-history-2026-12-04.md`. The status section is rewritten as a short
-  present-state summary. Four kept entries over 40 lines are condensed here and
-  their originals are in `2026-12.md`. New canonical limits in
-  `docs/governance/DOCUMENTATION_BOUNDARIES.md`, a shorter entry template, and
-  `tests/documentation-boundaries.test.ts` to enforce them.
-- **Validation:** a script compared all 15,075 non-blank lines of the old
-  status and entries with the new file and archive: none lost. The new test
-  fails all five checks on the old file. `pnpm verify` PASS (405 files, 3419
-  passed, 3 skipped). `pnpm docs:build` PASS; the archive is excluded from the
-  site because old entries contain HTML-like text.
-- **Not completed:** `PROJECT_STATE.md`, `CHANGELOG.md`, and the `docs/` audit
-  follow in separate pull requests.
 - **Next first action:** Project Owner review of this pull request.

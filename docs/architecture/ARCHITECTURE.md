@@ -45,6 +45,10 @@ live under
 and are not current roadmap authority. The documentation index is
 [docs/README.md](../README.md).
 
+[Source layout](../governance/NAMING_CONVENTIONS.md#source-layout) defines
+the shape of a package `src/` tree. The Neutron trees later in this document
+are the reference example.
+
 ## Dependency direction
 
 Runtime calls follow this direction. The last step names the workspace
@@ -232,6 +236,9 @@ reviewed plan → explicit approval → revalidation → transaction
 Neutron begins as an Intentloom-native runtime rather than a foundation model. The runtime owns provider-neutral context, policy, workflow, skill, planning, evidence, conformance, capability, approval, session, and evaluation behavior. Documentation must expose the underlying provider and model identity whenever third-party weights are used.
 
 ### Application Neutron layout
+
+The Neutron trees in this section are the reference example for
+[package source layout](../governance/NAMING_CONVENTIONS.md#source-layout).
 
 `@intentloom/application` remains the use-case layer. Neutron application code lives under `packages/application/src/neutron/` and is grouped by the product language: session, context, graph, scheduler, tools, and mutation. Folder names follow the ubiquitous language in [DOMAIN_MODELING.md](../governance/DOMAIN_MODELING.md). Node execution is `scheduler/node/` because preflight calls scheduler selection, validation, and transitions while the scheduler calls node execution. A sibling `node/` directory would cycle.
 
