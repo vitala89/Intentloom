@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - "apps/desktop/**"
+      - "packages/daemon/**"
+      - "scripts/build-daemon.mjs"
       - ".github/workflows/desktop-rust.yml"
   push:
     branches: [main]
     paths:
       - "apps/desktop/**"
+      - "packages/daemon/**"
+      - "scripts/build-daemon.mjs"
       - ".github/workflows/desktop-rust.yml"
 
 permissions:
