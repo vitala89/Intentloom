@@ -24,7 +24,7 @@ requires a publication and license review.
 These are Inloom-specific future contracts and gates. Repository-wide
 governance, Neutron, approved Apply, memory, knowledge, and extension
 authorities remain canonical in their existing documents. See the
-[documentation index](../README.md).
+[documentation index](../../README.md).
 
 No new dependency, runtime package, standalone app, migration, or change
 to the active stabilization sequence is approved by this proposal.

@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-05, repository document hygiene
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `docs/repository-hygiene`, PR #682.
+- **Objective:** remove tracked IDE files, archive tracked plans and
+  historical v0 readiness audits, and index unimplemented directions.
+- **Completed:** removed tracked `.idea/` and ignored it. Moved eight
+  `docs/plans/` files to `docs/archive/plans/` with `git mv`; `docs/plans/`
+  stays ignored. Moved `docs/audits/V0_*_RELEASE_READINESS.md` to
+  `docs/archive/audits/`. Moved `docs/inloom/` and Project Sable to
+  `docs/vision/` because those documents describe no merged behavior.
+  Engineering Academy, Project Lantern, Architecture Live Sync, and the
+  unified Marketplace stay in documents that also describe existing
+  behavior; `docs/vision/README.md` links them. `PROJECT_STATE.md` points
+  at that index. Recorded main as `da41f72` (PR #680). P1K.13 was not
+  changed. The oldest Duty Watch entry was rotated unchanged.
+- **Validation:** `pnpm verify` passed (407 files, 3446 passed, 3 skipped).
+  Typecheck, lint, format check, build, and `git diff --check` succeeded.
+  `pnpm docs:build` passed in 5.55s. Staged checks passed on each commit.
+- **Not completed / risks:** Duty Watch journal prose still names the old
+  paths. Those sentences are chronological records. VitePress
+  `ignoreDeadLinks` remains true. Other audits stay in `docs/audits/`.
+- **Next first action:** review
+  [PR #682](https://github.com/vitala89/Intentloom/pull/682).
+
 ### 2026-12-05, separate index, state, and handoff records
 
 - **Status:** complete for the documentation change. Pull request opened.
@@ -263,23 +289,3 @@ month, newest first. They are history, not current authority.
   full verification evidence on the follow-up revision.
 - **Next first action:** independently review the English rule, skill and
   template on PR #664.
-
-### 2026-12-04, English-only repository content
-
-- **Status:** complete for the documentation change. Pull request opened. Not
-  merged.
-- **Agent/tool:** Claude Code (Claude Sonnet 5.5), for the Project Owner.
-- **Branch:** `docs/english-only-repository`
-- **Triage:** 1/10, documentation only. Stop condition: validated change with
-  an open pull request.
-- **Owner decision:** repository content is English only.
-- **Completed:** a scan of every tracked text file found Cyrillic text in two
-  places, `DUTY_WATCH.md` (P1K.10 post-merge record) and section 25 of the
-  P1K design (P1K.10 implementation record). Both held the same Owner
-  statement. Both now carry only the English wording. The date, time, and
-  meaning of the statement are unchanged. `AGENTS.md` now says that all
-  repository content is written in English.
-- **Verification:** the scan finds no Cyrillic text in tracked files after the
-  change. `git diff --check` PASS. `pnpm verify` PASS: 404 test files, 3413
-  passed, 3 skipped; typecheck, lint, format check, and build succeeded.
-- **Next:** review and merge by the Project Owner.

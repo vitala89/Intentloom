@@ -51,7 +51,7 @@ Intentloom releases minor pre-release versions (`0.x.0-beta.1`) upon completing 
 ### Publication Criteria for Major Candidate Releases
 
 1. **Complete Milestone Exit Gates:** All candidates belonging to the milestone scope must have 100% completed exit criteria merged into `main`.
-2. **Readiness Audit:** A formal candidate readiness audit (`docs/audits/V0_X_RELEASE_READINESS.md`) must be conducted and merged.
+2. **Readiness Audit:** A formal candidate readiness audit must be conducted and merged. The historical v0 audits are in `docs/archive/audits/`.
 3. **Deterministic Sync:** `scripts/sync-version.mjs` must synchronize root version across all workspace packages and `packages/core/src/version.ts`.
 4. **Clean Verification Matrix:** 100% passing tests (`vitest`), typecheck (`tsc`), lint, prettier formatting, build artifacts, and GitHub CI matrix.
 5. **Git Tagging & NPM Publish:** Tag `v0.X.0-beta.1` on `main` and publish `intentloom` to npm registry under `next` and `latest` dist-tags.

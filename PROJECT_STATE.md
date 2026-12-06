@@ -17,17 +17,8 @@ product consumer and is not part of Intentloom.
 
 Proposed extensions are documentation only. They do not claim implementation,
 authorize new runtime or mutation capabilities, or change the stabilization
-sequence. Each needs its own Design First approval:
-
-- full-lifecycle human and agent collaboration, requirements-to-test
-  traceability, and deployment evidence:
-  [enterprise delivery extension](docs/roadmap/ENTERPRISE_TEAM_WORKFLOW_AND_NOTIFICATIONS_PLAN.md#collaborative-delivery-extension),
-  with the Meridian local pilot design in
-  [`docs/designs/meridian-local-traceability/`](docs/designs/meridian-local-traceability/);
-- portable Duty Watch operations, Agent and Team Builder, agent intelligence,
-  Engineering Academy, Project Lantern, Architecture Live Sync, unified
-  Marketplace, and progressive MCP discovery, in the same roadmap family;
-- Inloom, an optional embedded editor: [Inloom documentation](docs/inloom/README.md).
+sequence. Each needs its own Design First approval. See
+[proposed directions](docs/vision/README.md).
 
 ## Repository model
 

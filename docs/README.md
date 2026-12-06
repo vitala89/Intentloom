@@ -44,15 +44,18 @@ It is history, not current authority.
 - [Roadmap](../ROADMAP.md) and [docs/roadmap/](roadmap/) — current planning. Active plans stay here.
 - [Releases](releases/) and [dogfooding records](releases/dogfooding/) — what shipped and what was exercised.
 - [Archive](archive/implementation-plans/README.md) — historical implementation plans. Not current authority.
+- [Archived v0.2 plans](archive/plans/README.md) — historical plans previously tracked under `docs/plans/`. Not current authority. `docs/plans/` stays ignored for local plans.
+- [Archived v0 readiness audits](archive/audits/README.md) — historical v0.1 through v0.5 readiness records. Not current authority.
 - [Duty Watch archive](journal/duty-watch/README.md) — older Duty Watch entries by month. Not current authority.
 - [Project State archive](journal/project-state/2026-12-04.md) — the full earlier `PROJECT_STATE.md`. Not current authority.
+- [Proposed directions](vision/README.md) — unimplemented product directions. Not implementation authority.
 - Guides, reference, concepts, specs, desktop, compatibility, audits, security, and journal remain beside those categories.
 
 ## Start here
 
 - [Getting Started](guides/GETTING_STARTED.md)
 - [Release state](releases/RELEASE_STATE.md)
-- [v0.5 readiness audit](audits/V0_5_RELEASE_READINESS.md)
+- [v0.5 readiness audit](archive/audits/V0_5_RELEASE_READINESS.md)
 - [v1.0 readiness audit](releases/V1_0_READINESS_AUDIT.md)
 - [v1.0 support policy](releases/SUPPORT_POLICY_V1.md)
 - [CLI reference](reference/CLI.md)
@@ -110,19 +113,12 @@ It is history, not current authority.
 - [Controlled Agent Learning Roadmap](roadmap/CONTROLLED_AGENT_LEARNING_ROADMAP.md)
 - [Public Monorepo Evolution Plan](roadmap/PUBLIC_MONOREPO_EVOLUTION_PLAN.md)
 
-## Future Ideas / Long-Term Vision
+## Proposed directions
 
-Notes in this section are not milestones and are not approved for
-implementation. They do not change the active roadmap.
-
-- [Project Sable](concepts/PROJECT_SABLE.md) — a possible later platform
-  direction. Status: FUTURE IDEA — NOT APPROVED FOR IMPLEMENTATION.
-
-## Inloom development studio
-
-[Inloom documentation](inloom/README.md) is the scope-specific index for the
-proposed optional editor, technology evaluation, performance and delivery
-gates. Repository-wide architecture and governance remain authoritative.
+[Proposed directions](vision/README.md) indexes unimplemented product
+directions, including Inloom and Project Sable. Those notes are not
+milestones and do not change the active roadmap. Repository-wide architecture
+and governance remain authoritative.
 
 ## Repository governance
 
