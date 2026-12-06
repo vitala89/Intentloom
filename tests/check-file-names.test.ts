@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import {
   checkExceptions,
   collectViolations,
+  exceptionsBaseline,
 } from "../scripts/check-file-names.mjs";
 
 describe("tracked file naming policy", () => {
@@ -93,6 +96,89 @@ describe("tracked file naming policy", () => {
       ])["layer-suffix"],
     ).toEqual(blocked);
   });
+
+  it("flags forbidden directories and allows the desktop shared layer", () => {
+    const files = [
+      "packages/core/src/utils/format.ts",
+      "packages/core/src/Utils/format.ts",
+      "apps/desktop/src/views/Inspect.tsx",
+      "apps/desktop/src/design/components/Card.tsx",
+      "tests/helpers/packed-cli.ts",
+      "packages/cli/src/lib/run.ts",
+      "apps/desktop/src/features/shared/theme.ts",
+    ];
+    expect(
+      collectViolations([
+        ...files,
+        "apps/desktop/src/shared/theme.ts",
+        "packages/core/src/session/session-store.ts",
+      ])["forbidden-directory"],
+    ).toEqual([
+      "apps/desktop/src/design/components",
+      "apps/desktop/src/features/shared",
+      "apps/desktop/src/views",
+      "packages/cli/src/lib",
+      "packages/core/src/Utils",
+      "packages/core/src/utils",
+      "tests/helpers",
+    ]);
+  });
+
+  it("allows eight loose package src files and flags the whole set at nine", () => {
+    const root = "packages/core/src";
+    const eight = Array.from(
+      { length: 8 },
+      (_, index) => `${root}/module-${index}.ts`,
+    );
+    expect(
+      collectViolations([...eight, `${root}/index.ts`])["loose-file"],
+    ).toEqual([]);
+    const nine = [...eight, `${root}/module-8.ts`];
+    expect(
+      collectViolations([...nine, `${root}/index.ts`])["loose-file"],
+    ).toEqual(nine.toSorted());
+    const nested = `${root}/session/session-store.ts`;
+    const rust = Array.from(
+      { length: 20 },
+      (_, index) => `apps/desktop/src-tauri/src/mod_${index}.rs`,
+    );
+    expect(
+      collectViolations([...eight, nested, ...rust])["loose-file"],
+    ).toEqual([]);
+  });
+
+  it("allows three directories below src and flags the fourth once", () => {
+    const ok =
+      "packages/application/src/neutron/mutation/review/neutron-mutation-review-diff.ts";
+    const deep =
+      "packages/application/src/neutron/mutation/review/extra/neutron-mutation-review-extra.ts";
+    const deeper =
+      "packages/application/src/neutron/mutation/review/extra/again/file.ts";
+    expect(collectViolations([ok])["source-depth"]).toEqual([]);
+    expect(collectViolations([ok, deep, deeper])["source-depth"]).toEqual([
+      "packages/application/src/neutron/mutation/review/extra",
+    ]);
+  });
+
+  it("requires a dotted test-kind suffix when the filename uses a kind word", () => {
+    const violations = [
+      "tests/subject-structure.test.ts",
+      "tests/security-audit-structure-p1h6.test.ts",
+      "tests/cli-schema-process.test.ts",
+      "packages/application/src/session/session-topology.test.ts",
+    ];
+    expect(
+      collectViolations([
+        ...violations,
+        "tests/repository-structure.architecture.test.ts",
+        "tests/subject.structure.test.ts",
+        "tests/subject.topology.test.tsx",
+        "tests/subject-process-notes.ts",
+        "packages/validator/src/engineering-assessment/architecture.ts",
+        "tests/processor.test.ts",
+      ])["test-kind-suffix"],
+    ).toEqual(violations.toSorted());
+  });
 });
 
 describe("file name exceptions", () => {
@@ -119,5 +205,62 @@ describe("file name exceptions", () => {
     expect(checkExceptions(violations, violations, baseline)).toEqual([
       `dumping-ground: new exception is forbidden: ${added}`,
     ]);
+  });
+
+  it("lets an over-limit src root shrink and rejects a new loose file", () => {
+    const root = "packages/cli/src";
+    const looseLegacy = Array.from(
+      { length: 10 },
+      (_, index) => `${root}/legacy-${index}.ts`,
+    );
+    const recorded = collectViolations(looseLegacy);
+    const kept = looseLegacy.slice(1);
+    expect(
+      checkExceptions(
+        collectViolations(kept),
+        collectViolations(kept),
+        recorded,
+      ),
+    ).toEqual([]);
+    const looseAdded = `${root}/new-command.ts`;
+    const next = collectViolations([...looseLegacy, looseAdded]);
+    expect(checkExceptions(next, next, recorded)).toEqual([
+      `loose-file: new exception is forbidden: ${looseAdded}`,
+    ]);
+  });
+
+  it("fills checker rules the recorded exception list does not have yet", () => {
+    const discovered = collectViolations([
+      "packages/core/src/utils/format.ts",
+      "packages/core/src/common.ts",
+    ]);
+    const recorded = {
+      "milestone-code": [],
+      "dumping-ground": [],
+      "layer-suffix": [],
+    };
+    expect(exceptionsBaseline(null, discovered)).toEqual(discovered);
+    expect(
+      exceptionsBaseline(recorded, discovered)["forbidden-directory"],
+    ).toEqual(["packages/core/src/utils"]);
+    expect(exceptionsBaseline(recorded, discovered)["dumping-ground"]).toEqual(
+      [],
+    );
+  });
+});
+
+describe("tracked source layout exceptions", () => {
+  it("matches the grandfather list to the tracked tree", () => {
+    const paths = execFileSync(
+      "git",
+      ["ls-files", "-z", "--", "packages", "apps", "tests"],
+      { encoding: "utf8" },
+    )
+      .split("\0")
+      .filter(Boolean);
+    const exceptions = JSON.parse(
+      readFileSync("docs/governance/file-name-exceptions.json", "utf8"),
+    );
+    expect(collectViolations(paths)).toEqual(exceptions);
   });
 });
