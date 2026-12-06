@@ -73,3 +73,9 @@ These files hold the P1A audit. They are not later implementation slices.
 | Sections 12 to 15. Ratchets, other packages, completion               | [ratchets-and-completion.md](ratchets-and-completion.md)   |
 | Appendix A. Per-file inventory                                        | [per-file-inventory.md](per-file-inventory.md)             |
 | Appendix B. Measurement commands                                      | [measurement-commands.md](measurement-commands.md)         |
+
+## Audit follow-up slices (Proposed)
+
+The Project Owner assigns the number and the approval. Scope, affected
+files, acceptance criteria, and the Proposed status are in
+[Audit follow-up slices](audit-follow-up-slices.md).
