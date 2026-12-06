@@ -199,8 +199,8 @@ describe("P1I.2 project lifecycle structure", () => {
     );
     expect(exceptions).not.toContain("project-lifecycle");
     expect(exceptions).not.toContain("artifact-validation-failure");
-    expect(exceptions).toContain('"effectiveCodeLines": 6764');
-    expect(exceptions).toContain('"physicalLines": 7151');
+    expect(exceptions).toContain('"effectiveCodeLines": 629');
+    expect(exceptions).toContain('"physicalLines": 659');
 
     const packageJson = JSON.parse(
       readFileSync("packages/application/package.json", "utf8"),

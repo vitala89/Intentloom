@@ -9,8 +9,8 @@
   "grandfatheredBaselines": [
     {
       "path": "packages/application/src/index.ts",
-      "effectiveCodeLines": 6764,
-      "physicalLines": 7151
+      "effectiveCodeLines": 629,
+      "physicalLines": 659
     },
     {
       "path": "packages/protocol/src/index.ts",
@@ -18,14 +18,9 @@
       "physicalLines": 4578
     },
     {
-      "path": "packages/cli/src/command.ts",
-      "effectiveCodeLines": 3243,
-      "physicalLines": 3307
-    },
-    {
       "path": "packages/daemon/src/index.ts",
-      "effectiveCodeLines": 1037,
-      "physicalLines": 1064
+      "effectiveCodeLines": 1023,
+      "physicalLines": 1050
     },
     {
       "path": "packages/validator/src/index.ts",
@@ -51,11 +46,6 @@
       "path": "packages/protocol/src/foundation-daemon-rpc.ts",
       "effectiveCodeLines": 473,
       "physicalLines": 525
-    },
-    {
-      "path": "apps/desktop/src/App.tsx",
-      "effectiveCodeLines": 465,
-      "physicalLines": 496
     }
   ],
   "exceptions": [

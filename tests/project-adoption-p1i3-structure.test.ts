@@ -185,8 +185,8 @@ describe("P1I.3 existing project adoption structure", () => {
       "utf8",
     );
     expect(exceptions).not.toContain("project-adoption");
-    expect(exceptions).toContain('"effectiveCodeLines": 6764');
-    expect(exceptions).toContain('"physicalLines": 7151');
+    expect(exceptions).toContain('"effectiveCodeLines": 629');
+    expect(exceptions).toContain('"physicalLines": 659');
 
     const packageJson = JSON.parse(
       readFileSync("packages/application/package.json", "utf8"),
