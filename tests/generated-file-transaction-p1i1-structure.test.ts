@@ -209,8 +209,8 @@ describe("P1I.1 generated-file transaction structure", () => {
     );
     expect(exceptions).not.toContain("generated-file/");
     expect(exceptions).not.toContain("project-change.ts");
-    expect(exceptions).toContain('"effectiveCodeLines": 6764');
-    expect(exceptions).toContain('"physicalLines": 7151');
+    expect(exceptions).toContain('"effectiveCodeLines": 629');
+    expect(exceptions).toContain('"physicalLines": 659');
 
     const packageJson = JSON.parse(
       readFileSync("packages/application/package.json", "utf8"),

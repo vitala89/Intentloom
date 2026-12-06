@@ -250,7 +250,7 @@ describe("P1K.7 security adapter structure", () => {
     );
     expect(exceptions).not.toContain("security-adapter-correlation");
     expect(createHash("sha256").update(exceptions).digest("hex")).toBe(
-      "34bd87ec22b79503e4eb1c47e09d661f3c2ef09dfc5109c38819a7388f4b936a",
+      "00ac5cf01392f531f9640975839236cd44a17e2ca7ad8811ec66533fee34a9ba",
     );
 
     const packageJson = JSON.parse(

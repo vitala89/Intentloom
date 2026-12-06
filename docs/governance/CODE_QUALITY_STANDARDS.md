@@ -101,6 +101,16 @@ Existing files above a limit are legacy debt, not precedent.
 - Start with modules that combine public contracts, domain behavior, I/O,
   orchestration, and rendering in one file.
 
+[`quality-exceptions.json`](quality-exceptions.json) records a grandfathered
+baseline for each hand-written production file that is still over a hard
+limit. `effectiveCodeLines` and `physicalLines` are that file's measured
+size. Remove the entry when both metrics are within the hard limits: 400
+effective code lines and 700 physical lines. A recorded baseline may be at
+most 5 lines above the current measurement on that metric. Lower the
+baseline in the same change that shrinks the file past that slack. Do not
+raise a baseline to satisfy the check. `pnpm verify` runs the check in
+`tests/quality-exceptions-baselines.test.ts`.
+
 ### Exemptions
 
 Generated files, vendored code, lockfiles, snapshots, machine-produced schemas,

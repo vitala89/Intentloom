@@ -232,10 +232,10 @@ describe("P1K.1 profile store structure", () => {
       "utf8",
     );
     expect(exceptions).not.toContain("profile-store");
-    expect(exceptions).toContain('"effectiveCodeLines": 6764');
-    expect(exceptions).toContain('"physicalLines": 7151');
+    expect(exceptions).toContain('"effectiveCodeLines": 629');
+    expect(exceptions).toContain('"physicalLines": 659');
     expect(createHash("sha256").update(exceptions).digest("hex")).toBe(
-      "34bd87ec22b79503e4eb1c47e09d661f3c2ef09dfc5109c38819a7388f4b936a",
+      "00ac5cf01392f531f9640975839236cd44a17e2ca7ad8811ec66533fee34a9ba",
     );
 
     const packageJson = JSON.parse(
