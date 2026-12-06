@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -7,6 +6,7 @@ import * as correlationLeaf from "../packages/application/src/security/security-
 import * as runLeaf from "../packages/application/src/security/security-adapter-run.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 import { applicationCycles } from "./application-source-cycles.js";
+import { qualityExceptionPathsFor } from "./quality-exception-ownership.js";
 
 const sourceRoot = "packages/application/src";
 const indexPath = `${sourceRoot}/index.ts`;
@@ -249,9 +249,7 @@ describe("P1K.7 security adapter structure", () => {
       "utf8",
     );
     expect(exceptions).not.toContain("security-adapter-correlation");
-    expect(createHash("sha256").update(exceptions).digest("hex")).toBe(
-      "00ac5cf01392f531f9640975839236cd44a17e2ca7ad8811ec66533fee34a9ba",
-    );
+    expect(qualityExceptionPathsFor(securityModules)).toEqual([]);
 
     const packageJson = JSON.parse(
       readFileSync("packages/application/package.json", "utf8"),

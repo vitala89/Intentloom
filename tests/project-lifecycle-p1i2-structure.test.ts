@@ -4,6 +4,7 @@ import * as application from "../packages/application/src/index.js";
 import { ArtifactValidationFailure } from "../packages/application/src/artifact-validation-failure.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 import { applicationCycles } from "./application-source-cycles.js";
+import { qualityExceptionPathsFor } from "./quality-exception-ownership.js";
 
 const sourceRoot = "packages/application/src";
 
@@ -199,8 +200,11 @@ describe("P1I.2 project lifecycle structure", () => {
     );
     expect(exceptions).not.toContain("project-lifecycle");
     expect(exceptions).not.toContain("artifact-validation-failure");
-    expect(exceptions).toContain('"effectiveCodeLines": 629');
-    expect(exceptions).toContain('"physicalLines": 659');
+    expect(
+      qualityExceptionPathsFor(
+        modules.map((relativePath) => `${sourceRoot}/${relativePath}`),
+      ),
+    ).toEqual([]);
 
     const packageJson = JSON.parse(
       readFileSync("packages/application/package.json", "utf8"),
