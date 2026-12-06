@@ -10,19 +10,19 @@ import {
 import {
   NEUTRON_MUTATION_NOT_AUTHORIZED_COPY,
   mutationProposalPanelLines,
-} from "../apps/desktop/src/neutron/mutation/proposal/neutron-mutation-proposal-copy.js";
-import { parseNeutronMutationProposal } from "../apps/desktop/src/neutron/mutation/proposal/neutron-mutation-proposal-viewmodel.js";
-import { parseNeutronDesktopViewmodel } from "../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
+} from "../../../apps/desktop/src/neutron/mutation/proposal/neutron-mutation-proposal-copy.js";
+import { parseNeutronMutationProposal } from "../../../apps/desktop/src/neutron/mutation/proposal/neutron-mutation-proposal-viewmodel.js";
+import { parseNeutronDesktopViewmodel } from "../../../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 const proposalFixture = JSON.parse(
   readFileSync(
     join(
       dirname(fileURLToPath(import.meta.url)),
-      "fixtures/neutron-mutation/proposal.v1.json",
+      "../../fixtures/neutron-mutation/proposal.v1.json",
     ),
     "utf8",
   ),

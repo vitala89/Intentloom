@@ -81,7 +81,7 @@ Current boundaries:
   The preview page is the shell entrypoint.
 - `neutron/` — one Desktop feature boundary for Neutron. The root holds
   composition and the one Neutron-level presentation module recorded by
-  `tests/desktop-neutron-boundaries.test.ts`. Subfeatures follow lifecycle
+  `tests/architecture/desktop/desktop-neutron-boundaries.test.ts`. Subfeatures follow lifecycle
   and ubiquitous language, not technical type:
 
   - `session/` — session header, composer, session hook, and the Desktop
@@ -145,8 +145,8 @@ Dependency direction:
 - An integration surface stays narrow and uses a domain name. Do not add
   `utils`, `helpers`, `shared`, or a wildcard `index.ts` barrel to stand
   in for a boundary.
-- Adding an exception in `tests/desktop-feature-boundaries.test.ts` or
-  `tests/desktop-neutron-boundaries.test.ts` is not a substitute for
+- Adding an exception in `tests/architecture/desktop/desktop-feature-boundaries.test.ts` or
+  `tests/architecture/desktop/desktop-neutron-boundaries.test.ts` is not a substitute for
   declaring that public module. The test allowlist may name shell
   entrypoints, Neutron subfeature public surfaces, and integration
   modules only.
@@ -155,7 +155,7 @@ Dependency direction:
   Aggregate, Entity, Repository, Domain Service, or Value Object types in
   Desktop to mirror tactical DDD.
 
-`tests/desktop-feature-boundaries.test.ts` records the permitted `views/`
+`tests/architecture/desktop/desktop-feature-boundaries.test.ts` records the permitted `views/`
 root files and these import rules. A new file directly under `views/`
 fails that test until this section and the allowlist change together.
 
@@ -183,7 +183,7 @@ desktop client + @intentloom/protocol
 `NeutronWorkspace` composes subfeatures and stays at the Neutron root. It
 does not own domain rules. A subfeature may import another subfeature only
 through a public surface named in
-`tests/desktop-neutron-boundaries.test.ts`. Private parsers and helpers
+`tests/architecture/desktop/desktop-neutron-boundaries.test.ts`. Private parsers and helpers
 stay in the owning subfeature. Do not add `utils`, `helpers`, `shared`, or
 an `index.ts` barrel to stand in for that boundary.
 
@@ -258,3 +258,31 @@ public feature entrypoints and the remaining views
   returns every field and callback.
 - Future shell code must not accumulate feature logic. A new feature exposes
   a public entrypoint. The shell only composes it.
+
+## 7. Desktop tests
+
+Interactive Desktop tests live in `tests/unit/desktop/` and run in the
+jsdom Vitest project. `tests/unit/desktop/desktop-test-setup.ts` registers
+jest-dom and the vitest-axe matcher, resets `@tauri-apps/api/mocks`
+`mockIPC` after each test, and exports `mockDesktopIpc` plus an `axe`
+helper. That helper turns off `color-contrast` because jsdom does not
+implement canvas. File-reading Desktop structure tests stay in
+`tests/architecture/desktop/` and run in Node.
+
+Render the component, drive it with `@testing-library/user-event`, and
+check the resulting accessibility tree:
+
+```tsx
+const view = render(
+  <CommandPaletteModal
+    isOpen
+    onClose={onClose}
+    options={options}
+    triggerRef={triggerRef}
+  />,
+);
+const user = userEvent.setup();
+await user.keyboard("{ArrowDown}{Enter}");
+expect(trigger).toHaveFocus();
+expect(await axe(view.container)).toHaveNoViolations();
+```

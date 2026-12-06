@@ -7,20 +7,20 @@ import {
   parseExistingProjectAdoptionApproval,
   parseExistingProjectAdoptionPreparedPlan,
 } from "@intentloom/protocol";
-import { existingProjectAdoptionApplyDesktopMethods } from "../apps/desktop/src/desktop-client-adoption-apply.js";
+import { existingProjectAdoptionApplyDesktopMethods } from "../../../apps/desktop/src/desktop-client-adoption-apply.js";
 import {
   applyApprovedAdoptionPlan,
   applyOutcomeLabel,
   canApplyApprovedPlan,
-} from "../apps/desktop/src/features/adoption/adoption-apply-controller.js";
+} from "../../../apps/desktop/src/features/adoption/adoption-apply-controller.js";
 import {
   ADOPTION_APPLY_WARNING,
   renderAdoptionApplySummary,
-} from "../apps/desktop/src/features/adoption/AdoptionApplyPanel.js";
+} from "../../../apps/desktop/src/features/adoption/AdoptionApplyPanel.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function samplePlan() {

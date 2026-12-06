@@ -11,16 +11,16 @@ import {
   contextSourceLine,
   contextSummaryLines,
   toolActivityHeading,
-} from "../apps/desktop/src/neutron/activity/neutron-activity-copy.js";
+} from "../../../apps/desktop/src/neutron/activity/neutron-activity-copy.js";
 import {
   authoritativeToolActivity,
   parseNeutronContextSummary,
-} from "../apps/desktop/src/neutron/activity/neutron-activity-viewmodel.js";
-import { parseNeutronDesktopViewmodel } from "../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
+} from "../../../apps/desktop/src/neutron/activity/neutron-activity-viewmodel.js";
+import { parseNeutronDesktopViewmodel } from "../../../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 const SECRET_BODY = "N6_SLICE2_SECRET_BODY=do-not-render";
 

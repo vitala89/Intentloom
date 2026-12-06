@@ -2,8 +2,11 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { axe } from "./desktop-test-setup.js";
 import {
   NEUTRON_MUTATION_REVIEW_GET_SCHEMA_URN,
   NEUTRON_MUTATION_REVIEW_LIST_SCHEMA_URN,
@@ -15,20 +18,20 @@ import {
   type NeutronMutationReviewSummary,
   type NeutronMutationReviewView,
 } from "@intentloom/protocol";
-import { NeutronMutationReviewView as MutationReviewView } from "../apps/desktop/src/neutron/mutation/review/NeutronMutationReviewPanel.js";
+import { NeutronMutationReviewView as MutationReviewView } from "../../../apps/desktop/src/neutron/mutation/review/NeutronMutationReviewPanel.js";
 import {
   NO_NEWLINE_AT_END_OF_FILE,
   diffReviewLines,
   exactReviewFileDiff,
-} from "../apps/desktop/src/neutron/mutation/review/neutron-mutation-review-diff.js";
-import { orchestrateMutationReviewLoad } from "../apps/desktop/src/neutron/mutation/review/neutron-mutation-review-load.js";
+} from "../../../apps/desktop/src/neutron/mutation/review/neutron-mutation-review-diff.js";
+import { orchestrateMutationReviewLoad } from "../../../apps/desktop/src/neutron/mutation/review/neutron-mutation-review-load.js";
 import {
   initialMutationReviewUiState,
   selectMutationProposal,
   type NeutronMutationReviewPort,
   type NeutronMutationReviewScope,
   type NeutronMutationReviewUiState,
-} from "../apps/desktop/src/neutron/mutation/neutron-mutation-review-state.js";
+} from "../../../apps/desktop/src/neutron/mutation/neutron-mutation-review-state.js";
 
 function mutationReviewSources(dir: string): string[] {
   const files: string[] = [];
@@ -45,7 +48,7 @@ function mutationReviewSources(dir: string): string[] {
 
 const desktopNeutron = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop/src/neutron",
+  "../../../apps/desktop/src/neutron",
 );
 const scope: NeutronMutationReviewScope = {
   root: "/project",
@@ -226,11 +229,35 @@ describe("Neutron D2 exact mutation review UI", () => {
     expect(gets).toEqual([]);
     expect(state.selectedProposalId).toBeNull();
     expect(state.review).toBeNull();
-    const html = markup(state);
-    expect(html).toContain("Select a proposal");
-    expect(html).toContain("proposal-a");
-    expect(html).toContain("proposal-b");
-    expect(html).not.toContain('aria-selected="true"');
+    const selected: string[] = [];
+    const view = render(
+      createElement(MutationReviewView, {
+        file: null,
+        headingRef: () => undefined,
+        onClose: () => undefined,
+        onSelectFile: () => undefined,
+        onSelectProposal: (proposalId: string) => {
+          selected.push(proposalId);
+        },
+        state,
+      }),
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Select a proposal");
+    const options = screen.getAllByRole("option");
+    expect(options.map((option) => option.textContent)).toEqual([
+      expect.stringContaining("proposal-a"),
+      expect.stringContaining("proposal-b"),
+    ]);
+    expect(
+      options.map((option) => option.getAttribute("aria-selected")),
+    ).not.toContain("true");
+    options[0]?.focus();
+    const user = userEvent.setup();
+    await user.keyboard("{ArrowDown}");
+    expect(options[1]).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(selected).toEqual(["proposal-b"]);
+    expect(await axe(view.container)).toHaveNoViolations();
   });
 
   it("loads proposal B by id and never shows proposal A bytes", async () => {

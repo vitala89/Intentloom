@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   validateDesktopPanelContribution,
   validateDesktopRendererContribution,
-} from "../packages/validator/src/index.js";
-import { DesktopPanelRegistry } from "../apps/desktop/src/views/panel-registry.js";
+} from "../../../packages/validator/src/index.js";
+import { DesktopPanelRegistry } from "../../../apps/desktop/src/views/panel-registry.js";
 
 describe("Desktop Renderer & Extension Panel Placement", () => {
   it("validates a valid desktop panel contribution", () => {

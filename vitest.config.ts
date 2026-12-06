@@ -1,18 +1,48 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
-import { classifyTests } from "./scripts/vitest-projects.mjs";
+import {
+  classifyTests,
+  desktopTestInclude,
+} from "./scripts/vitest-projects.mjs";
 import { workspaceViteAliases } from "./scripts/workspace-source-aliases.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const projects = classifyTests(root);
-const desktopReact = new URL(
-  "./apps/desktop/node_modules/react/",
-  import.meta.url,
-);
 
-function desktopModule(path: string) {
-  return fileURLToPath(new URL(path, desktopReact));
+function desktopPackage(path: string) {
+  return fileURLToPath(
+    new URL(`./apps/desktop/node_modules/${path}`, import.meta.url),
+  );
+}
+
+function desktopTestAliases() {
+  const pins: Record<string, string> = {
+    ...workspaceViteAliases(root),
+    react: desktopPackage("react"),
+    "react/jsx-runtime": desktopPackage("react/jsx-runtime.js"),
+    "react/jsx-dev-runtime": desktopPackage("react/jsx-dev-runtime.js"),
+    "react-dom": desktopPackage("react-dom"),
+    "react-dom/client": desktopPackage("react-dom/client.js"),
+    "react-dom/server": desktopPackage("react-dom/server.node.js"),
+    "@testing-library/react": desktopPackage(
+      "@testing-library/react/dist/@testing-library/react.esm.js",
+    ),
+    "@testing-library/user-event": desktopPackage(
+      "@testing-library/user-event/dist/esm/index.js",
+    ),
+    "@testing-library/jest-dom/vitest": desktopPackage(
+      "@testing-library/jest-dom/dist/vitest.mjs",
+    ),
+    "vitest-axe": desktopPackage("vitest-axe/dist/index.js"),
+    "vitest-axe/matchers": desktopPackage("vitest-axe/dist/matchers.js"),
+    "@tauri-apps/api/mocks": desktopPackage("@tauri-apps/api/mocks.js"),
+    "@tauri-apps/api/core": desktopPackage("@tauri-apps/api/core.js"),
+  };
+  return Object.entries(pins).map(([find, replacement]) => ({
+    find: new RegExp(`^${find.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}$`, "u"),
+    replacement,
+  }));
 }
 
 function coverageThresholds() {
@@ -28,14 +58,7 @@ const serial = { fileParallelism: false } as const;
 
 export default defineConfig({
   resolve: {
-    alias: {
-      ...workspaceViteAliases(root),
-      // Desktop component tests render with the Desktop React copy. These
-      // pins are not workspace package exports.
-      react: desktopModule("."),
-      "react/jsx-runtime": desktopModule("jsx-runtime.js"),
-      "react-dom/server": desktopModule("../react-dom/server.node.js"),
-    },
+    alias: workspaceViteAliases(root),
   },
   test: {
     testTimeout: 15000,
@@ -78,6 +101,19 @@ export default defineConfig({
           include: projects.process,
           ...serial,
           sequence: { groupOrder: 2 },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "desktop",
+          environment: "jsdom",
+          include: desktopTestInclude,
+          setupFiles: ["tests/unit/desktop/desktop-test-setup.ts"],
+          alias: desktopTestAliases(),
+          fileParallelism: true,
+          isolate: true,
+          sequence: { groupOrder: 0 },
         },
       },
     ],

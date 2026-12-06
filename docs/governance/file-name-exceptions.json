@@ -477,7 +477,6 @@
     "tests/cli-schema-process.test.ts",
     "tests/cli-sync-process.test.ts",
     "tests/daemon-neutron-topology.test.ts",
-    "tests/desktop-shell-architecture.test.ts",
     "tests/generated-file-transaction-p1i1-structure.test.ts",
     "tests/legacy-subagent-task-record-p1j-characterization.test.ts",
     "tests/legacy-subagent-task-record-p1j-structure.test.ts",

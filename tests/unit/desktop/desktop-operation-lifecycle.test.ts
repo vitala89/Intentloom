@@ -4,8 +4,8 @@ import {
   idleOperationLoadingFlags,
   shouldAutoLoadDoctor,
   terminalizeConnectAbortInspectStatus,
-} from "../apps/desktop/src/desktop-operation-lifecycle.js";
-import type { OperationLoadingFlags } from "../apps/desktop/src/desktop-operation-lifecycle.js";
+} from "../../../apps/desktop/src/desktop-operation-lifecycle.js";
+import type { OperationLoadingFlags } from "../../../apps/desktop/src/desktop-operation-lifecycle.js";
 
 const DOGFOOD_ROOT =
   "/Users/eugenekasap/WebstormProjects/intentloom-dogfood/vii-desktop-final";

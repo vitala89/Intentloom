@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { validateDesktopViewContribution } from "../packages/validator/src/index.js";
+import { validateDesktopViewContribution } from "../../../packages/validator/src/index.js";
 import {
   createInitMessage,
   isViewSandboxMessage,
-} from "../apps/desktop/src/views/view-sandbox-protocol.js";
+} from "../../../apps/desktop/src/views/view-sandbox-protocol.js";
 
 describe("Desktop View Sandbox & Frame Protocol", () => {
   it("validates a valid desktop view contribution", () => {

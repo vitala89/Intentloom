@@ -7,15 +7,15 @@ import {
   NEUTRON_SESSION_CREATE_METHOD,
   SESSION_GET_METHOD,
 } from "@intentloom/protocol";
-import { neutronDesktopMethods } from "../apps/desktop/src/desktop-client-neutron.js";
-import { workspaceViews } from "../apps/desktop/src/workspace-navigation.js";
-import { buildWorkspaceCommandOptions } from "../apps/desktop/src/workspace-command-options.js";
+import { neutronDesktopMethods } from "../../../apps/desktop/src/desktop-client-neutron.js";
+import { workspaceViews } from "../../../apps/desktop/src/workspace-navigation.js";
+import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/workspace-command-options.js";
 import {
   authoritativeSessionFromModelText,
   classifyNeutronInfrastructureError,
   neutronSurfaceKind,
   parseNeutronDesktopViewmodel,
-} from "../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
+} from "../../../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
 import {
   NEUTRON_ADAPTER_CAPABILITY_SCHEMA_URN,
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
@@ -23,7 +23,7 @@ import {
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function sessionPayload(responseText: string) {

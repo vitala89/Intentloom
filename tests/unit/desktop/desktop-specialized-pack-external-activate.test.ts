@@ -19,29 +19,29 @@ import {
   type ExternalSpecializedPackApplyViewModel,
   type ExternalSpecializedPackPreviewViewModel,
 } from "@intentloom/protocol";
-import { specializedPackExternalDesktopMethods } from "../apps/desktop/src/desktop-client-specialized-pack-external.js";
+import { specializedPackExternalDesktopMethods } from "../../../apps/desktop/src/desktop-client-specialized-pack-external.js";
 import {
   activateExternalSpecializedPackFromApproval,
   canActivateExternalSpecializedPack,
   canApproveExternalSpecializedPack,
-} from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-activate-controller.js";
-import { buildExternalSpecializedPackActivationApproval } from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-approval.js";
-import { isExternalSpecializedPackReviewStale } from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-input-staleness.js";
-import { loadExternalSpecializedPackPreview } from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-controller.js";
+} from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-activate-controller.js";
+import { buildExternalSpecializedPackActivationApproval } from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-approval.js";
+import { isExternalSpecializedPackReviewStale } from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-input-staleness.js";
+import { loadExternalSpecializedPackPreview } from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-controller.js";
 import {
   EMPTY_EXTERNAL_SPECIALIZED_PACK_PREVIEW_INPUT,
   shouldClearExternalSpecializedPackPreview,
-} from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-types.js";
-import { DESKTOP_EXTERNAL_SPECIALIZED_PACK_REVIEWER_ID } from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-reviewer.js";
+} from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-types.js";
+import { DESKTOP_EXTERNAL_SPECIALIZED_PACK_REVIEWER_ID } from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-reviewer.js";
 import {
   externalManifest,
   previewInput,
   projectRoot,
-} from "./specialized-pack-s8e-doctor-fixture.js";
+} from "../../specialized-pack-s8e-doctor-fixture.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function readyPreviewViewModel(): ExternalSpecializedPackPreviewViewModel {

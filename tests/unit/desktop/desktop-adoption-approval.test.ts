@@ -9,24 +9,24 @@ import {
   parseExistingProjectAdoptionPreparedPlan,
   type ExistingProjectAdoptionPreparedPlan,
 } from "@intentloom/protocol";
-import { existingProjectAdoptionPreparedPlanDesktopMethods } from "../apps/desktop/src/desktop-client-adoption-prepared-plan.js";
+import { existingProjectAdoptionPreparedPlanDesktopMethods } from "../../../apps/desktop/src/desktop-client-adoption-prepared-plan.js";
 import {
   approveAdoptionPlan,
   canApprovePreparedPlan,
   prepareAdoptionPlan,
   revalidateAdoptionPlan,
-} from "../apps/desktop/src/features/adoption/adoption-prepared-plan-controller.js";
+} from "../../../apps/desktop/src/features/adoption/adoption-prepared-plan-controller.js";
 import {
   ADOPTION_APPROVAL_INTENT,
   ADOPTION_APPROVAL_NO_WRITE,
   ADOPTION_APPROVAL_WARNING,
   renderAdoptionApprovalSummary,
-} from "../apps/desktop/src/features/adoption/AdoptionPreparedPlanPanel.js";
-import { adoptionPreviewFocusOrder } from "../apps/desktop/src/features/adoption/adoption-preview-presentation.js";
+} from "../../../apps/desktop/src/features/adoption/AdoptionPreparedPlanPanel.js";
+import { adoptionPreviewFocusOrder } from "../../../apps/desktop/src/features/adoption/adoption-preview-presentation.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function samplePlan(): ExistingProjectAdoptionPreparedPlan {

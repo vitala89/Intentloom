@@ -11,21 +11,21 @@ import {
   type ExistingProjectAdoptionDecisionViewModel,
   type ExistingProjectAdoptionPlanViewModel,
 } from "@intentloom/protocol";
-import { existingProjectAdoptionDecisionsDesktopMethods } from "../apps/desktop/src/desktop-client-adoption-decisions.js";
+import { existingProjectAdoptionDecisionsDesktopMethods } from "../../../apps/desktop/src/desktop-client-adoption-decisions.js";
 import {
   clearStaleAdoptionDecisions,
   selectedDecisionsFromMap,
   validateAdoptionDecisions,
-} from "../apps/desktop/src/features/adoption/adoption-decision-controller.js";
+} from "../../../apps/desktop/src/features/adoption/adoption-decision-controller.js";
 import {
   renderAdoptionDecisionSummary,
   renderAdoptionDecisionText,
-} from "../apps/desktop/src/features/adoption/adoption-decision-presentation.js";
-import { adoptionPreviewFocusOrder } from "../apps/desktop/src/features/adoption/adoption-preview-presentation.js";
+} from "../../../apps/desktop/src/features/adoption/adoption-decision-presentation.js";
+import { adoptionPreviewFocusOrder } from "../../../apps/desktop/src/features/adoption/adoption-preview-presentation.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function item(
