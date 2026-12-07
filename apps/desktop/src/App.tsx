@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useShellTheme } from "./shell/use-shell-theme.js";
 import { deriveIsOperationLoading } from "./desktop-operation-lifecycle.js";
 import { DesktopShell } from "./DesktopShell.js";
 import { cancelWorkspaceOperation } from "./use-workspace-operation.js";
@@ -24,7 +25,7 @@ import type { WorkspaceStatusState } from "./use-workspace-status.js";
 
 export default function App() {
   const [activeView, setActiveView] = useState<WorkspaceView>("Overview");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const { theme, setTheme } = useShellTheme();
   const status = useWorkspaceStatus();
   const operation = useWorkspaceOperation();
   const project = useProjectSelection();

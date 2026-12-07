@@ -21,6 +21,7 @@ import { OverviewView } from "./views/OverviewView.js";
 import { SettingsView } from "./views/SettingsView.js";
 import { TimelineView } from "./views/TimelineView.js";
 import type { WorkspaceCompositionModel } from "./workspace-composition.js";
+import { ShellErrorBoundary } from "./shell/ShellErrorBoundary.js";
 import type { WorkspaceView } from "./workspace-navigation.js";
 
 type WorkspaceViewRenderer = (
@@ -51,7 +52,11 @@ export function renderWorkspaceView(
   model: WorkspaceCompositionModel,
   actions: WorkspaceViewActions,
 ): ReactNode {
-  return workspaceViewRenderers[view](model, actions);
+  return (
+    <ShellErrorBoundary key={view} scope="view">
+      {workspaceViewRenderers[view](model, actions)}
+    </ShellErrorBoundary>
+  );
 }
 
 export function workspaceActionsFor(

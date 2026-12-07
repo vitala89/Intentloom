@@ -158,6 +158,25 @@ describe("desktop feature boundaries", () => {
     expect(violations).toEqual([]);
   });
 
+  it("keeps feature modules from importing the shell context", () => {
+    const files = walkSources(desktopSrc);
+    const sources = sourceIndex(files);
+    const violations: string[] = [];
+    for (const file of files) {
+      const relativePath = desktopRelative(file);
+      if (!featureRoot(relativePath)) continue;
+      for (const specifier of importedSpecifiers(readFileSync(file, "utf8"))) {
+        const resolved = resolveRelative(file, specifier, sources);
+        if (resolved === null) continue;
+        const target = desktopRelative(resolved);
+        if (target.startsWith("shell/")) {
+          violations.push(`${relativePath} imports ${target}`);
+        }
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
   it("keeps design, clients, and unrelated views out of feature internals", () => {
     const files = walkSources(desktopSrc);
     const sources = sourceIndex(files);
@@ -231,6 +250,9 @@ function recordFeatureImportViolation(
   if (target.startsWith("views/") || target.startsWith("neutron/")) {
     violations.push(`${relativePath} imports ${target}`);
   }
+  if (target.startsWith("shell/")) {
+    violations.push(`${relativePath} imports shell ${target}`);
+  }
   if (SHELL_FILES.has(target)) {
     violations.push(`${relativePath} imports shell ${target}`);
   }
@@ -241,6 +263,14 @@ function recordOutsideImportViolation(
   target: string,
   violations: string[],
 ): void {
+  if (
+    target.startsWith("shell/") &&
+    (relativePath.startsWith("design/") ||
+      relativePath.startsWith("desktop-client"))
+  ) {
+    violations.push(`${relativePath} imports ${target}`);
+    return;
+  }
   if (!featureRoot(target)) return;
   if (relativePath.startsWith("design/")) {
     violations.push(`${relativePath} imports ${target}`);

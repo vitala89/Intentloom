@@ -92,9 +92,8 @@ describe("desktop shell architecture", () => {
       [...ids].toSorted(),
     );
     const dispatch = read("workspace-view-registry.tsx");
-    expect(dispatch).toContain(
-      "return workspaceViewRenderers[view](model, actions)",
-    );
+    expect(dispatch).toContain("workspaceViewRenderers[view](model, actions)");
+    expect(dispatch).toContain('<ShellErrorBoundary key={view} scope="view">');
     expect(dispatch).not.toContain('activeView === "Overview"');
   });
 
