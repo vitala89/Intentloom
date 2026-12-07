@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-07, Desktop resilience design
+
+- **Status:** complete for the design. Pull request opened. Not merged.
+  Implementation is not started.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `docs/desktop-resilience-basics`,
+  [PR #693](https://github.com/vitala89/Intentloom/pull/693).
+- **Objective:** record the Desktop shell error-boundary and theme-persistence
+  design, and stop before implementation.
+- **Completed:** verified `main` at `e217395`. No error boundary exists under
+  `apps/desktop`, and theme is `useState` defaulting to dark in `App.tsx`.
+  Added `docs/designs/desktop-resilience-basics/SYSTEM_DESIGN.md`. P1K.13
+  was not changed. `PROJECT_STATE.md` was not changed. The oldest Duty
+  Watch entry rotated unchanged.
+- **Validation:** `pnpm verify` passed on `9dcbcd4`: 415 files, 3494 passed,
+  3 skipped. Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
+  `git diff --check` succeeded. The pre-push hook ran the same gate. Staged
+  checks passed.
+- **Not completed / risks:** Project Owner approval is pending. No runtime
+  code or tests landed. The root fallback stays on dark design tokens.
+  Manual assistive-technology check waits for the implementation build.
+- **Next first action:** Project Owner reviews the design. Do not implement
+  until that approval names this document.
+
 ### 2026-12-07, Desktop renderer Node types
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -282,28 +306,3 @@ month, newest first. They are history, not current authority.
   assertion. The Windows Node 24 job is the confirmation.
 - **Next first action:** review
   [PR #683](https://github.com/vitala89/Intentloom/pull/683).
-
-### 2026-12-06, packages stabilization plan split by phase
-
-- **Status:** complete for the documentation change. Pull request opened.
-  Not merged.
-- **Agent/tool:** Cursor Grok 4.7, for the Project Owner.
-- **Branch / PR:** `docs/split-packages-stabilization-plan`
-- **Objective:** split the packages stabilization plan so an agent can read
-  one phase, and record proposed audit follow-up slices.
-- **Completed:** plan text moved unchanged into
-  `docs/architecture/packages-stabilization/`. Largest phase file is 573
-  lines. The old path is a pointer. Indexes and design citations point at
-  the phase files. Proposed slices for fixtures, milestone names, CLI
-  presentation, and import cycles await the Project Owner's number and
-  approval. P1K.13 stage text was left unchanged. One canonical-constraint
-  path in the remaining-barrel design now points at the index.
-- **Validation:** `pnpm verify` passed on `9e81639`: 407 test files, 3447
-  passed, 3 skipped. Typecheck, lint, format check, build, and
-  `git diff --check` succeeded. Staged checks passed. The paragraph check
-  is in the pull request.
-- **Not completed / risks:** slice files keep their original wording,
-  including earlier "not merged" sentences. Current status is the index.
-  The proposed slices are not approved.
-- **Next first action:** review the pull request. The Project Owner assigns
-  numbers and approval. P1K.13 section 28.18 row 11 stays pending.
