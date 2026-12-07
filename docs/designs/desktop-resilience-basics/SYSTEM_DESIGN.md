@@ -379,28 +379,28 @@ they are. That remains available if this design is rejected.
 
 Target for this web content: WCAG 2.2 Level AA, as in `ACCESSIBILITY.md`.
 The fallback is part of the desktop webview, not a native control. Statuses
-follow `ENGINEERING_LIFECYCLE.md`. None of the manual checks have been run,
-because this pull request does not ship the interface.
+follow `ENGINEERING_LIFECYCLE.md`. The implementation recorded the checks
+below in `tests/unit/desktop/shell-error-boundary.test.ts`. That run is
+jsdom. It is not a headed desktop session.
 
-| Check                                      | Plan                                                                                                                                              | Status                                        |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Semantic HTML                              | Native heading, paragraph, and `button`.                                                                                                          | PENDING implementation                        |
-| Accessible name                            | Heading text and button name "Try again".                                                                                                         | PENDING implementation                        |
-| Keyboard                                   | Button is in tab order. Heading is focused and is not a tab stop. No trap.                                                                        | PENDING implementation                        |
-| Screen reader                              | `role="alert"` labelled by the heading, plus programmatic focus. One assistive technology is still required on the implementation build.          | PENDING implementation                        |
-| Contrast                                   | Fallback uses existing dark `--text-primary` on `--canvas`, and the existing primary `Button`. No new color pair. jsdom skips axe color-contrast. | PENDING implementation, with that jsdom limit |
-| Text scaling                               | No fixed-height clip on the message.                                                                                                              | PENDING implementation                        |
-| Reduced motion                             | No new animation. `Button` keeps its existing color transition.                                                                                   | NOT APPLICABLE for a new motion design        |
-| Alternative text                           | No image. No decorative icon.                                                                                                                     | NOT APPLICABLE                                |
-| Error message                              | The message is text, not color alone. It does not expose the exception.                                                                           | PENDING implementation                        |
-| Touch target                               | `Button` `size="md"` uses `--control-h-md` (32px, 28px in compact density), at or above the 24px `--hit-min`.                                     | PENDING confirmation on the built control     |
-| Dialog, dragging, media, charts, streaming | The fallback is not those patterns.                                                                                                               | NOT APPLICABLE                                |
+| Check                                      | Plan                                                                                                                                              | Status                                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Semantic HTML                              | Native heading, paragraph, and `button`.                                                                                                          | PASS. The test sees `h1` or `h2`, the message, and the button.                                                       |
+| Accessible name                            | Heading text and button name "Try again".                                                                                                         | PASS. `getByRole` finds those names.                                                                                 |
+| Keyboard                                   | Button is in tab order. Heading is focused and is not a tab stop. No trap.                                                                        | PASS for that path. Focus lands on the heading. Tab reaches "Try again". Shift+Tab reaches the sibling control.      |
+| Screen reader                              | `role="alert"` labelled by the heading, plus programmatic focus. One assistive technology is still required on the implementation build.          | BLOCKED. This checkout has no VoiceOver, NVDA, or TalkBack.                                                          |
+| Contrast                                   | Fallback uses existing dark `--text-primary` on `--canvas`, and the existing primary `Button`. No new color pair. jsdom skips axe color-contrast. | BLOCKED for color contrast. jsdom has no canvas, so axe skips that rule. The other axe rules PASS on both fallbacks. |
+| Text scaling                               | No fixed-height clip on the message.                                                                                                              | PENDING. The fallback sets no fixed height. A zoom pass was not run.                                                 |
+| Reduced motion                             | No new animation. `Button` keeps its existing color transition.                                                                                   | NOT APPLICABLE for a new motion design                                                                               |
+| Alternative text                           | No image. No decorative icon.                                                                                                                     | NOT APPLICABLE                                                                                                       |
+| Error message                              | The message is text, not color alone. It does not expose the exception.                                                                           | PASS. The probe text is absent.                                                                                      |
+| Touch target                               | `Button` `size="md"` uses `--control-h-md` (32px, 28px in compact density), at or above the 24px `--hit-min`.                                     | PENDING. The control uses that token. The rendered height was not measured in a browser.                             |
+| Dialog, dragging, media, charts, streaming | The fallback is not those patterns.                                                                                                               | NOT APPLICABLE                                                                                                       |
 
-`vitest-axe` is already used by desktop UI tests. The implementation runs
-it on the fallback and records the result. Axe is one input. A manual
-keyboard pass is required in that pull request. A manual screen reader pass
-is required there too, or marked BLOCKED with the tool that was unavailable.
-This design environment has not run VoiceOver, NVDA, or TalkBack.
+`vitest-axe` ran on both fallbacks. Axe is one input. The keyboard path above
+is the Testing Library sequence, not a physical keyboard on a Tauri window.
+A screen reader pass remains BLOCKED until a checkout has VoiceOver, NVDA,
+or TalkBack.
 
 ## 7. Migration and rollback
 

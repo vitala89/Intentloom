@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-07, Desktop resilience basics
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `feat/desktop-resilience-basics`,
+  [PR #694](https://github.com/vitala89/Intentloom/pull/694).
+- **Objective:** implement the approved shell error boundaries and local
+  theme persistence.
+- **Completed:** window boundary in `main.tsx`. View boundary in
+  `renderWorkspaceView`, keyed by the active view. Fallback copy, focus,
+  and `shell-theme-store` match the design. Tests cover DR-AC-01 through
+  DR-AC-06, axe on both fallbacks, and the shell import ban. `App.tsx` is
+  218 effective lines. `workspace-view-registry.tsx` is 247. The
+  `.theme-light` and `[data-theme]` mismatch was left unchanged. P1K.13
+  was not changed. The oldest Duty Watch entry rotated unchanged.
+- **Validation:** `pnpm verify` passed on the implementation tree: 417
+  files, 3501 passed, 3 skipped. Typecheck, oxlint, `pnpm deps:check`,
+  Prettier, build, and `git diff --check` succeeded. The pre-push hook
+  repeats that gate. Staged checks pass on commit.
+- **Not completed / risks:** no VoiceOver, NVDA, or TalkBack in this
+  checkout, so the screen reader row stays BLOCKED. jsdom skips axe color
+  contrast. Text zoom and the rendered button height were not measured in
+  a browser.
+- **Next first action:** review
+  [PR #694](https://github.com/vitala89/Intentloom/pull/694).
+
 ### 2026-12-07, Desktop resilience design
 
 - **Status:** complete for the design. Pull request opened. Not merged.
@@ -286,23 +312,3 @@ month, newest first. They are history, not current authority.
   modules stay. The checker does not flag them.
 - **Next first action:** review
   [PR #685](https://github.com/vitala89/Intentloom/pull/685).
-
-### 2026-12-06, Windows durable file contention
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `fix/windows-durable-fs-contention`, PR #683.
-- **Objective:** keep one concurrent durable apply on Windows without
-  treating gate removal as a held lock.
-- **Completed:** exclusive create, parent mkdir, directory gates, and
-  atomic replace use a bounded backoff (5 ms doubling to a 200 ms cap,
-  2 s budget). `EPERM` or `EBUSY` while a gate directory still exists is
-  a retry, not a held gate. `EEXIST` still means another caller holds it.
-  P1K.13 was not changed.
-- **Validation:** durable contention tests and the D4 approve-and-apply
-  suite passed. `pnpm verify` passed: 408 files, 3453 passed, 3 skipped.
-  Typecheck, lint, format check, and build succeeded.
-- **Not completed / risks:** Linux did not reproduce the original Windows
-  assertion. The Windows Node 24 job is the confirmation.
-- **Next first action:** review
-  [PR #683](https://github.com/vitala89/Intentloom/pull/683).
