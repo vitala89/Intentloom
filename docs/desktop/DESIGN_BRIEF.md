@@ -15,6 +15,13 @@ Default direction: dark-first with an equivalent light theme.
 
 Product language: English.
 
+## Future experience reference
+
+[Project Weft Desktop experience direction](PROJECT_WEFT_EXPERIENCE.md) records
+candidate post-MVP work management and agent collaboration journeys. It is an
+input for future design work, not a change to this approved assignment or
+permission to add future controls to the active milestone.
+
 ## Assignment
 
 Create the product-design foundation for the first official Intentloom Desktop

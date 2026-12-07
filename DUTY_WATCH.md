@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-07, Project Weft product and experience direction
+
+- **Status:** partial; documentation prepared, validation pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/project-weft-direction` (draft review).
+- **Objective:** record the future work and agent collaboration experience
+  without changing current implementation scope.
+- **Completed:** added Weft product and Desktop experience proposals, linked
+  from the roadmap, vision index and approved Desktop brief. Existing
+  Engineering Workspace, Meridian, Neutron and harness ownership retained.
+  Rotated the oldest handoff unchanged. No runtime or milestone changes.
+- **Validation:** pinned base and documentation boundaries inspected;
+  local checkout unavailable, so staged checks and `pnpm verify` not run.
+  Full verification and independent review remain required.
+- **Not completed / risks:** no finalized design system or implementation
+  authorization; no new architecture decision accepted. Local validation
+  is outstanding. No agent delegation.
+- **Next first action:** check out the draft branch, run `pnpm verify` and
+  review the documentation diff before marking the PR ready.
+
 ### 2026-12-07, Desktop resilience design
 
 - **Status:** complete for the design. Pull request opened. Not merged.
@@ -286,23 +306,3 @@ month, newest first. They are history, not current authority.
   modules stay. The checker does not flag them.
 - **Next first action:** review
   [PR #685](https://github.com/vitala89/Intentloom/pull/685).
-
-### 2026-12-06, Windows durable file contention
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `fix/windows-durable-fs-contention`, PR #683.
-- **Objective:** keep one concurrent durable apply on Windows without
-  treating gate removal as a held lock.
-- **Completed:** exclusive create, parent mkdir, directory gates, and
-  atomic replace use a bounded backoff (5 ms doubling to a 200 ms cap,
-  2 s budget). `EPERM` or `EBUSY` while a gate directory still exists is
-  a retry, not a held gate. `EEXIST` still means another caller holds it.
-  P1K.13 was not changed.
-- **Validation:** durable contention tests and the D4 approve-and-apply
-  suite passed. `pnpm verify` passed: 408 files, 3453 passed, 3 skipped.
-  Typecheck, lint, format check, and build succeeded.
-- **Not completed / risks:** Linux did not reproduce the original Windows
-  assertion. The Windows Node 24 job is the confirmation.
-- **Next first action:** review
-  [PR #683](https://github.com/vitala89/Intentloom/pull/683).
