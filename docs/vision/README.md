@@ -13,6 +13,10 @@ These documents describe no merged behavior:
 - [Project Sable](PROJECT_SABLE.md) — a possible later platform direction.
   Status: future idea, not approved for implementation.
 
+- [Project Weft](PROJECT_WEFT.md) — proposed collaborative engineering experience,
+  including [Desktop UX](../desktop/PROJECT_WEFT_EXPERIENCE.md). No implementation
+  authorization or change to active sequencing.
+
 ## Directions that stay in other documents
 
 Engineering Academy, Project Lantern, Architecture Live Sync, and the unified

@@ -1,5 +1,13 @@
 # Roadmap
 
+## Proposed cross-lifecycle experience
+
+[Project Weft](docs/vision/PROJECT_WEFT.md) records the future collaborative
+engineering experience, including work management, agent collaboration,
+review, knowledge, automation and [Desktop experience design](docs/desktop/PROJECT_WEFT_EXPERIENCE.md).
+It composes existing roadmap directions and does not change active milestones,
+implementation authorization, or Design First gates.
+
 ## Near-term release path
 
 The milestones below are compatibility and evidence gates, not promised dates.

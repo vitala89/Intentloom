@@ -58,6 +58,45 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-07, Project Weft merge conflict reconciliation
+
+- **Status:** partial; conflict reconciliation prepared, validation pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/project-weft-direction`,
+  [PR #695](https://github.com/vitala89/Intentloom/pull/695).
+- **Objective:** reconcile with current main and preserve concurrent
+  Desktop resilience handoff records.
+- **Completed:** retained both branches' watch entries and the current main
+  archive; rotated the two oldest remaining entries unchanged. Preserved
+  the Weft proposal and links. No runtime or milestone changes.
+- **Validation:** compared pinned documents, checked entry limits and archive
+  preservation. Local checkout unavailable; staged checks and
+  `pnpm verify` not run.
+- **Not completed / risks:** full verification and independent review remain
+  pending. The PR stays draft; no implementation authority is granted.
+- **Next first action:** verify the reconciled PR head with `pnpm verify`
+  and review its documentation diff before marking it ready.
+
+### 2026-12-07, Project Weft product and experience direction
+
+- **Status:** partial; documentation prepared, validation pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/project-weft-direction` (draft review).
+- **Objective:** record the future work and agent collaboration experience
+  without changing current implementation scope.
+- **Completed:** added Weft product and Desktop experience proposals, linked
+  from the roadmap, vision index and approved Desktop brief. Existing
+  Engineering Workspace, Meridian, Neutron and harness ownership retained.
+  Rotated the oldest handoff unchanged. No runtime or milestone changes.
+- **Validation:** pinned base and documentation boundaries inspected;
+  local checkout unavailable, so staged checks and `pnpm verify` not run.
+  Full verification and independent review remain required.
+- **Not completed / risks:** no finalized design system or implementation
+  authorization; no new architecture decision accepted. Local validation
+  is outstanding. No agent delegation.
+- **Next first action:** check out the draft branch, run `pnpm verify` and
+  review the documentation diff before marking the PR ready.
+
 ### 2026-12-07, Desktop resilience basics
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -262,53 +301,3 @@ month, newest first. They are history, not current authority.
   ceiling as the program-start record. The `exceptions` array was not edited.
 - **Next first action:** review
   [PR #687](https://github.com/vitala89/Intentloom/pull/687).
-
-### 2026-12-06, Desktop Rust CI
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `ci/desktop-rust-checks`, PR #686.
-- **Objective:** run `cargo fmt`, Clippy, and `cargo test` for the Tauri crate
-  in CI.
-- **Completed:** formatted `daemon_launch.rs`. `Cargo.toml` forbids
-  `unsafe_code` and warns on Clippy `all`. The restriction group stays off.
-  No new allows. `.github/workflows/desktop-rust.yml` runs those checks on
-  Ubuntu for pull requests and pushes to `main` when `apps/desktop/**` or the
-  workflow changes. It installs the Tauri 2 Linux packages from the
-  prerequisites page checked on 2026-12-06, and builds the debug daemon bundle
-  first. The lifecycle and CONTRIBUTING name the job. P1K.13 was not changed.
-- **Validation:** rustc 1.100.1. `cargo fmt --check` passed.
-  `cargo clippy --all-targets -- -D warnings` passed with no findings.
-  `cargo test` passed 28 tests after the daemon bundle build. `pnpm verify`
-  passed: 408 files, 3460 passed, 3 skipped. Typecheck, lint, format check,
-  build, and `git diff --check` succeeded. Staged checks passed.
-- **Not completed / risks:** GitHub has not run this workflow yet. The SEA
-  feasibility job still packages through `tauri build` and does not run these
-  checks.
-- **Next first action:** review
-  [PR #686](https://github.com/vitala89/Intentloom/pull/686)
-  and its Desktop Rust check.
-
-### 2026-12-06, package source layout
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/package-source-layout`, PR #685.
-- **Objective:** define package source layout and enforce it. No source files
-  move.
-- **Completed:** Source layout is in `NAMING_CONVENTIONS.md`, linked from
-  `AGENT_START_HERE.md` and `ARCHITECTURE.md`. Context directories have no
-  `index.ts` (the Neutron rule). New kebab-case modules keep a context-path
-  prefix. The file name checker grandfathers 3 forbidden directories, 318
-  loose files, 0 depth violations, and 40 test-kind suffixes. P1K.13 was not
-  changed. The oldest Duty Watch entry was rotated unchanged. Main's
-  plan-split handoff stays. The Duty Watch rotation entry was rotated
-  unchanged so the file stays at ten entries.
-- **Validation:** `pnpm verify` passed: 408 files, 3460 passed, 3 skipped.
-  Typecheck, lint, format check, build, and `git diff --check` succeeded.
-  Staged checks passed on the layout commit.
-- **Not completed / risks:** `tests/` stays flat. The target table is guidance
-  for a later move. Six context `index.ts` barrels and existing unprefixed
-  modules stay. The checker does not flag them.
-- **Next first action:** review
-  [PR #685](https://github.com/vitala89/Intentloom/pull/685).
