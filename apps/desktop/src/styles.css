@@ -7,8 +7,14 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #f4f7ff;
-  background: #090d18;
+  /* Shell names. The values live on the semantic tokens. */
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --tertiary: var(--text-tertiary);
+  --primary: var(--action-primary);
+  --primary-hover: var(--action-primary-hover);
+  color: var(--text-primary);
+  background: var(--canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -46,36 +52,10 @@ button {
 }
 
 .app-shell {
-  --canvas: #090d18;
-  --surface: #0f1524;
-  --surface-subtle: #131b2c;
-  --surface-raised: #1a2336;
-  --border: #27324a;
-  --text: #f4f7ff;
-  --muted: #b7c0d4;
-  --tertiary: #8793aa;
-  --primary: #6d72f6;
-  --primary-hover: #858af8;
-  --brand-subtle: #1b2140;
-  --focus: #60a5fa;
   display: flex;
   min-height: 100vh;
   background: var(--canvas);
   color: var(--text);
-}
-.theme-light {
-  --canvas: #f7f8fc;
-  --surface: #fff;
-  --surface-subtle: #f0f2f7;
-  --surface-raised: #fff;
-  --border: #dde2ec;
-  --text: #101426;
-  --muted: #45516b;
-  --tertiary: #69758c;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --brand-subtle: #eef2ff;
-  --focus: #2563eb;
 }
 .sidebar {
   width: 244px;
@@ -427,12 +407,12 @@ h2 {
   outline: 2px solid var(--warning, #ca8a04);
   outline-offset: 2px;
 }
-.theme-light .cancel-button {
+[data-theme="light"] .cancel-button {
   border-color: rgba(161, 98, 7, 0.35);
   background: rgba(161, 98, 7, 0.08);
   color: #92400e;
 }
-.theme-light .cancel-button:hover {
+[data-theme="light"] .cancel-button:hover {
   background: rgba(161, 98, 7, 0.15);
   border-color: rgba(161, 98, 7, 0.5);
 }
@@ -540,7 +520,7 @@ h2 {
   color: #f4b95a;
   font-size: 12px;
 }
-.theme-light .reconnect-notice {
+[data-theme="light"] .reconnect-notice {
   border-color: #fde68a;
   background: #fef8ec;
   color: #a05c08;
@@ -622,13 +602,13 @@ h3 {
   background: #28234b;
   color: #a29bf5;
 }
-.theme-light .signal-icon.blue {
+[data-theme="light"] .signal-icon.blue {
   background: #e7f1ff;
 }
-.theme-light .signal-icon.amber {
+[data-theme="light"] .signal-icon.amber {
   background: #fff3db;
 }
-.theme-light .signal-icon.violet {
+[data-theme="light"] .signal-icon.violet {
   background: #eeecff;
 }
 .signal-card div {
@@ -1351,7 +1331,7 @@ h3 {
   color: #9cdec1;
   font-size: 12px;
 }
-.theme-light .result-note {
+[data-theme="light"] .result-note {
   border-color: #a7d8c1;
   background: #edf9f2;
   color: #216343;
@@ -1445,15 +1425,15 @@ button:focus-visible {
   background: #2a1014;
   color: #f4a4a4;
 }
-.theme-light .timeline-quality.complete {
+[data-theme="light"] .timeline-quality.complete {
   background: #edf9f2;
   color: #216343;
 }
-.theme-light .timeline-quality.bounded {
+[data-theme="light"] .timeline-quality.bounded {
   background: #fef8ec;
   color: #a05c08;
 }
-.theme-light .timeline-quality.unavailable {
+[data-theme="light"] .timeline-quality.unavailable {
   background: #fef2f2;
   color: #991b1b;
 }
@@ -1478,12 +1458,12 @@ button:focus-visible {
   background: #2a1014;
   color: #f4a4a4;
 }
-.theme-light .timeline-quality-notice.bounded {
+[data-theme="light"] .timeline-quality-notice.bounded {
   border-color: #fde68a;
   background: #fef8ec;
   color: #a05c08;
 }
-.theme-light .timeline-quality-notice.unavailable {
+[data-theme="light"] .timeline-quality-notice.unavailable {
   border-color: #fca5a5;
   background: #fef2f2;
   color: #991b1b;
@@ -1507,11 +1487,11 @@ button:focus-visible {
   background: #2a1014;
   color: #f4a4a4;
 }
-.theme-light .timeline-finding.evidence-bounded {
+[data-theme="light"] .timeline-finding.evidence-bounded {
   background: #fef8ec;
   color: #a05c08;
 }
-.theme-light .timeline-finding.evidence-unavailable {
+[data-theme="light"] .timeline-finding.evidence-unavailable {
   background: #fef2f2;
   color: #991b1b;
 }

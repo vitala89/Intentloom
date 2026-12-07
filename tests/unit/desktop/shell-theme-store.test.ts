@@ -17,7 +17,10 @@ describe("shell theme store", () => {
     expect(screen.getByRole("button", { name: "dark" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "dark" }));
     expect(screen.getByRole("button", { name: "light" })).toBeInTheDocument();
-    expect(storage.writes).toEqual([[shellThemeStorageKey, "light"]]);
+    expect(storage.writes).toEqual([
+      [shellThemeStorageKey, "dark"],
+      [shellThemeStorageKey, "light"],
+    ]);
     first.unmount();
     render(createElement(ThemeProbe, { storage }));
     expect(screen.getByRole("button", { name: "light" })).toBeInTheDocument();

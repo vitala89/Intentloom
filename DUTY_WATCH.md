@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-07, Desktop theme switch
+
+- **Status:** complete.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `fix/unify-desktop-theme`.
+- **Objective:** use one `data-theme` switch for the Desktop shell and the
+  design system.
+- **Completed:** `document.documentElement` is the only theme switch.
+  `useShellTheme` sets it in an effect and writes storage there. `main.tsx`
+  applies `readShellTheme()` before the first render. Shell color names
+  follow existing tokens. No shell variable lacked a light token.
+  `.theme-light` is gone. The window theme-color matches the dark token
+  canvas. Tests cover storage, the three controls, the dark default, and
+  the source ban. P1K.13 was not changed. The oldest Duty Watch entry
+  rotated unchanged. `PROJECT_STATE.md` was not changed.
+- **Validation:** `pnpm verify` passed: 419 files, 3505 passed, 3 skipped.
+  Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
+  `git diff --check` succeeded. Staged checks run on commit.
+- **Not completed / risks:** no browser check of the shell, buttons, inputs,
+  the command palette, or a modal in either theme. jsdom does not measure
+  contrast. Dark shell surfaces now use the design-token colors. A missing
+  storage value is written back as dark on load.
+- **Next first action:** Project Owner confirms both themes by eye with
+  `pnpm --filter @intentloom/desktop dev`.
+
 ### 2026-12-07, Project Weft merge conflict reconciliation
 
 - **Status:** partial; conflict reconciliation prepared, validation pending.
@@ -280,24 +305,3 @@ month, newest first. They are history, not current authority.
   the structure files were not changed.
 - **Next first action:** review
   [PR #688](https://github.com/vitala89/Intentloom/pull/688).
-
-### 2026-12-06, file-size baseline ratchet
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `chore/ratchet-file-size-baselines`,
-  [PR #687](https://github.com/vitala89/Intentloom/pull/687).
-- **Objective:** lower grandfathered file-size baselines to the measured size
-  and fail when a baseline stays above that measurement.
-- **Completed:** Application `index.ts` is 629 effective and 659 physical.
-  Daemon `index.ts` is 1023 and 1050. Removed `command.ts` and `App.tsx`,
-  both within the 400 and 700 limits. The check allows 5 lines of slack and
-  runs in `pnpm verify`. P1K.13 was not changed. The oldest Duty Watch entry
-  rotated unchanged. The before/after table is in the pull request.
-- **Validation:** `pnpm verify` passed: 409 files, 3469 passed, 3 skipped.
-  Typecheck, lint, format check, build, and `git diff --check` succeeded.
-  Staged checks passed on both commits.
-- **Not completed / risks:** Design documents still cite the old 6,764 / 7,151
-  ceiling as the program-start record. The `exceptions` array was not edited.
-- **Next first action:** review
-  [PR #687](https://github.com/vitala89/Intentloom/pull/687).
