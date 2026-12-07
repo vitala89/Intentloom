@@ -8,15 +8,15 @@ import {
   parseExistingProjectAdoptionPreparedPlan,
   type ExistingProjectAdoptionPreparedPlan,
 } from "@intentloom/protocol";
-import { existingProjectAdoptionPreparedPlanDesktopMethods } from "../apps/desktop/src/desktop-client-adoption-prepared-plan.js";
+import { existingProjectAdoptionPreparedPlanDesktopMethods } from "../../../apps/desktop/src/desktop-client-adoption-prepared-plan.js";
 import {
   prepareAdoptionPlan,
   revalidateAdoptionPlan,
-} from "../apps/desktop/src/features/adoption/adoption-prepared-plan-controller.js";
+} from "../../../apps/desktop/src/features/adoption/adoption-prepared-plan-controller.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function samplePlan(): ExistingProjectAdoptionPreparedPlan {

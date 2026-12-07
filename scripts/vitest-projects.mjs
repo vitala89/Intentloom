@@ -8,16 +8,30 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 // and repository-script runs do not overlap that build.
 // unit: in-process tests, including imports of more than one workspace
 // package. They do not build or pack the CLI, so files run in parallel.
+// tests/unit/desktop is not classified. The Desktop jsdom project owns it.
+
+export const desktopUnitRoot = "tests/unit/desktop";
+
+export const desktopTestInclude = [
+  `${desktopUnitRoot}/**/*.test.ts`,
+  `${desktopUnitRoot}/**/*.test.tsx`,
+];
 
 const packedCliImport = /from ["'][^"']*packed-cli\.js["']/u;
 const builtExecutable =
   /packages\/(?:cli\/dist\/intentloom\.cjs|daemon\/dist\/intentloomd\.cjs)/u;
 const childProcessImport =
   /from ["'](?:node:)?child_process["']|import\(["'](?:node:)?child_process["']\)/u;
-function walkTests(directory, files) {
+function isDesktopUnitPath(root, path) {
+  const rel = toPosix(root, path);
+  return rel === desktopUnitRoot || rel.startsWith(`${desktopUnitRoot}/`);
+}
+
+function walkTests(directory, files, root) {
   for (const name of readdirSync(directory)) {
     const path = join(directory, name);
-    if (statSync(path).isDirectory()) walkTests(path, files);
+    if (isDesktopUnitPath(root, path)) continue;
+    if (statSync(path).isDirectory()) walkTests(path, files, root);
     else if (name.endsWith(".test.ts")) files.push(path);
   }
   return files;
@@ -79,7 +93,7 @@ function toPosix(root, file) {
 export function classifyTests(root) {
   const testsDirectory = join(root, "tests");
   const projects = { unit: [], integration: [], process: [] };
-  for (const file of walkTests(testsDirectory, [])) {
+  for (const file of walkTests(testsDirectory, [], root)) {
     const seen = new Set();
     const sources = localSources(file, testsDirectory, seen);
     const kind = kindFor(sources[0], sources.slice(1).join("\n"));

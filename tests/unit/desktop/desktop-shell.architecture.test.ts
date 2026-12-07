@@ -1,23 +1,23 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { DesktopBridgeError } from "../apps/desktop/src/desktop-client.js";
-import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
-import { buildWorkspaceCommandOptions } from "../apps/desktop/src/workspace-command-options.js";
-import { workspaceViewRenderers } from "../apps/desktop/src/workspace-view-registry.js";
+import { DesktopBridgeError } from "../../../apps/desktop/src/desktop-client.js";
+import { measureProductionSource } from "../../../scripts/production-file-metrics.mjs";
+import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/workspace-command-options.js";
+import { workspaceViewRenderers } from "../../../apps/desktop/src/workspace-view-registry.js";
 import {
   deriveLoadedWorkspaceViews,
   resetWorkspaceForNewRoot,
   selectDesktopProjectRoot,
-} from "../apps/desktop/src/use-project-selection.js";
-import { cancelWorkspaceOperation } from "../apps/desktop/src/use-workspace-operation.js";
-import { resetRootBoundReads } from "../apps/desktop/src/use-workspace-project-reads.js";
+} from "../../../apps/desktop/src/use-project-selection.js";
+import { cancelWorkspaceOperation } from "../../../apps/desktop/src/use-workspace-operation.js";
+import { resetRootBoundReads } from "../../../apps/desktop/src/use-workspace-project-reads.js";
 import {
   workspaceCommandEntries,
   workspaceFooterViews,
   workspaceNavigation,
   workspaceViews,
-} from "../apps/desktop/src/workspace-navigation.js";
+} from "../../../apps/desktop/src/workspace-navigation.js";
 
 const desktopSrc = join("apps", "desktop", "src");
 

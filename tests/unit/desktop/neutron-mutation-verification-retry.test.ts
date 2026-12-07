@@ -4,8 +4,11 @@ import { join, dirname } from "node:path";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { axe } from "./desktop-test-setup.js";
 import {
   NEUTRON_MUTATION_VERIFICATION_RETRY_METHOD,
   NEUTRON_MUTATION_VERIFICATION_RETRY_SCHEMA_URN,
@@ -15,33 +18,33 @@ import {
   parseNeutronMutationVerificationRetryQuery,
   parseWorkspaceDaemonRequest,
 } from "@intentloom/protocol";
-import { nodeFileSystem } from "../packages/application/src/index.js";
-import type { FileSystem } from "../packages/application/src/index.js";
+import { nodeFileSystem } from "../../../packages/application/src/index.js";
+import type { FileSystem } from "../../../packages/application/src/index.js";
 import {
   decodeDurableTransactionRecord,
   encodeDurableTransactionRecord,
-} from "../packages/application/src/neutron/mutation/apply/neutron-mutation-apply-durable-record.js";
-import { createNeutronSessionRuntime } from "../packages/application/src/neutron/session/neutron-session-runtime.js";
-import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutron/neutron-session-fingerprint.js";
-import { approveAndApplyNeutronGraphMutation } from "../packages/application/src/neutron/neutron-scheduler.js";
-import { retryAppliedNeutronMutationVerification } from "../packages/application/src/neutron/mutation/verification/neutron-mutation-verification-retry-run.js";
-import { neutronSessionCapabilities as daemonCapabilities } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
-import { bindNeutronSessionHandlers as bindDaemonHandlers } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
-import { NeutronApproveApplyControl } from "../apps/desktop/src/neutron/mutation/recovery/NeutronApproveApplyControl.js";
-import { createNeutronMutationRecovery } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";
-import { projectMutationRecoveryView } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-view.js";
+} from "../../../packages/application/src/neutron/mutation/apply/neutron-mutation-apply-durable-record.js";
+import { createNeutronSessionRuntime } from "../../../packages/application/src/neutron/session/neutron-session-runtime.js";
+import { fingerprintNeutronProjectRoot } from "../../../packages/application/src/neutron/neutron-session-fingerprint.js";
+import { approveAndApplyNeutronGraphMutation } from "../../../packages/application/src/neutron/neutron-scheduler.js";
+import { retryAppliedNeutronMutationVerification } from "../../../packages/application/src/neutron/mutation/verification/neutron-mutation-verification-retry-run.js";
+import { neutronSessionCapabilities as daemonCapabilities } from "../../../packages/daemon/src/neutron/session/neutron-session-handlers.js";
+import { bindNeutronSessionHandlers as bindDaemonHandlers } from "../../../packages/daemon/src/neutron/session/neutron-session-handlers.js";
+import { NeutronApproveApplyControl } from "../../../apps/desktop/src/neutron/mutation/recovery/NeutronApproveApplyControl.js";
+import { createNeutronMutationRecovery } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";
+import { projectMutationRecoveryView } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-view.js";
 import {
   NEUTRON_MUTATION_APPROVAL_INTENT_ACTION,
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
-} from "../packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
+} from "../../../packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
 import {
   REVIEW_GRAPH_ID,
   SLICE5_CONTENT_A,
   SLICE5_NOW,
   materializeReviewBundle,
   reviewProject,
-} from "./neutron-mutation-review-support.js";
-import { slice5Session } from "./neutron-mutation-slice5-support.js";
+} from "../../neutron-mutation-review-support.js";
+import { slice5Session } from "../../neutron-mutation-slice5-support.js";
 
 const FORBIDDEN = [
   "approveAndApplyNeutronGraphMutation",
@@ -396,7 +399,7 @@ describe("post-D5 verification-only retry", () => {
       classification: "read-only",
       operation: "neutron.mutation.verification.retry",
     });
-    const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+    const repo = join(dirname(fileURLToPath(import.meta.url)), "../../..");
     const allowlist = readFileSync(
       join(repo, "apps/desktop/src-tauri/src/method_allowlist.rs"),
       "utf8",
@@ -408,34 +411,50 @@ describe("post-D5 verification-only retry", () => {
     expect(neutronMethods).not.toContain("verification.retry");
   });
 
-  it("shows Retry verification only for eligible authoritative states", () => {
-    expect(buttonFor("verification-failed", true)).toContain(
-      "Retry verification",
-    );
-    expect(buttonFor("verification-incomplete", true)).toContain(
-      "Retry verification",
-    );
-    expect(buttonFor("verified", true)).not.toContain("Retry verification");
-    expect(buttonFor("reconciliation-required", true)).not.toContain(
-      "Retry verification",
-    );
-    expect(buttonFor("verification-failed", false)).not.toContain(
-      "Retry verification",
-    );
-    const markupText = buttonFor("verification-failed", true);
-    expect(markupText).not.toContain("Undo");
-    expect(markupText).not.toContain("Retry Apply");
+  it("shows Retry verification only for eligible authoritative states", async () => {
+    const user = userEvent.setup();
+    const onRetry = vi.fn<() => void>();
+    const failed = render(retryControl("verification-failed", true, onRetry));
+    const retryButton = screen.getByRole("button", {
+      name: "Retry verification",
+    });
+    expect(retryButton).toBeEnabled();
+    expect(screen.queryByText("Undo")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Retry Apply" }),
+    ).not.toBeInTheDocument();
+    await user.click(retryButton);
+    expect(onRetry).toHaveBeenCalledOnce();
+    expect(await axe(failed.container)).toHaveNoViolations();
+    failed.unmount();
+    const incomplete = render(retryControl("verification-incomplete", true));
+    expect(
+      screen.getByRole("button", { name: "Retry verification" }),
+    ).toBeInTheDocument();
+    incomplete.unmount();
+    for (const [status, applied] of [
+      ["verified", true],
+      ["reconciliation-required", true],
+      ["verification-failed", false],
+    ] as const) {
+      const hidden = render(retryControl(status, applied));
+      expect(
+        screen.queryByRole("button", { name: "Retry verification" }),
+      ).not.toBeInTheDocument();
+      hidden.unmount();
+    }
   });
 });
 
-function buttonFor(
+function retryControl(
   verificationStatus:
     | "verified"
     | "verification-failed"
     | "verification-incomplete"
     | "reconciliation-required",
   applied: boolean,
-): string {
+  onRetry: () => void = () => undefined,
+) {
   const model = {
     direct: null,
     generation: 1,
@@ -461,20 +480,18 @@ function buttonFor(
     },
     verificationNotice: null,
   };
-  return renderToStaticMarkup(
-    createElement(NeutronApproveApplyControl, {
-      onRefresh: () => undefined,
-      onRetry: () => undefined,
-      onSubmit: () => undefined,
-      view: projectMutationRecoveryView({
-        currentness: "current",
-        daemonReady: true,
-        model,
-        proposalId: "proposal-1",
-        reviewReady: true,
-      }),
+  return createElement(NeutronApproveApplyControl, {
+    onRefresh: () => undefined,
+    onRetry,
+    onSubmit: () => undefined,
+    view: projectMutationRecoveryView({
+      currentness: "current",
+      daemonReady: true,
+      model,
+      proposalId: "proposal-1",
+      reviewReady: true,
     }),
-  );
+  });
 }
 
 async function prepared(fs: FileSystem = nodeFileSystem) {
@@ -569,7 +586,7 @@ function approveDeferred(ready: Awaited<ReturnType<typeof prepared>>) {
 
 async function approveLocked(ready: Awaited<ReturnType<typeof prepared>>) {
   const { acquireNeutronMutationApplyLock } =
-    await import("../packages/application/src/neutron/mutation/apply/neutron-mutation-apply-durable-lock.js");
+    await import("../../../packages/application/src/neutron/mutation/apply/neutron-mutation-apply-durable-lock.js");
   const canonical = await nodeFileSystem.realpath(ready.root);
   await acquireNeutronMutationApplyLock({
     canonicalRoot: canonical,
@@ -716,7 +733,7 @@ async function approvalCount(directory: string): Promise<number> {
 }
 
 function retrySource(): string {
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
   return [
     "packages/application/src/neutron/mutation/verification/neutron-mutation-verification-retry-run.ts",
     "packages/daemon/src/neutron/mutation/verification/neutron-mutation-verification-retry-handlers.ts",

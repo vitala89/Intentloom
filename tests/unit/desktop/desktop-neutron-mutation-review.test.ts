@@ -9,13 +9,13 @@ import {
   NEUTRON_MUTATION_REVIEW_GET_SCHEMA_URN,
   NEUTRON_MUTATION_REVIEW_LIST_SCHEMA_URN,
 } from "@intentloom/protocol";
-import { PROTOCOL_VERSION } from "../packages/protocol/src/jsonrpc.js";
-import { neutronMutationReviewDesktopMethods } from "../apps/desktop/src/desktop-client-neutron-review.js";
-import { composeDesktopClient } from "../apps/desktop/src/desktop-client-facade.js";
+import { PROTOCOL_VERSION } from "../../../packages/protocol/src/jsonrpc.js";
+import { neutronMutationReviewDesktopMethods } from "../../../apps/desktop/src/desktop-client-neutron-review.js";
+import { composeDesktopClient } from "../../../apps/desktop/src/desktop-client-facade.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 describe("Neutron mutation review D1 Desktop bridge", () => {

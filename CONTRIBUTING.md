@@ -54,17 +54,24 @@ Desktop Vite config uses only the `@intentloom/protocol` entries from it.
 package entry specifiers the composite build resolves that way. Putting
 every export into `paths` pulls each source file into one program and breaks
 composite `rootDir`. `tests/workspace-source-aliases.test.ts` fails when a
-path disagrees with the export it came from. Vitest also pins `react` and
-`react-dom/server` to `apps/desktop/node_modules` so component tests render
-one React copy. Those pins are not package exports.
+path disagrees with the export it came from.
 
-`scripts/vitest-projects.mjs` classifies files by what they execute. A file
-that spawns the packed CLI or the daemon executable is the `process` project.
-A file that spawns any other child process is `integration`. In-process files
-are `unit`, including tests that import more than one workspace package,
-because they do not build or pack the CLI. `unit` runs files in parallel.
+`scripts/vitest-projects.mjs` classifies files by what they execute.
+`tests/unit/desktop/**` is excluded from that classification. The Desktop
+Vitest project owns those files alone, with environment `jsdom`.
+`jsdom`, Testing Library, and `vitest-axe` are root devDependencies because
+those tests live under `tests/`. React and `@tauri-apps/api` stay installed
+in `apps/desktop` and resolve to those package directories. A file that
+spawns the packed CLI or the
+daemon executable is the `process` project. A file that spawns any other
+child process is `integration`. Other in-process files are `unit`,
+including tests that import more than one workspace package, because they
+do not build or pack the CLI. `tests/architecture/desktop/**` stays in
+`unit` and runs in Node. `unit` and Desktop run files in parallel.
 `integration` and `process` run serially, in that order, after `unit`, so
 they do not overlap the shared `pnpm build` and `pnpm pack`.
+`tests/vitest-project-classification.test.ts` fails when a
+`tests/**/*.test.ts` file is in more than one project or in none.
 `pnpm test:coverage` collects v8 coverage. Each package threshold in
 `scripts/coverage-thresholds.json` is the measured percentage rounded down,
 then lowered by 2 points. Compatibility CI runs that command on Ubuntu Node

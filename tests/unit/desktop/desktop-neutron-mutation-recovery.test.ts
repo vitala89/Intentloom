@@ -15,19 +15,19 @@ import {
   type NeutronMutationApproveAndApplyResult,
   type NeutronMutationStatusResult,
 } from "@intentloom/protocol";
-import { NEUTRON_READ_ONLY_TOOLS } from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
-import { nodeFileSystem } from "../packages/application/src/index.js";
-import { createNeutronSessionRuntime } from "../packages/application/src/neutron/session/neutron-session-runtime.js";
-import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutron/neutron-session-fingerprint.js";
-import { approveAndApplyNeutronGraphMutation } from "../packages/application/src/neutron/neutron-scheduler.js";
+import { NEUTRON_READ_ONLY_TOOLS } from "../../../packages/protocol/src/neutron/runtime/neutron-runtime.js";
+import { nodeFileSystem } from "../../../packages/application/src/index.js";
+import { createNeutronSessionRuntime } from "../../../packages/application/src/neutron/session/neutron-session-runtime.js";
+import { fingerprintNeutronProjectRoot } from "../../../packages/application/src/neutron/neutron-session-fingerprint.js";
+import { approveAndApplyNeutronGraphMutation } from "../../../packages/application/src/neutron/neutron-scheduler.js";
 import {
   NEUTRON_MUTATION_APPROVAL_INTENT_ACTION,
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
-} from "../packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
-import { desktopDaemonAuthenticated } from "../apps/desktop/src/desktop-daemon-ready.js";
-import { NeutronApproveApplyControl } from "../apps/desktop/src/neutron/mutation/recovery/NeutronApproveApplyControl.js";
-import { createNeutronMutationRecovery } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";
-import type { NeutronMutationRecoveryController } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";
+} from "../../../packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
+import { desktopDaemonAuthenticated } from "../../../apps/desktop/src/desktop-daemon-ready.js";
+import { NeutronApproveApplyControl } from "../../../apps/desktop/src/neutron/mutation/recovery/NeutronApproveApplyControl.js";
+import { createNeutronMutationRecovery } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";
+import type { NeutronMutationRecoveryController } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";
 import {
   MUTATION_APPLIED_INCOMPLETE_COPY,
   MUTATION_APPLIED_RECONCILIATION_COPY,
@@ -40,17 +40,17 @@ import {
   MUTATION_RESULT_UNKNOWN_COPY,
   MUTATION_STATUS_UNAVAILABLE_COPY,
   MUTATION_UNKNOWN_RECORD_COPY,
-} from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-copy.js";
-import { projectMutationRecoveryView } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-view.js";
-import type { NeutronMutationReviewScope } from "../apps/desktop/src/neutron/mutation/neutron-mutation-review-state.js";
+} from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-copy.js";
+import { projectMutationRecoveryView } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-view.js";
+import type { NeutronMutationReviewScope } from "../../../apps/desktop/src/neutron/mutation/neutron-mutation-review-state.js";
 import {
   REVIEW_GRAPH_ID,
   SLICE5_CONTENT_A,
   SLICE5_NOW,
   materializeReviewBundle,
   reviewProject,
-} from "./neutron-mutation-review-support.js";
-import { slice5Session } from "./neutron-mutation-slice5-support.js";
+} from "../../neutron-mutation-review-support.js";
+import { slice5Session } from "../../neutron-mutation-slice5-support.js";
 
 const SCOPE: NeutronMutationReviewScope = {
   graphId: "graph-1",
@@ -609,7 +609,7 @@ function daemonInfo(status: "compatible" | "incompatible"): DaemonInfoResult {
 }
 
 function recoverySource(): string {
-  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
   return [
     "apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.ts",
     "apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.ts",

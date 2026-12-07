@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-06, Desktop interactive test harness
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `test/desktop-interactive-harness`,
+  [PR #691](https://github.com/vitala89/Intentloom/pull/691).
+- **Objective:** give Desktop its own jsdom Vitest project and interactive tests.
+- **Completed:** `tests/unit/desktop/**` is excluded from `classifyTests` and
+  owned only by the jsdom project. `tests/architecture/desktop/**` stays on
+  the Node project. Twenty-five Desktop module tests moved. Feature and
+  Neutron boundary tests moved as file-reading structure tests. The
+  classification test requires every `tests/**/*.test.ts` file to belong to
+  exactly one project. The mutation review selector, Approve & Apply, and
+  Retry verification checks use Testing Library and user-event, with axe.
+  The command palette and modal cover keyboard navigation and focus return.
+  React pins left the root Vitest config. P1K.13 was not changed. The oldest
+  Duty Watch entry rotated unchanged.
+- **Validation:** `pnpm verify` passed on `c3ee541`: 414 files, 3492 passed,
+  3 skipped. Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
+  `git diff --check` succeeded. Staged checks passed.
+- **Not completed / risks:** axe skips color-contrast because jsdom has no
+  canvas. Other `desktop-*` tests that do not import Desktop source stayed
+  in `tests/`.
+- **Next first action:** review
+  [PR #691](https://github.com/vitala89/Intentloom/pull/691).
+
 ### 2026-12-06, Vitest projects and coverage
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -283,33 +309,3 @@ month, newest first. They are history, not current authority.
   `ignoreDeadLinks` remains true. Other audits stay in `docs/audits/`.
 - **Next first action:** review
   [PR #682](https://github.com/vitala89/Intentloom/pull/682).
-
-### 2026-12-05, separate index, state, and handoff records
-
-- **Status:** complete for the documentation change. Pull request opened.
-  Not merged.
-- **Agent/tool:** Cursor Grok 4.7, for the Project Owner.
-- **Branch:** `docs/separate-index-state-handoff`.
-- **Objective:** keep the documentation index, current state, and handoff
-  log in separate records.
-- **Owner decision:** `PROJECT_STATE.md` holds current state.
-  `DUTY_WATCH.md` holds handoff entries only.
-- **Completed:** the index status narrative moved unchanged to
-  `docs/journal/docs-index-status.md` and is linked once from
-  `docs/README.md`. The state header is `Last verified: 2026-12-05`, with
-  no commit or pull request. Governance facts that were only in the removed
-  status block are in project state, including the merged ADR decider
-  correction. The reading list, workflow, boundaries, and boundary test no
-  longer tell agents to write status into Duty Watch. The oldest entry
-  rotated unchanged into `docs/journal/duty-watch/2026-12.md`. P1K.13 was
-  not changed.
-- **Validation:** `pnpm verify` passed (407 files, 3447 passed, 3 skipped).
-  Typecheck, lint, format check, build, and `git diff --check` succeeded.
-  Staged checks passed. `pnpm docs:build` completed in 5.20s.
-- **Not completed / risks:** the archived index narrative still describes
-  P1K.13 design as proposed. Current state is `PROJECT_STATE.md`. Section
-  28.18 row 11 stays pending.
-- **Next first action:** review the pull request for
-  `docs/separate-index-state-handoff`. The Project Owner decides section
-  28.18 row 11 by naming a verified design-merge commit. Until then, do not
-  start P1K.13.

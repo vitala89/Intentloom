@@ -1,18 +1,43 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
-import { classifyTests } from "./scripts/vitest-projects.mjs";
+import {
+  classifyTests,
+  desktopTestInclude,
+} from "./scripts/vitest-projects.mjs";
 import { workspaceViteAliases } from "./scripts/workspace-source-aliases.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const projects = classifyTests(root);
-const desktopReact = new URL(
-  "./apps/desktop/node_modules/react/",
-  import.meta.url,
-);
 
-function desktopModule(path: string) {
-  return fileURLToPath(new URL(path, desktopReact));
+function desktopPackage(name: string) {
+  return fileURLToPath(
+    new URL(`./apps/desktop/node_modules/${name}`, import.meta.url),
+  );
+}
+
+function packageDirectoryAlias(specifier: string, directory: string) {
+  const escaped = specifier.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  return [
+    { find: new RegExp(`^${escaped}$`, "u"), replacement: directory },
+    {
+      find: new RegExp(`^${escaped}/(.*)$`, "u"),
+      replacement: `${directory}/$1`,
+    },
+  ];
+}
+
+function desktopRuntimeAliases() {
+  // Dedupe resolves from the workspace root. React and the Tauri API are
+  // installed only in the Desktop package, so pin those package directories.
+  return [
+    ...packageDirectoryAlias("react", desktopPackage("react")),
+    ...packageDirectoryAlias("react-dom", desktopPackage("react-dom")),
+    ...packageDirectoryAlias(
+      "@tauri-apps/api",
+      desktopPackage("@tauri-apps/api"),
+    ),
+  ];
 }
 
 function coverageThresholds() {
@@ -28,14 +53,7 @@ const serial = { fileParallelism: false } as const;
 
 export default defineConfig({
   resolve: {
-    alias: {
-      ...workspaceViteAliases(root),
-      // Desktop component tests render with the Desktop React copy. These
-      // pins are not workspace package exports.
-      react: desktopModule("."),
-      "react/jsx-runtime": desktopModule("jsx-runtime.js"),
-      "react-dom/server": desktopModule("../react-dom/server.node.js"),
-    },
+    alias: workspaceViteAliases(root),
   },
   test: {
     testTimeout: 15000,
@@ -78,6 +96,19 @@ export default defineConfig({
           include: projects.process,
           ...serial,
           sequence: { groupOrder: 2 },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "desktop",
+          environment: "jsdom",
+          include: desktopTestInclude,
+          setupFiles: ["tests/unit/desktop/desktop-test-setup.ts"],
+          alias: desktopRuntimeAliases(),
+          fileParallelism: true,
+          isolate: true,
+          sequence: { groupOrder: 0 },
         },
       },
     ],

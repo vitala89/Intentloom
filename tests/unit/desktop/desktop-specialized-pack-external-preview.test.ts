@@ -12,28 +12,28 @@ import {
   type ExternalSpecializedPackPreviewViewModel,
   type DoctorFinding,
 } from "@intentloom/protocol";
-import { specializedPackExternalDesktopMethods } from "../apps/desktop/src/desktop-client-specialized-pack-external.js";
+import { specializedPackExternalDesktopMethods } from "../../../apps/desktop/src/desktop-client-specialized-pack-external.js";
 import {
   EXTERNAL_SPECIALIZED_PACK_ACTIVATE_ACTION_ID,
   EXTERNAL_SPECIALIZED_PACK_APPROVE_ACTION_ID,
   loadExternalSpecializedPackPreview,
   renderExternalSpecializedPackPreviewFields,
   sanitizeUntrustedDisplayText,
-} from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-controller.js";
+} from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-controller.js";
 import {
   EMPTY_EXTERNAL_SPECIALIZED_PACK_PREVIEW_INPUT,
   shouldClearExternalSpecializedPackPreview,
-} from "../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-types.js";
-import { hasExternalSpecializedPackDoctorFindings } from "../apps/desktop/src/features/external-specialized-pack/external-specialized-pack-doctor-integration.js";
-import { buildWorkspaceCommandOptions } from "../apps/desktop/src/workspace-command-options.js";
+} from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-types.js";
+import { hasExternalSpecializedPackDoctorFindings } from "../../../apps/desktop/src/features/external-specialized-pack/external-specialized-pack-doctor-integration.js";
+import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/workspace-command-options.js";
 import {
   externalManifest,
   previewInput,
-} from "./specialized-pack-s8e-doctor-fixture.js";
+} from "../../specialized-pack-s8e-doctor-fixture.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function readyPreviewViewModel(): ExternalSpecializedPackPreviewViewModel {

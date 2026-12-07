@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { neutronDesktopMethods } from "../apps/desktop/src/desktop-client-neutron.js";
+import { neutronDesktopMethods } from "../../../apps/desktop/src/desktop-client-neutron.js";
 import {
   APPROVED_APPLY_METHOD,
   NEUTRON_GRAPH_CANCEL_METHOD,
@@ -21,16 +21,16 @@ import {
   nodeDependencyLine,
   nodeHeading,
   staleWarning,
-} from "../apps/desktop/src/neutron/graph/neutron-graph-copy.js";
+} from "../../../apps/desktop/src/neutron/graph/neutron-graph-copy.js";
 import {
   authoritativeGraphSnapshot,
   parseNeutronGraphSnapshot,
-} from "../apps/desktop/src/neutron/graph/neutron-graph-viewmodel.js";
-import { parseNeutronDesktopViewmodel } from "../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
+} from "../../../apps/desktop/src/neutron/graph/neutron-graph-viewmodel.js";
+import { parseNeutronDesktopViewmodel } from "../../../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 
 function sessionFields() {

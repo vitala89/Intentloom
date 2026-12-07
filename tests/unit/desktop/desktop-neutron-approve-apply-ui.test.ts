@@ -1,29 +1,44 @@
 import { createElement } from "react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { axe } from "./desktop-test-setup.js";
 import {
   NEUTRON_MUTATION_CLASS,
   type NeutronMutationApproveAndApplyResult,
   type NeutronMutationReviewCurrentness,
 } from "@intentloom/protocol";
-import { NeutronApproveApplyControl } from "../apps/desktop/src/neutron/mutation/recovery/NeutronApproveApplyControl.js";
-import { NeutronMutationReviewView as MutationReviewView } from "../apps/desktop/src/neutron/mutation/review/NeutronMutationReviewPanel.js";
-import { idleRecoveryModel } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
-import { beginPending } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
-import { recordDirectResult } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
-import { recoveryIdentity } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
-import { projectMutationRecoveryView } from "../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-view.js";
-import { initialMutationReviewUiState } from "../apps/desktop/src/neutron/mutation/neutron-mutation-review-state.js";
+import { NeutronApproveApplyControl } from "../../../apps/desktop/src/neutron/mutation/recovery/NeutronApproveApplyControl.js";
+import { NeutronMutationReviewView as MutationReviewView } from "../../../apps/desktop/src/neutron/mutation/review/NeutronMutationReviewPanel.js";
+import { idleRecoveryModel } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
+import { beginPending } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
+import { recordDirectResult } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
+import { recoveryIdentity } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-model.js";
+import { projectMutationRecoveryView } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-view.js";
+import { initialMutationReviewUiState } from "../../../apps/desktop/src/neutron/mutation/neutron-mutation-review-state.js";
 
 describe("Desktop Approve & Apply control", () => {
-  it("enables the mutation button only for a current review", () => {
-    const enabled = markup("current", { pending: false, settled: false });
-    expect(enabled).toContain("Approve &amp; Apply");
-    expect(enabled).not.toContain("disabled");
+  it("enables the mutation button only for a current review", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn<() => void>();
+    const enabled = render(
+      approveControl("current", { pending: false, settled: false }, onSubmit),
+    );
+    const button = screen.getByRole("button", { name: "Approve & Apply" });
+    expect(button).toBeEnabled();
+    await user.click(button);
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(await axe(enabled.container)).toHaveNoViolations();
+    enabled.unmount();
     for (const currentness of ["stale", "expired", "cancelled"] as const) {
-      const html = markup(currentness, { pending: false, settled: false });
-      expect(html).toContain("disabled");
-      expect(html).toContain("Approve &amp; Apply");
+      const blocked = render(
+        approveControl(currentness, { pending: false, settled: false }),
+      );
+      expect(
+        screen.getByRole("button", { name: "Approve & Apply" }),
+      ).toBeDisabled();
+      blocked.unmount();
     }
   });
 
@@ -73,14 +88,15 @@ describe("Desktop Approve & Apply control", () => {
   });
 });
 
-function markup(
+function approveControl(
   currentness: NeutronMutationReviewCurrentness,
   input: {
     readonly pending: boolean;
     readonly settled: boolean;
     readonly result?: NeutronMutationApproveAndApplyResult;
   },
-): string {
+  onSubmit: () => void = () => undefined,
+) {
   let model = idleRecoveryModel();
   if (input.pending || input.settled) {
     model = beginPending(
@@ -97,20 +113,29 @@ function markup(
   if (input.result !== undefined) {
     model = recordDirectResult(model, model.generation, input.result);
   }
-  return renderToStaticMarkup(
-    createElement(NeutronApproveApplyControl, {
-      onRefresh: () => undefined,
-      onRetry: () => undefined,
-      onSubmit: () => undefined,
-      view: projectMutationRecoveryView({
-        currentness,
-        daemonReady: false,
-        model,
-        proposalId: "proposal-1",
-        reviewReady: true,
-      }),
+  return createElement(NeutronApproveApplyControl, {
+    onRefresh: () => undefined,
+    onRetry: () => undefined,
+    onSubmit,
+    view: projectMutationRecoveryView({
+      currentness,
+      daemonReady: false,
+      model,
+      proposalId: "proposal-1",
+      reviewReady: true,
     }),
-  );
+  });
+}
+
+function markup(
+  currentness: NeutronMutationReviewCurrentness,
+  input: {
+    readonly pending: boolean;
+    readonly settled: boolean;
+    readonly result?: NeutronMutationApproveAndApplyResult;
+  },
+): string {
+  return renderToStaticMarkup(approveControl(currentness, input));
 }
 
 function summary(proposalId: string) {

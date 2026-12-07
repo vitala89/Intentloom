@@ -8,17 +8,17 @@ import {
   NEUTRON_GRAPH_SNAPSHOT_SCHEMA_URN,
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
 } from "@intentloom/protocol";
-import { evidencePanelLines } from "../apps/desktop/src/neutron/result/neutron-evidence-copy.js";
+import { evidencePanelLines } from "../../../apps/desktop/src/neutron/result/neutron-evidence-copy.js";
 import {
   authoritativeNeutronOutcome,
   modelProseClaimsSuccess,
-} from "../apps/desktop/src/neutron/result/neutron-evidence-outcome.js";
-import { parseNeutronDesktopViewmodel } from "../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
-import { parseNeutronGraphSnapshot } from "../apps/desktop/src/neutron/graph/neutron-graph-viewmodel.js";
+} from "../../../apps/desktop/src/neutron/result/neutron-evidence-outcome.js";
+import { parseNeutronDesktopViewmodel } from "../../../apps/desktop/src/neutron/session/neutron-session-viewmodel.js";
+import { parseNeutronGraphSnapshot } from "../../../apps/desktop/src/neutron/graph/neutron-graph-viewmodel.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../apps/desktop",
+  "../../../apps/desktop",
 );
 const SECRET_BODY = "N6_SLICE4_SECRET=must-not-appear";
 
