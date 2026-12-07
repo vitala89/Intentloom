@@ -60,9 +60,10 @@ month, newest first. They are history, not current authority.
 
 ### 2026-12-07, Desktop renderer Node types
 
-- **Status:** complete. Not merged.
+- **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `fix/desktop-renderer-node-types`.
+- **Branch / PR:** `fix/desktop-renderer-node-types`,
+  [PR #692](https://github.com/vitala89/Intentloom/pull/692).
 - **Objective:** stop Node types from leaking into the Desktop renderer.
 - **Completed:** `apps/desktop/tsconfig.json` is a solution file. The app
   project typechecks `src` with lib ES2022 and DOM and types `vite/client`
@@ -71,13 +72,15 @@ month, newest first. They are history, not current authority.
   use Node globals. A fixture fails typecheck with TS2591 when it uses
   `process`, and a DOM file in that program does not. P1K.13 was not
   changed. The oldest Duty Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed: 415 files, 3494 passed, 3 skipped.
+- **Validation:** `pnpm verify` passed on `9815c72`: 415 files, 3494
+  passed, 3 skipped.
   Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
   `git diff --check` succeeded. Staged checks passed.
 - **Not completed / risks:** `DOM.Iterable` is not in the renderer lib
   list. Current Desktop source typechecks without it. The pull request is
   not merged.
-- **Next first action:** review the pull request.
+- **Next first action:** review
+  [PR #692](https://github.com/vitala89/Intentloom/pull/692).
 
 ### 2026-12-06, Desktop interactive test harness
 
