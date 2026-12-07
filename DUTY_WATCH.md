@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** complete for the design. Pull request opened. Not merged.
   Implementation is not started.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/desktop-source-layout`.
+- **Branch / PR:** `docs/desktop-source-layout`,
+  [PR #697](https://github.com/vitala89/Intentloom/pull/697).
 - **Objective:** record the Desktop source layout and stop before
   implementation.
 - **Completed:** verified `main` at `bbe1110`. The source root has 41
