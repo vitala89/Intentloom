@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `feat/desktop-resilience-basics`.
+- **Branch / PR:** `feat/desktop-resilience-basics`,
+  [PR #694](https://github.com/vitala89/Intentloom/pull/694).
 - **Objective:** implement the approved shell error boundaries and local
   theme persistence.
 - **Completed:** window boundary in `main.tsx`. View boundary in
@@ -80,7 +81,8 @@ month, newest first. They are history, not current authority.
   checkout, so the screen reader row stays BLOCKED. jsdom skips axe color
   contrast. Text zoom and the rendered button height were not measured in
   a browser.
-- **Next first action:** review the implementation pull request.
+- **Next first action:** review
+  [PR #694](https://github.com/vitala89/Intentloom/pull/694).
 
 ### 2026-12-07, Desktop resilience design
 
