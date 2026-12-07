@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** complete for the design. Pull request opened. Not merged.
   Implementation is not started.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/desktop-resilience-basics`.
+- **Branch / PR:** `docs/desktop-resilience-basics`,
+  [PR #693](https://github.com/vitala89/Intentloom/pull/693).
 - **Objective:** record the Desktop shell error-boundary and theme-persistence
   design, and stop before implementation.
 - **Completed:** verified `main` at `e217395`. No error boundary exists under
@@ -71,8 +72,10 @@ month, newest first. They are history, not current authority.
   Added `docs/designs/desktop-resilience-basics/SYSTEM_DESIGN.md`. P1K.13
   was not changed. `PROJECT_STATE.md` was not changed. The oldest Duty
   Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` before push. The pull request records the
-  result.
+- **Validation:** `pnpm verify` passed on `9dcbcd4`: 415 files, 3494 passed,
+  3 skipped. Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
+  `git diff --check` succeeded. The pre-push hook ran the same gate. Staged
+  checks passed.
 - **Not completed / risks:** Project Owner approval is pending. No runtime
   code or tests landed. The root fallback stays on dark design tokens.
   Manual assistive-technology check waits for the implementation build.
