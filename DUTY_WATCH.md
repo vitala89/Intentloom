@@ -60,9 +60,10 @@ month, newest first. They are history, not current authority.
 
 ### 2026-12-07, Desktop theme switch
 
-- **Status:** complete.
+- **Status:** complete. Pull request opened. Not merged.
 - **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `fix/unify-desktop-theme`.
+- **Branch / PR:** `fix/unify-desktop-theme`,
+  [PR #696](https://github.com/vitala89/Intentloom/pull/696).
 - **Objective:** use one `data-theme` switch for the Desktop shell and the
   design system.
 - **Completed:** `document.documentElement` is the only theme switch.
