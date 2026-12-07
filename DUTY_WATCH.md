@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-07, Desktop renderer Node types
+
+- **Status:** complete. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `fix/desktop-renderer-node-types`.
+- **Objective:** stop Node types from leaking into the Desktop renderer.
+- **Completed:** `apps/desktop/tsconfig.json` is a solution file. The app
+  project typechecks `src` with lib ES2022 and DOM and types `vite/client`
+  only. The Node project typechecks `vite.config.ts` with Node types. The
+  app project still references `packages/protocol`. Renderer source did not
+  use Node globals. A fixture fails typecheck with TS2591 when it uses
+  `process`, and a DOM file in that program does not. P1K.13 was not
+  changed. The oldest Duty Watch entry rotated unchanged.
+- **Validation:** `pnpm verify` passed: 415 files, 3494 passed, 3 skipped.
+  Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
+  `git diff --check` succeeded. Staged checks passed.
+- **Not completed / risks:** `DOM.Iterable` is not in the renderer lib
+  list. Current Desktop source typechecks without it. The pull request is
+  not merged.
+- **Next first action:** review the pull request.
+
 ### 2026-12-06, Desktop interactive test harness
 
 - **Status:** complete. Pull request opened. Not merged.
@@ -283,29 +304,3 @@ month, newest first. They are history, not current authority.
   The proposed slices are not approved.
 - **Next first action:** review the pull request. The Project Owner assigns
   numbers and approval. P1K.13 section 28.18 row 11 stays pending.
-
-### 2026-12-05, repository document hygiene
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/repository-hygiene`, PR #682.
-- **Objective:** remove tracked IDE files, archive tracked plans and
-  historical v0 readiness audits, and index unimplemented directions.
-- **Completed:** removed tracked `.idea/` and ignored it. Moved eight
-  `docs/plans/` files to `docs/archive/plans/` with `git mv`; `docs/plans/`
-  stays ignored. Moved `docs/audits/V0_*_RELEASE_READINESS.md` to
-  `docs/archive/audits/`. Moved `docs/inloom/` and Project Sable to
-  `docs/vision/` because those documents describe no merged behavior.
-  Engineering Academy, Project Lantern, Architecture Live Sync, and the
-  unified Marketplace stay in documents that also describe existing
-  behavior; `docs/vision/README.md` links them. `PROJECT_STATE.md` points
-  at that index. Recorded main as `da41f72` (PR #680). P1K.13 was not
-  changed. The oldest Duty Watch entry was rotated unchanged.
-- **Validation:** `pnpm verify` passed (407 files, 3446 passed, 3 skipped).
-  Typecheck, lint, format check, build, and `git diff --check` succeeded.
-  `pnpm docs:build` passed in 5.55s. Staged checks passed on each commit.
-- **Not completed / risks:** Duty Watch journal prose still names the old
-  paths. Those sentences are chronological records. VitePress
-  `ignoreDeadLinks` remains true. Other audits stay in `docs/audits/`.
-- **Next first action:** review
-  [PR #682](https://github.com/vitala89/Intentloom/pull/682).

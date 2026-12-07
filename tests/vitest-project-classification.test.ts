@@ -82,6 +82,7 @@ describe("Vitest project classification", () => {
 
   it("keeps other child processes serial and in-process tests parallel", () => {
     expect(projects.integration).toEqual([
+      "tests/architecture/desktop/desktop-renderer-node-types.test.ts",
       "tests/check-file-names.test.ts",
       "tests/commit-policy.test.ts",
     ]);
