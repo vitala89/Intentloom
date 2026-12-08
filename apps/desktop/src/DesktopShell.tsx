@@ -39,7 +39,7 @@ export function DesktopShell({
   const commandPaletteTriggerRef = useRef<HTMLButtonElement | null>(null);
   useCommandPaletteShortcut(setIsCommandPaletteOpen);
   return (
-    <main className={`app-shell theme-${theme}`}>
+    <main className="app-shell">
       <a className="skip-link" href="#workspace-content">
         Skip to main content
       </a>

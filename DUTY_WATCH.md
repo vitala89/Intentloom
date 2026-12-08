@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-08, Desktop source layout merge
+
+- **Status:** partial. Simple handoff conflicts are resolved. The design
+  baseline was not rewritten.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `docs/desktop-source-layout`,
+  [PR #697](https://github.com/vitala89/Intentloom/pull/697).
+- **Objective:** merge `origin/main` at `4a43889` and classify the conflicts.
+- **Completed:** kept the layout-design entry and the theme-switch entry.
+  The journal conflict was a line wrap in the archived file-size entry.
+  The wrap from the original entry was kept. Two older entries rotated
+  unchanged so this file stays at ten. P1K.13 was not changed.
+- **Validation:** `pnpm verify` passed on this merge before commit: 419
+  files, 3505 passed, 3 skipped. Typecheck, oxlint, `pnpm deps:check`,
+  Prettier, build, and `git diff --check` succeeded.
+- **Not completed / risks:** `SYSTEM_DESIGN.md` still describes `bbe1110`.
+  Main removed `.theme-light`, shortened `styles.css` to 1972 lines, and
+  moved the CSS section banners. That baseline was left unchanged.
+- **Next first action:** Project Owner decides whether the design baseline
+  should be updated to `4a43889` before approval.
+
 ### 2026-12-07, Desktop source layout design
 
 - **Status:** complete for the design. Pull request opened. Not merged.
@@ -82,6 +103,32 @@ month, newest first. They are history, not current authority.
   `src/neutron/` so the depth limit holds.
 - **Next first action:** Project Owner reviews the design. Do not
   implement until that approval names this document.
+
+### 2026-12-07, Desktop theme switch
+
+- **Status:** complete. Pull request opened. Not merged.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `fix/unify-desktop-theme`,
+  [PR #696](https://github.com/vitala89/Intentloom/pull/696).
+- **Objective:** use one `data-theme` switch for the Desktop shell and the
+  design system.
+- **Completed:** `document.documentElement` is the only theme switch.
+  `useShellTheme` sets it in an effect and writes storage there. `main.tsx`
+  applies `readShellTheme()` before the first render. Shell color names
+  follow existing tokens. No shell variable lacked a light token.
+  `.theme-light` is gone. The window theme-color matches the dark token
+  canvas. Tests cover storage, the three controls, the dark default, and
+  the source ban. P1K.13 was not changed. The oldest Duty Watch entry
+  rotated unchanged. `PROJECT_STATE.md` was not changed.
+- **Validation:** `pnpm verify` passed: 419 files, 3505 passed, 3 skipped.
+  Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
+  `git diff --check` succeeded. Staged checks run on commit.
+- **Not completed / risks:** no browser check of the shell, buttons, inputs,
+  the command palette, or a modal in either theme. jsdom does not measure
+  contrast. Dark shell surfaces now use the design-token colors. A missing
+  storage value is written back as dark on load.
+- **Next first action:** Project Owner confirms both themes by eye with
+  `pnpm --filter @intentloom/desktop dev`.
 
 ### 2026-12-07, Project Weft merge conflict reconciliation
 
@@ -249,59 +296,3 @@ month, newest first. They are history, not current authority.
   baseline measurement allows 60s because coverage instrumentation
   exceeds the 15s default on Ubuntu.
 - **Next first action:** review the open pull request.
-
-### 2026-12-06, package dependency and cycle enforcement
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Google Antigravity (Gemini 4 Carbon).
-- **Branch / PR:** `chore/enforce-dependency-cycles-and-layers`.
-- **Objective:** enforce import and re-export cycles across `packages/` and
-  `apps/desktop/src` and workspace layer rules via `pnpm deps:check` in
-  `verify` and CI without adding `dependency-cruiser` or upgrading TypeScript.
-- **Completed:** generalized `tests/application-source-cycles.ts` into
-  `scripts/check-dependencies.mjs` using the TypeScript 7 scanner (including
-  regex rescanning and cross-package cycle checks). Recorded all 16 existing
-  cycle components as shrink-only named exceptions in
-  `docs/governance/dependency-exceptions.json` (`application` 3 -> P1/R4A;
-  `protocol` 5, `validator` 2, `cli` 4, `desktop` 1, `evidence-provider` 1 ->
-  `audit-follow-up-slices.md`). Replaced the hand-maintained manifest list in
-  `ARCHITECTURE.md` with the layer rules, added the `evidence-provider` and
-  `validator` barrel cycles plus the TS 7.1 `dependency-cruiser` backlog note
-  to `audit-follow-up-slices.md`, and wired `pnpm deps:check` into `verify`,
-  Governance CI, and Compatibility CI. P1K.13 was not changed. PR #688 is
-  merged at `ddb7d25`. The oldest Duty Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed on `e671c2d`: 410 test files, 3483
-  passed, 3 skipped. Typecheck, oxlint, `pnpm deps:check`,
-  `node scripts/check-dependencies.mjs --base main`, Prettier, build, and
-  `git diff --check` succeeded. Staged checks and commit/diff range checks
-  passed. Duplicating `*topology*` and `*structure*` tests are listed in the PR.
-- **Not completed / risks:** duplicating `*topology*` and `*structure*`
-  tests stay in place per task scope. `dependency-cruiser` remains deferred
-  until a stable `typescript >= 7.1` release.
-- **Next first action:** review the pull request for
-  `chore/enforce-dependency-cycles-and-layers`.
-
-### 2026-12-06, structure tests and quality exceptions
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `test/structure-quality-exception-ownership`,
-  [PR #688](https://github.com/vitala89/Intentloom/pull/688).
-- **Objective:** stop structure tests from pinning the quality-exceptions
-  file.
-- **Completed:** Twelve structure tests no longer hash
-  `docs/governance/quality-exceptions.json` or require its 629 / 659
-  baseline text. Each asserts that the files it owns are absent from
-  `exceptions` and `grandfatheredBaselines`. Other assertions stay. A
-  scratch commit lowered the application index baseline from 629 to 628.
-  All 19 structure files passed, 27 tests, and that commit was dropped.
-  P1K.13 was not changed. The oldest Duty Watch entry rotated unchanged.
-  PR #687 is merged at `6cecb4f`.
-- **Validation:** `pnpm verify` passed on `2bb931c`: 409 files, 3469
-  passed, 3 skipped. Typecheck, lint, format check, build, and
-  `git diff --check` succeeded. Staged checks passed. The scratch run is
-  in the pull request.
-- **Not completed / risks:** Slice-name text checks stay. Tests outside
-  the structure files were not changed.
-- **Next first action:** review
-  [PR #688](https://github.com/vitala89/Intentloom/pull/688).
