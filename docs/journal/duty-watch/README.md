@@ -6,7 +6,7 @@ current authority. The rotation rule is in
 [`DOCUMENTATION_BOUNDARIES.md`](../../governance/DOCUMENTATION_BOUNDARIES.md).
 
 - [Status history until 2026-12-04](status-history-2026-12-04.md)
-- [2026-12](2026-12.md): 38 entries
+- [2026-12](2026-12.md): 39 entries
 - [2026-11](2026-11.md): 66 entries
 - [2026-10](2026-10.md): 43 entries
 - [2026-09](2026-09.md): 39 entries

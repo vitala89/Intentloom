@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-08, Desktop source layout directory name
+
+- **Status:** complete for the design. Pull request updated. Not merged.
+  Implementation is not started.
+- **Agent/tool:** Cursor Grok 4.7.
+- **Branch / PR:** `docs/desktop-source-layout`,
+  [PR #697](https://github.com/vitala89/Intentloom/pull/697).
+- **Objective:** rename `app/providers` to `app/workspace` in the design.
+- **Completed:** every directory reference in
+  `docs/designs/desktop-source-layout/SYSTEM_DESIGN.md` now says
+  `app/workspace`. The move table, diagrams, and migration wording use
+  that name. No other design text changed. P1K.13 was not changed. The
+  oldest Duty Watch entry rotated unchanged.
+- **Validation:** `pnpm verify` passed on this docs-only change. Counts
+  are in the pull request.
+- **Not completed / risks:** Project Owner approval is still required.
+  The baseline remains `bbe1110`.
+- **Next first action:** Project Owner approves
+  `docs/designs/desktop-source-layout/SYSTEM_DESIGN.md` by name. Do not
+  implement until that approval.
+
 ### 2026-12-08, Desktop source layout merge
 
 - **Status:** partial. Simple handoff conflicts are resolved. The design
@@ -268,31 +289,3 @@ month, newest first. They are history, not current authority.
   in `tests/`.
 - **Next first action:** review
   [PR #691](https://github.com/vitala89/Intentloom/pull/691).
-
-### 2026-12-06, Vitest projects and coverage
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `perf/vitest-projects-coverage`,
-  [PR #690](https://github.com/vitala89/Intentloom/pull/690).
-- **Objective:** speed up the suite without changing test behavior, and
-  record v8 coverage.
-- **Completed:** Unit files run in parallel. Integration is the two files
-  that spawn git or a repository script. Process is the six files that
-  spawn the packed CLI or daemon, still serial, after unit. Vitest uses
-  the full export alias map. Desktop Vite uses only the
-  `@intentloom/protocol` entries. Composite tsconfig paths stay the entry
-  subset of that map. Per-package thresholds sit two
-  points under the measured floors. Ubuntu Node 22 runs
-  `pnpm test:coverage` and uploads the report. `isolate: false` failed
-  `project-lifecycle` and `project-adoption` mocks, so unit stays isolated.
-  P1K.13 was not changed. The oldest Duty Watch entry rotated unchanged.
-- **Validation:** Before: 409 files, 3469 passed, 3 skipped, 199.47s.
-  `pnpm verify` passed: 412 files, 3476 passed, 3 skipped, test 95.04s.
-  Coverage passed in 133.44s with those counts. Same machine. Per-package
-  numbers are in the pull request.
-- **Not completed / risks:** Thresholds can fail if coverage drops more
-  than two points. Process files still run `pnpm build` and pack. The
-  baseline measurement allows 60s because coverage instrumentation
-  exceeds the 15s default on Ubuntu.
-- **Next first action:** review the open pull request.

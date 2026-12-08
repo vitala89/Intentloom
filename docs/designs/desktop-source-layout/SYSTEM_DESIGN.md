@@ -178,7 +178,7 @@ apps/desktop/src/
   vite-env.d.ts
   app/
     shell/
-    providers/
+    workspace/
     view-registry/
     contributions/
   features/
@@ -205,7 +205,7 @@ Vite ambient types. The root has no `index.ts`.
 command palette, the root-change confirmation, the error boundary, the
 theme store, and the command-option list.
 
-`app/providers` builds the workspace composition model and the hooks
+`app/workspace` builds the workspace composition model and the hooks
 that own connection, doctor, project selection, operation cancellation,
 and root-bound reads. The directory is the home of those modules.
 `workspace-composition.ts` remains a typed prop model. This design does
@@ -254,7 +254,7 @@ flowchart TD
   entry["src/main.tsx and vite-env.d.ts"] --> appShell
   subgraph appBox [app]
     appShell["shell"]
-    appProviders["providers"]
+    appWorkspace["workspace"]
     appRegistry["view registry"]
     appContributions["contributions"]
   end
@@ -292,7 +292,7 @@ Basenames stay. The target path is under `apps/desktop/src/`.
 | `WorkspaceContent.tsx`                         | `app/shell/WorkspaceContent.tsx`                             |
 | `WorkspaceSidebar.tsx`                         | `app/shell/WorkspaceSidebar.tsx`                             |
 | `WorkspaceTopbar.tsx`                          | `app/shell/WorkspaceTopbar.tsx`                              |
-| `desktop-bridge-status.ts`                     | `app/providers/desktop-bridge-status.ts`                     |
+| `desktop-bridge-status.ts`                     | `app/workspace/desktop-bridge-status.ts`                     |
 | `desktop-client-adoption-apply.ts`             | `shared/ipc/desktop-client-adoption-apply.ts`                |
 | `desktop-client-adoption-decisions.ts`         | `shared/ipc/desktop-client-adoption-decisions.ts`            |
 | `desktop-client-adoption-plan.ts`              | `shared/ipc/desktop-client-adoption-plan.ts`                 |
@@ -309,29 +309,29 @@ Basenames stay. The target path is under `apps/desktop/src/`.
 | `desktop-client-neutron.ts`                    | `shared/ipc/desktop-client-neutron.ts`                       |
 | `desktop-client-specialized-pack-external.ts`  | `shared/ipc/desktop-client-specialized-pack-external.ts`     |
 | `desktop-client.ts`                            | `shared/ipc/desktop-client.ts`                               |
-| `desktop-daemon-ready.ts`                      | `app/providers/desktop-daemon-ready.ts`                      |
-| `desktop-operation-lifecycle.ts`               | `app/providers/desktop-operation-lifecycle.ts`               |
-| `desktop-workspace-loaders.ts`                 | `app/providers/desktop-workspace-loaders.ts`                 |
+| `desktop-daemon-ready.ts`                      | `app/workspace/desktop-daemon-ready.ts`                      |
+| `desktop-operation-lifecycle.ts`               | `app/workspace/desktop-operation-lifecycle.ts`               |
+| `desktop-workspace-loaders.ts`                 | `app/workspace/desktop-workspace-loaders.ts`                 |
 | `desktop-workspace-view-actions.ts`            | `app/view-registry/desktop-workspace-view-actions.ts`        |
 | `main.tsx`                                     | `main.tsx`                                                   |
 | `styles.css`                                   | removed at the end of the second pull request; see section 6 |
-| `use-desktop-connect.ts`                       | `app/providers/use-desktop-connect.ts`                       |
-| `use-desktop-doctor.ts`                        | `app/providers/use-desktop-doctor.ts`                        |
-| `use-project-selection.ts`                     | `app/providers/use-project-selection.ts`                     |
-| `use-workspace-daemon-session.ts`              | `app/providers/use-workspace-daemon-session.ts`              |
-| `use-workspace-operation.ts`                   | `app/providers/use-workspace-operation.ts`                   |
-| `use-workspace-project-reads.ts`               | `app/providers/use-workspace-project-reads.ts`               |
-| `use-workspace-status.ts`                      | `app/providers/use-workspace-status.ts`                      |
+| `use-desktop-connect.ts`                       | `app/workspace/use-desktop-connect.ts`                       |
+| `use-desktop-doctor.ts`                        | `app/workspace/use-desktop-doctor.ts`                        |
+| `use-project-selection.ts`                     | `app/workspace/use-project-selection.ts`                     |
+| `use-workspace-daemon-session.ts`              | `app/workspace/use-workspace-daemon-session.ts`              |
+| `use-workspace-operation.ts`                   | `app/workspace/use-workspace-operation.ts`                   |
+| `use-workspace-project-reads.ts`               | `app/workspace/use-workspace-project-reads.ts`               |
+| `use-workspace-status.ts`                      | `app/workspace/use-workspace-status.ts`                      |
 | `vite-env.d.ts`                                | `vite-env.d.ts`                                              |
 | `workspace-command-options.ts`                 | `app/shell/workspace-command-options.ts`                     |
-| `workspace-composition.ts`                     | `app/providers/workspace-composition.ts`                     |
+| `workspace-composition.ts`                     | `app/workspace/workspace-composition.ts`                     |
 | `workspace-navigation.ts`                      | `app/view-registry/workspace-navigation.ts`                  |
 | `workspace-view-registry.tsx`                  | `app/view-registry/workspace-view-registry.tsx`              |
 
 `desktop-bridge-status.ts`, `desktop-daemon-ready.ts`,
 `desktop-operation-lifecycle.ts`, and `desktop-workspace-loaders.ts`
 import `WorkspaceInspectStatus` or call the client and then write shell
-state. They stay in `app/providers`. Putting them in `shared/ipc` would
+state. They stay in `app/workspace`. Putting them in `shared/ipc` would
 make `shared` import the navigation vocabulary, which is above it.
 
 ### Directories that are not root files
@@ -545,7 +545,7 @@ Sections 5 and 6 are the current boundary. This design keeps them and
 asks the implementation pull requests to edit the paths:
 
 - The shell files named in section 6 move under `app/shell`,
-  `app/providers`, and `app/view-registry`. The section's rule stands:
+  `app/workspace`, and `app/view-registry`. The section's rule stands:
   `App` wires controllers and renders the shell, the registry is a
   static typed map, and a missing view fails compilation.
 - Feature folders stay product capabilities. `ui/`, `model/`, and `api/`
@@ -582,7 +582,7 @@ says the layout does not define the directory today.
 
 `lib` is a forbidden directory name with no exception. No verified
 module is a cross-feature utility waiting for a bucket. The shell hooks
-belong to `app/providers`. The client belongs to `shared/ipc`. The
+belong to `app/workspace`. The client belongs to `shared/ipc`. The
 design system belongs to `shared/ui`. Creating `shared/lib` would fail
 `scripts/check-file-names.mjs`. The implementation does not add an
 exception.
@@ -703,7 +703,7 @@ daemon stay behind the existing test doubles. The gate is `pnpm verify`.
 
 ### Alternatives
 
-1. **This layout.** Shell, providers, registry, and contributions under
+1. **This layout.** Shell, workspace, registry, and contributions under
    `app/`. Client under `shared/ipc`. Design system under `shared/ui`
    with the component groups flattened. Features gain `ui/` and `model/`
    where depth allows. Neutron and Foundation subfeatures stay.
