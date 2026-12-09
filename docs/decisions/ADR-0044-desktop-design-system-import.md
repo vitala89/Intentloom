@@ -41,9 +41,11 @@ adapted so that the application still makes no external network calls.
 
 ### Scope
 
-The initial import covered six component groups: `brand`, `code`, `core`,
-`data`, `evidence`, and `forms`. The current library also contains `layout`,
-`navigation`, `overlays`, `states`, and `status`.
+Six component groups are imported: `brand`, `code`, `core`, `data`, `evidence`,
+and `forms` (26 components). Dependency analysis confirmed this subset is
+self-contained: its only external module is `react`. The `layout`, `navigation`,
+`overlays`, `states`, and `status` groups are deliberately **not** imported;
+they will follow when a Desktop surface consumes them.
 
 The full token layer is imported, because the components reference 79 custom
 properties and render unstyled without it. The vector logo masters are imported
@@ -90,9 +92,10 @@ authored behaviour would misreport state to the user or leak:
 
 ### Boundaries
 
-The library supplies shared tokens and components. The Desktop entry loads
-`src/shared/ui/styles.css` before the shell and feature stylesheets so
-application styles win.
+The imported system is a library, not a migration. `App.tsx` is unchanged and
+still renders its existing markup; `src/shared/ui/styles.css` is loaded before
+the colocated stylesheets so application styles win. Adopting the components
+into the Desktop surfaces is separate work, done surface by surface.
 
 ## Consequences
 
@@ -171,3 +174,7 @@ though it were the running one displays a value that is not true, which is the
 same defect corrected in `CopyButton`. The default is removed: the version
 renders only when the caller supplies it, and `showVersion` alone renders
 nothing.
+
+## Update 2026-12-09
+
+Paths moved by the Desktop source layout ([PR #698](https://github.com/vitala89/Intentloom/pull/698)).
