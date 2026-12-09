@@ -3,7 +3,7 @@ import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const roots = ["apps", "packages"];
-const themeModule = "apps/desktop/src/shell/use-shell-theme.ts";
+const themeModule = "apps/desktop/src/app/shell/use-shell-theme.ts";
 const skip = new Set(["node_modules", "dist", "target", "coverage"]);
 const setsTheme =
   /dataset\.theme\b|dataset\[\s*["']theme["']\s*\]|setAttribute\(\s*["']data-theme["']/u;

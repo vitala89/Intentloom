@@ -1,4 +1,4 @@
-import { Card } from "../../design/components/layout/Card.js";
+import { Card } from "../../shared/ui/layout/Card.js";
 import type { NeutronSessionViewmodel } from "@intentloom/protocol";
 import { NeutronEvidencePanel } from "./NeutronEvidencePanel.js";
 import type { NeutronSurfaceKind } from "../session/neutron-session-viewmodel.js";

@@ -1,0 +1,132 @@
+.privacy-dot,
+.footer-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #77839b;
+}
+
+.eyebrow {
+  color: var(--tertiary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.status-chip::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #77839b;
+  content: "";
+}
+
+.notice {
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border: 1px solid #7f3d4a;
+  border-radius: 8px;
+  background: #3a1d2a;
+  color: #f0b9c4;
+  font-size: 12px;
+}
+
+.hero-panel {
+  display: flex;
+  min-height: 264px;
+  margin-top: 23px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(
+    110deg,
+    var(--surface-raised),
+    var(--surface-subtle)
+  );
+}
+.hero-copy {
+  max-width: 600px;
+  padding: 36px 40px;
+}
+.hero-kicker {
+  color: var(--primary-hover);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero-copy p {
+  max-width: 570px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 23px;
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary-button:hover {
+  background: var(--primary-hover);
+}
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 23px;
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.secondary-button:hover {
+  background: var(--surface-subtle);
+}
+/* ── Cancel operation button (topbar, loading state only) ───────── */
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 34px 0 13px;
+}
+
+@media (max-width: 1100px) {
+  .hero-copy {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .loop-illustration {
+    min-width: 190px;
+  }
+}

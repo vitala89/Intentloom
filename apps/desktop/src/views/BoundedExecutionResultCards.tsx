@@ -1,4 +1,4 @@
-import { Card } from "../design/components/layout/Card.js";
+import { Card } from "../shared/ui/layout/Card.js";
 import {
   formatList,
   formatYesNo,

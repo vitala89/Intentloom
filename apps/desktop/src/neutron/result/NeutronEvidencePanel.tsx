@@ -1,5 +1,5 @@
 import type { NeutronSessionViewmodel } from "@intentloom/protocol";
-import { Card } from "../../design/components/layout/Card.js";
+import { Card } from "../../shared/ui/layout/Card.js";
 import { NeutronFingerprintSummary } from "./NeutronFingerprintSummary.js";
 import { NeutronProvenanceSummary } from "./NeutronProvenanceSummary.js";
 import { NeutronResultSummary } from "./NeutronResultSummary.js";

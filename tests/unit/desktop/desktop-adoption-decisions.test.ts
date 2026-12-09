@@ -11,7 +11,7 @@ import {
   type ExistingProjectAdoptionDecisionViewModel,
   type ExistingProjectAdoptionPlanViewModel,
 } from "@intentloom/protocol";
-import { existingProjectAdoptionDecisionsDesktopMethods } from "../../../apps/desktop/src/desktop-client-adoption-decisions.js";
+import { existingProjectAdoptionDecisionsDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-adoption-decisions.js";
 import {
   clearStaleAdoptionDecisions,
   selectedDecisionsFromMap,

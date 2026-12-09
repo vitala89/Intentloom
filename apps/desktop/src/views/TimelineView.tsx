@@ -3,9 +3,9 @@ import type {
   ProjectTimelineEvent,
   ProjectTimelineResult,
 } from "@intentloom/protocol";
-import { StatusChip } from "../design/components/status/StatusChip.js";
-import { EmptyState } from "../design/components/states/EmptyState.js";
-import { Button } from "../design/components/core/Button.js";
+import { StatusChip } from "../shared/ui/status/StatusChip.js";
+import { EmptyState } from "../shared/ui/states/EmptyState.js";
+import { Button } from "../shared/ui/core/Button.js";
 
 export type TimelineStatus =
   | "idle"

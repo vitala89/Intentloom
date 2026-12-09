@@ -1,6 +1,6 @@
-import { Card } from "../../../design/components/layout/Card.js";
-import { Button } from "../../../design/components/core/Button.js";
-import { StatusChip } from "../../../design/components/status/StatusChip.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { Button } from "../../../shared/ui/core/Button.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
 import type {
   FoundationBlueprintApprovalViewModel,
   FoundationBlueprintCompareViewModel,

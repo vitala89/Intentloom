@@ -97,11 +97,9 @@ Directory names are kebab-case domain nouns from
 These directory names are forbidden: `utils`, `util`, `helpers`, `helper`,
 `common`, `misc`, `lib`, `managers`, `services`, `types`, `components`, and
 `views`. `shared` is forbidden as well, except `apps/desktop/src/shared`.
-That path is the Desktop top-level shared layer, and only when the
-[Desktop layout](REACT_BEST_PRACTICES.md) defines it. The layout does not
-define that directory today. The checker allows the path so the design can
-add the layer without a new exception category. It is not a context barrel
-and not a dumping ground.
+The [Desktop layout](REACT_BEST_PRACTICES.md) defines this layer for
+the Tauri client (`shared/ipc/`) and design system (`shared/ui/`). Each
+consumer imports the owning module directly.
 
 ### Context prefixes
 

@@ -2,19 +2,19 @@ import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
-import { DesktopShell } from "../../../apps/desktop/src/DesktopShell.js";
+import { DesktopShell } from "../../../apps/desktop/src/app/shell/DesktopShell.js";
 import {
   readShellTheme,
   shellThemeStorageKey,
   type ShellThemeStorage,
-} from "../../../apps/desktop/src/shell/shell-theme-store.js";
+} from "../../../apps/desktop/src/app/shell/shell-theme-store.js";
 import {
   applyShellTheme,
   useShellTheme,
-} from "../../../apps/desktop/src/shell/use-shell-theme.js";
+} from "../../../apps/desktop/src/app/shell/use-shell-theme.js";
 import { SettingsView } from "../../../apps/desktop/src/views/SettingsView.js";
-import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/workspace-command-options.js";
-import type { WorkspaceView } from "../../../apps/desktop/src/workspace-navigation.js";
+import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/app/shell/workspace-command-options.js";
+import type { WorkspaceView } from "../../../apps/desktop/src/app/view-registry/workspace-navigation.js";
 
 afterEach(() => {
   delete document.documentElement.dataset.theme;

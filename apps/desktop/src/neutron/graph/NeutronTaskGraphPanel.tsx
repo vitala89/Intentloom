@@ -1,4 +1,4 @@
-import { Card } from "../../design/components/layout/Card.js";
+import { Card } from "../../shared/ui/layout/Card.js";
 import type { NeutronGraphSnapshot } from "@intentloom/protocol";
 import { NeutronGraphSummary } from "./NeutronGraphSummary.js";
 import { NeutronStaleState } from "./NeutronStaleState.js";

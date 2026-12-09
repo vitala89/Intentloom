@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import type { KeyboardEvent } from "react";
 import type { NeutronMutationReviewSummary } from "@intentloom/protocol";
-import { StatusChip } from "../../../design/components/status/StatusChip.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
 import {
   formatReviewExpiry,
   mutationReviewCurrentnessLabel,

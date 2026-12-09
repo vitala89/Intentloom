@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { neutronMutationRecoveryDesktopPorts } from "../../../desktop-client-neutron-approve-apply.js";
+import { neutronMutationRecoveryDesktopPorts } from "../../../shared/ipc/desktop-client-neutron-approve-apply.js";
 import { mutationReviewScopeKey } from "../neutron-mutation-review-state.js";
 import type { NeutronMutationReviewScope } from "../neutron-mutation-review-state.js";
 import {

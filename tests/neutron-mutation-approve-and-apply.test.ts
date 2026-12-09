@@ -409,7 +409,10 @@ describe("Neutron Desktop D4 approve and apply", () => {
       "utf8",
     );
     const client = readFileSync(
-      join(root, "apps/desktop/src/desktop-client-neutron-approve-apply.ts"),
+      join(
+        root,
+        "apps/desktop/src/shared/ipc/desktop-client-neutron-approve-apply.ts",
+      ),
       "utf8",
     );
     const neutronMethods = allowlist.slice(

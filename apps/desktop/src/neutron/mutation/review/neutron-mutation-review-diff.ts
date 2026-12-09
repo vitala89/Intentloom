@@ -1,6 +1,6 @@
 import type { NeutronMutationReviewFileView } from "@intentloom/protocol";
-import type { DiffHunk } from "../../../design/components/code/DiffViewer.js";
-import type { DiffLineProps } from "../../../design/components/code/DiffLine.js";
+import type { DiffHunk } from "../../../shared/ui/code/DiffViewer.js";
+import type { DiffLineProps } from "../../../shared/ui/code/DiffLine.js";
 
 /** Presentation cap. Larger host payloads stay unrendered and are labeled truncated. */
 export const MUTATION_REVIEW_PRESENTATION_LINE_CAP = 2000;

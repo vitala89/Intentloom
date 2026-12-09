@@ -7,7 +7,7 @@ import {
   parseExistingProjectAdoptionApproval,
   parseExistingProjectAdoptionPreparedPlan,
 } from "@intentloom/protocol";
-import { existingProjectAdoptionApplyDesktopMethods } from "../../../apps/desktop/src/desktop-client-adoption-apply.js";
+import { existingProjectAdoptionApplyDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-adoption-apply.js";
 import {
   applyApprovedAdoptionPlan,
   applyOutcomeLabel,

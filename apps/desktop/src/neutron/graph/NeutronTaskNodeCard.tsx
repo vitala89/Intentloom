@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { StatusChip } from "../../design/components/status/StatusChip.js";
+import { StatusChip } from "../../shared/ui/status/StatusChip.js";
 import type { NeutronGraphNodeSnapshot } from "@intentloom/protocol";
 import { NeutronAttemptHistory } from "./NeutronAttemptHistory.js";
 import {

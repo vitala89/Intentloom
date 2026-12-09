@@ -1,4 +1,4 @@
-import { DiffViewer } from "../../../design/components/code/DiffViewer.js";
+import { DiffViewer } from "../../../shared/ui/code/DiffViewer.js";
 import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-session";
 
 export interface NeutronMutationProposalPathsProps {

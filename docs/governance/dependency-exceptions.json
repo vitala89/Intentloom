@@ -1,20 +1,6 @@
 {
   "cycles": [
     {
-      "name": "desktop-client-facade",
-      "root": "apps/desktop/src",
-      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
-      "files": [
-        "desktop-client-facade.ts",
-        "desktop-client-neutron-approve-apply.ts",
-        "desktop-client-neutron-review.ts",
-        "desktop-client-neutron-status.ts",
-        "desktop-client-neutron-verification-retry.ts",
-        "desktop-client-specialized-pack-external.ts",
-        "desktop-client.ts"
-      ]
-    },
-    {
       "name": "application-extension-update",
       "root": "packages/application/src",
       "followUp": "docs/architecture/packages-stabilization/README.md",

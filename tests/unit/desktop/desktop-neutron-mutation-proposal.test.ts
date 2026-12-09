@@ -235,7 +235,7 @@ describe("Neutron N6 Slice 5 mutation proposal review UI", () => {
       "src/neutron/NeutronWorkspace.tsx",
       "src/neutron/mutation/proposal/NeutronMutationProposalPanel.tsx",
       "src/neutron/session/use-neutron-session.ts",
-      "src/desktop-client-neutron.ts",
+      "src/shared/ipc/desktop-client-neutron.ts",
     ];
     for (const relative of files) {
       const source = readFileSync(join(desktopRoot, relative), "utf8");

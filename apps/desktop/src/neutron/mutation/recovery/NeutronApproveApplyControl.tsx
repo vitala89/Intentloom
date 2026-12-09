@@ -1,5 +1,5 @@
 import type { NeutronMutationReviewView } from "@intentloom/protocol";
-import { Button } from "../../../design/components/core/Button.js";
+import { Button } from "../../../shared/ui/core/Button.js";
 import { APPROVE_APPLY_LABEL } from "./neutron-approve-apply-copy.js";
 import {
   MUTATION_STATUS_REFRESH_LABEL,

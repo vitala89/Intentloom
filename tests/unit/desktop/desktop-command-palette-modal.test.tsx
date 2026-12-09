@@ -3,11 +3,11 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { axe } from "./desktop-test-setup.js";
-import { Modal } from "../../../apps/desktop/src/design/components/overlays/Modal.js";
+import { Modal } from "../../../apps/desktop/src/shared/ui/overlays/Modal.js";
 import {
   CommandPaletteModal,
   type CommandOption,
-} from "../../../apps/desktop/src/views/CommandPaletteModal.js";
+} from "../../../apps/desktop/src/app/shell/CommandPaletteModal.js";
 
 function PaletteHarness({
   onActivate,

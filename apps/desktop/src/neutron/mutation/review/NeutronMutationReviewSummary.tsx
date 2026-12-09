@@ -1,5 +1,5 @@
 import type { NeutronMutationReviewView } from "@intentloom/protocol";
-import { StatusChip } from "../../../design/components/status/StatusChip.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
 import { shortenDigest } from "../../neutron-digest-display.js";
 import {
   MUTATION_REVIEW_INSPECTION_COPY,

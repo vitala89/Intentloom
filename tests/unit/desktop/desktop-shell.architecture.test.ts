@@ -1,32 +1,32 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { DesktopBridgeError } from "../../../apps/desktop/src/desktop-client.js";
+import { DesktopBridgeError } from "../../../apps/desktop/src/shared/ipc/desktop-client.js";
 import { measureProductionSource } from "../../../scripts/production-file-metrics.mjs";
-import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/workspace-command-options.js";
-import { workspaceViewRenderers } from "../../../apps/desktop/src/workspace-view-registry.js";
+import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/app/shell/workspace-command-options.js";
+import { workspaceViewRenderers } from "../../../apps/desktop/src/app/view-registry/workspace-view-registry.js";
 import {
   deriveLoadedWorkspaceViews,
   resetWorkspaceForNewRoot,
   selectDesktopProjectRoot,
-} from "../../../apps/desktop/src/use-project-selection.js";
-import { cancelWorkspaceOperation } from "../../../apps/desktop/src/use-workspace-operation.js";
-import { resetRootBoundReads } from "../../../apps/desktop/src/use-workspace-project-reads.js";
+} from "../../../apps/desktop/src/app/workspace/use-project-selection.js";
+import { cancelWorkspaceOperation } from "../../../apps/desktop/src/app/workspace/use-workspace-operation.js";
+import { resetRootBoundReads } from "../../../apps/desktop/src/app/workspace/use-workspace-project-reads.js";
 import {
   workspaceCommandEntries,
   workspaceFooterViews,
   workspaceNavigation,
   workspaceViews,
-} from "../../../apps/desktop/src/workspace-navigation.js";
+} from "../../../apps/desktop/src/app/view-registry/workspace-navigation.js";
 
 const desktopSrc = join("apps", "desktop", "src");
 
 const SHELL_UI = [
-  "App.tsx",
-  "DesktopShell.tsx",
-  "WorkspaceContent.tsx",
-  "WorkspaceSidebar.tsx",
-  "WorkspaceTopbar.tsx",
+  "app/shell/App.tsx",
+  "app/shell/DesktopShell.tsx",
+  "app/shell/WorkspaceContent.tsx",
+  "app/shell/WorkspaceSidebar.tsx",
+  "app/shell/WorkspaceTopbar.tsx",
 ] as const;
 
 const PUBLIC_FEATURE_ENTRYPOINTS = new Set([
@@ -37,8 +37,8 @@ const PUBLIC_FEATURE_ENTRYPOINTS = new Set([
 
 describe("desktop shell architecture", () => {
   it("keeps App and WorkspaceContent inside the post-R3 budgets", () => {
-    const app = metrics("App.tsx");
-    const content = metrics("WorkspaceContent.tsx");
+    const app = metrics("app/shell/App.tsx");
+    const content = metrics("app/shell/WorkspaceContent.tsx");
     expect(app.effectiveCodeLines).toBeLessThanOrEqual(250);
     expect(content.effectiveCodeLines).toBeLessThanOrEqual(80);
     expect(app.effectiveCodeLines).toBeLessThan(422);
@@ -66,9 +66,11 @@ describe("desktop shell architecture", () => {
   it("lets the view registry import only public feature and Neutron surfaces", () => {
     const violations: string[] = [];
     for (const specifier of importedSpecifiers(
-      read("workspace-view-registry.tsx"),
+      read("app/view-registry/workspace-view-registry.tsx"),
     )) {
-      const normalized = specifier.replace(/^\.\//, "").replace(/\.js$/, "");
+      const normalized = specifier
+        .replace(/^\.\.\/\.\.\//, "")
+        .replace(/\.js$/, "");
       if (
         normalized.startsWith("features/") &&
         !PUBLIC_FEATURE_ENTRYPOINTS.has(normalized)
@@ -91,7 +93,7 @@ describe("desktop shell architecture", () => {
     expect(Object.keys(workspaceViewRenderers).toSorted()).toEqual(
       [...ids].toSorted(),
     );
-    const dispatch = read("workspace-view-registry.tsx");
+    const dispatch = read("app/view-registry/workspace-view-registry.tsx");
     expect(dispatch).toContain("workspaceViewRenderers[view](model, actions)");
     expect(dispatch).toContain('<ShellErrorBoundary key={view} scope="view">');
     expect(dispatch).not.toContain('activeView === "Overview"');
@@ -281,13 +283,10 @@ describe("desktop shell architecture", () => {
     const violations: string[] = [];
     for (const file of walk(desktopSrc)) {
       const relativePath = toPosix(relative(desktopSrc, file));
-      const outside =
-        relativePath.startsWith("design/") ||
-        relativePath.startsWith("desktop-client");
+      const outside = relativePath.startsWith("shared/");
       if (!outside) continue;
       for (const specifier of importedSpecifiers(readFileSync(file, "utf8"))) {
-        const base = specifier.split("/").at(-1)?.replace(/\.js$/, "");
-        if (base && SHELL_UI.includes(base as (typeof SHELL_UI)[number])) {
+        if (specifier.includes("/app/shell/")) {
           violations.push(`${relativePath} imports ${specifier}`);
         }
       }
@@ -352,17 +351,17 @@ function selectionDeps(selectProjectRoot: () => Promise<string | null>) {
 
 function shellCycles(): string[] {
   const names = new Set(
-    readdirSync(desktopSrc).filter((name) =>
-      /^(App|DesktopShell|Workspace|workspace-|use-workspace-|use-project-selection)/.test(
-        name,
-      ),
+    walk(join(desktopSrc, "app")).map((file) =>
+      toPosix(relative(desktopSrc, file)),
     ),
   );
   const graph = new Map<string, string[]>();
   for (const name of names) {
     const next = importedSpecifiers(read(name))
       .filter((specifier) => specifier.startsWith("."))
-      .map((specifier) => specifier.replace(/^\.\//, "").replace(/\.js$/, ""))
+      .map((specifier) =>
+        toPosix(join(dirname(name), specifier)).replace(/\.js$/, ""),
+      )
       .flatMap((stem) => {
         const match = [...names].find(
           (candidate) => candidate.replace(/\.(tsx|ts)$/, "") === stem,

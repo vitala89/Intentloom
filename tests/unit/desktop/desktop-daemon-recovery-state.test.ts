@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { DesktopBridgeError } from "../../../apps/desktop/src/desktop-client.js";
+import { DesktopBridgeError } from "../../../apps/desktop/src/shared/ipc/desktop-client.js";
 import {
   inspectStatusForError,
   isCancelControlVisible,
   statusAfterClientCancel,
-} from "../../../apps/desktop/src/desktop-bridge-status.js";
+} from "../../../apps/desktop/src/app/workspace/desktop-bridge-status.js";
 import {
   createDoctorRequest,
   createProjectDiffRequest,

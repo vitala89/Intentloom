@@ -8,7 +8,6 @@ const desktopSrc = join("apps", "desktop", "src");
 const PERMITTED_VIEW_ROOT_FILES = [
   "BoundedExecutionResultCards.tsx",
   "BoundedExecutionView.tsx",
-  "CommandPaletteModal.tsx",
   "ContinuousLoopResultCards.tsx",
   "ContinuousLoopView.tsx",
   "DiffView.tsx",
@@ -21,11 +20,7 @@ const PERMITTED_VIEW_ROOT_FILES = [
   "SettingsView.tsx",
   "TimelineView.tsx",
   "bounded-execution-view-helpers.ts",
-  "command-registry.ts",
   "continuous-loop-view-helpers.ts",
-  "extension-settings.ts",
-  "panel-registry.ts",
-  "view-sandbox-protocol.ts",
 ];
 
 /** Neutron subfeatures are ratcheted in desktop-neutron-boundaries.test.ts. */
@@ -39,24 +34,9 @@ const FORBIDDEN_FEATURE_PACKAGES = [
   "@intentloom/application",
   "@intentloom/core",
   "@intentloom/daemon",
+  "node:fs",
+  "node:path",
 ];
-
-const SHELL_FILES = new Set([
-  "App.tsx",
-  "DesktopShell.tsx",
-  "WorkspaceContent.tsx",
-  "WorkspaceSidebar.tsx",
-  "WorkspaceTopbar.tsx",
-  "main.tsx",
-  "use-project-selection.ts",
-  "use-workspace-daemon-session.ts",
-  "use-workspace-operation.ts",
-  "use-workspace-project-reads.ts",
-  "use-workspace-status.ts",
-  "workspace-command-options.ts",
-  "workspace-composition.ts",
-  "workspace-view-registry.tsx",
-]);
 
 const SHELL_FEATURE_ENTRYPOINTS = new Set([
   "features/adoption/AdoptionPreviewPage",
@@ -120,6 +100,35 @@ function featureRoot(relativePath: string): string | null {
 }
 
 describe("desktop feature boundaries", () => {
+  it("keeps the source root to entry files and the remaining stylesheet", () => {
+    const files = readdirSync(desktopSrc, { withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => entry.name)
+      .toSorted();
+    expect(files).toEqual(["main.tsx", "styles.css", "vite-env.d.ts"]);
+  });
+
+  it("loads design-system styles before application styles", () => {
+    const imports = importedSpecifiers(
+      readFileSync(join(desktopSrc, "main.tsx"), "utf8"),
+    ).filter((specifier) => specifier.endsWith(".css"));
+    expect(imports[0]).toBe("./shared/ui/styles.css");
+    expect(imports[1]).toBe("./app/shell/app-base.css");
+  });
+
+  it("keeps Desktop away from Node filesystem and package internals", () => {
+    const violations = walkSources(desktopSrc).flatMap((file) =>
+      importedSpecifiers(readFileSync(file, "utf8"))
+        .filter((specifier) =>
+          FORBIDDEN_FEATURE_PACKAGES.some(
+            (pkg) => specifier === pkg || specifier.startsWith(pkg + "/"),
+          ),
+        )
+        .map((specifier) => `${desktopRelative(file)} imports ${specifier}`),
+    );
+    expect(violations).toEqual([]);
+  });
+
   it("keeps new feature files out of the views root", () => {
     const entries = readdirSync(join(desktopSrc, "views"));
     const files = entries.filter((name) =>
@@ -169,7 +178,7 @@ describe("desktop feature boundaries", () => {
         const resolved = resolveRelative(file, specifier, sources);
         if (resolved === null) continue;
         const target = desktopRelative(resolved);
-        if (target.startsWith("shell/")) {
+        if (target.startsWith("app/")) {
           violations.push(`${relativePath} imports ${target}`);
         }
       }
@@ -250,10 +259,7 @@ function recordFeatureImportViolation(
   if (target.startsWith("views/") || target.startsWith("neutron/")) {
     violations.push(`${relativePath} imports ${target}`);
   }
-  if (target.startsWith("shell/")) {
-    violations.push(`${relativePath} imports shell ${target}`);
-  }
-  if (SHELL_FILES.has(target)) {
+  if (target.startsWith("app/")) {
     violations.push(`${relativePath} imports shell ${target}`);
   }
 }
@@ -263,23 +269,17 @@ function recordOutsideImportViolation(
   target: string,
   violations: string[],
 ): void {
-  if (
-    target.startsWith("shell/") &&
-    (relativePath.startsWith("design/") ||
-      relativePath.startsWith("desktop-client"))
-  ) {
-    violations.push(`${relativePath} imports ${target}`);
+  if (relativePath.startsWith("shared/")) {
+    if (
+      target.startsWith("app/") ||
+      target.startsWith("features/") ||
+      target.startsWith("views/")
+    ) {
+      violations.push(`${relativePath} imports ${target}`);
+    }
     return;
   }
   if (!featureRoot(target)) return;
-  if (relativePath.startsWith("design/")) {
-    violations.push(`${relativePath} imports ${target}`);
-    return;
-  }
-  if (relativePath.startsWith("desktop-client")) {
-    violations.push(`${relativePath} imports ${target}`);
-    return;
-  }
   if (PUBLIC_FEATURE_SURFACES.has(stem(target))) return;
   violations.push(`${relativePath} imports ${target}`);
 }

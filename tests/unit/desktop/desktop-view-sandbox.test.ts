@@ -3,7 +3,7 @@ import { validateDesktopViewContribution } from "../../../packages/validator/src
 import {
   createInitMessage,
   isViewSandboxMessage,
-} from "../../../apps/desktop/src/views/view-sandbox-protocol.js";
+} from "../../../apps/desktop/src/app/contributions/view-sandbox-protocol.js";
 
 describe("Desktop View Sandbox & Frame Protocol", () => {
   it("validates a valid desktop view contribution", () => {

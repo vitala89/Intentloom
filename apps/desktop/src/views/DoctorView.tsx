@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { DoctorFinding, DoctorResult } from "@intentloom/protocol";
 import type { InspectStatus } from "./InspectView.js";
-import { StatusChip } from "../design/components/status/StatusChip.js";
-import { EmptyState } from "../design/components/states/EmptyState.js";
-import { Button } from "../design/components/core/Button.js";
+import { StatusChip } from "../shared/ui/status/StatusChip.js";
+import { EmptyState } from "../shared/ui/states/EmptyState.js";
+import { Button } from "../shared/ui/core/Button.js";
 import { hasExternalSpecializedPackDoctorFindings } from "../features/external-specialized-pack/external-specialized-pack-doctor-integration.js";
 
 export interface DoctorViewProps {

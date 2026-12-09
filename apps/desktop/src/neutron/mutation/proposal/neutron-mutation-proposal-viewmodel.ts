@@ -3,7 +3,7 @@ import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-sessi
 const NEUTRON_MUTATION_PROPOSAL_SCHEMA_URN =
   "urn:intentloom:schema:neutron-mutation-proposal:1" as const;
 const NEUTRON_MUTATION_CLASS = "approved-transaction-apply" as const;
-import { DesktopBridgeError } from "../../../desktop-client.js";
+import { DesktopBridgeError } from "../../../shared/ipc/desktop-client.js";
 import { parseNeutronMutationChangedPaths } from "./neutron-mutation-proposal-paths-parse.js";
 
 const FORBIDDEN_PROPOSAL_KEYS = [

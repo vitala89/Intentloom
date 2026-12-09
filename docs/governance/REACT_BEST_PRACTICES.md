@@ -44,7 +44,7 @@ product. It is not a second policy.
   - **Cyan** (`var(--status-info-fg)` / `#4cc9e0`) is strictly reserved for intelligence, model output, and live evidence signals. Indigo never marks model output; Cyan never fills a control that writes.
 - **Zero-Network Invariant**:
   - Desktop applications operate under a strict `default-src 'self'` Content Security Policy.
-  - No remote fonts, CDN icons, or external scripts may be fetched. Icons must be vendored into `apps/desktop/src/design/icons/glyphs.ts` via `scripts/desktop/generate-design-icons.mjs`.
+  - No remote fonts, CDN icons, or external scripts may be fetched. Icons must be vendored into `apps/desktop/src/shared/ui/icons/glyphs.ts` via `scripts/desktop/generate-design-icons.mjs`.
 - **Explicit Empty States**:
   - Unavailable capabilities must render `"Not configured"`, `"Not evaluated"`, `"Unsupported"`, or `"Future"`.
   - Never render `0`, `N/A`, em dashes, or empty blank cards. Use `EmptyState` component for empty views.
@@ -106,9 +106,9 @@ Current boundaries:
 
 - `views/` — temporary home for smaller surfaces (Inspect, Doctor, Diff,
   Timeline, Settings, Overview, New Project, Open Existing Project, Feature
-  Intent, Bounded Execution, Continuous Loop) and the extension contribution
-  registries (`command-registry`, `panel-registry`, `extension-settings`,
-  `view-sandbox-protocol`). It must not become a dumping ground.
+  Intent, Bounded Execution, Continuous Loop). It must not become a dumping ground.
+- `app/contributions/` owns extension commands, panels, settings, and the
+  view sandbox protocol.
 
 When a feature grows beyond a small cohesive set of files, add internal
 sub-feature boundaries by semantics or lifecycle, as Foundation does for
@@ -120,16 +120,14 @@ syntax in two features is not a reason to extract a shared helper.
 
 Dependency direction:
 
-- A feature may import `design/`, `desktop-client*`, and
+- A feature may import `shared/ui/`, `shared/ipc/`, and
   `@intentloom/protocol`.
 - A feature must not import `@intentloom/application`, `@intentloom/core`,
   `@intentloom/daemon`, a provider SDK, or the filesystem.
-- A feature must not import the shell (`App.tsx`, `DesktopShell.tsx`,
-  `WorkspaceSidebar.tsx`, `WorkspaceTopbar.tsx`, `WorkspaceContent.tsx`,
-  `workspace-view-registry.tsx`, the workspace shell hooks, or `main.tsx`),
-  `views/`, `neutron/`, or another feature.
-- `design/` must not import features, views, or Neutron.
-- Desktop client adapters must not import feature UI. The approve/apply
+- A feature must not import `app/`, `main.tsx`, `views/`, `neutron/`,
+  or another feature.
+- `shared/ui/` must not import `app/`, features, views, or Neutron.
+- `shared/ipc/` must not import `app/`, features, or views. The approve/apply
   client may import `NeutronMutationRecoveryPorts` from
   `neutron/mutation/recovery/neutron-mutation-recovery-controller.ts`
   only. That file is the Neutron recovery-port integration surface.
@@ -201,7 +199,7 @@ Before adding Neutron source:
 ## 6. Desktop shell composition
 
 The shell composes workspace views. It does not own feature behavior.
-`App.tsx` is the composition root: it wires focused controllers and renders
+`app/shell/App.tsx` is the composition root: it wires focused controllers and renders
 `DesktopShell`. Do not add product logic, daemon calls, or feature branching
 to `App.tsx`.
 
@@ -224,7 +222,7 @@ public feature entrypoints and the remaining views
   palette trigger, cancel button, and theme toggle. They do not call the
   daemon or decide feature behavior.
 - `WorkspaceContent` renders the active view through
-  `workspace-view-registry.tsx`. That registry is a static, typed map from
+  `app/view-registry/workspace-view-registry.tsx`. That registry is a static, typed map from
   `WorkspaceView` to a render function. It imports only public feature
   entrypoints (`AdoptionPreviewPage`, `FoundationWorkshopView`,
   `ExternalSpecializedPackPreviewPage`), `NeutronWorkspace`, and the views

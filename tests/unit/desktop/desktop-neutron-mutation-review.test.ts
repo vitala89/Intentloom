@@ -10,8 +10,8 @@ import {
   NEUTRON_MUTATION_REVIEW_LIST_SCHEMA_URN,
 } from "@intentloom/protocol";
 import { PROTOCOL_VERSION } from "../../../packages/protocol/src/jsonrpc.js";
-import { neutronMutationReviewDesktopMethods } from "../../../apps/desktop/src/desktop-client-neutron-review.js";
-import { composeDesktopClient } from "../../../apps/desktop/src/desktop-client-facade.js";
+import { neutronMutationReviewDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-neutron-review.js";
+import { composeDesktopClient } from "../../../apps/desktop/src/shared/ipc/desktop-client-facade.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -76,7 +76,7 @@ describe("Neutron mutation review D1 Desktop bridge", () => {
 
   it("does not route Neutron review through legacy Apply", () => {
     const source = readFileSync(
-      join(desktopRoot, "src/desktop-client-neutron-review.ts"),
+      join(desktopRoot, "src/shared/ipc/desktop-client-neutron-review.ts"),
       "utf8",
     );
     expect(source).not.toContain("ApprovedApplyModal");

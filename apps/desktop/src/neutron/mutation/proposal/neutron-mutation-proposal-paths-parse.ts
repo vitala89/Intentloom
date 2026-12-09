@@ -1,4 +1,4 @@
-import { DesktopBridgeError } from "../../../desktop-client.js";
+import { DesktopBridgeError } from "../../../shared/ipc/desktop-client.js";
 
 export function parseNeutronMutationChangedPaths(
   paths: readonly string[],

@@ -1,9 +1,12 @@
 import { useCallback, useState } from "react";
-import { Card } from "../../../design/components/layout/Card.js";
-import { Button } from "../../../design/components/core/Button.js";
-import { EmptyState } from "../../../design/components/states/EmptyState.js";
-import { TextInput } from "../../../design/components/forms/TextInput.js";
-import { desktopClient, DesktopBridgeError } from "../../../desktop-client.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { Button } from "../../../shared/ui/core/Button.js";
+import { EmptyState } from "../../../shared/ui/states/EmptyState.js";
+import { TextInput } from "../../../shared/ui/forms/TextInput.js";
+import {
+  desktopClient,
+  DesktopBridgeError,
+} from "../../../shared/ipc/desktop-client.js";
 import { FoundationWorkshopProgressPanel } from "./FoundationWorkshopProgressPanel.js";
 import {
   buildFoundationWorkshopProgress,

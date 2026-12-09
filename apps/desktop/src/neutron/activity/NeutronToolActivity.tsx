@@ -1,7 +1,7 @@
-import { Card } from "../../design/components/layout/Card.js";
-import { StatusChip } from "../../design/components/status/StatusChip.js";
+import { Card } from "../../shared/ui/layout/Card.js";
+import { StatusChip } from "../../shared/ui/status/StatusChip.js";
 import type { NeutronTurnToolActivity } from "@intentloom/protocol";
-import type { StatusTone } from "../../design/components/status/StatusChip.js";
+import type { StatusTone } from "../../shared/ui/status/StatusChip.js";
 import { toolActivityHeading } from "./neutron-activity-copy.js";
 
 export interface NeutronToolActivityProps {

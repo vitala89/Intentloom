@@ -1,4 +1,4 @@
-import { StatusChip } from "../../design/components/status/StatusChip.js";
+import { StatusChip } from "../../shared/ui/status/StatusChip.js";
 import type { NeutronGraphStaleSnapshot } from "@intentloom/protocol";
 
 export interface NeutronStaleStateProps {
