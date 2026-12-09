@@ -129,7 +129,7 @@ the same rule already flags.
 - `tests/engineering-quality-specialized-pack-s8e-doctor-local.test.ts`
 - `tests/engineering-quality-specialized-pack-s8e-doctor-parity.test.ts`
 - `tests/engineering-quality-specialized-pack-s8e-doctor.test.ts`
-- `tests/fixtures/harness/c4-dogfooding.json`
+- `tests/fixtures/harness/skill-dogfooding-corpus.json`
 - `tests/generated-file-transaction-p1i1-structure.test.ts`
 - `tests/harness-h9-evidence-contract.test.ts`
 - `tests/legacy-subagent-task-record-p1j-characterization.test.ts`

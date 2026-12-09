@@ -72,7 +72,7 @@ export const C4_MINIMAL_PROJECT_CASE: HarnessScenarioCase = {
   category: "positive",
   target: "skill-routing",
   riskLevel: "low",
-  fixtureRef: "fixtures/harness/c4-dogfooding.json#minimal",
+  fixtureRef: "fixtures/harness/skill-dogfooding-corpus.json#minimal",
   expectedStatus: "passed",
   scenario: {
     schemaVersion: 1,
@@ -92,7 +92,7 @@ export const C4_TYPESCRIPT_PROJECT_CASE: HarnessScenarioCase = {
   category: "positive",
   target: "skill-routing",
   riskLevel: "medium",
-  fixtureRef: "fixtures/harness/c4-dogfooding.json#typescript",
+  fixtureRef: "fixtures/harness/skill-dogfooding-corpus.json#typescript",
   expectedStatus: "passed",
   scenario: {
     schemaVersion: 1,
@@ -112,7 +112,7 @@ export const C4_MATURE_PROJECT_CASE: HarnessScenarioCase = {
   category: "positive",
   target: "skill-routing",
   riskLevel: "high",
-  fixtureRef: "fixtures/harness/c4-dogfooding.json#mature",
+  fixtureRef: "fixtures/harness/skill-dogfooding-corpus.json#mature",
   expectedStatus: "passed",
   scenario: {
     schemaVersion: 1,
