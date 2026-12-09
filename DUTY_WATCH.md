@@ -69,11 +69,14 @@ month, newest first. They are history, not current authority.
 - **Completed:** renamed 106 test files and five associated test resources.
   Updated imports, the fixture lookup, the snapshot key, and the four
   expected process test paths. Cleared the corresponding naming exceptions.
-- **Validation:** compare Vitest test discovery before and after the change,
-  and see the pull request for staged and full verification results.
-- **Not completed / risks:** independent review, hosted checks, and merge are pending.
-- **Next first action:** review the rename table and verification results on
-  the AFS-3 pull request.
+  The review follow-up replaced 139 remaining milestone-coded titles and
+  corrected the harness corpus references in separate commits.
+- **Validation:** the title audit found zero remaining milestone-coded
+  literal titles. All 78 focused harness tests passed. See the pull request
+  for staged and full verification results.
+- **Not completed / risks:** review of the follow-up, hosted checks, and merge are pending.
+- **Next first action:** review the title and harness reference commits and
+  the verification results on the AFS-3 pull request.
 
 ### 2026-12-09, AFS-2 production naming
 
