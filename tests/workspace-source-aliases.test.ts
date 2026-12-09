@@ -58,8 +58,10 @@ describe("workspace source aliases", () => {
     expect(aliases["@intentloom/application/neutron-session"]).toBe(
       "packages/application/src/neutron/session/neutron-session-runtime.ts",
     );
-    expect(aliases["@intentloom/validator/neutron-runtime-n2"]).toBe(
-      "packages/validator/src/neutron/runtime/neutron-runtime-n2.ts",
+    expect(
+      aliases["@intentloom/validator/neutron-runtime-ollama-capability"],
+    ).toBe(
+      "packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.ts",
     );
     expect(aliases["@intentloom/daemon"]).toBe("packages/daemon/src/index.ts");
     expect(aliases["@intentloom/cli"]).toBeUndefined();

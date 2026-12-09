@@ -32,7 +32,6 @@ const reexportComponents = [
   [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
-    "bounded-execution-w11.ts",
     "bounded-execution-workspace-cli.ts",
     "bounded-execution-workspace.ts",
     "engineering-quality-entry.ts",
@@ -48,7 +47,6 @@ const reexportComponents = [
     "existing-project-adoption-plan.ts",
     "existing-project-adoption-prepared-plan-revalidate.ts",
     "existing-project-adoption-prepared-plan.ts",
-    "existing-project-w9.ts",
     "existing-project-workspace-cli.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
@@ -66,10 +64,10 @@ const packageExports = {
   "./model-adapter": "./src/model-adapter.ts",
   "./ollama-model-adapter": "./src/ollama-model-adapter.ts",
   "./neutron-runtime": "./src/neutron/neutron-runtime-contracts.ts",
-  "./neutron-n2": "./src/neutron/neutron-n2-loop.ts",
+  "./neutron-read-only-loop": "./src/neutron/neutron-read-only-loop.ts",
   "./neutron-context-assembly":
     "./src/neutron/context/neutron-context-assembly.ts",
-  "./neutron-n4": "./src/neutron/tools/neutron-tool-router.ts",
+  "./neutron-tool-router": "./src/neutron/tools/neutron-tool-router.ts",
   "./neutron-scheduler": "./src/neutron/neutron-scheduler.ts",
   "./neutron-graph-mutation": "./src/neutron/neutron-graph-mutation.ts",
   "./neutron-session": "./src/neutron/session/neutron-session-runtime.ts",
@@ -166,7 +164,7 @@ describe("P1K.12 planPackUpdate structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([4, 27, 3]);
+    ).toEqual([4, 25, 3]);
     const members = [
       ...applicationCycles(false).flat(),
       ...applicationCycles(true).flat(),

@@ -10,7 +10,7 @@ import {
 } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
 import { validateNeutronSubagentResult } from "../../../../../validator/src/neutron/runtime/neutron-runtime.js";
 import { applyNeutronTaskStateTransition } from "../neutron-scheduler-transitions.js";
-import type { NeutronN2LoopResult } from "../../neutron-n2-loop.js";
+import type { NeutronN2LoopResult } from "../../neutron-read-only-loop.js";
 
 export function replaceNeutronTaskNodeState(
   graph: NeutronTaskGraph,

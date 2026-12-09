@@ -32,7 +32,7 @@ import {
   digestNeutronMutationApproval,
   expectedNeutronMutationApprovalToken,
 } from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
-import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-n2.js";
+import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
 import { validateModelAdapterCapabilities } from "../packages/validator/src/model-adapter.js";
 import type {
   ModelTurnRequest,

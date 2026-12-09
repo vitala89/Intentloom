@@ -13,13 +13,13 @@ import {
   NEUTRON_N2_MAX_BODY_BYTES,
   NeutronN2Error,
   validateNeutronN2AdapterCapability,
-} from "../../../validator/src/neutron/runtime/neutron-runtime-n2.js";
+} from "../../../validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
 import type { ModelAdapter } from "../model-adapter.js";
 import type { AssembleNeutronContextResult } from "./context/neutron-context-assembly.js";
 import {
   prepareNeutronN2ModelPrompt,
   type NeutronN2ContextAssemblyOptions,
-} from "./context/neutron-n2-context-hook.js";
+} from "./context/neutron-context-pre-turn.js";
 
 const inFlightSessions = new Set<string>();
 

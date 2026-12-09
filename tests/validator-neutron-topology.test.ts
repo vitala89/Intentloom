@@ -41,7 +41,7 @@ const CROSS_SUBFEATURE_IMPORTS = [
   "session -> graph/neutron-graph.ts",
   "session -> mutation/neutron-mutation.ts",
   "session -> runtime/neutron-runtime-helpers.ts",
-  "session -> runtime/neutron-runtime-n2.ts",
+  "session -> runtime/neutron-runtime-ollama-capability.ts",
   "session -> runtime/neutron-runtime.ts",
 ];
 const MUTATION_STAGE_IMPORTS = [
@@ -70,8 +70,10 @@ const PACKAGE_EXPORTS: Readonly<Record<string, string>> = {
   "./neutron-mutation": "./src/neutron/mutation/neutron-mutation.ts",
   "./neutron-session": "./src/neutron/session/neutron-session-rpc.ts",
   "./neutron-graph": "./src/neutron/graph/neutron-graph.ts",
-  "./neutron-runtime-n2": "./src/neutron/runtime/neutron-runtime-n2.ts",
-  "./neutron-runtime-n3": "./src/neutron/runtime/neutron-runtime-n3.ts",
+  "./neutron-runtime-ollama-capability":
+    "./src/neutron/runtime/neutron-runtime-ollama-capability.ts",
+  "./neutron-runtime-context-request":
+    "./src/neutron/runtime/neutron-runtime-context-request.ts",
   "./engineering-assessment": "./src/engineering-assessment.ts",
   "./engineering-quality": "./src/engineering-quality.ts",
 };
@@ -80,8 +82,8 @@ const EXPORT_SYMBOLS: Readonly<Record<string, string>> = {
   "./neutron-mutation": "validateNeutronMutationProposal",
   "./neutron-session": "validateNeutronSessionViewmodel",
   "./neutron-graph": "validateNeutronGraphSnapshot",
-  "./neutron-runtime-n2": "NeutronN2Error",
-  "./neutron-runtime-n3": "validateAssembleNeutronContextRequest",
+  "./neutron-runtime-ollama-capability": "NeutronN2Error",
+  "./neutron-runtime-context-request": "validateAssembleNeutronContextRequest",
 };
 const ALLOWED_PACKAGE_SPECIFIERS = new Set([
   "@intentloom/core",
@@ -95,9 +97,9 @@ describe("validator Neutron topology", () => {
     expect(entries.files).toEqual([]);
     expect(flatNeutronFiles()).toEqual([]);
     expect(listEntries(join(neutronRoot, "runtime")).files).toEqual([
+      "neutron-runtime-context-request.ts",
       "neutron-runtime-helpers.ts",
-      "neutron-runtime-n2.ts",
-      "neutron-runtime-n3.ts",
+      "neutron-runtime-ollama-capability.ts",
       "neutron-runtime-records.ts",
       "neutron-runtime.ts",
     ]);

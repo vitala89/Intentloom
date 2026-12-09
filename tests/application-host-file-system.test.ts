@@ -386,7 +386,6 @@ describe("application host filesystem extraction", () => {
         "bounded-execution-apply.ts",
         "bounded-execution-capability.ts",
         "bounded-execution-task.ts",
-        "bounded-execution-w11.ts",
         "bounded-execution-workspace-cli.ts",
         "bounded-execution-workspace.ts",
       ]),
@@ -438,13 +437,13 @@ describe("application host filesystem extraction", () => {
     expect(loopNames).toEqual(
       expect.arrayContaining([
         "continuous-loop-compare.ts",
+        "continuous-loop-workflow.ts",
         "continuous-loop-workspace-viewmodel.ts",
       ]),
     );
     expect(flatNames).toEqual(
       expect.arrayContaining([
         "continuous-loop-apply.ts",
-        "continuous-loop-w12.ts",
         "continuous-loop-workspace-cli.ts",
         "continuous-loop-workspace.ts",
       ]),
@@ -493,7 +492,6 @@ describe("application host filesystem extraction", () => {
       "foundation-scaffold-client-viewmodel.ts",
       "foundation-scaffold-workspace-viewmodel.ts",
       "foundation-viewmodel.ts",
-      "foundation-w8.ts",
       "foundation-workshop.ts",
     ];
     const moved = [
@@ -517,11 +515,6 @@ describe("application host filesystem extraction", () => {
       "foundation-scaffold.ts",
       "foundation-understanding-types.ts",
       "foundation-viewmodel-renderers.ts",
-      "foundation-w2.ts",
-      "foundation-w3.ts",
-      "foundation-w4.ts",
-      "foundation-w6.ts",
-      "foundation-w7.ts",
       "foundation-workshop-defaults.ts",
       "foundation-workshop-lookup.ts",
       "foundation-workshop-store.ts",
@@ -585,10 +578,10 @@ describe("application host filesystem extraction", () => {
       "inception-scaffold-apply.ts",
       "inception-scaffold-planner.ts",
       "inception-session-store.ts",
+      "inception-session-workspace.ts",
       "inception-summary-types.ts",
       "inception-templates.ts",
       "inception-viewmodel-renderers.ts",
-      "inception-w1.ts",
       "inception-workspace-scaffold-files.ts",
       "inception-workspace-scaffold-validation.ts",
     ];

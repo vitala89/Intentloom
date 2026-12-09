@@ -9,7 +9,7 @@ import type { ModelAdapter } from "../../../model-adapter.js";
 import {
   runNeutronN2ReadOnlyLoop,
   type NeutronN2LoopResult,
-} from "../../neutron-n2-loop.js";
+} from "../../neutron-read-only-loop.js";
 import type { ResolvedNeutronNodeCapabilities } from "./neutron-node-capabilities.js";
 import { NeutronNodeExecutionError } from "./neutron-node-errors.js";
 import {

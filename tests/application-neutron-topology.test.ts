@@ -23,7 +23,7 @@ const TOP_DIRECTORIES = [
 ];
 const ROOT_FILES = [
   "neutron-graph-mutation.ts",
-  "neutron-n2-loop.ts",
+  "neutron-read-only-loop.ts",
   "neutron-runtime-contracts.ts",
   "neutron-scheduler.ts",
   "neutron-session-fingerprint.ts",
@@ -38,7 +38,7 @@ const MUTATION_DIRECTORIES = [
   "verification",
 ];
 const SHARED_ROOT_MODULES = new Set([
-  "neutron-n2-loop.ts",
+  "neutron-read-only-loop.ts",
   "neutron-session-fingerprint.ts",
 ]);
 const COMPOSITION_BARRELS = new Set([
@@ -108,8 +108,8 @@ const CROSS_SUBFEATURE_IMPORTS = [
 const PACKAGE_EXPORTS: Readonly<Record<string, string>> = {
   "./neutron-context-assembly": "assembleNeutronContext",
   "./neutron-graph-mutation": "applyApprovedNeutronGraphMutation",
-  "./neutron-n2": "runNeutronN2ReadOnlyLoop",
-  "./neutron-n4": "routeNeutronToolInvocation",
+  "./neutron-read-only-loop": "runNeutronN2ReadOnlyLoop",
+  "./neutron-tool-router": "routeNeutronToolInvocation",
   "./neutron-runtime": "prepareNeutronRuntimeContractSnapshot",
   "./neutron-scheduler": "approveAndApplyNeutronGraphMutation",
   "./neutron-session": "createNeutronSessionRuntime",
@@ -163,19 +163,21 @@ describe("application Neutron topology", () => {
       [
         "mutation/apply/neutron-mutation-apply-after-claim.ts => neutron-session-fingerprint.ts",
         "mutation/verification/neutron-mutation-verification-state.ts => neutron-session-fingerprint.ts",
-        "scheduler/node/neutron-node-execution.ts => neutron-n2-loop.ts",
-        "scheduler/node/neutron-node-result.ts => neutron-n2-loop.ts",
-        "scheduler/node/neutron-node-run.ts => neutron-n2-loop.ts",
+        "scheduler/node/neutron-node-execution.ts => neutron-read-only-loop.ts",
+        "scheduler/node/neutron-node-result.ts => neutron-read-only-loop.ts",
+        "scheduler/node/neutron-node-run.ts => neutron-read-only-loop.ts",
         "session/neutron-session-runtime.ts => neutron-session-fingerprint.ts",
-        "session/neutron-session-turn.ts => neutron-n2-loop.ts",
+        "session/neutron-session-turn.ts => neutron-read-only-loop.ts",
       ].toSorted(),
     );
   });
 
   it("keeps shared root modules from importing higher Neutron areas", () => {
-    expect(neutronImports(join(neutronRoot, "neutron-n2-loop.ts"))).toEqual([
+    expect(
+      neutronImports(join(neutronRoot, "neutron-read-only-loop.ts")),
+    ).toEqual([
       "context/neutron-context-assembly.ts",
-      "context/neutron-n2-context-hook.ts",
+      "context/neutron-context-pre-turn.ts",
       "tools/neutron-tool-registry.ts",
     ]);
     expect(

@@ -8,7 +8,7 @@ import {
   routeNeutronToolInvocation,
 } from "../packages/application/src/neutron/tools/neutron-tool-router.js";
 import { listRegisteredNeutronTools } from "../packages/application/src/neutron/tools/neutron-tool-registry.js";
-import { runNeutronN2ReadOnlyLoop } from "../packages/application/src/neutron/neutron-n2-loop.js";
+import { runNeutronN2ReadOnlyLoop } from "../packages/application/src/neutron/neutron-read-only-loop.js";
 import {
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
   type NeutronRuntimeSession,

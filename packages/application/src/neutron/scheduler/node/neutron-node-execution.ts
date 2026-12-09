@@ -8,7 +8,7 @@ import type {
   NeutronUsageBudget,
 } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
 import type { AssembleNeutronContextResult } from "../../context/neutron-context-assembly.js";
-import type { NeutronN2LoopResult } from "../../neutron-n2-loop.js";
+import type { NeutronN2LoopResult } from "../../neutron-read-only-loop.js";
 import {
   clampNeutronCapabilitiesToCeiling,
   resolveNeutronNodeCapabilities,

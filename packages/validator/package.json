@@ -19,8 +19,8 @@
     "./neutron-mutation": "./src/neutron/mutation/neutron-mutation.ts",
     "./neutron-session": "./src/neutron/session/neutron-session-rpc.ts",
     "./neutron-graph": "./src/neutron/graph/neutron-graph.ts",
-    "./neutron-runtime-n2": "./src/neutron/runtime/neutron-runtime-n2.ts",
-    "./neutron-runtime-n3": "./src/neutron/runtime/neutron-runtime-n3.ts",
+    "./neutron-runtime-ollama-capability": "./src/neutron/runtime/neutron-runtime-ollama-capability.ts",
+    "./neutron-runtime-context-request": "./src/neutron/runtime/neutron-runtime-context-request.ts",
     "./engineering-assessment": "./src/engineering-assessment.ts",
     "./engineering-quality": "./src/engineering-quality.ts"
   }

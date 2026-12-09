@@ -5,11 +5,11 @@ import {
   inspectProject,
   type FileSystem,
 } from "@intentloom/application";
-import { runNeutronN2ReadOnlyLoop } from "../packages/application/src/neutron/neutron-n2-loop.js";
+import { runNeutronN2ReadOnlyLoop } from "../packages/application/src/neutron/neutron-read-only-loop.js";
 import {
   N3_PROJECTION_PREAMBLE,
   formatNeutronContextPrompt,
-} from "../packages/application/src/neutron/context/neutron-n3-prompt-context.js";
+} from "../packages/application/src/neutron/context/neutron-context-prompt.js";
 import { OllamaModelAdapter } from "../packages/application/src/ollama-model-adapter.js";
 import {
   profileNotFoundError,
