@@ -28,7 +28,7 @@ import { collectSlice3StateCandidates } from "./neutron-context-state-collectors
 import {
   buildNeutronContextProjectionEntries,
   type NeutronContextProjectionEntry,
-} from "./neutron-n3-prompt-context.js";
+} from "./neutron-context-prompt.js";
 
 export {
   N3_DEFAULT_MAX_ITEMS,

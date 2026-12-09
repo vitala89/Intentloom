@@ -413,7 +413,7 @@ describe("P1H.5b sandbox proposal evaluation", () => {
     const reexportComponents = applicationCycles(true);
     expect(importComponents.map((component) => component.length)).toEqual([3]);
     expect(reexportComponents.map((component) => component.length)).toEqual([
-      4, 27, 3,
+      4, 25, 3,
     ]);
     expect(importComponents).toEqual([
       [
@@ -431,7 +431,6 @@ describe("P1H.5b sandbox proposal evaluation", () => {
     expect(reexportComponents[1]).toEqual([
       "approved-apply-engine.ts",
       "bounded-execution-apply.ts",
-      "bounded-execution-w11.ts",
       "bounded-execution-workspace-cli.ts",
       "bounded-execution-workspace.ts",
       "engineering-quality-entry.ts",
@@ -447,7 +446,6 @@ describe("P1H.5b sandbox proposal evaluation", () => {
       "existing-project-adoption-plan.ts",
       "existing-project-adoption-prepared-plan-revalidate.ts",
       "existing-project-adoption-prepared-plan.ts",
-      "existing-project-w9.ts",
       "existing-project-workspace-cli.ts",
       "existing-project-workspace.ts",
       "foundation-flow.ts",

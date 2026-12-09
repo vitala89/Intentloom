@@ -13,7 +13,7 @@ import {
 import {
   estimatePromptTokens,
   formatNeutronContextPrompt,
-} from "./neutron-n3-prompt-context.js";
+} from "./neutron-context-prompt.js";
 
 export interface NeutronN2ContextAssemblyOptions {
   readonly contextQuery?: string;

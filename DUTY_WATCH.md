@@ -58,6 +58,23 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-09, AFS-2 production naming
+
+- **Status:** complete for implementation and local validation.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/rename-milestone-production-paths`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Frename-milestone-production-paths).
+- **Objective:** replace milestone codes in production paths and Neutron
+  export subpaths under the approved AFS-2 scope.
+- **Completed:** renamed eight modules, replaced eight re-export wrappers with
+  direct re-exports, and renamed four package subpaths. Updated path assertions
+  and removed obsolete naming and dependency grandfather entries.
+- **Validation:** see the linked pull request for staged checks and full
+  `pnpm verify` results.
+- **Not completed / risks:** independent review, hosted checks, and merge are pending.
+- **Next first action:** review the rename table and staged and full verification
+  evidence on the AFS-2 pull request. Begin AFS-3 once AFS-2 merges.
+
 ### 2026-12-09, Audit follow-up decisions
 
 - **Status:** complete for documentation and local validation.
@@ -240,23 +257,3 @@ month, newest first. They are history, not current authority.
   pending. The PR stays draft; no implementation authority is granted.
 - **Next first action:** verify the reconciled PR head with `pnpm verify`
   and review its documentation diff before marking it ready.
-
-### 2026-12-07, Project Weft product and experience direction
-
-- **Status:** partial; documentation prepared, validation pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `docs/project-weft-direction` (draft review).
-- **Objective:** record the future work and agent collaboration experience
-  without changing current implementation scope.
-- **Completed:** added Weft product and Desktop experience proposals, linked
-  from the roadmap, vision index and approved Desktop brief. Existing
-  Engineering Workspace, Meridian, Neutron and harness ownership retained.
-  Rotated the oldest handoff unchanged. No runtime or milestone changes.
-- **Validation:** pinned base and documentation boundaries inspected;
-  local checkout unavailable, so staged checks and `pnpm verify` not run.
-  Full verification and independent review remain required.
-- **Not completed / risks:** no finalized design system or implementation
-  authorization; no new architecture decision accepted. Local validation
-  is outstanding. No agent delegation.
-- **Next first action:** check out the draft branch, run `pnpm verify` and
-  review the documentation diff before marking the PR ready.

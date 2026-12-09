@@ -6,7 +6,7 @@ import {
   validateNeutronAdapterCapability,
   validateNeutronRuntimeSession,
 } from "../runtime/neutron-runtime.js";
-import { validateNeutronN2AdapterCapability } from "../runtime/neutron-runtime-n2.js";
+import { validateNeutronN2AdapterCapability } from "../runtime/neutron-runtime-ollama-capability.js";
 import { isObject } from "../runtime/neutron-runtime-helpers.js";
 import {
   optionalContextSummary,

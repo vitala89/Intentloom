@@ -28,7 +28,6 @@ const reexportComponents = [
   [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
-    "bounded-execution-w11.ts",
     "bounded-execution-workspace-cli.ts",
     "bounded-execution-workspace.ts",
     "engineering-quality-entry.ts",
@@ -44,7 +43,6 @@ const reexportComponents = [
     "existing-project-adoption-plan.ts",
     "existing-project-adoption-prepared-plan-revalidate.ts",
     "existing-project-adoption-prepared-plan.ts",
-    "existing-project-w9.ts",
     "existing-project-workspace-cli.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
@@ -184,7 +182,7 @@ describe("P1K.9 workspace proposal lifecycle structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([4, 27, 3]);
+    ).toEqual([4, 25, 3]);
 
     const leafMetrics = measureProductionSource(leaf, leafPath);
     expect(leafMetrics.effectiveCodeLines).toBeLessThanOrEqual(250);

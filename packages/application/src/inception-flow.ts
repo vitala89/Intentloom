@@ -223,5 +223,5 @@ export function generateFlowReviewCard(
   };
 }
 
-export * from "./inception/inception-w1.js";
+export * from "./inception/inception-session-workspace.js";
 export * from "./foundation-flow.js";

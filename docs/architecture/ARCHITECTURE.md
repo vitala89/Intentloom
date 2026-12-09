@@ -247,7 +247,7 @@ The Neutron trees in this section are the reference example for
 ```text
 packages/application/src/neutron/
   session/                 Session runtime, turns, activity, review exposure
-  context/                 Context assembly, collectors, N2 hook, N3 prompt context
+  context/                 Context assembly, collectors, pre-turn hook, prompt projection
   graph/                   Graph projection and graph-mutation orchestration
   scheduler/               Scheduling policy, leases, retry, timeout, waves
     node/                  Node capabilities, preflight, run, execution, result
@@ -262,7 +262,7 @@ packages/application/src/neutron/
     undo/                  User Undo eligibility, snapshot, plan, and execution
 ```
 
-The Neutron root keeps only package entrypoints and Neutron-wide modules: the N1 runtime contract, the N2 read-only loop, the project fingerprint shared by session and mutation, and the scheduler and graph-mutation composition barrels. There is no `neutron/index.ts` that re-exports the implementation. Package subpath names (`@intentloom/application/neutron-session` and the other Neutron exports) stay stable; their files live at the paths above.
+The Neutron root keeps only package entrypoints and Neutron-wide modules: the N1 runtime contract, the read-only loop, the project fingerprint shared by session and mutation, and the scheduler and graph-mutation composition barrels. There is no `neutron/index.ts` that re-exports the implementation. Neutron subpaths include `@intentloom/application/neutron-session`, `@intentloom/application/neutron-read-only-loop`, and `@intentloom/application/neutron-tool-router`. Their files live at the paths above.
 
 Mutation stages stay distinct. Proposal, review, approval, Apply, status, verification, and user Undo are separate directories. Approval is not Apply. A status record is not authority to Apply or Undo. Verification is not Apply. `verification/` includes internal rollback evidence from a failed Apply. `undo/` is user Undo. Undo is not that internal rollback, and it does not rewrite original Apply history. The graph Apply bridge, review payload store, materialization currentness, and graph mutation evidence live under `mutation/` because review and Apply own those contracts. Graph orchestration depends on them.
 
@@ -299,7 +299,7 @@ Runtime, session, graph, and mutation are the protocol cycle boundary. Imports b
 
 ```text
 packages/validator/src/neutron/
-  runtime/                 Runtime session, adapter, N2, N3, and runtime-record validation
+  runtime/                 Runtime session, Ollama capability, context request, and runtime-record validation
   session/                 Session RPC and turn-activity validation
   graph/                   Graph snapshot validation
   mutation/                Proposal, preflight, canonical digest, path set, transaction record
@@ -312,7 +312,7 @@ packages/validator/src/neutron/
 
 `neutron-runtime-helpers.ts` remains a private runtime parser module. Session, graph, and mutation import it. `neutron-mutation-review-rpc-helpers.ts` remains the private review-RPC parser. Canonical digest, exact path-set comparison, and the durable transaction record stay at the mutation root because proposal, review, approval, Apply, verification, and the Undo restoration claim share them. The transaction record checks the Apply result and the optional Undo restoration claim, so Apply alone does not own it. There is no validator `undo/` or `status/` directory: those stages have no separate validator modules.
 
-There is no `packages/validator/src/neutron/index.ts`. Package subpath names stay `@intentloom/validator/neutron-runtime`, `neutron-mutation`, `neutron-session`, `neutron-graph`, `neutron-runtime-n2`, and `neutron-runtime-n3`. Their files live at the paths above. `packages/validator/src/index.ts` does not re-export Neutron.
+There is no `packages/validator/src/neutron/index.ts`. Package subpath names stay `@intentloom/validator/neutron-runtime`, `neutron-mutation`, `neutron-session`, `neutron-graph`, `neutron-runtime-ollama-capability`, and `neutron-runtime-context-request`. Their files live at the paths above. `packages/validator/src/index.ts` does not re-export Neutron.
 
 Runtime, session, graph, and mutation are the validator cycle boundary. Imports between those directories are an explicit allowlist and must stay acyclic. Runtime imports none of the others. Imports among `mutation/*` stay inside mutation. Validator Neutron modules depend on `@intentloom/core` and `@intentloom/protocol`. They do not import application, daemon, CLI, Desktop, React, Tauri, or a provider SDK, and they do not read the filesystem or the network.
 

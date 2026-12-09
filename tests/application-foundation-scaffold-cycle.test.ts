@@ -36,7 +36,6 @@ const workshopLookup = "foundation/foundation-workshop-lookup.ts";
 const indexReexportComponent = [
   "approved-apply-engine.ts",
   "bounded-execution-apply.ts",
-  "bounded-execution-w11.ts",
   "bounded-execution-workspace-cli.ts",
   "bounded-execution-workspace.ts",
   "engineering-quality-entry.ts",
@@ -52,7 +51,6 @@ const indexReexportComponent = [
   "existing-project-adoption-plan.ts",
   "existing-project-adoption-prepared-plan-revalidate.ts",
   "existing-project-adoption-prepared-plan.ts",
-  "existing-project-w9.ts",
   "existing-project-workspace-cli.ts",
   "existing-project-workspace.ts",
   "foundation-flow.ts",
@@ -135,7 +133,7 @@ describe("application foundation scaffold viewmodel cycle", () => {
     expect(reexportCycles).toEqual(reexportComponents);
     expect(importCycles.map((component) => component.length)).toEqual([3]);
     expect(reexportCycles.map((component) => component.length)).toEqual([
-      4, 27, 3,
+      4, 25, 3,
     ]);
     expect(
       importCycles.some((component) => component.includes(clientViewModel)),
@@ -150,7 +148,7 @@ describe("application foundation scaffold viewmodel cycle", () => {
     }
     expect(reexportCycles[1]).toContain("inception-flow.ts");
     expect(reexportCycles[1]).toContain("index.ts");
-    expect(reexportCycles[1]).toHaveLength(27);
+    expect(reexportCycles[1]).toHaveLength(25);
   });
 
   it("keeps the workshop type and validated lookup off the old cycle", () => {

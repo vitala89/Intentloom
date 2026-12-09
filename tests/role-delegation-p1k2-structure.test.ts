@@ -29,7 +29,6 @@ const reexportComponents = [
   [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
-    "bounded-execution-w11.ts",
     "bounded-execution-workspace-cli.ts",
     "bounded-execution-workspace.ts",
     "engineering-quality-entry.ts",
@@ -45,7 +44,6 @@ const reexportComponents = [
     "existing-project-adoption-plan.ts",
     "existing-project-adoption-prepared-plan-revalidate.ts",
     "existing-project-adoption-prepared-plan.ts",
-    "existing-project-w9.ts",
     "existing-project-workspace-cli.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
@@ -215,9 +213,9 @@ describe("P1K.2 role delegation structure", () => {
       "./model-adapter",
       "./ollama-model-adapter",
       "./neutron-runtime",
-      "./neutron-n2",
+      "./neutron-read-only-loop",
       "./neutron-context-assembly",
-      "./neutron-n4",
+      "./neutron-tool-router",
       "./neutron-scheduler",
       "./neutron-graph-mutation",
       "./neutron-session",
@@ -238,7 +236,7 @@ describe("P1K.2 role delegation structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([4, 27, 3]);
+    ).toEqual([4, 25, 3]);
 
     const leafMetrics = measureProductionSource(leaf, leafPath);
     expect(leafMetrics).toMatchObject({

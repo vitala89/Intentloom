@@ -7,7 +7,7 @@ import {
   type NeutronSessionState,
   type NeutronToolInvocation,
 } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import { NEUTRON_N2_MAX_BODY_BYTES } from "../../../../validator/src/neutron/runtime/neutron-runtime-n2.js";
+import { NEUTRON_N2_MAX_BODY_BYTES } from "../../../../validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
 import { validateNeutronRuntimeSession } from "../../../../validator/src/neutron/runtime/neutron-runtime.js";
 import {
   finiteInt,

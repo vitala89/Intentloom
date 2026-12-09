@@ -38,7 +38,6 @@ const reexportComponents = [
   [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
-    "bounded-execution-w11.ts",
     "bounded-execution-workspace-cli.ts",
     "bounded-execution-workspace.ts",
     "engineering-quality-entry.ts",
@@ -54,7 +53,6 @@ const reexportComponents = [
     "existing-project-adoption-plan.ts",
     "existing-project-adoption-prepared-plan-revalidate.ts",
     "existing-project-adoption-prepared-plan.ts",
-    "existing-project-w9.ts",
     "existing-project-workspace-cli.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
@@ -200,9 +198,9 @@ describe("P1I.3 existing project adoption structure", () => {
       "./model-adapter",
       "./ollama-model-adapter",
       "./neutron-runtime",
-      "./neutron-n2",
+      "./neutron-read-only-loop",
       "./neutron-context-assembly",
-      "./neutron-n4",
+      "./neutron-tool-router",
       "./neutron-scheduler",
       "./neutron-graph-mutation",
       "./neutron-session",
@@ -221,7 +219,7 @@ describe("P1I.3 existing project adoption structure", () => {
     expect(members).not.toContain("generated-file-sync-declared.ts");
     expect(members).toContain("index.ts");
     expect(members).toContain("approved-apply-engine.ts");
-    expect(applicationCycles(true)[1]).toHaveLength(27);
+    expect(applicationCycles(true)[1]).toHaveLength(25);
     const baseline = readFileSync(
       `${sourceRoot}/approved-apply-baseline.ts`,
       "utf8",
