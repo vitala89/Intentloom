@@ -208,7 +208,7 @@ describe("H7 deterministic harness scenario corpus", () => {
     );
   });
 
-  it("validates and evaluates the C4 curated skill dogfooding scenario corpus", async () => {
+  it("Validates and evaluates the curated skill dogfooding scenario corpus", async () => {
     const c4Corpus = createC4DogfoodingCorpus();
     expect(c4Corpus.cases).toHaveLength(3);
 
@@ -223,7 +223,7 @@ describe("H7 deterministic harness scenario corpus", () => {
       "tests",
       "fixtures",
       "harness",
-      "c4-dogfooding.json",
+      "skill-dogfooding-corpus.json",
     );
     const fixtureContent = await readFile(fixturePath, "utf8");
     const parsedFixture = JSON.parse(fixtureContent);

@@ -117,8 +117,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **Packages stabilization audit follow-up.** AFS-1 is complete (PR #700).
-   AFS-2 is implemented and pending merge. AFS-3 follows it, then AFS-4,
-   AFS-5, and AFS-7.
+   AFS-2 is complete (PR #702). AFS-3 is implemented and pending merge.
+   AFS-4, AFS-5, and AFS-7 follow.
    AFS-4 starts with its design pull request. AFS-7 is proposed and requires
    a design. AFS-6 is separately blocked on stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

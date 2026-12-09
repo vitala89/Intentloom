@@ -49,7 +49,7 @@ import {
   slice5CandidateOutput,
   slice5Node,
   slice5Session,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 
 const DIGEST = `sha256:${"ab".repeat(32)}`;
 const SPOOF_KEYS = [

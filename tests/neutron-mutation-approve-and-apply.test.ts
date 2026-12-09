@@ -39,7 +39,7 @@ import {
   slice5CandidateOutput,
   slice5Node,
   slice5Session,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 import { bindNeutronSessionHandlers as bindDaemonHandlers } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 import { neutronSessionCapabilities as daemonCapabilities } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 

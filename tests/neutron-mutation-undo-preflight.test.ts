@@ -48,7 +48,7 @@ import {
 import {
   slice5Session,
   SLICE5_NOW,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 
 const CREATED = "export const created = 1;\n";
 const FORBIDDEN_CALLS = [

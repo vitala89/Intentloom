@@ -62,7 +62,7 @@ import {
   SLICE5_CONTENT_Z,
   slice5Session,
   SLICE5_NOW,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutron/neutron-session-fingerprint.js";
 
 const CREATED = "export const created = 1;\n";

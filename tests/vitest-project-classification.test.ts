@@ -71,10 +71,10 @@ describe("Vitest project classification", () => {
 
   it("keeps packed CLI and daemon spawns in the process project", () => {
     expect(projects.process).toEqual([
-      "tests/adapter-packed-process.test.ts",
-      "tests/adoption-doctor-packed-process.test.ts",
-      "tests/cli-schema-process.test.ts",
-      "tests/cli-sync-process.test.ts",
+      "tests/adapter-packed.process.test.ts",
+      "tests/adoption-doctor-packed.process.test.ts",
+      "tests/cli-schema.process.test.ts",
+      "tests/cli-sync.process.test.ts",
       "tests/daemon-bin.test.ts",
       "tests/package-publish-readiness.test.ts",
     ]);

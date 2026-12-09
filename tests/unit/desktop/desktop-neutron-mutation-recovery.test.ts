@@ -50,7 +50,7 @@ import {
   materializeReviewBundle,
   reviewProject,
 } from "../../neutron-mutation-review-support.js";
-import { slice5Session } from "../../neutron-mutation-slice5-support.js";
+import { slice5Session } from "../../neutron-mutation-proposal-support.js";
 
 const SCOPE: NeutronMutationReviewScope = {
   graphId: "graph-1",

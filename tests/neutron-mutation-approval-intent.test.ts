@@ -46,7 +46,7 @@ import {
   slice5CandidateOutput,
   slice5Node,
   slice5Session,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 
 const ATTACKER_CONTENT = "attacker content";
 const ATTACKER_TOKEN = "approved:attacker-token";

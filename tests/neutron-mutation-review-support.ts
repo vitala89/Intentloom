@@ -25,7 +25,7 @@ import {
   slice5Node,
   slice5Outcome,
   slice5Session,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 
 export const REVIEW_GRAPH_ID = "graph-slice5";
 

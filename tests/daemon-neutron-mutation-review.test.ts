@@ -22,7 +22,7 @@ import { bindNeutronSessionHandlers } from "../packages/daemon/src/neutron/sessi
 import {
   slice5CandidateOutput,
   slice5Node,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 import {
   reviewProject,
   reviewProjectUnderSymlinkParent,

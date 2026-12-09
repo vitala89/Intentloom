@@ -29,7 +29,7 @@ import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/app/shel
 import {
   externalManifest,
   previewInput,
-} from "../../specialized-pack-s8e-doctor-fixture.js";
+} from "../../specialized-pack-doctor-fixture.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
