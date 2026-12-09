@@ -58,6 +58,23 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-09, Audit follow-up decisions
+
+- **Status:** complete for documentation and local validation.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `docs/audit-follow-up-decisions`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Faudit-follow-up-decisions).
+- **Objective:** record the Project Owner's audit follow-up decisions and P1K deferral.
+- **Completed:** recorded AFS-1 as complete, approved AFS-2 through AFS-5,
+  and documented the design gates for AFS-4 and proposed AFS-7. The
+  remaining audit work precedes P1K.13 and later P1K stages.
+- **Validation:** see the linked pull request for staged checks and full
+  `pnpm verify` results.
+- **Not completed / risks:** pull request review and hosted checks are pending.
+  AFS-6 remains blocked on stable TypeScript 7.1.
+- **Next first action:** after this pull request merges, start AFS-2 by
+  mapping its production paths and export subpaths to responsibility names.
+
 ### 2026-12-09, AFS-1 application test fixtures
 
 - **Status:** implementation ready for review after local validation.
@@ -243,29 +260,3 @@ month, newest first. They are history, not current authority.
   is outstanding. No agent delegation.
 - **Next first action:** check out the draft branch, run `pnpm verify` and
   review the documentation diff before marking the PR ready.
-
-### 2026-12-07, Desktop resilience basics
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `feat/desktop-resilience-basics`,
-  [PR #694](https://github.com/vitala89/Intentloom/pull/694).
-- **Objective:** implement the approved shell error boundaries and local
-  theme persistence.
-- **Completed:** window boundary in `main.tsx`. View boundary in
-  `renderWorkspaceView`, keyed by the active view. Fallback copy, focus,
-  and `shell-theme-store` match the design. Tests cover DR-AC-01 through
-  DR-AC-06, axe on both fallbacks, and the shell import ban. `App.tsx` is
-  218 effective lines. `workspace-view-registry.tsx` is 247. The
-  `.theme-light` and `[data-theme]` mismatch was left unchanged. P1K.13
-  was not changed. The oldest Duty Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed on the implementation tree: 417
-  files, 3501 passed, 3 skipped. Typecheck, oxlint, `pnpm deps:check`,
-  Prettier, build, and `git diff --check` succeeded. The pre-push hook
-  repeats that gate. Staged checks pass on commit.
-- **Not completed / risks:** no VoiceOver, NVDA, or TalkBack in this
-  checkout, so the screen reader row stays BLOCKED. jsdom skips axe color
-  contrast. Text zoom and the rendered button height were not measured in
-  a browser.
-- **Next first action:** review
-  [PR #694](https://github.com/vitala89/Intentloom/pull/694).
