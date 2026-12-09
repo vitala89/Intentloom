@@ -3,7 +3,7 @@ import {
   validateDesktopPanelContribution,
   validateDesktopRendererContribution,
 } from "../../../packages/validator/src/index.js";
-import { DesktopPanelRegistry } from "../../../apps/desktop/src/views/panel-registry.js";
+import { DesktopPanelRegistry } from "../../../apps/desktop/src/app/contributions/panel-registry.js";
 
 describe("Desktop Renderer & Extension Panel Placement", () => {
   it("validates a valid desktop panel contribution", () => {

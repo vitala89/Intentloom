@@ -12,7 +12,7 @@ import {
   type ExternalSpecializedPackPreviewViewModel,
   type DoctorFinding,
 } from "@intentloom/protocol";
-import { specializedPackExternalDesktopMethods } from "../../../apps/desktop/src/desktop-client-specialized-pack-external.js";
+import { specializedPackExternalDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-specialized-pack-external.js";
 import {
   EXTERNAL_SPECIALIZED_PACK_ACTIVATE_ACTION_ID,
   EXTERNAL_SPECIALIZED_PACK_APPROVE_ACTION_ID,
@@ -25,7 +25,7 @@ import {
   shouldClearExternalSpecializedPackPreview,
 } from "../../../apps/desktop/src/features/external-specialized-pack/specialized-pack-external-preview-types.js";
 import { hasExternalSpecializedPackDoctorFindings } from "../../../apps/desktop/src/features/external-specialized-pack/external-specialized-pack-doctor-integration.js";
-import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/workspace-command-options.js";
+import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/app/shell/workspace-command-options.js";
 import {
   externalManifest,
   previewInput,
@@ -304,7 +304,7 @@ describe("S8f1 Desktop external specialized pack preview", () => {
         ),
       ).toBe(true);
       const navigation = readFileSync(
-        join(desktopRoot, "src/workspace-navigation.ts"),
+        join(desktopRoot, "src/app/view-registry/workspace-navigation.ts"),
         "utf8",
       );
       expect(navigation).toContain("External specialized pack review");
@@ -335,7 +335,7 @@ describe("S8f1 Desktop external specialized pack preview", () => {
 
     it("links Doctor view to external pack review action", () => {
       const doctorView = readFileSync(
-        join(desktopRoot, "src/views/DoctorView.tsx"),
+        join(desktopRoot, "src/features/doctor/ui/DoctorView.tsx"),
         "utf8",
       );
       expect(doctorView).toContain("Review external specialized pack");
@@ -346,7 +346,10 @@ describe("S8f1 Desktop external specialized pack preview", () => {
   describe("desktop client wrapper", () => {
     it("uses dedicated preview and activate Tauri invoke commands", () => {
       const clientSource = readFileSync(
-        join(desktopRoot, "src/desktop-client-specialized-pack-external.ts"),
+        join(
+          desktopRoot,
+          "src/shared/ipc/desktop-client-specialized-pack-external.ts",
+        ),
         "utf8",
       );
       expect(clientSource).toContain("invoke_specialized_pack_preview_request");

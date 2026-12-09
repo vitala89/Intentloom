@@ -1,7 +1,7 @@
 import type { NeutronGraphSnapshot } from "@intentloom/protocol";
 import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-session";
 import type { NeutronRuntimeSession } from "@intentloom/protocol";
-import { DesktopBridgeError } from "../../../desktop-client.js";
+import { DesktopBridgeError } from "../../../shared/ipc/desktop-client.js";
 
 export function assertNeutronMutationProposalBinding(input: {
   readonly session: Pick<

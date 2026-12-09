@@ -1,6 +1,6 @@
-import { Button } from "../design/components/core/Button.js";
-import { EmptyState } from "../design/components/states/EmptyState.js";
-import { Card } from "../design/components/layout/Card.js";
+import { Button } from "../shared/ui/core/Button.js";
+import { EmptyState } from "../shared/ui/states/EmptyState.js";
+import { Card } from "../shared/ui/layout/Card.js";
 import { NeutronActivityPanel } from "./activity/NeutronActivityPanel.js";
 import { NeutronComposer } from "./session/NeutronComposer.js";
 import { NeutronResult } from "./result/NeutronResult.js";

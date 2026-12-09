@@ -1,0 +1,173 @@
+.connection-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.connection-detail {
+  color: var(--tertiary);
+  font-size: 12px;
+}
+.text-button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--primary-hover);
+  font-size: 12px;
+  cursor: pointer;
+}
+.text-button:disabled {
+  color: var(--tertiary);
+  cursor: wait;
+}
+
+/* ── Reconnect notice ───────────────────────────────────────────── */
+.reconnect-notice {
+  margin-bottom: 8px;
+  padding: 9px 13px;
+  border: 1px solid #a05c08;
+  border-radius: 8px;
+  background: #2a1f0a;
+  color: #f4b95a;
+  font-size: 12px;
+}
+[data-theme="light"] .reconnect-notice {
+  border-color: #fde68a;
+  background: #fef8ec;
+  color: #a05c08;
+}
+
+.loop-illustration {
+  position: relative;
+  min-width: 250px;
+  flex: 1;
+  opacity: 0.8;
+}
+.loop-illustration span {
+  position: absolute;
+  width: 190px;
+  height: 82px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  transform: rotate(31deg);
+}
+.loop-illustration span:nth-child(1) {
+  top: 64px;
+  left: 28%;
+}
+.loop-illustration span:nth-child(2) {
+  top: 106px;
+  left: 24%;
+  transform: rotate(-31deg);
+  border-color: #4b9ce8;
+}
+.loop-illustration span:nth-child(3) {
+  top: 83px;
+  left: 34%;
+  transform: rotate(90deg);
+  border-color: #8b78ed;
+}
+
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.signal-card {
+  display: flex;
+  gap: 13px;
+  min-height: 132px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.signal-icon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.signal-icon.blue {
+  background: #132c4b;
+  color: #69adf3;
+}
+.signal-icon.amber {
+  background: #3a2d1a;
+  color: #e4b361;
+}
+.signal-icon.violet {
+  background: #28234b;
+  color: #a29bf5;
+}
+[data-theme="light"] .signal-icon.blue {
+  background: #e7f1ff;
+}
+[data-theme="light"] .signal-icon.amber {
+  background: #fff3db;
+}
+[data-theme="light"] .signal-icon.violet {
+  background: #eeecff;
+}
+.signal-card div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.signal-card small {
+  color: var(--tertiary);
+  font-size: 11px;
+  font-weight: 600;
+}
+.signal-card strong {
+  margin-top: 7px;
+  font-size: 13px;
+}
+.signal-card p {
+  margin-top: 8px;
+  color: var(--tertiary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.result-note {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid #2f6b56;
+  border-radius: 8px;
+  background: #142d26;
+  color: #9cdec1;
+  font-size: 12px;
+}
+[data-theme="light"] .result-note {
+  border-color: #a7d8c1;
+  background: #edf9f2;
+  color: #216343;
+}
+.status-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 42px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--tertiary);
+  font-size: 11px;
+}
+.status-footer span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.footer-dot {
+  margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+  .loop-illustration {
+    min-width: 190px;
+  }
+}

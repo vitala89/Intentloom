@@ -1,13 +1,14 @@
+import "./external-specialized-pack-preview-page.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   ExternalQualityPackActivationApproval,
   ExternalSpecializedPackApplyViewModel,
   ExternalSpecializedPackPreviewViewModel,
 } from "@intentloom/protocol";
-import { Button } from "../../design/components/core/Button.js";
-import { EmptyState } from "../../design/components/states/EmptyState.js";
-import { StatusChip } from "../../design/components/status/StatusChip.js";
-import { desktopClient } from "../../desktop-client.js";
+import { Button } from "../../shared/ui/core/Button.js";
+import { EmptyState } from "../../shared/ui/states/EmptyState.js";
+import { StatusChip } from "../../shared/ui/status/StatusChip.js";
+import { desktopClient } from "../../shared/ipc/desktop-client.js";
 import { ExternalSpecializedPackActivateResultPanel } from "./ExternalSpecializedPackActivateResultPanel.js";
 import { ExternalSpecializedPackApprovalPanel } from "./ExternalSpecializedPackApprovalPanel.js";
 import { ExternalSpecializedPackPreviewForm } from "./ExternalSpecializedPackPreviewForm.js";

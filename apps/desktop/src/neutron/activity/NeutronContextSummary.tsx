@@ -1,4 +1,4 @@
-import { Card } from "../../design/components/layout/Card.js";
+import { Card } from "../../shared/ui/layout/Card.js";
 import type { NeutronTurnContextSummary } from "@intentloom/protocol";
 import { contextSummaryLines } from "./neutron-activity-copy.js";
 

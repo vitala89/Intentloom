@@ -9,7 +9,7 @@ import {
   NEUTRON_TOOL_ACTIVITY_STATUSES,
   NEUTRON_TURN_ACTIVITY_SUMMARY_MAX_CHARS,
 } from "@intentloom/protocol";
-import { DesktopBridgeError } from "../../desktop-client.js";
+import { DesktopBridgeError } from "../../shared/ipc/desktop-client.js";
 
 const SKILL_LOADING_LEVELS = ["catalog", "contract", "procedure"] as const;
 type SkillLoadingLevel = (typeof SKILL_LOADING_LEVELS)[number];

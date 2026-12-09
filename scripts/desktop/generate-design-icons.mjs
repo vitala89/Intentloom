@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates apps/desktop/src/design/icons/glyphs.ts from the locally installed
+// Generates apps/desktop/src/shared/ui/icons/glyphs.ts from the locally installed
 // `lucide-static` package.
 //
 // The design system as authored fetched every glyph from a CDN at runtime. The
@@ -56,7 +56,10 @@ const GLYPHS = [
 ];
 
 const repoRoot = path.resolve(fileURLToPath(new URL("../..", import.meta.url)));
-const outFile = path.join(repoRoot, "apps/desktop/src/design/icons/glyphs.ts");
+const outFile = path.join(
+  repoRoot,
+  "apps/desktop/src/shared/ui/icons/glyphs.ts",
+);
 
 function resolveIconsDir() {
   const require = createRequire(import.meta.url);

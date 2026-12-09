@@ -1,5 +1,5 @@
 import type { NeutronSessionViewmodel } from "@intentloom/protocol";
-import { ProvenanceDetail } from "../../design/components/evidence/ProvenanceDetail.js";
+import { ProvenanceDetail } from "../../shared/ui/evidence/ProvenanceDetail.js";
 import type { NeutronEvidenceProjection } from "./neutron-evidence-projection.js";
 
 export interface NeutronProvenanceSummaryProps {

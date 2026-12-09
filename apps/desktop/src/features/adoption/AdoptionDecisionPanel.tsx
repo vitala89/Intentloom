@@ -5,10 +5,10 @@ import {
   type AdoptionPreviewItem,
   type ExistingProjectAdoptionDecisionViewModel,
 } from "@intentloom/protocol";
-import { Card } from "../../design/components/layout/Card.js";
-import { FilePath } from "../../design/components/code/FilePath.js";
-import { Radio } from "../../design/components/forms/Radio.js";
-import { StatusChip } from "../../design/components/status/StatusChip.js";
+import { Card } from "../../shared/ui/layout/Card.js";
+import { FilePath } from "../../shared/ui/code/FilePath.js";
+import { Radio } from "../../shared/ui/forms/Radio.js";
+import { StatusChip } from "../../shared/ui/status/StatusChip.js";
 import { evaluationForPath } from "./adoption-decision-presentation.js";
 
 export interface AdoptionDecisionPanelProps {

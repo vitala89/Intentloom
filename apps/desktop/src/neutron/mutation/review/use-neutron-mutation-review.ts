@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { desktopClient } from "../../../desktop-client.js";
+import { desktopClient } from "../../../shared/ipc/desktop-client.js";
 import {
   loadSelectedReview,
   orchestrateMutationReviewLoad,

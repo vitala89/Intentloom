@@ -1,5 +1,5 @@
-import { Card } from "../../design/components/layout/Card.js";
-import { StatusChip } from "../../design/components/status/StatusChip.js";
+import { Card } from "../../shared/ui/layout/Card.js";
+import { StatusChip } from "../../shared/ui/status/StatusChip.js";
 import type { NeutronGraphSnapshot } from "@intentloom/protocol";
 import { graphSummaryLines, staleWarning } from "./neutron-graph-copy.js";
 

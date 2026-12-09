@@ -7,8 +7,8 @@ These standards govern React 19 and UI development in `apps/desktop` and any fut
 ## 1. React 19 Component Architecture
 
 - **Functional Components & TypeScript**: Use functional components with strict TypeScript props. Export explicit interface types for component props (e.g. `export interface CardProps`).
-- **Module Resolution & Imports**: All relative imports must carry `.js` extensions under `NodeNext` (e.g., `import { Card } from "./design/components/layout/Card.js"`).
-- **No Barrel Files**: Import components directly from their module paths (`./design/components/layout/Card.js`) to keep bundle sizes minimal and avoid circular dependencies.
+- **Module Resolution & Imports**: All relative imports must carry `.js` extensions under `NodeNext` (e.g., `import { Card } from "../../shared/ui/layout/Card.js"`).
+- **No Barrel Files**: Import components directly from their module paths (`../../shared/ui/layout/Card.js`) to keep bundle sizes minimal and avoid circular dependencies.
 - **Composition over Prop Proliferation**: Avoid boolean prop proliferation (`hasHeader`, `isCompact`, `showIcon`, `isRed`). Prefer compound components, explicit discriminated unions, or sub-component slots (`title`, `action`, `footer`).
 
 ---
@@ -44,7 +44,7 @@ product. It is not a second policy.
   - **Cyan** (`var(--status-info-fg)` / `#4cc9e0`) is strictly reserved for intelligence, model output, and live evidence signals. Indigo never marks model output; Cyan never fills a control that writes.
 - **Zero-Network Invariant**:
   - Desktop applications operate under a strict `default-src 'self'` Content Security Policy.
-  - No remote fonts, CDN icons, or external scripts may be fetched. Icons must be vendored into `apps/desktop/src/design/icons/glyphs.ts` via `scripts/desktop/generate-design-icons.mjs`.
+  - No remote fonts, CDN icons, or external scripts may be fetched. Icons must be vendored into `apps/desktop/src/shared/ui/icons/glyphs.ts` via `scripts/desktop/generate-design-icons.mjs`.
 - **Explicit Empty States**:
   - Unavailable capabilities must render `"Not configured"`, `"Not evaluated"`, `"Unsupported"`, or `"Future"`.
   - Never render `0`, `N/A`, em dashes, or empty blank cards. Use `EmptyState` component for empty views.
@@ -60,7 +60,7 @@ app / shell
     ↓
 features
     ↓
-shared UI (design/) and Desktop client adapters
+shared/ui and shared/ipc
     ↓
 typed protocol → Tauri → daemon → application
 ```
@@ -104,11 +104,8 @@ Current boundaries:
   - `neutron-digest-display.ts` — Neutron-root digest shortening used by
     result, proposal, and review.
 
-- `views/` — temporary home for smaller surfaces (Inspect, Doctor, Diff,
-  Timeline, Settings, Overview, New Project, Open Existing Project, Feature
-  Intent, Bounded Execution, Continuous Loop) and the extension contribution
-  registries (`command-registry`, `panel-registry`, `extension-settings`,
-  `view-sandbox-protocol`). It must not become a dumping ground.
+- `app/contributions/` owns extension commands, panels, settings, and the
+  view sandbox protocol.
 
 When a feature grows beyond a small cohesive set of files, add internal
 sub-feature boundaries by semantics or lifecycle, as Foundation does for
@@ -120,24 +117,21 @@ syntax in two features is not a reason to extract a shared helper.
 
 Dependency direction:
 
-- A feature may import `design/`, `desktop-client*`, and
+- A feature may import `shared/ui/`, `shared/ipc/`, and
   `@intentloom/protocol`.
 - A feature must not import `@intentloom/application`, `@intentloom/core`,
   `@intentloom/daemon`, a provider SDK, or the filesystem.
-- A feature must not import the shell (`App.tsx`, `DesktopShell.tsx`,
-  `WorkspaceSidebar.tsx`, `WorkspaceTopbar.tsx`, `WorkspaceContent.tsx`,
-  `workspace-view-registry.tsx`, the workspace shell hooks, or `main.tsx`),
-  `views/`, `neutron/`, or another feature.
-- `design/` must not import features, views, or Neutron.
-- Desktop client adapters must not import feature UI. The approve/apply
+- A feature must not import `app/`, `main.tsx`, `neutron/`,
+  or another feature.
+- `shared/ui/` must not import `app/`, features, or Neutron.
+- `shared/ipc/` must not import `app/` or features. The approve/apply
   client may import `NeutronMutationRecoveryPorts` from
   `neutron/mutation/recovery/neutron-mutation-recovery-controller.ts`
   only. That file is the Neutron recovery-port integration surface.
 - Outside code may consume a feature only through an explicit public
   entrypoint or integration module. Private controllers and helpers stay
   inside the feature.
-- The shell render entrypoints are `AdoptionPreviewPage`,
-  `FoundationWorkshopView`, and `ExternalSpecializedPackPreviewPage`.
+- The view registry lists the shell render entrypoints by module.
 - Doctor consumes External Specialized Pack only through
   `external-specialized-pack-doctor-integration.ts`, which exports
   `hasExternalSpecializedPackDoctorFindings`. That module is the feature's
@@ -155,17 +149,14 @@ Dependency direction:
   Aggregate, Entity, Repository, Domain Service, or Value Object types in
   Desktop to mirror tactical DDD.
 
-`tests/architecture/desktop/desktop-feature-boundaries.test.ts` records the permitted `views/`
-root files and these import rules. A new file directly under `views/`
-fails that test until this section and the allowlist change together.
+`tests/architecture/desktop/desktop-feature-boundaries.test.ts` enforces these import rules and the source-root layout.
 
 Before adding a new Desktop source file:
 
 1. Identify its feature or domain owner.
 2. Place it inside that feature boundary.
-3. Do not default to `src/views/`.
-4. Do not default to the root of `src/neutron/`.
-5. Do not create a new shared abstraction without evidence of
+3. Do not default to the root of `src/neutron/`.
+4. Do not create a new shared abstraction without evidence of
    cross-feature reuse.
 
 Neutron dependency direction:
@@ -201,7 +192,7 @@ Before adding Neutron source:
 ## 6. Desktop shell composition
 
 The shell composes workspace views. It does not own feature behavior.
-`App.tsx` is the composition root: it wires focused controllers and renders
+`app/shell/App.tsx` is the composition root: it wires focused controllers and renders
 `DesktopShell`. Do not add product logic, daemon calls, or feature branching
 to `App.tsx`.
 
@@ -216,7 +207,7 @@ WorkspaceContent
   ↓
 workspace view registry
   ↓
-public feature entrypoints and the remaining views
+public feature entrypoints
 ```
 
 - `DesktopShell`, `WorkspaceSidebar`, and `WorkspaceTopbar` are presentation.
@@ -224,11 +215,9 @@ public feature entrypoints and the remaining views
   palette trigger, cancel button, and theme toggle. They do not call the
   daemon or decide feature behavior.
 - `WorkspaceContent` renders the active view through
-  `workspace-view-registry.tsx`. That registry is a static, typed map from
+  `app/view-registry/workspace-view-registry.tsx`. That registry is a static, typed map from
   `WorkspaceView` to a render function. It imports only public feature
-  entrypoints (`AdoptionPreviewPage`, `FoundationWorkshopView`,
-  `ExternalSpecializedPackPreviewPage`), `NeutronWorkspace`, and the views
-  that still live in `views/`. It does not load modules by string, own remote
+  entrypoints and `NeutronWorkspace`. It does not load modules by string, own remote
   operations, or fall back to Overview for an unhandled view.
 - Do not add a new `if (activeView === ...)` branch in the shell. Add the
   view to the navigation catalog and the registry together. A missing view

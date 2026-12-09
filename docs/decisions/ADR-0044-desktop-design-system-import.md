@@ -36,7 +36,7 @@ would have surfaced as a cosmetic bug rather than as the policy violation it is.
 
 ## Decision
 
-Import a scoped subset of the design system into `apps/desktop/src/design/`,
+Import a scoped subset of the design system into `apps/desktop/src/shared/ui/`,
 adapted so that the application still makes no external network calls.
 
 ### Scope
@@ -55,9 +55,9 @@ as static assets.
 
 1. **Icons are vendored, not fetched.** `scripts/desktop/generate-design-icons.mjs`
    extracts an explicit allowlist of 26 Lucide glyphs from the `lucide-static`
-   devDependency and emits `src/design/icons/glyphs.ts`, which is committed. The
+   devDependency and emits `src/shared/ui/icons/glyphs.ts`, which is committed. The
    `Icon` component renders inline SVG from that module. Lucide is ISC licensed;
-   attribution is in `src/design/icons/LICENSE.md`.
+   attribution is in `src/shared/ui/icons/LICENSE.md`.
 
    An unknown glyph name renders nothing rather than a placeholder, consistent
    with the honest-capability principle: the product does not show a synthetic
@@ -93,9 +93,9 @@ authored behaviour would misreport state to the user or leak:
 ### Boundaries
 
 The imported system is a library, not a migration. `App.tsx` is unchanged and
-still renders its existing markup; `src/design/styles.css` is loaded before
-`src/styles.css` so application styles win. Adopting the components into the
-Desktop surfaces is separate work, done surface by surface.
+still renders its existing markup; `src/shared/ui/styles.css` is loaded before
+the colocated stylesheets so application styles win. Adopting the components
+into the Desktop surfaces is separate work, done surface by surface.
 
 ## Consequences
 
@@ -174,3 +174,7 @@ though it were the running one displays a value that is not true, which is the
 same defect corrected in `CopyButton`. The default is removed: the version
 renders only when the caller supplies it, and `showVersion` alone renders
 nothing.
+
+## Update 2026-12-09
+
+Paths moved by the Desktop source layout ([PR #698](https://github.com/vitala89/Intentloom/pull/698)).

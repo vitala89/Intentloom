@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import type { NeutronSessionViewmodel } from "@intentloom/protocol";
-import { desktopClient, DesktopBridgeError } from "../../desktop-client.js";
+import {
+  desktopClient,
+  DesktopBridgeError,
+} from "../../shared/ipc/desktop-client.js";
 import { neutronDesktopGraphNodes } from "../graph/neutron-graph-input.js";
 import {
   classifyNeutronInfrastructureError,

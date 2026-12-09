@@ -53,7 +53,7 @@ describe("Desktop legacy Approved Apply isolation (DL)", () => {
   });
 
   it("does not fabricate Apply success or synthetic rollback evidence in App.tsx", () => {
-    const source = readFileSync(join(desktopSrc, "App.tsx"), "utf8");
+    const source = readFileSync(join(desktopSrc, "app/shell/App.tsx"), "utf8");
     expect(source).not.toContain("applied: true");
     expect(source).not.toContain("previous snapshot content");
     expect(source).not.toContain("previousContent");
@@ -66,7 +66,7 @@ describe("Desktop legacy Approved Apply isolation (DL)", () => {
 
   it("does not mount or render the removed legacy Apply control", () => {
     const source = readFileSync(
-      join(desktopSrc, "WorkspaceContent.tsx"),
+      join(desktopSrc, "app/shell/WorkspaceContent.tsx"),
       "utf8",
     );
     expect(source).not.toContain("Approve & Apply Plan");

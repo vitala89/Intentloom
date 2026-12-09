@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { neutronDesktopMethods } from "../../../apps/desktop/src/desktop-client-neutron.js";
+import { neutronDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-neutron.js";
 import {
   APPROVED_APPLY_METHOD,
   NEUTRON_GRAPH_CANCEL_METHOD,
@@ -357,7 +357,7 @@ describe("Neutron N6 Slice 3 Desktop task graph", () => {
       "src/neutron/graph/NeutronGraphSummary.tsx",
       "src/neutron/graph/NeutronTaskNodeCard.tsx",
       "src/neutron/session/use-neutron-session.ts",
-      "src/desktop-client-neutron.ts",
+      "src/shared/ipc/desktop-client-neutron.ts",
       "src/neutron/graph/neutron-graph-parse.ts",
       "src/neutron/graph/neutron-graph-parse-node.ts",
     ];

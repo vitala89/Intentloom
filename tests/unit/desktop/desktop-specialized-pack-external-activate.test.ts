@@ -19,7 +19,7 @@ import {
   type ExternalSpecializedPackApplyViewModel,
   type ExternalSpecializedPackPreviewViewModel,
 } from "@intentloom/protocol";
-import { specializedPackExternalDesktopMethods } from "../../../apps/desktop/src/desktop-client-specialized-pack-external.js";
+import { specializedPackExternalDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-specialized-pack-external.js";
 import {
   activateExternalSpecializedPackFromApproval,
   canActivateExternalSpecializedPack,

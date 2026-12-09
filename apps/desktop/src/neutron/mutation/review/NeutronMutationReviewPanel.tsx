@@ -1,9 +1,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import type { NeutronMutationReviewFileView } from "@intentloom/protocol";
-import { Button } from "../../../design/components/core/Button.js";
-import { Card } from "../../../design/components/layout/Card.js";
-import { EmptyState } from "../../../design/components/states/EmptyState.js";
-import { StatusChip } from "../../../design/components/status/StatusChip.js";
+import { Button } from "../../../shared/ui/core/Button.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { EmptyState } from "../../../shared/ui/states/EmptyState.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
 import {
   NeutronMutationReviewApply,
   mutationRecoveryScopeNotice,

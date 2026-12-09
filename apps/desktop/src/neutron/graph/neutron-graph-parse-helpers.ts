@@ -1,4 +1,4 @@
-import { DesktopBridgeError } from "../../desktop-client.js";
+import { DesktopBridgeError } from "../../shared/ipc/desktop-client.js";
 
 export function failGraphParse(message: string): never {
   throw new DesktopBridgeError(message, "bounded_validation_failed");

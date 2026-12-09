@@ -7,9 +7,9 @@ import {
   NEUTRON_SESSION_CREATE_METHOD,
   SESSION_GET_METHOD,
 } from "@intentloom/protocol";
-import { neutronDesktopMethods } from "../../../apps/desktop/src/desktop-client-neutron.js";
-import { workspaceViews } from "../../../apps/desktop/src/workspace-navigation.js";
-import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/workspace-command-options.js";
+import { neutronDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-neutron.js";
+import { workspaceViews } from "../../../apps/desktop/src/app/view-registry/workspace-navigation.js";
+import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/app/shell/workspace-command-options.js";
 import {
   authoritativeSessionFromModelText,
   classifyNeutronInfrastructureError,
@@ -123,7 +123,7 @@ describe("Neutron N6 Slice 1 Desktop session shell", () => {
 
   it("does not import provider clients or Approved Apply from the Neutron path", () => {
     const files = [
-      "src/desktop-client-neutron.ts",
+      "src/shared/ipc/desktop-client-neutron.ts",
       "src/neutron/NeutronWorkspace.tsx",
       "src/neutron/session/use-neutron-session.ts",
       "src/neutron/result/NeutronResult.tsx",

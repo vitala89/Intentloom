@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ShellErrorBoundary } from "../../../apps/desktop/src/shell/ShellErrorBoundary.js";
+import { ShellErrorBoundary } from "../../../apps/desktop/src/app/shell/ShellErrorBoundary.js";
 import { axe } from "./desktop-test-setup.js";
 
 const probeMessage = "probe-secret";

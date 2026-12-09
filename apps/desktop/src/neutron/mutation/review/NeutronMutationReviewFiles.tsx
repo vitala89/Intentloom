@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import type { KeyboardEvent } from "react";
 import type { NeutronMutationReviewFileView } from "@intentloom/protocol";
-import { Button } from "../../../design/components/core/Button.js";
+import { Button } from "../../../shared/ui/core/Button.js";
 import { mutationReviewMoveIndex } from "./neutron-mutation-review-keyboard.js";
 
 export interface NeutronMutationReviewFilesProps {

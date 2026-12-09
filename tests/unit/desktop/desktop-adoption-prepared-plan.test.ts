@@ -8,7 +8,7 @@ import {
   parseExistingProjectAdoptionPreparedPlan,
   type ExistingProjectAdoptionPreparedPlan,
 } from "@intentloom/protocol";
-import { existingProjectAdoptionPreparedPlanDesktopMethods } from "../../../apps/desktop/src/desktop-client-adoption-prepared-plan.js";
+import { existingProjectAdoptionPreparedPlanDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-adoption-prepared-plan.js";
 import {
   prepareAdoptionPlan,
   revalidateAdoptionPlan,

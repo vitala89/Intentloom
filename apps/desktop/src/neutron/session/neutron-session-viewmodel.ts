@@ -13,7 +13,7 @@ import {
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
   NEUTRON_SESSION_STATES,
 } from "@intentloom/protocol";
-import { DesktopBridgeError } from "../../desktop-client.js";
+import { DesktopBridgeError } from "../../shared/ipc/desktop-client.js";
 import {
   parseNeutronContextSummary,
   parseNeutronToolActivity,

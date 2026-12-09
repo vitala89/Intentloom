@@ -1,4 +1,4 @@
-import { Button } from "../../design/components/core/Button.js";
+import { Button } from "../../shared/ui/core/Button.js";
 import type { NeutronUiPhase } from "./neutron-session-viewmodel.js";
 
 export interface NeutronComposerProps {

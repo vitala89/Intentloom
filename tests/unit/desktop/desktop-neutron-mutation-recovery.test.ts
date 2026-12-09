@@ -24,7 +24,7 @@ import {
   NEUTRON_MUTATION_APPROVAL_INTENT_ACTION,
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
 } from "../../../packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
-import { desktopDaemonAuthenticated } from "../../../apps/desktop/src/desktop-daemon-ready.js";
+import { desktopDaemonAuthenticated } from "../../../apps/desktop/src/app/workspace/desktop-daemon-ready.js";
 import { NeutronApproveApplyControl } from "../../../apps/desktop/src/neutron/mutation/recovery/NeutronApproveApplyControl.js";
 import { createNeutronMutationRecovery } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";
 import type { NeutronMutationRecoveryController } from "../../../apps/desktop/src/neutron/mutation/recovery/neutron-mutation-recovery-controller.js";

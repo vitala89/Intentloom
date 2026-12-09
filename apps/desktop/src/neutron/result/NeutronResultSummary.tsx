@@ -1,4 +1,4 @@
-import { StatusChip } from "../../design/components/status/StatusChip.js";
+import { StatusChip } from "../../shared/ui/status/StatusChip.js";
 import { outcomeStatusLabel } from "./neutron-evidence-outcome.js";
 import type { NeutronEvidenceProjection } from "./neutron-evidence-projection.js";
 

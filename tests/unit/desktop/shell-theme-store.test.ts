@@ -6,8 +6,8 @@ import { describe, expect, it } from "vitest";
 import {
   shellThemeStorageKey,
   type ShellThemeStorage,
-} from "../../../apps/desktop/src/shell/shell-theme-store.js";
-import { useShellTheme } from "../../../apps/desktop/src/shell/use-shell-theme.js";
+} from "../../../apps/desktop/src/app/shell/shell-theme-store.js";
+import { useShellTheme } from "../../../apps/desktop/src/app/shell/use-shell-theme.js";
 
 describe("shell theme store", () => {
   it("keeps the chosen theme after the shell state remounts", async () => {

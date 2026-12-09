@@ -1,5 +1,5 @@
 import type { NeutronMutationReviewFileView } from "@intentloom/protocol";
-import { DiffViewer } from "../../../design/components/code/DiffViewer.js";
+import { DiffViewer } from "../../../shared/ui/code/DiffViewer.js";
 import {
   MUTATION_REVIEW_BINARY_COPY,
   MUTATION_REVIEW_CONTENT_UNAVAILABLE_COPY,

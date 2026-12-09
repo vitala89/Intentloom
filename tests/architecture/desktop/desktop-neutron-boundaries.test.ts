@@ -60,22 +60,6 @@ const FORBIDDEN_PACKAGES = [
   "@intentloom/daemon",
 ];
 
-const SHELL_FILES = new Set([
-  "App.tsx",
-  "DesktopShell.tsx",
-  "WorkspaceContent.tsx",
-  "WorkspaceSidebar.tsx",
-  "WorkspaceTopbar.tsx",
-  "main.tsx",
-  "use-project-selection.ts",
-  "use-workspace-daemon-session.ts",
-  "use-workspace-operation.ts",
-  "use-workspace-project-reads.ts",
-  "use-workspace-status.ts",
-  "workspace-command-options.ts",
-  "workspace-composition.ts",
-  "workspace-view-registry.tsx",
-]);
 const SHARED_ROOT_MODULES = new Set(["neutron-digest-display.ts"]);
 const DUMPING_GROUND_NAMES = new Set([
   "helpers.ts",
@@ -283,11 +267,10 @@ function recordResolvedNeutronImport(
   violations: string[],
 ): void {
   const target = desktopRelative(resolved);
-  const base = target.slice(target.lastIndexOf("/") + 1);
-  if (SHELL_FILES.has(base) || SHELL_FILES.has(target)) {
+  if (target.startsWith("app/") || target === "main.tsx") {
     violations.push(`${relativePath} imports shell ${target}`);
   }
-  if (target.startsWith("features/") || target.startsWith("views/")) {
+  if (target.startsWith("features/")) {
     violations.push(`${relativePath} imports ${target}`);
   }
   if (!target.startsWith("neutron/")) return;
@@ -332,12 +315,15 @@ function recordOutsideNeutronViolation(
     if (!resolved) continue;
     const target = desktopRelative(resolved);
     if (!target.startsWith("neutron/")) continue;
-    if (relativePath.startsWith("design/")) {
+    if (relativePath.startsWith("shared/ui/")) {
       violations.push(`${relativePath} imports ${target}`);
       continue;
     }
-    if (relativePath.startsWith("desktop-client")) {
-      if (stem(target) !== CLIENT_INTEGRATION) {
+    if (relativePath.startsWith("shared/ipc/")) {
+      if (
+        relativePath !== "shared/ipc/desktop-client-neutron-approve-apply.ts" ||
+        stem(target) !== CLIENT_INTEGRATION
+      ) {
         violations.push(`${relativePath} imports ${target}`);
       }
       continue;
