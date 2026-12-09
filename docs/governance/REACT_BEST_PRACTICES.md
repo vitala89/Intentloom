@@ -7,8 +7,8 @@ These standards govern React 19 and UI development in `apps/desktop` and any fut
 ## 1. React 19 Component Architecture
 
 - **Functional Components & TypeScript**: Use functional components with strict TypeScript props. Export explicit interface types for component props (e.g. `export interface CardProps`).
-- **Module Resolution & Imports**: All relative imports must carry `.js` extensions under `NodeNext` (e.g., `import { Card } from "./design/components/layout/Card.js"`).
-- **No Barrel Files**: Import components directly from their module paths (`./design/components/layout/Card.js`) to keep bundle sizes minimal and avoid circular dependencies.
+- **Module Resolution & Imports**: All relative imports must carry `.js` extensions under `NodeNext` (e.g., `import { Card } from "../../shared/ui/layout/Card.js"`).
+- **No Barrel Files**: Import components directly from their module paths (`../../shared/ui/layout/Card.js`) to keep bundle sizes minimal and avoid circular dependencies.
 - **Composition over Prop Proliferation**: Avoid boolean prop proliferation (`hasHeader`, `isCompact`, `showIcon`, `isRed`). Prefer compound components, explicit discriminated unions, or sub-component slots (`title`, `action`, `footer`).
 
 ---
@@ -60,7 +60,7 @@ app / shell
     ↓
 features
     ↓
-shared UI (design/) and Desktop client adapters
+shared/ui and shared/ipc
     ↓
 typed protocol → Tauri → daemon → application
 ```

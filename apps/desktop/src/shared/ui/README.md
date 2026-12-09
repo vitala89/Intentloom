@@ -5,22 +5,21 @@ Token layer, component library, and brand assets for Intentloom Desktop.
 Imported from the Claude Design project "Intentloom Design System"
 (`ed22f0a4-9bf4-4200-8bf1-889f0f9979c1`). The rationale, scope, and the
 deviations from the authored source are recorded in
-[ADR-0044](../../../../docs/decisions/ADR-0044-desktop-design-system-import.md).
+[ADR-0044](../../../../../docs/decisions/ADR-0044-desktop-design-system-import.md).
 
 ## Layout
 
-| Path         | What it is                                                                 |
-| ------------ | -------------------------------------------------------------------------- |
-| `styles.css` | Entry point. Imports every token file. Loaded once from `src/main.tsx`.    |
-| `tokens/`    | Colours, typography, spacing, radius, elevation, effects, motion, base.    |
-| ``           | React components, grouped by concern.                                      |
-| `fonts/`     | Self-hosted Geist and JetBrains Mono, bundled from `@fontsource-variable`. |
-| `icons/`     | Vendored Lucide glyphs plus attribution.                                   |
-| `assets/`    | Vector logo masters.                                                       |
+| Path          | What it is                                                                 |
+| ------------- | -------------------------------------------------------------------------- |
+| `styles.css`  | Entry point. Imports every token file. Loaded once from `src/main.tsx`.    |
+| `tokens/`     | Colours, typography, spacing, radius, elevation, effects, motion, base.    |
+| Group folders | React components, grouped by concern.                                      |
+| `fonts/`      | Self-hosted Geist and JetBrains Mono, bundled from `@fontsource-variable`. |
+| `icons/`      | Vendored Lucide glyphs plus attribution.                                   |
+| `assets/`     | Vector logo masters.                                                       |
 
-Component groups present: `brand`, `code`, `core`, `data`, `evidence`, `forms`.
-The `layout`, `navigation`, `overlays`, `states`, and `status` groups exist in
-the design project but were not imported; add them when a surface needs them.
+Component groups include `brand`, `code`, `core`, `data`, `evidence`, `forms`,
+`layout`, `navigation`, `overlays`, `states`, and `status`.
 
 ## No external network calls
 
@@ -50,11 +49,12 @@ development builds.
 
 ## Using a component
 
-Relative imports resolve under `NodeNext`, so they carry a `.js` extension:
+Relative imports resolve under `NodeNext`, so they carry a `.js` extension.
+For example, from `src/app/shell/`:
 
 ```tsx
-import { Button } from "./design/core/Button.js";
-import { EvidenceBadge } from "./design/evidence/EvidenceBadge.js";
+import { Button } from "../../shared/ui/core/Button.js";
+import { EvidenceBadge } from "../../shared/ui/evidence/EvidenceBadge.js";
 ```
 
 There is no barrel file: import each component from its own module so unused

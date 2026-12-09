@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-06.
+Last verified: 2026-12-09.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -133,7 +133,9 @@ before a new release or implementation milestone is declared complete.
 
 - Platform first, interfaces second.
 - Desktop depends on public platform contracts. Platform code never depends on
-  Desktop.
+  Desktop. The [Desktop source layout](docs/architecture/ARCHITECTURE.md#desktop-source-layout)
+  places shell composition in `app/`, feature UI in `features/`, and
+  the Tauri client and design system in `shared/ipc/` and `shared/ui/`.
 - All interactive surfaces use shared application operations rather than
   duplicating domain logic.
 - Evidence precedes mutation.

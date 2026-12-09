@@ -210,6 +210,6 @@ are removed in the same change.
 Existing names to avoid include `foundation-w2.ts` (roadmap code),
 `packages/protocol/src/engineering-assessment/common.ts` (bare generic name),
 `packages/application/src/foundation/foundation-cli.ts` (CLI suffix in
-the application layer), `apps/desktop/src/views/` (forbidden directory
-name), and `tests/security-audit-structure-p1h6.test.ts` (the kind word is
+the application layer), and `tests/security-audit-structure-p1h6.test.ts`
+(the kind word is
 not the dotted suffix).

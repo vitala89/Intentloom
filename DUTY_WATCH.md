@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-09, Desktop source layout migration
+
+- **Status:** complete for implementation and local validation.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/desktop-source-layout`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fdesktop-source-layout).
+- **Objective:** implement both steps of the
+  [Desktop source layout design](docs/designs/desktop-source-layout/SYSTEM_DESIGN.md)
+  from [PR #697](https://github.com/vitala89/Intentloom/pull/697) in order.
+- **Completed:** moved the shell, shared UI and IPC, and workspace views.
+  Removed the Desktop cycle and narrowed the import boundaries. Each step
+  has its own commit. The theme from PR #696 and the Neutron cross-subfeature
+  allowlist are preserved. P1K.13 is outside this change.
+- **Validation:** staged checks and `pnpm verify` passed (419 files,
+  3507 tests passed, 3 skipped). Desktop builds preserved the compiled
+  CSS rules. Chromium matched representative computed styles in both
+  themes at 1024px and 1250px. Tauri commands and protocol imports
+  matched the base. Topology tests detected deliberately invalid imports.
+- **Not completed / risks:** pull request review and CI are pending.
+- **Next first action:** review the two migration commits and check CI
+  on the pull request linked above.
+
 ### 2026-12-08, Desktop source layout directory name
 
 - **Status:** complete for the design. Pull request updated. Not merged.
@@ -263,29 +285,3 @@ month, newest first. They are history, not current authority.
   not merged.
 - **Next first action:** review
   [PR #692](https://github.com/vitala89/Intentloom/pull/692).
-
-### 2026-12-06, Desktop interactive test harness
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `test/desktop-interactive-harness`,
-  [PR #691](https://github.com/vitala89/Intentloom/pull/691).
-- **Objective:** give Desktop its own jsdom Vitest project and interactive tests.
-- **Completed:** `tests/unit/desktop/**` is excluded from `classifyTests` and
-  owned only by the jsdom project. `tests/architecture/desktop/**` stays on
-  the Node project. Twenty-five Desktop module tests moved. Feature and
-  Neutron boundary tests moved as file-reading structure tests. The
-  classification test requires every `tests/**/*.test.ts` file to belong to
-  exactly one project. The mutation review selector, Approve & Apply, and
-  Retry verification checks use Testing Library and user-event, with axe.
-  The command palette and modal cover keyboard navigation and focus return.
-  React pins left the root Vitest config. P1K.13 was not changed. The oldest
-  Duty Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed on `c3ee541`: 414 files, 3492 passed,
-  3 skipped. Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
-  `git diff --check` succeeded. Staged checks passed.
-- **Not completed / risks:** axe skips color-contrast because jsdom has no
-  canvas. Other `desktop-*` tests that do not import Desktop source stayed
-  in `tests/`.
-- **Next first action:** review
-  [PR #691](https://github.com/vitala89/Intentloom/pull/691).
