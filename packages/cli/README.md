@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/vitala89/Intentloom/main/apps/desktop/src/design/assets/logo-mark.svg" alt="Intentloom" width="96" height="96">
+  <img src="https://raw.githubusercontent.com/vitala89/Intentloom/main/apps/desktop/src/shared/ui/assets/logo-mark.svg" alt="Intentloom" width="96" height="96">
 </p>
 
 # Intentloom
@@ -58,3 +58,16 @@ See the [repository](https://github.com/vitala89/Intentloom),
 [CLI reference](https://vitala89.github.io/Intentloom/reference/CLI),
 [issue tracker](https://github.com/vitala89/Intentloom/issues), and
 [MIT license](https://github.com/vitala89/Intentloom/blob/main/LICENSE).
+
+## Workspace development
+
+- **Entry points.** The `intentloom` executable runs the bundled CLI. The
+  package also exports `intentloom/package.json`.
+- **Workspace dependencies.** `@intentloom/application`,
+  `@intentloom/evidence-analysis`, `@intentloom/evidence-git`, and
+  `@intentloom/evidence-provider` are development dependencies used to bundle
+  the executable. Source also imports `@intentloom/core`,
+  `@intentloom/protocol`, and `@intentloom/validator` through workspace
+  source aliases.
+- **Tests.** CLI and process suites live in [the repository test tree](https://github.com/vitala89/Intentloom/tree/main/tests)
+  under `cli*.test.ts`.
