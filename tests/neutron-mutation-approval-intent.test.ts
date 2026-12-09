@@ -76,7 +76,7 @@ const SPOOFED_FIELDS = {
   taskId: "task-spoofed",
 } as const;
 
-describe("Neutron mutation D3 approval intent", () => {
+describe("Neutron mutation approval intent", () => {
   it("rejects authority-bearing fields and does not treat intent as approval", () => {
     const root = "/tmp/neutron-d3-intent";
     const intent = approvalIntent(root, "proposal-1");
@@ -484,7 +484,7 @@ describe("Neutron mutation D3 approval intent", () => {
     expect(calls.adapters).toBe(adaptersAfterGraph);
   });
 
-  it("keeps N4 read-only and does not publish an Approve RPC", () => {
+  it("keeps the tool catalog read-only and does not publish an Approve RPC", () => {
     expect([...NEUTRON_READ_ONLY_TOOLS]).toEqual([
       "inspect",
       "doctor",

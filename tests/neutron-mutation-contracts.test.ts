@@ -308,7 +308,7 @@ describe("Neutron mutation security boundary", () => {
     ).toThrow(/mutationAllowed must be false/);
   });
 
-  it("does not register an N4 mutation tool", () => {
+  it("does not register a mutation tool in the read-only catalog", () => {
     const names = listRegisteredNeutronTools().map((tool) => tool.toolName);
     expect(names).toEqual([...NEUTRON_READ_ONLY_TOOLS]);
     expect(names).not.toContain("applyApprovedTransaction");

@@ -36,7 +36,7 @@ const reversed = <T>(values: readonly T[]): T[] => {
   return result;
 };
 
-describe("Specialized Engineering Packs Phase S5: First-Party Pack Catalog and Fixtures", () => {
+describe("First-party specialized pack catalog and fixtures", () => {
   it("validates every first-party specialized pack manifest and detection rule", () => {
     const catalog = validateFirstPartySpecializedPackCatalog(
       FIRST_PARTY_SPECIALIZED_PACKS,

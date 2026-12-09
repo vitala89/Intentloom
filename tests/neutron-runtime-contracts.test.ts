@@ -16,7 +16,7 @@ function loadFixture(): NeutronRuntimeContractSnapshot {
   ) as NeutronRuntimeContractSnapshot;
 }
 
-describe("Neutron N1 runtime contracts", () => {
+describe("Neutron runtime contracts", () => {
   it("prepares a root-bound offline snapshot from the frozen fixture", () => {
     const prepared = prepareNeutronRuntimeContractSnapshot({
       root: "/project",

@@ -132,7 +132,7 @@ function visibleCopy(
   return lines.join("\n");
 }
 
-describe("Neutron N6 Slice 2 Desktop context and tool activity", () => {
+describe("Neutron Desktop context and tool activity", () => {
   it("renders context summary, source rows, and excluded secret paths without secret bodies", () => {
     const text = visibleCopy({
       ...sessionFields(),

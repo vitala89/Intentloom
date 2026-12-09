@@ -70,7 +70,7 @@ function daemonEndpoint(directory: string): string {
     : join(directory, "d.sock");
 }
 
-describe("Engineering Workspace W12 Core: continuous loop daemon RPC", () => {
+describe("Continuous loop daemon RPC", () => {
   it("handles workspace prepare via daemon RPC as read-only ready", async () => {
     const fixture = getContinuousLoopFixture(
       catalog,

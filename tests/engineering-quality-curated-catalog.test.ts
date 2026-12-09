@@ -20,7 +20,7 @@ import {
   validateQuarantineArtifact,
 } from "@intentloom/validator";
 
-describe("Engineering Quality Packs Phase Q10 - Curated Catalog", () => {
+describe("Curated engineering quality pack catalog", () => {
   const sampleEntry: CatalogEntry = FIRST_PARTY_CATALOG_ENTRIES[0];
 
   describe("Catalog Search & Inspection", () => {

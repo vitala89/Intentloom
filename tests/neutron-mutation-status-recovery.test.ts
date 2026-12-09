@@ -70,7 +70,7 @@ const SPOOF_KEYS = [
   "state",
 ] as const;
 
-describe("Desktop mutation D5 status recovery", () => {
+describe("Desktop mutation status recovery", () => {
   it("recovers applied status after the response is discarded and the host restarts", async () => {
     const ready = await prepared();
     const applied = await approve(ready);
@@ -555,7 +555,7 @@ describe("Desktop mutation D5 status recovery", () => {
     expect(missed).not.toHaveProperty("applied");
   });
 
-  it("publishes a read-only status method and leaves N4 unchanged", () => {
+  it("publishes a read-only status method and preserves the tool catalog", () => {
     expect(WORKSPACE_DAEMON_REQUEST_METHODS).toContain(
       NEUTRON_MUTATION_STATUS_GET_METHOD,
     );

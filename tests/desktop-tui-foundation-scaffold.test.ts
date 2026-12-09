@@ -44,7 +44,7 @@ function seedApprovedWorkshop(workshopId: string) {
   approveFoundationBlueprint(workshopId, "recommended", "reviewer");
 }
 
-describe("Engineering Workspace W6 Client: Desktop and TUI scaffold viewmodels", () => {
+describe("Foundation scaffold planner Desktop and TUI viewmodels", () => {
   it("renders scaffold prepare text with tree, deps, capabilities, and checks", () => {
     seedApprovedWorkshop("fnd_fixture_scaffold_client_prepare");
     const prepare = prepareProjectScaffold(

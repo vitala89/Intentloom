@@ -84,7 +84,7 @@ async function startInceptionDaemon() {
   return { endpoint: daemon.endpoint, token };
 }
 
-describe("Engineering Workspace W1: inception daemon RPC", () => {
+describe("Inception daemon RPC", () => {
   it("returns CLI-equivalent viewmodels for frozen fixtures", async () => {
     const catalog = await loadInceptionFixtureCatalog(fixturePath);
     installInceptionFixtureCatalog(catalog);

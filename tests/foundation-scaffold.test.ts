@@ -41,7 +41,7 @@ function seedApprovedWorkshop(workshopId: string, idea: string) {
   approveFoundationBlueprint(workshopId, "recommended", "reviewer");
 }
 
-describe("Engineering Workspace W6: foundation scaffold planner", () => {
+describe("Foundation scaffold planner", () => {
   it("fails closed without an approved blueprint", () => {
     createFoundationWorkshop({
       root: "/tmp/foundation-scaffold-unapproved",

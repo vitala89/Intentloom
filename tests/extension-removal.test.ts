@@ -91,7 +91,7 @@ function runtime(overrides: Partial<ExtensionRemovalRuntime> = {}) {
   } satisfies ExtensionRemovalRuntime;
 }
 
-describe("Phase E6: safe extension removal and rollback", () => {
+describe("Safe extension removal and rollback", () => {
   it("previews read-only targets, retained notices, and project-owned files", async () => {
     const { fs, artifact, config } = fixture();
     const originalLock = await fs.read(lockfilePath);

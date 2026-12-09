@@ -157,7 +157,7 @@ function graphSnapshot(overrides: Record<string, unknown> = {}) {
   });
 }
 
-describe("Neutron N6 Slice 4 evidence and provenance", () => {
+describe("Neutron Desktop evidence and provenance", () => {
   it("shows graph completed with accepted false without inventing acceptance", () => {
     const vm = parseNeutronDesktopViewmodel({
       ...sessionFields(),

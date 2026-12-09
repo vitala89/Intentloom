@@ -184,7 +184,7 @@ function visible(graph: NeutronGraphSnapshot, responseText = ""): string {
   ].join("\n");
 }
 
-describe("Neutron N6 Slice 3 Desktop task graph", () => {
+describe("Neutron Desktop task graph", () => {
   it("renders graph summary, node state, and dependencies", () => {
     const text = visible(
       snapshot({

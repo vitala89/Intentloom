@@ -8,7 +8,7 @@ import {
 } from "@intentloom/application";
 import { validateScaffoldPlan } from "@intentloom/validator";
 
-describe("Project Inception Minimal Scaffold Planner (Phase I5)", () => {
+describe("Project inception minimal scaffold planner", () => {
   it("generates a deterministic scaffold plan for minimal TypeScript library", () => {
     const session = createInceptionSession({
       root: "/tmp/planner-test",

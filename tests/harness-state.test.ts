@@ -10,7 +10,7 @@ import {
   type HarnessCheckpointRecord,
 } from "../packages/application/src/harness/harness-state.js";
 
-describe("harness durable state, tracing, resume, and replay (Phase H4)", () => {
+describe("Harness durable state, tracing, resume, and replay", () => {
   const mockScenario: HarnessScenario = {
     schemaVersion: 1,
     scenarioId: "scenario-h4-test",

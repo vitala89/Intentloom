@@ -39,7 +39,7 @@ function seedApprovedWorkshop(workshopId: string, idea: string) {
   approveFoundationBlueprint(workshopId, "recommended", "reviewer");
 }
 
-describe("Engineering Workspace W7: foundation scaffold apply", () => {
+describe("Foundation scaffold apply", () => {
   it("applies transactionally to an empty root with revalidation", () => {
     seedApprovedWorkshop(
       "fnd_fixture_scaffold_apply",

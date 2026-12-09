@@ -55,7 +55,7 @@ const FORBIDDEN = [
   "issueNeutronMutationApproval",
 ] as const;
 
-describe("post-D5 verification-only retry", () => {
+describe("Neutron verification-only retry after mutation recovery", () => {
   it("recovers a failed verification without a second Apply", async () => {
     const writes = { count: 0 };
     const turns = { count: 0 };
@@ -358,7 +358,7 @@ describe("post-D5 verification-only retry", () => {
     expect((await retry(ready)).verificationStatus).toBe("verification-failed");
   });
 
-  it("keeps N4 and mutation authority unchanged", () => {
+  it("keeps the read-only tool catalog and mutation authority unchanged", () => {
     expect([...NEUTRON_READ_ONLY_TOOLS]).toEqual([
       "inspect",
       "doctor",

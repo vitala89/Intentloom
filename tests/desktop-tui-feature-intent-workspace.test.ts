@@ -15,7 +15,7 @@ import {
 
 const catalog = loadFeatureIntentFixtureCatalog();
 
-describe("Engineering Workspace W10 Client: Desktop and TUI viewmodels", () => {
+describe("Feature intent Desktop and TUI viewmodels", () => {
   it("builds panel viewmodels for frozen fixture IDs", async () => {
     for (const fixtureId of FEATURE_INTENT_FIXTURE_IDS) {
       const fixture = getFeatureIntentFixture(catalog, fixtureId);

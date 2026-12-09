@@ -71,7 +71,7 @@ function reversed<T>(values: readonly T[]): T[] {
   return result;
 }
 
-describe("Engineering Quality Packs (Phase Q9)", () => {
+describe("External engineering quality pack import", () => {
   it.each<ExternalQualityPackSource["kind"]>([
     "package",
     "git",

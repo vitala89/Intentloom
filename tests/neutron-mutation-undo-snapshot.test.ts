@@ -523,7 +523,7 @@ describe("undo snapshot durability", () => {
     ).toBeUndefined();
   });
 
-  it("rejects a truncated manifest and keeps a pre-U2 record unavailable", async () => {
+  it("rejects a truncated manifest and keeps a legacy undo record unavailable", async () => {
     const ready = await prepared();
     const transactionId = await applied(ready);
     const raw = await readFile(

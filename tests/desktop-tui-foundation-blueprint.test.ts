@@ -40,7 +40,7 @@ function seedWorkshop(workshopId: string) {
   });
 }
 
-describe("Engineering Workspace W4 Client: Desktop and TUI blueprint viewmodels", () => {
+describe("Foundation blueprint Desktop and TUI viewmodels", () => {
   it("renders blueprint proposal text with tier candidates and metadata", () => {
     seedWorkshop("fnd_fixture_blueprint_client_proposal");
     const proposal = proposeFoundationBlueprints(

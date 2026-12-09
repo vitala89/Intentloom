@@ -69,7 +69,7 @@ function daemonEndpoint(directory: string): string {
     : join(directory, "daemon.sock");
 }
 
-describe("Engineering Workspace W10 Core: feature intent daemon RPC", () => {
+describe("Feature intent daemon RPC", () => {
   it("handles workspace prepare via daemon RPC", async () => {
     const fixture = getFeatureIntentFixture(
       catalog,

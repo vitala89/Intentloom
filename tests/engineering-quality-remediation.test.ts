@@ -21,7 +21,7 @@ function sha256(content: string): string {
   return createHash("sha256").update(content, "utf8").digest("hex");
 }
 
-describe("Engineering Quality Phase Q16: Assisted Remediation", () => {
+describe("Assisted engineering quality remediation", () => {
   const proposal: QualityRemediationProposal = {
     id: "prop-001",
     kind: "decomposition-plan",

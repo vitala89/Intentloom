@@ -8,7 +8,7 @@ import {
 } from "@intentloom/application";
 import { validateInceptionConflict } from "@intentloom/validator";
 
-describe("Project Inception Neutron Discovery Loop (Phase I2)", () => {
+describe("Project inception Neutron discovery loop", () => {
   it("evaluates discovery completeness based on required questions", () => {
     let session = createInceptionSession({
       root: "/tmp/discovery-test",

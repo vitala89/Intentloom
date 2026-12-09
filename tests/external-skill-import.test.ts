@@ -29,7 +29,7 @@ Analysis is complete.
 Do not trigger on non-code files.
 `;
 
-describe("Phase C6 Managed External Skill Import Contract", () => {
+describe("Managed external skill import contract", () => {
   it("validates request, normalization, and proposal schemas", () => {
     const content = sampleSkill;
     const sha256 = createHash("sha256").update(content).digest("hex");

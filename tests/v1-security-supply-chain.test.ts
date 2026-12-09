@@ -6,7 +6,7 @@ import {
   getSecurityAuditReport,
 } from "@intentloom/application";
 
-describe("v1.0 Security & Supply Chain Verification (V1_0_STABLE_COMPATIBILITY_PLAN Phase 4)", () => {
+describe("v1.0 security and supply chain verification", () => {
   it("generates deterministic local security audit reports with valid health scores", async () => {
     const fs = createMemoryFileSystem();
     const root = "/secure-project";

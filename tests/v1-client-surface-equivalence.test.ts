@@ -7,7 +7,7 @@ import {
   getInteractiveWorkspaceState,
 } from "@intentloom/application";
 
-describe("v1.0 Client-Surface Readiness & Equivalence (V1_0_STABLE_COMPATIBILITY_PLAN Phase 3)", () => {
+describe("v1.0 client surface readiness and equivalence", () => {
   it("guarantees typed equivalence between application operations and workspace state payload", async () => {
     const fs = createMemoryFileSystem();
     const root = "/equivalence-project";

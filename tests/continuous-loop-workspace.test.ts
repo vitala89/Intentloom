@@ -42,7 +42,7 @@ function fixtureOptions(fixture: ReturnType<typeof getContinuousLoopFixture>) {
   };
 }
 
-describe("Engineering Workspace W12 Core: continuous development loop", () => {
+describe("Continuous development loop orchestration", () => {
   it("lists the five composed operations", () => {
     expect(listContinuousLoopOperations()).toEqual([
       "refreshAssessment",

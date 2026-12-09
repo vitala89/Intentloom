@@ -6,7 +6,7 @@ import {
 } from "@intentloom/application";
 import { QUALITY_POLICY_SCHEMA_URN } from "@intentloom/protocol";
 
-describe("Artifact Classifier & File Metrics (Phase Q2)", () => {
+describe("Artifact classification and file metrics", () => {
   it("classifies files deterministically based on paths and extensions", () => {
     expect(
       classifyEngineeringArtifact({ path: "packages/core/src/index.ts" }),

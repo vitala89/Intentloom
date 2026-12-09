@@ -13,7 +13,7 @@ import {
   createMemoryFileSystem,
 } from "@intentloom/application";
 
-describe("Phase E3: Transactional Extension Resolution & Lockfile Management", () => {
+describe("Transactional extension resolution and lockfile management", () => {
   const baseManifest: ExtensionManifest = {
     extensionId: "org.intentloom.vector-search",
     name: "Vector Search Provider",

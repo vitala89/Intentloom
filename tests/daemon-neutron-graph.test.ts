@@ -143,7 +143,7 @@ async function projectRoot(): Promise<string> {
   return root;
 }
 
-describe("Neutron N6 Slice 3 daemon graph RPC", () => {
+describe("Neutron daemon graph RPC", () => {
   it("parses named graph methods and rejects wildcards", () => {
     const parsed = parseDaemonRequest(
       createNeutronGraphGetRequest(1, "/tmp/project", "s1", "p1"),

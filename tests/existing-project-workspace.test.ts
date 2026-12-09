@@ -17,7 +17,7 @@ import { validateExistingProjectWorkspaceOverview } from "@intentloom/validator"
 
 const catalog = loadExistingProjectFixtureCatalog();
 
-describe("Engineering Workspace W9 Core: existing project workspace orchestration", () => {
+describe("Existing project workspace orchestration", () => {
   it("lists supported scan scopes", () => {
     expect(listExistingProjectScanScopes()).toEqual([
       "quick",

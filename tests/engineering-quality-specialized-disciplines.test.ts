@@ -13,7 +13,7 @@ import {
   validateQualityRoleComposition,
 } from "@intentloom/validator";
 
-describe("Specialized Engineering Packs Phase S1: Canonical Disciplines & Role Composition", () => {
+describe("Specialized engineering pack disciplines and role composition", () => {
   it("registers canonical discipline definitions with valid category and default concerns", () => {
     const desktopDiscipline = registerDisciplineDefinition({
       name: "Desktop Engineering",

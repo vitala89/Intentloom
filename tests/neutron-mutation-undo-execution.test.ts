@@ -153,7 +153,7 @@ describe("host-authorized undo transaction", () => {
     );
   });
 
-  it("keeps a pre-U2 transaction non-undoable", async () => {
+  it("keeps a legacy transaction without restoration data non-undoable", async () => {
     const ready = await appliedReady();
     const file = await approvalFile(ready.durable);
     const record = decodeDurableTransactionRecord(await readFile(file, "utf8"));
@@ -170,7 +170,7 @@ describe("host-authorized undo transaction", () => {
     );
   });
 
-  it("does not delete a pre-U2 created file", async () => {
+  it("preserves a file created by a legacy transaction without restoration data", async () => {
     const ready = await appliedReady(nodeFileSystem, true);
     const file = await approvalFile(ready.durable);
     const record = decodeDurableTransactionRecord(await readFile(file, "utf8"));
@@ -533,7 +533,7 @@ describe("host-authorized undo transaction", () => {
     expect((await undo(ready)).outcome).toBe("undone");
   });
 
-  it("keeps Apply, preflight, verification retry, and N4 unchanged", async () => {
+  it("preserves Apply, preflight, verification retry, and the read-only tool catalog", async () => {
     const ready = await appliedReady();
     const preview = await preflightNeutronMutationUndo({
       directory: ready.durable,

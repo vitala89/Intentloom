@@ -79,7 +79,7 @@ function sessionFields(overrides: Record<string, unknown> = {}) {
   };
 }
 
-describe("Neutron N6 Slice 5 mutation proposal review UI", () => {
+describe("Neutron mutation proposal review UI", () => {
   it("renders canonical proposal fields and not-authorized copy", () => {
     const viewmodel = parseNeutronDesktopViewmodel(
       sessionFields({ mutationProposal: boundProposal() }),

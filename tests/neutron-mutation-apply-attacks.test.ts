@@ -159,7 +159,7 @@ async function applyBound(
   });
 }
 
-describe("Neutron mutation Slice 3 approval and content attacks", () => {
+describe("Neutron mutation approval and content attacks", () => {
   it("rejects forged token, wrong digests, identity, and expiry without writes", async () => {
     const prepared = await project();
     const bound = bind(prepared.root, prepared.digest, sample());

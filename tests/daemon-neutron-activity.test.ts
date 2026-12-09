@@ -95,8 +95,8 @@ async function projectRoot(): Promise<string> {
   return root;
 }
 
-describe("Neutron N6 Slice 2 daemon context and tool activity", () => {
-  it("returns N3 summary and structured inspect activity for the bound turn", async () => {
+describe("Neutron daemon context and tool activity", () => {
+  it("returns a context summary and structured inspect activity for the bound turn", async () => {
     const root = await projectRoot();
     const directory = await mkdtemp(join(tmpdir(), "intentloom-n6-act-ep-"));
     const token = "n".repeat(32);

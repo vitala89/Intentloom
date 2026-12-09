@@ -20,7 +20,7 @@ async function fixtureRoot(): Promise<string> {
   return root;
 }
 
-describe("Specialized Engineering Packs Phase S6: CLI Surface", () => {
+describe("Specialized engineering pack CLI", () => {
   it("executes specialized-packs list returning catalog viewmodel", async () => {
     const res = await runSpecializedPacksCliCommand("list", { json: true });
     expect(res.exitCode).toBe(0);

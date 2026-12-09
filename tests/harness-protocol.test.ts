@@ -7,7 +7,7 @@ import {
   validateHarnessScorecard,
 } from "../packages/validator/src/index.js";
 
-describe("Harness Protocol & Validator (ADR-0052 Phase H1)", () => {
+describe("Harness protocol and validation", () => {
   const validCapabilities = {
     readonlyFs: true,
     writeFs: false,

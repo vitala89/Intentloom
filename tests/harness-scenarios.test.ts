@@ -159,7 +159,7 @@ function requestFor(scenarioCase: HarnessScenarioCase) {
   };
 }
 
-describe("H7 deterministic harness scenario corpus", () => {
+describe("Deterministic harness scenario corpus", () => {
   it("validates and executes the bounded security seed", async () => {
     const validated = validateHarnessScenarioCorpus(corpus);
     const evaluations = [];

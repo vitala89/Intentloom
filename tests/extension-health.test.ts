@@ -54,7 +54,7 @@ function writeLock(
   return fs.write(lockfilePath, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-describe("Phase E5: Extension Doctor Diagnostics & Health Verification", () => {
+describe("Extension doctor diagnostics and health verification", () => {
   it("returns a healthy empty report when no extension lock exists", async () => {
     const fs = createMemoryFileSystem();
     await expect(checkExtensionHealth({ root }, fs)).resolves.toMatchObject({

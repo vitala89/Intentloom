@@ -44,7 +44,7 @@ const scorecard: HarnessScorecard = {
   ],
 };
 
-describe("H8 read-only harness surfaces", () => {
+describe("Read-only harness surfaces", () => {
   it("inspects a scorecard without exposing event or artifact contents", () => {
     const view = inspectHarnessScorecard(scorecard);
 

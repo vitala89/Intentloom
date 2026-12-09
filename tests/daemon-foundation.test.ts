@@ -114,7 +114,7 @@ async function startFoundationDaemon() {
   return { endpoint: daemon.endpoint, token };
 }
 
-describe("Engineering Workspace W2: foundation daemon RPC", () => {
+describe("Foundation daemon RPC", () => {
   it("returns CLI-equivalent viewmodels for frozen fixtures", async () => {
     const catalog = loadFoundationFixtureCatalog(fixturePath);
     installFoundationFixtureCatalog(catalog);

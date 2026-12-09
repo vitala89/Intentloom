@@ -18,7 +18,7 @@ const desktopRoot = join(
   "../../../apps/desktop",
 );
 
-describe("Neutron mutation review D1 Desktop bridge", () => {
+describe("Neutron Desktop mutation review bridge", () => {
   it("uses dedicated typed commands instead of invoke_neutron_request", async () => {
     const calls: { command: string; request: { method: string } }[] = [];
     const methods = neutronMutationReviewDesktopMethods(

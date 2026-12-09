@@ -315,7 +315,7 @@ describe("S8f1 Desktop external specialized pack preview", () => {
   });
 
   describe("Doctor integration", () => {
-    it("detects S8e external specialized-pack doctor findings", () => {
+    it("detects external specialized-pack doctor findings", () => {
       const findings: DoctorFinding[] = [
         {
           code: "specialized-pack-lock-invalid",

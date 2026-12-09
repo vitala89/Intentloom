@@ -50,7 +50,7 @@ const mockFailingScorecard: HarnessScorecard = {
   artifacts: [],
 };
 
-describe("Phase H9 Agentic Harness Adoption Gate & Fail-Closed Enforcement", () => {
+describe("Agentic harness adoption gate and fail-closed enforcement", () => {
   it("validates request and result schemas correctly", () => {
     const req = validateHarnessAdoptionGateRequest({
       schemaVersion: 1,

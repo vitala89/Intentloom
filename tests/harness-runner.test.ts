@@ -9,7 +9,7 @@ import {
   executeHarnessScenario,
 } from "../packages/application/src/index.js";
 
-describe("Harness Runner & Comparison Engine (ADR-0052 Phase H2)", () => {
+describe("Harness runner and comparison engine", () => {
   const defaultCapabilities: HarnessCapabilities = {
     readonlyFs: true,
     writeFs: false,

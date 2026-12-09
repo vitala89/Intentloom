@@ -9,7 +9,7 @@ import {
   validateWorkspaceScaffoldPlan,
 } from "@intentloom/application";
 
-describe("Project Inception Library Workspace Starter (Phase I7)", () => {
+describe("Project inception library workspace starter", () => {
   it("generates a pnpm workspace scaffold plan for pnpm-workspace topology", () => {
     let session = createInceptionSession({
       root: "/tmp/workspace-test",

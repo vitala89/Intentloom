@@ -261,7 +261,7 @@ describe("Neutron mutation review artifact", () => {
     expect(after).toBe(before);
   });
 
-  it("keeps mutationAllowed false and N4 catalog read-only", () => {
+  it("keeps mutationAllowed false and the tool catalog read-only", () => {
     const session = validateNeutronRuntimeSession({
       schemaVersion: NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
       sessionId: "s",

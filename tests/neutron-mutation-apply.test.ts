@@ -201,7 +201,7 @@ async function hostApply(input: {
   });
 }
 
-describe("Neutron mutation Slice 3 host Apply", () => {
+describe("Neutron host mutation apply", () => {
   it("writes reviewed bytes exactly once without undeclared .aif metadata", async () => {
     const project = await prepareProject();
     const result = await hostApply(project);
@@ -401,7 +401,7 @@ describe("Neutron mutation Slice 3 host Apply", () => {
     );
   });
 
-  it("keeps mutationAllowed false and the N4 catalog read-only", () => {
+  it("keeps mutationAllowed false and the tool catalog read-only", () => {
     const session = validateNeutronRuntimeSession({
       schemaVersion: NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
       sessionId: "s",

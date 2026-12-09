@@ -189,7 +189,7 @@ function serializedLeaks(value: unknown, approvalToken: string): boolean {
   );
 }
 
-describe("Neutron mutation Slice 4 verification evidence", () => {
+describe("Neutron mutation verification evidence", () => {
   it("verifies exact reviewed bytes, paths, and post-apply digest", async () => {
     const project = await prepareProject();
     const { result, approval } = await hostApply(project);

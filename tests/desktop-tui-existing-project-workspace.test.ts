@@ -15,7 +15,7 @@ import {
 
 const catalog = loadExistingProjectFixtureCatalog();
 
-describe("Engineering Workspace W9 Client: Desktop and TUI viewmodels", () => {
+describe("Existing project Desktop and TUI viewmodels", () => {
   it("builds workspace viewmodels for frozen fixture IDs", async () => {
     for (const fixtureId of EXISTING_PROJECT_FIXTURE_IDS) {
       const fixture = getExistingProjectFixture(catalog, fixtureId);

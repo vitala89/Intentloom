@@ -91,7 +91,7 @@ describe("Desktop Neutron durable-state host wiring", () => {
     );
   });
 
-  it("does not add mutation RPC, Apply, or an N4 mutation tool", () => {
+  it("does not add mutation RPC, Apply, or a mutation tool to the catalog", () => {
     expect(NEUTRON_READ_ONLY_TOOLS).toEqual([
       "inspect",
       "doctor",
