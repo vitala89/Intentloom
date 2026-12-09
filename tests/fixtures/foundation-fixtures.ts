@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { FoundationWorkshopState } from "@intentloom/protocol";
 import { validateFoundationWorkshopState } from "@intentloom/validator";
-import { seedFoundationWorkshopStore } from "./foundation-workshop-store.js";
+import { seedFoundationWorkshopStore } from "../../packages/application/src/foundation/foundation-workshop-store.js";
 
 export interface FoundationFixtureEntry {
   readonly fixtureId: string;

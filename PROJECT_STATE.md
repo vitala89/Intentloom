@@ -116,6 +116,10 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
+The Project Owner approved [AFS-1](docs/architecture/packages-stabilization/audit-follow-up-slices.md#afs-1-move-test-fixtures-out-of-application-source)
+to separate test fixture loaders from application code. The CLI benchmark
+retains a production evidence drill.
+
 1. **P1K.13 workspace composition bindings.** Design merged (PR #658,
    `7911573`) and corrected (PR #661). Section 28.18 rows 1 to 10 accepted on
    2026-12-04 (PR #663). Row 11 is pending: implementation needs a separate

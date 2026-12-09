@@ -58,6 +58,22 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-09, AFS-1 application test fixtures
+
+- **Status:** implementation ready for review after local validation.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/application-test-fixtures`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fapplication-test-fixtures).
+- **Objective:** implement the approved AFS-1 fixture extraction.
+- **Completed:** moved six test-only loaders and their test imports. Kept the
+  versioned CLI benchmark drill in application code with an explicit synthetic
+  project root. Removed ten naming exception entries for the seven old paths.
+- **Validation:** see the linked pull request for staged checks, full
+  `pnpm verify`, and the CLI benchmark output comparison.
+- **Not completed / risks:** independent review and hosted checks are pending.
+- **Next first action:** review the benchmark output comparison and track
+  the hosted checks on the linked pull request.
+
 ### 2026-12-09, Desktop and workspace READMEs
 
 - **Status:** complete for documentation and local validation.
@@ -253,27 +269,3 @@ month, newest first. They are history, not current authority.
   a browser.
 - **Next first action:** review
   [PR #694](https://github.com/vitala89/Intentloom/pull/694).
-
-### 2026-12-07, Desktop resilience design
-
-- **Status:** complete for the design. Pull request opened. Not merged.
-  Implementation is not started.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/desktop-resilience-basics`,
-  [PR #693](https://github.com/vitala89/Intentloom/pull/693).
-- **Objective:** record the Desktop shell error-boundary and theme-persistence
-  design, and stop before implementation.
-- **Completed:** verified `main` at `e217395`. No error boundary exists under
-  `apps/desktop`, and theme is `useState` defaulting to dark in `App.tsx`.
-  Added `docs/designs/desktop-resilience-basics/SYSTEM_DESIGN.md`. P1K.13
-  was not changed. `PROJECT_STATE.md` was not changed. The oldest Duty
-  Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed on `9dcbcd4`: 415 files, 3494 passed,
-  3 skipped. Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
-  `git diff --check` succeeded. The pre-push hook ran the same gate. Staged
-  checks passed.
-- **Not completed / risks:** Project Owner approval is pending. No runtime
-  code or tests landed. The root fallback stays on dark design tokens.
-  Manual assistive-technology check waits for the implementation build.
-- **Next first action:** Project Owner reviews the design. Do not implement
-  until that approval names this document.

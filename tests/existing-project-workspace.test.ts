@@ -1,10 +1,12 @@
+import {
+  createExistingProjectFixtureFileSystem,
+  getExistingProjectFixture,
+  loadExistingProjectFixtureCatalog,
+} from "./fixtures/existing-project-fixtures.js";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildExistingProjectWorkspaceViewModel,
-  createExistingProjectFixtureFileSystem,
-  getExistingProjectFixture,
-  loadExistingProjectFixtureCatalog,
   listExistingProjectScanScopes,
   prepareExistingProjectWorkspace,
   renderExistingProjectWorkspaceText,

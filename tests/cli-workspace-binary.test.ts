@@ -1,3 +1,11 @@
+import {
+  installInceptionFixtureCatalog,
+  loadInceptionFixtureCatalog,
+} from "./fixtures/inception-fixtures.js";
+import {
+  installFoundationFixtureCatalog,
+  loadFoundationFixtureCatalog,
+} from "./fixtures/foundation-fixtures.js";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
@@ -8,10 +16,6 @@ import {
   createFoundationWorkshop,
   identifyFoundationWorkshopConflicts,
   identifyInceptionSessionConflicts,
-  installFoundationFixtureCatalog,
-  installInceptionFixtureCatalog,
-  loadFoundationFixtureCatalog,
-  loadInceptionFixtureCatalog,
   recordFoundationWorkshopAnswer,
   summarizeFoundationUnderstandingViewmodel,
   summarizeInceptionSessionViewmodel,

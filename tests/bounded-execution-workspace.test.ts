@@ -1,11 +1,13 @@
+import {
+  createBoundedExecutionFixtureFileSystem,
+  getBoundedExecutionFixture,
+  loadBoundedExecutionFixtureCatalog,
+} from "./fixtures/bounded-execution-fixtures.js";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   BOUNDED_EXECUTION_PLAN_APPROVAL,
-  createBoundedExecutionFixtureFileSystem,
-  getBoundedExecutionFixture,
   listBoundedExecutionOperations,
-  loadBoundedExecutionFixtureCatalog,
   prepareBoundedExecutionWorkspace,
   runBoundedExecutionWorkspaceCliCommand,
   buildBoundedExecutionWorkspaceViewModel,

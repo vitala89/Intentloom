@@ -1,14 +1,16 @@
-import { resolve } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
 import {
   FOUNDATION_FIXTURE_IDS,
-  buildFoundationWorkshopProgressFromId,
-  clearFoundationWorkshopStore,
-  evaluateFoundationWorkshopReadiness,
   getFoundationFixtureWorkshop,
   installFoundationFixture,
   installFoundationFixtureCatalog,
   loadFoundationFixtureCatalog,
+} from "./fixtures/foundation-fixtures.js";
+import { resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  buildFoundationWorkshopProgressFromId,
+  clearFoundationWorkshopStore,
+  evaluateFoundationWorkshopReadiness,
   renderFoundationWorkshopProgressText,
   renderFoundationWorkshopShellText,
   runFoundationCliCommand,

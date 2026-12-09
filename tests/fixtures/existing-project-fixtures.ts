@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { ExistingProjectScanScope } from "@intentloom/protocol";
-import { createMemoryFileSystem, type FileSystem } from "./host-file-system.js";
+import {
+  createMemoryFileSystem,
+  type FileSystem,
+} from "../../packages/application/src/host-file-system.js";
 
 export interface ExistingProjectFixtureExpectation {
   readonly inspectProfile: string;

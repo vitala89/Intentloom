@@ -1,13 +1,13 @@
+import {
+  getFeatureIntentFixture,
+  loadFeatureIntentFixtureCatalog,
+} from "./fixtures/feature-intent-fixtures.js";
 import { createConnection } from "node:net";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  getFeatureIntentFixture,
-  loadFeatureIntentFixtureCatalog,
-} from "@intentloom/application";
 import {
   FEATURE_INTENT_WORKSPACE_ANALYZE_METHOD,
   FEATURE_INTENT_WORKSPACE_PREPARE_METHOD,

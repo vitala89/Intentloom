@@ -6,7 +6,7 @@ import {
   clearInceptionSessionStore,
   registerInceptionSession,
   seedInceptionSessionStore,
-} from "./inception-session-store.js";
+} from "../../packages/application/src/inception/inception-session-store.js";
 
 export interface InceptionFixtureEntry {
   readonly fixtureId: string;

@@ -1,11 +1,13 @@
+import {
+  createContinuousLoopFixtureFileSystem,
+  getContinuousLoopFixture,
+  loadContinuousLoopFixtureCatalog,
+} from "./fixtures/continuous-loop-fixtures.js";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CONTINUOUS_LOOP_MEMORY_APPROVAL,
-  createContinuousLoopFixtureFileSystem,
-  getContinuousLoopFixture,
   listContinuousLoopOperations,
-  loadContinuousLoopFixtureCatalog,
   prepareContinuousLoopWorkspace,
   runContinuousLoopWorkspaceCliCommand,
   buildContinuousLoopWorkspaceViewModel,

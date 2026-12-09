@@ -133,7 +133,12 @@ describe("H9 performance benchmark runner", () => {
       expect(exitCode).toBe(0);
       const parsed = JSON.parse(output.join("\n")) as HarnessBenchmarkResult;
       expect(parsed.status).toBe("observed");
-      expect(parsed.stageSummaries).toHaveLength(6);
+      expect(parsed.fixtureVersion).toBe("h9-evidence-drill@1");
+      expect(parsed.scenarioId).toBe("scenario:h9-evidence-drill");
+      expect(parsed.stageSummaries.map(({ stage }) => stage)).toEqual(
+        STAGE_IDS,
+      );
+      expect(parsed.diagnostics).toEqual([]);
       expect(() => validateHarnessBenchmarkResult(parsed)).not.toThrow();
     });
 

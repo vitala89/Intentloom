@@ -1,7 +1,7 @@
-# Audit follow-up slices (Proposed)
+# Audit follow-up slices
 
 The Project Owner assigns the number and the approval for each slice.
-Status for every slice below is **Proposed**. This section records scope.
+Each slice records its own status and scope.
 P1K.13 and every other stage stay as they are.
 
 Names and the grandfather list follow
@@ -17,11 +17,12 @@ rescanning so full files are tokenized), resolved to files within each package
 when it contains more than one file, recording both import edges and re-export
 edges in [`dependency-exceptions.json`](../../governance/dependency-exceptions.json).
 
-## Move test fixtures out of application source
+## AFS-1: Move test fixtures out of application source
 
-**Scope.** Move the fixture modules that live under
-`packages/application/src` into `tests/`. Fixture catalogs are test data.
-Application source stops re-exporting them.
+**Scope.** Move the six test-only fixture modules under
+`packages/application/src` into `tests/fixtures/` and remove their application
+re-exports. Keep the versioned benchmark workload in application code as a
+benchmark drill with an explicit synthetic project root.
 
 **Affected files.**
 
@@ -46,13 +47,15 @@ These modules re-export or import those fixtures:
 
 **Acceptance criteria.**
 
-- The seven fixture modules live under `tests/`.
+- The six test-only fixture modules live under `tests/fixtures/`.
+- The CLI benchmark uses the production drill and preserves its output contract.
 - `packages/application/src` has no file whose stem ends in `-fixtures`.
 - Application production modules do not import or re-export those fixture catalogs.
 - The `layer-suffix` grandfather entries for the seven fixture paths are removed in the same change.
 - Existing fixture behavior tests still pass.
 
-**Status.** Proposed.
+**Status.** Approved for implementation as AFS-1 by the Project Owner,
+including the production benchmark drill.
 
 ## Rename milestone-named production files and export subpaths
 

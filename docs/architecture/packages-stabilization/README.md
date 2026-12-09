@@ -74,8 +74,8 @@ These files hold the P1A audit. They are not later implementation slices.
 | Appendix A. Per-file inventory                                        | [per-file-inventory.md](per-file-inventory.md)             |
 | Appendix B. Measurement commands                                      | [measurement-commands.md](measurement-commands.md)         |
 
-## Audit follow-up slices (Proposed)
+## Audit follow-up slices
 
 The Project Owner assigns the number and the approval. Scope, affected
-files, acceptance criteria, and the Proposed status are in
+files, acceptance criteria, and slice status are in
 [Audit follow-up slices](audit-follow-up-slices.md).

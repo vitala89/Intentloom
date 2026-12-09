@@ -1,13 +1,15 @@
-import { resolve } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
 import {
   INCEPTION_FIXTURE_IDS,
-  buildInceptionSessionProgressFromId,
-  clearInceptionSessionStore,
   getInceptionFixtureSession,
   installInceptionFixture,
   installInceptionFixtureCatalog,
   loadInceptionFixtureCatalog,
+} from "./fixtures/inception-fixtures.js";
+import { resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  buildInceptionSessionProgressFromId,
+  clearInceptionSessionStore,
   renderInceptionNewProjectShellText,
   renderInceptionSessionProgressText,
   runInceptionCliCommand,

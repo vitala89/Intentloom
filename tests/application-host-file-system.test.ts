@@ -27,6 +27,15 @@ async function withTemp(run: (root: string) => Promise<void>): Promise<void> {
 }
 
 describe("application host filesystem extraction", () => {
+  it("keeps test fixture modules out of application source", () => {
+    const sourceFiles = readdirSync("packages/application/src", {
+      recursive: true,
+    });
+    expect(sourceFiles.filter((file) => file.endsWith("-fixtures.ts"))).toEqual(
+      [],
+    );
+  });
+
   it("keeps the port and adapters importable from the application root", () => {
     expect(createMemoryFileSystem).toBe(hostCreateMemoryFileSystem);
     expect(nodeFileSystem).toBe(hostNodeFileSystem);
@@ -314,7 +323,6 @@ describe("application host filesystem extraction", () => {
     );
     expect(featureNames).toEqual(
       expect.arrayContaining([
-        "feature-intent-fixtures.ts",
         "feature-intent-scope.ts",
         "feature-intent-workspace.ts",
         "feature-intent-workspace-cli.ts",
@@ -377,7 +385,6 @@ describe("application host filesystem extraction", () => {
       expect.arrayContaining([
         "bounded-execution-apply.ts",
         "bounded-execution-capability.ts",
-        "bounded-execution-fixtures.ts",
         "bounded-execution-task.ts",
         "bounded-execution-w11.ts",
         "bounded-execution-workspace-cli.ts",
@@ -437,7 +444,6 @@ describe("application host filesystem extraction", () => {
     expect(flatNames).toEqual(
       expect.arrayContaining([
         "continuous-loop-apply.ts",
-        "continuous-loop-fixtures.ts",
         "continuous-loop-w12.ts",
         "continuous-loop-workspace-cli.ts",
         "continuous-loop-workspace.ts",
@@ -500,7 +506,6 @@ describe("application host filesystem extraction", () => {
       "foundation-discovery-client-viewmodel.ts",
       "foundation-discovery-turn.ts",
       "foundation-discovery-viewmodel-renderers.ts",
-      "foundation-fixtures.ts",
       "foundation-readiness.ts",
       "foundation-scaffold-apply-revalidation.ts",
       "foundation-scaffold-apply-store.ts",
@@ -576,7 +581,6 @@ describe("application host filesystem extraction", () => {
       "inception-cli.ts",
       "inception-client-viewmodel.ts",
       "inception-discovery.ts",
-      "inception-fixtures.ts",
       "inception-package-name.ts",
       "inception-scaffold-apply.ts",
       "inception-scaffold-planner.ts",

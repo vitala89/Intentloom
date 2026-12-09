@@ -1,11 +1,13 @@
-import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
 import {
   FEATURE_INTENT_FIXTURE_IDS,
-  buildFeatureIntentWorkspaceViewModel,
   createFeatureIntentFixtureFileSystem,
   getFeatureIntentFixture,
   loadFeatureIntentFixtureCatalog,
+} from "./fixtures/feature-intent-fixtures.js";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildFeatureIntentWorkspaceViewModel,
   prepareFeatureIntentWorkspace,
   renderFeatureIntentWorkspaceText,
   runFeatureIntentWorkspaceCliCommand,

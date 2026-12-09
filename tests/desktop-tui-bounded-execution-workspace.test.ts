@@ -1,11 +1,13 @@
-import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
 import {
   BOUNDED_EXECUTION_FIXTURE_IDS,
-  buildBoundedExecutionWorkspaceViewModel,
   createBoundedExecutionFixtureFileSystem,
   getBoundedExecutionFixture,
   loadBoundedExecutionFixtureCatalog,
+} from "./fixtures/bounded-execution-fixtures.js";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildBoundedExecutionWorkspaceViewModel,
   prepareBoundedExecutionWorkspace,
   renderBoundedExecutionWorkspaceText,
   runBoundedExecutionWorkspaceCliCommand,

@@ -1,13 +1,13 @@
+import {
+  getExistingProjectFixture,
+  loadExistingProjectFixtureCatalog,
+} from "./fixtures/existing-project-fixtures.js";
 import { createConnection } from "node:net";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  getExistingProjectFixture,
-  loadExistingProjectFixtureCatalog,
-} from "@intentloom/application";
 import {
   EXISTING_PROJECT_WORKSPACE_PREPARE_METHOD,
   createExistingProjectWorkspacePrepareRequest,
