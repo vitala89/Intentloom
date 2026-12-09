@@ -1,10 +1,10 @@
-import { Card } from "../shared/ui/layout/Card.js";
-import { StatusChip } from "../shared/ui/status/StatusChip.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
 import {
   formatList,
   formatYesNo,
   type ContinuousLoopPanelState,
-} from "./continuous-loop-view-helpers.js";
+} from "../model/continuous-loop-view-helpers.js";
 
 function gateTone(
   gate: string,

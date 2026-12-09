@@ -270,7 +270,7 @@ function recordResolvedNeutronImport(
   if (target.startsWith("app/") || target === "main.tsx") {
     violations.push(`${relativePath} imports shell ${target}`);
   }
-  if (target.startsWith("features/") || target.startsWith("views/")) {
+  if (target.startsWith("features/")) {
     violations.push(`${relativePath} imports ${target}`);
   }
   if (!target.startsWith("neutron/")) return;

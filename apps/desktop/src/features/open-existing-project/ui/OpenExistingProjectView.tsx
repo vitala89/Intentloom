@@ -3,14 +3,14 @@ import type {
   ExistingProjectScanScope,
   ExistingProjectViewmodelPayload,
 } from "@intentloom/protocol";
-import { Card } from "../shared/ui/layout/Card.js";
-import { Button } from "../shared/ui/core/Button.js";
-import { EmptyState } from "../shared/ui/states/EmptyState.js";
-import { StatusChip } from "../shared/ui/status/StatusChip.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { Button } from "../../../shared/ui/core/Button.js";
+import { EmptyState } from "../../../shared/ui/states/EmptyState.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
 import {
   desktopClient,
   DesktopBridgeError,
-} from "../shared/ipc/desktop-client.js";
+} from "../../../shared/ipc/desktop-client.js";
 
 export type ExistingProjectClientSurfaceState =
   "empty" | "loading" | "ready" | "error" | "unsupported";

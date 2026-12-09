@@ -1,11 +1,12 @@
+import "./timeline-view.css";
 import { useState } from "react";
 import type {
   ProjectTimelineEvent,
   ProjectTimelineResult,
 } from "@intentloom/protocol";
-import { StatusChip } from "../shared/ui/status/StatusChip.js";
-import { EmptyState } from "../shared/ui/states/EmptyState.js";
-import { Button } from "../shared/ui/core/Button.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
+import { EmptyState } from "../../../shared/ui/states/EmptyState.js";
+import { Button } from "../../../shared/ui/core/Button.js";
 
 export type TimelineStatus =
   | "idle"

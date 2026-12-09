@@ -1,9 +1,9 @@
-import { Card } from "../shared/ui/layout/Card.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
 import {
   formatList,
   formatYesNo,
   type BoundedExecutionPanelState,
-} from "./bounded-execution-view-helpers.js";
+} from "../model/bounded-execution-view-helpers.js";
 
 export function BoundedExecutionResultCards({
   panel,

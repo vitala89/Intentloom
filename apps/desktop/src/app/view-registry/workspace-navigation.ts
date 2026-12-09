@@ -1,12 +1,6 @@
-export type WorkspaceInspectStatus =
-  | "idle"
-  | "loading"
-  | "ready"
-  | "stale"
-  | "invalid-root"
-  | "disconnected"
-  | "protocol-mismatch"
-  | "error";
+import type { InspectStatus } from "../../shared/ui/status/inspection-status.js";
+
+export type WorkspaceInspectStatus = InspectStatus;
 
 export type WorkspaceTimelineStatus = WorkspaceInspectStatus | "empty";
 

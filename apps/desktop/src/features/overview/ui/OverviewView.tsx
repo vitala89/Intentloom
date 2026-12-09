@@ -1,12 +1,13 @@
+import "./overview-view.css";
 import type {
   DaemonInfoResult,
   DoctorResult,
   InspectResult,
 } from "@intentloom/protocol";
-import { Card } from "../shared/ui/layout/Card.js";
-import { StatusChip } from "../shared/ui/status/StatusChip.js";
-import { Button } from "../shared/ui/core/Button.js";
-import { Icon } from "../shared/ui/core/Icon.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
+import { Button } from "../../../shared/ui/core/Button.js";
+import { Icon } from "../../../shared/ui/core/Icon.js";
 
 export interface OverviewViewProps {
   root: string | null;

@@ -4,32 +4,6 @@ import { describe, expect, it } from "vitest";
 
 const desktopSrc = join("apps", "desktop", "src");
 
-/** Root files allowed to remain in views/ after Desktop Architecture R1. */
-const PERMITTED_VIEW_ROOT_FILES = [
-  "BoundedExecutionResultCards.tsx",
-  "BoundedExecutionView.tsx",
-  "ContinuousLoopResultCards.tsx",
-  "ContinuousLoopView.tsx",
-  "DiffView.tsx",
-  "DoctorView.tsx",
-  "FeatureIntentView.tsx",
-  "InspectView.tsx",
-  "NewProjectView.tsx",
-  "OpenExistingProjectView.tsx",
-  "OverviewView.tsx",
-  "SettingsView.tsx",
-  "TimelineView.tsx",
-  "bounded-execution-view-helpers.ts",
-  "continuous-loop-view-helpers.ts",
-];
-
-/** Neutron subfeatures are ratcheted in desktop-neutron-boundaries.test.ts. */
-const FEATURE_ROOTS = [
-  "features/adoption/",
-  "features/foundation/",
-  "features/external-specialized-pack/",
-] as const;
-
 const FORBIDDEN_FEATURE_PACKAGES = [
   "@intentloom/application",
   "@intentloom/core",
@@ -39,20 +13,24 @@ const FORBIDDEN_FEATURE_PACKAGES = [
 ];
 
 const SHELL_FEATURE_ENTRYPOINTS = new Set([
+  "features/bounded-execution/ui/BoundedExecutionView",
+  "features/continuous-loop/ui/ContinuousLoopView",
+  "features/diff-review/ui/DiffView",
+  "features/doctor/ui/DoctorView",
+  "features/feature-intent/ui/FeatureIntentView",
+  "features/inspect/ui/InspectView",
+  "features/new-project/ui/NewProjectView",
+  "features/open-existing-project/ui/OpenExistingProjectView",
+  "features/overview/ui/OverviewView",
+  "features/settings/ui/SettingsView",
+  "features/timeline/ui/TimelineView",
   "features/adoption/AdoptionPreviewPage",
   "features/foundation/workshop/FoundationWorkshopView",
   "features/external-specialized-pack/ExternalSpecializedPackPreviewPage",
 ]);
 
-/** Narrow, domain-named modules that outside code may import. */
-const FEATURE_INTEGRATION_SURFACES = new Set([
-  "features/external-specialized-pack/external-specialized-pack-doctor-integration",
-]);
-
-const PUBLIC_FEATURE_SURFACES = new Set([
-  ...SHELL_FEATURE_ENTRYPOINTS,
-  ...FEATURE_INTEGRATION_SURFACES,
-]);
+const DOCTOR_INTEGRATION =
+  "features/external-specialized-pack/external-specialized-pack-doctor-integration";
 
 function toPosix(path: string): string {
   return path.split("\\").join("/");
@@ -96,16 +74,16 @@ function resolveRelative(
 }
 
 function featureRoot(relativePath: string): string | null {
-  return FEATURE_ROOTS.find((root) => relativePath.startsWith(root)) ?? null;
+  return /^features\/[^/]+\//u.exec(relativePath)?.[0] ?? null;
 }
 
 describe("desktop feature boundaries", () => {
-  it("keeps the source root to entry files and the remaining stylesheet", () => {
+  it("keeps the source root to entry files", () => {
     const files = readdirSync(desktopSrc, { withFileTypes: true })
       .filter((entry) => entry.isFile())
       .map((entry) => entry.name)
       .toSorted();
-    expect(files).toEqual(["main.tsx", "styles.css", "vite-env.d.ts"]);
+    expect(files).toEqual(["main.tsx", "vite-env.d.ts"]);
   });
 
   it("loads design-system styles before application styles", () => {
@@ -127,18 +105,6 @@ describe("desktop feature boundaries", () => {
         .map((specifier) => `${desktopRelative(file)} imports ${specifier}`),
     );
     expect(violations).toEqual([]);
-  });
-
-  it("keeps new feature files out of the views root", () => {
-    const entries = readdirSync(join(desktopSrc, "views"));
-    const files = entries.filter((name) =>
-      statSync(join(desktopSrc, "views", name)).isFile(),
-    );
-    const directories = entries.filter((name) =>
-      statSync(join(desktopSrc, "views", name)).isDirectory(),
-    );
-    expect(directories).toEqual([]);
-    expect([...files].sort()).toEqual([...PERMITTED_VIEW_ROOT_FILES].sort());
   });
 
   it("has no cycles inside feature modules", () => {
@@ -178,7 +144,7 @@ describe("desktop feature boundaries", () => {
         const resolved = resolveRelative(file, specifier, sources);
         if (resolved === null) continue;
         const target = desktopRelative(resolved);
-        if (target.startsWith("app/")) {
+        if (target.startsWith("app/") || target === "main.tsx") {
           violations.push(`${relativePath} imports ${target}`);
         }
       }
@@ -253,13 +219,16 @@ function recordFeatureImportViolation(
   if (!resolved) return;
   const target = desktopRelative(resolved);
   const targetFeature = featureRoot(target);
+  if (stem(target) === DOCTOR_INTEGRATION && owner === "features/doctor/") {
+    return;
+  }
   if (targetFeature && targetFeature !== owner) {
     violations.push(`${relativePath} imports ${target}`);
   }
-  if (target.startsWith("views/") || target.startsWith("neutron/")) {
+  if (target.startsWith("neutron/")) {
     violations.push(`${relativePath} imports ${target}`);
   }
-  if (target.startsWith("app/")) {
+  if (target.startsWith("app/") || target === "main.tsx") {
     violations.push(`${relativePath} imports shell ${target}`);
   }
 }
@@ -270,16 +239,18 @@ function recordOutsideImportViolation(
   violations: string[],
 ): void {
   if (relativePath.startsWith("shared/")) {
-    if (
-      target.startsWith("app/") ||
-      target.startsWith("features/") ||
-      target.startsWith("views/")
-    ) {
+    if (target.startsWith("app/") || target.startsWith("features/")) {
       violations.push(`${relativePath} imports ${target}`);
     }
     return;
   }
   if (!featureRoot(target)) return;
-  if (PUBLIC_FEATURE_SURFACES.has(stem(target))) return;
+  if (
+    relativePath.startsWith("app/") &&
+    (SHELL_FEATURE_ENTRYPOINTS.has(stem(target)) ||
+      stem(target) === DOCTOR_INTEGRATION)
+  ) {
+    return;
+  }
   violations.push(`${relativePath} imports ${target}`);
 }

@@ -41,11 +41,9 @@ adapted so that the application still makes no external network calls.
 
 ### Scope
 
-Six component groups are imported: `brand`, `code`, `core`, `data`, `evidence`,
-and `forms` (26 components). Dependency analysis confirmed this subset is
-self-contained: its only external module is `react`. The `layout`, `navigation`,
-`overlays`, `states`, and `status` groups are deliberately **not** imported;
-they will follow when a Desktop surface consumes them.
+The initial import covered six component groups: `brand`, `code`, `core`,
+`data`, `evidence`, and `forms`. The current library also contains `layout`,
+`navigation`, `overlays`, `states`, and `status`.
 
 The full token layer is imported, because the components reference 79 custom
 properties and render unstyled without it. The vector logo masters are imported
@@ -92,10 +90,9 @@ authored behaviour would misreport state to the user or leak:
 
 ### Boundaries
 
-The imported system is a library, not a migration. `App.tsx` is unchanged and
-still renders its existing markup; `src/shared/ui/styles.css` is loaded before
-`src/styles.css` so application styles win. Adopting the components into the
-Desktop surfaces is separate work, done surface by surface.
+The library supplies shared tokens and components. The Desktop entry loads
+`src/shared/ui/styles.css` before the shell and feature stylesheets so
+application styles win.
 
 ## Consequences
 

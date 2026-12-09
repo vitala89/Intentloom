@@ -1,19 +1,12 @@
+import "./inspect-view.css";
 import type { InspectResult } from "@intentloom/protocol";
-import { Card } from "../shared/ui/layout/Card.js";
-import { EmptyState } from "../shared/ui/states/EmptyState.js";
-import { StatusChip } from "../shared/ui/status/StatusChip.js";
-import { Button } from "../shared/ui/core/Button.js";
-import { Icon } from "../shared/ui/core/Icon.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { EmptyState } from "../../../shared/ui/states/EmptyState.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
+import { Button } from "../../../shared/ui/core/Button.js";
+import { Icon } from "../../../shared/ui/core/Icon.js";
 
-export type InspectStatus =
-  | "idle"
-  | "loading"
-  | "ready"
-  | "stale"
-  | "invalid-root"
-  | "disconnected"
-  | "protocol-mismatch"
-  | "error";
+import type { InspectStatus } from "../../../shared/ui/status/inspection-status.js";
 
 export interface InspectViewProps {
   root: string | null;

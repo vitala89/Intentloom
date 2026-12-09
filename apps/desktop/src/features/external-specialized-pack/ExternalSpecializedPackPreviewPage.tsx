@@ -1,3 +1,4 @@
+import "./external-specialized-pack-preview-page.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   ExternalQualityPackActivationApproval,

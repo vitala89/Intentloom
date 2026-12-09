@@ -188,7 +188,7 @@ The terminal UI should remain a local Node.js-compatible presentation layer. The
 Desktop remains a presentation adapter. Feature folders under
 `apps/desktop/src/features/` group product capability, presentation, and
 client-side interaction. They do not own business invariants. Placement
-rules, the `views/` ratchet, Neutron's semantic subfeatures, and shell
+rules, Neutron's semantic subfeatures, and shell
 composition live in
 [REACT_BEST_PRACTICES.md](../governance/REACT_BEST_PRACTICES.md).
 The shell in `apps/desktop/src/app/` composes public feature entrypoints in one window. It is not a

@@ -104,9 +104,6 @@ Current boundaries:
   - `neutron-digest-display.ts` — Neutron-root digest shortening used by
     result, proposal, and review.
 
-- `views/` — temporary home for smaller surfaces (Inspect, Doctor, Diff,
-  Timeline, Settings, Overview, New Project, Open Existing Project, Feature
-  Intent, Bounded Execution, Continuous Loop). It must not become a dumping ground.
 - `app/contributions/` owns extension commands, panels, settings, and the
   view sandbox protocol.
 
@@ -124,18 +121,17 @@ Dependency direction:
   `@intentloom/protocol`.
 - A feature must not import `@intentloom/application`, `@intentloom/core`,
   `@intentloom/daemon`, a provider SDK, or the filesystem.
-- A feature must not import `app/`, `main.tsx`, `views/`, `neutron/`,
+- A feature must not import `app/`, `main.tsx`, `neutron/`,
   or another feature.
-- `shared/ui/` must not import `app/`, features, views, or Neutron.
-- `shared/ipc/` must not import `app/`, features, or views. The approve/apply
+- `shared/ui/` must not import `app/`, features, or Neutron.
+- `shared/ipc/` must not import `app/` or features. The approve/apply
   client may import `NeutronMutationRecoveryPorts` from
   `neutron/mutation/recovery/neutron-mutation-recovery-controller.ts`
   only. That file is the Neutron recovery-port integration surface.
 - Outside code may consume a feature only through an explicit public
   entrypoint or integration module. Private controllers and helpers stay
   inside the feature.
-- The shell render entrypoints are `AdoptionPreviewPage`,
-  `FoundationWorkshopView`, and `ExternalSpecializedPackPreviewPage`.
+- The view registry lists the shell render entrypoints by module.
 - Doctor consumes External Specialized Pack only through
   `external-specialized-pack-doctor-integration.ts`, which exports
   `hasExternalSpecializedPackDoctorFindings`. That module is the feature's
@@ -153,17 +149,14 @@ Dependency direction:
   Aggregate, Entity, Repository, Domain Service, or Value Object types in
   Desktop to mirror tactical DDD.
 
-`tests/architecture/desktop/desktop-feature-boundaries.test.ts` records the permitted `views/`
-root files and these import rules. A new file directly under `views/`
-fails that test until this section and the allowlist change together.
+`tests/architecture/desktop/desktop-feature-boundaries.test.ts` enforces these import rules and the source-root layout.
 
 Before adding a new Desktop source file:
 
 1. Identify its feature or domain owner.
 2. Place it inside that feature boundary.
-3. Do not default to `src/views/`.
-4. Do not default to the root of `src/neutron/`.
-5. Do not create a new shared abstraction without evidence of
+3. Do not default to the root of `src/neutron/`.
+4. Do not create a new shared abstraction without evidence of
    cross-feature reuse.
 
 Neutron dependency direction:
@@ -214,7 +207,7 @@ WorkspaceContent
   ↓
 workspace view registry
   ↓
-public feature entrypoints and the remaining views
+public feature entrypoints
 ```
 
 - `DesktopShell`, `WorkspaceSidebar`, and `WorkspaceTopbar` are presentation.
@@ -224,9 +217,7 @@ public feature entrypoints and the remaining views
 - `WorkspaceContent` renders the active view through
   `app/view-registry/workspace-view-registry.tsx`. That registry is a static, typed map from
   `WorkspaceView` to a render function. It imports only public feature
-  entrypoints (`AdoptionPreviewPage`, `FoundationWorkshopView`,
-  `ExternalSpecializedPackPreviewPage`), `NeutronWorkspace`, and the views
-  that still live in `views/`. It does not load modules by string, own remote
+  entrypoints and `NeutronWorkspace`. It does not load modules by string, own remote
   operations, or fall back to Overview for an unhandled view.
 - Do not add a new `if (activeView === ...)` branch in the shell. Add the
   view to the navigation catalog and the registry together. A missing view

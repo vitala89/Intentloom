@@ -30,6 +30,17 @@ const SHELL_UI = [
 ] as const;
 
 const PUBLIC_FEATURE_ENTRYPOINTS = new Set([
+  "features/bounded-execution/ui/BoundedExecutionView",
+  "features/continuous-loop/ui/ContinuousLoopView",
+  "features/diff-review/ui/DiffView",
+  "features/doctor/ui/DoctorView",
+  "features/feature-intent/ui/FeatureIntentView",
+  "features/inspect/ui/InspectView",
+  "features/new-project/ui/NewProjectView",
+  "features/open-existing-project/ui/OpenExistingProjectView",
+  "features/overview/ui/OverviewView",
+  "features/settings/ui/SettingsView",
+  "features/timeline/ui/TimelineView",
   "features/adoption/AdoptionPreviewPage",
   "features/foundation/workshop/FoundationWorkshopView",
   "features/external-specialized-pack/ExternalSpecializedPackPreviewPage",

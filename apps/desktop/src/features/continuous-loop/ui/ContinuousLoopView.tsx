@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
-import { Card } from "../shared/ui/layout/Card.js";
-import { Button } from "../shared/ui/core/Button.js";
-import { EmptyState } from "../shared/ui/states/EmptyState.js";
-import { StatusChip } from "../shared/ui/status/StatusChip.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { Button } from "../../../shared/ui/core/Button.js";
+import { EmptyState } from "../../../shared/ui/states/EmptyState.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
 import {
   desktopClient,
   DesktopBridgeError,
-} from "../shared/ipc/desktop-client.js";
+} from "../../../shared/ipc/desktop-client.js";
 import { ContinuousLoopResultCards } from "./ContinuousLoopResultCards.js";
 import {
   CONTINUOUS_LOOP_CHANGE_KINDS,
@@ -15,7 +15,7 @@ import {
   parseContinuousLoopViewmodel,
   parseSnapshotJson,
   type ContinuousLoopPanelState,
-} from "./continuous-loop-view-helpers.js";
+} from "../model/continuous-loop-view-helpers.js";
 import type { ContinuousLoopChangeKind } from "@intentloom/protocol";
 
 type SurfaceState = "empty" | "loading" | "ready" | "error" | "unsupported";

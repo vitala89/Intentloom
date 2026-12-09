@@ -335,7 +335,7 @@ describe("S8f1 Desktop external specialized pack preview", () => {
 
     it("links Doctor view to external pack review action", () => {
       const doctorView = readFileSync(
-        join(desktopRoot, "src/views/DoctorView.tsx"),
+        join(desktopRoot, "src/features/doctor/ui/DoctorView.tsx"),
         "utf8",
       );
       expect(doctorView).toContain("Review external specialized pack");

@@ -8,7 +8,6 @@ import App from "./app/shell/App.js";
 import { ShellErrorBoundary } from "./app/shell/ShellErrorBoundary.js";
 import { readShellTheme } from "./app/shell/shell-theme-store.js";
 import { applyShellTheme } from "./app/shell/use-shell-theme.js";
-import "./styles.css";
 
 applyShellTheme(readShellTheme());
 

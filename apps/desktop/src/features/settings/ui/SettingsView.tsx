@@ -1,8 +1,9 @@
+import "./settings-view.css";
 import { useState } from "react";
 import type { DaemonInfoResult } from "@intentloom/protocol";
-import { Card } from "../shared/ui/layout/Card.js";
-import { StatusChip } from "../shared/ui/status/StatusChip.js";
-import { Button } from "../shared/ui/core/Button.js";
+import { Card } from "../../../shared/ui/layout/Card.js";
+import { StatusChip } from "../../../shared/ui/status/StatusChip.js";
+import { Button } from "../../../shared/ui/core/Button.js";
 
 export interface SettingsViewProps {
   theme: "dark" | "light";

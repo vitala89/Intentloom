@@ -103,8 +103,7 @@
 }
 
 @media (max-width: 1100px) {
-  .topbar,
-  .content {
+  .topbar {
     padding-left: 28px;
     padding-right: 28px;
   }

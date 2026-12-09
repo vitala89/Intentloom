@@ -12,7 +12,7 @@ import {
   applyShellTheme,
   useShellTheme,
 } from "../../../apps/desktop/src/app/shell/use-shell-theme.js";
-import { SettingsView } from "../../../apps/desktop/src/views/SettingsView.js";
+import { SettingsView } from "../../../apps/desktop/src/features/settings/ui/SettingsView.js";
 import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/app/shell/workspace-command-options.js";
 import type { WorkspaceView } from "../../../apps/desktop/src/app/view-registry/workspace-navigation.js";
 
