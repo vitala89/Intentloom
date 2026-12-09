@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/desktop/src/design/assets/logo-mark.svg" alt="Intentloom" width="112" height="112">
+  <img src="apps/desktop/src/shared/ui/assets/logo-mark.svg" alt="Intentloom" width="112" height="112">
 </p>
 
 <h1 align="center">Intentloom</h1>
@@ -70,7 +70,7 @@ phases:
 The Desktop application is in development. Its screens are first sketches
 that check how individual parts work. The final UI and UX design and the
 design system are not defined yet. See the
-[Desktop documentation](docs/desktop/README.md).
+[Desktop development guide](apps/desktop/README.md).
 
 ## What works today
 
@@ -333,10 +333,16 @@ explicit approval.
 
 ## Architecture and safety
 
-```text
-Catalog + profiles → core resolver → adapter contracts → target files
-                          ↓
-                    validation + source map + manifest lock
+```mermaid
+flowchart LR
+    Catalog["Catalog and profiles"] --> Core["Core resolver"]
+    Core --> Adapters["Adapter contracts"]
+    Adapters --> Files["Target files"]
+    Catalog --> Validator["Validator"]
+    Core --> Validator
+    Adapters --> Validator
+    Files --> Metadata["Source map and manifest lock"]
+    Metadata --> Validator
 ```
 
 The catalog is the vendor-neutral source of meaning. The core resolves it into a
@@ -353,6 +359,40 @@ Read the [architecture](docs/architecture/ARCHITECTURE.md),
 [configuration reference](docs/reference/CONFIG.md),
 [portable path model](docs/reference/PATHS.md), and
 [generated-files reference](docs/reference/GENERATED_FILES.md) for detail.
+
+### Workspace package dependencies
+
+Arrows point from each package to its declared workspace dependencies. Solid
+arrows represent `dependencies`. Dotted arrows represent `devDependencies`
+used to build the CLI and MCP executables. Core and protocol have no workspace
+dependencies. See the [dependency rules](docs/architecture/ARCHITECTURE.md#dependency-direction).
+
+```mermaid
+flowchart LR
+    Desktop["desktop"] --> Protocol["protocol"]
+    CLI["cli (intentloom)"] -.-> Application["application"]
+    Daemon["daemon"] --> Application
+    Daemon --> Protocol
+    MCP["mcp-server"] -.-> Application
+    Application --> Core["core"]
+    Application --> Validator["validator"]
+    Application --> Adapters["adapters"]
+    Application --> Protocol
+    Application --> EvidenceAnalysis["evidence-analysis"]
+    Application --> EvidenceChecker["evidence-checker"]
+    Application --> EvidenceGit["evidence-git"]
+    CLI -.-> EvidenceAnalysis
+    CLI -.-> EvidenceGit
+    CLI -.-> EvidenceProvider["evidence-provider"]
+    MCP -.-> EvidenceAnalysis
+    MCP -.-> EvidenceGit
+    MCP -.-> EvidenceProvider
+    Adapters --> Core
+    Validator --> Core
+    Validator --> Protocol
+    EvidenceAnalysis --> Protocol
+    EvidenceChecker --> Protocol
+```
 
 ## Documentation
 

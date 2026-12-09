@@ -58,6 +58,22 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-09, Desktop and workspace READMEs
+
+- **Status:** complete for documentation and local validation.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `docs/desktop-and-package-readmes`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fdesktop-and-package-readmes).
+- **Objective:** document how to develop Desktop and navigate the workspace.
+- **Completed:** added the Desktop development guide and workspace package
+  entry points, dependency notes, and test locations. Updated the root
+  architecture diagram and logo path. The repository has no screenshot assets.
+- **Validation:** see the linked pull request for staged checks and full
+  `pnpm verify` results.
+- **Not completed / risks:** pull request review and hosted checks are pending.
+- **Next first action:** review the architecture diagram and verify hosted
+  checks on the linked pull request.
+
 ### 2026-12-09, Desktop source layout migration
 
 - **Status:** complete for implementation and local validation.
@@ -261,27 +277,3 @@ month, newest first. They are history, not current authority.
   Manual assistive-technology check waits for the implementation build.
 - **Next first action:** Project Owner reviews the design. Do not implement
   until that approval names this document.
-
-### 2026-12-07, Desktop renderer Node types
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `fix/desktop-renderer-node-types`,
-  [PR #692](https://github.com/vitala89/Intentloom/pull/692).
-- **Objective:** stop Node types from leaking into the Desktop renderer.
-- **Completed:** `apps/desktop/tsconfig.json` is a solution file. The app
-  project typechecks `src` with lib ES2022 and DOM and types `vite/client`
-  only. The Node project typechecks `vite.config.ts` with Node types. The
-  app project still references `packages/protocol`. Renderer source did not
-  use Node globals. A fixture fails typecheck with TS2591 when it uses
-  `process`, and a DOM file in that program does not. P1K.13 was not
-  changed. The oldest Duty Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed on `9815c72`: 415 files, 3494
-  passed, 3 skipped.
-  Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
-  `git diff --check` succeeded. Staged checks passed.
-- **Not completed / risks:** `DOM.Iterable` is not in the renderer lib
-  list. Current Desktop source typechecks without it. The pull request is
-  not merged.
-- **Next first action:** review
-  [PR #692](https://github.com/vitala89/Intentloom/pull/692).
