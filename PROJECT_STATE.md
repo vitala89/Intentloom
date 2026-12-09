@@ -116,15 +116,17 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-The Project Owner approved [AFS-1](docs/architecture/packages-stabilization/audit-follow-up-slices.md#afs-1-move-test-fixtures-out-of-application-source)
-to separate test fixture loaders from application code. The CLI benchmark
-retains a production evidence drill.
-
-1. **P1K.13 workspace composition bindings.** Design merged (PR #658,
-   `7911573`) and corrected (PR #661). Section 28.18 rows 1 to 10 accepted on
-   2026-12-04 (PR #663). Row 11 is pending: implementation needs a separate
-   Project Owner statement that names a verified design-merge commit.
-2. **P1K.14 to P1K.17** have not started. P1 remains incomplete.
+1. **Packages stabilization audit follow-up.** AFS-1 is complete (PR #700).
+   AFS-2 is next, followed by AFS-3, AFS-4, AFS-5, and AFS-7.
+   AFS-4 starts with its design pull request. AFS-7 is proposed and requires
+   a design. AFS-6 is separately blocked on stable TypeScript 7.1.
+   See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
+2. **P1K.13 workspace composition bindings and P1K.14 to P1K.17** are
+   deferred until the ordered audit follow-up work is complete. P1K.13's
+   design merged (PR #658, `7911573`) and was corrected (PR #661).
+   Section 28.18 rows 1 to 10 were accepted on 2026-12-04 (PR #663).
+   Row 11 is pending. Implementation needs a separate Project Owner
+   statement that names a verified design-merge commit.
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
 4. **P4** may receive a separate maintainer brief. Do not start it from this

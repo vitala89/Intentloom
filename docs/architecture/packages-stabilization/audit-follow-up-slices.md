@@ -1,13 +1,17 @@
-# Audit follow-up slices
+# Audit follow-up slices (approved and proposed)
 
 The Project Owner assigns the number and the approval for each slice.
-Each slice records its own status and scope.
-P1K.13 and every other stage stay as they are.
+The work order is AFS-1, AFS-2, AFS-3, AFS-4, AFS-5, and AFS-7.
+AFS-1 is complete, so AFS-2 is next. AFS-7 is proposed. AFS-6 is outside
+this sequence and is blocked on stable TypeScript 7.1.
+
+P1K.13 and later P1K stages are deferred until the ordered audit follow-up
+work is complete. Approved by the Project Owner on 2026-12-09.
 
 Names and the grandfather list follow
 [naming conventions](../../governance/NAMING_CONVENTIONS.md). The lists below
-were checked against the repository on 2026-12-06. Every path exists.
-Production paths and test paths come from
+were checked against the repository on 2026-12-06. AFS-1 retains its
+pre-move inventory. Milestone-named production and test paths come from
 [`file-name-exceptions.json`](../../governance/file-name-exceptions.json).
 Cycle members were measured on 2026-12-06 with the TypeScript 7 scanner in
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs)
@@ -54,10 +58,10 @@ These modules re-export or import those fixtures:
 - The `layer-suffix` grandfather entries for the seven fixture paths are removed in the same change.
 - Existing fixture behavior tests still pass.
 
-**Status.** Approved for implementation as AFS-1 by the Project Owner,
-including the production benchmark drill.
+**Status.** Complete (merged in [PR #700](https://github.com/vitala89/Intentloom/pull/700)).
+Approved by the Project Owner on 2026-12-09.
 
-## Rename milestone-named production files and export subpaths
+## AFS-2: Rename milestone-named production files and export subpaths
 
 **Scope.** Rename production files whose names carry a roadmap or milestone
 code, and rename the export subpaths that carry one. Responsibility names
@@ -97,9 +101,9 @@ Export subpaths:
 - The `milestone-code` grandfather entries for the sixteen production paths are removed in the same change.
 - `pnpm verify` passes.
 
-**Status.** Proposed.
+**Status.** Approved by the Project Owner on 2026-12-09.
 
-## Rename milestone-named tests
+## AFS-3: Rename milestone-named tests
 
 **Scope.** Rename milestone-coded paths under `tests/` to responsibility
 names. This includes test files and the snapshot, fixture, and support paths
@@ -217,9 +221,9 @@ the same rule already flags.
 - The renamed tests cover the same behavior they cover now.
 - `pnpm verify` passes.
 
-**Status.** Proposed.
+**Status.** Approved by the Project Owner on 2026-12-09.
 
-## Move CLI presentation to the CLI package
+## AFS-4: Move CLI presentation to the CLI package
 
 **Scope.** Move exit-code mapping and stdout/stderr rendering from
 `@intentloom/application` to `packages/cli`. Architecture already gives that
@@ -235,7 +239,11 @@ slices: `packages/application/src/graphify-adapter.ts`,
 `packages/application/src/engineering-quality/clippy-report.ts` adapts
 checker output and stays with that adapter.
 
-### Foundation and inception renderers
+**Status.** Approved by the Project Owner on 2026-12-09.
+Open and merge the design pull request first. AFS-4a, AFS-4b, and AFS-4c
+can start only after that design is merged. Implement them in that order.
+
+### AFS-4a: Foundation and inception renderers
 
 **Scope.** Move the foundation and inception command renderers.
 
@@ -253,9 +261,7 @@ checker output and stays with that adapter.
 - The `layer-suffix` grandfather entries for these three paths are removed in the same change.
 - `pnpm verify` passes.
 
-**Status.** Proposed.
-
-### Workspace family renderers
+### AFS-4b: Workspace family renderers
 
 **Scope.** Move the workspace command renderers for existing-project
 adoption, feature intent, bounded execution, and the continuous loop.
@@ -275,9 +281,7 @@ adoption, feature intent, bounded execution, and the continuous loop.
 - The `layer-suffix` grandfather entries for these four paths are removed in the same change.
 - `pnpm verify` passes.
 
-**Status.** Proposed.
-
-### Engineering quality renderers
+### AFS-4c: Engineering quality renderers
 
 **Scope.** Move the engineering-quality command renderers and the two
 barrels that only re-export them.
@@ -298,16 +302,14 @@ barrels that only re-export them.
 - Exit codes and stdout/stderr text for these commands stay the same.
 - `pnpm verify` passes.
 
-**Status.** Proposed.
-
-## Remove import cycles in protocol, validator, CLI, Desktop, and evidence-provider
+## AFS-5: Remove import cycles
 
 **Scope.** Remove the measured import and re-export cycles in
-`@intentloom/protocol`, `@intentloom/validator`, `packages/cli`,
-`apps/desktop/src`, and `@intentloom/evidence-provider`. The Project Owner may
-assign a separate number to each tree. Application cycles, including the
-Neutron mutation trio recorded by `tests/application-neutron-topology.test.ts`,
-are outside this slice and belong to `P1` and `R4A`.
+`@intentloom/protocol`, `@intentloom/validator`, `packages/cli`, and
+`@intentloom/evidence-provider`. The Desktop source layout migration
+(PR #698) resolved the Desktop cycle from the audit. Application cycles,
+including the Neutron mutation trio recorded by
+`tests/application-neutron-topology.test.ts`, belong to `P1` and `R4A`.
 
 **Affected files.**
 
@@ -354,16 +356,6 @@ CLI, import edges and re-export edges (the same four components):
 - `packages/cli/src/security-findings-command.ts`
 - `packages/cli/src/security-operations-command.ts`
 
-Desktop, import edges and re-export edges (one component):
-
-- `apps/desktop/src/desktop-client-facade.ts`
-- `apps/desktop/src/desktop-client-neutron-approve-apply.ts`
-- `apps/desktop/src/desktop-client-neutron-review.ts`
-- `apps/desktop/src/desktop-client-neutron-status.ts`
-- `apps/desktop/src/desktop-client-neutron-verification-retry.ts`
-- `apps/desktop/src/desktop-client-specialized-pack-external.ts`
-- `apps/desktop/src/desktop-client.ts`
-
 Evidence provider has no import-only cycle. One re-export cycle remains (eight files):
 
 - `packages/evidence-provider/src/cache.ts`
@@ -377,13 +369,13 @@ Evidence provider has no import-only cycle. One re-export cycle remains (eight f
 
 **Acceptance criteria.**
 
-- `pnpm deps:check` reports no cycle component in those five trees, for import edges and for re-export edges, and the corresponding temporary entries are removed from `docs/governance/dependency-exceptions.json` in the same change.
-- Public behavior of protocol, validator, CLI, Desktop, and evidence-provider stays the same.
+- `pnpm deps:check` reports no cycle component in the four affected trees, for import edges and for re-export edges, and the corresponding temporary entries are removed from `docs/governance/dependency-exceptions.json` in the same change.
+- Public behavior of protocol, validator, CLI, and evidence-provider stays the same.
 - `pnpm verify` passes.
 
-**Status.** Proposed.
+**Status.** Approved by the Project Owner on 2026-12-09.
 
-## Revisit dependency-cruiser after stable TypeScript 7.1
+## AFS-6: Revisit dependency-cruiser after stable TypeScript 7.1
 
 **Context.** `dependency-cruiser` 18.9 rejects `typescript` 7.0.x because native
 TypeScript 7 extraction requires `typescript >= 7.1` (only beta/RC on npm on
@@ -399,3 +391,23 @@ simplifies maintenance while keeping identical layer rules, type-import and
 re-export cycle coverage, and shrink-only exception enforcement.
 
 **Status.** Proposed (blocked on stable `typescript >= 7.1`).
+
+## AFS-7: CLI source layout
+
+**Status.** Proposed. Start with a design pull request after AFS-4c.
+Implementation requires an approved, merged design and follows AFS-5 in
+the work order.
+
+**Scope.** Group the 66 files currently at the root of `packages/cli/src`
+into command contexts under [Source layout](../../governance/NAMING_CONVENTIONS.md#source-layout).
+The design should refresh the file inventory after AFS-4 and AFS-5,
+identify the command contexts, and name the entry points and package-wide
+modules that belong at the root.
+
+**Acceptance criteria.**
+
+- The CLI source layout follows the package root and context directory rules.
+- CLI commands, exit codes, stdout, stderr, and package entry points keep
+  their existing behavior.
+- Superseded source layout exceptions are removed in the same change.
+- `pnpm verify` passes.
