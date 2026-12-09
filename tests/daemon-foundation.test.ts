@@ -1,3 +1,7 @@
+import {
+  loadFoundationFixtureCatalog,
+  installFoundationFixtureCatalog,
+} from "./fixtures/foundation-fixtures.js";
 import { createConnection } from "node:net";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -112,8 +116,8 @@ async function startFoundationDaemon() {
 
 describe("Engineering Workspace W2: foundation daemon RPC", () => {
   it("returns CLI-equivalent viewmodels for frozen fixtures", async () => {
-    const catalog = application.loadFoundationFixtureCatalog(fixturePath);
-    application.installFoundationFixtureCatalog(catalog);
+    const catalog = loadFoundationFixtureCatalog(fixturePath);
+    installFoundationFixtureCatalog(catalog);
     const daemon = await startFoundationDaemon();
 
     const summary = responseViewmodel(

@@ -1,11 +1,13 @@
-import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
 import {
   CONTINUOUS_LOOP_FIXTURE_IDS,
-  buildContinuousLoopWorkspaceViewModel,
   createContinuousLoopFixtureFileSystem,
   getContinuousLoopFixture,
   loadContinuousLoopFixtureCatalog,
+} from "./fixtures/continuous-loop-fixtures.js";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildContinuousLoopWorkspaceViewModel,
   prepareContinuousLoopWorkspace,
   renderContinuousLoopWorkspaceText,
   runContinuousLoopWorkspaceCliCommand,

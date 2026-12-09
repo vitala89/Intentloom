@@ -4,12 +4,7 @@ import type {
   HarnessScorecard,
 } from "@intentloom/protocol";
 
-/**
- * The exact `h9-evidence-drill@1` fixtures exercised by
- * tests/harness-h9-evidence-contract.test.ts, reused here so the benchmark's
- * declared `fixtureVersion` refers to the same fixture the correctness
- * contract test already covers.
- */
+// Inputs for the versioned h9-evidence-drill@1 benchmark workload.
 
 export const H9_PASSING_SCORECARD: HarnessScorecard = {
   schemaVersion: 1,
@@ -111,12 +106,16 @@ export const H9_DRILL_SCENARIO: HarnessScenario = {
   ],
 };
 
-export const H9_DRILL_REQUEST: HarnessExecutionRequest = {
-  schemaVersion: 1,
-  requestId: "req-h9-pass-101",
-  scenarioId: "scenario:h9-evidence-drill",
-  projectRoot: "/workspace/h9-evidence-target",
-  executorType: "local-readonly",
-  requestedCapabilities: H9_DRILL_SCENARIO.requiredCapabilities,
-  createdTimestamp: 1_000_000,
-};
+export function createHarnessBenchmarkDrillRequest(
+  projectRoot: string,
+): HarnessExecutionRequest {
+  return {
+    schemaVersion: 1,
+    requestId: "req-h9-pass-101",
+    scenarioId: "scenario:h9-evidence-drill",
+    projectRoot,
+    executorType: "local-readonly",
+    requestedCapabilities: H9_DRILL_SCENARIO.requiredCapabilities,
+    createdTimestamp: 1_000_000,
+  };
+}

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type {
   HarnessBenchmarkStageId,
   HarnessBenchmarkStageRecord,
+  HarnessExecutionRequest,
 } from "@intentloom/protocol";
 import { evaluateHarnessAdoptionGate } from "./harness-adoption-gate.js";
 import {
@@ -21,11 +22,11 @@ import {
 // measureH9EvidenceStages, never at module-evaluation time.
 import { synchronizeGeneratedFiles } from "../index.js";
 import {
-  H9_DRILL_REQUEST,
+  createHarnessBenchmarkDrillRequest,
   H9_DRILL_SCENARIO,
   H9_FAILING_SCORECARD,
   H9_PASSING_SCORECARD,
-} from "./harness-benchmark-fixtures.js";
+} from "./harness-benchmark-drill.js";
 
 function digestEvidence(payload: Record<string, unknown>): string {
   const stable: Record<string, unknown> = {};
@@ -98,12 +99,13 @@ async function checkReplay(): Promise<Record<string, unknown>> {
 
 async function checkResumeCrossProjectReject(
   store: HarnessStateStore,
+  request: HarnessExecutionRequest,
 ): Promise<Record<string, unknown>> {
   const checkpoint: HarnessCheckpointRecord = {
     checkpointId: "cp-h9-pass-001",
     scenarioId: H9_DRILL_SCENARIO.scenarioId,
-    requestId: H9_DRILL_REQUEST.requestId,
-    projectRoot: H9_DRILL_REQUEST.projectRoot,
+    requestId: request.requestId,
+    projectRoot: request.projectRoot,
     manifestDigest: "digest-h9-v1",
     timestamp: 1_000_050,
     completedStepIds: ["step-1"],
@@ -116,7 +118,7 @@ async function checkResumeCrossProjectReject(
     checkpointId: checkpoint.checkpointId,
     scenario: H9_DRILL_SCENARIO,
     request: {
-      ...H9_DRILL_REQUEST,
+      ...request,
       projectRoot: "/workspace/unauthorized-other-project",
     },
     expectedManifestDigest: "digest-h9-v1",
@@ -153,9 +155,10 @@ async function checkPurge(
 
 async function checkRollback(
   fileSystem: FileSystem,
+  projectRoot: string,
 ): Promise<Record<string, unknown>> {
   const result = await synchronizeGeneratedFiles(
-    H9_DRILL_REQUEST.projectRoot,
+    projectRoot,
     [
       {
         path: "AGENTS.md",
@@ -190,9 +193,11 @@ async function checkRollback(
 export async function measureH9EvidenceStages(
   clock: () => number,
 ): Promise<HarnessBenchmarkStageRecord[]> {
+  const projectRoot = "/workspace/h9-evidence-target";
+  const request = createHarnessBenchmarkDrillRequest(projectRoot);
   const store = createInMemoryHarnessStateStore();
   const fileSystem = createMemoryFileSystem({
-    [`${H9_DRILL_REQUEST.projectRoot}/AGENTS.md`]: "project-owned content",
+    [`${projectRoot}/AGENTS.md`]: "project-owned content",
   });
 
   return [
@@ -200,9 +205,11 @@ export async function measureH9EvidenceStages(
     await runStage(clock, "adoption-gate-fail", checkAdoptionGateFail),
     await runStage(clock, "replay", checkReplay),
     await runStage(clock, "resume-cross-project-reject", () =>
-      checkResumeCrossProjectReject(store),
+      checkResumeCrossProjectReject(store, request),
     ),
     await runStage(clock, "purge", () => checkPurge(store)),
-    await runStage(clock, "rollback", () => checkRollback(fileSystem)),
+    await runStage(clock, "rollback", () =>
+      checkRollback(fileSystem, projectRoot),
+    ),
   ];
 }

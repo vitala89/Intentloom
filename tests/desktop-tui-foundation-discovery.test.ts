@@ -1,3 +1,8 @@
+import {
+  installFoundationFixture,
+  installFoundationFixtureCatalog,
+  loadFoundationFixtureCatalog,
+} from "./fixtures/foundation-fixtures.js";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
@@ -6,9 +11,6 @@ import {
   clearFoundationWorkshopStore,
   createFoundationWorkshop,
   discoverFoundationAdaptiveQuestions,
-  installFoundationFixture,
-  installFoundationFixtureCatalog,
-  loadFoundationFixtureCatalog,
   renderFoundationDiscoveryQuestionsText,
   renderFoundationDiscoveryTurnText,
   runFoundationCliCommand,

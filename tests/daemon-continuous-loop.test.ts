@@ -1,14 +1,14 @@
+import {
+  getContinuousLoopFixture,
+  loadContinuousLoopFixtureCatalog,
+} from "./fixtures/continuous-loop-fixtures.js";
 import { createConnection } from "node:net";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  CONTINUOUS_LOOP_MEMORY_APPROVAL,
-  getContinuousLoopFixture,
-  loadContinuousLoopFixtureCatalog,
-} from "@intentloom/application";
+import { CONTINUOUS_LOOP_MEMORY_APPROVAL } from "@intentloom/application";
 import {
   CONTINUOUS_LOOP_WORKSPACE_EXECUTE_METHOD,
   CONTINUOUS_LOOP_WORKSPACE_PREPARE_METHOD,

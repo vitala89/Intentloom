@@ -1,14 +1,14 @@
+import {
+  getBoundedExecutionFixture,
+  loadBoundedExecutionFixtureCatalog,
+} from "./fixtures/bounded-execution-fixtures.js";
 import { createConnection } from "node:net";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  BOUNDED_EXECUTION_PLAN_APPROVAL,
-  getBoundedExecutionFixture,
-  loadBoundedExecutionFixtureCatalog,
-} from "@intentloom/application";
+import { BOUNDED_EXECUTION_PLAN_APPROVAL } from "@intentloom/application";
 import {
   BOUNDED_EXECUTION_WORKSPACE_EXECUTE_METHOD,
   BOUNDED_EXECUTION_WORKSPACE_PREPARE_METHOD,

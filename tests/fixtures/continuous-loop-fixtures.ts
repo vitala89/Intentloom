@@ -4,7 +4,10 @@ import type {
   ContinuousLoopChangeKind,
   ContinuousLoopSnapshot,
 } from "@intentloom/protocol";
-import { createMemoryFileSystem, type FileSystem } from "./host-file-system.js";
+import {
+  createMemoryFileSystem,
+  type FileSystem,
+} from "../../packages/application/src/host-file-system.js";
 
 export interface ContinuousLoopFixtureExpectation {
   readonly loopGate: string;

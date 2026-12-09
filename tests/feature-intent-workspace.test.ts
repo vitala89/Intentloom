@@ -1,11 +1,13 @@
+import {
+  createFeatureIntentFixtureFileSystem,
+  getFeatureIntentFixture,
+  loadFeatureIntentFixtureCatalog,
+} from "./fixtures/feature-intent-fixtures.js";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   createFeatureIntent,
-  createFeatureIntentFixtureFileSystem,
-  getFeatureIntentFixture,
   listFeatureIntentOperations,
-  loadFeatureIntentFixtureCatalog,
   prepareFeatureIntentWorkspace,
   prepareImplementationPlan,
   renderFeatureIntentWorkspaceText,

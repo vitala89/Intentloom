@@ -1,11 +1,13 @@
-import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
 import {
   EXISTING_PROJECT_FIXTURE_IDS,
-  buildExistingProjectWorkspaceViewModel,
   createExistingProjectFixtureFileSystem,
   getExistingProjectFixture,
   loadExistingProjectFixtureCatalog,
+} from "./fixtures/existing-project-fixtures.js";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildExistingProjectWorkspaceViewModel,
   prepareExistingProjectWorkspace,
   renderExistingProjectWorkspaceText,
   runExistingProjectWorkspaceCliCommand,

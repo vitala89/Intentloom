@@ -1,3 +1,7 @@
+import {
+  loadInceptionFixtureCatalog,
+  installInceptionFixtureCatalog,
+} from "./fixtures/inception-fixtures.js";
 import { createConnection } from "node:net";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -82,8 +86,8 @@ async function startInceptionDaemon() {
 
 describe("Engineering Workspace W1: inception daemon RPC", () => {
   it("returns CLI-equivalent viewmodels for frozen fixtures", async () => {
-    const catalog = await application.loadInceptionFixtureCatalog(fixturePath);
-    application.installInceptionFixtureCatalog(catalog);
+    const catalog = await loadInceptionFixtureCatalog(fixturePath);
+    installInceptionFixtureCatalog(catalog);
     const daemon = await startInceptionDaemon();
 
     const summary = responseViewmodel(
