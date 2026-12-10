@@ -67,27 +67,3 @@ export function buildExistingProjectWorkspaceViewModel(
     surfaceState,
   };
 }
-
-export function renderExistingProjectWorkspaceText(
-  viewmodel: ExistingProjectWorkspaceViewModel,
-): string {
-  const lines = [
-    `Existing Project Workspace: ${viewmodel.root}`,
-    `Project: ${viewmodel.projectId}`,
-    `Scope: ${viewmodel.scope}`,
-    `Profile: ${viewmodel.profile} (${viewmodel.readiness})`,
-    `Inspect findings: ${viewmodel.inspectFindingCount}`,
-    `Adoption operations: ${viewmodel.adoptionOperationCount}`,
-    `Specialized candidates: ${viewmodel.specializedCandidateCount}`,
-    `Compatible packs: ${viewmodel.compatiblePackIds.join(", ") || "none"}`,
-    `Doctor findings: ${viewmodel.doctorFindingCount}`,
-    `Assessment findings: ${viewmodel.assessmentFindingsCount}`,
-    `Recommendations: ${viewmodel.recommendationsCount}`,
-    `Surface state: ${viewmodel.surfaceState}`,
-    "Flow:",
-  ];
-  for (const step of viewmodel.flowSteps) {
-    lines.push(`  - ${step.label}: ${step.status}`);
-  }
-  return lines.join("\n");
-}

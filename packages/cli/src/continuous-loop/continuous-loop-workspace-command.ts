@@ -1,37 +1,23 @@
-import type { FileSystem } from "./host-file-system.js";
-import { nodeFileSystem } from "./host-file-system.js";
-import type { QualityCliResult } from "./engineering-quality/cli-quality-standards.js";
+import {
+  buildContinuousLoopWorkspaceViewModel,
+  listContinuousLoopOperations,
+  nodeFileSystem,
+  prepareContinuousLoopWorkspace,
+  type ContinuousLoopWorkspaceViewModel,
+  type FileSystem,
+} from "@intentloom/application";
 import type {
   ContinuousLoopChangeKind,
   ContinuousLoopSnapshot,
 } from "@intentloom/protocol";
 import {
-  listContinuousLoopOperations,
-  prepareContinuousLoopWorkspace,
-} from "./continuous-loop-workspace.js";
-import {
-  buildContinuousLoopWorkspaceViewModel,
-  renderContinuousLoopWorkspaceText,
-} from "./continuous-loop/continuous-loop-workspace-viewmodel.js";
+  workspaceCommandError as errorResult,
+  workspaceCommandOutput as jsonResult,
+  type WorkspaceCommandResult,
+} from "../engineering-workspace/engineering-workspace-command-result.js";
 
 export type ContinuousLoopWorkspaceCliCommand =
   "prepare" | "execute" | "operations";
-
-function jsonResult(
-  payload: unknown,
-  json: boolean,
-  human: string,
-): QualityCliResult {
-  return {
-    exitCode: 0,
-    stdout: json ? JSON.stringify(payload, null, 2) : human,
-    stderr: "",
-  };
-}
-
-function errorResult(message: string): QualityCliResult {
-  return { exitCode: 1, stdout: "", stderr: message };
-}
 
 export async function runContinuousLoopWorkspaceCliCommand(
   command: ContinuousLoopWorkspaceCliCommand,
@@ -47,7 +33,7 @@ export async function runContinuousLoopWorkspaceCliCommand(
     readonly grantedApprovals?: readonly string[];
     readonly fs?: FileSystem;
   },
-): Promise<QualityCliResult> {
+): Promise<WorkspaceCommandResult> {
   const json = args.json ?? false;
   if (command === "operations") {
     return jsonResult(
@@ -93,4 +79,26 @@ export async function runContinuousLoopWorkspaceCliCommand(
   } catch (error: unknown) {
     return errorResult(error instanceof Error ? error.message : String(error));
   }
+}
+
+export function renderContinuousLoopWorkspaceText(
+  viewmodel: ContinuousLoopWorkspaceViewModel,
+): string {
+  const lines = [
+    `Continuous Loop Workspace: ${viewmodel.root}`,
+    `Project: ${viewmodel.projectId}`,
+    `Loop gate: ${viewmodel.loopGate}`,
+    `Change kind: ${viewmodel.changeKind}`,
+    `Compatible: ${viewmodel.compatible}`,
+    `New findings: ${viewmodel.newFindingCount}`,
+    `Fixed findings: ${viewmodel.fixedFindingCount}`,
+    `Memory: ${viewmodel.memoryLifecycleState}`,
+    `Mutation allowed: ${viewmodel.mutationAllowed}`,
+    `Next feature: ${viewmodel.nextFeatureTitle}`,
+    `Surface state: ${viewmodel.surfaceState}`,
+  ];
+  if (viewmodel.diagnostics.length > 0) {
+    lines.push(`Diagnostics: ${viewmodel.diagnostics.join(", ")}`);
+  }
+  return lines.join("\n");
 }

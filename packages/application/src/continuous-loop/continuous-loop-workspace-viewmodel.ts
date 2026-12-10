@@ -55,25 +55,3 @@ export function buildContinuousLoopWorkspaceViewModel(
     surfaceState,
   };
 }
-
-export function renderContinuousLoopWorkspaceText(
-  viewmodel: ContinuousLoopWorkspaceViewModel,
-): string {
-  const lines = [
-    `Continuous Loop Workspace: ${viewmodel.root}`,
-    `Project: ${viewmodel.projectId}`,
-    `Loop gate: ${viewmodel.loopGate}`,
-    `Change kind: ${viewmodel.changeKind}`,
-    `Compatible: ${viewmodel.compatible}`,
-    `New findings: ${viewmodel.newFindingCount}`,
-    `Fixed findings: ${viewmodel.fixedFindingCount}`,
-    `Memory: ${viewmodel.memoryLifecycleState}`,
-    `Mutation allowed: ${viewmodel.mutationAllowed}`,
-    `Next feature: ${viewmodel.nextFeatureTitle}`,
-    `Surface state: ${viewmodel.surfaceState}`,
-  ];
-  if (viewmodel.diagnostics.length > 0) {
-    lines.push(`Diagnostics: ${viewmodel.diagnostics.join(", ")}`);
-  }
-  return lines.join("\n");
-}

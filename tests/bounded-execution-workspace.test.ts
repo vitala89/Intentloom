@@ -9,10 +9,12 @@ import {
   BOUNDED_EXECUTION_PLAN_APPROVAL,
   listBoundedExecutionOperations,
   prepareBoundedExecutionWorkspace,
-  runBoundedExecutionWorkspaceCliCommand,
   buildBoundedExecutionWorkspaceViewModel,
-  renderBoundedExecutionWorkspaceText,
 } from "@intentloom/application";
+import {
+  renderBoundedExecutionWorkspaceText,
+  runBoundedExecutionWorkspaceCliCommand,
+} from "../packages/cli/src/bounded-execution/bounded-execution-workspace-command.js";
 import { BOUNDED_EXECUTION_WORKSPACE_OVERVIEW_SCHEMA_URN } from "@intentloom/protocol";
 import { validateBoundedExecutionWorkspaceOverview } from "@intentloom/validator";
 

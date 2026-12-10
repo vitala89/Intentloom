@@ -9,9 +9,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildExistingProjectWorkspaceViewModel,
   prepareExistingProjectWorkspace,
+} from "@intentloom/application";
+import {
   renderExistingProjectWorkspaceText,
   runExistingProjectWorkspaceCliCommand,
-} from "@intentloom/application";
+} from "../packages/cli/src/existing-project/existing-project-workspace-command.js";
 
 const catalog = loadExistingProjectFixtureCatalog();
 

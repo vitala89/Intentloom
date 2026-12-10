@@ -1,33 +1,19 @@
-import type { FileSystem } from "../host-file-system.js";
-import { nodeFileSystem } from "../host-file-system.js";
-import type { QualityCliResult } from "../engineering-quality/cli-quality-standards.js";
-import {
-  listFeatureIntentOperations,
-  prepareFeatureIntentWorkspace,
-} from "./feature-intent-workspace.js";
 import {
   buildFeatureIntentWorkspaceViewModel,
-  renderFeatureIntentWorkspaceText,
-} from "./feature-intent-workspace-viewmodel.js";
+  listFeatureIntentOperations,
+  nodeFileSystem,
+  prepareFeatureIntentWorkspace,
+  type FeatureIntentWorkspaceViewModel,
+  type FileSystem,
+} from "@intentloom/application";
+import {
+  workspaceCommandError as errorResult,
+  workspaceCommandOutput as jsonResult,
+  type WorkspaceCommandResult,
+} from "../engineering-workspace/engineering-workspace-command-result.js";
 
 export type FeatureIntentWorkspaceCliCommand =
   "prepare" | "analyze" | "operations";
-
-function jsonResult(
-  payload: unknown,
-  json: boolean,
-  human: string,
-): QualityCliResult {
-  return {
-    exitCode: 0,
-    stdout: json ? JSON.stringify(payload, null, 2) : human,
-    stderr: "",
-  };
-}
-
-function errorResult(message: string): QualityCliResult {
-  return { exitCode: 1, stdout: "", stderr: message };
-}
 
 export async function runFeatureIntentWorkspaceCliCommand(
   command: FeatureIntentWorkspaceCliCommand,
@@ -39,7 +25,7 @@ export async function runFeatureIntentWorkspaceCliCommand(
     readonly projectId?: string;
     readonly fs?: FileSystem;
   },
-): Promise<QualityCliResult> {
+): Promise<WorkspaceCommandResult> {
   const json = args.json ?? false;
   if (command === "operations") {
     return jsonResult(
@@ -90,4 +76,34 @@ export async function runFeatureIntentWorkspaceCliCommand(
   } catch (error: unknown) {
     return errorResult(error instanceof Error ? error.message : String(error));
   }
+}
+
+export function renderFeatureIntentWorkspaceText(
+  viewmodel: FeatureIntentWorkspaceViewModel,
+): string {
+  const lines = [
+    `Feature Intent Workspace: ${viewmodel.root}`,
+    `Project: ${viewmodel.projectId}`,
+    `Intent: ${viewmodel.title}`,
+    `Packages: ${viewmodel.packages.join(", ")}`,
+    `Public API surfaces: ${viewmodel.publicApiSurfaces.join(", ") || "none"}`,
+    `Impact: ${viewmodel.impactSummary}`,
+    `Public API change risk: ${viewmodel.publicApiChangeRisk}`,
+    `Alternatives: ${viewmodel.alternativeCount}`,
+  ];
+  for (const alternative of viewmodel.alternatives) {
+    const marker = alternative.selected ? " (selected)" : "";
+    lines.push(`  - ${alternative.title}${marker}: ${alternative.summary}`);
+  }
+  lines.push(`Plan steps: ${viewmodel.planStepCount}`);
+  for (const step of viewmodel.planSteps) {
+    lines.push(`  - ${step.label}`);
+  }
+  lines.push(
+    `Review required: ${viewmodel.reviewRequired}`,
+    `Mutation allowed: ${viewmodel.mutationAllowed}`,
+    `Execution gate: ${viewmodel.executionGate}`,
+    `Surface state: ${viewmodel.surfaceState}`,
+  );
+  return lines.join("\n");
 }

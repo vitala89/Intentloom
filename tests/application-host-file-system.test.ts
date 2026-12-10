@@ -325,7 +325,6 @@ describe("application host filesystem extraction", () => {
       expect.arrayContaining([
         "feature-intent-scope.ts",
         "feature-intent-workspace.ts",
-        "feature-intent-workspace-cli.ts",
       ]),
     );
     const files = [
@@ -386,7 +385,6 @@ describe("application host filesystem extraction", () => {
         "bounded-execution-apply.ts",
         "bounded-execution-capability.ts",
         "bounded-execution-task.ts",
-        "bounded-execution-workspace-cli.ts",
         "bounded-execution-workspace.ts",
       ]),
     );
@@ -444,7 +442,6 @@ describe("application host filesystem extraction", () => {
     expect(flatNames).toEqual(
       expect.arrayContaining([
         "continuous-loop-apply.ts",
-        "continuous-loop-workspace-cli.ts",
         "continuous-loop-workspace.ts",
       ]),
     );

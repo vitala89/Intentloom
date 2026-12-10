@@ -10,10 +10,12 @@ import {
   listFeatureIntentOperations,
   prepareFeatureIntentWorkspace,
   prepareImplementationPlan,
-  renderFeatureIntentWorkspaceText,
   buildFeatureIntentWorkspaceViewModel,
-  runFeatureIntentWorkspaceCliCommand,
 } from "@intentloom/application";
+import {
+  renderFeatureIntentWorkspaceText,
+  runFeatureIntentWorkspaceCliCommand,
+} from "../packages/cli/src/feature-intent/feature-intent-workspace-command.js";
 import { FEATURE_INTENT_WORKSPACE_OVERVIEW_SCHEMA_URN } from "@intentloom/protocol";
 import { validateFeatureIntentWorkspaceOverview } from "@intentloom/validator";
 

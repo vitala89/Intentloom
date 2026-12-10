@@ -38,7 +38,6 @@ const reexportComponents = [
   [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
-    "bounded-execution-workspace-cli.ts",
     "bounded-execution-workspace.ts",
     "engineering-quality-entry.ts",
     "engineering-quality/cli-specialized-packs-external.ts",
@@ -53,7 +52,6 @@ const reexportComponents = [
     "existing-project-adoption-plan.ts",
     "existing-project-adoption-prepared-plan-revalidate.ts",
     "existing-project-adoption-prepared-plan.ts",
-    "existing-project-workspace-cli.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
     "harness/harness-benchmark-sample.ts",
@@ -219,7 +217,7 @@ describe("Existing project adoption structure", () => {
     expect(members).not.toContain("generated-file-sync-declared.ts");
     expect(members).toContain("index.ts");
     expect(members).toContain("approved-apply-engine.ts");
-    expect(applicationCycles(true)[1]).toHaveLength(25);
+    expect(applicationCycles(true)[1]).toHaveLength(23);
     const baseline = readFileSync(
       `${sourceRoot}/approved-apply-baseline.ts`,
       "utf8",

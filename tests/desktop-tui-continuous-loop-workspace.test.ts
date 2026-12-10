@@ -9,9 +9,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildContinuousLoopWorkspaceViewModel,
   prepareContinuousLoopWorkspace,
+} from "@intentloom/application";
+import {
   renderContinuousLoopWorkspaceText,
   runContinuousLoopWorkspaceCliCommand,
-} from "@intentloom/application";
+} from "../packages/cli/src/continuous-loop/continuous-loop-workspace-command.js";
 
 const catalog = loadContinuousLoopFixtureCatalog();
 
