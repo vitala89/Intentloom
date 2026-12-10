@@ -205,6 +205,47 @@ an accepted revision can be rolled back with provenance preserved.
 No model fine-tuning, hosted storage, background execution or external
 provider access is authorized by this extension.
 
+### Candidate team intelligence increments
+
+Refine the future extension above without reopening L1–L8 or changing the
+active stabilization order. Reuse C2/C3/C4, the existing harness and
+memory lifecycle; no new scheduler, learning authority or approval store.
+
+1. Typed compact handoffs: done, next, open, artifact/evidence references,
+   task and execution identity, revision and scope, budget and acknowledgement.
+   Retrieve only relevant source excerpts. Chat is a presentation surface,
+   not the work-state authority.
+2. Agent scorecards: role-specific task success, first-pass acceptance,
+   rework, verified tests, policy and architecture compliance, handoff
+   completeness, context size, actual/estimated token usage, latency and
+   cost per accepted task. Compare like-for-like tasks, model/configuration
+   revisions and evidence coverage; unknown usage stays unknown. Never
+   compensate for a security failure with a higher aggregate score.
+3. Reviewed team learning: classify recurring verified corrections and
+   suggest scoped prompt, skill, memory or routing revisions with provenance
+   and a before/after diff. Recurrence thresholds and sample sizes are
+   configurable heuristics, not proof. Independent held-out evaluation,
+   human approval, staged activation and rollback remain mandatory.
+   Sharing a lesson with another agent requires a scope-specific review.
+4. Context economy pilot: compare current JSON/lexical retrieval with a
+   rebuildable SQLite FTS5 index, optional external episodic recall and
+   optional code-graph retrieval individually and in combination. Include
+   index construction, observation/summary cost, tool outputs, retries,
+   cache usage, correctness, recall, latency and cost per accepted task.
+   Preserve deterministic offline fallback and mandatory policy context.
+5. Adaptive team proposals: suggest model/skill/budget changes, role split,
+   merge, reassignment, pause, archive or restore using comparable evidence.
+   Preserve identities, history and existing grants; do not broaden access
+   or edit active definitions automatically. Revalidate affected assignments.
+6. Team review: manual read-only scorecard and a concise prioritized set of
+   proposed diffs first; optional scheduled summaries later under operational
+   Duty Watch. Show evidence, regressions, missing data and rollback status.
+   Never treat a skipped report as proof of poor quality.
+
+Detailed contracts, storage choice, provider pilots, scoring, scheduling,
+and UI require separate Design First approval. No model-weight training
+or automatic policy activation is included.
+
 ## Explicit non-goals
 
 - cloning Hermes Agent or a general personal assistant;

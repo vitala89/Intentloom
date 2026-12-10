@@ -728,6 +728,17 @@ synchronization. Reuse the
 and [persistent memory concept](../concepts/PERSISTENT_AGENT_MEMORY.md#future-agent-team-and-project-memory-scopes).
 No separate memory authority or autonomous activation.
 
+Handoff and adaptive team refinement: define concise versioned handoff
+artifacts with done/next/open, artifact/evidence references, task and agent
+execution identities, exact source revision, capability scope, context budget
+and receiver acknowledgement. Reject stale, duplicate, unauthorized and
+unresolved handoffs; do not transmit entire chats by default. A team chat
+may render discussion but cannot replace the work graph or grant authority.
+Allow reviewed proposals for role split/merge, reassignment, pause, archive
+and restore; preserve history and independently revalidate affected
+assignments and permissions. No automatic team mutation. Link the
+[team intelligence increments](CONTROLLED_AGENT_LEARNING_ROADMAP.md#candidate-team-intelligence-increments).
+
 ### C3: bounded parallel work and integration
 
 After C2 and the applicable Neutron mutation/security gates, design isolation

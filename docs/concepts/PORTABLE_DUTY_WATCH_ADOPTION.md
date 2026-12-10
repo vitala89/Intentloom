@@ -227,6 +227,19 @@ shell, self-approved deployment, automatic production restart, data deletion
 or unrestricted remediation is authorized. Safety-critical enforcement
 must not depend on an LLM, UI, network connection or a scheduled AI round.
 
+### Agent team performance review
+
+Proposed read-only report over existing task, evaluation, approval and usage
+evidence. Present role-specific outcomes, recurring corrections, handoff
+failures, budget trends, candidate revisions, and regression/rollback status.
+Keep reports concise, with links to evidence and a bounded set of proposed
+diffs. Unknown or sparse evidence is not a failing score. A skipped report
+is not an agent-quality signal. Start with manual review; later opt-in
+scheduling follows the existing watch safeguards, with configurable cadence
+and missed-run reporting. A report, schedule or acknowledgement cannot
+activate a prompt, skill, memory, permission or team change. Reuse the
+[controlled learning roadmap](../roadmap/CONTROLLED_AGENT_LEARNING_ROADMAP.md#candidate-team-intelligence-increments).
+
 ### Preventive maintenance and privacy
 
 Turn recurring evidence-backed findings into reviewed maintenance tasks:
