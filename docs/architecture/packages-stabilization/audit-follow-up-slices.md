@@ -283,8 +283,9 @@ adoption, feature intent, bounded execution, and the continuous loop.
 
 ### AFS-4c: Engineering quality renderers
 
-**Scope.** Move the engineering-quality command renderers and the two
-barrels that only re-export them.
+**Scope.** Move the engineering-quality command renderers and remove the two
+barrels that only re-export them. Follow the
+[approved application CLI presentation design](../../designs/application-cli-presentation/SYSTEM_DESIGN.md).
 
 **Affected files.**
 
@@ -297,9 +298,14 @@ barrels that only re-export them.
 
 **Acceptance criteria.**
 
-- Those modules live under `packages/cli`.
-- Application code does not import `packages/cli`.
+- Command adapters and text renderers live under `packages/cli`. Application
+  retains typed operations and view models.
+- The dependency check rejects terminal concerns in tracked application
+  source. The application filename `layer-suffix` exception list is empty.
 - Exit codes and stdout/stderr text for these commands stay the same.
+- The application root-barrel exception shrinks from 23 to 18 modules. The
+  residual closes through the approved apply, existing-project adoption,
+  bounded execution, and harness modules that still import the root barrel.
 - `pnpm verify` passes.
 
 ## AFS-5: Remove import cycles
