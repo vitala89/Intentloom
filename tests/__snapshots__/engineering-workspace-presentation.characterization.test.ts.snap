@@ -1,0 +1,1461 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`engineering workspace with JSON false > captures blueprint output through blueprint > approve 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint approval for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through blueprint > compare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint compare for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through blueprint > missing approval tier 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: tier is required for blueprint-approve"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through blueprint > missing tiers 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: leftTier and rightTier are required for blueprint-compare"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through blueprint > propose 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint proposal for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through blueprint > revoke 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint approval revoked for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through blueprint > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Foundation workshop fnd_abababab_1765324800000 created for /intentloom-presentation-fixture"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through foundation > approve 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint approval for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through foundation > compare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint compare for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through foundation > missing approval tier 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: tier is required for blueprint-approve"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through foundation > missing tiers 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: leftTier and rightTier are required for blueprint-compare"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through foundation > propose 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint proposal for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through foundation > revoke 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint approval revoked for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures blueprint output through foundation > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Foundation workshop fnd_abababab_1765324800000 created for /intentloom-presentation-fixture"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > blueprint invalid tier 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom blueprint <propose|compare|approve|revoke> [--workshop-id ID] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--json] (compare also accepts positional tiers: compare minimal recommended ...)\\n--tier must be minimal, recommended, or extensible"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > discovery invalid turn index 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]\\n--turn-index must be a non-negative integer"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > foundation malformed JSON 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]\\n--json-input must be valid JSON"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > foundation missing answer 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: answer payload is required for answer"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > foundation missing flag value 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]\\nmissing value for --workshop-id"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > foundation missing id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: workshopId is required for 'get'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > foundation unknown command 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > inception malformed JSON 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom inception <start|get|questions|answer|summarize|conflicts|export|delete> [--root PATH] [--idea TEXT] [--session-id ID] [--pending-only] [--json-input JSON] [--json]\\n--json-input must be valid JSON"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > inception missing answer 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: answer payload is required for answer"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > inception missing flag value 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom inception <start|get|questions|answer|summarize|conflicts|export|delete> [--root PATH] [--idea TEXT] [--session-id ID] [--pending-only] [--json-input JSON] [--json]\\nmissing value for --session-id"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > inception missing id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: sessionId is required for 'get'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > inception unknown command 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom inception <start|get|questions|answer|summarize|conflicts|export|delete> [--root PATH] [--idea TEXT] [--session-id ID] [--pending-only] [--json-input JSON] [--json]"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > scaffold malformed flags 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|scaffold-apply|scaffold-rollback> [--workshop-id ID] [--root PATH] [--plan-id ID] [--existing-paths a,b] [--granted-capabilities a,b] [--json]\\nunexpected argument: --unknown"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > scaffold missing plan id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: planId is required for scaffold-get"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures dispatcher and adapter argument errors > scaffold missing workshop id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: workshopId is required"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > adaptive questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Discovery questions for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > answer 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Recorded answer for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > configured discovery turn 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Discovery turn for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > delete 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Deleted fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > deleted workshop lookup 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""unknown foundation workshop 'fnd_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > discovery turn 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Discovery turn for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > empty conflicts 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Conflicts for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > export 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Exported fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > get 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Foundation workshop fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > invalid idea 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""createFoundationWorkshop requires a non-empty idea statement"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > missing root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root and idea are required for start"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > pending questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Questions for fnd_abababab_1765324800000: 7 listed, 7 pending"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Questions for fnd_abababab_1765324800000: 8 listed, 8 pending"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > readiness 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Readiness for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Foundation workshop fnd_abababab_1765324800000 created for /intentloom-presentation-fixture"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures foundation workshop and discovery output > summary 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Understanding summary for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > answer 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Recorded answer for inc_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > delete 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Deleted inc_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > deleted session lookup 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""unknown inception session 'inc_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > empty conflicts 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Conflicts for inc_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > export 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Exported inc_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > get 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Inception session inc_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > invalid idea 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""createInceptionSession requires a non-empty idea statement"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > missing root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root and idea are required for start"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > pending questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Questions for inc_abababab_1765324800000: 3 listed, 3 pending"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Questions for inc_abababab_1765324800000: 4 listed, 4 pending"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Inception session inc_abababab_1765324800000 created for /intentloom-presentation-fixture"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures inception session output > summary 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Summary for inc_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > already rolled back 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Cannot rollback scaffold plan 'scaffold_e0bbaad5c52fca5d' with status 'rolled-back'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > answer 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Recorded answer for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > apply 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Scaffold plan scaffold_e0bbaad5c52fca5d applied"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > apply with collision 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Scaffold apply requires an empty root; collisions: package.json"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > apply without grant 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Missing capability grant: scaffold.apply"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > approve 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Blueprint approval for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > compare collision 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Scaffold compare for scaffold_e0bbaad5c52fca5d"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > compare empty root 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Scaffold compare for scaffold_e0bbaad5c52fca5d"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > get 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Scaffold plan scaffold_e0bbaad5c52fca5d for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > no apply to roll back 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""No scaffold apply result found for plan 'scaffold_e0bbaad5c52fca5d' in workshop 'fnd_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > no approval 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Foundation scaffold requires an approved blueprint for workshop 'fnd_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > plan with explicit root 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-prepare:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"record\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-plan:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"plan\\": {\\n      \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n      \\"root\\": \\"/intentloom-scaffold-fixture\\",\\n      \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n      \\"files\\": [\\n        {\\n          \\"path\\": \\"package.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"name\\\\\\": \\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\",\\\\n  \\\\\\"version\\\\\\": \\\\\\"0.1.0-alpha.1\\\\\\",\\\\n  \\\\\\"type\\\\\\": \\\\\\"module\\\\\\",\\\\n  \\\\\\"main\\\\\\": \\\\\\"./dist/index.js\\\\\\",\\\\n  \\\\\\"types\\\\\\": \\\\\\"./dist/index.d.ts\\\\\\",\\\\n  \\\\\\"scripts\\\\\\": {\\\\n    \\\\\\"build\\\\\\": \\\\\\"tsc\\\\\\",\\\\n    \\\\\\"test\\\\\\": \\\\\\"vitest run\\\\\\"\\\\n  }\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"tsconfig.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"compilerOptions\\\\\\": {\\\\n    \\\\\\"target\\\\\\": \\\\\\"ES2022\\\\\\",\\\\n    \\\\\\"module\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"moduleResolution\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"declaration\\\\\\": true,\\\\n    \\\\\\"strict\\\\\\": true,\\\\n    \\\\\\"outDir\\\\\\": \\\\\\"./dist\\\\\\"\\\\n  },\\\\n  \\\\\\"include\\\\\\": [\\\\n    \\\\\\"src/**/*\\\\\\"\\\\n  ]\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"src/index.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"export function hello(): string {\\\\n  return \\\\\\"Hello from recommended blueprint for Strict TypeScript helper library!\\\\\\";\\\\n}\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"tests/index.test.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"import { describe, expect, it } from \\\\\\"vitest\\\\\\";\\\\nimport { hello } from \\\\\\"../src/index.js\\\\\\";\\\\n\\\\ndescribe(\\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\", () => {\\\\n  it(\\\\\\"returns greeting\\\\\\", () => {\\\\n    expect(hello()).toContain(\\\\\\"Hello\\\\\\");\\\\n  });\\\\n});\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"README.md\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"# recommended blueprint for Strict TypeScript helper library\\\\n\\\\nrecommended blueprint for Strict TypeScript helper library — minimal TypeScript library scaffolded by Intentloom.\\\\n\\",\\n          \\"isManaged\\": false\\n        }\\n      ],\\n      \\"dependencies\\": [\\n        \\"typescript\\",\\n        \\"vitest\\"\\n      ],\\n      \\"scripts\\": {\\n        \\"build\\": \\"tsc\\",\\n        \\"test\\": \\"vitest run\\"\\n      },\\n      \\"createdAt\\": 1765324800000\\n    },\\n    \\"planDigest\\": \\"1efcd8845a6e8119266369ad6018540ab4301befee187d0ce01cc116fe6d2c92\\",\\n    \\"expiresAt\\": 1767916800000,\\n    \\"verificationChecks\\": [\\n      \\"script:build\\",\\n      \\"script:test\\",\\n      \\"typecheck:tsc\\"\\n    ],\\n    \\"requiredCapabilities\\": [\\n      \\"filesystem.write\\",\\n      \\"scaffold.apply\\"\\n    ],\\n    \\"templateVersions\\": [\\n      {\\n        \\"id\\": \\"typescript-library-starter\\",\\n        \\"version\\": \\"1\\"\\n      }\\n    ],\\n    \\"dryRun\\": \\"Scaffold Dry-Run Plan: scaffold_e0bbaad5c52fca5d\\\\nTarget Root: /intentloom-scaffold-fixture\\\\nBlueprint Digest: e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\\\n\\\\nFiles to be created:\\\\n  [CREATE] package.json (managed)\\\\n  [CREATE] tsconfig.json (managed)\\\\n  [CREATE] src/index.ts (project-owned)\\\\n  [CREATE] tests/index.test.ts (project-owned)\\\\n  [CREATE] README.md (project-owned)\\\\n\\\\nProposed Dependencies: typescript, vitest\\\\n(Note: No dependencies will be installed automatically)\\"\\n  },\\n  \\"workshopUnchanged\\": true\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > prepare with default root 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Scaffold plan prepared for fnd_abababab_1765324800000"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > rollback 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Scaffold plan scaffold_e0bbaad5c52fca5d rolled back"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Foundation workshop fnd_abababab_1765324800000 created for /intentloom-presentation-fixture"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON false > captures scaffold approval, comparison, apply and rollback > validate 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Scaffold plan scaffold_e0bbaad5c52fca5d validated"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through blueprint > approve 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-approval:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"tier\\": \\"recommended\\",\\n  \\"approval\\": {\\n    \\"blueprintId\\": \\"bp_fnd_abababab_1765324800000_recommended\\",\\n    \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n    \\"approver\\": \\"reviewer\\",\\n    \\"approvedAt\\": 1765324800000,\\n    \\"expiry\\": 1767916800000,\\n    \\"status\\": \\"approved\\"\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through blueprint > compare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-compare:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"leftTier\\": \\"minimal\\",\\n  \\"rightTier\\": \\"recommended\\",\\n  \\"topologyMatch\\": true,\\n  \\"packDifferences\\": []\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through blueprint > missing approval tier 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: tier is required for blueprint-approve"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through blueprint > missing tiers 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: leftTier and rightTier are required for blueprint-compare"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through blueprint > propose 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-proposal:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"recommendedTopology\\": \\"single-package\\",\\n  \\"recommended\\": {\\n    \\"tier\\": \\"recommended\\",\\n    \\"blueprint\\": {\\n      \\"id\\": \\"bp_fnd_abababab_1765324800000_recommended\\",\\n      \\"name\\": \\"recommended blueprint for Strict TypeScript helper library\\",\\n      \\"topology\\": \\"single-package\\",\\n      \\"recommendedPacks\\": [\\n        \\"typescript-strict\\",\\n        \\"vitest\\"\\n      ],\\n      \\"qualityProfile\\": \\"strict-engineering\\",\\n      \\"frameworkNeutral\\": true,\\n      \\"alternatives\\": [],\\n      \\"createdAt\\": 1765324800000,\\n      \\"digest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\"\\n    },\\n    \\"metadata\\": {\\n      \\"complexity\\": \\"medium\\",\\n      \\"reversibility\\": \\"easy\\",\\n      \\"migrationNotes\\": [\\n        \\"Recommended topology matches current foundation signals.\\"\\n      ],\\n      \\"deferredDecisions\\": [\\n        \\"Provider-specific adapters beyond selected packs\\"\\n      ]\\n    },\\n    \\"rationale\\": \\"Recommended single-package topology derived from foundation workshop signals.\\"\\n  },\\n  \\"alternatives\\": [\\n    {\\n      \\"tier\\": \\"minimal\\",\\n      \\"blueprint\\": {\\n        \\"id\\": \\"bp_fnd_abababab_1765324800000_minimal\\",\\n        \\"name\\": \\"minimal blueprint for Strict TypeScript helper library\\",\\n        \\"topology\\": \\"single-package\\",\\n        \\"recommendedPacks\\": [\\n          \\"typescript-strict\\",\\n          \\"vitest\\"\\n        ],\\n        \\"qualityProfile\\": \\"strict-engineering\\",\\n        \\"frameworkNeutral\\": true,\\n        \\"alternatives\\": [],\\n        \\"createdAt\\": 1765324800000,\\n        \\"digest\\": \\"e4e0c1706e0c55e4f5919fd0bc264d9f257a38dbfe9d972e99802517f7509714\\"\\n      },\\n      \\"metadata\\": {\\n        \\"complexity\\": \\"low\\",\\n        \\"reversibility\\": \\"easy\\",\\n        \\"migrationNotes\\": [\\n          \\"Single package can be split later into a workspace.\\"\\n        ],\\n        \\"deferredDecisions\\": [\\n          \\"Multi-package boundaries\\",\\n          \\"Specialized pack depth\\"\\n        ]\\n      },\\n      \\"rationale\\": \\"Smallest viable TypeScript package with strict engineering defaults.\\"\\n    },\\n    {\\n      \\"tier\\": \\"extensible\\",\\n      \\"blueprint\\": {\\n        \\"id\\": \\"bp_fnd_abababab_1765324800000_extensible\\",\\n        \\"name\\": \\"extensible blueprint for Strict TypeScript helper library\\",\\n        \\"topology\\": \\"pnpm-workspace\\",\\n        \\"recommendedPacks\\": [\\n          \\"typescript-strict\\",\\n          \\"vitest\\",\\n          \\"pnpm-workspaces\\",\\n          \\"nx-monorepo\\"\\n        ],\\n        \\"qualityProfile\\": \\"strict-engineering\\",\\n        \\"frameworkNeutral\\": true,\\n        \\"alternatives\\": [],\\n        \\"createdAt\\": 1765324800000,\\n        \\"digest\\": \\"a0e2aadf188e8ff55db79a6905c44d44d8c8d37731233bd3558ddaa8d3a8477d\\"\\n      },\\n      \\"metadata\\": {\\n        \\"complexity\\": \\"high\\",\\n        \\"reversibility\\": \\"moderate\\",\\n        \\"migrationNotes\\": [\\n          \\"Workspace layout assumes future package growth.\\",\\n          \\"Initial scaffold may include placeholder packages.\\"\\n        ],\\n        \\"deferredDecisions\\": [\\n          \\"Exact package graph\\",\\n          \\"Cross-package release cadence\\"\\n        ]\\n      },\\n      \\"rationale\\": \\"Workspace-oriented composition prepared for additional packages and packs.\\"\\n    }\\n  ],\\n  \\"digest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n  \\"workshopUnchanged\\": true\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through blueprint > revoke 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-approval:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"tier\\": \\"recommended\\",\\n  \\"approval\\": {\\n    \\"blueprintId\\": \\"bp_fnd_abababab_1765324800000_recommended\\",\\n    \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n    \\"approver\\": \\"reviewer\\",\\n    \\"approvedAt\\": 1765324800000,\\n    \\"expiry\\": 1767916800000,\\n    \\"status\\": \\"revoked\\"\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through blueprint > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [],\\n    \\"actors\\": [],\\n    \\"workflows\\": [],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [],\\n    \\"readinessStatus\\": \\"not-ready\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through foundation > approve 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-approval:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"tier\\": \\"recommended\\",\\n  \\"approval\\": {\\n    \\"blueprintId\\": \\"bp_fnd_abababab_1765324800000_recommended\\",\\n    \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n    \\"approver\\": \\"reviewer\\",\\n    \\"approvedAt\\": 1765324800000,\\n    \\"expiry\\": 1767916800000,\\n    \\"status\\": \\"approved\\"\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through foundation > compare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-compare:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"leftTier\\": \\"minimal\\",\\n  \\"rightTier\\": \\"recommended\\",\\n  \\"topologyMatch\\": true,\\n  \\"packDifferences\\": []\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through foundation > missing approval tier 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: tier is required for blueprint-approve"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through foundation > missing tiers 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: leftTier and rightTier are required for blueprint-compare"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through foundation > propose 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-proposal:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"recommendedTopology\\": \\"single-package\\",\\n  \\"recommended\\": {\\n    \\"tier\\": \\"recommended\\",\\n    \\"blueprint\\": {\\n      \\"id\\": \\"bp_fnd_abababab_1765324800000_recommended\\",\\n      \\"name\\": \\"recommended blueprint for Strict TypeScript helper library\\",\\n      \\"topology\\": \\"single-package\\",\\n      \\"recommendedPacks\\": [\\n        \\"typescript-strict\\",\\n        \\"vitest\\"\\n      ],\\n      \\"qualityProfile\\": \\"strict-engineering\\",\\n      \\"frameworkNeutral\\": true,\\n      \\"alternatives\\": [],\\n      \\"createdAt\\": 1765324800000,\\n      \\"digest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\"\\n    },\\n    \\"metadata\\": {\\n      \\"complexity\\": \\"medium\\",\\n      \\"reversibility\\": \\"easy\\",\\n      \\"migrationNotes\\": [\\n        \\"Recommended topology matches current foundation signals.\\"\\n      ],\\n      \\"deferredDecisions\\": [\\n        \\"Provider-specific adapters beyond selected packs\\"\\n      ]\\n    },\\n    \\"rationale\\": \\"Recommended single-package topology derived from foundation workshop signals.\\"\\n  },\\n  \\"alternatives\\": [\\n    {\\n      \\"tier\\": \\"minimal\\",\\n      \\"blueprint\\": {\\n        \\"id\\": \\"bp_fnd_abababab_1765324800000_minimal\\",\\n        \\"name\\": \\"minimal blueprint for Strict TypeScript helper library\\",\\n        \\"topology\\": \\"single-package\\",\\n        \\"recommendedPacks\\": [\\n          \\"typescript-strict\\",\\n          \\"vitest\\"\\n        ],\\n        \\"qualityProfile\\": \\"strict-engineering\\",\\n        \\"frameworkNeutral\\": true,\\n        \\"alternatives\\": [],\\n        \\"createdAt\\": 1765324800000,\\n        \\"digest\\": \\"e4e0c1706e0c55e4f5919fd0bc264d9f257a38dbfe9d972e99802517f7509714\\"\\n      },\\n      \\"metadata\\": {\\n        \\"complexity\\": \\"low\\",\\n        \\"reversibility\\": \\"easy\\",\\n        \\"migrationNotes\\": [\\n          \\"Single package can be split later into a workspace.\\"\\n        ],\\n        \\"deferredDecisions\\": [\\n          \\"Multi-package boundaries\\",\\n          \\"Specialized pack depth\\"\\n        ]\\n      },\\n      \\"rationale\\": \\"Smallest viable TypeScript package with strict engineering defaults.\\"\\n    },\\n    {\\n      \\"tier\\": \\"extensible\\",\\n      \\"blueprint\\": {\\n        \\"id\\": \\"bp_fnd_abababab_1765324800000_extensible\\",\\n        \\"name\\": \\"extensible blueprint for Strict TypeScript helper library\\",\\n        \\"topology\\": \\"pnpm-workspace\\",\\n        \\"recommendedPacks\\": [\\n          \\"typescript-strict\\",\\n          \\"vitest\\",\\n          \\"pnpm-workspaces\\",\\n          \\"nx-monorepo\\"\\n        ],\\n        \\"qualityProfile\\": \\"strict-engineering\\",\\n        \\"frameworkNeutral\\": true,\\n        \\"alternatives\\": [],\\n        \\"createdAt\\": 1765324800000,\\n        \\"digest\\": \\"a0e2aadf188e8ff55db79a6905c44d44d8c8d37731233bd3558ddaa8d3a8477d\\"\\n      },\\n      \\"metadata\\": {\\n        \\"complexity\\": \\"high\\",\\n        \\"reversibility\\": \\"moderate\\",\\n        \\"migrationNotes\\": [\\n          \\"Workspace layout assumes future package growth.\\",\\n          \\"Initial scaffold may include placeholder packages.\\"\\n        ],\\n        \\"deferredDecisions\\": [\\n          \\"Exact package graph\\",\\n          \\"Cross-package release cadence\\"\\n        ]\\n      },\\n      \\"rationale\\": \\"Workspace-oriented composition prepared for additional packages and packs.\\"\\n    }\\n  ],\\n  \\"digest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n  \\"workshopUnchanged\\": true\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through foundation > revoke 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-approval:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"tier\\": \\"recommended\\",\\n  \\"approval\\": {\\n    \\"blueprintId\\": \\"bp_fnd_abababab_1765324800000_recommended\\",\\n    \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n    \\"approver\\": \\"reviewer\\",\\n    \\"approvedAt\\": 1765324800000,\\n    \\"expiry\\": 1767916800000,\\n    \\"status\\": \\"revoked\\"\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures blueprint output through foundation > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [],\\n    \\"actors\\": [],\\n    \\"workflows\\": [],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [],\\n    \\"readinessStatus\\": \\"not-ready\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > blueprint invalid tier 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom blueprint <propose|compare|approve|revoke> [--workshop-id ID] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--json] (compare also accepts positional tiers: compare minimal recommended ...)\\n--tier must be minimal, recommended, or extensible"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > discovery invalid turn index 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]\\n--turn-index must be a non-negative integer"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > foundation malformed JSON 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]\\n--json-input must be valid JSON"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > foundation missing answer 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: answer payload is required for answer"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > foundation missing flag value 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]\\nmissing value for --workshop-id"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > foundation missing id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: workshopId is required for 'get'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > foundation unknown command 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <start|get|questions|answer|summarize|conflicts|readiness|discover-questions|discover-turn|blueprint-propose|blueprint-compare|blueprint-approve|blueprint-revoke|scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|export|delete> [--root PATH] [--idea TEXT] [--workshop-id ID] [--inception-session-id ID] [--effort low|medium|high] [--turn-index N] [--model-profile NAME] [--tier minimal|recommended|extensible] [--left-tier TIER] [--right-tier TIER] [--approver NAME] [--plan-id ID] [--existing-paths a,b] [--pending-only] [--json-input JSON] [--json]"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > inception malformed JSON 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom inception <start|get|questions|answer|summarize|conflicts|export|delete> [--root PATH] [--idea TEXT] [--session-id ID] [--pending-only] [--json-input JSON] [--json]\\n--json-input must be valid JSON"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > inception missing answer 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: answer payload is required for answer"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > inception missing flag value 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom inception <start|get|questions|answer|summarize|conflicts|export|delete> [--root PATH] [--idea TEXT] [--session-id ID] [--pending-only] [--json-input JSON] [--json]\\nmissing value for --session-id"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > inception missing id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: sessionId is required for 'get'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > inception unknown command 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom inception <start|get|questions|answer|summarize|conflicts|export|delete> [--root PATH] [--idea TEXT] [--session-id ID] [--pending-only] [--json-input JSON] [--json]"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > scaffold malformed flags 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom foundation <scaffold-prepare|scaffold-get|scaffold-compare|scaffold-validate|scaffold-apply|scaffold-rollback> [--workshop-id ID] [--root PATH] [--plan-id ID] [--existing-paths a,b] [--granted-capabilities a,b] [--json]\\nunexpected argument: --unknown"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > scaffold missing plan id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: planId is required for scaffold-get"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures dispatcher and adapter argument errors > scaffold missing workshop id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: workshopId is required"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > adaptive questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-discovery-question-list:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"effort\\": \\"high\\",\\n  \\"questions\\": [\\n    {\\n      \\"id\\": \\"fq9_compliance\\",\\n      \\"prompt\\": \\"Are there regulatory, licensing, or compliance constraints that shape delivery?\\",\\n      \\"category\\": \\"constraints\\",\\n      \\"required\\": false\\n    },\\n    {\\n      \\"id\\": \\"fq10_accessibility\\",\\n      \\"prompt\\": \\"What accessibility standard or audience must be supported?\\",\\n      \\"category\\": \\"quality\\",\\n      \\"required\\": false,\\n      \\"options\\": [\\n        \\"none\\",\\n        \\"wcag-2.x\\",\\n        \\"section-508\\",\\n        \\"custom\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"fq11_performance\\",\\n      \\"prompt\\": \\"What performance or scale expectations matter in the first release?\\",\\n      \\"category\\": \\"quality\\",\\n      \\"required\\": false,\\n      \\"options\\": [\\n        \\"none\\",\\n        \\"low-latency\\",\\n        \\"high-throughput\\",\\n        \\"resource-constrained\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"fq12_integration\\",\\n      \\"prompt\\": \\"Which external systems or integrations must be planned for early?\\",\\n      \\"category\\": \\"domain\\",\\n      \\"required\\": false\\n    }\\n  ]\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > answer 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"structuring\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [\\n      {\\n        \\"questionId\\": \\"fq5_workflow\\",\\n        \\"value\\": \\"Library consumers import typed helpers\\",\\n        \\"confidence\\": \\"confirmed\\",\\n        \\"timestamp\\": 1765324800000\\n      }\\n    ],\\n    \\"actors\\": [],\\n    \\"workflows\\": [\\n      {\\n        \\"id\\": \\"workflow_primary\\",\\n        \\"name\\": \\"Primary workflow\\",\\n        \\"description\\": \\"Library consumers import typed helpers\\",\\n        \\"primaryActorId\\": \\"actor_primary\\"\\n      }\\n    ],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [],\\n    \\"readinessStatus\\": \\"not-ready\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > configured discovery turn 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-discovery-turn:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"turnIndex\\": 2,\\n  \\"visibility\\": {\\n    \\"adapterId\\": \\"fake-offline-neutron-discovery\\",\\n    \\"provider\\": \\"local-offline\\",\\n    \\"model\\": \\"fixture\\",\\n    \\"effort\\": \\"low\\",\\n    \\"networkMode\\": \\"disabled\\",\\n    \\"dataPolicy\\": {\\n      \\"networkAccess\\": \\"disabled\\",\\n      \\"credentialSource\\": \\"none\\",\\n      \\"retention\\": \\"local-only\\"\\n    }\\n  },\\n  \\"proposedQuestions\\": [],\\n  \\"completeness\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-discovery-completeness:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"isComplete\\": false,\\n    \\"remainingRequiredCount\\": 5,\\n    \\"missingRequiredQuestionIds\\": [\\n      \\"fq1_problem\\",\\n      \\"fq2_outcome\\",\\n      \\"fq4_primary_actor\\",\\n      \\"fq6_security\\",\\n      \\"fq7_change_scenario\\"\\n    ]\\n  },\\n  \\"agentStatus\\": \\"completed\\",\\n  \\"diagnostics\\": [\\n    \\"adaptive-proposals:0\\",\\n    \\"discovery-effort:low\\"\\n  ],\\n  \\"workshopUnchanged\\": true\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > delete 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop-delete:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"deleted\\": true,\\n  \\"deletedAt\\": 1765324800000\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > deleted workshop lookup 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""unknown foundation workshop 'fnd_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > discovery turn 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-discovery-turn:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"turnIndex\\": 0,\\n  \\"visibility\\": {\\n    \\"adapterId\\": \\"fake-offline-neutron-discovery\\",\\n    \\"provider\\": \\"local-offline\\",\\n    \\"model\\": \\"offline-deterministic\\",\\n    \\"effort\\": \\"medium\\",\\n    \\"networkMode\\": \\"disabled\\",\\n    \\"dataPolicy\\": {\\n      \\"networkAccess\\": \\"disabled\\",\\n      \\"credentialSource\\": \\"none\\",\\n      \\"retention\\": \\"local-only\\"\\n    }\\n  },\\n  \\"proposedQuestions\\": [\\n    {\\n      \\"question\\": {\\n        \\"id\\": \\"fq9_compliance\\",\\n        \\"prompt\\": \\"Are there regulatory, licensing, or compliance constraints that shape delivery?\\",\\n        \\"category\\": \\"constraints\\",\\n        \\"required\\": false\\n      },\\n      \\"source\\": \\"deterministic\\",\\n      \\"provenanceRef\\": \\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa:deterministic\\"\\n    },\\n    {\\n      \\"question\\": {\\n        \\"id\\": \\"fq10_accessibility\\",\\n        \\"prompt\\": \\"What accessibility standard or audience must be supported?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"none\\",\\n          \\"wcag-2.x\\",\\n          \\"section-508\\",\\n          \\"custom\\"\\n        ]\\n      },\\n      \\"source\\": \\"deterministic\\",\\n      \\"provenanceRef\\": \\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa:deterministic\\"\\n    }\\n  ],\\n  \\"completeness\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-discovery-completeness:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"isComplete\\": false,\\n    \\"remainingRequiredCount\\": 5,\\n    \\"missingRequiredQuestionIds\\": [\\n      \\"fq1_problem\\",\\n      \\"fq2_outcome\\",\\n      \\"fq4_primary_actor\\",\\n      \\"fq6_security\\",\\n      \\"fq7_change_scenario\\"\\n    ]\\n  },\\n  \\"agentStatus\\": \\"completed\\",\\n  \\"diagnostics\\": [\\n    \\"adaptive-proposals:2\\",\\n    \\"discovery-effort:medium\\"\\n  ],\\n  \\"workshopUnchanged\\": true\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > empty conflicts 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-conflict-list:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"conflicts\\": []\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > export 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop-export:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"evaluating\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [\\n      {\\n        \\"questionId\\": \\"fq5_workflow\\",\\n        \\"value\\": \\"Library consumers import typed helpers\\",\\n        \\"confidence\\": \\"confirmed\\",\\n        \\"timestamp\\": 1765324800000\\n      }\\n    ],\\n    \\"actors\\": [],\\n    \\"workflows\\": [\\n      {\\n        \\"id\\": \\"workflow_primary\\",\\n        \\"name\\": \\"Primary workflow\\",\\n        \\"description\\": \\"Library consumers import typed helpers\\",\\n        \\"primaryActorId\\": \\"actor_primary\\"\\n      }\\n    ],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [\\n      {\\n        \\"id\\": \\"required-understanding-problem\\",\\n        \\"ruleGroup\\": \\"required-understanding\\",\\n        \\"severity\\": \\"blocking\\",\\n        \\"message\\": \\"Primary problem must be recorded.\\",\\n        \\"resolved\\": false\\n      },\\n      {\\n        \\"id\\": \\"required-understanding-outcome\\",\\n        \\"ruleGroup\\": \\"required-understanding\\",\\n        \\"severity\\": \\"blocking\\",\\n        \\"message\\": \\"Smallest useful outcome must be recorded.\\",\\n        \\"resolved\\": false\\n      },\\n      {\\n        \\"id\\": \\"required-understanding-actor\\",\\n        \\"ruleGroup\\": \\"required-understanding\\",\\n        \\"severity\\": \\"blocking\\",\\n        \\"message\\": \\"At least one primary actor must be identified.\\",\\n        \\"resolved\\": false\\n      },\\n      {\\n        \\"id\\": \\"required-understanding-non-goals\\",\\n        \\"ruleGroup\\": \\"required-understanding\\",\\n        \\"severity\\": \\"warning\\",\\n        \\"message\\": \\"First-release non-goals should be recorded.\\",\\n        \\"resolved\\": false\\n      },\\n      {\\n        \\"id\\": \\"required-domain-workflow\\",\\n        \\"ruleGroup\\": \\"required-domain-evidence\\",\\n        \\"severity\\": \\"info\\",\\n        \\"message\\": \\"Primary workflow is represented.\\",\\n        \\"resolved\\": true\\n      },\\n      {\\n        \\"id\\": \\"required-quality-evidence\\",\\n        \\"ruleGroup\\": \\"required-quality-evidence\\",\\n        \\"severity\\": \\"blocking\\",\\n        \\"message\\": \\"Security/privacy or quality sensitivity must be classified.\\",\\n        \\"resolved\\": false\\n      },\\n      {\\n        \\"id\\": \\"required-change-evidence\\",\\n        \\"ruleGroup\\": \\"required-future-change-evidence\\",\\n        \\"severity\\": \\"blocking\\",\\n        \\"message\\": \\"At least one strategically important change scenario must be reviewed.\\",\\n        \\"resolved\\": false\\n      },\\n      {\\n        \\"id\\": \\"blocking-hard-constraints\\",\\n        \\"ruleGroup\\": \\"blocking-rules\\",\\n        \\"severity\\": \\"info\\",\\n        \\"message\\": \\"No conflicting hard constraints detected.\\",\\n        \\"resolved\\": true\\n      },\\n      {\\n        \\"id\\": \\"required-questions-complete\\",\\n        \\"ruleGroup\\": \\"required-understanding\\",\\n        \\"severity\\": \\"blocking\\",\\n        \\"message\\": \\"Missing required answers: fq1_problem, fq2_outcome, fq4_primary_actor, fq6_security, fq7_change_scenario\\",\\n        \\"resolved\\": false\\n      }\\n    ],\\n    \\"readinessStatus\\": \\"blocked\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"exported\\",\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"exportedAt\\": 1765324800000\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > get 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [],\\n    \\"actors\\": [],\\n    \\"workflows\\": [],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [],\\n    \\"readinessStatus\\": \\"not-ready\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > invalid idea 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""createFoundationWorkshop requires a non-empty idea statement"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > missing root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root and idea are required for start"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > pending questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-question-list:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"questions\\": [\\n    {\\n      \\"id\\": \\"fq1_problem\\",\\n      \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n      \\"category\\": \\"intent\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq2_outcome\\",\\n      \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n      \\"category\\": \\"intent\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq3_non_goals\\",\\n      \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n      \\"category\\": \\"intent\\",\\n      \\"required\\": false\\n    },\\n    {\\n      \\"id\\": \\"fq4_primary_actor\\",\\n      \\"prompt\\": \\"Who is the primary user or actor?\\",\\n      \\"category\\": \\"actors\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq6_security\\",\\n      \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n      \\"category\\": \\"quality\\",\\n      \\"required\\": true,\\n      \\"options\\": [\\n        \\"not-applicable\\",\\n        \\"low\\",\\n        \\"medium\\",\\n        \\"high\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"fq7_change_scenario\\",\\n      \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n      \\"category\\": \\"change\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq8_offline_required\\",\\n      \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n      \\"category\\": \\"quality\\",\\n      \\"required\\": false,\\n      \\"options\\": [\\n        \\"yes\\",\\n        \\"no\\",\\n        \\"partial\\"\\n      ]\\n    }\\n  ],\\n  \\"pendingQuestionIds\\": [\\n    \\"fq1_problem\\",\\n    \\"fq2_outcome\\",\\n    \\"fq3_non_goals\\",\\n    \\"fq4_primary_actor\\",\\n    \\"fq6_security\\",\\n    \\"fq7_change_scenario\\",\\n    \\"fq8_offline_required\\"\\n  ]\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-question-list:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"questions\\": [\\n    {\\n      \\"id\\": \\"fq1_problem\\",\\n      \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n      \\"category\\": \\"intent\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq2_outcome\\",\\n      \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n      \\"category\\": \\"intent\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq3_non_goals\\",\\n      \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n      \\"category\\": \\"intent\\",\\n      \\"required\\": false\\n    },\\n    {\\n      \\"id\\": \\"fq4_primary_actor\\",\\n      \\"prompt\\": \\"Who is the primary user or actor?\\",\\n      \\"category\\": \\"actors\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq5_workflow\\",\\n      \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n      \\"category\\": \\"domain\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq6_security\\",\\n      \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n      \\"category\\": \\"quality\\",\\n      \\"required\\": true,\\n      \\"options\\": [\\n        \\"not-applicable\\",\\n        \\"low\\",\\n        \\"medium\\",\\n        \\"high\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"fq7_change_scenario\\",\\n      \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n      \\"category\\": \\"change\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"fq8_offline_required\\",\\n      \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n      \\"category\\": \\"quality\\",\\n      \\"required\\": false,\\n      \\"options\\": [\\n        \\"yes\\",\\n        \\"no\\",\\n        \\"partial\\"\\n      ]\\n    }\\n  ],\\n  \\"pendingQuestionIds\\": [\\n    \\"fq1_problem\\",\\n    \\"fq2_outcome\\",\\n    \\"fq3_non_goals\\",\\n    \\"fq4_primary_actor\\",\\n    \\"fq5_workflow\\",\\n    \\"fq6_security\\",\\n    \\"fq7_change_scenario\\",\\n    \\"fq8_offline_required\\"\\n  ]\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > readiness 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-readiness-report:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"readinessStatus\\": \\"blocked\\",\\n  \\"findings\\": [\\n    {\\n      \\"id\\": \\"required-understanding-problem\\",\\n      \\"ruleGroup\\": \\"required-understanding\\",\\n      \\"severity\\": \\"blocking\\",\\n      \\"message\\": \\"Primary problem must be recorded.\\",\\n      \\"resolved\\": false\\n    },\\n    {\\n      \\"id\\": \\"required-understanding-outcome\\",\\n      \\"ruleGroup\\": \\"required-understanding\\",\\n      \\"severity\\": \\"blocking\\",\\n      \\"message\\": \\"Smallest useful outcome must be recorded.\\",\\n      \\"resolved\\": false\\n    },\\n    {\\n      \\"id\\": \\"required-understanding-actor\\",\\n      \\"ruleGroup\\": \\"required-understanding\\",\\n      \\"severity\\": \\"blocking\\",\\n      \\"message\\": \\"At least one primary actor must be identified.\\",\\n      \\"resolved\\": false\\n    },\\n    {\\n      \\"id\\": \\"required-understanding-non-goals\\",\\n      \\"ruleGroup\\": \\"required-understanding\\",\\n      \\"severity\\": \\"warning\\",\\n      \\"message\\": \\"First-release non-goals should be recorded.\\",\\n      \\"resolved\\": false\\n    },\\n    {\\n      \\"id\\": \\"required-domain-workflow\\",\\n      \\"ruleGroup\\": \\"required-domain-evidence\\",\\n      \\"severity\\": \\"info\\",\\n      \\"message\\": \\"Primary workflow is represented.\\",\\n      \\"resolved\\": true\\n    },\\n    {\\n      \\"id\\": \\"required-quality-evidence\\",\\n      \\"ruleGroup\\": \\"required-quality-evidence\\",\\n      \\"severity\\": \\"blocking\\",\\n      \\"message\\": \\"Security/privacy or quality sensitivity must be classified.\\",\\n      \\"resolved\\": false\\n    },\\n    {\\n      \\"id\\": \\"required-change-evidence\\",\\n      \\"ruleGroup\\": \\"required-future-change-evidence\\",\\n      \\"severity\\": \\"blocking\\",\\n      \\"message\\": \\"At least one strategically important change scenario must be reviewed.\\",\\n      \\"resolved\\": false\\n    },\\n    {\\n      \\"id\\": \\"blocking-hard-constraints\\",\\n      \\"ruleGroup\\": \\"blocking-rules\\",\\n      \\"severity\\": \\"info\\",\\n      \\"message\\": \\"No conflicting hard constraints detected.\\",\\n      \\"resolved\\": true\\n    },\\n    {\\n      \\"id\\": \\"required-questions-complete\\",\\n      \\"ruleGroup\\": \\"required-understanding\\",\\n      \\"severity\\": \\"blocking\\",\\n      \\"message\\": \\"Missing required answers: fq1_problem, fq2_outcome, fq4_primary_actor, fq6_security, fq7_change_scenario\\",\\n      \\"resolved\\": false\\n    }\\n  ],\\n  \\"blockingCount\\": 6,\\n  \\"warningCount\\": 1,\\n  \\"evaluatedAt\\": 1765324800000\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [],\\n    \\"actors\\": [],\\n    \\"workflows\\": [],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [],\\n    \\"readinessStatus\\": \\"not-ready\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures foundation workshop and discovery output > summary 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-understanding-summary:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"root\\": \\"/intentloom-presentation-fixture\\",\\n  \\"idea\\": \\"Strict TypeScript helper library\\",\\n  \\"status\\": \\"structuring\\",\\n  \\"problemStatement\\": \\"\\",\\n  \\"smallestOutcome\\": \\"\\",\\n  \\"nonGoalsCount\\": 0,\\n  \\"totalQuestions\\": 8,\\n  \\"answeredQuestions\\": 1,\\n  \\"pendingQuestions\\": 7,\\n  \\"actorsCount\\": 0,\\n  \\"workflowsCount\\": 1,\\n  \\"domainConceptsCount\\": 0,\\n  \\"qualityScenariosCount\\": 0,\\n  \\"changeScenariosCount\\": 0,\\n  \\"constraintsCount\\": 0,\\n  \\"risksCount\\": 0,\\n  \\"alternativesCount\\": 0\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > answer 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-session:1\\",\\n  \\"session\\": {\\n    \\"id\\": \\"inc_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"q1_target_audience\\",\\n        \\"prompt\\": \\"Who is the primary audience or consumer for this project?\\",\\n        \\"category\\": \\"product\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"q2_architecture_style\\",\\n        \\"prompt\\": \\"What is the intended architectural topology (single package, monorepo, CLI, web app)?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"single-package\\",\\n          \\"pnpm-workspace\\",\\n          \\"cli-tool\\",\\n          \\"web-product\\",\\n          \\"desktop-product\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q3_framework_neutrality\\",\\n        \\"prompt\\": \\"Should core business logic remain independent of UI or external framework dependencies?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q4_testing_strategy\\",\\n        \\"prompt\\": \\"What testing framework and quality verification strategy should be configured?\\",\\n        \\"category\\": \\"tooling\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"vitest\\",\\n          \\"jest\\",\\n          \\"custom\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [\\n      {\\n        \\"questionId\\": \\"q1_target_audience\\",\\n        \\"value\\": \\"Library consumers\\",\\n        \\"confidence\\": \\"confirmed\\",\\n        \\"timestamp\\": 1765324800000\\n      }\\n    ],\\n    \\"constraints\\": [],\\n    \\"assumptions\\": [],\\n    \\"alternatives\\": [],\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:inception-retention-state:1\\",\\n    \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > delete 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-session-delete:1\\",\\n  \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n  \\"deleted\\": true,\\n  \\"deletedAt\\": 1765324800000\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > deleted session lookup 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""unknown inception session 'inc_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > empty conflicts 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-conflict-list:1\\",\\n  \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n  \\"conflicts\\": []\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > export 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-session-export:1\\",\\n  \\"session\\": {\\n    \\"id\\": \\"inc_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"q1_target_audience\\",\\n        \\"prompt\\": \\"Who is the primary audience or consumer for this project?\\",\\n        \\"category\\": \\"product\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"q2_architecture_style\\",\\n        \\"prompt\\": \\"What is the intended architectural topology (single package, monorepo, CLI, web app)?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"single-package\\",\\n          \\"pnpm-workspace\\",\\n          \\"cli-tool\\",\\n          \\"web-product\\",\\n          \\"desktop-product\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q3_framework_neutrality\\",\\n        \\"prompt\\": \\"Should core business logic remain independent of UI or external framework dependencies?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q4_testing_strategy\\",\\n        \\"prompt\\": \\"What testing framework and quality verification strategy should be configured?\\",\\n        \\"category\\": \\"tooling\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"vitest\\",\\n          \\"jest\\",\\n          \\"custom\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [\\n      {\\n        \\"questionId\\": \\"q1_target_audience\\",\\n        \\"value\\": \\"Library consumers\\",\\n        \\"confidence\\": \\"confirmed\\",\\n        \\"timestamp\\": 1765324800000\\n      }\\n    ],\\n    \\"constraints\\": [],\\n    \\"assumptions\\": [],\\n    \\"alternatives\\": [],\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:inception-retention-state:1\\",\\n    \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n    \\"status\\": \\"exported\\",\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"exportedAt\\": 1765324800000\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > get 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-session:1\\",\\n  \\"session\\": {\\n    \\"id\\": \\"inc_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"q1_target_audience\\",\\n        \\"prompt\\": \\"Who is the primary audience or consumer for this project?\\",\\n        \\"category\\": \\"product\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"q2_architecture_style\\",\\n        \\"prompt\\": \\"What is the intended architectural topology (single package, monorepo, CLI, web app)?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"single-package\\",\\n          \\"pnpm-workspace\\",\\n          \\"cli-tool\\",\\n          \\"web-product\\",\\n          \\"desktop-product\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q3_framework_neutrality\\",\\n        \\"prompt\\": \\"Should core business logic remain independent of UI or external framework dependencies?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q4_testing_strategy\\",\\n        \\"prompt\\": \\"What testing framework and quality verification strategy should be configured?\\",\\n        \\"category\\": \\"tooling\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"vitest\\",\\n          \\"jest\\",\\n          \\"custom\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [],\\n    \\"constraints\\": [],\\n    \\"assumptions\\": [],\\n    \\"alternatives\\": [],\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:inception-retention-state:1\\",\\n    \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > invalid idea 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""createInceptionSession requires a non-empty idea statement"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > missing root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root and idea are required for start"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > pending questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-question-list:1\\",\\n  \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n  \\"questions\\": [\\n    {\\n      \\"id\\": \\"q2_architecture_style\\",\\n      \\"prompt\\": \\"What is the intended architectural topology (single package, monorepo, CLI, web app)?\\",\\n      \\"category\\": \\"architecture\\",\\n      \\"required\\": true,\\n      \\"options\\": [\\n        \\"single-package\\",\\n        \\"pnpm-workspace\\",\\n        \\"cli-tool\\",\\n        \\"web-product\\",\\n        \\"desktop-product\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"q3_framework_neutrality\\",\\n      \\"prompt\\": \\"Should core business logic remain independent of UI or external framework dependencies?\\",\\n      \\"category\\": \\"architecture\\",\\n      \\"required\\": true,\\n      \\"options\\": [\\n        \\"yes\\",\\n        \\"no\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"q4_testing_strategy\\",\\n      \\"prompt\\": \\"What testing framework and quality verification strategy should be configured?\\",\\n      \\"category\\": \\"tooling\\",\\n      \\"required\\": false,\\n      \\"options\\": [\\n        \\"vitest\\",\\n        \\"jest\\",\\n        \\"custom\\"\\n      ]\\n    }\\n  ],\\n  \\"pendingQuestionIds\\": [\\n    \\"q2_architecture_style\\",\\n    \\"q3_framework_neutrality\\",\\n    \\"q4_testing_strategy\\"\\n  ]\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > questions 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-question-list:1\\",\\n  \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n  \\"questions\\": [\\n    {\\n      \\"id\\": \\"q1_target_audience\\",\\n      \\"prompt\\": \\"Who is the primary audience or consumer for this project?\\",\\n      \\"category\\": \\"product\\",\\n      \\"required\\": true\\n    },\\n    {\\n      \\"id\\": \\"q2_architecture_style\\",\\n      \\"prompt\\": \\"What is the intended architectural topology (single package, monorepo, CLI, web app)?\\",\\n      \\"category\\": \\"architecture\\",\\n      \\"required\\": true,\\n      \\"options\\": [\\n        \\"single-package\\",\\n        \\"pnpm-workspace\\",\\n        \\"cli-tool\\",\\n        \\"web-product\\",\\n        \\"desktop-product\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"q3_framework_neutrality\\",\\n      \\"prompt\\": \\"Should core business logic remain independent of UI or external framework dependencies?\\",\\n      \\"category\\": \\"architecture\\",\\n      \\"required\\": true,\\n      \\"options\\": [\\n        \\"yes\\",\\n        \\"no\\"\\n      ]\\n    },\\n    {\\n      \\"id\\": \\"q4_testing_strategy\\",\\n      \\"prompt\\": \\"What testing framework and quality verification strategy should be configured?\\",\\n      \\"category\\": \\"tooling\\",\\n      \\"required\\": false,\\n      \\"options\\": [\\n        \\"vitest\\",\\n        \\"jest\\",\\n        \\"custom\\"\\n      ]\\n    }\\n  ],\\n  \\"pendingQuestionIds\\": [\\n    \\"q1_target_audience\\",\\n    \\"q2_architecture_style\\",\\n    \\"q3_framework_neutrality\\",\\n    \\"q4_testing_strategy\\"\\n  ]\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-session:1\\",\\n  \\"session\\": {\\n    \\"id\\": \\"inc_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"q1_target_audience\\",\\n        \\"prompt\\": \\"Who is the primary audience or consumer for this project?\\",\\n        \\"category\\": \\"product\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"q2_architecture_style\\",\\n        \\"prompt\\": \\"What is the intended architectural topology (single package, monorepo, CLI, web app)?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"single-package\\",\\n          \\"pnpm-workspace\\",\\n          \\"cli-tool\\",\\n          \\"web-product\\",\\n          \\"desktop-product\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q3_framework_neutrality\\",\\n        \\"prompt\\": \\"Should core business logic remain independent of UI or external framework dependencies?\\",\\n        \\"category\\": \\"architecture\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"q4_testing_strategy\\",\\n        \\"prompt\\": \\"What testing framework and quality verification strategy should be configured?\\",\\n        \\"category\\": \\"tooling\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"vitest\\",\\n          \\"jest\\",\\n          \\"custom\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [],\\n    \\"constraints\\": [],\\n    \\"assumptions\\": [],\\n    \\"alternatives\\": [],\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:inception-retention-state:1\\",\\n    \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures inception session output > summary 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:inception-summary:1\\",\\n  \\"sessionId\\": \\"inc_abababab_1765324800000\\",\\n  \\"root\\": \\"/intentloom-presentation-fixture\\",\\n  \\"idea\\": \\"Strict TypeScript helper library\\",\\n  \\"status\\": \\"discovering\\",\\n  \\"totalQuestions\\": 4,\\n  \\"answeredQuestions\\": 1,\\n  \\"pendingQuestions\\": 3,\\n  \\"confirmedAnswers\\": 1,\\n  \\"assumptionsCount\\": 0,\\n  \\"constraintsCount\\": 0,\\n  \\"alternativesCount\\": 0\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > already rolled back 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Cannot rollback scaffold plan 'scaffold_e0bbaad5c52fca5d' with status 'rolled-back'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > answer 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"structuring\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [\\n      {\\n        \\"questionId\\": \\"fq5_workflow\\",\\n        \\"value\\": \\"Library consumers import typed helpers\\",\\n        \\"confidence\\": \\"confirmed\\",\\n        \\"timestamp\\": 1765324800000\\n      }\\n    ],\\n    \\"actors\\": [],\\n    \\"workflows\\": [\\n      {\\n        \\"id\\": \\"workflow_primary\\",\\n        \\"name\\": \\"Primary workflow\\",\\n        \\"description\\": \\"Library consumers import typed helpers\\",\\n        \\"primaryActorId\\": \\"actor_primary\\"\\n      }\\n    ],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [],\\n    \\"readinessStatus\\": \\"not-ready\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > apply 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-apply:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n  \\"result\\": {\\n    \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n    \\"root\\": \\"/intentloom-scaffold-fixture\\",\\n    \\"status\\": \\"applied\\",\\n    \\"writtenFiles\\": [\\n      \\"package.json\\",\\n      \\"tsconfig.json\\",\\n      \\"src/index.ts\\",\\n      \\"tests/index.test.ts\\",\\n      \\"README.md\\"\\n    ],\\n    \\"backups\\": [\\n      {\\n        \\"path\\": \\"package.json\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"tsconfig.json\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"src/index.ts\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"tests/index.test.ts\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"README.md\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      }\\n    ],\\n    \\"appliedAt\\": 1765324800000\\n  },\\n  \\"revalidatedAt\\": 1765324800000\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > apply with collision 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Scaffold apply requires an empty root; collisions: package.json"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > apply without grant 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Missing capability grant: scaffold.apply"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > approve 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-blueprint-approval:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"tier\\": \\"recommended\\",\\n  \\"approval\\": {\\n    \\"blueprintId\\": \\"bp_fnd_abababab_1765324800000_recommended\\",\\n    \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n    \\"approver\\": \\"local-user\\",\\n    \\"approvedAt\\": 1765324800000,\\n    \\"expiry\\": 1767916800000,\\n    \\"status\\": \\"approved\\"\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > compare collision 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-compare:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n  \\"created\\": [\\n    \\"tsconfig.json\\",\\n    \\"src/index.ts\\",\\n    \\"tests/index.test.ts\\",\\n    \\"README.md\\"\\n  ],\\n  \\"skipped\\": [],\\n  \\"collisions\\": [\\n    \\"package.json\\"\\n  ]\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > compare empty root 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-compare:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n  \\"created\\": [\\n    \\"package.json\\",\\n    \\"tsconfig.json\\",\\n    \\"src/index.ts\\",\\n    \\"tests/index.test.ts\\",\\n    \\"README.md\\"\\n  ],\\n  \\"skipped\\": [],\\n  \\"collisions\\": []\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > get 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-get:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"record\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-plan:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"plan\\": {\\n      \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n      \\"root\\": \\"/intentloom-scaffold-fixture\\",\\n      \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n      \\"files\\": [\\n        {\\n          \\"path\\": \\"package.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"name\\\\\\": \\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\",\\\\n  \\\\\\"version\\\\\\": \\\\\\"0.1.0-alpha.1\\\\\\",\\\\n  \\\\\\"type\\\\\\": \\\\\\"module\\\\\\",\\\\n  \\\\\\"main\\\\\\": \\\\\\"./dist/index.js\\\\\\",\\\\n  \\\\\\"types\\\\\\": \\\\\\"./dist/index.d.ts\\\\\\",\\\\n  \\\\\\"scripts\\\\\\": {\\\\n    \\\\\\"build\\\\\\": \\\\\\"tsc\\\\\\",\\\\n    \\\\\\"test\\\\\\": \\\\\\"vitest run\\\\\\"\\\\n  }\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"tsconfig.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"compilerOptions\\\\\\": {\\\\n    \\\\\\"target\\\\\\": \\\\\\"ES2022\\\\\\",\\\\n    \\\\\\"module\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"moduleResolution\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"declaration\\\\\\": true,\\\\n    \\\\\\"strict\\\\\\": true,\\\\n    \\\\\\"outDir\\\\\\": \\\\\\"./dist\\\\\\"\\\\n  },\\\\n  \\\\\\"include\\\\\\": [\\\\n    \\\\\\"src/**/*\\\\\\"\\\\n  ]\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"src/index.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"export function hello(): string {\\\\n  return \\\\\\"Hello from recommended blueprint for Strict TypeScript helper library!\\\\\\";\\\\n}\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"tests/index.test.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"import { describe, expect, it } from \\\\\\"vitest\\\\\\";\\\\nimport { hello } from \\\\\\"../src/index.js\\\\\\";\\\\n\\\\ndescribe(\\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\", () => {\\\\n  it(\\\\\\"returns greeting\\\\\\", () => {\\\\n    expect(hello()).toContain(\\\\\\"Hello\\\\\\");\\\\n  });\\\\n});\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"README.md\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"# recommended blueprint for Strict TypeScript helper library\\\\n\\\\nrecommended blueprint for Strict TypeScript helper library — minimal TypeScript library scaffolded by Intentloom.\\\\n\\",\\n          \\"isManaged\\": false\\n        }\\n      ],\\n      \\"dependencies\\": [\\n        \\"typescript\\",\\n        \\"vitest\\"\\n      ],\\n      \\"scripts\\": {\\n        \\"build\\": \\"tsc\\",\\n        \\"test\\": \\"vitest run\\"\\n      },\\n      \\"createdAt\\": 1765324800000\\n    },\\n    \\"planDigest\\": \\"1efcd8845a6e8119266369ad6018540ab4301befee187d0ce01cc116fe6d2c92\\",\\n    \\"expiresAt\\": 1767916800000,\\n    \\"verificationChecks\\": [\\n      \\"script:build\\",\\n      \\"script:test\\",\\n      \\"typecheck:tsc\\"\\n    ],\\n    \\"requiredCapabilities\\": [\\n      \\"filesystem.write\\",\\n      \\"scaffold.apply\\"\\n    ],\\n    \\"templateVersions\\": [\\n      {\\n        \\"id\\": \\"typescript-library-starter\\",\\n        \\"version\\": \\"1\\"\\n      }\\n    ],\\n    \\"dryRun\\": \\"Scaffold Dry-Run Plan: scaffold_e0bbaad5c52fca5d\\\\nTarget Root: /intentloom-scaffold-fixture\\\\nBlueprint Digest: e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\\\n\\\\nFiles to be created:\\\\n  [CREATE] package.json (managed)\\\\n  [CREATE] tsconfig.json (managed)\\\\n  [CREATE] src/index.ts (project-owned)\\\\n  [CREATE] tests/index.test.ts (project-owned)\\\\n  [CREATE] README.md (project-owned)\\\\n\\\\nProposed Dependencies: typescript, vitest\\\\n(Note: No dependencies will be installed automatically)\\"\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > no apply to roll back 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""No scaffold apply result found for plan 'scaffold_e0bbaad5c52fca5d' in workshop 'fnd_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > no approval 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Foundation scaffold requires an approved blueprint for workshop 'fnd_abababab_1765324800000'"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > plan with explicit root 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-prepare:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"record\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-plan:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"plan\\": {\\n      \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n      \\"root\\": \\"/intentloom-scaffold-fixture\\",\\n      \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n      \\"files\\": [\\n        {\\n          \\"path\\": \\"package.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"name\\\\\\": \\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\",\\\\n  \\\\\\"version\\\\\\": \\\\\\"0.1.0-alpha.1\\\\\\",\\\\n  \\\\\\"type\\\\\\": \\\\\\"module\\\\\\",\\\\n  \\\\\\"main\\\\\\": \\\\\\"./dist/index.js\\\\\\",\\\\n  \\\\\\"types\\\\\\": \\\\\\"./dist/index.d.ts\\\\\\",\\\\n  \\\\\\"scripts\\\\\\": {\\\\n    \\\\\\"build\\\\\\": \\\\\\"tsc\\\\\\",\\\\n    \\\\\\"test\\\\\\": \\\\\\"vitest run\\\\\\"\\\\n  }\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"tsconfig.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"compilerOptions\\\\\\": {\\\\n    \\\\\\"target\\\\\\": \\\\\\"ES2022\\\\\\",\\\\n    \\\\\\"module\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"moduleResolution\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"declaration\\\\\\": true,\\\\n    \\\\\\"strict\\\\\\": true,\\\\n    \\\\\\"outDir\\\\\\": \\\\\\"./dist\\\\\\"\\\\n  },\\\\n  \\\\\\"include\\\\\\": [\\\\n    \\\\\\"src/**/*\\\\\\"\\\\n  ]\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"src/index.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"export function hello(): string {\\\\n  return \\\\\\"Hello from recommended blueprint for Strict TypeScript helper library!\\\\\\";\\\\n}\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"tests/index.test.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"import { describe, expect, it } from \\\\\\"vitest\\\\\\";\\\\nimport { hello } from \\\\\\"../src/index.js\\\\\\";\\\\n\\\\ndescribe(\\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\", () => {\\\\n  it(\\\\\\"returns greeting\\\\\\", () => {\\\\n    expect(hello()).toContain(\\\\\\"Hello\\\\\\");\\\\n  });\\\\n});\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"README.md\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"# recommended blueprint for Strict TypeScript helper library\\\\n\\\\nrecommended blueprint for Strict TypeScript helper library — minimal TypeScript library scaffolded by Intentloom.\\\\n\\",\\n          \\"isManaged\\": false\\n        }\\n      ],\\n      \\"dependencies\\": [\\n        \\"typescript\\",\\n        \\"vitest\\"\\n      ],\\n      \\"scripts\\": {\\n        \\"build\\": \\"tsc\\",\\n        \\"test\\": \\"vitest run\\"\\n      },\\n      \\"createdAt\\": 1765324800000\\n    },\\n    \\"planDigest\\": \\"1efcd8845a6e8119266369ad6018540ab4301befee187d0ce01cc116fe6d2c92\\",\\n    \\"expiresAt\\": 1767916800000,\\n    \\"verificationChecks\\": [\\n      \\"script:build\\",\\n      \\"script:test\\",\\n      \\"typecheck:tsc\\"\\n    ],\\n    \\"requiredCapabilities\\": [\\n      \\"filesystem.write\\",\\n      \\"scaffold.apply\\"\\n    ],\\n    \\"templateVersions\\": [\\n      {\\n        \\"id\\": \\"typescript-library-starter\\",\\n        \\"version\\": \\"1\\"\\n      }\\n    ],\\n    \\"dryRun\\": \\"Scaffold Dry-Run Plan: scaffold_e0bbaad5c52fca5d\\\\nTarget Root: /intentloom-scaffold-fixture\\\\nBlueprint Digest: e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\\\n\\\\nFiles to be created:\\\\n  [CREATE] package.json (managed)\\\\n  [CREATE] tsconfig.json (managed)\\\\n  [CREATE] src/index.ts (project-owned)\\\\n  [CREATE] tests/index.test.ts (project-owned)\\\\n  [CREATE] README.md (project-owned)\\\\n\\\\nProposed Dependencies: typescript, vitest\\\\n(Note: No dependencies will be installed automatically)\\"\\n  },\\n  \\"workshopUnchanged\\": true\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > prepare with default root 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-prepare:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"record\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-plan:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"plan\\": {\\n      \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n      \\"root\\": \\"/intentloom-presentation-fixture\\",\\n      \\"blueprintDigest\\": \\"e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\",\\n      \\"files\\": [\\n        {\\n          \\"path\\": \\"package.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"name\\\\\\": \\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\",\\\\n  \\\\\\"version\\\\\\": \\\\\\"0.1.0-alpha.1\\\\\\",\\\\n  \\\\\\"type\\\\\\": \\\\\\"module\\\\\\",\\\\n  \\\\\\"main\\\\\\": \\\\\\"./dist/index.js\\\\\\",\\\\n  \\\\\\"types\\\\\\": \\\\\\"./dist/index.d.ts\\\\\\",\\\\n  \\\\\\"scripts\\\\\\": {\\\\n    \\\\\\"build\\\\\\": \\\\\\"tsc\\\\\\",\\\\n    \\\\\\"test\\\\\\": \\\\\\"vitest run\\\\\\"\\\\n  }\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"tsconfig.json\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"{\\\\n  \\\\\\"compilerOptions\\\\\\": {\\\\n    \\\\\\"target\\\\\\": \\\\\\"ES2022\\\\\\",\\\\n    \\\\\\"module\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"moduleResolution\\\\\\": \\\\\\"NodeNext\\\\\\",\\\\n    \\\\\\"declaration\\\\\\": true,\\\\n    \\\\\\"strict\\\\\\": true,\\\\n    \\\\\\"outDir\\\\\\": \\\\\\"./dist\\\\\\"\\\\n  },\\\\n  \\\\\\"include\\\\\\": [\\\\n    \\\\\\"src/**/*\\\\\\"\\\\n  ]\\\\n}\\",\\n          \\"isManaged\\": true\\n        },\\n        {\\n          \\"path\\": \\"src/index.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"export function hello(): string {\\\\n  return \\\\\\"Hello from recommended blueprint for Strict TypeScript helper library!\\\\\\";\\\\n}\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"tests/index.test.ts\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"import { describe, expect, it } from \\\\\\"vitest\\\\\\";\\\\nimport { hello } from \\\\\\"../src/index.js\\\\\\";\\\\n\\\\ndescribe(\\\\\\"recommended-blueprint-for-strict-typescript-helper-library\\\\\\", () => {\\\\n  it(\\\\\\"returns greeting\\\\\\", () => {\\\\n    expect(hello()).toContain(\\\\\\"Hello\\\\\\");\\\\n  });\\\\n});\\\\n\\",\\n          \\"isManaged\\": false\\n        },\\n        {\\n          \\"path\\": \\"README.md\\",\\n          \\"action\\": \\"create\\",\\n          \\"content\\": \\"# recommended blueprint for Strict TypeScript helper library\\\\n\\\\nrecommended blueprint for Strict TypeScript helper library — minimal TypeScript library scaffolded by Intentloom.\\\\n\\",\\n          \\"isManaged\\": false\\n        }\\n      ],\\n      \\"dependencies\\": [\\n        \\"typescript\\",\\n        \\"vitest\\"\\n      ],\\n      \\"scripts\\": {\\n        \\"build\\": \\"tsc\\",\\n        \\"test\\": \\"vitest run\\"\\n      },\\n      \\"createdAt\\": 1765324800000\\n    },\\n    \\"planDigest\\": \\"ce5430caad1624138cda99a431bd12e6adbf035bde6217fbcdddeb564790e3fd\\",\\n    \\"expiresAt\\": 1767916800000,\\n    \\"verificationChecks\\": [\\n      \\"script:build\\",\\n      \\"script:test\\",\\n      \\"typecheck:tsc\\"\\n    ],\\n    \\"requiredCapabilities\\": [\\n      \\"filesystem.write\\",\\n      \\"scaffold.apply\\"\\n    ],\\n    \\"templateVersions\\": [\\n      {\\n        \\"id\\": \\"typescript-library-starter\\",\\n        \\"version\\": \\"1\\"\\n      }\\n    ],\\n    \\"dryRun\\": \\"Scaffold Dry-Run Plan: scaffold_e0bbaad5c52fca5d\\\\nTarget Root: /intentloom-presentation-fixture\\\\nBlueprint Digest: e0bbaad5c52fca5da3392bb96d5814dfe55832b081ccb9056a398829d067eb80\\\\n\\\\nFiles to be created:\\\\n  [CREATE] package.json (managed)\\\\n  [CREATE] tsconfig.json (managed)\\\\n  [CREATE] src/index.ts (project-owned)\\\\n  [CREATE] tests/index.test.ts (project-owned)\\\\n  [CREATE] README.md (project-owned)\\\\n\\\\nProposed Dependencies: typescript, vitest\\\\n(Note: No dependencies will be installed automatically)\\"\\n  },\\n  \\"workshopUnchanged\\": true\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > rollback 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-rollback:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n  \\"result\\": {\\n    \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n    \\"root\\": \\"/intentloom-scaffold-fixture\\",\\n    \\"status\\": \\"rolled-back\\",\\n    \\"writtenFiles\\": [],\\n    \\"backups\\": [\\n      {\\n        \\"path\\": \\"package.json\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"tsconfig.json\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"src/index.ts\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"tests/index.test.ts\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      },\\n      {\\n        \\"path\\": \\"README.md\\",\\n        \\"originalContent\\": null,\\n        \\"created\\": true\\n      }\\n    ],\\n    \\"appliedAt\\": 1765324800000\\n  },\\n  \\"rolledBackAt\\": 1765324800000\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > start 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-workshop:1\\",\\n  \\"workshop\\": {\\n    \\"id\\": \\"fnd_abababab_1765324800000\\",\\n    \\"root\\": \\"/intentloom-presentation-fixture\\",\\n    \\"idea\\": \\"Strict TypeScript helper library\\",\\n    \\"problemStatement\\": \\"\\",\\n    \\"smallestOutcome\\": \\"\\",\\n    \\"nonGoals\\": [],\\n    \\"status\\": \\"discovering\\",\\n    \\"questions\\": [\\n      {\\n        \\"id\\": \\"fq1_problem\\",\\n        \\"prompt\\": \\"What primary problem or need does this initiative address?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq2_outcome\\",\\n        \\"prompt\\": \\"What is the smallest useful outcome for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq3_non_goals\\",\\n        \\"prompt\\": \\"What is explicitly out of scope for the first release?\\",\\n        \\"category\\": \\"intent\\",\\n        \\"required\\": false\\n      },\\n      {\\n        \\"id\\": \\"fq4_primary_actor\\",\\n        \\"prompt\\": \\"Who is the primary user or actor?\\",\\n        \\"category\\": \\"actors\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq5_workflow\\",\\n        \\"prompt\\": \\"Describe the primary workflow this initiative must support.\\",\\n        \\"category\\": \\"domain\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq6_security\\",\\n        \\"prompt\\": \\"What is the security and privacy sensitivity level?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": true,\\n        \\"options\\": [\\n          \\"not-applicable\\",\\n          \\"low\\",\\n          \\"medium\\",\\n          \\"high\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"fq7_change_scenario\\",\\n        \\"prompt\\": \\"Name one strategically important future change scenario.\\",\\n        \\"category\\": \\"change\\",\\n        \\"required\\": true\\n      },\\n      {\\n        \\"id\\": \\"fq8_offline_required\\",\\n        \\"prompt\\": \\"Must the solution work offline or local-first?\\",\\n        \\"category\\": \\"quality\\",\\n        \\"required\\": false,\\n        \\"options\\": [\\n          \\"yes\\",\\n          \\"no\\",\\n          \\"partial\\"\\n        ]\\n      }\\n    ],\\n    \\"answers\\": [],\\n    \\"actors\\": [],\\n    \\"workflows\\": [],\\n    \\"domainConcepts\\": [],\\n    \\"qualityScenarios\\": [],\\n    \\"constraints\\": [],\\n    \\"changeScenarios\\": [],\\n    \\"risks\\": [],\\n    \\"alternatives\\": [],\\n    \\"readinessFindings\\": [],\\n    \\"readinessStatus\\": \\"not-ready\\",\\n    \\"createdAt\\": 1765324800000,\\n    \\"updatedAt\\": 1765324800000\\n  },\\n  \\"retention\\": {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-retention-state:1\\",\\n    \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n    \\"status\\": \\"active\\",\\n    \\"updatedAt\\": 1765324800000\\n  }\\n}"",
+  ],
+}
+`;
+
+exports[`engineering workspace with JSON true > captures scaffold approval, comparison, apply and rollback > validate 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:foundation-scaffold-validate:1\\",\\n  \\"workshopId\\": \\"fnd_abababab_1765324800000\\",\\n  \\"planId\\": \\"scaffold_e0bbaad5c52fca5d\\",\\n  \\"valid\\": true,\\n  \\"planDigest\\": \\"1efcd8845a6e8119266369ad6018540ab4301befee187d0ce01cc116fe6d2c92\\",\\n  \\"approvalRequired\\": true,\\n  \\"expiresAt\\": 1767916800000\\n}"",
+  ],
+}
+`;

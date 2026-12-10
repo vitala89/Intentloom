@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { INTENTLOOM_VERSION } from "@intentloom/core";
 import {
@@ -189,5 +189,50 @@ describe("packed adapter compatibility matrix", () => {
 
   it("reports the unchanged framework version", () => {
     expect(aif(["--version"]).stdout.trim()).toBe(INTENTLOOM_VERSION);
+  });
+});
+
+describe("packed engineering workspace presentation", () => {
+  it("writes foundation and inception output to the expected streams", async () => {
+    const preload = join(packRoot, "presentation-clock.cjs");
+    await writeFile(
+      preload,
+      'Date.now = () => 1765324800000; require("node:crypto").randomBytes = (size) => Buffer.alloc(size, 0xab);',
+    );
+    for (const [family, label, prefix, idFlag] of [
+      ["foundation", "Foundation workshop", "fnd", "--workshop-id"],
+      ["inception", "Inception session", "inc", "--session-id"],
+    ]) {
+      const root = "/intentloom-presentation-fixture";
+      const run = (args: string[]) =>
+        spawnSync(
+          process.execPath,
+          ["--require", preload, packedCliEntry, family, ...args],
+          {
+            cwd: runtime,
+            env: { ...process.env, LANG: "C", LC_ALL: "C" },
+            stdio: ["ignore", "pipe", "pipe"],
+          },
+        );
+      const result = run(["start", "--root", root, "--idea", "Library"]);
+      expect(result.error).toBeUndefined();
+      expect(result.signal).toBeNull();
+      expect(result.status).toBe(0);
+      expect(result.stdout).toEqual(
+        Buffer.from(
+          `${label} ${prefix}_abababab_1765324800000 created for ${root}\n`,
+        ),
+      );
+      expect(result.stderr).toEqual(Buffer.alloc(0));
+
+      const missing = run(["get", idFlag, "fixture", "--json"]);
+      expect(missing.error).toBeUndefined();
+      expect(missing.signal).toBeNull();
+      expect(missing.status).toBe(2);
+      expect(missing.stdout).toEqual(Buffer.alloc(0));
+      expect(missing.stderr).toEqual(
+        Buffer.from(`unknown ${label.toLowerCase()} 'fixture'\n`),
+      );
+    }
   });
 });
