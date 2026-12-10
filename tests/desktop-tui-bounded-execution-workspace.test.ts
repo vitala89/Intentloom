@@ -9,9 +9,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildBoundedExecutionWorkspaceViewModel,
   prepareBoundedExecutionWorkspace,
+} from "@intentloom/application";
+import {
   renderBoundedExecutionWorkspaceText,
   runBoundedExecutionWorkspaceCliCommand,
-} from "@intentloom/application";
+} from "../packages/cli/src/bounded-execution/bounded-execution-workspace-command.js";
 
 const catalog = loadBoundedExecutionFixtureCatalog();
 

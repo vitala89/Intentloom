@@ -9,9 +9,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildFeatureIntentWorkspaceViewModel,
   prepareFeatureIntentWorkspace,
+} from "@intentloom/application";
+import {
   renderFeatureIntentWorkspaceText,
   runFeatureIntentWorkspaceCliCommand,
-} from "@intentloom/application";
+} from "../packages/cli/src/feature-intent/feature-intent-workspace-command.js";
 
 const catalog = loadFeatureIntentFixtureCatalog();
 

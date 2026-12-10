@@ -1,33 +1,19 @@
-import type { ExistingProjectScanScope } from "@intentloom/protocol";
-import type { FileSystem } from "./host-file-system.js";
-import { nodeFileSystem } from "./host-file-system.js";
-import type { QualityCliResult } from "./engineering-quality/cli-quality-standards.js";
-import {
-  listExistingProjectScanScopes,
-  prepareExistingProjectWorkspace,
-} from "./existing-project-workspace.js";
 import {
   buildExistingProjectWorkspaceViewModel,
-  renderExistingProjectWorkspaceText,
-} from "./existing-project-workspace-viewmodel.js";
+  listExistingProjectScanScopes,
+  nodeFileSystem,
+  prepareExistingProjectWorkspace,
+  type ExistingProjectWorkspaceViewModel,
+  type FileSystem,
+} from "@intentloom/application";
+import type { ExistingProjectScanScope } from "@intentloom/protocol";
+import {
+  workspaceCommandError as errorResult,
+  workspaceCommandOutput as jsonResult,
+  type WorkspaceCommandResult,
+} from "../engineering-workspace/engineering-workspace-command-result.js";
 
 export type ExistingProjectWorkspaceCliCommand = "prepare" | "scopes";
-
-function jsonResult(
-  payload: unknown,
-  json: boolean,
-  human: string,
-): QualityCliResult {
-  return {
-    exitCode: 0,
-    stdout: json ? JSON.stringify(payload, null, 2) : human,
-    stderr: "",
-  };
-}
-
-function errorResult(message: string): QualityCliResult {
-  return { exitCode: 1, stdout: "", stderr: message };
-}
 
 function parseScope(value: string | undefined): ExistingProjectScanScope {
   if (value === undefined) return "standard";
@@ -46,7 +32,7 @@ export async function runExistingProjectWorkspaceCliCommand(
     readonly scope?: string;
     readonly fs?: FileSystem;
   },
-): Promise<QualityCliResult> {
+): Promise<WorkspaceCommandResult> {
   const json = args.json ?? false;
   if (command === "scopes") {
     return jsonResult(
@@ -76,4 +62,28 @@ export async function runExistingProjectWorkspaceCliCommand(
   } catch (error: unknown) {
     return errorResult(error instanceof Error ? error.message : String(error));
   }
+}
+
+export function renderExistingProjectWorkspaceText(
+  viewmodel: ExistingProjectWorkspaceViewModel,
+): string {
+  const lines = [
+    `Existing Project Workspace: ${viewmodel.root}`,
+    `Project: ${viewmodel.projectId}`,
+    `Scope: ${viewmodel.scope}`,
+    `Profile: ${viewmodel.profile} (${viewmodel.readiness})`,
+    `Inspect findings: ${viewmodel.inspectFindingCount}`,
+    `Adoption operations: ${viewmodel.adoptionOperationCount}`,
+    `Specialized candidates: ${viewmodel.specializedCandidateCount}`,
+    `Compatible packs: ${viewmodel.compatiblePackIds.join(", ") || "none"}`,
+    `Doctor findings: ${viewmodel.doctorFindingCount}`,
+    `Assessment findings: ${viewmodel.assessmentFindingsCount}`,
+    `Recommendations: ${viewmodel.recommendationsCount}`,
+    `Surface state: ${viewmodel.surfaceState}`,
+    "Flow:",
+  ];
+  for (const step of viewmodel.flowSteps) {
+    lines.push(`  - ${step.label}: ${step.status}`);
+  }
+  return lines.join("\n");
 }

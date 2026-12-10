@@ -9,9 +9,11 @@ import {
   buildExistingProjectWorkspaceViewModel,
   listExistingProjectScanScopes,
   prepareExistingProjectWorkspace,
+} from "@intentloom/application";
+import {
   renderExistingProjectWorkspaceText,
   runExistingProjectWorkspaceCliCommand,
-} from "@intentloom/application";
+} from "../packages/cli/src/existing-project/existing-project-workspace-command.js";
 import { EXISTING_PROJECT_WORKSPACE_OVERVIEW_SCHEMA_URN } from "@intentloom/protocol";
 import { validateExistingProjectWorkspaceOverview } from "@intentloom/validator";
 

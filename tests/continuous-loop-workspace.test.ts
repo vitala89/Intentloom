@@ -9,10 +9,12 @@ import {
   CONTINUOUS_LOOP_MEMORY_APPROVAL,
   listContinuousLoopOperations,
   prepareContinuousLoopWorkspace,
-  runContinuousLoopWorkspaceCliCommand,
   buildContinuousLoopWorkspaceViewModel,
-  renderContinuousLoopWorkspaceText,
 } from "@intentloom/application";
+import {
+  renderContinuousLoopWorkspaceText,
+  runContinuousLoopWorkspaceCliCommand,
+} from "../packages/cli/src/continuous-loop/continuous-loop-workspace-command.js";
 import { CONTINUOUS_LOOP_WORKSPACE_OVERVIEW_SCHEMA_URN } from "@intentloom/protocol";
 import { validateContinuousLoopWorkspaceOverview } from "@intentloom/validator";
 

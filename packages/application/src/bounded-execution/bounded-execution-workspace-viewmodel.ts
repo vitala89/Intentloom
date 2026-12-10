@@ -69,33 +69,3 @@ export function buildBoundedExecutionWorkspaceViewModel(
     surfaceState,
   };
 }
-
-export function renderBoundedExecutionWorkspaceText(
-  viewmodel: BoundedExecutionWorkspaceViewModel,
-): string {
-  const lines = [
-    `Bounded Execution Workspace: ${viewmodel.root}`,
-    `Project: ${viewmodel.projectId}`,
-    `Intent: ${viewmodel.intentId}`,
-    `Execution gate: ${viewmodel.executionGate}`,
-    `Mutation allowed: ${viewmodel.mutationAllowed}`,
-    `Allowed paths: ${viewmodel.allowedPaths.join(", ") || "none"}`,
-    `Network access: ${viewmodel.networkAccess}`,
-    `Process execution: ${viewmodel.processExecution}`,
-    `Checkpoints: ${viewmodel.checkpointCount}`,
-  ];
-  for (const checkpoint of viewmodel.checkpoints) {
-    lines.push(`  - ${checkpoint.label}: ${checkpoint.status}`);
-  }
-  lines.push(
-    `Architecture passed: ${viewmodel.architecturePassed}`,
-    `Apply attempted: ${viewmodel.applyAttempted}`,
-    `Apply applied: ${viewmodel.applyApplied}`,
-    `Harness: ${viewmodel.harnessScorecardStatus}`,
-    `Surface state: ${viewmodel.surfaceState}`,
-  );
-  if (viewmodel.diagnostics.length > 0) {
-    lines.push(`Diagnostics: ${viewmodel.diagnostics.join(", ")}`);
-  }
-  return lines.join("\n");
-}

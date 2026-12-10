@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-10, AFS-4b workspace CLI presentation
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/workspace-cli-presentation`,
+  [PR #706](https://github.com/vitala89/Intentloom/pull/706).
+- **Objective:** implement the Project Owner-approved AFS-4b slice of the
+  [application CLI presentation design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md).
+- **Completed:** captured both output channels and exit codes before moving
+  the four command adapters and text renderers. Kept typed operations and
+  view model builders in application for CLI and daemon consumers. Removed
+  filename exceptions and reduced the application root cycle from 25 to 23
+  modules. Recorded the AFS-4a merge. The approved extraction and
+  characterization commits retain their original SHAs.
+- **Validation:** all 80 snapshots passed on the baseline and after the
+  extraction. Staged checks, daemon and packed CLI tests, and full
+  `pnpm verify` passed. The full suite ran 421 files with 3,529 passing
+  tests and three skips.
+- **Not completed / risks:** AFS-4b passed review. Hosted checks on the
+  revised head and merge are pending.
+- **Next first action:** confirm the hosted checks for PR #706.
+
 ### 2026-12-10, AFS-4a foundation and inception CLI presentation
 
 - **Status:** complete for implementation and local verification.
@@ -224,24 +246,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Project Owner approves
   `docs/designs/desktop-source-layout/SYSTEM_DESIGN.md` by name. Do not
   implement until that approval.
-
-### 2026-12-08, Desktop source layout merge
-
-- **Status:** partial. Simple handoff conflicts are resolved. The design
-  baseline was not rewritten.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/desktop-source-layout`,
-  [PR #697](https://github.com/vitala89/Intentloom/pull/697).
-- **Objective:** merge `origin/main` at `4a43889` and classify the conflicts.
-- **Completed:** kept the layout-design entry and the theme-switch entry.
-  The journal conflict was a line wrap in the archived file-size entry.
-  The wrap from the original entry was kept. Two older entries rotated
-  unchanged so this file stays at ten. P1K.13 was not changed.
-- **Validation:** `pnpm verify` passed on this merge before commit: 419
-  files, 3505 passed, 3 skipped. Typecheck, oxlint, `pnpm deps:check`,
-  Prettier, build, and `git diff --check` succeeded.
-- **Not completed / risks:** `SYSTEM_DESIGN.md` still describes `bbe1110`.
-  Main removed `.theme-light`, shortened `styles.css` to 1972 lines, and
-  moved the CSS section banners. That baseline was left unchanged.
-- **Next first action:** Project Owner decides whether the design baseline
-  should be updated to `4a43889` before approval.

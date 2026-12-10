@@ -7,12 +7,7 @@
     "packages/validator/src/engineering-assessment/common.ts",
     "packages/validator/src/engineering-quality/common.ts"
   ],
-  "layer-suffix": [
-    "packages/application/src/bounded-execution-workspace-cli.ts",
-    "packages/application/src/continuous-loop-workspace-cli.ts",
-    "packages/application/src/existing-project-workspace-cli.ts",
-    "packages/application/src/feature-intent/feature-intent-workspace-cli.ts"
-  ],
+  "layer-suffix": [],
   "forbidden-directory": ["tests/helpers"],
   "loose-file": [
     "packages/application/src/apply-extension-update.ts",
@@ -23,12 +18,10 @@
     "packages/application/src/bounded-execution-apply.ts",
     "packages/application/src/bounded-execution-capability.ts",
     "packages/application/src/bounded-execution-task.ts",
-    "packages/application/src/bounded-execution-workspace-cli.ts",
     "packages/application/src/bounded-execution-workspace.ts",
     "packages/application/src/canonical-json.ts",
     "packages/application/src/cli-quality-entry.ts",
     "packages/application/src/continuous-loop-apply.ts",
-    "packages/application/src/continuous-loop-workspace-cli.ts",
     "packages/application/src/continuous-loop-workspace.ts",
     "packages/application/src/curated-catalog-entry.ts",
     "packages/application/src/destination-collisions.ts",
@@ -49,7 +42,6 @@
     "packages/application/src/existing-project-adoption-prepared-plan.ts",
     "packages/application/src/existing-project-adoption-preview-identity.ts",
     "packages/application/src/existing-project-adoption-project-fingerprint.ts",
-    "packages/application/src/existing-project-workspace-cli.ts",
     "packages/application/src/existing-project-workspace-viewmodel.ts",
     "packages/application/src/existing-project-workspace.ts",
     "packages/application/src/extension-lock-path.ts",

@@ -27,7 +27,6 @@ const reexportComponents = [
   [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
-    "bounded-execution-workspace-cli.ts",
     "bounded-execution-workspace.ts",
     "engineering-quality-entry.ts",
     "engineering-quality/cli-specialized-packs-external.ts",
@@ -42,7 +41,6 @@ const reexportComponents = [
     "existing-project-adoption-plan.ts",
     "existing-project-adoption-prepared-plan-revalidate.ts",
     "existing-project-adoption-prepared-plan.ts",
-    "existing-project-workspace-cli.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
     "harness/harness-benchmark-sample.ts",
@@ -228,7 +226,7 @@ describe("Legacy subagent task record structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([4, 25, 3]);
+    ).toEqual([4, 23, 3]);
 
     const leafMetrics = measureProductionSource(leaf, leafPath);
     expect(leafMetrics).toMatchObject({

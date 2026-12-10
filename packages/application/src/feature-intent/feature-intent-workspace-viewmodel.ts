@@ -90,33 +90,3 @@ export function buildFeatureIntentWorkspaceViewModel(
     surfaceState,
   };
 }
-
-export function renderFeatureIntentWorkspaceText(
-  viewmodel: FeatureIntentWorkspaceViewModel,
-): string {
-  const lines = [
-    `Feature Intent Workspace: ${viewmodel.root}`,
-    `Project: ${viewmodel.projectId}`,
-    `Intent: ${viewmodel.title}`,
-    `Packages: ${viewmodel.packages.join(", ")}`,
-    `Public API surfaces: ${viewmodel.publicApiSurfaces.join(", ") || "none"}`,
-    `Impact: ${viewmodel.impactSummary}`,
-    `Public API change risk: ${viewmodel.publicApiChangeRisk}`,
-    `Alternatives: ${viewmodel.alternativeCount}`,
-  ];
-  for (const alternative of viewmodel.alternatives) {
-    const marker = alternative.selected ? " (selected)" : "";
-    lines.push(`  - ${alternative.title}${marker}: ${alternative.summary}`);
-  }
-  lines.push(`Plan steps: ${viewmodel.planStepCount}`);
-  for (const step of viewmodel.planSteps) {
-    lines.push(`  - ${step.label}`);
-  }
-  lines.push(
-    `Review required: ${viewmodel.reviewRequired}`,
-    `Mutation allowed: ${viewmodel.mutationAllowed}`,
-    `Execution gate: ${viewmodel.executionGate}`,
-    `Surface state: ${viewmodel.surfaceState}`,
-  );
-  return lines.join("\n");
-}

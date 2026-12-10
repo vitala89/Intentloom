@@ -17,7 +17,6 @@ const importComponents = [
 const indexReexportComponent = [
   "approved-apply-engine.ts",
   "bounded-execution-apply.ts",
-  "bounded-execution-workspace-cli.ts",
   "bounded-execution-workspace.ts",
   "engineering-quality-entry.ts",
   "engineering-quality/cli-specialized-packs-external.ts",
@@ -32,7 +31,6 @@ const indexReexportComponent = [
   "existing-project-adoption-plan.ts",
   "existing-project-adoption-prepared-plan-revalidate.ts",
   "existing-project-adoption-prepared-plan.ts",
-  "existing-project-workspace-cli.ts",
   "existing-project-workspace.ts",
   "foundation-flow.ts",
   "harness/harness-benchmark-sample.ts",
