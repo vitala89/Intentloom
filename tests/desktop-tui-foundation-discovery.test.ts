@@ -30,7 +30,7 @@ afterEach(() => {
   clearFoundationWorkshopStore();
 });
 
-describe("Engineering Workspace W3 Client: Desktop and TUI discovery viewmodels", () => {
+describe("Foundation discovery Desktop and TUI viewmodels", () => {
   it("renders discovery turn text with visibility and proposal metadata", async () => {
     createFoundationWorkshop({
       root: "/tmp/foundation-discovery-client-turn",

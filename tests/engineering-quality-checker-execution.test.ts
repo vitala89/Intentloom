@@ -5,8 +5,8 @@ import {
 } from "../packages/application/src/engineering-quality/checker-execution.js";
 import { validateCheckerExecutionRequest } from "../packages/validator/src/engineering-quality/checker-execution.js";
 
-describe("Engineering Quality Phase Q8 bounded checker execution", () => {
-  it("previews and executes a project-pinned ESLint report through Q7 ingestion", async () => {
+describe("Bounded engineering quality checker execution", () => {
+  it("previews and executes a project-pinned ESLint check through report ingestion", async () => {
     const request = prepareProjectPinnedEslint({
       projectRoot: "/workspace/project",
       candidate: {

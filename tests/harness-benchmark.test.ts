@@ -19,7 +19,7 @@ const STAGE_IDS = [
   "rollback",
 ] as const;
 
-describe("H9 performance benchmark runner", () => {
+describe("Harness performance benchmark runner", () => {
   it("produces an observed local-repeat result with six stage summaries", async () => {
     const result = await runHarnessBenchmark({
       schemaVersion: 1,

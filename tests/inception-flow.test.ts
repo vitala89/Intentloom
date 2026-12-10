@@ -7,7 +7,7 @@ import {
 } from "@intentloom/application";
 import { validateInceptionFlowState } from "@intentloom/validator";
 
-describe("Project Inception Desktop & TUI Product Flow (Phase I9)", () => {
+describe("Project inception Desktop and TUI flow", () => {
   it("orchestrates full guided flow from discovery to scaffold-applied", () => {
     let flow = initializeInceptionFlow("/tmp/flow-test", "Flow Test Product");
     expect(flow.currentStep).toBe("discovery");

@@ -128,7 +128,7 @@ async function startExternalDaemon(root: string) {
   return { endpoint: daemon.endpoint, token };
 }
 
-describe("daemon Specialized Engineering Packs S8d external surface", () => {
+describe("External specialized engineering pack daemon operations", () => {
   it("registers explicit read-only preview and mutating activate capabilities", () => {
     const capabilities = workspaceDaemonCapabilities({
       specializedPacksExternalPreview: async () => ({}),

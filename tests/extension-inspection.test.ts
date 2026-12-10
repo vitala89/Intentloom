@@ -11,7 +11,7 @@ import { inspectExtensionManifest } from "@intentloom/application";
 
 const schemaRoot = resolve("catalog/schemas");
 
-describe("Managed Extension Pre-Adoption Inspection & Capability Delta Engine (Phase E2)", () => {
+describe("Managed extension pre-adoption inspection and capability deltas", () => {
   it("computes capability deltas between candidate manifest and existing lock entry", () => {
     const existingLockCapabilities = {
       filesystem: {

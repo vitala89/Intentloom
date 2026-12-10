@@ -37,7 +37,7 @@ function seedCliWorkshop(workshopId: string) {
   });
 }
 
-describe("Engineering Workspace W4: foundation blueprint resolver", () => {
+describe("Foundation blueprint resolver", () => {
   it("proposes minimal, recommended, and extensible candidates without mutating workshop state", () => {
     const workshop = createFoundationWorkshop({
       root: "/tmp/foundation-blueprint-propose",

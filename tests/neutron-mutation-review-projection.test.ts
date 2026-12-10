@@ -17,9 +17,9 @@ import {
   reviewInputBase,
   reviewProject,
 } from "./neutron-mutation-review-support.js";
-import { slice5Session } from "./neutron-mutation-slice5-support.js";
+import { slice5Session } from "./neutron-mutation-proposal-support.js";
 
-describe("Neutron mutation review D1 projection", () => {
+describe("Neutron mutation review projection", () => {
   it("returns exact host-held proposed bytes and classifies current files", async () => {
     const root = await reviewProject({
       "src/z.ts": SLICE5_CONTENT_Z,

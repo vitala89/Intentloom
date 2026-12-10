@@ -22,7 +22,7 @@ const baseManifest: ExtensionManifest = {
   entrypoint: { type: "stdio", command: "node" },
 };
 
-describe("Phase E8: Extension Sandboxing & Contextual Security Policies", () => {
+describe("Extension sandboxing and contextual security policies", () => {
   it("validates valid and invalid sandbox policies", () => {
     const validPolicy: ExtensionSandboxPolicy = {
       maxIsolationProfile: "workspace-read",

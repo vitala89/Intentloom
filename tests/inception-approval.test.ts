@@ -10,7 +10,7 @@ import {
 } from "@intentloom/application";
 import { validateBlueprintApproval } from "@intentloom/validator";
 
-describe("Project Inception Blueprint Storage & Review (Phase I4)", () => {
+describe("Project inception blueprint storage and review", () => {
   it("serializes blueprint to YAML and parses it back accurately", () => {
     const session = createInceptionSession({
       root: "/tmp/yaml-test",

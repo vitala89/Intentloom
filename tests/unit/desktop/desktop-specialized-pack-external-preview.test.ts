@@ -29,7 +29,7 @@ import { buildWorkspaceCommandOptions } from "../../../apps/desktop/src/app/shel
 import {
   externalManifest,
   previewInput,
-} from "../../specialized-pack-s8e-doctor-fixture.js";
+} from "../../specialized-pack-doctor-fixture.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -315,7 +315,7 @@ describe("S8f1 Desktop external specialized pack preview", () => {
   });
 
   describe("Doctor integration", () => {
-    it("detects S8e external specialized-pack doctor findings", () => {
+    it("detects external specialized-pack doctor findings", () => {
       const findings: DoctorFinding[] = [
         {
           code: "specialized-pack-lock-invalid",

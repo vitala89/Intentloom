@@ -19,9 +19,9 @@ import {
   reviewInputBase,
   reviewProject,
 } from "./neutron-mutation-review-support.js";
-import { slice5Session } from "./neutron-mutation-slice5-support.js";
+import { slice5Session } from "./neutron-mutation-proposal-support.js";
 
-describe("Neutron mutation review D1 adversarial controls", () => {
+describe("Neutron mutation review adversarial controls", () => {
   it("rejects preview, foreign, and mismatched bindings", async () => {
     const root = await reviewProject();
     const other = await reviewProject();

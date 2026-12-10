@@ -20,7 +20,7 @@ afterEach(() => {
   clearInceptionSessionStore();
 });
 
-describe("Engineering Workspace W1: inception CLI JSON surface", () => {
+describe("Inception CLI JSON surface", () => {
   it("loads frozen fixture catalog and serves get/summarize/conflicts via CLI", async () => {
     const catalog = await loadInceptionFixtureCatalog(fixturePath);
     installInceptionFixtureCatalog(catalog);

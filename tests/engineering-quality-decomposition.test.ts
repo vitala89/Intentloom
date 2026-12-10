@@ -101,7 +101,7 @@ function oversizedFixture(): EngineeringQualityDecompositionEvidence {
   };
 }
 
-describe("Engineering Quality Decomposition Planner (Phase Q5)", () => {
+describe("Engineering quality decomposition planner", () => {
   it("creates a coherent oversized-file plan from whole responsibilities", () => {
     const plan = prepareEngineeringQualityDecompositionPlan({
       projectId: "project-q5",

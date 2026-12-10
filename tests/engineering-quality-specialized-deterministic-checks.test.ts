@@ -38,7 +38,7 @@ const reversed = <T>(values: readonly T[]): T[] => {
   return result;
 };
 
-describe("Specialized Engineering Packs Phase S7: Deterministic Checks", () => {
+describe("Specialized engineering pack deterministic checks", () => {
   it("validates every first-party specialized pack check definition", () => {
     const catalog = validateFirstPartySpecializedPackCatalog(
       FIRST_PARTY_SPECIALIZED_PACKS,

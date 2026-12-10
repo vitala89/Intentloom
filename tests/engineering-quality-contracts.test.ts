@@ -8,7 +8,7 @@ import {
   validateEngineeringQualityPolicy,
 } from "@intentloom/validator";
 
-describe("Engineering Quality Contracts (Phase Q1)", () => {
+describe("Engineering quality contracts", () => {
   it("validates a canonical engineering quality policy", () => {
     const policyInput: EngineeringQualityPolicy = {
       schemaVersion: QUALITY_POLICY_SCHEMA_URN,

@@ -19,7 +19,7 @@ import { validateFeatureIntentWorkspaceOverview } from "@intentloom/validator";
 
 const catalog = loadFeatureIntentFixtureCatalog();
 
-describe("Engineering Workspace W10 Core: feature intent orchestration", () => {
+describe("Feature intent orchestration", () => {
   it("lists the five composed operations", () => {
     expect(listFeatureIntentOperations()).toEqual([
       "createFeatureIntent",

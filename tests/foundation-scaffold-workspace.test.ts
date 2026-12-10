@@ -32,7 +32,7 @@ function seedWorkspaceWorkshop(workshopId: string) {
   approveFoundationBlueprint(workshopId, "extensible", "reviewer");
 }
 
-describe("Engineering Workspace W8: foundation pnpm workspace starter", () => {
+describe("Foundation pnpm workspace starter", () => {
   it("prepares extensible workspace scaffold with core/react/testing/examples", () => {
     seedWorkspaceWorkshop("fnd_fixture_workspace_scaffold_prepare");
     const proposal = proposeFoundationBlueprints(

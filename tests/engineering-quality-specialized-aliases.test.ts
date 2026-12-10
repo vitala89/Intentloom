@@ -7,7 +7,7 @@ import {
 import { QUALITY_DISCIPLINE_ALIAS_SCHEMA_URN } from "@intentloom/protocol";
 import { validateQualityDisciplineAlias } from "@intentloom/validator";
 
-describe("Specialized Engineering Packs Phase S3: Discipline Aliases", () => {
+describe("Specialized engineering pack discipline aliases", () => {
   it("registers discipline aliases mapping human job titles to canonical discipline IDs", () => {
     const sdetAlias = registerDisciplineAlias({
       aliasId: "alias-sdet",

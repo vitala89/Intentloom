@@ -25,7 +25,7 @@ afterEach(() => {
   clearFoundationWorkshopStore();
 });
 
-describe("Engineering Workspace W2 Client: Desktop and TUI viewmodels", () => {
+describe("Foundation Desktop and TUI viewmodels", () => {
   it("renders the foundation workshop shell for empty and resume states", () => {
     const emptyText = renderFoundationWorkshopShellText({
       headline: "Foundation workshop",

@@ -120,7 +120,7 @@ describe("Desktop legacy Approved Apply isolation (DL)", () => {
     expect(source).not.toContain("mutationAllowed: true");
   });
 
-  it("keeps N4 at seven read-only tools with no Apply or approval tool", () => {
+  it("keeps the catalog at seven read-only tools without Apply or approval", () => {
     expect([...NEUTRON_READ_ONLY_TOOLS]).toEqual([
       "inspect",
       "doctor",

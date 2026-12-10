@@ -109,7 +109,7 @@ function runtime(overrides: Partial<ExtensionUpdateRuntime> = {}) {
   return implementation;
 }
 
-describe("Phase E4: Extension Update Discovery & Migration Pipeline", () => {
+describe("Extension update discovery and migration", () => {
   it("discovers updates read-only and highlights review-sensitive changes", async () => {
     const root = "/workspace";
     const lockfilePath = `${root}/.aif/extension-lock.json`;

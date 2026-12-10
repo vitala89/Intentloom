@@ -39,7 +39,7 @@ function runtime(options: { durableStateDirectory?: string } = {}) {
 }
 
 describe("Neutron session host durable-state wiring", () => {
-  it("preserves a trusted host directory for future Slice 3.1 composition", async () => {
+  it("preserves a trusted host directory for the persistent approval store", async () => {
     const stateDir = await mkdtemp(join(tmpdir(), "neutron-host-state-"));
     const created = runtime({ durableStateDirectory: stateDir });
     const host = requireNeutronHostDurableState(created.hostDurableState());

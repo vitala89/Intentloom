@@ -47,7 +47,7 @@ const PUBLIC_FEATURE_ENTRYPOINTS = new Set([
 ]);
 
 describe("desktop shell architecture", () => {
-  it("keeps App and WorkspaceContent inside the post-R3 budgets", () => {
+  it("keeps App and WorkspaceContent within the shell size budgets", () => {
     const app = metrics("app/shell/App.tsx");
     const content = metrics("app/shell/WorkspaceContent.tsx");
     expect(app.effectiveCodeLines).toBeLessThanOrEqual(250);

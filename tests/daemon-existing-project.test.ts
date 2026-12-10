@@ -64,7 +64,7 @@ function daemonEndpoint(directory: string): string {
     : join(directory, "daemon.sock");
 }
 
-describe("Engineering Workspace W9 Core: existing project daemon RPC", () => {
+describe("Existing project daemon RPC", () => {
   it("handles workspace prepare via daemon RPC", async () => {
     const fixture = getExistingProjectFixture(
       catalog,

@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-09, AFS-3 test naming
+
+- **Status:** complete for implementation and local validation.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/rename-milestone-tests`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Frename-milestone-tests).
+- **Objective:** replace milestone-coded test names and titles with
+  responsibility names and apply dotted test-kind suffixes.
+- **Completed:** renamed 106 test files and five associated test resources.
+  Updated imports, the fixture lookup, the snapshot key, and the four
+  expected process test paths. Cleared the corresponding naming exceptions.
+  The review follow-up replaced 139 remaining milestone-coded titles and
+  corrected the harness corpus references in separate commits.
+- **Validation:** the title audit found zero remaining milestone-coded
+  literal titles. All 78 focused harness tests passed. See the pull request
+  for staged and full verification results.
+- **Not completed / risks:** review of the follow-up, hosted checks, and merge are pending.
+- **Next first action:** review the title and harness reference commits and
+  the verification results on the AFS-3 pull request.
+
 ### 2026-12-09, AFS-2 production naming
 
 - **Status:** complete for implementation and local validation.
@@ -238,22 +258,3 @@ month, newest first. They are history, not current authority.
   storage value is written back as dark on load.
 - **Next first action:** Project Owner confirms both themes by eye with
   `pnpm --filter @intentloom/desktop dev`.
-
-### 2026-12-07, Project Weft merge conflict reconciliation
-
-- **Status:** partial; conflict reconciliation prepared, validation pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `docs/project-weft-direction`,
-  [PR #695](https://github.com/vitala89/Intentloom/pull/695).
-- **Objective:** reconcile with current main and preserve concurrent
-  Desktop resilience handoff records.
-- **Completed:** retained both branches' watch entries and the current main
-  archive; rotated the two oldest remaining entries unchanged. Preserved
-  the Weft proposal and links. No runtime or milestone changes.
-- **Validation:** compared pinned documents, checked entry limits and archive
-  preservation. Local checkout unavailable; staged checks and
-  `pnpm verify` not run.
-- **Not completed / risks:** full verification and independent review remain
-  pending. The PR stays draft; no implementation authority is granted.
-- **Next first action:** verify the reconciled PR head with `pnpm verify`
-  and review its documentation diff before marking it ready.

@@ -173,7 +173,7 @@ async function readPersistedBytes(directory: string): Promise<string> {
   return chunks.join("\n");
 }
 
-describe("Neutron mutation Slice 3.1 durable approval store", () => {
+describe("Neutron durable mutation approval store", () => {
   it("rejects production Apply without a durable store or directory", async () => {
     const prepared = await prepare();
     const result = await hostApply(prepared, {

@@ -9,7 +9,7 @@ import {
   validateEngineeringQualityCheckerReport,
 } from "@intentloom/validator";
 
-describe("Engineering Quality Phase Q7 checker report ingestion", () => {
+describe("Engineering quality checker report ingestion", () => {
   it("normalizes ESLint JSON and deduplicates equivalent findings", () => {
     const input = [
       {

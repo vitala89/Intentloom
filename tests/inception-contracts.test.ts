@@ -14,7 +14,7 @@ import {
   validateInceptionSessionState,
 } from "@intentloom/validator";
 
-describe("Project Inception Read-Only Contracts & Operations (Phase I1)", () => {
+describe("Project inception read-only contracts and operations", () => {
   afterEach(() => {
     clearInceptionSessionStore();
   });

@@ -56,7 +56,7 @@ function fixtureOptions(
   };
 }
 
-describe("Engineering Workspace W11 Client: Desktop and TUI viewmodels", () => {
+describe("Bounded execution Desktop and TUI viewmodels", () => {
   it("builds panel viewmodels for frozen fixture IDs", async () => {
     for (const fixtureId of BOUNDED_EXECUTION_FIXTURE_IDS) {
       const fixture = getBoundedExecutionFixture(catalog, fixtureId);

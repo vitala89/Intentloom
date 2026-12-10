@@ -22,7 +22,7 @@ afterEach(() => {
   clearFoundationWorkshopStore();
 });
 
-describe("Engineering Workspace W3: foundation Neutron discovery", () => {
+describe("Foundation Neutron discovery", () => {
   it("generates effort-scaled adaptive questions without mutating workshop state", () => {
     const workshop = createFoundationWorkshop({
       root: "/tmp/foundation-discovery-test",

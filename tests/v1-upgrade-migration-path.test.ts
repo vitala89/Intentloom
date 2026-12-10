@@ -11,7 +11,7 @@ import {
   createDaemonInfoResponse,
 } from "@intentloom/protocol";
 
-describe("v1.0 Upgrade and Protocol Path (V1_0_STABLE_COMPATIBILITY_PLAN Phase 2)", () => {
+describe("v1.0 upgrade and protocol compatibility", () => {
   it("automatically migrates legacy v0.5/v0.6 project configuration to v1 schema format", async () => {
     const fs = createMemoryFileSystem();
     const root = "/legacy-project";

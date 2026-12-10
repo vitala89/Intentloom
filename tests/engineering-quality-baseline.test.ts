@@ -67,7 +67,7 @@ function baselineFor(
   };
 }
 
-describe("Engineering Quality Baseline and Ratchet (Phase Q3)", () => {
+describe("Engineering quality baseline and ratchet", () => {
   it("previews debt and requires explicit approval", () => {
     const current = finding("1\n2\n3\n4\n5");
     const { preview } = baselineFor(current);
@@ -173,7 +173,7 @@ describe("Engineering Quality Baseline and Ratchet (Phase Q3)", () => {
     expect(reduction.baseline.items).toHaveLength(0);
   });
 
-  it("keeps the Q3 preview contract versioned", () => {
+  it("keeps the baseline preview contract versioned", () => {
     const current = finding("1\n2\n3\n4\n5");
     const { preview } = baselineFor(current);
     expect(preview.schemaVersion).toBe(QUALITY_BASELINE_PREVIEW_SCHEMA_URN);

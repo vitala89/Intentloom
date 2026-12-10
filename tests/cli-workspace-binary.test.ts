@@ -38,7 +38,7 @@ afterEach(() => {
   clearFoundationBlueprintStore();
 });
 
-describe("Engineering Workspace W5: inception binary CLI routing", () => {
+describe("Inception binary CLI routing", () => {
   it("routes get/summarize/conflicts through intentloom inception", async () => {
     const catalog = await loadInceptionFixtureCatalog(inceptionFixturePath);
     installInceptionFixtureCatalog(catalog);
@@ -136,7 +136,7 @@ describe("Engineering Workspace W5: inception binary CLI routing", () => {
   });
 });
 
-describe("Engineering Workspace W5: foundation binary CLI routing", () => {
+describe("Foundation binary CLI routing", () => {
   it("routes get/summarize/conflicts/readiness through intentloom foundation", async () => {
     const catalog = loadFoundationFixtureCatalog(foundationFixturePath);
     installFoundationFixtureCatalog(catalog);
@@ -249,7 +249,7 @@ describe("Engineering Workspace W5: foundation binary CLI routing", () => {
   });
 });
 
-describe("Engineering Workspace W5: blueprint binary CLI routing", () => {
+describe("Blueprint binary CLI routing", () => {
   it("routes propose and compare through intentloom blueprint", async () => {
     seedBlueprintWorkshop("fnd_fixture_blueprint_binary");
 

@@ -20,7 +20,7 @@ afterEach(() => {
   clearFoundationWorkshopStore();
 });
 
-describe("Engineering Workspace W2: foundation CLI JSON surface", () => {
+describe("Foundation CLI JSON surface", () => {
   it("loads frozen fixture catalog and serves get/summarize/conflicts/readiness via CLI", async () => {
     const catalog = loadFoundationFixtureCatalog(fixturePath);
     installFoundationFixtureCatalog(catalog);

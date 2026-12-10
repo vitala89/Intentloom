@@ -70,7 +70,7 @@ function projectFs(initial: Record<string, string> = {}): FileSystem {
   return createMemoryFileSystem({ [projectRoot]: "", ...initial });
 }
 
-describe("Specialized Engineering Packs Phase S8d CLI external surface", () => {
+describe("External specialized engineering pack CLI", () => {
   it("previews a valid external manifest with deterministic JSON", async () => {
     const manifest = externalManifest();
     const first = await runSpecializedPacksExternalCliCommand(
@@ -126,7 +126,7 @@ describe("Specialized Engineering Packs Phase S8d CLI external surface", () => {
     }
   });
 
-  it("activates a fresh approved pack through S8c and writes extension-lock.json", async () => {
+  it("activates a fresh approved pack and writes extension-lock.json", async () => {
     const fs = projectFs();
     const manifest = externalManifest();
     const res = await runSpecializedPacksExternalCliCommand("activate", {

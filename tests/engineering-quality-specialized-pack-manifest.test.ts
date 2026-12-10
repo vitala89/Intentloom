@@ -13,7 +13,7 @@ import {
   validateQualitySpecializedPackTrustState,
 } from "@intentloom/validator";
 
-describe("Specialized Engineering Packs Phase S2: Pack Manifests and Trust States", () => {
+describe("Specialized engineering pack manifests and trust states", () => {
   it("registers specialized pack manifests with target disciplines and required tooling", () => {
     const embeddedPack = registerSpecializedPackManifest({
       id: "pack-embedded-firmware",

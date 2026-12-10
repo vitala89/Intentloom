@@ -11,7 +11,7 @@ import {
   validateGitInitPlan,
 } from "@intentloom/validator";
 
-describe("Project Inception Reviewed Dependency & Git Actions (Phase I8)", () => {
+describe("Project inception reviewed dependency and Git actions", () => {
   it("generates deterministic dependency install plans for pnpm, npm, and yarn", () => {
     const session = createInceptionSession({
       root: "/tmp/dep-test",

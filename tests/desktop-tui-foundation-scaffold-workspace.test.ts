@@ -35,7 +35,7 @@ function seedWorkspaceWorkshop(workshopId: string) {
   approveFoundationBlueprint(workshopId, "extensible", "reviewer");
 }
 
-describe("Engineering Workspace W8 Client: Desktop and TUI workspace scaffold viewmodels", () => {
+describe("Foundation workspace scaffold Desktop and TUI viewmodels", () => {
   it("builds workspace prepare viewmodel with packages/examples grouping and nx chip", () => {
     seedWorkspaceWorkshop("fnd_fixture_scaffold_workspace_client_prepare");
     const proposal = proposeFoundationBlueprints(

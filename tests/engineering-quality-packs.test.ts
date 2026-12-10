@@ -27,7 +27,7 @@ const reversed = <T>(values: readonly T[]): T[] => {
   return result;
 };
 
-describe("Engineering Quality Packs (Phase Q6)", () => {
+describe("Engineering quality pack composition", () => {
   it("validates and resolves every first-party pack with dependencies", () => {
     const resolution = resolveEngineeringQualityPacks({
       packs: FIRST_PARTY_ENGINEERING_QUALITY_PACKS,

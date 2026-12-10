@@ -39,7 +39,7 @@ function fixtureOptions(fixture: ReturnType<typeof getContinuousLoopFixture>) {
   };
 }
 
-describe("Engineering Workspace W12 Client: Desktop and TUI viewmodels", () => {
+describe("Continuous loop Desktop and TUI viewmodels", () => {
   it("builds panel viewmodels for frozen fixture IDs", async () => {
     for (const fixtureId of CONTINUOUS_LOOP_FIXTURE_IDS) {
       const fixture = getContinuousLoopFixture(catalog, fixtureId);

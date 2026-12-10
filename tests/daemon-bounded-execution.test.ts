@@ -70,7 +70,7 @@ function daemonEndpoint(directory: string): string {
     : join(directory, "d.sock");
 }
 
-describe("Engineering Workspace W11 Core: bounded execution daemon RPC", () => {
+describe("Bounded execution daemon RPC", () => {
   it("handles workspace prepare via daemon RPC as read-only blocked", async () => {
     const fixture = getBoundedExecutionFixture(
       catalog,

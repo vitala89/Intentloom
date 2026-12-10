@@ -15,7 +15,7 @@ import {
   validateNxWorkspaceMetadata,
 } from "@intentloom/validator";
 
-describe("Phase Q12: Nx Graph and Boundary Integration", () => {
+describe("Nx graph and boundary integration", () => {
   it("detects Nx workspace features and acquisition mode read-only", () => {
     const cached = detectNxWorkspace({
       workspaceRoot: "/workspace/my-nx-app",

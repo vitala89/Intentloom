@@ -19,7 +19,7 @@ function sha256(content: string): string {
   return createHash("sha256").update(content, "utf8").digest("hex");
 }
 
-describe("Engineering Quality Phase Q17: Organization Catalogs", () => {
+describe("Organization engineering quality pack catalogs", () => {
   const publicKeyContent = "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE...";
   const publicKeySha256 = sha256(publicKeyContent);
 

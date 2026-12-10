@@ -39,7 +39,7 @@ import {
   slice5CandidateOutput,
   slice5Node,
   slice5Session,
-} from "./neutron-mutation-slice5-support.js";
+} from "./neutron-mutation-proposal-support.js";
 import { bindNeutronSessionHandlers as bindDaemonHandlers } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 import { neutronSessionCapabilities as daemonCapabilities } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 
@@ -65,7 +65,7 @@ const SPOOF_KEYS = [
   "filesToApply",
 ] as const;
 
-describe("Neutron Desktop D4 approve and apply", () => {
+describe("Neutron Desktop approve and apply", () => {
   it("applies the exact reviewed bytes and keeps applied distinct from verified", async () => {
     const ready = await prepared();
     const result = await approve(ready);
@@ -347,7 +347,7 @@ describe("Neutron Desktop D4 approve and apply", () => {
     expect(await readFile(join(ready.root, "src/a.ts"), "utf8")).toBe("kept\n");
   });
 
-  it("publishes only the combined method and keeps N4 unchanged", () => {
+  it("publishes only the combined method and preserves the read-only tool catalog", () => {
     expect(WORKSPACE_DAEMON_REQUEST_METHODS).toContain(
       NEUTRON_MUTATION_APPROVE_AND_APPLY_METHOD,
     );

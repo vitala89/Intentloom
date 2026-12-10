@@ -5,7 +5,7 @@ import {
   validateTaskRouteRequest,
 } from "@intentloom/validator";
 
-describe("Phase C5 TaskRouteDecision protocol and application contract", () => {
+describe("TaskRouteDecision protocol and application contract", () => {
   it("validates TaskRouteRequest schema correctly", () => {
     const valid = validateTaskRouteRequest({
       schemaVersion: 1,

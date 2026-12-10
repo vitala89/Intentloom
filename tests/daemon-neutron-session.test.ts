@@ -121,7 +121,7 @@ async function projectRoot(): Promise<string> {
   return root;
 }
 
-describe("Neutron N6 Slice 1 daemon session RPC", () => {
+describe("Neutron daemon session RPC", () => {
   it("parses neutron methods and does not overload session.get", () => {
     const parsed = parseDaemonRequest(
       createNeutronSessionCreateRequest(1, "/tmp/project", "p1"),

@@ -21,7 +21,7 @@ afterEach(() => {
   clearInceptionSessionStore();
 });
 
-describe("Engineering Workspace W1: inception schema URNs", () => {
+describe("Inception schema URNs", () => {
   it("wraps stored sessions with versioned schema URNs", () => {
     const session = createInceptionSession({
       root: "/tmp/inception-urn-test",

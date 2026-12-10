@@ -49,7 +49,7 @@ const request: HarnessAgentRequest = {
   ],
 };
 
-describe("harness agent and model adapters (Phase H5)", () => {
+describe("Harness agent and model adapters", () => {
   it("validates versioned capabilities and rejects unknown features", () => {
     expect(validateHarnessAgentCapabilities(capabilities)).toEqual(
       capabilities,

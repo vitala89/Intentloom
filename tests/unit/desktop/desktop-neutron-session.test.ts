@@ -60,7 +60,7 @@ function sessionPayload(responseText: string) {
   };
 }
 
-describe("Neutron N6 Slice 1 Desktop session shell", () => {
+describe("Neutron Desktop session shell", () => {
   it("registers the Neutron workspace view and command", () => {
     expect(workspaceViews.map((view) => view.label)).toContain("Neutron");
     const options = buildWorkspaceCommandOptions({

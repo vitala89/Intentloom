@@ -8,7 +8,7 @@ import {
 import type { NxWorkspaceMetadata } from "@intentloom/protocol";
 import { QUALITY_NX_GRAPH_SCHEMA_URN } from "@intentloom/protocol";
 
-describe("Phase Q13: CLI and JSON Surface Commands", () => {
+describe("Engineering quality CLI commands and JSON output", () => {
   describe("Quality / Standards Commands", () => {
     it("executes 'quality show --json' returning structured policy", () => {
       const res = runQualityCliCommand("show", { json: true });

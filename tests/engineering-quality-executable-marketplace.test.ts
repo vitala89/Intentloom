@@ -10,7 +10,7 @@ import {
   validateQualityExecutablePackSafetyOptions,
 } from "@intentloom/validator";
 
-describe("Engineering Quality Phase Q18: Executable Marketplace Decision", () => {
+describe("Engineering quality executable marketplace decision", () => {
   it("evaluates marketplace policy to fail-closed rejected status by default", () => {
     const decision = evaluateExecutableMarketplacePolicy({
       evaluatedAt: "2026-08-10T12:00:00.000Z",

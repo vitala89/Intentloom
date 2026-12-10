@@ -12,7 +12,7 @@ import { PROTOCOL_VERSION } from "../packages/protocol/src/jsonrpc.js";
 import { NEUTRON_MUTATION_REVIEW_GET_SCHEMA_URN } from "../packages/protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
 import { NEUTRON_READ_ONLY_TOOLS } from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
 
-describe("Neutron mutation review D1 protocol", () => {
+describe("Neutron mutation review protocol", () => {
   it("parses named list and get methods", () => {
     const list = parseDaemonRequest(
       createNeutronMutationReviewListRequest(1, "/tmp/p", "s1", "p1", "g1"),
@@ -105,7 +105,7 @@ describe("Neutron mutation review D1 protocol", () => {
     ).toThrow(/must not include review/);
   });
 
-  it("keeps N4 at seven read-only tools", () => {
+  it("keeps the catalog at seven read-only tools", () => {
     expect(NEUTRON_READ_ONLY_TOOLS).toHaveLength(7);
     expect(NEUTRON_READ_ONLY_TOOLS).not.toContain("mutation.review.get");
   });

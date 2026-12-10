@@ -7,7 +7,7 @@ import {
   negotiateExecutorCapabilities,
 } from "../packages/application/src/harness/harness-sandbox.js";
 
-describe("harness execution isolation adapters (Phase H3)", () => {
+describe("Harness execution isolation adapters", () => {
   const baseRequestedCapabilities: HarnessCapabilities = {
     readonlyFs: true,
     writeFs: true,

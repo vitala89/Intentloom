@@ -146,7 +146,7 @@ names follow Source layout, not this basename list. `src/index.ts` is the
 package public API described above. Role suffixes such as the one in
 `neutron-session-handlers.ts` are allowed. Local topology tests can impose
 stricter rules. For example, the
-[daemon Neutron topology test](../../tests/daemon-neutron-topology.test.ts)
+[daemon Neutron topology test](../../tests/daemon-neutron.topology.test.ts)
 also forbids `index.ts` in that subtree.
 
 File stems ending in `-cli` or `-fixtures` are forbidden under

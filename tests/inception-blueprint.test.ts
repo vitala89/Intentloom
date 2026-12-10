@@ -8,7 +8,7 @@ import {
 } from "@intentloom/application";
 import { validateProjectBlueprint } from "@intentloom/validator";
 
-describe("Project Inception Blueprint Resolver & Digest (Phase I3)", () => {
+describe("Project inception blueprint resolution and digest", () => {
   it("proposes a deterministic blueprint from session state answers", () => {
     let session = createInceptionSession({
       root: "/tmp/blueprint-test",

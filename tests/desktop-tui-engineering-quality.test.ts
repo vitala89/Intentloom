@@ -32,7 +32,7 @@ import {
   QUALITY_NX_GRAPH_SCHEMA_URN,
 } from "@intentloom/protocol";
 
-describe("Phase Q14: Desktop and TUI Viewmodels & Renderers", () => {
+describe("Engineering quality Desktop and TUI viewmodels and renderers", () => {
   describe("Standards Viewmodel & Renderers", () => {
     it("builds standards viewmodel and renders summary text", () => {
       const policy = getEffectiveEngineeringQualityPolicy();
@@ -287,7 +287,7 @@ describe("Phase Q14: Desktop and TUI Viewmodels & Renderers", () => {
       }
     });
 
-    it("keeps checks parity against the canonical S7 fixture profile", async () => {
+    it("keeps deterministic checks in parity with the canonical fixture profile", async () => {
       const profiles = JSON.parse(
         await readFile(
           new URL(

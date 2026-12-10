@@ -24,7 +24,7 @@ afterEach(() => {
   clearInceptionSessionStore();
 });
 
-describe("Engineering Workspace W1 Client: Desktop and TUI viewmodels", () => {
+describe("Inception Desktop and TUI viewmodels", () => {
   it("renders the new project shell for empty and resume states", () => {
     const emptyText = renderInceptionNewProjectShellText({
       headline: "Start a new project",

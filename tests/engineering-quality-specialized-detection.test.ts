@@ -17,7 +17,7 @@ import {
   validateQualitySpecializedPackDetectionRule,
 } from "@intentloom/validator";
 
-describe("Specialized Engineering Packs Phase S4: Read-Only Detection and Compatibility Resolution", () => {
+describe("Read-only specialized pack detection and compatibility resolution", () => {
   const desktopPaths = [
     "apps/desktop/src-tauri/Cargo.toml",
     "apps/desktop/src-tauri/src/main.rs",

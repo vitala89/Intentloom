@@ -10,7 +10,7 @@ import {
 } from "@intentloom/application";
 import { validateTemplateManifest } from "@intentloom/validator";
 
-describe("Project Inception Third-Party Starter Ecosystem (Phase I10)", () => {
+describe("Project inception third-party starters", () => {
   it("registers, resolves, and builds scaffold plan from third-party template manifest", () => {
     const files = [
       {

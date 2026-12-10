@@ -179,7 +179,7 @@ function visibleButtonText(innerHtml: string): string {
   return parts.join("");
 }
 
-describe("Neutron D2 exact mutation review UI", () => {
+describe("Neutron exact mutation review UI", () => {
   it("renders an empty safe state when no authoritative proposals exist", async () => {
     const state = await orchestrateMutationReviewLoad({
       port: portFor([]),
@@ -389,7 +389,7 @@ describe("Neutron D2 exact mutation review UI", () => {
     expect(html).not.toContain("OLD_SECRET_TOKEN_VALUE");
   });
 
-  it("requests only the D1 list and explicit get arguments", async () => {
+  it("requests only the mutation review list and explicit get arguments", async () => {
     const calls: unknown[][] = [];
     const modelCalls: string[] = [];
     const client = {
@@ -470,7 +470,7 @@ function reviewMarkup(
   });
 }
 
-describe("Neutron D2 end-of-file newline presentation", () => {
+describe("Neutron mutation review end-of-file newline presentation", () => {
   it("shows a newline removed from the proposed side", () => {
     const html = reviewMarkup("alpha\n", "alpha");
     expect(html).toContain("alpha");

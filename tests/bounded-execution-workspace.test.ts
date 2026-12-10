@@ -59,7 +59,7 @@ function fixtureOptions(
   };
 }
 
-describe("Engineering Workspace W11 Core: bounded execution orchestration", () => {
+describe("Bounded execution orchestration", () => {
   it("lists the seven composed operations", () => {
     expect(listBoundedExecutionOperations()).toEqual([
       "approveImplementationPlan",
@@ -99,7 +99,7 @@ describe("Engineering Workspace W11 Core: bounded execution orchestration", () =
     expect(written).toBe("bounded-execution-verified\n");
   });
 
-  it("keeps W10 plans blocked until explicit plan approval", async () => {
+  it("keeps feature plans blocked until explicit plan approval", async () => {
     const fixture = getBoundedExecutionFixture(
       catalog,
       "bounded-fixture-blocked-unapproved",

@@ -37,7 +37,7 @@ import {
   externalManifest,
   previewInput,
   projectRoot,
-} from "../../specialized-pack-s8e-doctor-fixture.js";
+} from "../../specialized-pack-doctor-fixture.js";
 
 const desktopRoot = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -286,7 +286,7 @@ describe("S8f2 Desktop external specialized pack approval and activation", () =>
       expect(result.result?.changedPaths).toContain(".aif/extension-lock.json");
     });
 
-    it("updates extension-lock through S8c apply path in integration", async () => {
+    it("updates extension-lock through the external pack apply integration", async () => {
       const fs = createMemoryFileSystem({ [projectRoot]: "" });
       const manifest = externalManifest();
       const preview = previewExternalSpecializedPack(previewInput(manifest));

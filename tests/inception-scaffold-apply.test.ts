@@ -10,7 +10,7 @@ import {
 } from "@intentloom/application";
 import { validateScaffoldResult } from "@intentloom/validator";
 
-describe("Project Inception Transactional Scaffold Apply (Phase I6)", () => {
+describe("Project inception transactional scaffold apply", () => {
   it("applies scaffold plan transactionally with valid blueprint approval", () => {
     const session = createInceptionSession({
       root: "/tmp/apply-test",

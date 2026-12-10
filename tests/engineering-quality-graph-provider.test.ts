@@ -13,7 +13,7 @@ import {
   validateEngineeringGraphSnapshot,
 } from "@intentloom/validator";
 
-describe("Phase Q11: Graph-Provider Contracts & Operations", () => {
+describe("Graph provider contracts and operations", () => {
   it("creates a normalized graph snapshot from a TypeScript workspace", () => {
     const snapshot = createGraphSnapshotFromTypeScriptWorkspace({
       projectRoot: "/workspace/my-ts-monorepo",

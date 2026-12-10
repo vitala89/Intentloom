@@ -85,7 +85,7 @@ function planFor(
   });
 }
 
-describe("Engineering Quality Task and PR Integration (Phase Q4)", () => {
+describe("Engineering quality task and pull request integration", () => {
   it("resolves affected-path policy scopes deterministically", () => {
     const resolution = resolveEngineeringQualityPolicyForPath(
       policy,

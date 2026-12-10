@@ -22,7 +22,7 @@ afterEach(() => {
   clearFoundationWorkshopStore();
 });
 
-describe("Engineering Workspace W2: foundation schema URNs", () => {
+describe("Foundation schema URNs", () => {
   it("wraps stored workshops with versioned schema URNs", () => {
     const workshop = createFoundationWorkshop({
       root: "/tmp/foundation-urn-test",

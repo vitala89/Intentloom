@@ -67,7 +67,7 @@ function request(
   };
 }
 
-describe("harness adversarial validation and deterministic voting (Phase H6)", () => {
+describe("Harness adversarial validation and deterministic voting", () => {
   it("validates versioned voting requests and rejects duplicate review IDs", () => {
     const valid = request([
       review("generator", "pass"),
