@@ -28,3 +28,10 @@ docs/.vitepress/cache/
 # Personal Claude Code checkout state. Skills live in `.claude/skills/`;
 # never commit local settings.
 .claude/settings.local.json
+
+# Local Graphify installation and generated hook configuration.
+/.claude/settings.json
+/.codex/hooks.json
+/.codex/skills/graphify/
+/.githooks/post-checkout
+/.githooks/post-commit
