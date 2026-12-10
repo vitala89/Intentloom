@@ -58,6 +58,24 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-10, AFS-4 CLI presentation design
+
+- **Status:** complete for design preparation. Owner review is pending.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `docs/application-cli-presentation`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fapplication-cli-presentation).
+- **Objective:** document the application-to-CLI presentation boundary.
+- **Completed:** wrote the [system design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md)
+  against the confirmed baseline. It records the 25-file cycle, typed
+  results, shared projections, extraction slices, and compatibility checks.
+- **Validation:** see the pull request for staged and full verification
+  results. The cycle inventory was checked with the dependency scanner.
+- **Not completed / risks:** implementation and byte characterization are
+  pending design approval. The existing CLI output is the compatibility
+  baseline.
+- **Next first action:** the Project Owner reviews the proposed design.
+  Implement AFS-4a only after merge and explicit Owner authorization.
+
 ### 2026-12-09, AFS-3 test naming
 
 - **Status:** complete for implementation and local validation.
@@ -232,29 +250,3 @@ month, newest first. They are history, not current authority.
   `src/neutron/` so the depth limit holds.
 - **Next first action:** Project Owner reviews the design. Do not
   implement until that approval names this document.
-
-### 2026-12-07, Desktop theme switch
-
-- **Status:** complete. Pull request opened. Not merged.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `fix/unify-desktop-theme`,
-  [PR #696](https://github.com/vitala89/Intentloom/pull/696).
-- **Objective:** use one `data-theme` switch for the Desktop shell and the
-  design system.
-- **Completed:** `document.documentElement` is the only theme switch.
-  `useShellTheme` sets it in an effect and writes storage there. `main.tsx`
-  applies `readShellTheme()` before the first render. Shell color names
-  follow existing tokens. No shell variable lacked a light token.
-  `.theme-light` is gone. The window theme-color matches the dark token
-  canvas. Tests cover storage, the three controls, the dark default, and
-  the source ban. P1K.13 was not changed. The oldest Duty Watch entry
-  rotated unchanged. `PROJECT_STATE.md` was not changed.
-- **Validation:** `pnpm verify` passed: 419 files, 3505 passed, 3 skipped.
-  Typecheck, oxlint, `pnpm deps:check`, Prettier, build, and
-  `git diff --check` succeeded. Staged checks run on commit.
-- **Not completed / risks:** no browser check of the shell, buttons, inputs,
-  the command palette, or a modal in either theme. jsdom does not measure
-  contrast. Dark shell surfaces now use the design-token colors. A missing
-  storage value is written back as dark on load.
-- **Next first action:** Project Owner confirms both themes by eye with
-  `pnpm --filter @intentloom/desktop dev`.
