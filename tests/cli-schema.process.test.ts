@@ -305,6 +305,34 @@ describe("built CLI schema validation process cases", () => {
       expect(
         runPackedCli(packedCli, ["sync", "--root", root], runtime).status,
       ).toBe(0);
+      expect(
+        runPackedCli(
+          packedCli,
+          ["specialized-packs", "explain", "--pack-id", "pack-tauri-desktop"],
+          runtime,
+        ),
+      ).toEqual({
+        status: 0,
+        stdout: "Pack: pack-tauri-desktop v1.0.0 (Tauri Desktop Pack)\n",
+        stderr: "",
+        signal: null,
+        error: undefined,
+        timedOut: false,
+      });
+      expect(
+        runPackedCli(
+          packedCli,
+          ["specialized-packs", "external", "preview", "--json"],
+          runtime,
+        ),
+      ).toEqual({
+        status: 2,
+        stdout: "",
+        stderr: "--manifest-file or --manifest-json is required for preview\n",
+        signal: null,
+        error: undefined,
+        timedOut: false,
+      });
     },
     ms,
   );
