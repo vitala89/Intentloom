@@ -118,8 +118,9 @@ before a new release or implementation milestone is declared complete.
 
 1. **Packages stabilization audit follow-up.** AFS-1 is complete (PR #700).
    AFS-2 is complete (PR #702), and AFS-3 is complete (PR #703).
-   The AFS-4 design merged in PR #704. The Project Owner approved the
-   design and authorized AFS-4a. AFS-4a is in implementation review.
+   The approved AFS-4 design merged in PR #704 and AFS-4a merged in
+   PR #705. AFS-4b passed review and awaits merge in
+   [PR #706](https://github.com/vitala89/Intentloom/pull/706).
    AFS-7 is proposed and requires a design. AFS-6 is separately blocked
    on stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

@@ -1,8 +1,8 @@
 # Application CLI presentation
 
-**Status:** Proposed for Project Owner review. The Owner approved the AFS-4
-design task. Implementation requires explicit Owner approval and a merged
-design PR.
+**Status:** Approved by the Project Owner. The design merged in
+[PR #704](https://github.com/vitala89/Intentloom/pull/704) at `91980ef`.
+Implementation requires explicit Owner approval for each slice.
 
 ## Scope and baseline
 
