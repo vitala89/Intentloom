@@ -2,7 +2,7 @@ import type {
   FoundationBlueprintApprovalViewModel,
   FoundationBlueprintCompareViewModel,
   FoundationBlueprintProposalViewModel,
-} from "./foundation-blueprint-client-viewmodel.js";
+} from "@intentloom/application";
 
 export function renderFoundationBlueprintProposalText(
   vm: FoundationBlueprintProposalViewModel,

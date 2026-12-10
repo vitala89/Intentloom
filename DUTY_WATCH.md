@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-10, AFS-4a foundation and inception CLI presentation
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/foundation-inception-presentation`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Ffoundation-inception-presentation).
+- **Objective:** implement AFS-4a of the
+  [approved design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md),
+  merged in PR #704 at `91980ef` and authorized by the Project Owner.
+- **Completed:** committed CLI output characterization on the original code,
+  then moved the foundation and inception adapters and terminal renderers.
+  The CLI consumes the existing typed operations and keeps the legacy output.
+  Removed the three filename exceptions. The oldest watch entry rotated unchanged.
+- **Validation:** staged checks, the baseline and post-move byte comparisons,
+  packed binary checks, dependency and cycle checks, and full `pnpm verify`
+  passed locally. The pull request records the verification results.
+- **Not completed / risks:** pull request review and hosted checks are pending.
+- **Next first action:** review the characterization commit before the
+  extraction commit and confirm the hosted checks on this pull request.
+
 ### 2026-12-10, AFS-4 CLI presentation design
 
 - **Status:** complete for design preparation. Owner review is pending.
@@ -225,28 +245,3 @@ month, newest first. They are history, not current authority.
   moved the CSS section banners. That baseline was left unchanged.
 - **Next first action:** Project Owner decides whether the design baseline
   should be updated to `4a43889` before approval.
-
-### 2026-12-07, Desktop source layout design
-
-- **Status:** complete for the design. Pull request opened. Not merged.
-  Implementation is not started.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/desktop-source-layout`,
-  [PR #697](https://github.com/vitala89/Intentloom/pull/697).
-- **Objective:** record the Desktop source layout and stop before
-  implementation.
-- **Completed:** verified `main` at `bbe1110`. The source root has 41
-  files, 16 `desktop-client*` modules, and 7 `use-*` hooks.
-  `styles.css` is 1992 lines. `shell/` already exists from PR #694.
-  Added `docs/designs/desktop-source-layout/SYSTEM_DESIGN.md`. P1K.13
-  was not changed. `PROJECT_STATE.md` was not changed. The oldest Duty
-  Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed on this tree before commit: 417
-  files, 3501 passed, 3 skipped. Typecheck, oxlint, `pnpm deps:check`,
-  Prettier, build, and `git diff --check` succeeded. Staged checks run
-  on commit.
-- **Not completed / risks:** Project Owner approval is pending. No
-  source file moved. `shared/lib` is not created. Neutron stays at
-  `src/neutron/` so the depth limit holds.
-- **Next first action:** Project Owner reviews the design. Do not
-  implement until that approval names this document.

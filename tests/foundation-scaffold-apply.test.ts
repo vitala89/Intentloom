@@ -1,3 +1,4 @@
+import { runFoundationScaffoldCliCommand } from "../packages/cli/src/foundation/foundation-scaffold-command.js";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   applyFoundationProjectScaffold,
@@ -10,7 +11,6 @@ import {
   prepareProjectScaffold,
   recordFoundationWorkshopAnswer,
   rollbackFoundationProjectScaffold,
-  runFoundationScaffoldCliCommand,
 } from "@intentloom/application";
 import {
   FOUNDATION_SCAFFOLD_APPLY_SCHEMA_URN,

@@ -1,3 +1,4 @@
+import { runFoundationCliCommand } from "../packages/cli/src/foundation/foundation-workshop-command.js";
 import {
   installFoundationFixtureCatalog,
   loadFoundationFixtureCatalog,
@@ -7,7 +8,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   clearFoundationWorkshopStore,
   identifyFoundationWorkshopConflicts,
-  runFoundationCliCommand,
   summarizeFoundationUnderstandingViewmodel,
 } from "@intentloom/application";
 

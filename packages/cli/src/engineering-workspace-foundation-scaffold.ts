@@ -1,7 +1,7 @@
 import {
   runFoundationScaffoldCliCommand,
   type FoundationScaffoldCliCommand,
-} from "@intentloom/application";
+} from "./foundation/foundation-scaffold-command.js";
 import type {
   WorkspaceCliExitCode,
   WorkspaceCliIo,

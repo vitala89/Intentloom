@@ -1,4 +1,5 @@
-import { runFoundationCliCommand } from "@intentloom/application";
+import type { WorkspaceCommandResult } from "./engineering-workspace/engineering-workspace-command-result.js";
+import { runFoundationBlueprintCommand } from "./foundation/foundation-blueprint-command.js";
 import type {
   WorkspaceCliExitCode,
   WorkspaceCliIo,
@@ -185,7 +186,7 @@ function foundationBlueprintCommand(
 }
 
 function emitCliResult(
-  result: { exitCode: number; stdout: string; stderr: string },
+  result: WorkspaceCommandResult,
   io: WorkspaceCliIo,
 ): WorkspaceCliExitCode {
   if (result.stdout.length > 0) io.stdout(result.stdout);
@@ -205,7 +206,7 @@ export async function runBlueprintCommand(
 
   try {
     const flags = parseBlueprintFlags(args.slice(2));
-    const result = await runFoundationCliCommand(
+    const result = runFoundationBlueprintCommand(
       foundationBlueprintCommand(subcommand),
       {
         json: flags.json,

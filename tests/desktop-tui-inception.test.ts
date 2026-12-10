@@ -1,3 +1,8 @@
+import { runInceptionCliCommand } from "../packages/cli/src/inception/inception-session-command.js";
+import {
+  renderInceptionNewProjectShellText,
+  renderInceptionSessionProgressText,
+} from "../packages/cli/src/inception/inception-session-renderer.js";
 import {
   INCEPTION_FIXTURE_IDS,
   getInceptionFixtureSession,
@@ -10,9 +15,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   buildInceptionSessionProgressFromId,
   clearInceptionSessionStore,
-  renderInceptionNewProjectShellText,
-  renderInceptionSessionProgressText,
-  runInceptionCliCommand,
 } from "@intentloom/application";
 
 const fixturePath = resolve(
