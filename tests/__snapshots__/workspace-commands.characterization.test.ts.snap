@@ -1,0 +1,641 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-blocked-unapproved execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-blocked\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: w11-blocked\\nMutation allowed: false\\nAllowed paths: none\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: blocked\\n  - Grant explicit execution capability: blocked\\n  - Execute bounded coding-agent task: blocked\\n  - Run tests, checkers, and architecture checks: blocked\\n  - Review diff before apply: blocked\\nArchitecture passed: true\\nApply attempted: false\\nApply applied: false\\nHarness: not-run\\nSurface state: ready\\nDiagnostics: plan-approval-missing"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-blocked-unapproved prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-blocked\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: w11-blocked\\nMutation allowed: false\\nAllowed paths: none\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: blocked\\n  - Grant explicit execution capability: blocked\\n  - Execute bounded coding-agent task: blocked\\n  - Run tests, checkers, and architecture checks: blocked\\n  - Review diff before apply: blocked\\nArchitecture passed: true\\nApply attempted: false\\nApply applied: false\\nHarness: not-run\\nSurface state: ready\\nDiagnostics: plan-approval-missing"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-path-widening execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-paths\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: blocked\\nMutation allowed: false\\nAllowed paths: none\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: blocked\\n  - Grant explicit execution capability: blocked\\n  - Execute bounded coding-agent task: blocked\\n  - Run tests, checkers, and architecture checks: blocked\\n  - Review diff before apply: blocked\\nArchitecture passed: true\\nApply attempted: false\\nApply applied: false\\nHarness: not-run\\nSurface state: ready\\nDiagnostics: path-widening-rejected:../outside"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-path-widening prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-paths\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: blocked\\nMutation allowed: false\\nAllowed paths: none\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: blocked\\n  - Grant explicit execution capability: blocked\\n  - Execute bounded coding-agent task: blocked\\n  - Run tests, checkers, and architecture checks: blocked\\n  - Review diff before apply: blocked\\nArchitecture passed: true\\nApply attempted: false\\nApply applied: false\\nHarness: not-run\\nSurface state: ready\\nDiagnostics: path-widening-rejected:../outside"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-ready-logging execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-ready\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: applied\\nMutation allowed: true\\nAllowed paths: .\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: passed\\n  - Grant explicit execution capability: passed\\n  - Execute bounded coding-agent task: passed\\n  - Run tests, checkers, and architecture checks: passed\\n  - Review diff before apply: passed\\nArchitecture passed: true\\nApply attempted: true\\nApply applied: true\\nHarness: passed\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-ready-logging prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-ready\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: verified\\nMutation allowed: false\\nAllowed paths: .\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: passed\\n  - Grant explicit execution capability: passed\\n  - Execute bounded coding-agent task: passed\\n  - Run tests, checkers, and architecture checks: passed\\n  - Review diff before apply: passed\\nArchitecture passed: true\\nApply attempted: false\\nApply applied: false\\nHarness: passed\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-unsupported-network execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-network\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: unsupported\\nMutation allowed: false\\nAllowed paths: none\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: blocked\\n  - Grant explicit execution capability: blocked\\n  - Execute bounded coding-agent task: blocked\\n  - Run tests, checkers, and architecture checks: blocked\\n  - Review diff before apply: blocked\\nArchitecture passed: true\\nApply attempted: false\\nApply applied: false\\nHarness: not-run\\nSurface state: ready\\nDiagnostics: network-access-not-granted"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > bounded-fixture-unsupported-network prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Bounded Execution Workspace: /project/bounded-network\\nProject: intentloom-project\\nIntent: fi-add-structured-logging-1700000000000\\nExecution gate: unsupported\\nMutation allowed: false\\nAllowed paths: none\\nNetwork access: false\\nProcess execution: false\\nCheckpoints: 5\\n  - Approve implementation plan: blocked\\n  - Grant explicit execution capability: blocked\\n  - Execute bounded coding-agent task: blocked\\n  - Run tests, checkers, and architecture checks: blocked\\n  - Review diff before apply: blocked\\nArchitecture passed: true\\nApply attempted: false\\nApply applied: false\\nHarness: not-run\\nSurface state: ready\\nDiagnostics: network-access-not-granted"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > invalid intent 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""title must be a non-empty string"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > missing summary 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: title and summary are required for execute"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures bounded execution listings, previews, execution, and errors > operations 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Operations: approveImplementationPlan, grantExecutionCapability, executeBoundedTask, collectCheckpoints, runVerificationChecks, prepareDiffReview, applyBoundedExecution"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-blocked-unapproved execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-unapproved\\nProject: loop-unapproved\\nLoop gate: w12-blocked\\nChange kind: code\\nCompatible: true\\nNew findings: 1\\nFixed findings: 1\\nMemory: draft\\nMutation allowed: false\\nNext feature: Address finding-b\\nSurface state: ready\\nDiagnostics: apply-blocked:memory-approval-missing"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-blocked-unapproved prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-unapproved\\nProject: loop-unapproved\\nLoop gate: ready\\nChange kind: code\\nCompatible: true\\nNew findings: 1\\nFixed findings: 1\\nMemory: draft\\nMutation allowed: false\\nNext feature: Address finding-b\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-incompatible-history execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-incompatible\\nProject: loop-current\\nLoop gate: incompatible\\nChange kind: policy\\nCompatible: false\\nNew findings: 0\\nFixed findings: 0\\nMemory: draft\\nMutation allowed: false\\nNext feature: Continue from refreshed assessment\\nSurface state: ready\\nDiagnostics: historical-incompatible:schema-or-project, apply-blocked:loop-not-ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-incompatible-history prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-incompatible\\nProject: loop-current\\nLoop gate: incompatible\\nChange kind: policy\\nCompatible: false\\nNew findings: 0\\nFixed findings: 0\\nMemory: draft\\nMutation allowed: false\\nNext feature: Continue from refreshed assessment\\nSurface state: ready\\nDiagnostics: historical-incompatible:schema-or-project"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-model-interpretation execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-model\\nProject: loop-model\\nLoop gate: unsupported\\nChange kind: model-interpretation\\nCompatible: true\\nNew findings: 0\\nFixed findings: 0\\nMemory: draft\\nMutation allowed: false\\nNext feature: Continue from refreshed assessment\\nSurface state: ready\\nDiagnostics: model-interpretation-not-auto-accepted, apply-blocked:loop-not-ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-model-interpretation prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-model\\nProject: loop-model\\nLoop gate: unsupported\\nChange kind: model-interpretation\\nCompatible: true\\nNew findings: 0\\nFixed findings: 0\\nMemory: draft\\nMutation allowed: false\\nNext feature: Continue from refreshed assessment\\nSurface state: ready\\nDiagnostics: model-interpretation-not-auto-accepted"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-ready-memory execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-ready\\nProject: loop-ready\\nLoop gate: accepted\\nChange kind: code\\nCompatible: true\\nNew findings: 1\\nFixed findings: 1\\nMemory: accepted\\nMutation allowed: true\\nNext feature: Address finding-new\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > loop-fixture-ready-memory prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Continuous Loop Workspace: /tmp/intentloom-w12-ready\\nProject: loop-ready\\nLoop gate: ready\\nChange kind: code\\nCompatible: true\\nNew findings: 1\\nFixed findings: 1\\nMemory: draft\\nMutation allowed: false\\nNext feature: Address finding-new\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > missing snapshots 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: previous and current snapshots are required for execute"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures continuous loop listings, previews, execution, and errors > operations 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Operations: refreshAssessment, classifyFindings, proposeProjectMemory, reviewMemoryUpdate, suggestNextFeature"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures existing project scopes, scans, and errors > default scope on empty tree 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Existing Project Workspace: /project/empty\\nProject: intentloom-project\\nScope: standard\\nProfile: generic (not-initialized)\\nInspect findings: 1\\nAdoption operations: 1\\nSpecialized candidates: 0\\nCompatible packs: none\\nDoctor findings: 4\\nAssessment findings: 0\\nRecommendations: 0\\nSurface state: ready\\nFlow:\\n  - Inspect: complete\\n  - Adoption readiness: complete\\n  - Specialized-pack detection: complete\\n  - Doctor: complete\\n  - Engineering assessment: complete\\n  - Findings: complete\\n  - Remediation preview: partial"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures existing project scopes, scans, and errors > existing-fixture-generic-uninitialized 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Existing Project Workspace: /project/generic\\nProject: intentloom-project\\nScope: standard\\nProfile: generic (not-initialized)\\nInspect findings: 1\\nAdoption operations: 1\\nSpecialized candidates: 0\\nCompatible packs: none\\nDoctor findings: 3\\nAssessment findings: 0\\nRecommendations: 0\\nSurface state: ready\\nFlow:\\n  - Inspect: complete\\n  - Adoption readiness: complete\\n  - Specialized-pack detection: complete\\n  - Doctor: complete\\n  - Engineering assessment: complete\\n  - Findings: complete\\n  - Remediation preview: partial"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures existing project scopes, scans, and errors > existing-fixture-tauri-detected 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Existing Project Workspace: /project/tauri\\nProject: intentloom-project\\nScope: standard\\nProfile: generic (not-initialized)\\nInspect findings: 1\\nAdoption operations: 1\\nSpecialized candidates: 1\\nCompatible packs: pack-tauri-desktop\\nDoctor findings: 4\\nAssessment findings: 0\\nRecommendations: 0\\nSurface state: ready\\nFlow:\\n  - Inspect: complete\\n  - Adoption readiness: complete\\n  - Specialized-pack detection: complete\\n  - Doctor: complete\\n  - Engineering assessment: complete\\n  - Findings: complete\\n  - Remediation preview: partial"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures existing project scopes, scans, and errors > existing-fixture-typescript-ready 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Existing Project Workspace: /project/typescript\\nProject: intentloom-project\\nScope: quick\\nProfile: typescript (ready)\\nInspect findings: 1\\nAdoption operations: 1\\nSpecialized candidates: 0\\nCompatible packs: none\\nDoctor findings: 0\\nAssessment findings: 0\\nRecommendations: 0\\nSurface state: ready\\nFlow:\\n  - Inspect: complete\\n  - Adoption readiness: complete\\n  - Specialized-pack detection: complete\\n  - Findings: skipped\\n  - Remediation preview: skipped"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures existing project scopes, scans, and errors > invalid scope 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""scope must be quick, standard, or deep"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures existing project scopes, scans, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures existing project scopes, scans, and errors > scopes 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Scan scopes: quick, standard, deep"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > feature-fixture-generic-logging analyze 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Feature \\"Add structured logging\\" affects 1 package(s) and 0 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\nMutation allowed: false"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > feature-fixture-generic-logging prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Feature Intent Workspace: /project/generic-feature\\nProject: intentloom-project\\nIntent: Add structured logging\\nPackages: .\\nPublic API surfaces: none\\nImpact: Feature \\"Add structured logging\\" affects 1 package(s) and 0 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\nPublic API change risk: none\\nAlternatives: 3\\n  - Narrow scope (selected): Change only . for \\"Add structured logging\\".\\n  - Preserve public API: Keep package and public-API boundaries intact while implementing the feature.\\n  - Phased with accepted debt: Sequence the feature after reviewing 0 current debt item(s).\\nPlan steps: 3\\n  - Review explainable architecture impact\\n  - Confirm affected scope for Narrow scope\\n  - Hold for explicit W11 bounded execution approval\\nReview required: true\\nMutation allowed: false\\nExecution gate: w11-blocked\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > feature-fixture-tauri-window analyze 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Feature \\"Add desktop window controls\\" affects 2 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\nMutation allowed: false"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > feature-fixture-tauri-window prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Feature Intent Workspace: /project/tauri-feature\\nProject: intentloom-project\\nIntent: Add desktop window controls\\nPackages: apps/desktop, packages/core\\nPublic API surfaces: packages/core/src/index.ts\\nImpact: Feature \\"Add desktop window controls\\" affects 2 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\nPublic API change risk: likely\\nAlternatives: 3\\n  - Narrow scope (selected): Change only apps/desktop, packages/core for \\"Add desktop window controls\\".\\n  - Preserve public API: Keep package and public-API boundaries intact while implementing the feature.\\n  - Phased with accepted debt: Sequence the feature after reviewing 0 current debt item(s).\\nPlan steps: 3\\n  - Review explainable architecture impact\\n  - Confirm affected scope for Narrow scope\\n  - Hold for explicit W11 bounded execution approval\\nReview required: true\\nMutation allowed: false\\nExecution gate: w11-blocked\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > feature-fixture-typescript-api analyze 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Feature \\"Extend public API\\" affects 1 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\nMutation allowed: false"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > feature-fixture-typescript-api prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Feature Intent Workspace: /project/typescript-feature\\nProject: intentloom-project\\nIntent: Extend public API\\nPackages: .\\nPublic API surfaces: src/index.ts\\nImpact: Feature \\"Extend public API\\" affects 1 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\nPublic API change risk: likely\\nAlternatives: 3\\n  - Narrow scope (selected): Change only . for \\"Extend public API\\".\\n  - Preserve public API: Keep package and public-API boundaries intact while implementing the feature.\\n  - Phased with accepted debt: Sequence the feature after reviewing 0 current debt item(s).\\nPlan steps: 3\\n  - Review explainable architecture impact\\n  - Confirm affected scope for Narrow scope\\n  - Hold for explicit W11 bounded execution approval\\nReview required: true\\nMutation allowed: false\\nExecution gate: w11-blocked\\nSurface state: ready"",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > invalid intent 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""title must be a non-empty string"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > missing title 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: title and summary are required for analyze"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON false > captures feature intent listings, preparation, analysis, and errors > operations 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Operations: createFeatureIntent, resolveAffectedScope, analyzeArchitectureImpact, prepareImplementationAlternatives, prepareImplementationPlan"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-blocked-unapproved execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-blocked\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"w11-blocked\\",\\n  \\"mutationAllowed\\": false,\\n  \\"approvedRoot\\": \\"/project/bounded-blocked\\",\\n  \\"allowedPaths\\": [],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"diagnostics\\": [\\n    \\"plan-approval-missing\\"\\n  ],\\n  \\"harnessScorecardStatus\\": \\"not-run\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:not-run\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-blocked-unapproved prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-blocked\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"w11-blocked\\",\\n  \\"mutationAllowed\\": false,\\n  \\"approvedRoot\\": \\"/project/bounded-blocked\\",\\n  \\"allowedPaths\\": [],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"diagnostics\\": [\\n    \\"plan-approval-missing\\"\\n  ],\\n  \\"harnessScorecardStatus\\": \\"not-run\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:not-run\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-path-widening execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-paths\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"blocked\\",\\n  \\"mutationAllowed\\": false,\\n  \\"approvedRoot\\": \\"/project/bounded-paths\\",\\n  \\"allowedPaths\\": [],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"diagnostics\\": [\\n    \\"path-widening-rejected:../outside\\"\\n  ],\\n  \\"harnessScorecardStatus\\": \\"not-run\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:not-run\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-path-widening prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-paths\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"blocked\\",\\n  \\"mutationAllowed\\": false,\\n  \\"approvedRoot\\": \\"/project/bounded-paths\\",\\n  \\"allowedPaths\\": [],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"diagnostics\\": [\\n    \\"path-widening-rejected:../outside\\"\\n  ],\\n  \\"harnessScorecardStatus\\": \\"not-run\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:not-run\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-ready-logging execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-ready\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"applied\\",\\n  \\"mutationAllowed\\": true,\\n  \\"approvedRoot\\": \\"/project/bounded-ready\\",\\n  \\"allowedPaths\\": [\\n    \\".\\"\\n  ],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"passed\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [\\n    \\"src/bounded-task-evidence.txt\\"\\n  ],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": true,\\n  \\"applyApplied\\": true,\\n  \\"diagnostics\\": [],\\n  \\"harnessScorecardStatus\\": \\"passed\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:passed\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-ready-logging prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-ready\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"verified\\",\\n  \\"mutationAllowed\\": false,\\n  \\"approvedRoot\\": \\"/project/bounded-ready\\",\\n  \\"allowedPaths\\": [\\n    \\".\\"\\n  ],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"passed\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [\\n    \\"src/bounded-task-evidence.txt\\"\\n  ],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"diagnostics\\": [],\\n  \\"harnessScorecardStatus\\": \\"passed\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:passed\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-unsupported-network execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-network\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"unsupported\\",\\n  \\"mutationAllowed\\": false,\\n  \\"approvedRoot\\": \\"/project/bounded-network\\",\\n  \\"allowedPaths\\": [],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"diagnostics\\": [\\n    \\"network-access-not-granted\\"\\n  ],\\n  \\"harnessScorecardStatus\\": \\"not-run\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:not-run\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > bounded-fixture-unsupported-network prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/bounded-network\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"executionGate\\": \\"unsupported\\",\\n  \\"mutationAllowed\\": false,\\n  \\"approvedRoot\\": \\"/project/bounded-network\\",\\n  \\"allowedPaths\\": [],\\n  \\"allowedCommands\\": [],\\n  \\"networkAccess\\": false,\\n  \\"processExecution\\": false,\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"approve-plan\\",\\n      \\"label\\": \\"Approve implementation plan\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"grant-capability\\",\\n      \\"label\\": \\"Grant explicit execution capability\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"execute-task\\",\\n      \\"label\\": \\"Execute bounded coding-agent task\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"verify\\",\\n      \\"label\\": \\"Run tests, checkers, and architecture checks\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"diff-review\\",\\n      \\"label\\": \\"Review diff before apply\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"checkerCount\\": 2,\\n  \\"architecturePassed\\": true,\\n  \\"proposedPaths\\": [],\\n  \\"outsideApprovedPaths\\": [],\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"diagnostics\\": [\\n    \\"network-access-not-granted\\"\\n  ],\\n  \\"harnessScorecardStatus\\": \\"not-run\\",\\n  \\"verificationEvidence\\": [\\n    \\"harness:not-run\\",\\n    \\"architecture:passed\\"\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > invalid intent 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""title must be a non-empty string"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > missing summary 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: title and summary are required for execute"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures bounded execution listings, previews, execution, and errors > operations 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"operations\\": [\\n    \\"approveImplementationPlan\\",\\n    \\"grantExecutionCapability\\",\\n    \\"executeBoundedTask\\",\\n    \\"collectCheckpoints\\",\\n    \\"runVerificationChecks\\",\\n    \\"prepareDiffReview\\",\\n    \\"applyBoundedExecution\\"\\n  ]\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-blocked-unapproved execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-unapproved\\",\\n  \\"projectId\\": \\"loop-unapproved\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"w12-blocked\\",\\n  \\"mutationAllowed\\": false,\\n  \\"changeKind\\": \\"code\\",\\n  \\"compatible\\": true,\\n  \\"newFindingCount\\": 1,\\n  \\"fixedFindingCount\\": 1,\\n  \\"memoryLifecycleState\\": \\"draft\\",\\n  \\"applyAttempted\\": true,\\n  \\"applyApplied\\": false,\\n  \\"nextFeatureTitle\\": \\"Address finding-b\\",\\n  \\"diagnostics\\": [\\n    \\"apply-blocked:memory-approval-missing\\"\\n  ],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-blocked-unapproved prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-unapproved\\",\\n  \\"projectId\\": \\"loop-unapproved\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"ready\\",\\n  \\"mutationAllowed\\": false,\\n  \\"changeKind\\": \\"code\\",\\n  \\"compatible\\": true,\\n  \\"newFindingCount\\": 1,\\n  \\"fixedFindingCount\\": 1,\\n  \\"memoryLifecycleState\\": \\"draft\\",\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"nextFeatureTitle\\": \\"Address finding-b\\",\\n  \\"diagnostics\\": [],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"pending\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-incompatible-history execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-incompatible\\",\\n  \\"projectId\\": \\"loop-current\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"incompatible\\",\\n  \\"mutationAllowed\\": false,\\n  \\"changeKind\\": \\"policy\\",\\n  \\"compatible\\": false,\\n  \\"newFindingCount\\": 0,\\n  \\"fixedFindingCount\\": 0,\\n  \\"memoryLifecycleState\\": \\"draft\\",\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"nextFeatureTitle\\": \\"Continue from refreshed assessment\\",\\n  \\"diagnostics\\": [\\n    \\"historical-incompatible:schema-or-project\\",\\n    \\"apply-blocked:loop-not-ready\\"\\n  ],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-incompatible-history prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-incompatible\\",\\n  \\"projectId\\": \\"loop-current\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"incompatible\\",\\n  \\"mutationAllowed\\": false,\\n  \\"changeKind\\": \\"policy\\",\\n  \\"compatible\\": false,\\n  \\"newFindingCount\\": 0,\\n  \\"fixedFindingCount\\": 0,\\n  \\"memoryLifecycleState\\": \\"draft\\",\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"nextFeatureTitle\\": \\"Continue from refreshed assessment\\",\\n  \\"diagnostics\\": [\\n    \\"historical-incompatible:schema-or-project\\"\\n  ],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-model-interpretation execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-model\\",\\n  \\"projectId\\": \\"loop-model\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"unsupported\\",\\n  \\"mutationAllowed\\": false,\\n  \\"changeKind\\": \\"model-interpretation\\",\\n  \\"compatible\\": true,\\n  \\"newFindingCount\\": 0,\\n  \\"fixedFindingCount\\": 0,\\n  \\"memoryLifecycleState\\": \\"draft\\",\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"nextFeatureTitle\\": \\"Continue from refreshed assessment\\",\\n  \\"diagnostics\\": [\\n    \\"model-interpretation-not-auto-accepted\\",\\n    \\"apply-blocked:loop-not-ready\\"\\n  ],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-model-interpretation prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-model\\",\\n  \\"projectId\\": \\"loop-model\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"unsupported\\",\\n  \\"mutationAllowed\\": false,\\n  \\"changeKind\\": \\"model-interpretation\\",\\n  \\"compatible\\": true,\\n  \\"newFindingCount\\": 0,\\n  \\"fixedFindingCount\\": 0,\\n  \\"memoryLifecycleState\\": \\"draft\\",\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"nextFeatureTitle\\": \\"Continue from refreshed assessment\\",\\n  \\"diagnostics\\": [\\n    \\"model-interpretation-not-auto-accepted\\"\\n  ],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"blocked\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"blocked\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-ready-memory execute 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-ready\\",\\n  \\"projectId\\": \\"loop-ready\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"accepted\\",\\n  \\"mutationAllowed\\": true,\\n  \\"changeKind\\": \\"code\\",\\n  \\"compatible\\": true,\\n  \\"newFindingCount\\": 1,\\n  \\"fixedFindingCount\\": 1,\\n  \\"memoryLifecycleState\\": \\"accepted\\",\\n  \\"applyAttempted\\": true,\\n  \\"applyApplied\\": true,\\n  \\"nextFeatureTitle\\": \\"Address finding-new\\",\\n  \\"diagnostics\\": [],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"passed\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"passed\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > loop-fixture-ready-memory prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/tmp/intentloom-w12-ready\\",\\n  \\"projectId\\": \\"loop-ready\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"loopGate\\": \\"ready\\",\\n  \\"mutationAllowed\\": false,\\n  \\"changeKind\\": \\"code\\",\\n  \\"compatible\\": true,\\n  \\"newFindingCount\\": 1,\\n  \\"fixedFindingCount\\": 1,\\n  \\"memoryLifecycleState\\": \\"draft\\",\\n  \\"applyAttempted\\": false,\\n  \\"applyApplied\\": false,\\n  \\"nextFeatureTitle\\": \\"Address finding-new\\",\\n  \\"diagnostics\\": [],\\n  \\"checkpointCount\\": 5,\\n  \\"checkpoints\\": [\\n    {\\n      \\"id\\": \\"refresh-assessment\\",\\n      \\"label\\": \\"Refresh assessment\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"classify-findings\\",\\n      \\"label\\": \\"Classify resolved and new findings\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"propose-memory\\",\\n      \\"label\\": \\"Propose project memory\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"review-memory\\",\\n      \\"label\\": \\"Review memory update\\",\\n      \\"status\\": \\"pending\\"\\n    },\\n    {\\n      \\"id\\": \\"next-feature\\",\\n      \\"label\\": \\"Suggest next feature\\",\\n      \\"status\\": \\"pending\\"\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > missing snapshots 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: previous and current snapshots are required for execute"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures continuous loop listings, previews, execution, and errors > operations 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"operations\\": [\\n    \\"refreshAssessment\\",\\n    \\"classifyFindings\\",\\n    \\"proposeProjectMemory\\",\\n    \\"reviewMemoryUpdate\\",\\n    \\"suggestNextFeature\\"\\n  ]\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures existing project scopes, scans, and errors > default scope on empty tree 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/empty\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"scope\\": \\"standard\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"profile\\": \\"generic\\",\\n  \\"readiness\\": \\"not-initialized\\",\\n  \\"detectedAdapters\\": [],\\n  \\"inspectFindingCount\\": 1,\\n  \\"adoptionOperationCount\\": 1,\\n  \\"adoptionFindingCount\\": 0,\\n  \\"specializedCandidateCount\\": 0,\\n  \\"compatiblePackIds\\": [],\\n  \\"doctorFindingCount\\": 4,\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"recommendationsCount\\": 0,\\n  \\"flowSteps\\": [\\n    {\\n      \\"id\\": \\"inspect\\",\\n      \\"label\\": \\"Inspect\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"adoption-readiness\\",\\n      \\"label\\": \\"Adoption readiness\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"specialized-detection\\",\\n      \\"label\\": \\"Specialized-pack detection\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"doctor\\",\\n      \\"label\\": \\"Doctor\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"assessment\\",\\n      \\"label\\": \\"Engineering assessment\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"findings\\",\\n      \\"label\\": \\"Findings\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"remediation-preview\\",\\n      \\"label\\": \\"Remediation preview\\",\\n      \\"status\\": \\"partial\\",\\n      \\"readOnly\\": true\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures existing project scopes, scans, and errors > existing-fixture-generic-uninitialized 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/generic\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"scope\\": \\"standard\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"profile\\": \\"generic\\",\\n  \\"readiness\\": \\"not-initialized\\",\\n  \\"detectedAdapters\\": [],\\n  \\"inspectFindingCount\\": 1,\\n  \\"adoptionOperationCount\\": 1,\\n  \\"adoptionFindingCount\\": 0,\\n  \\"specializedCandidateCount\\": 0,\\n  \\"compatiblePackIds\\": [],\\n  \\"doctorFindingCount\\": 3,\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"recommendationsCount\\": 0,\\n  \\"flowSteps\\": [\\n    {\\n      \\"id\\": \\"inspect\\",\\n      \\"label\\": \\"Inspect\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"adoption-readiness\\",\\n      \\"label\\": \\"Adoption readiness\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"specialized-detection\\",\\n      \\"label\\": \\"Specialized-pack detection\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"doctor\\",\\n      \\"label\\": \\"Doctor\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"assessment\\",\\n      \\"label\\": \\"Engineering assessment\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"findings\\",\\n      \\"label\\": \\"Findings\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"remediation-preview\\",\\n      \\"label\\": \\"Remediation preview\\",\\n      \\"status\\": \\"partial\\",\\n      \\"readOnly\\": true\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures existing project scopes, scans, and errors > existing-fixture-tauri-detected 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/tauri\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"scope\\": \\"standard\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"profile\\": \\"generic\\",\\n  \\"readiness\\": \\"not-initialized\\",\\n  \\"detectedAdapters\\": [],\\n  \\"inspectFindingCount\\": 1,\\n  \\"adoptionOperationCount\\": 1,\\n  \\"adoptionFindingCount\\": 0,\\n  \\"specializedCandidateCount\\": 1,\\n  \\"compatiblePackIds\\": [\\n    \\"pack-tauri-desktop\\"\\n  ],\\n  \\"doctorFindingCount\\": 4,\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"recommendationsCount\\": 0,\\n  \\"flowSteps\\": [\\n    {\\n      \\"id\\": \\"inspect\\",\\n      \\"label\\": \\"Inspect\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"adoption-readiness\\",\\n      \\"label\\": \\"Adoption readiness\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"specialized-detection\\",\\n      \\"label\\": \\"Specialized-pack detection\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"doctor\\",\\n      \\"label\\": \\"Doctor\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"assessment\\",\\n      \\"label\\": \\"Engineering assessment\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"findings\\",\\n      \\"label\\": \\"Findings\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"remediation-preview\\",\\n      \\"label\\": \\"Remediation preview\\",\\n      \\"status\\": \\"partial\\",\\n      \\"readOnly\\": true\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures existing project scopes, scans, and errors > existing-fixture-typescript-ready 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/typescript\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"scope\\": \\"quick\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"profile\\": \\"typescript\\",\\n  \\"readiness\\": \\"ready\\",\\n  \\"detectedAdapters\\": [],\\n  \\"inspectFindingCount\\": 1,\\n  \\"adoptionOperationCount\\": 1,\\n  \\"adoptionFindingCount\\": 0,\\n  \\"specializedCandidateCount\\": 0,\\n  \\"compatiblePackIds\\": [],\\n  \\"doctorFindingCount\\": 0,\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"recommendationsCount\\": 0,\\n  \\"flowSteps\\": [\\n    {\\n      \\"id\\": \\"inspect\\",\\n      \\"label\\": \\"Inspect\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"adoption-readiness\\",\\n      \\"label\\": \\"Adoption readiness\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"specialized-detection\\",\\n      \\"label\\": \\"Specialized-pack detection\\",\\n      \\"status\\": \\"complete\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"findings\\",\\n      \\"label\\": \\"Findings\\",\\n      \\"status\\": \\"skipped\\",\\n      \\"readOnly\\": true\\n    },\\n    {\\n      \\"id\\": \\"remediation-preview\\",\\n      \\"label\\": \\"Remediation preview\\",\\n      \\"status\\": \\"skipped\\",\\n      \\"readOnly\\": true\\n    }\\n  ],\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures existing project scopes, scans, and errors > invalid scope 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""scope must be quick, standard, or deep"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures existing project scopes, scans, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures existing project scopes, scans, and errors > scopes 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"scopes\\": [\\n    \\"quick\\",\\n    \\"standard\\",\\n    \\"deep\\"\\n  ]\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > feature-fixture-generic-logging analyze 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"title\\": \\"Add structured logging\\",\\n  \\"impactSummary\\": \\"Feature \\\\\\"Add structured logging\\\\\\" affects 1 package(s) and 0 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\",\\n  \\"packages\\": [\\n    \\".\\"\\n  ],\\n  \\"publicApiChangeRisk\\": \\"none\\",\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"debtItemCount\\": 0,\\n  \\"mutationAllowed\\": false\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > feature-fixture-generic-logging prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/generic-feature\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-structured-logging-1700000000000\\",\\n  \\"title\\": \\"Add structured logging\\",\\n  \\"summary\\": \\"Introduce a project-local logging helper without changing public APIs.\\",\\n  \\"packageCount\\": 1,\\n  \\"packages\\": [\\n    \\".\\"\\n  ],\\n  \\"publicApiCount\\": 0,\\n  \\"publicApiSurfaces\\": [],\\n  \\"graphNodeCount\\": 1,\\n  \\"specializedPackIds\\": [],\\n  \\"foundationPresent\\": false,\\n  \\"impactSummary\\": \\"Feature \\\\\\"Add structured logging\\\\\\" affects 1 package(s) and 0 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\",\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"debtItemCount\\": 0,\\n  \\"publicApiChangeRisk\\": \\"none\\",\\n  \\"evidence\\": [\\n    \\"graph:typescript-workspace\\",\\n    \\"assessment:assess-1700000000000\\",\\n    \\"packs:none\\",\\n    \\"foundation:absent\\",\\n    \\"decisions:0\\"\\n  ],\\n  \\"alternativeCount\\": 3,\\n  \\"alternatives\\": [\\n    {\\n      \\"id\\": \\"alt-narrow-scope\\",\\n      \\"title\\": \\"Narrow scope\\",\\n      \\"strategy\\": \\"narrow-scope\\",\\n      \\"summary\\": \\"Change only . for \\\\\\"Add structured logging\\\\\\".\\",\\n      \\"selected\\": true\\n    },\\n    {\\n      \\"id\\": \\"alt-boundary-preserving\\",\\n      \\"title\\": \\"Preserve public API\\",\\n      \\"strategy\\": \\"boundary-preserving\\",\\n      \\"summary\\": \\"Keep package and public-API boundaries intact while implementing the feature.\\",\\n      \\"selected\\": false\\n    },\\n    {\\n      \\"id\\": \\"alt-phased-with-debt\\",\\n      \\"title\\": \\"Phased with accepted debt\\",\\n      \\"strategy\\": \\"phased-with-debt\\",\\n      \\"summary\\": \\"Sequence the feature after reviewing 0 current debt item(s).\\",\\n      \\"selected\\": false\\n    }\\n  ],\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"planStepCount\\": 3,\\n  \\"planSteps\\": [\\n    {\\n      \\"id\\": \\"review-impact\\",\\n      \\"label\\": \\"Review explainable architecture impact\\"\\n    },\\n    {\\n      \\"id\\": \\"confirm-scope\\",\\n      \\"label\\": \\"Confirm affected scope for Narrow scope\\"\\n    },\\n    {\\n      \\"id\\": \\"hold-for-execution\\",\\n      \\"label\\": \\"Hold for explicit W11 bounded execution approval\\"\\n    }\\n  ],\\n  \\"reviewRequired\\": true,\\n  \\"mutationAllowed\\": false,\\n  \\"executionGate\\": \\"w11-blocked\\",\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > feature-fixture-tauri-window analyze 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"intentId\\": \\"fi-add-desktop-window-controls-1700000000000\\",\\n  \\"title\\": \\"Add desktop window controls\\",\\n  \\"impactSummary\\": \\"Feature \\\\\\"Add desktop window controls\\\\\\" affects 2 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\",\\n  \\"packages\\": [\\n    \\"apps/desktop\\",\\n    \\"packages/core\\"\\n  ],\\n  \\"publicApiChangeRisk\\": \\"likely\\",\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"debtItemCount\\": 0,\\n  \\"mutationAllowed\\": false\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > feature-fixture-tauri-window prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/tauri-feature\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-add-desktop-window-controls-1700000000000\\",\\n  \\"title\\": \\"Add desktop window controls\\",\\n  \\"summary\\": \\"Expose window controls in the desktop app without widening package boundaries.\\",\\n  \\"packageCount\\": 2,\\n  \\"packages\\": [\\n    \\"apps/desktop\\",\\n    \\"packages/core\\"\\n  ],\\n  \\"publicApiCount\\": 1,\\n  \\"publicApiSurfaces\\": [\\n    \\"packages/core/src/index.ts\\"\\n  ],\\n  \\"graphNodeCount\\": 2,\\n  \\"specializedPackIds\\": [\\n    \\"pack-tauri-desktop\\"\\n  ],\\n  \\"foundationPresent\\": false,\\n  \\"impactSummary\\": \\"Feature \\\\\\"Add desktop window controls\\\\\\" affects 2 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\",\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"debtItemCount\\": 0,\\n  \\"publicApiChangeRisk\\": \\"likely\\",\\n  \\"evidence\\": [\\n    \\"graph:typescript-workspace\\",\\n    \\"assessment:assess-1700000000000\\",\\n    \\"packs:pack-tauri-desktop\\",\\n    \\"foundation:absent\\",\\n    \\"decisions:0\\"\\n  ],\\n  \\"alternativeCount\\": 3,\\n  \\"alternatives\\": [\\n    {\\n      \\"id\\": \\"alt-narrow-scope\\",\\n      \\"title\\": \\"Narrow scope\\",\\n      \\"strategy\\": \\"narrow-scope\\",\\n      \\"summary\\": \\"Change only apps/desktop, packages/core for \\\\\\"Add desktop window controls\\\\\\".\\",\\n      \\"selected\\": true\\n    },\\n    {\\n      \\"id\\": \\"alt-boundary-preserving\\",\\n      \\"title\\": \\"Preserve public API\\",\\n      \\"strategy\\": \\"boundary-preserving\\",\\n      \\"summary\\": \\"Keep package and public-API boundaries intact while implementing the feature.\\",\\n      \\"selected\\": false\\n    },\\n    {\\n      \\"id\\": \\"alt-phased-with-debt\\",\\n      \\"title\\": \\"Phased with accepted debt\\",\\n      \\"strategy\\": \\"phased-with-debt\\",\\n      \\"summary\\": \\"Sequence the feature after reviewing 0 current debt item(s).\\",\\n      \\"selected\\": false\\n    }\\n  ],\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"planStepCount\\": 3,\\n  \\"planSteps\\": [\\n    {\\n      \\"id\\": \\"review-impact\\",\\n      \\"label\\": \\"Review explainable architecture impact\\"\\n    },\\n    {\\n      \\"id\\": \\"confirm-scope\\",\\n      \\"label\\": \\"Confirm affected scope for Narrow scope\\"\\n    },\\n    {\\n      \\"id\\": \\"hold-for-execution\\",\\n      \\"label\\": \\"Hold for explicit W11 bounded execution approval\\"\\n    }\\n  ],\\n  \\"reviewRequired\\": true,\\n  \\"mutationAllowed\\": false,\\n  \\"executionGate\\": \\"w11-blocked\\",\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > feature-fixture-typescript-api analyze 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"intentId\\": \\"fi-extend-public-api-1700000000000\\",\\n  \\"title\\": \\"Extend public API\\",\\n  \\"impactSummary\\": \\"Feature \\\\\\"Extend public API\\\\\\" affects 1 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\",\\n  \\"packages\\": [\\n    \\".\\"\\n  ],\\n  \\"publicApiChangeRisk\\": \\"likely\\",\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"debtItemCount\\": 0,\\n  \\"mutationAllowed\\": false\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > feature-fixture-typescript-api prepare 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"root\\": \\"/project/typescript-feature\\",\\n  \\"projectId\\": \\"intentloom-project\\",\\n  \\"preparedAt\\": 1700000000000,\\n  \\"intentId\\": \\"fi-extend-public-api-1700000000000\\",\\n  \\"title\\": \\"Extend public API\\",\\n  \\"summary\\": \\"Add an exported helper from the TypeScript package index.\\",\\n  \\"packageCount\\": 1,\\n  \\"packages\\": [\\n    \\".\\"\\n  ],\\n  \\"publicApiCount\\": 1,\\n  \\"publicApiSurfaces\\": [\\n    \\"src/index.ts\\"\\n  ],\\n  \\"graphNodeCount\\": 1,\\n  \\"specializedPackIds\\": [],\\n  \\"foundationPresent\\": true,\\n  \\"impactSummary\\": \\"Feature \\\\\\"Extend public API\\\\\\" affects 1 package(s) and 1 public API surface(s). Assessment reports 0 finding(s) and 0 debt item(s).\\",\\n  \\"assessmentFindingsCount\\": 0,\\n  \\"debtItemCount\\": 0,\\n  \\"publicApiChangeRisk\\": \\"likely\\",\\n  \\"evidence\\": [\\n    \\"graph:typescript-workspace\\",\\n    \\"assessment:assess-1700000000000\\",\\n    \\"packs:none\\",\\n    \\"foundation:present\\",\\n    \\"decisions:1\\"\\n  ],\\n  \\"alternativeCount\\": 3,\\n  \\"alternatives\\": [\\n    {\\n      \\"id\\": \\"alt-narrow-scope\\",\\n      \\"title\\": \\"Narrow scope\\",\\n      \\"strategy\\": \\"narrow-scope\\",\\n      \\"summary\\": \\"Change only . for \\\\\\"Extend public API\\\\\\".\\",\\n      \\"selected\\": true\\n    },\\n    {\\n      \\"id\\": \\"alt-boundary-preserving\\",\\n      \\"title\\": \\"Preserve public API\\",\\n      \\"strategy\\": \\"boundary-preserving\\",\\n      \\"summary\\": \\"Keep package and public-API boundaries intact while implementing the feature.\\",\\n      \\"selected\\": false\\n    },\\n    {\\n      \\"id\\": \\"alt-phased-with-debt\\",\\n      \\"title\\": \\"Phased with accepted debt\\",\\n      \\"strategy\\": \\"phased-with-debt\\",\\n      \\"summary\\": \\"Sequence the feature after reviewing 0 current debt item(s).\\",\\n      \\"selected\\": false\\n    }\\n  ],\\n  \\"selectedAlternativeId\\": \\"alt-narrow-scope\\",\\n  \\"planStepCount\\": 3,\\n  \\"planSteps\\": [\\n    {\\n      \\"id\\": \\"review-impact\\",\\n      \\"label\\": \\"Review explainable architecture impact\\"\\n    },\\n    {\\n      \\"id\\": \\"confirm-scope\\",\\n      \\"label\\": \\"Confirm affected scope for Narrow scope\\"\\n    },\\n    {\\n      \\"id\\": \\"hold-for-execution\\",\\n      \\"label\\": \\"Hold for explicit W11 bounded execution approval\\"\\n    }\\n  ],\\n  \\"reviewRequired\\": true,\\n  \\"mutationAllowed\\": false,\\n  \\"executionGate\\": \\"w11-blocked\\",\\n  \\"surfaceState\\": \\"ready\\"\\n}"",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > invalid intent 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""title must be a non-empty string"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > missing root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: root is required for prepare"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > missing title 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: title and summary are required for analyze"",
+  "stdout": """",
+}
+`;
+
+exports[`workspace commands with JSON true > captures feature intent listings, preparation, analysis, and errors > operations 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"operations\\": [\\n    \\"createFeatureIntent\\",\\n    \\"resolveAffectedScope\\",\\n    \\"analyzeArchitectureImpact\\",\\n    \\"prepareImplementationAlternatives\\",\\n    \\"prepareImplementationPlan\\"\\n  ]\\n}"",
+}
+`;
