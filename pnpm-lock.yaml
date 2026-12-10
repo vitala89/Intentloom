@@ -145,6 +145,12 @@ importers:
       '@intentloom/evidence-provider':
         specifier: workspace:*
         version: link:../evidence-provider
+      '@intentloom/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      '@intentloom/validator':
+        specifier: workspace:*
+        version: link:../validator
 
   packages/core:
     dependencies:

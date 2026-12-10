@@ -1,9 +1,11 @@
 import {
   runSpecializedPacksCliCommand,
-  runSpecializedPacksExternalCliCommand,
   type SpecializedPacksCliCommand,
+} from "./engineering-quality/engineering-quality-specialized-packs-command.js";
+import {
+  runSpecializedPacksExternalCliCommand,
   type SpecializedPacksExternalCliCommand,
-} from "@intentloom/application";
+} from "./engineering-quality/engineering-quality-external-pack-command.js";
 
 export type SpecializedPacksCliExitCode = CliExitCode;
 

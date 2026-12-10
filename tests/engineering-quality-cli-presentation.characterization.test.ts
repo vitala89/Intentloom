@@ -1,10 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  runCheckersCliCommand,
-  runGraphCliCommand,
-  runPacksCliCommand,
-  runQualityCliCommand,
-} from "@intentloom/application";
+import { runCheckersCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-checkers-command.js";
+import { runGraphCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-graph-command.js";
+import { runPacksCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-catalog-command.js";
+import { runQualityCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-standards-command.js";
 import {
   QUALITY_NX_GRAPH_SCHEMA_URN,
   type NxWorkspaceMetadata,
