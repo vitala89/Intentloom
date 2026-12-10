@@ -58,6 +58,24 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-10, Agent team intelligence and memory roadmap
+
+- **Status:** partial; documentation prepared, hosted validation pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/agent-team-intelligence-memory`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fagent-team-intelligence-memory).
+- **Objective:** refine future controlled learning, handoffs, team review,
+  and local memory/provider evaluation without changing active milestones.
+- **Completed:** reviewed current memory store, Graphify reference adapter
+  and roadmap; documented optional external episodic and graph providers,
+  SQLite FTS5 index candidate, scope, evaluation and approval boundaries.
+- **Validation:** documentation anchors and watch rotation checked during
+  preparation. Local pnpm checks not run; see pull request for hosted checks.
+- **Not completed / risks:** no runtime, installation, storage migration or
+  implementation approval. Upstream compatibility and benchmark unverified.
+- **Next first action:** review the documentation PR and hosted checks;
+  retain the active stabilization sequence.
+
 ### 2026-12-10, AFS-4b workspace CLI presentation
 
 - **Status:** complete for implementation and local verification.
@@ -225,24 +243,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** pull request review and CI are pending.
 - **Next first action:** review the two migration commits and check CI
   on the pull request linked above.
-
-### 2026-12-08, Desktop source layout directory name
-
-- **Status:** complete for the design. Pull request updated. Not merged.
-  Implementation is not started.
-- **Agent/tool:** Cursor Grok 4.7.
-- **Branch / PR:** `docs/desktop-source-layout`,
-  [PR #697](https://github.com/vitala89/Intentloom/pull/697).
-- **Objective:** rename `app/providers` to `app/workspace` in the design.
-- **Completed:** every directory reference in
-  `docs/designs/desktop-source-layout/SYSTEM_DESIGN.md` now says
-  `app/workspace`. The move table, diagrams, and migration wording use
-  that name. No other design text changed. P1K.13 was not changed. The
-  oldest Duty Watch entry rotated unchanged.
-- **Validation:** `pnpm verify` passed on this docs-only change. Counts
-  are in the pull request.
-- **Not completed / risks:** Project Owner approval is still required.
-  The baseline remains `bbe1110`.
-- **Next first action:** Project Owner approves
-  `docs/designs/desktop-source-layout/SYSTEM_DESIGN.md` by name. Do not
-  implement until that approval.

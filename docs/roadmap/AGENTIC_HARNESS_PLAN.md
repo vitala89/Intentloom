@@ -266,6 +266,25 @@ Exit gate:
 - rollback, purge, migration, and disaster-recovery exercises pass;
 - release claims match measured guarantees.
 
+## Future agent team and retrieval evaluation
+
+Proposed refinement, not a new H-phase or adoption grant. Reuse versioned
+scenario, scorer and scorecard contracts for role-specific task quality,
+first-pass acceptance, rework, handoff quality, policy/security compliance,
+and measured context efficiency. Keep deterministic gates authoritative;
+missing evidence, incomparable tasks and small samples remain explicit.
+
+Evaluate retrieval configurations on the same fixtures, task constraints,
+model revisions and budgets: existing lexical baseline, local indexed
+retrieval, graph-assisted retrieval, episodic recall and combined retrieval.
+Record index/capture/summary overhead, actual and estimated token usage,
+cache effects, latency, retries and cost per accepted task. Test stale
+indexes, malicious observations, inferred graph links, scope leakage,
+provider outages and concurrent budget exhaustion. A cheaper result that
+loses mandatory constraints or fails correctness is not an improvement.
+Publish fixture methodology and uncertainty, not vendor savings claims.
+See [team intelligence increments](CONTROLLED_AGENT_LEARNING_ROADMAP.md#candidate-team-intelligence-increments).
+
 ## Dependencies and ordering
 
 ```text

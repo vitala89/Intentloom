@@ -134,6 +134,60 @@ items were included/excluded, estimated costs and actual usage where known.
 Evaluate retrieval recall, task correctness, latency, context size and cost
 against a baseline before changing defaults.
 
+### Local storage and optional external memory providers
+
+Proposed direction, not a storage migration decision. The current persistent
+store uses project-local JSON items under `.aif/memory/items/` and a JSON
+index; the current accepted-memory search scans records rather than using
+that index. Preserve the existing operations, trust model and portable
+export. Benchmark a rebuildable SQLite FTS5 index over the existing records
+first. Compare it with the current lexical search on representative
+monorepos. Only consider a transactional SQLite record store after a
+separate ADR, migration and recovery design. Do not maintain two writable
+authorities or require a database service, vector store, or graph server.
+
+Prefer one logical memory service with project/agent/team scopes; physical
+per-project databases or a host-managed database with enforced partitioning
+are alternatives to evaluate. Keep private operational data out of tracked
+source, use an explicit local storage root and host-mediated writes, and
+test concurrent reads/writes, locking, backup/restore, crash recovery,
+schema upgrades, deletion and revocation. Git-owned policies and ADRs remain
+authoritative outside the database. Derived indexes can be rebuilt without
+losing accepted records.
+
+Optional providers are complementary:
+
+- [Claude-Mem](https://github.com/thedotmack/claude-mem): candidate external
+  episodic/session-observation source. Its local worker, SQLite/FTS5 and
+  optional semantic index support progressive recall. Evaluate a versioned
+  read-only search/import adapter over documented interfaces, not direct
+  writes to its database or a dependency on its internal schema.
+- [Graphify](https://github.com/Graphify-Labs/graphify): existing E7
+  knowledge-provider reference adapter; validate a pinned real CLI or local
+  MCP integration against the current upstream contract. Use a code-only
+  local index initially, with revision-bound source references and explicit
+  extracted/inferred provenance. Do not treat graph edges as accepted memory.
+  External semantic extraction, hosted MCP and auto-refresh are separate
+  opt-in decisions.
+
+Use one context assembly path: mandatory policy and task context, scoped
+local lexical recall, optional bounded graph queries and episodic recall,
+deduplication and budgeted source excerpts. External observations remain
+untrusted candidates; only the existing reviewed memory lifecycle accepts
+them. Select one capture and injection authority per session to avoid
+duplicated summaries, hooks, token spend and feedback loops. No implicit
+cross-project search, direct access to provider databases, or bidirectional
+sync. External tools must be removable without loss of accepted knowledge.
+
+Before enabling a provider, review pinned versions, licenses/notices,
+installation behavior, hook side effects, telemetry defaults, observer/model
+costs, network destinations, retention, secrets, and scope enforcement.
+Claude-Mem's documented telemetry is enabled by default; local storage does
+not imply local-only inference. Graphify's code-only extraction is distinct
+from model-assisted document extraction. Neither integration is required
+for the offline core. No automatic installation, credentials, background
+capture, upload, or activation is authorized by this proposal.
+
 ## Session lifecycle
 
 Candidate lifecycle operations:
