@@ -1,3 +1,8 @@
+import { runFoundationCliCommand } from "../packages/cli/src/foundation/foundation-workshop-command.js";
+import {
+  renderFoundationWorkshopProgressText,
+  renderFoundationWorkshopShellText,
+} from "../packages/cli/src/foundation/foundation-workshop-renderer.js";
 import {
   FOUNDATION_FIXTURE_IDS,
   getFoundationFixtureWorkshop,
@@ -11,9 +16,6 @@ import {
   buildFoundationWorkshopProgressFromId,
   clearFoundationWorkshopStore,
   evaluateFoundationWorkshopReadiness,
-  renderFoundationWorkshopProgressText,
-  renderFoundationWorkshopShellText,
-  runFoundationCliCommand,
 } from "@intentloom/application";
 
 const fixturePath = resolve(

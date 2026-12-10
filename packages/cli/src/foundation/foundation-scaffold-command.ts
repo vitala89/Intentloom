@@ -1,14 +1,16 @@
-import type { QualityCliResult } from "../engineering-quality/cli-quality-standards.js";
 import {
+  applyFoundationProjectScaffold,
   compareProjectScaffoldPlan,
   getProjectScaffoldPlan,
   prepareProjectScaffold,
-  validateProjectScaffoldPlan,
-} from "./foundation-scaffold.js";
-import {
-  applyFoundationProjectScaffold,
   rollbackFoundationProjectScaffold,
-} from "./foundation-scaffold-apply.js";
+  validateProjectScaffoldPlan,
+} from "@intentloom/application";
+import {
+  workspaceCommandError as errorResult,
+  workspaceCommandOutput as jsonResult,
+  type WorkspaceCommandResult,
+} from "../engineering-workspace/engineering-workspace-command-result.js";
 
 export type FoundationScaffoldCliCommand =
   | "scaffold-prepare"
@@ -17,22 +19,6 @@ export type FoundationScaffoldCliCommand =
   | "scaffold-validate"
   | "scaffold-apply"
   | "scaffold-rollback";
-
-function jsonResult(
-  payload: unknown,
-  json: boolean,
-  human: string,
-): QualityCliResult {
-  return {
-    exitCode: 0,
-    stdout: json ? JSON.stringify(payload, null, 2) : human,
-    stderr: "",
-  };
-}
-
-function errorResult(message: string): QualityCliResult {
-  return { exitCode: 1, stdout: "", stderr: message };
-}
 
 export async function runFoundationScaffoldCliCommand(
   command: FoundationScaffoldCliCommand,
@@ -44,7 +30,7 @@ export async function runFoundationScaffoldCliCommand(
     readonly existingPaths?: readonly string[];
     readonly grantedCapabilities?: readonly string[];
   },
-): Promise<QualityCliResult> {
+): Promise<WorkspaceCommandResult> {
   const json = args.json ?? false;
   try {
     if (!args.workshopId) {

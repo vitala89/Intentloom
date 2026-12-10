@@ -1,3 +1,4 @@
+import { runInceptionCliCommand } from "../packages/cli/src/inception/inception-session-command.js";
 import {
   installInceptionFixtureCatalog,
   loadInceptionFixtureCatalog,
@@ -7,7 +8,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   clearInceptionSessionStore,
   identifyInceptionSessionConflicts,
-  runInceptionCliCommand,
   summarizeInceptionSessionViewmodel,
 } from "@intentloom/application";
 

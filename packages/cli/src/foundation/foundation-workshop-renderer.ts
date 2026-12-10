@@ -1,10 +1,10 @@
 import type {
-  InceptionNewProjectShellViewModel,
-  InceptionSessionProgressViewModel,
-} from "./inception-client-viewmodel.js";
+  FoundationWorkshopProgressViewModel,
+  FoundationWorkshopShellViewModel,
+} from "@intentloom/application";
 
-export function renderInceptionNewProjectShellText(
-  vm: InceptionNewProjectShellViewModel,
+export function renderFoundationWorkshopShellText(
+  vm: FoundationWorkshopShellViewModel,
 ): string {
   const lines = [
     vm.headline,
@@ -12,22 +12,24 @@ export function renderInceptionNewProjectShellText(
     `Surface state: ${vm.surfaceState}`,
     vm.canStart ? "Ready to start" : "Busy",
   ];
-  if (vm.resumeSessionId) {
-    lines.push(`Resume session: ${vm.resumeSessionId}`);
+  if (vm.resumeWorkshopId) {
+    lines.push(`Resume workshop: ${vm.resumeWorkshopId}`);
   }
   return lines.join("\n");
 }
 
-export function renderInceptionSessionProgressText(
-  vm: InceptionSessionProgressViewModel,
+export function renderFoundationWorkshopProgressText(
+  vm: FoundationWorkshopProgressViewModel,
 ): string {
   const lines = [
-    `Inception Session: ${vm.sessionId}`,
+    `Foundation Workshop: ${vm.workshopId}`,
     `Root: ${vm.root}`,
     `Idea: ${vm.idea}`,
     `Status: ${vm.status} (${vm.retentionStatus})`,
+    `Readiness: ${vm.readinessStatus}`,
     `Progress: ${vm.answeredQuestions}/${vm.totalQuestions} (${vm.progressPercent}%)`,
     `Pending: ${vm.pendingQuestions} | Conflicts: ${vm.conflictCount}`,
+    `Findings: ${vm.blockingFindings} blocking, ${vm.warningFindings} warning`,
     `Surface state: ${vm.surfaceState}`,
     "Questions:",
   ];
@@ -39,6 +41,16 @@ export function renderInceptionSessionProgressText(
         ? `${question.answerValue} (${question.confidence ?? "unknown"})`
         : "pending";
     lines.push(`  - [${required}] ${question.prompt} → ${answer}`);
+  }
+
+  if (vm.readinessFindings.length > 0) {
+    lines.push("Readiness findings:");
+    for (const finding of vm.readinessFindings) {
+      const state = finding.resolved ? "resolved" : "open";
+      lines.push(
+        `  - [${finding.severity}/${state}] ${finding.ruleGroup}: ${finding.message}`,
+      );
+    }
   }
 
   return lines.join("\n");

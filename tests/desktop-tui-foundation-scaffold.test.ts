@@ -1,3 +1,9 @@
+import { runFoundationScaffoldCliCommand } from "../packages/cli/src/foundation/foundation-scaffold-command.js";
+import {
+  renderFoundationScaffoldCompareText,
+  renderFoundationScaffoldPrepareText,
+  renderFoundationScaffoldValidateText,
+} from "../packages/cli/src/foundation/foundation-scaffold-renderer.js";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   approveFoundationBlueprint,
@@ -11,10 +17,6 @@ import {
   createFoundationWorkshop,
   prepareProjectScaffold,
   recordFoundationWorkshopAnswer,
-  renderFoundationScaffoldCompareText,
-  renderFoundationScaffoldPrepareText,
-  renderFoundationScaffoldValidateText,
-  runFoundationScaffoldCliCommand,
   validateProjectScaffoldPlan,
 } from "@intentloom/application";
 import {

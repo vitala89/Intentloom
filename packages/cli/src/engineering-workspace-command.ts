@@ -1,9 +1,13 @@
+import type { WorkspaceCommandResult } from "./engineering-workspace/engineering-workspace-command-result.js";
+
 import {
   runFoundationCliCommand,
-  runInceptionCliCommand,
   type FoundationCliCommand,
+} from "./foundation/foundation-workshop-command.js";
+import {
+  runInceptionCliCommand,
   type InceptionCliCommand,
-} from "@intentloom/application";
+} from "./inception/inception-session-command.js";
 import type { FoundationAnswer, InceptionAnswer } from "@intentloom/protocol";
 import {
   isFoundationScaffoldSubcommand,
@@ -258,7 +262,7 @@ function parseAnswerJson<T>(raw: string, usage: string): T {
 }
 
 function emitCliResult(
-  result: { exitCode: number; stdout: string; stderr: string },
+  result: WorkspaceCommandResult,
   io: WorkspaceCliIo,
 ): WorkspaceCliExitCode {
   if (result.stdout.length > 0) io.stdout(result.stdout);

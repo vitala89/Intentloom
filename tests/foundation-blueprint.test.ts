@@ -1,3 +1,4 @@
+import { runFoundationCliCommand } from "../packages/cli/src/foundation/foundation-workshop-command.js";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   approveFoundationBlueprint,
@@ -10,7 +11,6 @@ import {
   recordFoundationWorkshopAnswer,
   resolveFoundationBlueprintTopology,
   revokeFoundationBlueprintApproval,
-  runFoundationCliCommand,
 } from "@intentloom/application";
 import {
   FOUNDATION_BLUEPRINT_APPROVAL_SCHEMA_URN,

@@ -1,3 +1,9 @@
+import { runFoundationCliCommand } from "../packages/cli/src/foundation/foundation-workshop-command.js";
+import {
+  renderFoundationBlueprintApprovalText,
+  renderFoundationBlueprintCompareText,
+  renderFoundationBlueprintProposalText,
+} from "../packages/cli/src/foundation/foundation-blueprint-renderer.js";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   approveFoundationBlueprint,
@@ -10,10 +16,6 @@ import {
   createFoundationWorkshop,
   proposeFoundationBlueprints,
   recordFoundationWorkshopAnswer,
-  renderFoundationBlueprintApprovalText,
-  renderFoundationBlueprintCompareText,
-  renderFoundationBlueprintProposalText,
-  runFoundationCliCommand,
 } from "@intentloom/application";
 import {
   FOUNDATION_BLUEPRINT_APPROVAL_SCHEMA_URN,

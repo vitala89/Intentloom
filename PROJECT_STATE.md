@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-09.
+Last verified: 2026-12-10.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -117,10 +117,11 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **Packages stabilization audit follow-up.** AFS-1 is complete (PR #700).
-   AFS-2 is complete (PR #702). AFS-3 is implemented and pending merge.
-   AFS-4, AFS-5, and AFS-7 follow.
-   AFS-4 starts with its design pull request. AFS-7 is proposed and requires
-   a design. AFS-6 is separately blocked on stable TypeScript 7.1.
+   AFS-2 is complete (PR #702), and AFS-3 is complete (PR #703).
+   The AFS-4 design merged in PR #704. The Project Owner approved the
+   design and authorized AFS-4a. AFS-4a is in implementation review.
+   AFS-7 is proposed and requires a design. AFS-6 is separately blocked
+   on stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 2. **P1K.13 workspace composition bindings and P1K.14 to P1K.17** are
    deferred until the ordered audit follow-up work is complete. P1K.13's

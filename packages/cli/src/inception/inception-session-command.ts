@@ -8,8 +8,12 @@ import {
   listInceptionQuestions,
   recordInceptionSessionAnswer,
   summarizeInceptionSessionViewmodel,
-} from "../inception.js";
-import type { QualityCliResult } from "../engineering-quality/cli-quality-standards.js";
+} from "@intentloom/application";
+import {
+  workspaceCommandError as errorResult,
+  workspaceCommandOutput as jsonResult,
+  type WorkspaceCommandResult,
+} from "../engineering-workspace/engineering-workspace-command-result.js";
 
 export type InceptionCliCommand =
   | "start"
@@ -21,51 +25,23 @@ export type InceptionCliCommand =
   | "export"
   | "delete";
 
-function jsonResult(
-  payload: unknown,
-  json: boolean,
-  human: string,
-): QualityCliResult {
-  return {
-    exitCode: 0,
-    stdout: json ? JSON.stringify(payload, null, 2) : human,
-    stderr: "",
-  };
-}
-
-function errorResult(message: string): QualityCliResult {
-  return { exitCode: 1, stdout: "", stderr: message };
+interface InceptionCommandOptions {
+  readonly json?: boolean;
+  readonly root?: string;
+  readonly idea?: string;
+  readonly sessionId?: string;
+  readonly answer?: InceptionAnswer;
+  readonly pendingOnly?: boolean;
 }
 
 export function runInceptionCliCommand(
   command: InceptionCliCommand,
-  args: {
-    readonly json?: boolean;
-    readonly root?: string;
-    readonly idea?: string;
-    readonly sessionId?: string;
-    readonly answer?: InceptionAnswer;
-    readonly pendingOnly?: boolean;
-  },
-): QualityCliResult {
+  args: InceptionCommandOptions,
+): WorkspaceCommandResult {
   const json = args.json ?? false;
 
   try {
-    if (command === "start") {
-      if (!args.root || !args.idea) {
-        return errorResult("Error: root and idea are required for start");
-      }
-      const session = createInceptionSession({
-        root: args.root,
-        idea: args.idea,
-      });
-      const viewmodel = getInceptionSessionViewmodel(session.id);
-      return jsonResult(
-        viewmodel,
-        json,
-        `Inception session ${session.id} created for ${session.root}`,
-      );
-    }
+    if (command === "start") return startInceptionSession(args, json);
 
     if (!args.sessionId) {
       return errorResult(`Error: sessionId is required for '${command}'`);
@@ -139,4 +115,23 @@ export function runInceptionCliCommand(
   } catch (error: unknown) {
     return errorResult(error instanceof Error ? error.message : String(error));
   }
+}
+
+function startInceptionSession(
+  args: InceptionCommandOptions,
+  json: boolean,
+): WorkspaceCommandResult {
+  if (!args.root || !args.idea) {
+    return errorResult("Error: root and idea are required for start");
+  }
+  const session = createInceptionSession({
+    root: args.root,
+    idea: args.idea,
+  });
+  const viewmodel = getInceptionSessionViewmodel(session.id);
+  return jsonResult(
+    viewmodel,
+    json,
+    `Inception session ${session.id} created for ${session.root}`,
+  );
 }

@@ -1,3 +1,4 @@
+import { runFoundationCliCommand } from "../packages/cli/src/foundation/foundation-workshop-command.js";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   clearFoundationWorkshopStore,
@@ -9,7 +10,6 @@ import {
   getFoundationWorkshopStoreEntry,
   recordFoundationWorkshopAnswer,
   runFoundationDiscoveryTurn,
-  runFoundationCliCommand,
   summarizeFoundationUnderstandingViewmodel,
 } from "@intentloom/application";
 import {

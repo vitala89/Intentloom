@@ -1,7 +1,7 @@
 import type {
   FoundationDiscoveryQuestionsViewModel,
   FoundationDiscoveryTurnViewModel,
-} from "./foundation-discovery-client-viewmodel.js";
+} from "@intentloom/application";
 
 export function renderFoundationDiscoveryTurnText(
   vm: FoundationDiscoveryTurnViewModel,

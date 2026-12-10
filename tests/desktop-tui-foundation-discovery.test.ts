@@ -1,3 +1,8 @@
+import { runFoundationCliCommand } from "../packages/cli/src/foundation/foundation-workshop-command.js";
+import {
+  renderFoundationDiscoveryQuestionsText,
+  renderFoundationDiscoveryTurnText,
+} from "../packages/cli/src/foundation/foundation-discovery-renderer.js";
 import {
   installFoundationFixture,
   installFoundationFixtureCatalog,
@@ -11,9 +16,6 @@ import {
   clearFoundationWorkshopStore,
   createFoundationWorkshop,
   discoverFoundationAdaptiveQuestions,
-  renderFoundationDiscoveryQuestionsText,
-  renderFoundationDiscoveryTurnText,
-  runFoundationCliCommand,
   runFoundationDiscoveryTurn,
 } from "@intentloom/application";
 import {
