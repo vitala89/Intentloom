@@ -63,7 +63,7 @@ month, newest first. They are history, not current authority.
 - **Status:** complete for implementation and local verification.
 - **Agent/tool:** Codex.
 - **Branch / PR:** `refactor/engineering-quality-cli-presentation`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fengineering-quality-cli-presentation).
+  [PR #709](https://github.com/vitala89/Intentloom/pull/709).
 - **Objective:** implement the Project Owner-approved AFS-4c slice of the
   [application CLI presentation design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md).
 - **Completed:** captured 126 output snapshots and two packed process cases
@@ -74,14 +74,21 @@ month, newest first. They are history, not current authority.
   application root-barrel cycle from 23 to 18 modules. The residual contains
   no engineering quality module and still closes through approved apply,
   existing-project adoption, bounded execution, and harness modules.
+- **Windows follow-up:** normalized the raw and JSON-escaped resolved fixture
+  root in both captured channels. The engineering quality fixtures already
+  emit stable paths. Both snapshot files retain their original bytes.
 - **Validation:** snapshots and packed process cases passed before and after
   extraction. Staged checks and full `pnpm verify` passed (424 test files,
   3,572 passed, 3 skipped). The dependency check reported zero violations.
   New CLI source files range from 63 to 159 physical lines. Graphify was
   refreshed locally.
-- **Not completed / risks:** independent review and hosted checks are pending.
+- **Windows follow-up validation:** both characterization files passed all 14
+  tests without snapshot updates. A Windows drive-root simulation passed.
+  Full `pnpm verify` passed again with 3,572 tests passed and three skipped.
+  [Hosted Compatibility jobs](https://github.com/vitala89/Intentloom/pull/709/checks).
+- **Not completed / risks:** independent review is pending.
 - **Next first action:** review the packed output, terminal boundary fixtures,
-  and measured residual cycle in the pull request.
+  measured residual cycle, and Windows Compatibility results in the pull request.
 
 ### 2026-12-10, Agent team intelligence and memory roadmap
 

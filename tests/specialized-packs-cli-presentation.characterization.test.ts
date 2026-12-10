@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   computeExternalSpecializedPackDigest,
@@ -12,6 +13,8 @@ import {
 import { runCliEntry } from "../packages/cli/src/cli-entry.js";
 
 const root = "/intentloom-pack-fixture";
+const resolvedRoot = resolve(root);
+const escapedRoot = JSON.stringify(resolvedRoot).slice(1, -1);
 const manifest: QualitySpecializedPackManifest = {
   schemaVersion: QUALITY_SPECIALIZED_PACK_SCHEMA_URN,
   id: "pack-reviewed-org-mlops",
@@ -37,6 +40,13 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+function snapshotMessage(message: string): string {
+  const normalized = message
+    .replaceAll(escapedRoot, root)
+    .replaceAll(resolvedRoot, root);
+  return JSON.stringify(normalized + "\n");
+}
+
 function recorder(json: boolean) {
   return async (label: string, args: string[], expectedExit = 0) => {
     const stdout: string[] = [];
@@ -45,8 +55,8 @@ function recorder(json: boolean) {
       ["specialized-packs", ...args, ...(json ? ["--json"] : [])],
       { catalogRoot: "catalog" },
       {
-        stdout: (message) => stdout.push(JSON.stringify(message + "\n")),
-        stderr: (message) => stderr.push(JSON.stringify(message + "\n")),
+        stdout: (message) => stdout.push(snapshotMessage(message)),
+        stderr: (message) => stderr.push(snapshotMessage(message)),
       },
     );
     expect(exitCode).toBe(expectedExit);
