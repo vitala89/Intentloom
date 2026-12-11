@@ -406,9 +406,9 @@ re-export cycle coverage, and shrink-only exception enforcement.
 
 ## AFS-7: CLI source layout
 
-**Status.** Proposed. Start with a design pull request after AFS-4c.
-Implementation requires an approved, merged design and follows AFS-5 in
-the work order.
+**Status.** The [CLI source layout design](../../designs/cli-source-layout/SYSTEM_DESIGN.md)
+is proposed for Project Owner review after AFS-4c and AFS-5. Implementation
+requires explicit Project Owner approval and a merged design.
 
 **Scope.** Group the 66 files currently at the root of `packages/cli/src`
 into command contexts under [Source layout](../../governance/NAMING_CONVENTIONS.md#source-layout).

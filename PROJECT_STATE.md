@@ -123,11 +123,13 @@ before a new release or implementation milestone is declared complete.
    AFS-4c merged in [PR #709](https://github.com/vitala89/Intentloom/pull/709).
    AFS-5 part 1 merged in [PR #710](https://github.com/vitala89/Intentloom/pull/710)
    and removed eight protocol, validator, and evidence-provider cycles.
-   AFS-5 part 2 removes four CLI cycles and the application extension-update
-   cycle. The application root-barrel and Neutron mutation exceptions still
-   point to their stabilization work.
-   AFS-7 is proposed and requires a design. AFS-6 is separately blocked
-   on stable TypeScript 7.1.
+   AFS-5 part 2 merged in [PR #711](https://github.com/vitala89/Intentloom/pull/711)
+   and removed four CLI cycles and the application extension-update cycle.
+   The application root-barrel and Neutron mutation exceptions still point to
+   their stabilization work.
+   The [AFS-7 CLI layout design](docs/designs/cli-source-layout/SYSTEM_DESIGN.md)
+   is proposed for Project Owner review. AFS-6 is separately blocked on stable
+   TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 2. **P1K.13 workspace composition bindings and P1K.14 to P1K.17** are
    deferred until the ordered audit follow-up work is complete. P1K.13's
