@@ -5,7 +5,7 @@ import {
 import type {
   WorkspaceCliExitCode,
   WorkspaceCliIo,
-} from "./engineering-workspace-command.js";
+} from "./engineering-workspace/engineering-workspace-contracts.js";
 
 const scaffoldSubcommands = [
   "scaffold-prepare",

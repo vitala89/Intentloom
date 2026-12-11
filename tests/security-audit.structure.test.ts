@@ -105,7 +105,7 @@ describe("Continuous security audit structure", () => {
     const reexportComponents = applicationCycles(true);
     expect(importComponents.map((component) => component.length)).toEqual([3]);
     expect(reexportComponents.map((component) => component.length)).toEqual([
-      4, 18, 3,
+      18, 3,
     ]);
     expect(importComponents).toEqual([
       [
@@ -115,12 +115,6 @@ describe("Continuous security audit structure", () => {
       ],
     ]);
     expect(reexportComponents[0]).toEqual([
-      "apply-extension-update.ts",
-      "discover-and-apply-extension-update.ts",
-      "extension-update-files.ts",
-      "propose-and-apply-extension-adoption.ts",
-    ]);
-    expect(reexportComponents[1]).toEqual([
       "approved-apply-engine.ts",
       "bounded-execution-apply.ts",
       "bounded-execution-workspace.ts",
@@ -141,9 +135,9 @@ describe("Continuous security audit structure", () => {
       "index.ts",
     ]);
 
-    expect(reexportComponents[1]).toContain("index.ts");
-    expect(reexportComponents[1]).toContain("inception-flow.ts");
-    expect(reexportComponents[2]).toEqual(importComponents[0]);
+    expect(reexportComponents[0]).toContain("index.ts");
+    expect(reexportComponents[0]).toContain("inception-flow.ts");
+    expect(reexportComponents[1]).toEqual(importComponents[0]);
 
     const members = new Set(reexportComponents.flat());
     for (const file of [

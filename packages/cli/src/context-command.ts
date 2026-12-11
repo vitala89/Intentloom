@@ -3,11 +3,11 @@ import {
   getBoundedProjectContext,
   nodeFileSystem,
 } from "@intentloom/application";
-import {
-  type CliDependencies,
-  type CliExitCode,
-  type CliIo,
-} from "./command.js";
+import type {
+  CliDependencies,
+  CliExitCode,
+  CliIo,
+} from "./dispatch/dispatch-contracts.js";
 import { parseContextArguments } from "./context-parse.js";
 
 export async function runContextCommand(

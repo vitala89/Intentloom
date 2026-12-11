@@ -19,12 +19,6 @@ const importComponents = [
 
 const reexportComponents = [
   [
-    "apply-extension-update.ts",
-    "discover-and-apply-extension-update.ts",
-    "extension-update-files.ts",
-    "propose-and-apply-extension-adoption.ts",
-  ],
-  [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
     "bounded-execution-workspace.ts",
@@ -221,7 +215,7 @@ describe("Legacy subagent task record structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([4, 18, 3]);
+    ).toEqual([18, 3]);
 
     const leafMetrics = measureProductionSource(leaf, leafPath);
     expect(leafMetrics).toMatchObject({

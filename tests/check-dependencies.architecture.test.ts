@@ -412,7 +412,7 @@ describe("repository dependency and cycle policy", () => {
     );
 
     expect(report.layerViolations).toEqual([]);
-    expect(report.cycles).toHaveLength(7);
+    expect(report.cycles).toHaveLength(2);
     expect(
       validateDependencyExceptions(report, exceptions, exceptions, {
         fileExists: (path) => existsSync(path),

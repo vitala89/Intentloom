@@ -1,17 +1,6 @@
 {
   "cycles": [
     {
-      "name": "application-extension-update",
-      "root": "packages/application/src",
-      "followUp": "docs/architecture/packages-stabilization/README.md",
-      "files": [
-        "apply-extension-update.ts",
-        "discover-and-apply-extension-update.ts",
-        "extension-update-files.ts",
-        "propose-and-apply-extension-adoption.ts"
-      ]
-    },
-    {
       "name": "application-root-barrel",
       "root": "packages/application/src",
       "followUp": "docs/architecture/packages-stabilization/README.md",
@@ -44,37 +33,6 @@
         "neutron/mutation/apply/neutron-mutation-apply-durable-record.ts",
         "neutron/mutation/apply/neutron-mutation-apply-store.ts",
         "neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts"
-      ]
-    },
-    {
-      "name": "cli-command-context-rank",
-      "root": "packages/cli/src",
-      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
-      "files": ["command.ts", "context-command.ts", "rank-command.ts"]
-    },
-    {
-      "name": "cli-engineering-workspace-scaffold",
-      "root": "packages/cli/src",
-      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
-      "files": [
-        "engineering-workspace-command.ts",
-        "engineering-workspace-foundation-scaffold.ts"
-      ]
-    },
-    {
-      "name": "cli-harness-benchmark",
-      "root": "packages/cli/src",
-      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
-      "files": ["harness-benchmark-command.ts", "harness-command.ts"]
-    },
-    {
-      "name": "cli-security-commands",
-      "root": "packages/cli/src",
-      "followUp": "docs/architecture/packages-stabilization/audit-follow-up-slices.md",
-      "files": [
-        "security-command.ts",
-        "security-findings-command.ts",
-        "security-operations-command.ts"
       ]
     }
   ]

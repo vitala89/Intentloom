@@ -35,16 +35,7 @@ const indexReexportComponent = [
   "index.ts",
 ];
 
-const reexportComponents = [
-  [
-    "apply-extension-update.ts",
-    "discover-and-apply-extension-update.ts",
-    "extension-update-files.ts",
-    "propose-and-apply-extension-adoption.ts",
-  ],
-  indexReexportComponent,
-  importComponents[0],
-];
+const reexportComponents = [indexReexportComponent, importComponents[0]];
 
 const summaryFixture = {
   sessionId: "inc_summary",

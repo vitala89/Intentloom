@@ -14,12 +14,12 @@ import {
   runFoundationScaffoldCommand,
 } from "./engineering-workspace-foundation-scaffold.js";
 
-export type WorkspaceCliExitCode = 0 | 2;
+import type {
+  WorkspaceCliExitCode,
+  WorkspaceCliIo,
+} from "./engineering-workspace/engineering-workspace-contracts.js";
 
-export interface WorkspaceCliIo {
-  readonly stdout: (message: string) => void;
-  readonly stderr: (message: string) => void;
-}
+export type { WorkspaceCliExitCode, WorkspaceCliIo };
 
 interface ParsedWorkspaceFlags {
   readonly json: boolean;

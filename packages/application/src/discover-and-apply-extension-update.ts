@@ -8,7 +8,7 @@ import {
   discoverExtensionUpdatePlans,
   type InspectionEnvironment,
 } from "@intentloom/validator";
-import type { FileSystem } from "./propose-and-apply-extension-adoption.js";
+import type { FileSystem } from "./extension/extension-contracts.js";
 
 export interface DiscoverExtensionUpdatesOptions {
   readonly root: string;

@@ -143,7 +143,7 @@ describe("Skill catalog read extraction", () => {
     const reexportComponents = applicationCycles(true);
     expect(importComponents.map((component) => component.length)).toEqual([3]);
     expect(reexportComponents.map((component) => component.length)).toEqual([
-      4, 18, 3,
+      18, 3,
     ]);
     expect(importComponents).toEqual([
       [
@@ -152,7 +152,7 @@ describe("Skill catalog read extraction", () => {
         "neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts",
       ],
     ]);
-    expect(reexportComponents[1]).toEqual([
+    expect(reexportComponents[0]).toEqual([
       "approved-apply-engine.ts",
       "bounded-execution-apply.ts",
       "bounded-execution-workspace.ts",
@@ -181,7 +181,7 @@ describe("Skill catalog read extraction", () => {
     const barrel = reexportComponents.find((component) =>
       component.includes("index.ts"),
     );
-    expect(barrel).toEqual(reexportComponents[1]);
+    expect(barrel).toEqual(reexportComponents[0]);
     expect(relativeSpecifiers("skills/skill-discovery.ts", true)).toContain(
       "./skill-progressive-parse.js",
     );

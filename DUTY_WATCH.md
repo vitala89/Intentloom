@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-11, AFS-5 part 2 CLI import cycles
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/remove-cli-import-cycles`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fremove-cli-import-cycles).
+- **Objective:** complete the owner-approved AFS-5 behavior-preserving
+  import-cycle cleanup.
+- **Completed:** moved CLI dispatch declarations and the existing extension
+  filesystem declaration into their owning leaf modules. Removed four CLI
+  exceptions and the application extension-update exception and updated the
+  topology assertions that recorded it. The two
+  remaining application exceptions retain their stabilization pointers.
+- **Validation:** the same 17 focused test files passed before and after
+  (246 passed, one skipped), including CLI process tests and all four AFS-4
+  characterization suites. See the pull request for staged and full
+  verification results.
+- **Not completed / risks:** independent review and hosted checks are pending.
+- **Next first action:** review the retained P1 and R4A exceptions and check
+  the hosted verification on the linked pull request.
+
 ### 2026-12-11, AFS-5 part 1 platform import cycles
 
 - **Status:** complete for implementation and local verification.
@@ -242,19 +263,3 @@ month, newest first. They are history, not current authority.
   AFS-6 remains blocked on stable TypeScript 7.1.
 - **Next first action:** after this pull request merges, start AFS-2 by
   mapping its production paths and export subpaths to responsibility names.
-
-### 2026-12-09, AFS-1 application test fixtures
-
-- **Status:** implementation ready for review after local validation.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/application-test-fixtures`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fapplication-test-fixtures).
-- **Objective:** implement the approved AFS-1 fixture extraction.
-- **Completed:** moved six test-only loaders and their test imports. Kept the
-  versioned CLI benchmark drill in application code with an explicit synthetic
-  project root. Removed ten naming exception entries for the seven old paths.
-- **Validation:** see the linked pull request for staged checks, full
-  `pnpm verify`, and the CLI benchmark output comparison.
-- **Not completed / risks:** independent review and hosted checks are pending.
-- **Next first action:** review the benchmark output comparison and track
-  the hosted checks on the linked pull request.

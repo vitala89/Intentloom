@@ -113,7 +113,7 @@ describe("Interactive workspace read model structure", () => {
     const reexportComponents = applicationCycles(true);
     expect(importComponents.map((component) => component.length)).toEqual([3]);
     expect(reexportComponents.map((component) => component.length)).toEqual([
-      4, 18, 3,
+      18, 3,
     ]);
     expect(importComponents).toEqual([
       [
@@ -123,12 +123,6 @@ describe("Interactive workspace read model structure", () => {
       ],
     ]);
     expect(reexportComponents[0]).toEqual([
-      "apply-extension-update.ts",
-      "discover-and-apply-extension-update.ts",
-      "extension-update-files.ts",
-      "propose-and-apply-extension-adoption.ts",
-    ]);
-    expect(reexportComponents[1]).toEqual([
       "approved-apply-engine.ts",
       "bounded-execution-apply.ts",
       "bounded-execution-workspace.ts",
@@ -148,7 +142,7 @@ describe("Interactive workspace read model structure", () => {
       "inception-flow.ts",
       "index.ts",
     ]);
-    expect(reexportComponents[2]).toEqual(importComponents[0]);
+    expect(reexportComponents[1]).toEqual(importComponents[0]);
     const members = reexportComponents.flat();
     expect(members).not.toContain(
       "workspace/interactive-workspace-read-model.ts",

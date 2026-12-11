@@ -9,7 +9,10 @@ import {
   type FileSystem,
   type SecurityAdapterCategory,
 } from "@intentloom/application";
-import type { SecurityCliExitCode, SecurityCliIo } from "./security-command.js";
+import type {
+  SecurityCliExitCode,
+  SecurityCliIo,
+} from "./security/security-contracts.js";
 
 export interface SecurityOperationsContext {
   readonly args: readonly string[];

@@ -1,10 +1,7 @@
 import {
   ArtifactValidationFailure,
   nodeFileSystem,
-  type FileSystem,
-  type TransactionOptions,
 } from "@intentloom/application";
-import { type ProviderCacheStore } from "@intentloom/evidence-provider";
 import { runCleanCommand } from "./clean-command.js";
 import { runConformanceCommand } from "./conformance-command.js";
 import { runDoctorCommand } from "./doctor-command.js";
@@ -42,19 +39,13 @@ import { usage } from "./usage.js";
 import { INTENTLOOM_VERSION } from "@intentloom/core";
 import { SchemaCatalogError } from "@intentloom/validator";
 
-export type CliExitCode = 0 | 2 | 3 | 4 | 5;
+import type {
+  CliDependencies,
+  CliExitCode,
+  CliIo,
+} from "./dispatch/dispatch-contracts.js";
 
-export interface CliIo {
-  readonly stdout: (message: string) => void;
-  readonly stderr: (message: string) => void;
-}
-
-export interface CliDependencies {
-  readonly catalogRoot: string;
-  readonly fileSystem?: FileSystem;
-  readonly providerCacheStore?: ProviderCacheStore;
-  readonly transactionOptions?: TransactionOptions;
-}
+export type { CliDependencies, CliExitCode, CliIo };
 
 export async function runCli(
   args: readonly string[],
