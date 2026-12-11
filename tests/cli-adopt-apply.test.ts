@@ -4,7 +4,7 @@ import {
   createMemoryFileSystem,
   planProjectAdoption,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { stableStringify } from "@intentloom/core/adoption";
 
 describe("adopt --apply CLI", () => {

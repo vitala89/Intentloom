@@ -6,7 +6,7 @@ import {
   measureH9EvidenceStages,
   runHarnessBenchmark,
 } from "../packages/application/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 const dependencies = { catalogRoot: resolve("catalog") };
 

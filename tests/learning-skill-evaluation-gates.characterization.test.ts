@@ -11,7 +11,7 @@ import {
   validateSkillEvaluationResult,
   type SkillEvaluationResult,
 } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Skill Evaluation & Regression Gates", () => {
   const proposalData = {

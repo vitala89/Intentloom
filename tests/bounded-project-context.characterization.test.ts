@@ -6,7 +6,7 @@ import {
   type FileSystem,
 } from "@intentloom/application";
 import { ProtocolValidationError } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 const root = "/workspace";
 

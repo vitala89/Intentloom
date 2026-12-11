@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createMemoryFileSystem } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 const catalogRoot = resolve("catalog");
 const projectRoot = "/test-project";

@@ -174,7 +174,10 @@ describe("Legacy subagent task record structure", () => {
       "utf8",
     );
     expect(readModel).not.toContain("legacy-subagent-task-record");
-    const cli = readFileSync("packages/cli/src/neutron-command.ts", "utf8");
+    const cli = readFileSync(
+      "packages/cli/src/commands/neutron/neutron-command.ts",
+      "utf8",
+    );
     expect(cli).toContain('from "@intentloom/application"');
     expect(cli).not.toContain("legacy-subagent-task-record");
 

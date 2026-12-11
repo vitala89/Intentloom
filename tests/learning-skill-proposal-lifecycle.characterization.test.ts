@@ -12,7 +12,7 @@ import {
   validateSkillProposal,
   type SkillProposal,
 } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Skill Proposal Lifecycle", () => {
   const proposalData = {

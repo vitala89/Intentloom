@@ -406,15 +406,15 @@ re-export cycle coverage, and shrink-only exception enforcement.
 
 ## AFS-7: CLI source layout
 
-**Status.** The [CLI source layout design](../../designs/cli-source-layout/SYSTEM_DESIGN.md)
-is proposed for Project Owner review after AFS-4c and AFS-5. Implementation
-requires explicit Project Owner approval and a merged design.
+**Status.** The Project Owner approved the
+[CLI source layout design](../../designs/cli-source-layout/SYSTEM_DESIGN.md),
+which merged in [PR #712](https://github.com/vitala89/Intentloom/pull/712).
+The implementation is ready for review.
 
-**Scope.** Group the 66 files currently at the root of `packages/cli/src`
-into command contexts under [Source layout](../../governance/NAMING_CONVENTIONS.md#source-layout).
-The design should refresh the file inventory after AFS-4 and AFS-5,
-identify the command contexts, and name the entry points and package-wide
-modules that belong at the root.
+**Scope.** Organize `packages/cli/src` into command and shared contexts under
+[Source layout](../../governance/NAMING_CONVENTIONS.md#source-layout).
+The design maps the original 94 source files and specifies the entry points,
+parser extractions, and enforced import directions.
 
 **Acceptance criteria.**
 

@@ -15,6 +15,12 @@ const EXCEPTION_PATH = "docs/governance/dependency-exceptions.json";
 const SOURCE_SCOPES = ["packages", "apps", "scripts"];
 const SOURCE_FILE = /\.(?:ts|tsx|js|jsx|mjs|cjs)$/i;
 const DECLARATION_FILE = /\.d\.[cm]?ts$/i;
+const CLI_SOURCE = "packages/cli/src/";
+const CLI_DISPATCHERS = new Set([
+  "cli-entry.ts",
+  "dispatch/dispatch-command.ts",
+]);
+const CLI_ROUTING_FILES = new Set([...CLI_DISPATCHERS, "bin.ts"]);
 const EXCEPTION_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VALIDATOR_ALLOWED_PACKAGES = new Set([
   "@intentloom/core",
@@ -323,6 +329,37 @@ function checkSpecifierLayers(fromFile, specifier, violations) {
   }
 }
 
+function cliCommandContext(path) {
+  return /^commands\/([^/]+)\//.exec(path)?.[1];
+}
+
+function checkCliImport(fromFile, specifier, sources, violations) {
+  if (!fromFile.startsWith(CLI_SOURCE)) return;
+  const resolved = resolveRelativeInMap(fromFile, specifier, sources);
+  if (!resolved?.startsWith(CLI_SOURCE)) return;
+
+  const from = fromFile.slice(CLI_SOURCE.length);
+  const target = resolved.slice(CLI_SOURCE.length);
+  const fromCommand = cliCommandContext(from);
+  const targetCommand = cliCommandContext(target);
+  const targetIsEntry =
+    target === `commands/${targetCommand}/${targetCommand}-command.ts`;
+
+  if (targetCommand && fromCommand !== targetCommand) {
+    if (CLI_DISPATCHERS.has(from) && targetIsEntry) return;
+  } else if (targetCommand) {
+    if (!from.endsWith("-parse.ts") || !targetIsEntry) return;
+  } else if (CLI_ROUTING_FILES.has(target)) {
+    if (from === "bin.ts" && target === "cli-entry.ts") return;
+    if (from === "cli-entry.ts" && target === "dispatch/dispatch-command.ts")
+      return;
+  } else if (!fromCommand || target.includes("/")) {
+    return;
+  }
+
+  violations.add(`cli-import-boundary: ${fromFile} -> ${resolved}`);
+}
+
 export function collectDependencyReport(input) {
   const sources = toSourceMap(input);
   const parsedByFile = new Map();
@@ -347,6 +384,7 @@ export function collectDependencyReport(input) {
   for (const [path, parsed] of parsedByFile.entries()) {
     for (const specifier of [...parsed.imports, ...parsed.reexports]) {
       checkSpecifierLayers(path, specifier, violations);
+      checkCliImport(path, specifier, sources, violations);
     }
   }
 

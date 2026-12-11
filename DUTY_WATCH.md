@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-11, AFS-7 CLI source layout
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/cli-source-layout`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fcli-source-layout).
+- **Objective:** implement the Project Owner-approved
+  [CLI layout design](https://github.com/vitala89/Intentloom/pull/712),
+  merged at `be4e3c05c0272abf68f1d814302e2cd6e250888d`.
+- **Completed:** moved 70 files, extracted command parsers and workspace
+  presentation, added import enforcement, and removed 65 CLI naming exceptions.
+  The source root contains only `bin.ts`, `cli-entry.ts`, and `index.ts`.
+- **Validation:** see the implementation pull request for the baseline and
+  final process and AFS-4 characterization results, staged checks, and
+  `pnpm verify`. All tracked snapshots match the baseline.
+- **Not completed / risks:** independent review, hosted compatibility checks,
+  and merge are pending.
+- **Next first action:** review the rename commit, parser extractions, and
+  boundary fixtures against the approved design.
+
 ### 2026-12-11, AFS-7 CLI source layout design
 
 - **Status:** complete for design preparation and local verification.
@@ -248,20 +268,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** review of the follow-up, hosted checks, and merge are pending.
 - **Next first action:** review the title and harness reference commits and
   the verification results on the AFS-3 pull request.
-
-### 2026-12-09, AFS-2 production naming
-
-- **Status:** complete for implementation and local validation.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/rename-milestone-production-paths`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Frename-milestone-production-paths).
-- **Objective:** replace milestone codes in production paths and Neutron
-  export subpaths under the approved AFS-2 scope.
-- **Completed:** renamed eight modules, replaced eight re-export wrappers with
-  direct re-exports, and renamed four package subpaths. Updated path assertions
-  and removed obsolete naming and dependency grandfather entries.
-- **Validation:** see the linked pull request for staged checks and full
-  `pnpm verify` results.
-- **Not completed / risks:** independent review, hosted checks, and merge are pending.
-- **Next first action:** review the rename table and staged and full verification
-  evidence on the AFS-2 pull request. Begin AFS-3 once AFS-2 merges.

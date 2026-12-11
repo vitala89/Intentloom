@@ -204,9 +204,9 @@ describe("Workspace conversation store structure", () => {
     }
 
     for (const file of [
-      "packages/cli/src/workspace-command.ts",
-      "packages/cli/src/ui-command.ts",
-      "packages/cli/src/neutron-command.ts",
+      "packages/cli/src/commands/workspace/workspace-command.ts",
+      "packages/cli/src/commands/ui/ui-command.ts",
+      "packages/cli/src/commands/neutron/neutron-command.ts",
     ]) {
       const source = readFileSync(file, "utf8");
       expect(source).toContain('from "@intentloom/application"');

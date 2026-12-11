@@ -13,7 +13,7 @@ import {
   validateProfileDefinition,
   type ProfileDefinition,
 } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Profile Isolation and Role-Aware Delegation", () => {
   const sampleProfile: ProfileDefinition = {

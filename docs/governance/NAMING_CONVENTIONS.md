@@ -105,8 +105,10 @@ consumer imports the owning module directly.
 
 A new kebab-case module repeats its context path in the filename:
 `neutron/mutation/review/neutron-mutation-review-diff.ts`, and
-`session/session-store.ts`. The prefix is the directories below `src/`,
-joined by hyphens. The basename stays unique across the package, and it
+`session/session-store.ts`. Join the context directories below `src/` with
+hyphens. Omit a collection directory whose children are peer contexts, such
+as `commands/` in `commands/security/security-parse.ts`. The basename
+stays unique across the package, and it
 matches the stable subpath style Neutron already uses. A filename that drops
 those directories is harder to identify in search, in imports, and in
 package subpath exports. This applies to new files. Existing modules keep
@@ -115,7 +117,7 @@ stay `PascalCase.tsx` and match the exported component. They do not take a
 kebab-case context prefix.
 
 Contracts that several files in one context share live in that context
-directory. The file name is the same context-path prefix plus `-contracts`:
+directory. The file name uses the same prefix rule plus `-contracts`:
 `session/session-contracts.ts`, and
 `neutron/mutation/review/neutron-mutation-review-contracts.ts`.
 

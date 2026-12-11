@@ -8,7 +8,7 @@ import {
   type InteractiveWorkspaceState,
   type LocalWorkspaceSyncState,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import {
   assembleInteractiveWorkspaceState,
   assembleLocalWorkspaceSyncState,

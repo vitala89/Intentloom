@@ -7,7 +7,7 @@ import {
   renderPersistentMemoryContext,
   searchPersistentMemory,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { validateSemanticRankingConfig } from "@intentloom/protocol";
 
 describe("Project memory retrieval and derived indexing", () => {

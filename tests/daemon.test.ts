@@ -51,7 +51,7 @@ import {
   startLocalDaemon,
   type LocalDaemon,
 } from "../packages/daemon/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 const daemons: LocalDaemon[] = [];
 afterEach(async () => {

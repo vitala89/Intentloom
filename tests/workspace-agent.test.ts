@@ -8,7 +8,7 @@ import {
   listWorkspaceConversations,
   startWorkspaceConversation,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Agent Workspace: Discuss and Inspect Modes", () => {
   it("starts a new workspace conversation in discuss or inspect mode", async () => {

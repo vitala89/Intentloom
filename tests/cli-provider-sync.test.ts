@@ -8,7 +8,7 @@ import {
   nodeFileSystem,
   syncProject,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 async function createTestProject(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "intentloom-provider-sync-"));

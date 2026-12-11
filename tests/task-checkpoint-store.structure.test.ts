@@ -209,7 +209,9 @@ describe("Task checkpoint store structure", () => {
     for (const file of typescriptFiles(`${sourceRoot}/neutron`)) {
       expect(readFileSync(file, "utf8")).not.toContain("task-checkpoint-store");
     }
-    for (const file of ["packages/cli/src/checkpoint-command.ts"]) {
+    for (const file of [
+      "packages/cli/src/commands/checkpoint/checkpoint-command.ts",
+    ]) {
       const source = readFileSync(file, "utf8");
       expect(source).toContain('from "@intentloom/application"');
       expect(source).not.toContain("task-checkpoint-store");

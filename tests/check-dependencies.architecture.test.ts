@@ -128,6 +128,88 @@ describe("collectDependencyReport cycle detection", () => {
   });
 });
 
+describe("CLI import boundaries", () => {
+  const cli = "packages/cli/src/";
+
+  it("allows same-command imports and use of shared contexts", () => {
+    const report = collectDependencyReport({
+      [cli + "commands/adopt/adopt-command.ts"]: [
+        'import { parse } from "./adopt-parse.js";',
+        'import type { CliIo } from "../../dispatch/dispatch-contracts.js";',
+      ].join("\n"),
+      [cli + "commands/adopt/adopt-parse.ts"]:
+        'export { parse } from "../../arguments/arguments-workspace-flags.js";',
+      [cli + "dispatch/dispatch-contracts.ts"]: "export type CliIo = {};",
+      [cli + "arguments/arguments-workspace-flags.ts"]:
+        "export const parse = () => {};",
+    });
+
+    expect(report.layerViolations).toEqual([]);
+  });
+
+  it.each([
+    [
+      "commands/adopt/adopt-command.ts",
+      'import type { Diff } from "../diff/../diff/diff-command.js";',
+      "commands/diff/diff-command.ts",
+    ],
+    [
+      "commands/adopt/adopt-command.ts",
+      'const dispatch = () => import("../../dispatch/dispatch-command.js");',
+      "dispatch/dispatch-command.ts",
+    ],
+    ["commands/adopt/adopt-command.ts", 'import "../../bin.js";', "bin.ts"],
+    [
+      "commands/adopt/adopt-parse.ts",
+      'import "./adopt-command.js";',
+      "commands/adopt/adopt-command.ts",
+    ],
+    [
+      "project/project-metadata.ts",
+      'export { adopt } from "../commands/adopt/adopt-command.js";',
+      "commands/adopt/adopt-command.ts",
+    ],
+    [
+      "project/project-metadata.ts",
+      'import "../cli-entry.js";',
+      "cli-entry.ts",
+    ],
+    [
+      "dispatch/dispatch-usage.ts",
+      'import "../commands/adopt/adopt-command.js";',
+      "commands/adopt/adopt-command.ts",
+    ],
+    [
+      "cli-entry.ts",
+      'import "./commands/adopt/adopt-parse.js";',
+      "commands/adopt/adopt-parse.ts",
+    ],
+  ])("rejects imports from %s to %s", (source, specifiers, target) => {
+    const report = collectDependencyReport({
+      [cli + source]: specifiers,
+      [cli + target]: "export {};",
+    });
+
+    expect(report.layerViolations).toEqual([
+      `cli-import-boundary: ${cli + source} -> ${cli + target}`,
+    ]);
+  });
+
+  it("allows both dispatchers to import command entry modules", () => {
+    const report = collectDependencyReport({
+      [cli + "bin.ts"]: 'import "./cli-entry.js";',
+      [cli + "cli-entry.ts"]:
+        'import "./commands/blueprint/blueprint-command.js";\nimport "./dispatch/dispatch-command.js";',
+      [cli + "dispatch/dispatch-command.ts"]:
+        'import "../commands/adopt/adopt-command.js";',
+      [cli + "commands/blueprint/blueprint-command.ts"]: "export {};",
+      [cli + "commands/adopt/adopt-command.ts"]: "export {};",
+    });
+
+    expect(report.layerViolations).toEqual([]);
+  });
+});
+
 describe("collectDependencyReport layer rules", () => {
   it("allows desktop to import @intentloom/protocol, its own code, and npm deps, and rejects other workspace packages", () => {
     const clean = collectDependencyReport({

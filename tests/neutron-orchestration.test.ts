@@ -8,7 +8,7 @@ import {
   spawnNeutronSubagentTask,
   syncLocalWorkspaceState,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Neutron Autonomous Subagent Orchestration & Local Workspace Sync Engine", () => {
   it("spawns, retrieves, and lists subagent tasks", async () => {

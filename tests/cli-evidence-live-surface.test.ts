@@ -4,7 +4,7 @@ import {
   fetchLiveProviderEvidence,
   type ProviderName,
 } from "../packages/evidence-provider/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 function createFetch(provider: ProviderName): typeof fetch {
   return vi.fn(async (input: string | URL) => {

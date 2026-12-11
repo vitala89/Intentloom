@@ -10,7 +10,7 @@ import {
   exportAgentSession,
   recordSessionSummary,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { validateAgentSessionItem } from "@intentloom/protocol";
 
 describe("Agent session lifecycle", () => {

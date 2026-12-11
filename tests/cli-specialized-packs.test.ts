@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { runSpecializedPacksCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-specialized-packs-command.js";
+import { runSpecializedPacksCliCommand } from "../packages/cli/src/commands/specialized-packs/specialized-packs-catalog-command.js";
 
 async function fixtureRoot(): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "intentloom-specialized-cli-"));

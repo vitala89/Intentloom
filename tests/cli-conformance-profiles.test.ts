@@ -4,7 +4,7 @@ import {
   createMemoryFileSystem,
   detectProjectProfiles,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("conformance and profile detection (intentloom conformance)", () => {
   it("detects Nx monorepo profile from nx.json evidence", async () => {

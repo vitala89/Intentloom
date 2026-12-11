@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import { runCli } from "../../packages/cli/src/command.js";
+import { runCli } from "../../packages/cli/src/dispatch/dispatch-command.js";
 import type { TransactionStage } from "../../packages/cli/src/index.js";
 
 const failAt = process.env.AIF_TEST_FAIL_AT as TransactionStage | undefined;

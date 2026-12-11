@@ -6,7 +6,7 @@ import {
   handleMcpRequest,
   RELEASE_ANALYSIS_TOOL,
 } from "../packages/mcp-server/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("CLI/MCP evidence result equivalence", () => {
   it("returns the same structured release-analysis result for the same export", async () => {

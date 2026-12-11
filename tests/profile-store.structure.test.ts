@@ -204,8 +204,8 @@ describe("Profile store structure", () => {
       expect(readFileSync(file, "utf8")).not.toContain("profile-store");
     }
     for (const file of [
-      "packages/cli/src/profile-command.ts",
-      "packages/cli/src/delegate-command.ts",
+      "packages/cli/src/commands/profile/profile-command.ts",
+      "packages/cli/src/commands/delegate/delegate-command.ts",
     ]) {
       const source = readFileSync(file, "utf8");
       expect(source).toContain('from "@intentloom/application"');

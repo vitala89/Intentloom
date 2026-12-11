@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { runSpecializedPacksExternalCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-external-pack-command.js";
+import { runSpecializedPacksExternalCliCommand } from "../packages/cli/src/commands/specialized-packs/specialized-packs-external-pack-command.js";
 import {
   computeExternalSpecializedPackDigest,
   previewExternalSpecializedPack,

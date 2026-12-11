@@ -1,15 +1,13 @@
-import { runCli } from "./command.js";
+import { runCli } from "./dispatch/dispatch-command.js";
 import type {
   CliDependencies,
   CliExitCode,
   CliIo,
 } from "./dispatch/dispatch-contracts.js";
-import { runBlueprintCommand } from "./engineering-workspace-blueprint-command.js";
-import {
-  runFoundationCommand,
-  runInceptionCommand,
-} from "./engineering-workspace-command.js";
-import { runSpecializedPacksCommand } from "./specialized-packs-command.js";
+import { runBlueprintCommand } from "./commands/blueprint/blueprint-command.js";
+import { runFoundationCommand } from "./commands/foundation/foundation-command.js";
+import { runInceptionCommand } from "./commands/inception/inception-command.js";
+import { runSpecializedPacksCommand } from "./commands/specialized-packs/specialized-packs-command.js";
 
 export type { CliDependencies, CliExitCode, CliIo };
 

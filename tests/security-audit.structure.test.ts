@@ -8,7 +8,7 @@ import {
   writeSecurityPolicy,
 } from "@intentloom/application";
 import { validateSecurityPolicy } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 import {
   applicationCycles,
