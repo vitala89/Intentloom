@@ -126,6 +126,7 @@ and governance remain authoritative.
 - [Contributing guide](../CONTRIBUTING.md)
 - [Engineering lifecycle](governance/ENGINEERING_LIFECYCLE.md)
 - [Accessibility](governance/ACCESSIBILITY.md)
+- [Agent token tooling](guides/AGENT_TOKEN_TOOLING.md) — optional local tools that reduce agent token use.
 - [Security policy](../SECURITY.md)
 - [Project roadmap](../ROADMAP.md)
 
