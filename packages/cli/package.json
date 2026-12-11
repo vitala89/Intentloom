@@ -34,7 +34,9 @@
     "@intentloom/application": "workspace:*",
     "@intentloom/evidence-analysis": "workspace:*",
     "@intentloom/evidence-git": "workspace:*",
-    "@intentloom/evidence-provider": "workspace:*"
+    "@intentloom/evidence-provider": "workspace:*",
+    "@intentloom/protocol": "workspace:*",
+    "@intentloom/validator": "workspace:*"
   },
   "bin": {
     "intentloom": "dist/intentloom.cjs"

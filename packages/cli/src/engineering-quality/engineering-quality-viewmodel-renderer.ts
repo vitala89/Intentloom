@@ -2,7 +2,7 @@ import type {
   QualityCatalogViewModel,
   QualityGraphViewModel,
   QualityStandardsViewModel,
-} from "./viewmodel.js";
+} from "@intentloom/application";
 
 export function renderQualityStandardsSummaryText(
   vm: QualityStandardsViewModel,

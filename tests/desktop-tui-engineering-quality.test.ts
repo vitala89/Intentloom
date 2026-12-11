@@ -3,6 +3,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  renderApprovalPreviewText,
+  renderQualityCatalogTreeText,
+  renderQualityGraphAccessibleText,
+  renderQualityStandardsSummaryText,
+} from "../packages/cli/src/engineering-quality/engineering-quality-viewmodel-renderer.js";
+import { runGraphCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-graph-command.js";
+import { runPacksCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-catalog-command.js";
+import { runQualityCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-standards-command.js";
+import { runSpecializedPacksCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-specialized-packs-command.js";
+import {
   FIRST_PARTY_CATALOG_ENTRIES,
   buildQualityCatalogViewModel,
   buildQualityCheckersViewModel,
@@ -14,16 +24,8 @@ import {
   getEffectiveEngineeringQualityPolicy,
   getFirstPartySpecializedPackEntries,
   nodeFileSystem,
-  renderApprovalPreviewText,
-  renderQualityCatalogTreeText,
-  renderQualityGraphAccessibleText,
-  renderQualityStandardsSummaryText,
   resolveFirstPartySpecializedPackDetection,
   resolveFirstPartySpecializedPackChecks,
-  runGraphCliCommand,
-  runPacksCliCommand,
-  runQualityCliCommand,
-  runSpecializedPacksCliCommand,
   validateFirstPartySpecializedPackCatalog,
 } from "@intentloom/application";
 import type { EngineeringGraphSnapshot } from "@intentloom/protocol";

@@ -1,0 +1,581 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > affected 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Affected Projects: app-a, lib-a"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > affected empty 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Affected Projects: "",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > affected missing metadata 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: nxMetadata and changedPaths required for affected"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > detect Nx 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Nx Detected: true (project-metadata)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > detect default 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Nx Detected: false (unsupported)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > inspect Nx 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Graph Snapshot: nx-workspace-af29460995c7 (2 nodes)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > inspect TypeScript 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""TS Graph Snapshot: ts-workspace-972033c28c22 (1 nodes)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves Nx detection, both graph providers, and affected results > inspect default fallback 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""TS Graph Snapshot: ts-workspace-972033c28c22 (1 nodes)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > diff 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Pack Diff: intentloom/base (upgrade)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > diff unknown version 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: Catalog entry not found: intentloom/base@0.0.0"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > diff without versions 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: entryId, oldVersion, and newVersion required for diff"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > inspect 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Pack: intentloom/base v1.0.0 (Intentloom Base Quality Pack)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > inspect unknown id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: Catalog entry not found: missing"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > inspect without id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: entryId is required for inspect"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > list 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Catalog Entries: 2 entries available"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > search default 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Found 2 pack(s)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > search empty 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Found 0 pack(s)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > verify digest mismatch 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Content digest mismatch: expected sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, got sha256:f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"",
+  "stdout": ""Verified: failed"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > verify matching digest 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Verified: verified"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > verify thrown error 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""TypeError [ERR_INVALID_ARG_TYPE]: The \\"data\\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves catalog output, lookup errors, and quarantine failure channels > verify without id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: entryId required for verify"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > consume empty ESLint report 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Normalized Result: 0 finding(s)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > consume without report 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: adapterId and rawReport required for consume"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > inspect 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Checker Adapter: eslint-json (ESLint JSON Reporter Ingestion)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > inspect unknown id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Adapter not found: 'missing'"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > inspect without id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: adapterId is required for inspect"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > list 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Built-in Checkers: 4 adapters"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > run preview 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Checker Run Preview: node_modules/eslint/bin/eslint.js"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview > run without root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: projectRoot required for run"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves checker catalog, report ingestion, and pinned run preview 1`] = `[Error: malformed eslint JSON report]`;
+
+exports[`engineering quality adapters with JSON false > preserves standards output and argument failures > baseline preview 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Baseline Preview: balanced (0 candidate items)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves standards output and argument failures > decomposition plan 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Decomposition Plan for packages/core/src/heavy.ts: 5 options"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves standards output and argument failures > decomposition without content 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: filePath and fileContent are required for decomposition-plan"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves standards output and argument failures > explain 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Rule: max-file-lines\\nExplanation for rule max-file-lines"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves standards output and argument failures > explain without rule 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: --ruleId is required for explain command"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves standards output and argument failures > show default 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""Policy: balanced (vbalanced)"",
+}
+`;
+
+exports[`engineering quality adapters with JSON false > preserves standards output and argument failures > unimplemented check 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Unknown command: 'check'"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > affected 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""[\\n  \\"app-a\\",\\n  \\"lib-a\\"\\n]"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > affected empty 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""[]"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > affected missing metadata 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: nxMetadata and changedPaths required for affected"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > detect Nx 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"detected\\": true,\\n  \\"acquisitionMode\\": \\"project-metadata\\",\\n  \\"details\\": \\"Detected Nx configuration and project metadata files\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > detect default 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"detected\\": false,\\n  \\"acquisitionMode\\": \\"unsupported\\",\\n  \\"details\\": \\"No Nx workspace markers or metadata files found\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > inspect Nx 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaUrn\\": \\"urn:intentloom:schema:engineering-graph-snapshot:v1\\",\\n  \\"providerKind\\": \\"nx-workspace\\",\\n  \\"providerName\\": \\"Nx Workspace Provider\\",\\n  \\"snapshotId\\": \\"nx-workspace-af29460995c7\\",\\n  \\"projectRoot\\": \\"/workspace/app\\",\\n  \\"nodes\\": [\\n    {\\n      \\"id\\": \\"app-a\\",\\n      \\"name\\": \\"app-a\\",\\n      \\"type\\": \\"project\\",\\n      \\"path\\": \\"apps/a\\"\\n    },\\n    {\\n      \\"id\\": \\"lib-a\\",\\n      \\"name\\": \\"lib-a\\",\\n      \\"type\\": \\"project\\",\\n      \\"path\\": \\"libs/a\\"\\n    }\\n  ],\\n  \\"edges\\": [\\n    {\\n      \\"source\\": \\"app-a\\",\\n      \\"target\\": \\"lib-a\\",\\n      \\"type\\": \\"dependency\\"\\n    }\\n  ],\\n  \\"contentDigest\\": \\"af29460995c7cdc6157d184b404063d76a57417e8a57e10a6de9763e0ca964d3\\",\\n  \\"createdAt\\": \\"2026-08-10T00:00:00.000Z\\",\\n  \\"confidence\\": \\"high\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > inspect TypeScript 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaUrn\\": \\"urn:intentloom:schema:engineering-graph-snapshot:v1\\",\\n  \\"providerKind\\": \\"typescript-workspace\\",\\n  \\"providerName\\": \\"TypeScript Workspace Provider\\",\\n  \\"snapshotId\\": \\"ts-workspace-972033c28c22\\",\\n  \\"projectRoot\\": \\"/workspace\\",\\n  \\"nodes\\": [\\n    {\\n      \\"id\\": \\"core\\",\\n      \\"name\\": \\"core\\",\\n      \\"type\\": \\"package\\",\\n      \\"path\\": \\"packages/core\\"\\n    }\\n  ],\\n  \\"edges\\": [],\\n  \\"contentDigest\\": \\"972033c28c22963434356a98ba5a1416062f5cbd5e13c40c05a3f4bcc7c2f757\\",\\n  \\"createdAt\\": \\"2026-08-10T00:00:00.000Z\\",\\n  \\"confidence\\": \\"high\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves Nx detection, both graph providers, and affected results > inspect default fallback 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaUrn\\": \\"urn:intentloom:schema:engineering-graph-snapshot:v1\\",\\n  \\"providerKind\\": \\"typescript-workspace\\",\\n  \\"providerName\\": \\"TypeScript Workspace Provider\\",\\n  \\"snapshotId\\": \\"ts-workspace-972033c28c22\\",\\n  \\"projectRoot\\": \\"/workspace\\",\\n  \\"nodes\\": [\\n    {\\n      \\"id\\": \\"core\\",\\n      \\"name\\": \\"core\\",\\n      \\"type\\": \\"package\\",\\n      \\"path\\": \\"packages/core\\"\\n    }\\n  ],\\n  \\"edges\\": [],\\n  \\"contentDigest\\": \\"972033c28c22963434356a98ba5a1416062f5cbd5e13c40c05a3f4bcc7c2f757\\",\\n  \\"createdAt\\": \\"2026-08-10T00:00:00.000Z\\",\\n  \\"confidence\\": \\"high\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > diff 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-update-diff:1\\",\\n  \\"packId\\": \\"intentloom/base\\",\\n  \\"currentVersion\\": \\"1.0.0\\",\\n  \\"targetVersion\\": \\"1.0.0\\",\\n  \\"changeType\\": \\"upgrade\\",\\n  \\"ruleChanges\\": [\\n    {\\n      \\"ruleId\\": \\"intentloom/base:version-transition\\",\\n      \\"changeKind\\": \\"added\\",\\n      \\"description\\": \\"Transition pack from 1.0.0 to 1.0.0\\"\\n    }\\n  ],\\n  \\"compatibilityDelta\\": \\"Updated from >=1.0.0 to >=1.0.0\\",\\n  \\"riskAssessment\\": \\"low\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > diff unknown version 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: Catalog entry not found: intentloom/base@0.0.0"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > diff without versions 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: entryId, oldVersion, and newVersion required for diff"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > inspect 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-entry:1\\",\\n  \\"id\\": \\"intentloom/base\\",\\n  \\"name\\": \\"Intentloom Base Quality Pack\\",\\n  \\"summary\\": \\"First-party base quality standards, budgets, and ratchet rules\\",\\n  \\"publisher\\": \\"Intentloom Maintainers\\",\\n  \\"trustClass\\": \\"first-party\\",\\n  \\"packClass\\": \\"data-only\\",\\n  \\"version\\": \\"1.0.0\\",\\n  \\"sourceIdentity\\": \\"catalog/packs/base/1.0.0\\",\\n  \\"contentDigest\\": \\"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\",\\n  \\"license\\": \\"MIT\\",\\n  \\"compatibility\\": {\\n    \\"intentloomVersionRange\\": \\">=1.0.0\\"\\n  },\\n  \\"capabilities\\": [\\n    \\"quality:inspect\\"\\n  ],\\n  \\"networkBehavior\\": \\"none\\",\\n  \\"filesystemBehavior\\": \\"none\\",\\n  \\"executable\\": false,\\n  \\"postInstallBehavior\\": \\"none\\",\\n  \\"conflicts\\": [],\\n  \\"supportStatus\\": \\"supported\\",\\n  \\"publishedAt\\": \\"2026-08-01T00:00:00Z\\",\\n  \\"reviewedAt\\": \\"2026-08-01T00:00:00Z\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > inspect unknown id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: Catalog entry not found: missing"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > inspect without id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: entryId is required for inspect"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > list 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""[\\n  {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-entry:1\\",\\n    \\"id\\": \\"intentloom/base\\",\\n    \\"name\\": \\"Intentloom Base Quality Pack\\",\\n    \\"summary\\": \\"First-party base quality standards, budgets, and ratchet rules\\",\\n    \\"publisher\\": \\"Intentloom Maintainers\\",\\n    \\"trustClass\\": \\"first-party\\",\\n    \\"packClass\\": \\"data-only\\",\\n    \\"version\\": \\"1.0.0\\",\\n    \\"sourceIdentity\\": \\"catalog/packs/base/1.0.0\\",\\n    \\"contentDigest\\": \\"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\",\\n    \\"license\\": \\"MIT\\",\\n    \\"compatibility\\": {\\n      \\"intentloomVersionRange\\": \\">=1.0.0\\"\\n    },\\n    \\"capabilities\\": [\\n      \\"quality:inspect\\"\\n    ],\\n    \\"networkBehavior\\": \\"none\\",\\n    \\"filesystemBehavior\\": \\"none\\",\\n    \\"executable\\": false,\\n    \\"postInstallBehavior\\": \\"none\\",\\n    \\"conflicts\\": [],\\n    \\"supportStatus\\": \\"supported\\",\\n    \\"publishedAt\\": \\"2026-08-01T00:00:00Z\\",\\n    \\"reviewedAt\\": \\"2026-08-01T00:00:00Z\\"\\n  },\\n  {\\n    \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-entry:1\\",\\n    \\"id\\": \\"intentloom/typescript\\",\\n    \\"name\\": \\"Intentloom TypeScript Quality Pack\\",\\n    \\"summary\\": \\"Strict type safety and module boundary rules for TypeScript\\",\\n    \\"publisher\\": \\"Intentloom Maintainers\\",\\n    \\"trustClass\\": \\"first-party\\",\\n    \\"packClass\\": \\"data-only\\",\\n    \\"version\\": \\"1.0.0\\",\\n    \\"sourceIdentity\\": \\"catalog/packs/typescript/1.0.0\\",\\n    \\"contentDigest\\": \\"sha256:874525f381711202e861d87e07662c12513f56d091e84cfd29c3685c4b57cc9d\\",\\n    \\"license\\": \\"MIT\\",\\n    \\"compatibility\\": {\\n      \\"intentloomVersionRange\\": \\">=1.0.0\\"\\n    },\\n    \\"capabilities\\": [\\n      \\"quality:inspect\\"\\n    ],\\n    \\"networkBehavior\\": \\"none\\",\\n    \\"filesystemBehavior\\": \\"none\\",\\n    \\"executable\\": false,\\n    \\"postInstallBehavior\\": \\"none\\",\\n    \\"conflicts\\": [],\\n    \\"supportStatus\\": \\"supported\\",\\n    \\"publishedAt\\": \\"2026-08-01T00:00:00Z\\",\\n    \\"reviewedAt\\": \\"2026-08-01T00:00:00Z\\"\\n  }\\n]"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > search default 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"entries\\": [\\n    {\\n      \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-entry:1\\",\\n      \\"id\\": \\"intentloom/base\\",\\n      \\"name\\": \\"Intentloom Base Quality Pack\\",\\n      \\"summary\\": \\"First-party base quality standards, budgets, and ratchet rules\\",\\n      \\"publisher\\": \\"Intentloom Maintainers\\",\\n      \\"trustClass\\": \\"first-party\\",\\n      \\"packClass\\": \\"data-only\\",\\n      \\"version\\": \\"1.0.0\\",\\n      \\"sourceIdentity\\": \\"catalog/packs/base/1.0.0\\",\\n      \\"contentDigest\\": \\"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\",\\n      \\"license\\": \\"MIT\\",\\n      \\"compatibility\\": {\\n        \\"intentloomVersionRange\\": \\">=1.0.0\\"\\n      },\\n      \\"capabilities\\": [\\n        \\"quality:inspect\\"\\n      ],\\n      \\"networkBehavior\\": \\"none\\",\\n      \\"filesystemBehavior\\": \\"none\\",\\n      \\"executable\\": false,\\n      \\"postInstallBehavior\\": \\"none\\",\\n      \\"conflicts\\": [],\\n      \\"supportStatus\\": \\"supported\\",\\n      \\"publishedAt\\": \\"2026-08-01T00:00:00Z\\",\\n      \\"reviewedAt\\": \\"2026-08-01T00:00:00Z\\"\\n    },\\n    {\\n      \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-entry:1\\",\\n      \\"id\\": \\"intentloom/typescript\\",\\n      \\"name\\": \\"Intentloom TypeScript Quality Pack\\",\\n      \\"summary\\": \\"Strict type safety and module boundary rules for TypeScript\\",\\n      \\"publisher\\": \\"Intentloom Maintainers\\",\\n      \\"trustClass\\": \\"first-party\\",\\n      \\"packClass\\": \\"data-only\\",\\n      \\"version\\": \\"1.0.0\\",\\n      \\"sourceIdentity\\": \\"catalog/packs/typescript/1.0.0\\",\\n      \\"contentDigest\\": \\"sha256:874525f381711202e861d87e07662c12513f56d091e84cfd29c3685c4b57cc9d\\",\\n      \\"license\\": \\"MIT\\",\\n      \\"compatibility\\": {\\n        \\"intentloomVersionRange\\": \\">=1.0.0\\"\\n      },\\n      \\"capabilities\\": [\\n        \\"quality:inspect\\"\\n      ],\\n      \\"networkBehavior\\": \\"none\\",\\n      \\"filesystemBehavior\\": \\"none\\",\\n      \\"executable\\": false,\\n      \\"postInstallBehavior\\": \\"none\\",\\n      \\"conflicts\\": [],\\n      \\"supportStatus\\": \\"supported\\",\\n      \\"publishedAt\\": \\"2026-08-01T00:00:00Z\\",\\n      \\"reviewedAt\\": \\"2026-08-01T00:00:00Z\\"\\n    }\\n  ],\\n  \\"total\\": 2,\\n  \\"offset\\": 0,\\n  \\"limit\\": 50\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > search empty 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"entries\\": [],\\n  \\"total\\": 0,\\n  \\"offset\\": 0,\\n  \\"limit\\": 50\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > verify digest mismatch 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Content digest mismatch: expected sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, got sha256:f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-quarantine:1\\",\\n  \\"catalogEntryId\\": \\"intentloom/base\\",\\n  \\"version\\": \\"1.0.0\\",\\n  \\"relativeLocation\\": \\"quarantine/intentloom/base/1.0.0\\",\\n  \\"rawContentDigest\\": \\"sha256:f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d\\",\\n  \\"verifiedAt\\": \\"2026-12-10T12:00:00.000Z\\",\\n  \\"quarantineState\\": \\"failed\\",\\n  \\"failureReason\\": \\"Content digest mismatch: expected sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, got sha256:f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > verify matching digest 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-catalog-quarantine:1\\",\\n  \\"catalogEntryId\\": \\"intentloom/base\\",\\n  \\"version\\": \\"1.0.0\\",\\n  \\"relativeLocation\\": \\"quarantine/intentloom/base/1.0.0\\",\\n  \\"rawContentDigest\\": \\"sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\",\\n  \\"verifiedAt\\": \\"2026-12-10T12:00:00.000Z\\",\\n  \\"quarantineState\\": \\"verified\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > verify thrown error 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""TypeError [ERR_INVALID_ARG_TYPE]: The \\"data\\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves catalog output, lookup errors, and quarantine failure channels > verify without id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: entryId required for verify"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > consume empty ESLint report 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-checker-report:1\\",\\n  \\"source\\": \\"eslint\\",\\n  \\"tool\\": {\\n    \\"name\\": \\"eslint\\"\\n  },\\n  \\"status\\": \\"resolved\\",\\n  \\"findings\\": [],\\n  \\"diagnostics\\": []\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > consume without report 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: adapterId and rawReport required for consume"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > inspect 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"adapterId\\": \\"eslint-json\\",\\n  \\"adapterName\\": \\"ESLint JSON Reporter Ingestion\\",\\n  \\"supportedReportFormats\\": [\\n    \\"eslint-json\\"\\n  ]\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > inspect unknown id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Adapter not found: 'missing'"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > inspect without id 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: adapterId is required for inspect"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > list 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""[\\n  {\\n    \\"adapterId\\": \\"eslint-json\\",\\n    \\"adapterName\\": \\"ESLint JSON Reporter Ingestion\\",\\n    \\"supportedReportFormats\\": [\\n      \\"eslint-json\\"\\n    ]\\n  },\\n  {\\n    \\"adapterId\\": \\"typescript-tsc\\",\\n    \\"adapterName\\": \\"TypeScript Diagnostics Ingestion\\",\\n    \\"supportedReportFormats\\": [\\n      \\"tsc-json\\"\\n    ]\\n  },\\n  {\\n    \\"adapterId\\": \\"sarif-v2.1.0\\",\\n    \\"adapterName\\": \\"SARIF Report Ingestion\\",\\n    \\"supportedReportFormats\\": [\\n      \\"sarif-json\\"\\n    ]\\n  },\\n  {\\n    \\"adapterId\\": \\"clippy-json\\",\\n    \\"adapterName\\": \\"Clippy Cargo JSON Ingestion\\",\\n    \\"supportedReportFormats\\": [\\n      \\"clippy-json\\"\\n    ]\\n  }\\n]"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > run preview 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-checker-execution:1\\",\\n  \\"projectRoot\\": \\"/workspace/app\\",\\n  \\"candidate\\": {\\n    \\"source\\": \\"project-local\\",\\n    \\"tool\\": \\"eslint\\",\\n    \\"relativeEntryPath\\": \\"node_modules/eslint/bin/eslint.js\\",\\n    \\"version\\": \\"8.57.0\\"\\n  },\\n  \\"arguments\\": [\\n    \\"--format\\",\\n    \\"json\\",\\n    \\"--no-cache\\",\\n    \\".\\"\\n  ],\\n  \\"environment\\": {},\\n  \\"timeoutMs\\": 30000,\\n  \\"maxOutputBytes\\": 512000,\\n  \\"networkPolicy\\": \\"deny\\",\\n  \\"filesystemPolicy\\": \\"read-only\\",\\n  \\"preview\\": {\\n    \\"tool\\": \\"eslint\\",\\n    \\"relativeEntryPath\\": \\"node_modules/eslint/bin/eslint.js\\",\\n    \\"arguments\\": [\\n      \\"--format\\",\\n      \\"json\\",\\n      \\"--no-cache\\",\\n      \\".\\"\\n    ],\\n    \\"projectRoot\\": \\"/workspace/app\\",\\n    \\"environmentKeys\\": [],\\n    \\"networkPolicy\\": \\"deny\\",\\n    \\"filesystemPolicy\\": \\"read-only\\",\\n    \\"timeoutMs\\": 30000,\\n    \\"maxOutputBytes\\": 512000\\n  }\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview > run without root 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: projectRoot required for run"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves checker catalog, report ingestion, and pinned run preview 1`] = `[Error: malformed eslint JSON report]`;
+
+exports[`engineering quality adapters with JSON true > preserves standards output and argument failures > baseline preview 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-baseline-preview:1\\",\\n  \\"projectId\\": \\"my-project\\",\\n  \\"policyId\\": \\"balanced\\",\\n  \\"generatedAt\\": 1796904000000,\\n  \\"candidateItems\\": [],\\n  \\"sourceFindingIds\\": [],\\n  \\"approvalRequired\\": true\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves standards output and argument failures > decomposition plan 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-decomposition-plan:1\\",\\n  \\"projectId\\": \\"my-project\\",\\n  \\"taskId\\": \\"task-1\\",\\n  \\"evidence\\": {\\n    \\"artifactPath\\": \\"packages/core/src/heavy.ts\\",\\n    \\"currentLines\\": 320,\\n    \\"preferredLimit\\": 250,\\n    \\"hardLimit\\": 400,\\n    \\"responsibilities\\": [\\n      {\\n        \\"id\\": \\"core-domain\\",\\n        \\"name\\": \\"core-domain\\",\\n        \\"description\\": \\"Core domain logic\\",\\n        \\"measuredLines\\": 120,\\n        \\"cohesion\\": \\"high\\",\\n        \\"publicApiSymbols\\": [\\n          \\"CoreModel\\"\\n        ],\\n        \\"testIds\\": [\\n          \\"test-core\\"\\n        ]\\n      },\\n      {\\n        \\"id\\": \\"serializer\\",\\n        \\"name\\": \\"serializer\\",\\n        \\"description\\": \\"Serialization and mapping\\",\\n        \\"measuredLines\\": 100,\\n        \\"cohesion\\": \\"high\\",\\n        \\"publicApiSymbols\\": [\\n          \\"serialize\\"\\n        ],\\n        \\"testIds\\": [\\n          \\"test-serializer\\"\\n        ]\\n      }\\n    ],\\n    \\"dependencies\\": [],\\n    \\"publicApi\\": [],\\n    \\"tests\\": []\\n  },\\n  \\"options\\": [\\n    {\\n      \\"kind\\": \\"minimal\\",\\n      \\"title\\": \\"minimal decomposition for packages/core/src/heavy.ts\\",\\n      \\"rationale\\": \\"Extract the fewest whole cohesive responsibilities selected by the hard-limit reduction heuristic.\\",\\n      \\"extractedResponsibilityIds\\": [],\\n      \\"retainedResponsibilityIds\\": [\\n        \\"core-domain\\",\\n        \\"serializer\\"\\n      ],\\n      \\"projectedHostLines\\": 320,\\n      \\"publicApiActions\\": [],\\n      \\"testPreservationSteps\\": [],\\n      \\"migrationSteps\\": [\\n        {\\n          \\"order\\": 1,\\n          \\"description\\": \\"Keep packages/core/src/heavy.ts together and record why minimal remains the selected option.\\",\\n          \\"responsibilityIds\\": [\\n            \\"core-domain\\",\\n            \\"serializer\\"\\n          ],\\n          \\"verification\\": \\"Review the evidence and confirm no unsupported split was introduced.\\"\\n        }\\n      ],\\n      \\"requiresApproval\\": true\\n    },\\n    {\\n      \\"kind\\": \\"recommended\\",\\n      \\"title\\": \\"recommended decomposition for packages/core/src/heavy.ts\\",\\n      \\"rationale\\": \\"Prefer low-cohesion responsibilities and reduce the host toward the preferred limit without arbitrary line splitting.\\",\\n      \\"extractedResponsibilityIds\\": [],\\n      \\"retainedResponsibilityIds\\": [\\n        \\"core-domain\\",\\n        \\"serializer\\"\\n      ],\\n      \\"projectedHostLines\\": 320,\\n      \\"publicApiActions\\": [],\\n      \\"testPreservationSteps\\": [],\\n      \\"migrationSteps\\": [\\n        {\\n          \\"order\\": 1,\\n          \\"description\\": \\"Keep packages/core/src/heavy.ts together and record why recommended remains the selected option.\\",\\n          \\"responsibilityIds\\": [\\n            \\"core-domain\\",\\n            \\"serializer\\"\\n          ],\\n          \\"verification\\": \\"Review the evidence and confirm no unsupported split was introduced.\\"\\n        }\\n      ],\\n      \\"requiresApproval\\": true\\n    },\\n    {\\n      \\"kind\\": \\"keep-together\\",\\n      \\"title\\": \\"keep-together decomposition for packages/core/src/heavy.ts\\",\\n      \\"rationale\\": \\"Retain the current boundary when cohesion, compatibility, or evidence does not justify extraction.\\",\\n      \\"extractedResponsibilityIds\\": [],\\n      \\"retainedResponsibilityIds\\": [\\n        \\"core-domain\\",\\n        \\"serializer\\"\\n      ],\\n      \\"projectedHostLines\\": 320,\\n      \\"publicApiActions\\": [],\\n      \\"testPreservationSteps\\": [],\\n      \\"migrationSteps\\": [\\n        {\\n          \\"order\\": 1,\\n          \\"description\\": \\"Keep packages/core/src/heavy.ts together and record why keep-together remains the selected option.\\",\\n          \\"responsibilityIds\\": [\\n            \\"core-domain\\",\\n            \\"serializer\\"\\n          ],\\n          \\"verification\\": \\"Review the evidence and confirm no unsupported split was introduced.\\"\\n        }\\n      ],\\n      \\"requiresApproval\\": false\\n    },\\n    {\\n      \\"kind\\": \\"defer\\",\\n      \\"title\\": \\"defer decomposition for packages/core/src/heavy.ts\\",\\n      \\"rationale\\": \\"Defer decomposition until missing responsibility, dependency, public API, or test evidence is available.\\",\\n      \\"extractedResponsibilityIds\\": [],\\n      \\"retainedResponsibilityIds\\": [\\n        \\"core-domain\\",\\n        \\"serializer\\"\\n      ],\\n      \\"projectedHostLines\\": 320,\\n      \\"publicApiActions\\": [],\\n      \\"testPreservationSteps\\": [],\\n      \\"migrationSteps\\": [\\n        {\\n          \\"order\\": 1,\\n          \\"description\\": \\"Keep packages/core/src/heavy.ts together and record why defer remains the selected option.\\",\\n          \\"responsibilityIds\\": [\\n            \\"core-domain\\",\\n            \\"serializer\\"\\n          ],\\n          \\"verification\\": \\"Review the evidence and confirm no unsupported split was introduced.\\"\\n        }\\n      ],\\n      \\"requiresApproval\\": false\\n    },\\n    {\\n      \\"kind\\": \\"exception\\",\\n      \\"title\\": \\"exception decomposition for packages/core/src/heavy.ts\\",\\n      \\"rationale\\": \\"Keep the oversized artifact under an explicit human-approved exception with a concrete review trigger.\\",\\n      \\"extractedResponsibilityIds\\": [],\\n      \\"retainedResponsibilityIds\\": [\\n        \\"core-domain\\",\\n        \\"serializer\\"\\n      ],\\n      \\"projectedHostLines\\": 320,\\n      \\"publicApiActions\\": [],\\n      \\"testPreservationSteps\\": [],\\n      \\"migrationSteps\\": [\\n        {\\n          \\"order\\": 1,\\n          \\"description\\": \\"Keep packages/core/src/heavy.ts together and record why exception remains the selected option.\\",\\n          \\"responsibilityIds\\": [\\n            \\"core-domain\\",\\n            \\"serializer\\"\\n          ],\\n          \\"verification\\": \\"Review the evidence and confirm no unsupported split was introduced.\\"\\n        }\\n      ],\\n      \\"requiresApproval\\": true\\n    }\\n  ],\\n  \\"recommendedOption\\": \\"recommended\\",\\n  \\"status\\": \\"ready\\",\\n  \\"conflicts\\": []\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves standards output and argument failures > decomposition without content 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: filePath and fileContent are required for decomposition-plan"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves standards output and argument failures > explain 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"ruleId\\": \\"max-file-lines\\",\\n  \\"summary\\": \\"Explanation for rule max-file-lines\\",\\n  \\"severity\\": \\"warning\\"\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves standards output and argument failures > explain without rule 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Error: --ruleId is required for explain command"",
+  "stdout": """",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves standards output and argument failures > show default 1`] = `
+{
+  "exitCode": 0,
+  "stderr": """",
+  "stdout": ""{\\n  \\"schemaVersion\\": \\"urn:intentloom:schema:engineering-quality-policy:1\\",\\n  \\"policyId\\": \\"balanced\\",\\n  \\"profileName\\": \\"balanced\\",\\n  \\"defaultRules\\": []\\n}"",
+}
+`;
+
+exports[`engineering quality adapters with JSON true > preserves standards output and argument failures > unimplemented check 1`] = `
+{
+  "exitCode": 1,
+  "stderr": ""Unknown command: 'check'"",
+  "stdout": """",
+}
+`;

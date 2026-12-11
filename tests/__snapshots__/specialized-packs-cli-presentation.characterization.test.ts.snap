@@ -1,0 +1,511 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`specialized packs dispatcher with JSON false > preserves activation, repeat apply, and denial > activate missing approval 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""--approval-file or --approval-json is required for activate\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves activation, repeat apply, and denial > activate missing root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: --root is required for activate\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves activation, repeat apply, and denial > already applied 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Already applied\\nNo project files changed.\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves activation, repeat apply, and denial > apply 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Applied\\nProject lock updated: .aif/extension-lock.json\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves activation, repeat apply, and denial > denied on stdout 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [],
+  "stdout": [
+    ""Denied\\nDiagnostics: activation approval does not match the previewed pack\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves external pack preview and input error channels > external usage 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom specialized-packs external <preview|activate> [--root PATH] [--manifest-file PATH|--manifest-json JSON] [--source-json JSON] [--declared-publisher NAME] [--declared-license SPDX] [--approval-file PATH|--approval-json JSON] [--json]\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves external pack preview and input error channels > preview invalid source 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""external pack source kind is invalid\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves external pack preview and input error channels > preview missing manifest 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""--manifest-file or --manifest-json is required for preview\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves external pack preview and input error channels > preview missing source 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: --source-json is required\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves external pack preview and input error channels > preview ready 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""External specialized pack\\nPack: pack-reviewed-org-mlops (Reviewed Org MLOps Pack)\\nVersion: 1.0.0\\nPublisher: Example Org\\nSource: local ./packs/mlops.json\\nPin: local-v1\\nDigest: sha256:f0cf84ae7e9d78b2088867f93e492191b814c355b72665bfa239a7001eb54abe\\nTrust: untrusted-external\\nCompatibility: not compatible\\nPreview status: ready-for-review\\nActivation requires explicit approval.\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves external pack preview and input error channels > preview rejected on stdout 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [],
+  "stdout": [
+    ""External specialized pack\\nPack: pack-reviewed-org-mlops (Reviewed Org MLOps Pack)\\nVersion: 1.0.0\\nPublisher: Example Org\\nSource: local ./packs/mlops.json\\nPin: local-v1\\nDigest: sha256:a93cb99810975c9a06321625f746858c1aa3290e0b1b9a0deaff1665db81a1d2\\nTrust: untrusted-external\\nCompatibility: not compatible\\nPreview status: rejected\\nDiagnostics: external pack permission network.connect would expand a safety capability\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves external pack preview and input error channels 1`] = `
+[Error: Usage: intentloom specialized-packs external <preview|activate> [--root PATH] [--manifest-file PATH|--manifest-json JSON] [--source-json JSON] [--declared-publisher NAME] [--declared-license SPDX] [--approval-file PATH|--approval-json JSON] [--json]
+unknown argument: --wrong]
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > checks fail on stdout 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [],
+  "stdout": [
+    ""Specialized pack checks: 1 failed, 1 passed, 6 skipped\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > checks pass 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Specialized pack checks: 0 failed, 2 passed, 6 skipped\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > checks without root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root is required for checks\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > compatibility 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Detected 1 candidate pack(s); compatible: pack-tauri-desktop\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > compatibility empty filter 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Compatible specialized packs: none\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > compatibility filtered 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Compatible specialized packs: pack-tauri-desktop\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > detect Tauri 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Detected 1 candidate pack(s); compatible: pack-tauri-desktop\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > detect empty 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Detected 0 candidate pack(s); compatible: none\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > detect without root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root is required for detect and compatibility\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > explain 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Pack: pack-tauri-desktop v1.0.0 (Tauri Desktop Pack)\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > explain missing id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: packId is required for explain\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > explain unknown id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: unknown specialized pack: unknown\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > list 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""Specialized packs: 4 first-party entries\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON false > preserves first-party catalog, selection, and checks output > usage 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom specialized-packs <list|detect|explain|compatibility|checks|external> [--root PATH] [--pack-id ID] [--pack-ids a,b] [--json]\\nUsage: intentloom specialized-packs external <preview|activate> [--root PATH] [--manifest-file PATH|--manifest-json JSON] [--source-json JSON] [--declared-publisher NAME] [--declared-license SPDX] [--approval-file PATH|--approval-json JSON] [--json]\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves activation, repeat apply, and denial > activate missing approval 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""--approval-file or --approval-json is required for activate\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves activation, repeat apply, and denial > activate missing root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: --root is required for activate\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves activation, repeat apply, and denial > already applied 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"status\\": \\"already-applied\\",\\n  \\"projectRoot\\": \\"/intentloom-pack-fixture\\",\\n  \\"packId\\": \\"pack-reviewed-org-mlops\\",\\n  \\"digest\\": \\"sha256:f0cf84ae7e9d78b2088867f93e492191b814c355b72665bfa239a7001eb54abe\\",\\n  \\"pin\\": \\"local-v1\\",\\n  \\"changedPaths\\": [],\\n  \\"writes\\": 0,\\n  \\"diagnostics\\": [\\n    \\"specialized-pack-lock-already-applied\\"\\n  ],\\n  \\"rollbackAttempted\\": false,\\n  \\"rollbackCompleted\\": true,\\n  \\"rollbackFailures\\": []\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves activation, repeat apply, and denial > apply 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"status\\": \\"applied\\",\\n  \\"projectRoot\\": \\"/intentloom-pack-fixture\\",\\n  \\"packId\\": \\"pack-reviewed-org-mlops\\",\\n  \\"digest\\": \\"sha256:f0cf84ae7e9d78b2088867f93e492191b814c355b72665bfa239a7001eb54abe\\",\\n  \\"pin\\": \\"local-v1\\",\\n  \\"changedPaths\\": [\\n    \\".aif/extension-lock.json\\"\\n  ],\\n  \\"writes\\": 1,\\n  \\"diagnostics\\": [],\\n  \\"rollbackAttempted\\": false,\\n  \\"rollbackCompleted\\": true,\\n  \\"rollbackFailures\\": []\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves activation, repeat apply, and denial > denied on stdout 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"status\\": \\"denied\\",\\n  \\"projectRoot\\": \\"/intentloom-pack-fixture\\",\\n  \\"packId\\": \\"unknown\\",\\n  \\"digest\\": \\"sha256:f0cf84ae7e9d78b2088867f93e492191b814c355b72665bfa239a7001eb54abe\\",\\n  \\"pin\\": \\"local-v1\\",\\n  \\"changedPaths\\": [],\\n  \\"writes\\": 0,\\n  \\"diagnostics\\": [\\n    \\"activation approval does not match the previewed pack\\"\\n  ],\\n  \\"rollbackAttempted\\": false,\\n  \\"rollbackCompleted\\": true,\\n  \\"rollbackFailures\\": []\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves external pack preview and input error channels > external usage 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom specialized-packs external <preview|activate> [--root PATH] [--manifest-file PATH|--manifest-json JSON] [--source-json JSON] [--declared-publisher NAME] [--declared-license SPDX] [--approval-file PATH|--approval-json JSON] [--json]\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves external pack preview and input error channels > preview invalid source 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""external pack source kind is invalid\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves external pack preview and input error channels > preview missing manifest 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""--manifest-file or --manifest-json is required for preview\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves external pack preview and input error channels > preview missing source 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: --source-json is required\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves external pack preview and input error channels > preview ready 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"status\\": \\"ready-for-review\\",\\n  \\"packId\\": \\"pack-reviewed-org-mlops\\",\\n  \\"version\\": \\"1.0.0\\",\\n  \\"name\\": \\"Reviewed Org MLOps Pack\\",\\n  \\"publisher\\": \\"Example Org\\",\\n  \\"declaredLicense\\": \\"MIT\\",\\n  \\"source\\": {\\n    \\"kind\\": \\"local\\",\\n    \\"locator\\": \\"./packs/mlops.json\\",\\n    \\"pin\\": \\"local-v1\\",\\n    \\"digest\\": \\"sha256:f0cf84ae7e9d78b2088867f93e492191b814c355b72665bfa239a7001eb54abe\\"\\n  },\\n  \\"digest\\": \\"sha256:f0cf84ae7e9d78b2088867f93e492191b814c355b72665bfa239a7001eb54abe\\",\\n  \\"trustLevel\\": \\"untrusted-external\\",\\n  \\"compatible\\": false,\\n  \\"extensionPlanStatus\\": \\"ready\\",\\n  \\"diagnostics\\": [],\\n  \\"activationRequiresApproval\\": true\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves external pack preview and input error channels > preview rejected on stdout 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"status\\": \\"rejected\\",\\n  \\"packId\\": \\"pack-reviewed-org-mlops\\",\\n  \\"version\\": \\"1.0.0\\",\\n  \\"name\\": \\"Reviewed Org MLOps Pack\\",\\n  \\"publisher\\": \\"Example Org\\",\\n  \\"declaredLicense\\": \\"MIT\\",\\n  \\"source\\": {\\n    \\"kind\\": \\"local\\",\\n    \\"locator\\": \\"./packs/mlops.json\\",\\n    \\"pin\\": \\"local-v1\\",\\n    \\"digest\\": \\"sha256:a93cb99810975c9a06321625f746858c1aa3290e0b1b9a0deaff1665db81a1d2\\"\\n  },\\n  \\"digest\\": \\"sha256:a93cb99810975c9a06321625f746858c1aa3290e0b1b9a0deaff1665db81a1d2\\",\\n  \\"trustLevel\\": \\"untrusted-external\\",\\n  \\"compatible\\": false,\\n  \\"extensionPlanStatus\\": \\"ready\\",\\n  \\"diagnostics\\": [\\n    \\"external pack permission network.connect would expand a safety capability\\"\\n  ],\\n  \\"activationRequiresApproval\\": true\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves external pack preview and input error channels 1`] = `
+[Error: Usage: intentloom specialized-packs external <preview|activate> [--root PATH] [--manifest-file PATH|--manifest-json JSON] [--source-json JSON] [--declared-publisher NAME] [--declared-license SPDX] [--approval-file PATH|--approval-json JSON] [--json]
+unknown argument: --wrong]
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > checks fail on stdout 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"activePackIds\\": [\\n    \\"pack-tauri-desktop\\"\\n  ],\\n  \\"scannedPathCount\\": 1,\\n  \\"excludedPathCount\\": 0,\\n  \\"scanLimitReached\\": false,\\n  \\"findings\\": [\\n    {\\n      \\"ruleId\\": \\"CLD-001-least-privilege-iam\\",\\n      \\"packId\\": \\"pack-cloud-terraform\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Terraform modules are present for least-privilege IAM review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-cloud-terraform is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"CLD-002-state-backend-isolation\\",\\n      \\"packId\\": \\"pack-cloud-terraform\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Terraform root module is present for state backend isolation review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-cloud-terraform is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"EMB-001-unsafe-hal-review\\",\\n      \\"packId\\": \\"pack-embedded-firmware\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Firmware sources are present for unsafe HAL review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-embedded-firmware is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"EMB-002-interrupt-latency-budget\\",\\n      \\"packId\\": \\"pack-embedded-firmware\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Linker layout artifacts are present for interrupt latency review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-embedded-firmware is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"GAME-001-frame-budget\\",\\n      \\"packId\\": \\"pack-game-development\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"info\\",\\n      \\"summary\\": \\"Game project sources are present for frame budget review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-game-development is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"GAME-002-save-compatibility\\",\\n      \\"packId\\": \\"pack-game-development\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Game scenes are present for save compatibility review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-game-development is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"DESK-001-ipc-capability-review\\",\\n      \\"packId\\": \\"pack-tauri-desktop\\",\\n      \\"state\\": \\"passed\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Tauri native project root is present for IPC capability review\\",\\n      \\"evidencePaths\\": [\\n        \\"apps/desktop/src-tauri/Cargo.toml\\"\\n      ],\\n      \\"message\\": \\"Tauri native project root is present for IPC capability review passed. Evidence paths: apps/desktop/src-tauri/Cargo.toml.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"DESK-002-native-dialog-threading\\",\\n      \\"packId\\": \\"pack-tauri-desktop\\",\\n      \\"state\\": \\"failed\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Tauri native sources are present for dialog threading review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Tauri native sources are present for dialog threading review failed because required project evidence was not found.\\"\\n    }\\n  ],\\n  \\"passedCount\\": 1,\\n  \\"failedCount\\": 1,\\n  \\"skippedCount\\": 6,\\n  \\"blockingFailureCount\\": 0\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > checks pass 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"activePackIds\\": [\\n    \\"pack-tauri-desktop\\"\\n  ],\\n  \\"scannedPathCount\\": 3,\\n  \\"excludedPathCount\\": 0,\\n  \\"scanLimitReached\\": false,\\n  \\"findings\\": [\\n    {\\n      \\"ruleId\\": \\"CLD-001-least-privilege-iam\\",\\n      \\"packId\\": \\"pack-cloud-terraform\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Terraform modules are present for least-privilege IAM review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-cloud-terraform is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"CLD-002-state-backend-isolation\\",\\n      \\"packId\\": \\"pack-cloud-terraform\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Terraform root module is present for state backend isolation review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-cloud-terraform is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"EMB-001-unsafe-hal-review\\",\\n      \\"packId\\": \\"pack-embedded-firmware\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Firmware sources are present for unsafe HAL review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-embedded-firmware is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"EMB-002-interrupt-latency-budget\\",\\n      \\"packId\\": \\"pack-embedded-firmware\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Linker layout artifacts are present for interrupt latency review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-embedded-firmware is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"GAME-001-frame-budget\\",\\n      \\"packId\\": \\"pack-game-development\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"info\\",\\n      \\"summary\\": \\"Game project sources are present for frame budget review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-game-development is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"GAME-002-save-compatibility\\",\\n      \\"packId\\": \\"pack-game-development\\",\\n      \\"state\\": \\"skipped\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Game scenes are present for save compatibility review\\",\\n      \\"evidencePaths\\": [],\\n      \\"message\\": \\"Check skipped because pack pack-game-development is not active.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"DESK-001-ipc-capability-review\\",\\n      \\"packId\\": \\"pack-tauri-desktop\\",\\n      \\"state\\": \\"passed\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Tauri native project root is present for IPC capability review\\",\\n      \\"evidencePaths\\": [\\n        \\"apps/desktop/src-tauri/Cargo.toml\\",\\n        \\"apps/desktop/src-tauri/src/main.rs\\"\\n      ],\\n      \\"message\\": \\"Tauri native project root is present for IPC capability review passed. Evidence paths: apps/desktop/src-tauri/Cargo.toml, apps/desktop/src-tauri/src/main.rs.\\"\\n    },\\n    {\\n      \\"ruleId\\": \\"DESK-002-native-dialog-threading\\",\\n      \\"packId\\": \\"pack-tauri-desktop\\",\\n      \\"state\\": \\"passed\\",\\n      \\"severity\\": \\"review\\",\\n      \\"summary\\": \\"Tauri native sources are present for dialog threading review\\",\\n      \\"evidencePaths\\": [\\n        \\"apps/desktop/src-tauri/src/main.rs\\"\\n      ],\\n      \\"message\\": \\"Tauri native sources are present for dialog threading review passed. Evidence paths: apps/desktop/src-tauri/src/main.rs.\\"\\n    }\\n  ],\\n  \\"passedCount\\": 2,\\n  \\"failedCount\\": 0,\\n  \\"skippedCount\\": 6,\\n  \\"blockingFailureCount\\": 0\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > checks without root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root is required for checks\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > compatibility 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"scannedPathCount\\": 1,\\n  \\"excludedPathCount\\": 0,\\n  \\"scanLimitReached\\": false,\\n  \\"compatiblePackIds\\": [\\n    \\"pack-tauri-desktop\\"\\n  ],\\n  \\"candidates\\": [\\n    {\\n      \\"packId\\": \\"pack-tauri-desktop\\",\\n      \\"confidence\\": \\"high\\",\\n      \\"evidencePathCount\\": 1,\\n      \\"requiresConfirmation\\": true\\n    }\\n  ],\\n  \\"rejectedPackCount\\": 0\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > compatibility empty filter 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"compatiblePackIds\\": []\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > compatibility filtered 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"compatiblePackIds\\": [\\n    \\"pack-tauri-desktop\\"\\n  ]\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > detect Tauri 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"scannedPathCount\\": 1,\\n  \\"excludedPathCount\\": 0,\\n  \\"scanLimitReached\\": false,\\n  \\"compatiblePackIds\\": [\\n    \\"pack-tauri-desktop\\"\\n  ],\\n  \\"candidates\\": [\\n    {\\n      \\"packId\\": \\"pack-tauri-desktop\\",\\n      \\"confidence\\": \\"high\\",\\n      \\"evidencePathCount\\": 1,\\n      \\"requiresConfirmation\\": true\\n    }\\n  ],\\n  \\"rejectedPackCount\\": 0\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > detect empty 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"scannedPathCount\\": 0,\\n  \\"excludedPathCount\\": 0,\\n  \\"scanLimitReached\\": false,\\n  \\"compatiblePackIds\\": [],\\n  \\"candidates\\": [],\\n  \\"rejectedPackCount\\": 0\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > detect without root 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: root is required for detect and compatibility\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > explain 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"packId\\": \\"pack-tauri-desktop\\",\\n  \\"name\\": \\"Tauri Desktop Pack\\",\\n  \\"version\\": \\"1.0.0\\",\\n  \\"publisher\\": \\"intentloom-first-party\\",\\n  \\"targetDisciplineIds\\": [\\n    \\"discipline-desktop\\"\\n  ],\\n  \\"providedArchitectureStrategies\\": [\\n    \\"tauri-rust-hal\\",\\n    \\"native-ipc-bridge\\"\\n  ],\\n  \\"providedRuleIds\\": [\\n    \\"DESK-001-ipc-capability-review\\",\\n    \\"DESK-002-native-dialog-threading\\"\\n  ],\\n  \\"requiredTooling\\": [\\n    \\"cargo\\",\\n    \\"rustfmt\\",\\n    \\"clippy\\"\\n  ],\\n  \\"permissionsRequired\\": [],\\n  \\"conflicts\\": [],\\n  \\"dependencies\\": []\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > explain missing id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: packId is required for explain\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > explain unknown id 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Error: unknown specialized pack: unknown\\n"",
+  ],
+  "stdout": [],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > list 1`] = `
+{
+  "exitCode": 0,
+  "stderr": [],
+  "stdout": [
+    ""{\\n  \\"entries\\": [\\n    {\\n      \\"id\\": \\"pack-cloud-terraform\\",\\n      \\"name\\": \\"Cloud Infrastructure and Terraform Pack\\",\\n      \\"version\\": \\"1.0.0\\",\\n      \\"publisher\\": \\"intentloom-first-party\\",\\n      \\"targetDisciplineIds\\": [\\n        \\"discipline-devops-sre\\",\\n        \\"discipline-platform-engineering\\"\\n      ],\\n      \\"fixtureProfileId\\": \\"cloud-terraform\\"\\n    },\\n    {\\n      \\"id\\": \\"pack-embedded-firmware\\",\\n      \\"name\\": \\"Embedded Firmware and RTOS Pack\\",\\n      \\"version\\": \\"1.0.0\\",\\n      \\"publisher\\": \\"intentloom-first-party\\",\\n      \\"targetDisciplineIds\\": [\\n        \\"discipline-embedded-iot\\"\\n      ],\\n      \\"fixtureProfileId\\": \\"embedded-firmware\\"\\n    },\\n    {\\n      \\"id\\": \\"pack-game-development\\",\\n      \\"name\\": \\"Game Development Pack\\",\\n      \\"version\\": \\"1.0.0\\",\\n      \\"publisher\\": \\"intentloom-first-party\\",\\n      \\"targetDisciplineIds\\": [\\n        \\"discipline-spatial-graphics\\"\\n      ],\\n      \\"fixtureProfileId\\": \\"game-development\\"\\n    },\\n    {\\n      \\"id\\": \\"pack-tauri-desktop\\",\\n      \\"name\\": \\"Tauri Desktop Pack\\",\\n      \\"version\\": \\"1.0.0\\",\\n      \\"publisher\\": \\"intentloom-first-party\\",\\n      \\"targetDisciplineIds\\": [\\n        \\"discipline-desktop\\"\\n      ],\\n      \\"fixtureProfileId\\": \\"desktop-tauri\\"\\n    }\\n  ],\\n  \\"totalEntries\\": 4\\n}\\n"",
+  ],
+}
+`;
+
+exports[`specialized packs dispatcher with JSON true > preserves first-party catalog, selection, and checks output > usage 1`] = `
+{
+  "exitCode": 2,
+  "stderr": [
+    ""Usage: intentloom specialized-packs <list|detect|explain|compatibility|checks|external> [--root PATH] [--pack-id ID] [--pack-ids a,b] [--json]\\nUsage: intentloom specialized-packs external <preview|activate> [--root PATH] [--manifest-file PATH|--manifest-json JSON] [--source-json JSON] [--declared-publisher NAME] [--declared-license SPDX] [--approval-file PATH|--approval-json JSON] [--json]\\n"",
+  ],
+  "stdout": [],
+}
+`;

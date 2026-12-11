@@ -2,8 +2,14 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LanguageVariant, SyntaxKind } from "typescript/unstable/ast";
-import { createScanner } from "typescript/unstable/ast/scanner";
+import { checkApplicationTerminalBoundary } from "./application-terminal-boundary.mjs";
+import {
+  moduleSpecifiers,
+  parseModuleSpecifiers,
+  scannedTokens,
+} from "./source-module-specifiers.mjs";
+
+export { parseModuleSpecifiers };
 
 const EXCEPTION_PATH = "docs/governance/dependency-exceptions.json";
 const SOURCE_SCOPES = ["packages", "apps", "scripts"];
@@ -27,135 +33,6 @@ const APPLICATION_FORBIDDEN_DIRS = [
   "packages/mcp-server/",
   "apps/desktop/",
 ];
-
-const EXPRESSION_END_TOKENS = new Set([
-  SyntaxKind.Identifier,
-  SyntaxKind.PrivateIdentifier,
-  SyntaxKind.NumericLiteral,
-  SyntaxKind.BigIntLiteral,
-  SyntaxKind.StringLiteral,
-  SyntaxKind.RegularExpressionLiteral,
-  SyntaxKind.NoSubstitutionTemplateLiteral,
-  SyntaxKind.TemplateTail,
-  SyntaxKind.CloseParenToken,
-  SyntaxKind.CloseBracketToken,
-  SyntaxKind.CloseBraceToken,
-  SyntaxKind.PlusPlusToken,
-  SyntaxKind.MinusMinusToken,
-  SyntaxKind.ThisKeyword,
-  SyntaxKind.SuperKeyword,
-  SyntaxKind.TrueKeyword,
-  SyntaxKind.FalseKeyword,
-  SyntaxKind.NullKeyword,
-]);
-
-function isTrivia(kind) {
-  return (
-    kind === SyntaxKind.NewLineTrivia ||
-    kind === SyntaxKind.WhitespaceTrivia ||
-    kind === SyntaxKind.SingleLineCommentTrivia ||
-    kind === SyntaxKind.MultiLineCommentTrivia ||
-    kind === SyntaxKind.ConflictMarkerTrivia ||
-    kind === SyntaxKind.NonTextFileMarkerTrivia ||
-    kind === SyntaxKind.JsxTextAllWhiteSpaces
-  );
-}
-
-function advanceTemplateDepth(kind, templateStack) {
-  if (kind === SyntaxKind.TemplateHead) templateStack.push(0);
-  else if (kind === SyntaxKind.TemplateTail) templateStack.pop();
-  else if (kind === SyntaxKind.OpenBraceToken && templateStack.length > 0) {
-    templateStack[templateStack.length - 1] += 1;
-  } else if (kind === SyntaxKind.CloseBraceToken && templateStack.length > 0) {
-    templateStack[templateStack.length - 1] -= 1;
-  }
-}
-
-function scannedTokens(source, filePath) {
-  const variant = /\.(?:tsx|jsx)$/i.test(filePath)
-    ? LanguageVariant.JSX
-    : LanguageVariant.Standard;
-  const scanner = createScanner(false, variant, source);
-  const tokens = [];
-  const templateStack = [];
-  let previousNonTrivia = SyntaxKind.Unknown;
-  let position = 0;
-
-  while (position < source.length) {
-    scanner.resetTokenState(position);
-    let kind = scanner.scan();
-    if (kind === SyntaxKind.EndOfFile) break;
-    if (
-      kind === SyntaxKind.CloseBraceToken &&
-      templateStack.length > 0 &&
-      templateStack.at(-1) === 0
-    ) {
-      kind = scanner.reScanTemplateToken(false);
-    } else if (
-      (kind === SyntaxKind.SlashToken ||
-        kind === SyntaxKind.SlashEqualsToken) &&
-      !EXPRESSION_END_TOKENS.has(previousNonTrivia)
-    ) {
-      kind = scanner.reScanSlashToken();
-    }
-    const end = scanner.getTokenEnd();
-    if (end <= position) {
-      position += 1;
-      continue;
-    }
-    advanceTemplateDepth(kind, templateStack);
-    if (!isTrivia(kind)) {
-      tokens.push({
-        kind,
-        text: kind === SyntaxKind.StringLiteral ? scanner.getTokenValue() : "",
-      });
-      previousNonTrivia = kind;
-    }
-    position = end;
-  }
-  return tokens;
-}
-
-function clauseKind(tokens, fromIndex) {
-  for (let index = fromIndex - 1; index >= 0; index -= 1) {
-    const kind = tokens[index]?.kind;
-    if (kind === SyntaxKind.SemicolonToken) return null;
-    if (kind === SyntaxKind.ImportKeyword) return "import";
-    if (kind === SyntaxKind.ExportKeyword) return "export";
-  }
-  return null;
-}
-
-export function parseModuleSpecifiers(source, filePath = "module.ts") {
-  const tokens = scannedTokens(source, filePath);
-  const imports = [];
-  const reexports = [];
-  for (let index = 0; index < tokens.length; index += 1) {
-    const token = tokens[index];
-    if (
-      token?.kind === SyntaxKind.ImportKeyword &&
-      tokens[index + 1]?.kind === SyntaxKind.StringLiteral
-    ) {
-      imports.push(tokens[index + 1].text);
-      continue;
-    }
-    if (
-      token?.kind === SyntaxKind.ImportKeyword &&
-      tokens[index + 1]?.kind === SyntaxKind.OpenParenToken &&
-      tokens[index + 2]?.kind === SyntaxKind.StringLiteral
-    ) {
-      imports.push(tokens[index + 2].text);
-      continue;
-    }
-    if (token?.kind !== SyntaxKind.FromKeyword) continue;
-    const specifier = tokens[index + 1];
-    if (specifier?.kind !== SyntaxKind.StringLiteral) continue;
-    const clause = clauseKind(tokens, index);
-    if (clause === "import") imports.push(specifier.text);
-    else if (clause === "export") reexports.push(specifier.text);
-  }
-  return { imports, reexports };
-}
 
 function toSourceMap(input) {
   return input instanceof Map ? input : new Map(Object.entries(input));
@@ -449,9 +326,14 @@ function checkSpecifierLayers(fromFile, specifier, violations) {
 export function collectDependencyReport(input) {
   const sources = toSourceMap(input);
   const parsedByFile = new Map();
+  const violations = new Set();
   for (const [path, source] of sources.entries()) {
     if (!SOURCE_FILE.test(path) || DECLARATION_FILE.test(path)) continue;
-    parsedByFile.set(path, parseModuleSpecifiers(source, path));
+    const tokens = scannedTokens(source, path);
+    parsedByFile.set(path, moduleSpecifiers(tokens));
+    if (path.startsWith("packages/application/src/")) {
+      checkApplicationTerminalBoundary(path, tokens, violations);
+    }
   }
 
   const roots = discoverCycleRoots(parsedByFile.keys());
@@ -462,7 +344,6 @@ export function collectDependencyReport(input) {
     ...crossPackageCycles(roots, parsedByFile),
   ];
 
-  const violations = new Set();
   for (const [path, parsed] of parsedByFile.entries()) {
     for (const specifier of [...parsed.imports, ...parsed.reexports]) {
       checkSpecifierLayers(path, specifier, violations);

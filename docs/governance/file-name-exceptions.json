@@ -20,7 +20,6 @@
     "packages/application/src/bounded-execution-task.ts",
     "packages/application/src/bounded-execution-workspace.ts",
     "packages/application/src/canonical-json.ts",
-    "packages/application/src/cli-quality-entry.ts",
     "packages/application/src/continuous-loop-apply.ts",
     "packages/application/src/continuous-loop-workspace.ts",
     "packages/application/src/curated-catalog-entry.ts",

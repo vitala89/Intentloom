@@ -1,17 +1,16 @@
-import { nodeFileSystem, type FileSystem } from "../host-file-system.js";
-import { getFirstPartySpecializedPackEntries } from "./first-party-specialized-pack-runtime.js";
 import {
+  nodeFileSystem,
+  type FileSystem,
+  getFirstPartySpecializedPackEntries,
   resolveFirstPartySpecializedPackDetection,
   resolveFirstPartySpecializedPackChecks,
   validateFirstPartySpecializedPackCatalog,
-} from "./specialized-pack-catalog-engine.js";
-import {
   buildSpecializedPackCatalogViewModel,
   buildSpecializedPackChecksViewModel,
   buildSpecializedPackDetectionViewModel,
   buildSpecializedPackExplainViewModel,
-} from "./specialized-pack-viewmodel.js";
-import type { QualityCliResult } from "./cli-quality-standards.js";
+} from "@intentloom/application";
+import type { WorkspaceCommandResult } from "../engineering-workspace/engineering-workspace-command-result.js";
 
 export type SpecializedPacksCliCommand =
   "list" | "detect" | "explain" | "compatibility" | "checks";
@@ -45,7 +44,7 @@ export async function runSpecializedPacksCliCommand(
     readonly packIds?: readonly string[];
     readonly fs?: FileSystem;
   },
-): Promise<QualityCliResult> {
+): Promise<WorkspaceCommandResult> {
   const json = args.json ?? false;
   const entries = getFirstPartySpecializedPackEntries();
   const catalog = validateFirstPartySpecializedPackCatalog(entries);
@@ -80,34 +79,7 @@ export async function runSpecializedPacksCliCommand(
   }
 
   if (command === "detect" || command === "compatibility") {
-    if (!args.root) {
-      return {
-        exitCode: 1,
-        stdout: "",
-        stderr: "Error: root is required for detect and compatibility",
-      };
-    }
-    const fs = args.fs ?? nodeFileSystem;
-    const projectPaths = await collectProjectPaths(args.root, fs);
-    const resolution = resolveFirstPartySpecializedPackDetection({
-      projectPaths,
-      entries,
-    });
-    const viewmodel = buildSpecializedPackDetectionViewModel(resolution);
-    if (command === "compatibility" && args.packIds !== undefined) {
-      const requested = new Set(args.packIds);
-      const compatible = viewmodel.compatiblePackIds.filter((packId) =>
-        requested.has(packId),
-      );
-      const stdout = json
-        ? JSON.stringify({ compatiblePackIds: compatible }, null, 2)
-        : `Compatible specialized packs: ${compatible.join(", ") || "none"}`;
-      return { exitCode: 0, stdout, stderr: "" };
-    }
-    const stdout = json
-      ? JSON.stringify(viewmodel, null, 2)
-      : `Detected ${viewmodel.candidates.length} candidate pack(s); compatible: ${viewmodel.compatiblePackIds.join(", ") || "none"}`;
-    return { exitCode: 0, stdout, stderr: "" };
+    return detectPacks(command, args, entries, json);
   }
 
   if (command === "checks") {
@@ -136,4 +108,44 @@ export async function runSpecializedPacksCliCommand(
   }
 
   return { exitCode: 1, stdout: "", stderr: `Unknown command: '${command}'` };
+}
+
+async function detectPacks(
+  command: "detect" | "compatibility",
+  args: {
+    readonly root?: string;
+    readonly fs?: FileSystem;
+    readonly packIds?: readonly string[];
+  },
+  entries: ReturnType<typeof getFirstPartySpecializedPackEntries>,
+  json: boolean,
+): Promise<WorkspaceCommandResult> {
+  if (!args.root) {
+    return {
+      exitCode: 1,
+      stdout: "",
+      stderr: "Error: root is required for detect and compatibility",
+    };
+  }
+  const fs = args.fs ?? nodeFileSystem;
+  const projectPaths = await collectProjectPaths(args.root, fs);
+  const resolution = resolveFirstPartySpecializedPackDetection({
+    projectPaths,
+    entries,
+  });
+  const viewmodel = buildSpecializedPackDetectionViewModel(resolution);
+  if (command === "compatibility" && args.packIds !== undefined) {
+    const requested = new Set(args.packIds);
+    const compatible = viewmodel.compatiblePackIds.filter((packId) =>
+      requested.has(packId),
+    );
+    const stdout = json
+      ? JSON.stringify({ compatiblePackIds: compatible }, null, 2)
+      : `Compatible specialized packs: ${compatible.join(", ") || "none"}`;
+    return { exitCode: 0, stdout, stderr: "" };
+  }
+  const stdout = json
+    ? JSON.stringify(viewmodel, null, 2)
+    : `Detected ${viewmodel.candidates.length} candidate pack(s); compatible: ${viewmodel.compatiblePackIds.join(", ") || "none"}`;
+  return { exitCode: 0, stdout, stderr: "" };
 }

@@ -143,7 +143,7 @@ describe("Skill catalog read extraction", () => {
     const reexportComponents = applicationCycles(true);
     expect(importComponents.map((component) => component.length)).toEqual([3]);
     expect(reexportComponents.map((component) => component.length)).toEqual([
-      4, 23, 3,
+      4, 18, 3,
     ]);
     expect(importComponents).toEqual([
       [
@@ -156,11 +156,6 @@ describe("Skill catalog read extraction", () => {
       "approved-apply-engine.ts",
       "bounded-execution-apply.ts",
       "bounded-execution-workspace.ts",
-      "engineering-quality-entry.ts",
-      "engineering-quality/cli-specialized-packs-external.ts",
-      "engineering-quality/index.ts",
-      "engineering-quality/specialized-pack-external-apply.ts",
-      "engineering-quality/specialized-pack-external-viewmodel.ts",
       "existing-project-adoption-apply-gates.ts",
       "existing-project-adoption-apply-health.ts",
       "existing-project-adoption-apply.ts",

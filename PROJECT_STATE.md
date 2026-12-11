@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-10.
+Last verified: 2026-12-11.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -118,9 +118,10 @@ before a new release or implementation milestone is declared complete.
 
 1. **Packages stabilization audit follow-up.** AFS-1 is complete (PR #700).
    AFS-2 is complete (PR #702), and AFS-3 is complete (PR #703).
-   The approved AFS-4 design merged in PR #704 and AFS-4a merged in
-   PR #705. AFS-4b passed review and awaits merge in
-   [PR #706](https://github.com/vitala89/Intentloom/pull/706).
+   The approved AFS-4 design merged in PR #704. AFS-4a and AFS-4b merged in
+   PR #705 and [PR #706](https://github.com/vitala89/Intentloom/pull/706).
+   AFS-4c is implemented on its
+   [review branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fengineering-quality-cli-presentation).
    AFS-7 is proposed and requires a design. AFS-6 is separately blocked
    on stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

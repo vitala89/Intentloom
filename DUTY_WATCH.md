@@ -58,6 +58,38 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-11, AFS-4c engineering quality CLI presentation
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/engineering-quality-cli-presentation`.
+  [PR #709](https://github.com/vitala89/Intentloom/pull/709).
+- **Objective:** implement the Project Owner-approved AFS-4c slice of the
+  [application CLI presentation design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md).
+- **Completed:** captured 126 output snapshots and two packed process cases
+  against the baseline. Moved engineering quality and specialized-pack
+  presentation into CLI, kept typed application contracts, and enabled the
+  application terminal boundary check. Removed the final CLI forwarding
+  filename exception. Retargeted the external apply import and narrowed the
+  application root-barrel cycle from 23 to 18 modules. The residual contains
+  no engineering quality module and still closes through approved apply,
+  existing-project adoption, bounded execution, and harness modules.
+- **Windows follow-up:** normalized the raw and JSON-escaped resolved fixture
+  root in both captured channels. The engineering quality fixtures already
+  emit stable paths. Both snapshot files retain their original bytes.
+- **Validation:** snapshots and packed process cases passed before and after
+  extraction. Staged checks and full `pnpm verify` passed (424 test files,
+  3,572 passed, 3 skipped). The dependency check reported zero violations.
+  New CLI source files range from 63 to 159 physical lines. Graphify was
+  refreshed locally.
+- **Windows follow-up validation:** both characterization files passed all 14
+  tests without snapshot updates. A Windows drive-root simulation passed.
+  Full `pnpm verify` passed again with 3,572 tests passed and three skipped.
+  [Hosted Compatibility jobs](https://github.com/vitala89/Intentloom/pull/709/checks).
+- **Not completed / risks:** independent review is pending.
+- **Next first action:** review the packed output, terminal boundary fixtures,
+  measured residual cycle, and Windows Compatibility results in the pull request.
+
 ### 2026-12-10, Agent team intelligence and memory roadmap
 
 - **Status:** partial; documentation prepared, hosted validation pending.
@@ -221,25 +253,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** pull request review and hosted checks are pending.
 - **Next first action:** review the architecture diagram and verify hosted
   checks on the linked pull request.
-
-### 2026-12-09, Desktop source layout migration
-
-- **Status:** complete for implementation and local validation.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/desktop-source-layout`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fdesktop-source-layout).
-- **Objective:** implement both steps of the
-  [Desktop source layout design](docs/designs/desktop-source-layout/SYSTEM_DESIGN.md)
-  from [PR #697](https://github.com/vitala89/Intentloom/pull/697) in order.
-- **Completed:** moved the shell, shared UI and IPC, and workspace views.
-  Removed the Desktop cycle and narrowed the import boundaries. Each step
-  has its own commit. The theme from PR #696 and the Neutron cross-subfeature
-  allowlist are preserved. P1K.13 is outside this change.
-- **Validation:** staged checks and `pnpm verify` passed (419 files,
-  3507 tests passed, 3 skipped). Desktop builds preserved the compiled
-  CSS rules. Chromium matched representative computed styles in both
-  themes at 1024px and 1250px. Tauri commands and protocol imports
-  matched the base. Topology tests detected deliberately invalid imports.
-- **Not completed / risks:** pull request review and CI are pending.
-- **Next first action:** review the two migration commits and check CI
-  on the pull request linked above.

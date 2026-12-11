@@ -2,7 +2,10 @@ import { dirname, resolve } from "node:path";
 import type { ExternalQualityPackActivationApproval } from "@intentloom/protocol";
 import { applyExtensionAdoptionPlan } from "@intentloom/validator";
 import type { FileSystem } from "../host-file-system.js";
-import { assertCanonicalProjectRoot, ProjectRootError } from "../index.js";
+import {
+  assertCanonicalProjectRoot,
+  ProjectRootError,
+} from "../project-lifecycle/project-root.js";
 import {
   defaultExtensionLockfile,
   extensionLockRelativePath,
