@@ -72,11 +72,11 @@ month, newest first. They are history, not current authority.
   ccusage. [System design](docs/designs/agent-token-tooling/SYSTEM_DESIGN.md).
   Corrected the AFS-7 line in `PROJECT_STATE.md`: PR #713 merged.
 - **Validation:** see the linked pull request for `pnpm verify` results.
-- **Not completed / risks:** Owner approval of the selection and keep
-  threshold is pending. No tool is installed or configured. Savings figures
-  are vendor-reported and unmeasured here.
-- **Next first action:** review the decisions in section 8 of the design.
-  PR 2, the contributor guide, starts only after approval and merge.
+- **Not completed / risks:** the Project Owner approved the design on
+  2026-12-11, deferring context-mode and dropping the check script. Merge is
+  pending. No tool is installed. Savings figures are vendor-reported.
+- **Next first action:** merge this design, then review the stacked guide
+  PR on `docs/agent-token-tooling-guide`.
 
 ### 2026-12-11, AFS-7 CLI source layout
 
