@@ -17,12 +17,12 @@ import {
   runHarnessBenchmarkCommand,
 } from "./harness-benchmark-command.js";
 
-export type HarnessCliExitCode = 0 | 2 | 3;
+import type {
+  HarnessCliExitCode,
+  HarnessCliIo,
+} from "./harness/harness-contracts.js";
 
-export interface HarnessCliIo {
-  readonly stdout: (message: string) => void;
-  readonly stderr: (message: string) => void;
-}
+export type { HarnessCliExitCode, HarnessCliIo };
 
 export interface HarnessCliOptions {
   readonly fileSystem: FileSystem;

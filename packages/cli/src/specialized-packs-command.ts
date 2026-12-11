@@ -9,7 +9,7 @@ import {
 
 export type SpecializedPacksCliExitCode = CliExitCode;
 
-import type { CliExitCode, CliIo } from "./command.js";
+import type { CliExitCode, CliIo } from "./dispatch/dispatch-contracts.js";
 
 export const specializedPacksUsage =
   "Usage: intentloom specialized-packs <list|detect|explain|compatibility|checks|external> " +

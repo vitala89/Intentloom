@@ -6,7 +6,7 @@ import type {
   ExtensionUpdateApproval,
   ExtensionUpdatePlan,
 } from "@intentloom/protocol";
-import type { FileSystem } from "./propose-and-apply-extension-adoption.js";
+import type { FileSystem } from "./extension/extension-contracts.js";
 import {
   extensionLockEntryFingerprint,
   restoreExtensionUpdateSnapshots,

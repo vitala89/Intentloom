@@ -10,7 +10,10 @@ import {
 } from "@intentloom/application";
 import { resolveWithin } from "@intentloom/core";
 import { CliUsageError } from "./cli-project-metadata.js";
-import type { SecurityCliExitCode, SecurityCliIo } from "./security-command.js";
+import type {
+  SecurityCliExitCode,
+  SecurityCliIo,
+} from "./security/security-contracts.js";
 
 export interface SecurityFindingsContext {
   readonly args: readonly string[];

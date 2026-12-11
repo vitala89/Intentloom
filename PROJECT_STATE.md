@@ -121,10 +121,11 @@ before a new release or implementation milestone is declared complete.
    The approved AFS-4 design merged in PR #704. AFS-4a and AFS-4b merged in
    PR #705 and [PR #706](https://github.com/vitala89/Intentloom/pull/706).
    AFS-4c merged in [PR #709](https://github.com/vitala89/Intentloom/pull/709).
-   AFS-5 part 1 removes the eight protocol, validator, and evidence-provider
-   cycle exceptions on its
-   [review branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fremove-platform-import-cycles).
-   The four CLI cycle exceptions remain for the rest of AFS-5.
+   AFS-5 part 1 merged in [PR #710](https://github.com/vitala89/Intentloom/pull/710)
+   and removed eight protocol, validator, and evidence-provider cycles.
+   AFS-5 part 2 removes four CLI cycles and the application extension-update
+   cycle. The application root-barrel and Neutron mutation exceptions still
+   point to their stabilization work.
    AFS-7 is proposed and requires a design. AFS-6 is separately blocked
    on stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

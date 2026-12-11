@@ -5,12 +5,12 @@ import { runSecurityFindingsCommand } from "./security-findings-command.js";
 import { runSecurityOperationsCommand } from "./security-operations-command.js";
 import { parseSecurityArguments } from "./security-parse.js";
 
-export type SecurityCliExitCode = 0 | 2 | 3;
+import type {
+  SecurityCliExitCode,
+  SecurityCliIo,
+} from "./security/security-contracts.js";
 
-export interface SecurityCliIo {
-  readonly stdout: (message: string) => void;
-  readonly stderr: (message: string) => void;
-}
+export type { SecurityCliExitCode, SecurityCliIo };
 
 export interface SecurityCliDependencies {
   readonly catalogRoot: string;

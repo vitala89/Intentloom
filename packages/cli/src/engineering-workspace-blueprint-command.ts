@@ -3,7 +3,7 @@ import { runFoundationBlueprintCommand } from "./foundation/foundation-blueprint
 import type {
   WorkspaceCliExitCode,
   WorkspaceCliIo,
-} from "./engineering-workspace-command.js";
+} from "./engineering-workspace/engineering-workspace-contracts.js";
 
 const blueprintSubcommands = [
   "propose",

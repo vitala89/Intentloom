@@ -4,7 +4,10 @@ import type {
   HarnessBenchmarkExecutionProfile,
   HarnessBenchmarkResult,
 } from "@intentloom/protocol";
-import type { HarnessCliExitCode, HarnessCliIo } from "./harness-command.js";
+import type {
+  HarnessCliExitCode,
+  HarnessCliIo,
+} from "./harness/harness-contracts.js";
 
 export interface HarnessBenchmarkCliOptions {
   readonly fileSystem: FileSystem;

@@ -30,12 +30,6 @@ const importComponents = [
 
 const reexportComponents = [
   [
-    "apply-extension-update.ts",
-    "discover-and-apply-extension-update.ts",
-    "extension-update-files.ts",
-    "propose-and-apply-extension-adoption.ts",
-  ],
-  [
     "approved-apply-engine.ts",
     "bounded-execution-apply.ts",
     "bounded-execution-workspace.ts",
@@ -212,7 +206,7 @@ describe("Existing project adoption structure", () => {
     expect(members).not.toContain("generated-file-sync-declared.ts");
     expect(members).toContain("index.ts");
     expect(members).toContain("approved-apply-engine.ts");
-    expect(applicationCycles(true)[1]).toHaveLength(18);
+    expect(applicationCycles(true)[0]).toHaveLength(18);
     const baseline = readFileSync(
       `${sourceRoot}/approved-apply-baseline.ts`,
       "utf8",

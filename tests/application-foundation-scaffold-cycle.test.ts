@@ -54,16 +54,7 @@ const indexReexportComponent = [
   "index.ts",
 ];
 
-const reexportComponents = [
-  [
-    "apply-extension-update.ts",
-    "discover-and-apply-extension-update.ts",
-    "extension-update-files.ts",
-    "propose-and-apply-extension-adoption.ts",
-  ],
-  indexReexportComponent,
-  neutronMutationComponent,
-];
+const reexportComponents = [indexReexportComponent, neutronMutationComponent];
 
 const fileRow = {
   path: "README.md",
@@ -126,7 +117,7 @@ describe("application foundation scaffold viewmodel cycle", () => {
     expect(reexportCycles).toEqual(reexportComponents);
     expect(importCycles.map((component) => component.length)).toEqual([3]);
     expect(reexportCycles.map((component) => component.length)).toEqual([
-      4, 18, 3,
+      18, 3,
     ]);
     expect(
       importCycles.some((component) => component.includes(clientViewModel)),
@@ -139,9 +130,9 @@ describe("application foundation scaffold viewmodel cycle", () => {
         false,
       );
     }
-    expect(reexportCycles[1]).toContain("inception-flow.ts");
-    expect(reexportCycles[1]).toContain("index.ts");
-    expect(reexportCycles[1]).toHaveLength(18);
+    expect(reexportCycles[0]).toContain("inception-flow.ts");
+    expect(reexportCycles[0]).toContain("index.ts");
+    expect(reexportCycles[0]).toHaveLength(18);
   });
 
   it("keeps the workshop type and validated lookup off the old cycle", () => {

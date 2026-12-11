@@ -1,9 +1,9 @@
-import {
-  runCli,
-  type CliDependencies,
-  type CliExitCode,
-  type CliIo,
-} from "./command.js";
+import { runCli } from "./command.js";
+import type {
+  CliDependencies,
+  CliExitCode,
+  CliIo,
+} from "./dispatch/dispatch-contracts.js";
 import { runBlueprintCommand } from "./engineering-workspace-blueprint-command.js";
 import {
   runFoundationCommand,

@@ -313,9 +313,11 @@ barrels that only re-export them. Follow the
 **Scope.** Remove the measured import and re-export cycles in
 `@intentloom/protocol`, `@intentloom/validator`, `packages/cli`, and
 `@intentloom/evidence-provider`. The Desktop source layout migration
-(PR #698) resolved the Desktop cycle from the audit. Application cycles,
-including the Neutron mutation trio recorded by
-`tests/application-neutron-topology.test.ts`, belong to `P1` and `R4A`.
+(PR #698) resolved the Desktop cycle from the audit. The application
+extension-update cycle can be removed by moving its existing filesystem type.
+The application root-barrel cycle belongs to
+[P1](README.md), and the Neutron mutation cycle recorded by
+`tests/application-neutron.topology.test.ts` belongs to the frozen R4A topology.
 
 **Affected files.**
 
@@ -379,10 +381,11 @@ Evidence provider has no import-only cycle. One re-export cycle remains (eight f
 - Public behavior of protocol, validator, CLI, and evidence-provider stays the same.
 - `pnpm verify` passes.
 
-**Status.** Approved by the Project Owner on 2026-12-09. Part 1 removes the
-five protocol cycles, two validator cycles, and one evidence-provider cycle.
-The four CLI exceptions remain for a later part of AFS-5. The affected-file
-lists above record the pre-refactor inventory.
+**Status.** Approved by the Project Owner on 2026-12-09. Part 1
+([PR #710](https://github.com/vitala89/Intentloom/pull/710)) removed five protocol
+cycles, two validator cycles, and one evidence-provider cycle. Part 2 removes
+the four CLI cycles and the application extension-update cycle. The
+affected-file lists above record the pre-refactor inventory.
 
 ## AFS-6: Revisit dependency-cruiser after stable TypeScript 7.1
 

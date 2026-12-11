@@ -6,11 +6,11 @@ import {
   updateSemanticRankingConfig,
   type SemanticRankingProvider,
 } from "@intentloom/application";
-import {
-  type CliDependencies,
-  type CliExitCode,
-  type CliIo,
-} from "./command.js";
+import type {
+  CliDependencies,
+  CliExitCode,
+  CliIo,
+} from "./dispatch/dispatch-contracts.js";
 import { CliUsageError } from "./cli-project-metadata.js";
 import { parseRankArguments } from "./rank-parse.js";
 
