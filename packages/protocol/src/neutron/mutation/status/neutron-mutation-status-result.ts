@@ -1,8 +1,3 @@
-import type {
-  NeutronMutationApplyFailureCode,
-  NeutronMutationApplyStatus,
-  NeutronMutationTransactionState,
-} from "../apply/neutron-mutation-apply.js";
 import { PROTOCOL_VERSION } from "../../../jsonrpc.js";
 import type { JsonRpcSuccess, RequestId } from "../../../jsonrpc.js";
 import {
@@ -12,24 +7,18 @@ import {
 } from "../approval/neutron-mutation-approve-apply-fields.js";
 import { ProtocolValidationError } from "../../../protocol-validation-error.js";
 import { NEUTRON_MUTATION_STATUS_SCHEMA_URN } from "./neutron-mutation-status-rpc.js";
-import type { NeutronMutationVerificationStatus } from "../verification/neutron-mutation-verification.js";
 import {
   closedStatusResult,
   recordedStatusResult,
 } from "./neutron-mutation-status-result-body.js";
 
-export const NEUTRON_MUTATION_STATUS_OUTCOMES = [
-  "unknown",
-  "recorded",
-  "root-mismatch",
-  "project-mismatch",
-  "session-mismatch",
-  "graph-mismatch",
-  "transaction-mismatch",
-  "durable-state-unavailable",
-] as const;
-export type NeutronMutationStatusOutcome =
-  (typeof NEUTRON_MUTATION_STATUS_OUTCOMES)[number];
+import {
+  NEUTRON_MUTATION_STATUS_OUTCOMES,
+  type NeutronMutationStatusOutcome,
+  type NeutronMutationStatusResult,
+} from "./neutron-mutation-status-contracts.js";
+
+export * from "./neutron-mutation-status-contracts.js";
 
 const RECORDED_KEYS = new Set([
   "schemaVersion",
@@ -75,25 +64,6 @@ const FORBIDDEN_RESULT_KEYS = [
   "durableStateDirectory",
   "path",
 ] as const;
-
-export interface NeutronMutationStatusResult {
-  readonly schemaVersion: typeof NEUTRON_MUTATION_STATUS_SCHEMA_URN;
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly outcome: NeutronMutationStatusOutcome;
-  readonly proposalId: string;
-  readonly applied?: boolean;
-  readonly transactionState?: NeutronMutationTransactionState;
-  readonly status?: NeutronMutationApplyStatus;
-  readonly verificationStatus?: NeutronMutationVerificationStatus;
-  readonly reconciliationRequired?: boolean;
-  readonly failureCode?: NeutronMutationApplyFailureCode;
-  readonly transactionId?: string;
-  readonly approvalId?: string;
-  readonly reviewArtifactDigest?: string;
-  readonly planDigest?: string;
-  readonly changedPaths?: readonly string[];
-  readonly diagnostics?: readonly string[];
-}
 
 export type NeutronMutationStatusGetResponse =
   JsonRpcSuccess<NeutronMutationStatusResult>;

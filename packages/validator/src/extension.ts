@@ -1,4 +1,7 @@
-import type { ArtifactValidator, ArtifactValidationResult } from "./index.js";
+import type {
+  ArtifactValidator,
+  ArtifactValidationResult,
+} from "./artifact-validation/artifact-validation-contracts.js";
 
 export function validateExtensionManifestDocument(
   validator: ArtifactValidator,

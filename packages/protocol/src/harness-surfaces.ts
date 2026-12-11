@@ -1,4 +1,4 @@
-import type { HarnessTerminalStatus } from "./harness.js";
+import type { HarnessTerminalStatus } from "./harness/harness-contracts.js";
 
 export interface HarnessInspectionView {
   readonly schemaVersion: 1;

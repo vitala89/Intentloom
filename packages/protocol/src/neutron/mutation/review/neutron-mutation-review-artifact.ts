@@ -1,4 +1,4 @@
-import type { NeutronMutationClass } from "../neutron-mutation.js";
+import type { NeutronMutationClass } from "../neutron-mutation-contracts.js";
 
 export const NEUTRON_MUTATION_REVIEW_ARTIFACT_SCHEMA_URN =
   "urn:intentloom:schema:neutron-mutation-review-artifact:1" as const;

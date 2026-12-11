@@ -1,8 +1,8 @@
+import type { HarnessRiskLevel } from "./harness-voting.js";
 import type {
-  HarnessRiskLevel,
   HarnessTerminalStatus,
   HarnessScenario,
-} from "./harness.js";
+} from "./harness/harness-contracts.js";
 
 export type HarnessScenarioCategory =
   "positive" | "negative" | "adversarial" | "regression";

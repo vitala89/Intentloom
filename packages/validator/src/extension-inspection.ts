@@ -10,7 +10,7 @@ import type {
   ExtensionManifest,
   ExtensionPublisher,
 } from "@intentloom/protocol";
-import type { ArtifactValidator } from "./index.js";
+import type { ArtifactValidator } from "./artifact-validation/artifact-validation-contracts.js";
 import { validateExtensionManifestDocument } from "./extension.js";
 export * from "./extension-sandbox.js";
 

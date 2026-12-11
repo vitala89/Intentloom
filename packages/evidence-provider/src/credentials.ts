@@ -1,4 +1,4 @@
-import type { ProviderName } from "./index.js";
+import type { ProviderName } from "./provider-evidence/provider-evidence-contracts.js";
 
 export const PROVIDER_CREDENTIAL_ENV_NAMES: Readonly<
   Record<ProviderName, readonly string[]>

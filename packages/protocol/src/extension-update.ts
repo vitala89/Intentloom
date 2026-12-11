@@ -4,7 +4,7 @@ import type {
   ExtensionLicenseAudit,
   ExtensionLockEntry,
   ExtensionManifest,
-} from "./extension-lifecycle.js";
+} from "./extension-lifecycle/extension-lifecycle-contracts.js";
 
 export type ExtensionMigrationTarget = "configuration" | "project-local-state";
 

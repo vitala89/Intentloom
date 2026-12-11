@@ -1,4 +1,4 @@
-import type { ProviderEvidenceEvent } from "./index.js";
+import type { ProviderEvidenceEvent } from "./provider-evidence/provider-evidence-contracts.js";
 import {
   commitIds,
   githubNextUrl,

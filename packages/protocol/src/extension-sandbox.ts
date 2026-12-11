@@ -1,4 +1,4 @@
-import type { ExtensionCategory } from "./extension-lifecycle.js";
+import type { ExtensionCategory } from "./extension-lifecycle/extension-lifecycle-contracts.js";
 
 export type ExtensionIsolationProfile =
   | "strict"
