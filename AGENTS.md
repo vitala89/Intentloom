@@ -87,3 +87,5 @@ ADR or an explicit maintainer decision.
   wiki or graph report for broad architecture review.
 - After editing code in an indexed checkout, run `graphify update .` to refresh
   the graph from source. Keep generated graph output local.
+- Optional token-saving tools and their setup rules are in
+  [Agent token tooling](docs/guides/AGENT_TOKEN_TOOLING.md).
