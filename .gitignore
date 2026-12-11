@@ -33,5 +33,7 @@ docs/.vitepress/cache/
 /.claude/settings.json
 /.codex/hooks.json
 /.codex/skills/graphify/
+/.claude/skills/graphify/
+/.agents/skills/graphify/
 /.githooks/post-checkout
 /.githooks/post-commit

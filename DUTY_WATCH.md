@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-11, Agent token tooling guide
+
+- **Status:** complete for documentation and local verification.
+- **Agent/tool:** Claude Code.
+- **Branch / PR:** `docs/land-agent-token-tooling-guide`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fland-agent-token-tooling-guide).
+  [PR #715](https://github.com/vitala89/Intentloom/pull/715) merged into the
+  design branch instead of `main`; this branch lands the same commits.
+- **Objective:** publish setup and removal steps for the tools the Project
+  Owner approved in the [design](docs/designs/agent-token-tooling/SYSTEM_DESIGN.md).
+- **Completed:** added the [guide](docs/guides/AGENT_TOKEN_TOOLING.md) for
+  ccusage, Graphify, RTK, and the TokenEconomizer trial, with per-agent
+  support and telemetry settings. Ignored project-scoped Graphify skill
+  paths. Linked the guide from `AGENTS.md` and `docs/README.md`.
+- **Validation:** see the linked pull request for `pnpm verify` results.
+- **Not completed / risks:** no tool was installed or measured. Commands
+  follow upstream documentation read on 2026-12-11.
+- **Next first action:** after merge, record a ccusage baseline before
+  installing RTK or TokenEconomizer, then follow the guide one tool at a time.
+
 ### 2026-12-11, Agent token tooling design
 
 - **Status:** complete for design preparation and local verification.
@@ -72,11 +92,11 @@ month, newest first. They are history, not current authority.
   ccusage. [System design](docs/designs/agent-token-tooling/SYSTEM_DESIGN.md).
   Corrected the AFS-7 line in `PROJECT_STATE.md`: PR #713 merged.
 - **Validation:** see the linked pull request for `pnpm verify` results.
-- **Not completed / risks:** Owner approval of the selection and keep
-  threshold is pending. No tool is installed or configured. Savings figures
-  are vendor-reported and unmeasured here.
-- **Next first action:** review the decisions in section 8 of the design.
-  PR 2, the contributor guide, starts only after approval and merge.
+- **Not completed / risks:** the Project Owner approved the design on
+  2026-12-11, deferring context-mode and dropping the check script. The
+  design merged in [PR #714](https://github.com/vitala89/Intentloom/pull/714).
+  No tool is installed. Savings figures are vendor-reported.
+- **Next first action:** see the guide entry above.
 
 ### 2026-12-11, AFS-7 CLI source layout
 
@@ -250,21 +270,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** pull request review and hosted checks are pending.
 - **Next first action:** review the characterization commit before the
   extraction commit and confirm the hosted checks on this pull request.
-
-### 2026-12-10, AFS-4 CLI presentation design
-
-- **Status:** complete for design preparation. Owner review is pending.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `docs/application-cli-presentation`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fapplication-cli-presentation).
-- **Objective:** document the application-to-CLI presentation boundary.
-- **Completed:** wrote the [system design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md)
-  against the confirmed baseline. It records the 25-file cycle, typed
-  results, shared projections, extraction slices, and compatibility checks.
-- **Validation:** see the pull request for staged and full verification
-  results. The cycle inventory was checked with the dependency scanner.
-- **Not completed / risks:** implementation and byte characterization are
-  pending design approval. The existing CLI output is the compatibility
-  baseline.
-- **Next first action:** the Project Owner reviews the proposed design.
-  Implement AFS-4a only after merge and explicit Owner authorization.

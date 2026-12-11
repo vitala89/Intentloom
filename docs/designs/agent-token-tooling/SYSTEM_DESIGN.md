@@ -1,8 +1,9 @@
 # Agent token tooling for contributors
 
-**Status** · Proposed for Project Owner review. Documentation only. No tool
-is installed, configured, or required by this design. Guidance and any helper
-script need explicit Owner approval and separate pull requests.
+**Status** · Approved by the Project Owner on 2026-12-11 with the decisions
+recorded in section 8. Documentation only. No tool is installed, configured,
+or required by this design. The contributor guide follows in a separate pull
+request after this design merges.
 
 **Baseline** · `main` at `d6721e5` (2026-12-11). Upstream facts were read
 from each project's README or npm metadata on 2026-12-11. Savings figures are
@@ -107,17 +108,17 @@ it. It stays unsupported until its own documentation is verified.
 
 ## 4. Proposed selection
 
-| Tool            | Decision                    | Reason                                                                                                       |
-| --------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Graphify        | Keep as the one graph tool  | Already adopted; no telemetry; covers Claude Code, Codex, and Antigravity.                                   |
-| RTK             | Recommend, opt-in           | Largest expected saving on `pnpm verify` and Git output; telemetry off by default.                           |
-| TokenEconomizer | Trial, then decide by data  | Targets repeated sessions in one repository, which matches this project; savings are disputed.               |
-| context-mode    | Optional, Desktop work only | Helps with browser and log output; adds a Node 24.15 requirement that the repository does not have (`>=22`). |
-| ccusage         | Measurement only            | Needed for section 7; run with `--offline` or after `ccusage telemetry disable`.                             |
-| claude-mem      | Reject                      | Analytics on by default, account sign-in, and a second agent that spends tokens; duplicates Duty Watch.      |
-| Headroom        | Reject                      | Beacon on by default; overlaps RTK. The Owner may remove the inactive user-level plugin (section 8).         |
-| Serena          | Defer                       | Overlaps Graphify. Revisit only if Graphify misses TypeScript symbol-level lookups.                          |
-| codebase-memory | Defer                       | Same role as Graphify. Two graph tools would add tool definitions to every request.                          |
+| Tool            | Decision                   | Reason                                                                                                                                                                                       |
+| --------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Graphify        | Keep as the one graph tool | Already adopted; no telemetry; covers Claude Code, Codex, and Antigravity.                                                                                                                   |
+| RTK             | Recommend, opt-in          | Largest expected saving on `pnpm verify` and Git output; telemetry off by default.                                                                                                           |
+| TokenEconomizer | Trial, then decide by data | Targets repeated sessions in one repository, which matches this project; savings are disputed.                                                                                               |
+| context-mode    | Defer                      | Overlaps RTK for logs; adds tool definitions to every request and a Node 24.15 requirement the repository does not have (`>=22`). Revisit for Desktop browser work if measured need appears. |
+| ccusage         | Measurement only           | Needed for section 7; run with `--offline` or after `ccusage telemetry disable`.                                                                                                             |
+| claude-mem      | Reject                     | Analytics on by default, account sign-in, and a second agent that spends tokens; duplicates Duty Watch.                                                                                      |
+| Headroom        | Reject                     | Beacon on by default; overlaps RTK. The Owner may remove the inactive user-level plugin (section 8).                                                                                         |
+| Serena          | Defer                      | Overlaps Graphify. Revisit only if Graphify misses TypeScript symbol-level lookups.                                                                                                          |
+| codebase-memory | Defer                      | Same role as Graphify. Two graph tools would add tool definitions to every request.                                                                                                          |
 
 ```mermaid
 flowchart LR
@@ -142,7 +143,10 @@ Each rule in `AGENTS.md` maps to one constraint:
   ignore rules only. Each contributor runs the install commands. `pnpm verify`,
   CI, and `pnpm hooks:install` do not change.
 - **Tracked files.** `graphify codex install` writes `AGENTS.md`, and the
-  Claude Code setup writes `CLAUDE.md` and hook settings. The guidance requires
+  Claude Code setup may write `CLAUDE.md` and hook settings. Project-scoped
+  installs write `.claude/skills/graphify/` and `.agents/skills/graphify/`,
+  inside directories this repository tracks, so the guide adds both paths to
+  `.gitignore`. The guidance requires
   previewing `git diff` and reverting changes to tracked files, because the
   repository already carries the Graphify section.
 - **Data leaving the machine.** Graphify parses code locally. Docs and images
@@ -154,9 +158,11 @@ Each rule in `AGENTS.md` maps to one constraint:
 - **Hidden output.** RTK shortens test failures. Guidance requires
   `rtk bypass pnpm verify` when full failure output is needed, and validation
   records in pull requests must come from unfiltered output.
-- **Settings changes.** TokenEconomizer tool pruning edits the agent's own
-  settings. PR 2 must state which file it edits for each agent before it is
-  recommended, and how `toolprune` restores a tool.
+- **Settings changes.** TokenEconomizer tool pruning adds its own entries to
+  `.claude/settings.local.json` for Claude Code, already gitignored, and
+  `.codex/config.toml` for Codex, which it excludes through `.git/info/exclude`
+  and never edits when the repository commits that file. `toolprune restore`
+  removes only its own entries.
 
 ## 6. Failure, rollback, and compatibility
 
@@ -185,12 +191,11 @@ because no product code or data changes.
 3. Compare per tool: median cost per task and the number of `pnpm verify`
    reruns. Proposed keep threshold, for Owner decision: at least 10% lower
    median cost with no increase in reruns or review rework.
-4. Record results in the PR 4 results section. Remove tools that miss the
+4. Record results in the PR 3 results section. Remove tools that miss the
    threshold from the guide.
 
 Repository checks for each PR in this sequence: `pnpm format:check`,
-`git diff --check`, and full `pnpm verify`. PR 3, if approved, adds unit tests
-for its pure logic.
+`git diff --check`, and full `pnpm verify`.
 
 ## 8. Plan, decisions, and RAID
 
@@ -198,16 +203,18 @@ for its pure logic.
 | --- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | 1   | `docs/agent-token-tooling-design`  | This design.                                                                                                                  |
 | 2   | `docs/agent-token-tooling-guide`   | `docs/guides/AGENT_TOKEN_TOOLING.md` with per-agent install and uninstall, ignore rules, and one pointer line in `AGENTS.md`. |
-| 3   | `chore/agent-tooling-check`        | Optional. A read-only `pnpm agent-tools:check` that reports installed tools and graph age. No network, installs, or writes.   |
-| 4   | `docs/agent-token-tooling-results` | Measured results and keep or drop decisions.                                                                                  |
+| 3   | `docs/agent-token-tooling-results` | Measured results and keep or drop decisions.                                                                                  |
 
-Decisions requested from the Project Owner:
+Project Owner decisions, 2026-12-11:
 
-1. Approve the selection in section 4.
-2. Approve the keep threshold in section 7, or set another.
-3. Approve or drop PR 3.
-4. Decide whether to remove the inactive Headroom plugin from the user-level
-   Claude configuration. This is outside the repository.
+1. The selection in section 4 is approved, with context-mode deferred to keep
+   the stack to the tools the project needs.
+2. The keep threshold in section 7 is approved.
+3. The read-only check script is dropped. It has no consumer beyond what one
+   `command -v` line in the guide already shows, and the repository adds
+   scripts only for a demonstrated need.
+4. The inactive Headroom plugin is outside the repository. The guide tells
+   contributors to disable it in their user-level Claude configuration.
 
 | RAID item                                                                    | Response                                                                                      |
 | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
