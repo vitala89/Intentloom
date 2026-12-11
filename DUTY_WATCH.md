@@ -64,16 +64,18 @@ month, newest first. They are history, not current authority.
 - **Agent/tool:** Codex.
 - **Branch / PR:** `docs/cli-source-layout`.
   [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fcli-source-layout).
-- **Objective:** prepare the AFS-7 design for Project Owner review.
-- **Completed:** mapped the tracked CLI tree, specified import enforcement,
-  and documented the migration and compatibility checks.
+- **Objective:** prepare the AFS-7 design and address review feedback in PR #712.
+- **Completed:** rechecked the 94 source paths, 12 extraction rows, and 65
+  naming exceptions against main. Proposed the collection-directory prefix
+  rule, corrected seven target names, and clarified ownership and the
+  two-commit migration.
   [System design](docs/designs/cli-source-layout/SYSTEM_DESIGN.md).
 - **Validation:** see the linked pull request for staged and full verification.
   As of this watch, AFS-5 part 2 has merged and all five hosted workflows
   passed on its [reviewed head](https://github.com/vitala89/Intentloom/pull/711/checks).
 - **Not completed / risks:** design approval and merge are pending.
-- **Next first action:** review the target paths and import rule in the design
-  PR. Keep implementation gated on explicit Owner approval and merge.
+- **Next first action:** review the naming amendment and commit sequence
+  in PR #712. Implementation requires explicit Owner approval and merge.
 
 ### 2026-12-11, AFS-5 part 2 CLI import cycles
 

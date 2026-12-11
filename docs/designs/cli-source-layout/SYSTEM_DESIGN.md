@@ -17,8 +17,8 @@ The later layout migration preserves behavior and follows the refactor track.
 The package boundary comes from [Architecture](../../architecture/ARCHITECTURE.md#interactive-presentation-boundary),
 and command names use the existing vocabulary from [Domain Modeling](../../governance/DOMAIN_MODELING.md).
 The [AFS-7 roadmap](../../architecture/packages-stabilization/audit-follow-up-slices.md#afs-7-cli-source-layout)
-defines the order. The proposal resolves internal placement under existing
-rules and requests approval in this document.
+defines the order. This design requests approval for the internal layout and
+the context-prefix amendment in section 3.
 
 ## 1. Problem, scope, and acceptance
 
@@ -28,13 +28,13 @@ dispatch contracts. Give each top-level CLI command one directory and put
 reused code in the context that owns it. This scope covers `packages/cli/src`,
 its import consumers, and the checks that enforce its layout.
 
-| ID        | Acceptance criterion                                                                                                                                                                                                                                                      |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CLI-AC-01 | Three tracked files sit directly under `src/`: `bin.ts`, `cli-entry.ts`, and `index.ts`. This meets the task limit of eight total files and the repository limit of eight besides `index.ts`.                                                                             |
-| CLI-AC-02 | The deepest new directory is at most three levels below `src/`. A top-level command has a `<command>-command.ts` entry and puts its command-specific parsing in `<command>-parse.ts`. Existing reusable code lives in named contexts. `index.ts` remains the only barrel. |
-| CLI-AC-03 | Commands import only within their own command context or from non-command contexts. Shared contexts and parsers have no reverse dependency on dispatch or another command. The dependency checker enforces the resolved edges.                                            |
-| CLI-AC-04 | The packed executable, command routes, flags, defaults, exit codes, stdout, stderr, JSON, and filesystem effects match the baseline. AFS-4 snapshots retain their bytes.                                                                                                  |
-| CLI-AC-05 | The implementation deletes all 65 CLI `loose-file` entries and introduces zero naming or dependency exceptions.                                                                                                                                                           |
+| ID        | Acceptance criterion                                                                                                                                                                                                                                                                                                                                                                           |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CLI-AC-01 | Three tracked files sit directly under `src/`: `bin.ts`, `cli-entry.ts`, and `index.ts`. This meets the task limit of eight total files and the repository limit of eight besides `index.ts`.                                                                                                                                                                                                  |
+| CLI-AC-02 | The deepest new directory is at most three levels below `src/`. A top-level command has a `<command>-command.ts` entry and puts its command-specific parsing in `<command>-parse.ts`. Existing reusable code lives in named contexts. The implementation PR applies the section 3 amendment to `NAMING_CONVENTIONS.md` and every mapped target follows it. `index.ts` remains the only barrel. |
+| CLI-AC-03 | Commands import only within their own command context or from non-command contexts. Shared contexts and parsers have no reverse dependency on dispatch or another command. The dependency checker enforces the resolved edges.                                                                                                                                                                 |
+| CLI-AC-04 | The packed executable, command routes, flags, defaults, exit codes, stdout, stderr, JSON, and filesystem effects match the baseline. AFS-4 snapshots retain their bytes.                                                                                                                                                                                                                       |
+| CLI-AC-05 | The implementation deletes all 65 CLI `loose-file` entries and introduces zero naming or dependency exceptions.                                                                                                                                                                                                                                                                                |
 
 The change is limited to the AFS-7 layout. P1K.13 and other roadmap stages
 are outside its scope, along with new commands, CLI UX changes, and
@@ -104,20 +104,33 @@ cache operation and its result type used by Clean and the formatter.
 Existing named presentation contexts own their typed view-to-output
 adaptation. They can call the same application operations they call today.
 
+`foundation/`, `inception/`, and `engineering-workspace/` hold shared
+presentation and operations. `commands/foundation/` and
+`commands/inception/` hold only the argv entry points and parsing.
+
 Directory depth is measured from `src/`. The mapping uses at most two
 directory levels today, leaving a third level for a genuine command
 subcontext. Import concrete files with the existing ESM `.js` specifiers.
-Context directories use kebab-case names. New context modules follow the
-context-prefix rule. For new command entries and parsers, the command name
-is the prefix because `commands/` is the collection of peers. Preserve
-existing leaf basenames when they already identify the module's role.
-See [Source layout](../../governance/NAMING_CONVENTIONS.md#source-layout).
+Context directories use kebab-case names.
+
+### Proposed amendment to Context prefixes
+
+The implementation PR applies this amendment to
+[`NAMING_CONVENTIONS.md` Context prefixes](../../governance/NAMING_CONVENTIONS.md#context-prefixes).
+When forming a module or contract filename prefix, join the context
+directories below `src/` with hyphens and omit a collection directory
+whose children are peer contexts, such as `commands/`. For example,
+`commands/security/security-parse.ts` uses `security` as its prefix, while
+`neutron/mutation/review/neutron-mutation-review-diff.ts` retains all three
+context components. Keep basenames unique across the package.
 
 ## 4. Where each current file goes
 
-Both columns are relative to `packages/cli/src/`. Multiple destinations
-in one row identify the responsibilities extracted from that source.
-A matching path in both columns means the existing module stays at that path.
+Both columns are relative to `packages/cli/src/`. The table covers all 94
+files on the verified main baseline. In each of the 12 rows with multiple
+destinations, the first is the primary target for the original file and
+the others identify extractions. A matching path in both columns means
+the file stays at that path.
 
 | Current path                                                           | Target path                                                                                                                                                                                                                                                                   |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -130,7 +143,7 @@ A matching path in both columns means the existing module stays at that path.
 | `clean-cache.ts`                                                       | `provider-cache/provider-cache-clean.ts`                                                                                                                                                                                                                                      |
 | `clean-command.ts`                                                     | `commands/clean/clean-command.ts`, `commands/clean/clean-parse.ts`                                                                                                                                                                                                            |
 | `cli-entry.ts`                                                         | `cli-entry.ts`                                                                                                                                                                                                                                                                |
-| `cli-project-metadata.ts`                                              | `project/cli-project-metadata.ts`                                                                                                                                                                                                                                             |
+| `cli-project-metadata.ts`                                              | `project/project-metadata.ts`                                                                                                                                                                                                                                                 |
 | `command.ts`                                                           | `dispatch/dispatch-command.ts`                                                                                                                                                                                                                                                |
 | `conformance-command.ts`                                               | `commands/conformance/conformance-command.ts`, `commands/conformance/conformance-parse.ts`                                                                                                                                                                                    |
 | `context-command.ts`                                                   | `commands/context/context-command.ts`                                                                                                                                                                                                                                         |
@@ -144,11 +157,11 @@ A matching path in both columns means the existing module stays at that path.
 | `doctor-command.ts`                                                    | `commands/doctor/doctor-command.ts`, `commands/doctor/doctor-parse.ts`                                                                                                                                                                                                        |
 | `engineering-quality/engineering-quality-catalog-command.ts`           | `engineering-quality/engineering-quality-catalog-command.ts`                                                                                                                                                                                                                  |
 | `engineering-quality/engineering-quality-checkers-command.ts`          | `engineering-quality/engineering-quality-checkers-command.ts`                                                                                                                                                                                                                 |
-| `engineering-quality/engineering-quality-external-pack-command.ts`     | `commands/specialized-packs/engineering-quality-external-pack-command.ts`                                                                                                                                                                                                     |
-| `engineering-quality/engineering-quality-external-pack-input.ts`       | `commands/specialized-packs/engineering-quality-external-pack-input.ts`                                                                                                                                                                                                       |
-| `engineering-quality/engineering-quality-external-pack-renderer.ts`    | `commands/specialized-packs/engineering-quality-external-pack-renderer.ts`                                                                                                                                                                                                    |
+| `engineering-quality/engineering-quality-external-pack-command.ts`     | `commands/specialized-packs/specialized-packs-external-pack-command.ts`                                                                                                                                                                                                       |
+| `engineering-quality/engineering-quality-external-pack-input.ts`       | `commands/specialized-packs/specialized-packs-external-pack-input.ts`                                                                                                                                                                                                         |
+| `engineering-quality/engineering-quality-external-pack-renderer.ts`    | `commands/specialized-packs/specialized-packs-external-pack-renderer.ts`                                                                                                                                                                                                      |
 | `engineering-quality/engineering-quality-graph-command.ts`             | `engineering-quality/engineering-quality-graph-command.ts`                                                                                                                                                                                                                    |
-| `engineering-quality/engineering-quality-specialized-packs-command.ts` | `commands/specialized-packs/engineering-quality-specialized-packs-command.ts`                                                                                                                                                                                                 |
+| `engineering-quality/engineering-quality-specialized-packs-command.ts` | `commands/specialized-packs/specialized-packs-catalog-command.ts`                                                                                                                                                                                                             |
 | `engineering-quality/engineering-quality-standards-command.ts`         | `engineering-quality/engineering-quality-standards-command.ts`                                                                                                                                                                                                                |
 | `engineering-quality/engineering-quality-viewmodel-renderer.ts`        | `engineering-quality/engineering-quality-viewmodel-renderer.ts`                                                                                                                                                                                                               |
 | `engineering-workspace-blueprint-command.ts`                           | `commands/blueprint/blueprint-command.ts`, `commands/blueprint/blueprint-parse.ts`                                                                                                                                                                                            |
@@ -170,7 +183,7 @@ A matching path in both columns means the existing module stays at that path.
 | `foundation/foundation-scaffold-renderer.ts`                           | `foundation/foundation-scaffold-renderer.ts`                                                                                                                                                                                                                                  |
 | `foundation/foundation-workshop-command.ts`                            | `foundation/foundation-workshop-command.ts`                                                                                                                                                                                                                                   |
 | `foundation/foundation-workshop-renderer.ts`                           | `foundation/foundation-workshop-renderer.ts`                                                                                                                                                                                                                                  |
-| `governance-adoption-format.ts`                                        | `output/governance-adoption-format.ts`                                                                                                                                                                                                                                        |
+| `governance-adoption-format.ts`                                        | `output/output-governance-adoption.ts`                                                                                                                                                                                                                                        |
 | `harness-benchmark-command.ts`                                         | `commands/harness/harness-benchmark-command.ts`                                                                                                                                                                                                                               |
 | `harness-command.ts`                                                   | `commands/harness/harness-command.ts`, `commands/harness/harness-parse.ts`                                                                                                                                                                                                    |
 | `harness/harness-contracts.ts`                                         | `commands/harness/harness-contracts.ts`                                                                                                                                                                                                                                       |
@@ -182,7 +195,7 @@ A matching path in both columns means the existing module stays at that path.
 | `inspect-command.ts`                                                   | `commands/inspect/inspect-command.ts`, `commands/inspect/inspect-parse.ts`                                                                                                                                                                                                    |
 | `memory-command.ts`                                                    | `commands/memory/memory-command.ts`                                                                                                                                                                                                                                           |
 | `memory-parse.ts`                                                      | `commands/memory/memory-parse.ts`                                                                                                                                                                                                                                             |
-| `mutation-outcome.ts`                                                  | `output/mutation-outcome.ts`                                                                                                                                                                                                                                                  |
+| `mutation-outcome.ts`                                                  | `output/output-mutation-outcome.ts`                                                                                                                                                                                                                                           |
 | `neutron-command.ts`                                                   | `commands/neutron/neutron-command.ts`                                                                                                                                                                                                                                         |
 | `neutron-parse.ts`                                                     | `commands/neutron/neutron-parse.ts`                                                                                                                                                                                                                                           |
 | `plan-command.ts`                                                      | `commands/plan/plan-command.ts`                                                                                                                                                                                                                                               |
@@ -305,12 +318,21 @@ accessibility review is needed for directory-level changes.
 
 Use one behavior-preserving implementation pull request after approval.
 Before moving files, record the exact test commands, baseline results,
-source counts, and measured file sizes on the implementation base. Move
-the shared and command modules, update the import sites and any direct
-test fixtures, then enable dependency enforcement and remove the naming
-entries in the same PR. Preserve routing precedence, formatting,
-serialization, JSON field order, status codes, and the packed artifact
-entry path. Review the diff for unexpected import or side-effect changes.
+source counts, and measured file sizes on the implementation base. Use
+two commits so reviewers can inspect the moves before the extractions.
+
+1. Use `git mv` to move each file whose primary target changes. Update
+   import paths, including direct test imports, and preserve the original
+   module bodies so Git can detect the renames. Remove the 65 stale CLI
+   `loose-file` entries in this commit. The staged naming checker rejects
+   them as soon as the root files move.
+2. Extract the parsers and shared modules from the 12 multi-destination
+   rows. Apply the Context prefixes amendment to `NAMING_CONVENTIONS.md`
+   and add the dependency enforcement and architecture tests in section 5.
+
+Preserve routing precedence, formatting, serialization, JSON field order,
+status codes, and the packed artifact entry path. Review each commit for
+unexpected import or side-effect changes.
 
 Run the same process and characterization suites before and after the
 move. Build and exercise the packed executable so the check covers the
