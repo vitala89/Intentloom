@@ -62,9 +62,10 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete for documentation and local verification.
 - **Agent/tool:** Claude Code.
-- **Branch / PR:** `docs/agent-token-tooling-guide`, stacked on
-  `docs/agent-token-tooling-design`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fagent-token-tooling-guide).
+- **Branch / PR:** `docs/land-agent-token-tooling-guide`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fland-agent-token-tooling-guide).
+  [PR #715](https://github.com/vitala89/Intentloom/pull/715) merged into the
+  design branch instead of `main`; this branch lands the same commits.
 - **Objective:** publish setup and removal steps for the tools the Project
   Owner approved in the [design](docs/designs/agent-token-tooling/SYSTEM_DESIGN.md).
 - **Completed:** added the [guide](docs/guides/AGENT_TOKEN_TOOLING.md) for
@@ -74,8 +75,8 @@ month, newest first. They are history, not current authority.
 - **Validation:** see the linked pull request for `pnpm verify` results.
 - **Not completed / risks:** no tool was installed or measured. Commands
   follow upstream documentation read on 2026-12-11.
-- **Next first action:** merge the design PR, then this guide. Record a
-  ccusage baseline before installing RTK or TokenEconomizer.
+- **Next first action:** after merge, record a ccusage baseline before
+  installing RTK or TokenEconomizer, then follow the guide one tool at a time.
 
 ### 2026-12-11, Agent token tooling design
 
@@ -92,10 +93,10 @@ month, newest first. They are history, not current authority.
   Corrected the AFS-7 line in `PROJECT_STATE.md`: PR #713 merged.
 - **Validation:** see the linked pull request for `pnpm verify` results.
 - **Not completed / risks:** the Project Owner approved the design on
-  2026-12-11, deferring context-mode and dropping the check script. Merge is
-  pending. No tool is installed. Savings figures are vendor-reported.
-- **Next first action:** merge this design, then review the stacked guide
-  PR on `docs/agent-token-tooling-guide`.
+  2026-12-11, deferring context-mode and dropping the check script. The
+  design merged in [PR #714](https://github.com/vitala89/Intentloom/pull/714).
+  No tool is installed. Savings figures are vendor-reported.
+- **Next first action:** see the guide entry above.
 
 ### 2026-12-11, AFS-7 CLI source layout
 
