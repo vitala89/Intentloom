@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-11, Agent token tooling design
+
+- **Status:** complete for design preparation and local verification.
+- **Agent/tool:** Claude Code.
+- **Branch / PR:** `docs/agent-token-tooling-design`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fagent-token-tooling-design).
+- **Objective:** propose opt-in local tools that reduce agent token use while
+  working on this repository, within the telemetry, hook, and install rules.
+- **Completed:** checked repository and session tool state, read upstream
+  documentation for nine candidates, and proposed keeping Graphify, adding
+  RTK, a measured TokenEconomizer trial, optional context-mode, and offline
+  ccusage. [System design](docs/designs/agent-token-tooling/SYSTEM_DESIGN.md).
+  Corrected the AFS-7 line in `PROJECT_STATE.md`: PR #713 merged.
+- **Validation:** see the linked pull request for `pnpm verify` results.
+- **Not completed / risks:** Owner approval of the selection and keep
+  threshold is pending. No tool is installed or configured. Savings figures
+  are vendor-reported and unmeasured here.
+- **Next first action:** review the decisions in section 8 of the design.
+  PR 2, the contributor guide, starts only after approval and merge.
+
 ### 2026-12-11, AFS-7 CLI source layout
 
 - **Status:** complete for implementation and local verification.
@@ -248,23 +268,3 @@ month, newest first. They are history, not current authority.
   baseline.
 - **Next first action:** the Project Owner reviews the proposed design.
   Implement AFS-4a only after merge and explicit Owner authorization.
-
-### 2026-12-09, AFS-3 test naming
-
-- **Status:** complete for implementation and local validation.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/rename-milestone-tests`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Frename-milestone-tests).
-- **Objective:** replace milestone-coded test names and titles with
-  responsibility names and apply dotted test-kind suffixes.
-- **Completed:** renamed 106 test files and five associated test resources.
-  Updated imports, the fixture lookup, the snapshot key, and the four
-  expected process test paths. Cleared the corresponding naming exceptions.
-  The review follow-up replaced 139 remaining milestone-coded titles and
-  corrected the harness corpus references in separate commits.
-- **Validation:** the title audit found zero remaining milestone-coded
-  literal titles. All 78 focused harness tests passed. See the pull request
-  for staged and full verification results.
-- **Not completed / risks:** review of the follow-up, hosted checks, and merge are pending.
-- **Next first action:** review the title and harness reference commits and
-  the verification results on the AFS-3 pull request.
