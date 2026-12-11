@@ -206,7 +206,9 @@ describe("Task and session summary store structure", () => {
         "task-session-summary-store",
       );
     }
-    for (const file of ["packages/cli/src/summary-command.ts"]) {
+    for (const file of [
+      "packages/cli/src/commands/summary/summary-command.ts",
+    ]) {
       const source = readFileSync(file, "utf8");
       expect(source).toContain('from "@intentloom/application"');
       expect(source).not.toContain("task-session-summary-store");

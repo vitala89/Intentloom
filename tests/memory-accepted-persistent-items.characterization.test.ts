@@ -11,7 +11,7 @@ import {
   supersedePersistentMemory,
 } from "@intentloom/application";
 import { validatePersistentMemoryItem } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Accepted persistent memory", () => {
   it("requires approval evidence before an item can be accepted", async () => {

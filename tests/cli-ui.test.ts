@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createMemoryFileSystem, initProject } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { runCliEntry } from "../packages/cli/src/cli-entry.js";
 
 const catalogRoot = resolve("catalog");

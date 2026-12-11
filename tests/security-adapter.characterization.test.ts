@@ -10,7 +10,7 @@ import {
   validateSecurityFinding,
   type SecurityAdapterCategory,
 } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { securityFindingPath } from "../packages/application/src/security/security-finding-store.js";
 
 const root = "/project";

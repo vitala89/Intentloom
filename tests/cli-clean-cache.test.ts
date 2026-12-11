@@ -6,7 +6,7 @@ import {
   writeCachedProviderResult,
   type ProviderCacheStore,
 } from "../packages/evidence-provider/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { runCliEntry } from "../packages/cli/src/cli-entry.js";
 
 class MemoryProviderCacheStore implements ProviderCacheStore {

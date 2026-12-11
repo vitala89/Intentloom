@@ -9,7 +9,7 @@ import {
   listProceduralMemorySummary,
   prepareSkillMutationPlan,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Accepted Procedural Memory Operations", () => {
   const proposalData = {

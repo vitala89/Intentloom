@@ -8,7 +8,7 @@ import {
   formatJsonOutcome,
   mapDryRunToCliOutcome,
   mapTransactionResultToCliOutcome,
-} from "../packages/cli/src/mutation-outcome.js";
+} from "../packages/cli/src/output/output-mutation-outcome.js";
 
 function emptyPlan() {
   return { changes: [], diagnostics: [] };

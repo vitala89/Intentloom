@@ -5,7 +5,7 @@ import {
   createMemoryFileSystem,
   type FileSystem,
 } from "../packages/application/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 const scorecard: HarnessScorecard = {
   schemaVersion: 1,

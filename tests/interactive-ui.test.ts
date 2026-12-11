@@ -5,7 +5,7 @@ import {
   getInteractiveWorkspaceState,
   initProject,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Interactive Surfaces: Read-Only TUI and Desktop Application Shell", () => {
   it("collects structured workspace state across doctor, security audit, and sessions", async () => {

@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createMemoryFileSystem } from "../packages/application/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { runCliEntry } from "../packages/cli/src/cli-entry.js";
-import { formatEngineeringConformanceHuman } from "../packages/cli/src/formatters.js";
+import { formatEngineeringConformanceHuman } from "../packages/cli/src/output/output-formatters.js";
 import { evaluateEngineeringConformance } from "../packages/evidence-analysis/src/index.js";
 
 describe("engineering conformance CLI", () => {

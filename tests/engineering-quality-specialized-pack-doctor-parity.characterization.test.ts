@@ -4,7 +4,7 @@ import { doctorProject } from "@intentloom/application";
 import { SPECIALIZED_PACK_INTEGRITY_INVALID } from "@intentloom/application";
 import { createDoctorRequest } from "@intentloom/protocol";
 import { handleProjectDoctorRequest } from "../packages/daemon/src/project-health-handlers.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import {
   adoptedProject,
   applyActivatedPack,

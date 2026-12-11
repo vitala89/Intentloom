@@ -13,7 +13,7 @@ import {
   validateTaskSummary,
   type TaskSummary,
 } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Task & Session Summaries", () => {
   it("validates task summary and session summary schemas", () => {

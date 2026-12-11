@@ -394,7 +394,10 @@ describe("Project root characterization", () => {
   });
 
   it("keeps the CLI off application root checks and the daemon on timelineProject", () => {
-    const cli = readFileSync("packages/cli/src/timeline-command.ts", "utf8");
+    const cli = readFileSync(
+      "packages/cli/src/commands/timeline/timeline-command.ts",
+      "utf8",
+    );
     const daemon = readFileSync("packages/daemon/src/bin.ts", "utf8");
     expect(cli).not.toContain("assertCanonicalProjectRoot");
     expect(cli).toContain("collectGitEvidence");

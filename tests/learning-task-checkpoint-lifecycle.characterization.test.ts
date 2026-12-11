@@ -13,7 +13,7 @@ import {
   validateTaskCheckpoint,
   type TaskCheckpoint,
 } from "@intentloom/protocol";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Pause, Redirect, Checkpoint, and Resume", () => {
   it("validates task checkpoint schema", () => {

@@ -195,7 +195,7 @@ describe("Semantic ranking structure", () => {
     for (const file of typescriptFiles(`${sourceRoot}/neutron`)) {
       expect(readFileSync(file, "utf8")).not.toContain("semantic-ranking");
     }
-    for (const file of ["packages/cli/src/rank-command.ts"]) {
+    for (const file of ["packages/cli/src/commands/rank/rank-command.ts"]) {
       const source = readFileSync(file, "utf8");
       expect(source).toContain('@intentloom/application"');
       expect(source).not.toContain("semantic-ranking");

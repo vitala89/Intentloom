@@ -12,7 +12,7 @@ import {
 } from "../packages/application/src/index.js";
 import { startLocalDaemon } from "../packages/daemon/src/index.js";
 import { createDoctorRequest } from "../packages/protocol/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { runCliEntry } from "../packages/cli/src/cli-entry.js";
 
 const catalogRoot = resolve("catalog");

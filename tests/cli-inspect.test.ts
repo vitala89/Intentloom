@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createMemoryFileSystem } from "../packages/application/src/index.js";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { runCliEntry } from "../packages/cli/src/cli-entry.js";
 
 describe("inspect CLI", () => {

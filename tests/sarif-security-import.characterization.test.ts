@@ -12,7 +12,7 @@ import {
   updateSecurityBaseline,
 } from "@intentloom/application";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { securityFindingPath } from "../packages/application/src/security/security-finding-store.js";
 import {
   applicationCycles,

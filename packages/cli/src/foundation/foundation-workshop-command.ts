@@ -26,7 +26,7 @@ import {
 import {
   runFoundationBlueprintCommand,
   type FoundationBlueprintCommand,
-} from "./foundation-blueprint-command.js";
+} from "./foundation-blueprint-operation.js";
 
 type FoundationWorkshopCommand =
   | "get"

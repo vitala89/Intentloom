@@ -9,7 +9,7 @@ import {
   startWorkspaceConversation,
   writeSandboxCapabilityPolicy,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Agent Workspace: Plan, Review, and Transactional Apply Modes", () => {
   it("promotes workspace conversation to proposal in plan mode", async () => {

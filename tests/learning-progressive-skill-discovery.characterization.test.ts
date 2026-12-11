@@ -5,7 +5,7 @@ import {
   discoverSkills,
   getSkillAtLevel,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("Progressive Skill Discovery", () => {
   const sampleSkill1 = `---

@@ -202,7 +202,7 @@ describe("Bounded project context structure", () => {
     expect(collector).toContain("getBoundedProjectContext");
     expect(collector).toContain('from "../../index.js"');
     const contextCommand = readFileSync(
-      "packages/cli/src/context-command.ts",
+      "packages/cli/src/commands/context/context-command.ts",
       "utf8",
     );
     expect(contextCommand).toContain('from "@intentloom/application"');

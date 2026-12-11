@@ -4,7 +4,7 @@ import {
   createMemoryFileSystem,
   planPackUpdate,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 describe("pack update CLI (intentloom update)", () => {
   it("generates update proposal plan for target pack version", async () => {

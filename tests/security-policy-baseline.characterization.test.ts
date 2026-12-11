@@ -17,7 +17,7 @@ import {
   type FileSystem,
   type SecurityPolicy,
 } from "@intentloom/application";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 import {
   applicationCycles,

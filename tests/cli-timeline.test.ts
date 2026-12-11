@@ -2,9 +2,9 @@ import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { runCli } from "../packages/cli/src/command.js";
+import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { runCliEntry } from "../packages/cli/src/cli-entry.js";
-import { formatTimeline } from "../packages/cli/src/formatters.js";
+import { formatTimeline } from "../packages/cli/src/output/output-formatters.js";
 import { createReleaseTimeline } from "../packages/evidence-git/src/index.js";
 
 describe("timeline CLI", () => {

@@ -11,7 +11,7 @@ import {
 import { runGraphCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-graph-command.js";
 import { runPacksCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-catalog-command.js";
 import { runQualityCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-standards-command.js";
-import { runSpecializedPacksCliCommand } from "../packages/cli/src/engineering-quality/engineering-quality-specialized-packs-command.js";
+import { runSpecializedPacksCliCommand } from "../packages/cli/src/commands/specialized-packs/specialized-packs-catalog-command.js";
 import {
   FIRST_PARTY_CATALOG_ENTRIES,
   buildQualityCatalogViewModel,
