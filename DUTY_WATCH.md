@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-11, AFS-5 part 1 platform import cycles
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/remove-platform-import-cycles`.
+  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fremove-platform-import-cycles).
+- **Objective:** complete the owner-approved AFS-5 part 1 behavior-preserving
+  refactor in protocol, validator, and evidence provider.
+- **Completed:** extracted shared declarations to their owning contract modules,
+  routed internal imports directly, moved the validator scenario re-export to
+  the root, and removed eight cycle exceptions. Git also confirmed AFS-4c
+  merged in PR #709, which is now recorded in Project State.
+- **Validation:** 180 characterization tests passed before and after. The
+  exported-name diff is empty for TypeScript declarations and runtime exports
+  across all 19 entry points. The dependency checker found seven grandfathered
+  cycles and zero layer violations. See the pull request for full verification.
+- **Not completed / risks:** independent review and hosted checks are pending.
+  The four CLI cycle exceptions remain for the rest of AFS-5.
+- **Next first action:** review the imports, public export comparison, and
+  hosted checks on the linked pull request.
+
 ### 2026-12-11, AFS-4c engineering quality CLI presentation
 
 - **Status:** complete for implementation and local verification.
@@ -237,19 +258,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** independent review and hosted checks are pending.
 - **Next first action:** review the benchmark output comparison and track
   the hosted checks on the linked pull request.
-
-### 2026-12-09, Desktop and workspace READMEs
-
-- **Status:** complete for documentation and local validation.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `docs/desktop-and-package-readmes`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fdesktop-and-package-readmes).
-- **Objective:** document how to develop Desktop and navigate the workspace.
-- **Completed:** added the Desktop development guide and workspace package
-  entry points, dependency notes, and test locations. Updated the root
-  architecture diagram and logo path. The repository has no screenshot assets.
-- **Validation:** see the linked pull request for staged checks and full
-  `pnpm verify` results.
-- **Not completed / risks:** pull request review and hosted checks are pending.
-- **Next first action:** review the architecture diagram and verify hosted
-  checks on the linked pull request.

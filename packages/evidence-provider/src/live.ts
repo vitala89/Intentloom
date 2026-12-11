@@ -1,4 +1,7 @@
-import type { ProviderEvidenceResult, ProviderName } from "./index.js";
+import type {
+  ProviderEvidenceResult,
+  ProviderName,
+} from "./provider-evidence/provider-evidence-contracts.js";
 import {
   readCachedProviderResult,
   type ProviderCacheOptions,

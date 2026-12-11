@@ -3,7 +3,7 @@ import type {
   ProviderEvidenceEvent,
   ProviderEvidenceResult,
   ProviderEventType,
-} from "./index.js";
+} from "./provider-evidence/provider-evidence-contracts.js";
 import { redactProviderString } from "./redaction.js";
 
 export interface ExternalMcpIngestOptions {

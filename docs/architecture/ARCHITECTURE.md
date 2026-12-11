@@ -291,7 +291,7 @@ packages/protocol/src/neutron/
 
 There is no `packages/protocol/src/neutron/index.ts`. Package subpath names stay `@intentloom/protocol/neutron-runtime`, `neutron-mutation`, `neutron-session`, and `neutron-graph`. Their files live at the paths above. The package root still exposes Neutron RPC symbols through `workspace-daemon-request.ts`.
 
-Runtime, session, graph, and mutation are the protocol cycle boundary. Imports between those directories are an explicit allowlist and must stay acyclic. Imports among `mutation/*` stay inside mutation. Three file cycles already existed and remain: the mutation contract with approval and the review artifact, the status result with its body parser, and Undo execution with its checker. Protocol modules define and parse contracts. They do not execute mutation, touch the filesystem, issue approval, or call application or daemon code.
+Runtime, session, graph, and mutation are the protocol cycle boundary. Imports between those directories are an explicit allowlist and must stay acyclic. Imports among `mutation/*` stay inside mutation. The mutation class, status result, and Undo execution contracts live in dedicated modules. Approval and review depend on the mutation class contract, while status and Undo parsers and their checkers depend on their respective contracts. The dependency check enforces acyclicity within the protocol package. Protocol modules define and parse contracts. They do not execute mutation, touch the filesystem, issue approval, or call application or daemon code.
 
 ### Validator Neutron layout
 

@@ -222,5 +222,4 @@ export function validateHarnessComparison(value: unknown): HarnessComparison {
 
 export * from "./harness-agent.js";
 export * from "./harness-voting.js";
-export * from "./harness-scenarios.js";
 export * from "./harness-benchmark.js";

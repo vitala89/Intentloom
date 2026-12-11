@@ -7,7 +7,7 @@ import {
   type NeutronMutationUndoExecutionPath,
   type NeutronMutationUndoExecutionResult,
   type NeutronMutationUndoExecutionVerification,
-} from "./neutron-mutation-undo-execution.js";
+} from "./neutron-mutation-undo-contracts.js";
 
 const SUCCESS = new Set<NeutronMutationUndoExecutionOutcome>([
   "undone",

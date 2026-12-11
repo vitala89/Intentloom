@@ -379,7 +379,10 @@ Evidence provider has no import-only cycle. One re-export cycle remains (eight f
 - Public behavior of protocol, validator, CLI, and evidence-provider stays the same.
 - `pnpm verify` passes.
 
-**Status.** Approved by the Project Owner on 2026-12-09.
+**Status.** Approved by the Project Owner on 2026-12-09. Part 1 removes the
+five protocol cycles, two validator cycles, and one evidence-provider cycle.
+The four CLI exceptions remain for a later part of AFS-5. The affected-file
+lists above record the pre-refactor inventory.
 
 ## AFS-6: Revisit dependency-cruiser after stable TypeScript 7.1
 

@@ -19,7 +19,7 @@ import {
   NEUTRON_MUTATION_VERIFICATION_STATUSES,
   type NeutronMutationVerificationStatus,
 } from "../verification/neutron-mutation-verification.js";
-import type { NeutronMutationStatusResult } from "./neutron-mutation-status-result.js";
+import type { NeutronMutationStatusResult } from "./neutron-mutation-status-contracts.js";
 
 const LIST_LIMIT = 256;
 const DIAGNOSTIC_LIMIT = 500;

@@ -1,4 +1,4 @@
-import type { HarnessScorecard } from "./harness.js";
+import type { HarnessScorecard } from "./harness/harness-contracts.js";
 
 export type HarnessAdoptionGateActionKind =
   | "activate-external-skill"

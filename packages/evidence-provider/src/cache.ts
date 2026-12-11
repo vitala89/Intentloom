@@ -1,7 +1,10 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { ProviderEvidenceResult, ProviderName } from "./index.js";
+import type {
+  ProviderEvidenceResult,
+  ProviderName,
+} from "./provider-evidence/provider-evidence-contracts.js";
 
 export const PROVIDER_CACHE_TTL_MS = 15 * 60 * 1000;
 

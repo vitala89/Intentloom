@@ -1,6 +1,7 @@
 import type { ApprovedApplyPlan } from "../../approved-apply.js";
 import type { NeutronMutationApproval } from "./approval/neutron-mutation-approval.js";
 import type { NeutronSessionState } from "../runtime/neutron-runtime.js";
+import type { NeutronMutationClass } from "./neutron-mutation-contracts.js";
 
 export {
   NEUTRON_MUTATION_APPROVAL_SCHEMA_URN,
@@ -90,8 +91,10 @@ export const NEUTRON_MUTATION_PREFLIGHT_REQUEST_SCHEMA_URN =
 export const NEUTRON_MUTATION_PREFLIGHT_RESULT_SCHEMA_URN =
   "urn:intentloom:schema:neutron-mutation-preflight-result:1" as const;
 
-export const NEUTRON_MUTATION_CLASS = "approved-transaction-apply" as const;
-export type NeutronMutationClass = typeof NEUTRON_MUTATION_CLASS;
+export {
+  NEUTRON_MUTATION_CLASS,
+  type NeutronMutationClass,
+} from "./neutron-mutation-contracts.js";
 
 /**
  * Future host-bridge note: after Slice 2 validates a bound approval, only the

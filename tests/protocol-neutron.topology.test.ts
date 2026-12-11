@@ -17,6 +17,7 @@ const MUTATION_DIRECTORIES = [
 ];
 const MUTATION_ROOT_FILES = [
   "neutron-graph-mutation.ts",
+  "neutron-mutation-contracts.ts",
   "neutron-mutation.ts",
 ];
 const DUMPING_GROUND_NAMES = new Set([
@@ -42,7 +43,7 @@ const MUTATION_STAGE_IMPORTS = [
   "apply -> mutation/undo/neutron-mutation-undo-snapshot.ts",
   "apply -> mutation/verification/neutron-mutation-verification.ts",
   "approval -> mutation/apply/neutron-mutation-apply.ts",
-  "approval -> mutation/neutron-mutation.ts",
+  "approval -> mutation/neutron-mutation-contracts.ts",
   "approval -> mutation/verification/neutron-mutation-verification.ts",
   "mutation -> mutation/apply/neutron-mutation-apply.ts",
   "mutation -> mutation/approval/neutron-mutation-approval-intent.ts",
@@ -50,28 +51,13 @@ const MUTATION_STAGE_IMPORTS = [
   "mutation -> mutation/proposal/neutron-mutation-proposal-candidate.ts",
   "mutation -> mutation/review/neutron-mutation-review-artifact.ts",
   "mutation -> mutation/verification/neutron-mutation-verification.ts",
-  "review -> mutation/neutron-mutation.ts",
+  "review -> mutation/neutron-mutation-contracts.ts",
   "status -> mutation/apply/neutron-mutation-apply.ts",
   "status -> mutation/approval/neutron-mutation-approve-apply-fields.ts",
   "status -> mutation/verification/neutron-mutation-verification.ts",
   "verification -> mutation/approval/neutron-mutation-approve-apply-fields.ts",
   "verification -> mutation/status/neutron-mutation-status-result.ts",
   "verification -> mutation/status/neutron-mutation-status-rpc.ts",
-];
-const FILE_CYCLES = [
-  [
-    "mutation/approval/neutron-mutation-approval.ts",
-    "mutation/neutron-mutation.ts",
-    "mutation/review/neutron-mutation-review-artifact.ts",
-  ],
-  [
-    "mutation/status/neutron-mutation-status-result-body.ts",
-    "mutation/status/neutron-mutation-status-result.ts",
-  ],
-  [
-    "mutation/undo/neutron-mutation-undo-execution-check.ts",
-    "mutation/undo/neutron-mutation-undo-execution.ts",
-  ],
 ];
 const PACKAGE_EXPORTS: Readonly<Record<string, string>> = {
   ".": "./src/index.ts",
@@ -176,8 +162,8 @@ describe("protocol Neutron topology", () => {
     expect(subfeatureCycles(crossSubfeatureEdges())).toEqual([]);
   });
 
-  it("keeps file cycles inside the recorded mutation groups", () => {
-    expect(fileCycles()).toEqual(FILE_CYCLES);
+  it("keeps Neutron contract files acyclic", () => {
+    expect(fileCycles()).toEqual([]);
   });
 
   it("keeps runtime free of session, graph, and mutation imports", () => {

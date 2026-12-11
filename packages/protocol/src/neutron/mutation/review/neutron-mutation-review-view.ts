@@ -1,4 +1,4 @@
-import type { NeutronMutationClass } from "../neutron-mutation.js";
+import type { NeutronMutationClass } from "../neutron-mutation-contracts.js";
 import { PROTOCOL_VERSION } from "../../../jsonrpc.js";
 
 export const NEUTRON_MUTATION_REVIEW_VIEW_SCHEMA_URN =
