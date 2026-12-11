@@ -1,6 +1,5 @@
+import type { CliIo } from "../../dispatch/dispatch-contracts.js";
+
 export type SecurityCliExitCode = 0 | 2 | 3;
 
-export interface SecurityCliIo {
-  readonly stdout: (message: string) => void;
-  readonly stderr: (message: string) => void;
-}
+export type SecurityCliIo = CliIo;

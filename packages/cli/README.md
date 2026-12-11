@@ -71,3 +71,20 @@ See the [repository](https://github.com/vitala89/Intentloom),
   source aliases.
 - **Tests.** CLI and process suites live in [the repository test tree](https://github.com/vitala89/Intentloom/tree/main/tests)
   under `cli*.test.ts`.
+
+### Source layout
+
+- `src/bin.ts` starts the executable, `src/cli-entry.ts` preserves command
+  routing precedence, and `src/index.ts` is the package's compatibility facade.
+- `src/dispatch/` owns command selection, global usage, and the CLI contracts.
+  Only `cli-entry.ts` and `dispatch/dispatch-command.ts` reach into the command
+  tree from another CLI context.
+- `src/commands/<command>/` contains the command entry and its argument parser.
+  Commands import within their own directory or from named contexts outside the
+  command tree.
+- `src/arguments/`, `src/output/`, `src/project/`, and `src/provider-cache/`
+  own shared parsing, formatting, project metadata, and cache operations.
+  Feature contexts such as `src/foundation/` and `src/engineering-quality/`
+  own reusable presentation and operations.
+
+Run `pnpm deps:check` from the repository root to verify the import rules.

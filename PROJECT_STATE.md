@@ -127,9 +127,10 @@ before a new release or implementation milestone is declared complete.
    and removed four CLI cycles and the application extension-update cycle.
    The application root-barrel and Neutron mutation exceptions still point to
    their stabilization work.
-   The [AFS-7 CLI layout design](docs/designs/cli-source-layout/SYSTEM_DESIGN.md)
-   is proposed for Project Owner review. AFS-6 is separately blocked on stable
-   TypeScript 7.1.
+   The Project Owner approved the [AFS-7 CLI layout design](docs/designs/cli-source-layout/SYSTEM_DESIGN.md),
+   which merged in [PR #712](https://github.com/vitala89/Intentloom/pull/712).
+   The implementation is ready for review. AFS-6 is separately blocked on
+   stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 2. **P1K.13 workspace composition bindings and P1K.14 to P1K.17** are
    deferred until the ordered audit follow-up work is complete. P1K.13's

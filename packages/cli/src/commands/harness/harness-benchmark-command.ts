@@ -19,27 +19,6 @@ export interface HarnessBenchmarkCliArguments {
   readonly output?: string;
 }
 
-export function parseNonNegativeInteger(value: string, flag: string): number {
-  const parsed = Number(value);
-  if (!Number.isInteger(parsed) || parsed < 0)
-    throw new Error(`${flag} must be a non-negative integer`);
-  return parsed;
-}
-
-export function parseBenchmarkProfile(
-  value: string,
-): HarnessBenchmarkExecutionProfile {
-  if (
-    value !== "calibration" &&
-    value !== "local-repeat" &&
-    value !== "matrix-observation"
-  )
-    throw new Error(
-      "harness benchmark --profile must be calibration, local-repeat, or matrix-observation",
-    );
-  return value;
-}
-
 function formatBenchmark(result: HarnessBenchmarkResult): string {
   const stageLines = result.stageSummaries.map(
     (summary) =>
