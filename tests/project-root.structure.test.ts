@@ -133,8 +133,8 @@ describe("Project root and timeline structure", () => {
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     const leafMetrics = measureProductionSource(leafSource, leafPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 629,
-      physicalLines: 659,
+      effectiveCodeLines: 574,
+      physicalLines: 603,
     });
     expect(leafMetrics).toMatchObject({
       effectiveCodeLines: 64,

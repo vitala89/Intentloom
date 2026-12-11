@@ -2,11 +2,11 @@
 
 The Project Owner assigns the number and the approval for each slice.
 The work order is AFS-1, AFS-2, AFS-3, AFS-4, AFS-5, and AFS-7.
-AFS-1 is complete, so AFS-2 is next. AFS-7 is proposed. AFS-6 is outside
+The ordered work is complete through AFS-7 (PR #713). AFS-6 is outside
 this sequence and is blocked on stable TypeScript 7.1.
 
-P1K.13 and later P1K stages are deferred until the ordered audit follow-up
-work is complete. Approved by the Project Owner on 2026-12-09.
+The Project Owner authorized P1K.13 after the ordered work was complete.
+See the [stabilization plan](README.md) for the later P1K stages.
 
 Names and the grandfather list follow
 [naming conventions](../../governance/NAMING_CONVENTIONS.md). The lists below
@@ -409,7 +409,7 @@ re-export cycle coverage, and shrink-only exception enforcement.
 **Status.** The Project Owner approved the
 [CLI source layout design](../../designs/cli-source-layout/SYSTEM_DESIGN.md),
 which merged in [PR #712](https://github.com/vitala89/Intentloom/pull/712).
-The implementation is ready for review.
+The implementation merged in [PR #713](https://github.com/vitala89/Intentloom/pull/713).
 
 **Scope.** Organize `packages/cli/src` into command and shared contexts under
 [Source layout](../../governance/NAMING_CONVENTIONS.md#source-layout).

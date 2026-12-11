@@ -238,8 +238,8 @@ describe("Continuous security audit structure", () => {
       "packages/application/src/index.ts",
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 629,
-      physicalLines: 659,
+      effectiveCodeLines: 574,
+      physicalLines: 603,
     });
     const landed = {
       "security/security-audit-report-store.ts": {

@@ -247,8 +247,8 @@ describe("Generated-file transaction structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 629,
-      physicalLines: 659,
+      effectiveCodeLines: 574,
+      physicalLines: 603,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(4547);
     const declaredMetrics = measureProductionSource(

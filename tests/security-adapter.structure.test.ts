@@ -297,8 +297,8 @@ describe("Security adapter structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 629,
-      physicalLines: 659,
+      effectiveCodeLines: 574,
+      physicalLines: 603,
     });
 
     expect(metricsByFile[securityModules[0]]).toMatchObject({

@@ -58,6 +58,24 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-12, Workspace composition bindings
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/workspace-composition-bindings`.
+  [Implementation pull request](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fworkspace-composition-bindings).
+- **Objective:** implement the authorized P1K.13 workspace composition extraction.
+- **Completed:** committed characterization first, then moved the three
+  declarations to their owning modules and lowered the barrel baseline.
+  Section 28.22 records the approved adjustments and measurements.
+- **Validation:** all 23 characterization tests passed before and after the
+  move. Exact cycle arrays matched the post-cleanup baseline. The pull
+  request records local verification and hosted checks on its final head.
+- **Not completed / risks:** independent review and merge remain open.
+  AFS-6 remains deferred.
+- **Next first action:** independently review the two commits, their
+  verification evidence, and the dependency and public surface assertions.
+
 ### 2026-12-11, Agent token tooling guide
 
 - **Status:** complete for documentation and local verification.
@@ -250,23 +268,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** AFS-4b passed review. Hosted checks on the
   revised head and merge are pending.
 - **Next first action:** confirm the hosted checks for PR #706.
-
-### 2026-12-10, AFS-4a foundation and inception CLI presentation
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/foundation-inception-presentation`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Ffoundation-inception-presentation).
-- **Objective:** implement AFS-4a of the
-  [approved design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md),
-  merged in PR #704 at `91980ef` and authorized by the Project Owner.
-- **Completed:** committed CLI output characterization on the original code,
-  then moved the foundation and inception adapters and terminal renderers.
-  The CLI consumes the existing typed operations and keeps the legacy output.
-  Removed the three filename exceptions. The oldest watch entry rotated unchanged.
-- **Validation:** staged checks, the baseline and post-move byte comparisons,
-  packed binary checks, dependency and cycle checks, and full `pnpm verify`
-  passed locally. The pull request records the verification results.
-- **Not completed / risks:** pull request review and hosted checks are pending.
-- **Next first action:** review the characterization commit before the
-  extraction commit and confirm the hosted checks on this pull request.

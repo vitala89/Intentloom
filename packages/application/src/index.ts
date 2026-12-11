@@ -7,7 +7,6 @@ import type {
   TransactionOptions,
   TransactionResult,
 } from "./generated-file/transaction-contracts.js";
-import type { Plan } from "./project-change.js";
 import type {
   DetectedProfile,
   EngineeringProfile,
@@ -25,9 +24,7 @@ import { initProject } from "./project-lifecycle/project-init.js";
 import { diffProject } from "./project-lifecycle/project-plan.js";
 import { executeProjectSync } from "./project-lifecycle/project-sync.js";
 import {
-  type DoctorFinding,
   type InitOptions,
-  type ProjectInspection,
   type SyncDryRunResult,
   type SyncOptions,
 } from "./project-lifecycle/project-lifecycle-contracts.js";
@@ -516,11 +513,6 @@ export { correlateSecurityFindings } from "./security/security-adapter-correlati
 export { runLocalSecurityAdapters } from "./security/security-adapter-run.js";
 
 import {
-  assembleInteractiveWorkspaceState,
-  assembleLocalWorkspaceSyncState,
-  type LocalWorkspaceSyncState,
-} from "./workspace/interactive-workspace-read-model.js";
-import {
   getNeutronSubagentTask,
   listNeutronSubagentTasks,
   spawnNeutronSubagentTask,
@@ -531,50 +523,12 @@ export {
   listNeutronSubagentTasks,
   spawnNeutronSubagentTask,
 };
-export type { LocalWorkspaceSyncState };
+export type { LocalWorkspaceSyncState } from "./workspace/interactive-workspace-read-model.js";
 
-export interface InteractiveWorkspaceState {
-  readonly projectId: string;
-  readonly root: string;
-  readonly activeView:
-    | "inspect"
-    | "doctor"
-    | "diff"
-    | "timeline"
-    | "health"
-    | "security"
-    | "sessions";
-  readonly inspect: ProjectInspection | null;
-  readonly findings: readonly DoctorFinding[];
-  readonly diff: Plan | null;
-  readonly timeline: ProjectTimeline | null;
-  readonly auditReport: ContinuousSecurityAuditReport | null;
-  readonly sessions: readonly AgentSessionItem[];
-  readonly generatedAt: string;
-}
-
-export async function getInteractiveWorkspaceState(
-  options: {
-    root: string;
-    projectId?: string;
-    activeView?:
-      | "inspect"
-      | "doctor"
-      | "diff"
-      | "timeline"
-      | "health"
-      | "security"
-      | "sessions";
-  },
-  fs: FileSystem = nodeFileSystem,
-): Promise<InteractiveWorkspaceState> {
-  return assembleInteractiveWorkspaceState(options, fs, {
-    inspectProject,
-    doctorProject,
-    diffProject,
-    timelineProject,
-  });
-}
+export {
+  getInteractiveWorkspaceState,
+  type InteractiveWorkspaceState,
+} from "./workspace/workspace-interactive-composition.js";
 
 export {
   appendWorkspaceMessage,
@@ -630,17 +584,7 @@ export async function applyWorkspaceProposal(
   return applyWorkspaceProposalOperation(options, fs, adoptProject);
 }
 
-export async function syncLocalWorkspaceState(
-  options: { root: string; projectId?: string },
-  fs: FileSystem = nodeFileSystem,
-): Promise<LocalWorkspaceSyncState> {
-  return assembleLocalWorkspaceSyncState(options, fs, {
-    inspectProject,
-    doctorProject,
-    listWorkspaceConversations,
-    listNeutronSubagentTasks,
-  });
-}
+export { syncLocalWorkspaceState } from "./workspace/workspace-local-sync.js";
 export * from "./inception.js";
 export * from "./inception/inception-discovery.js";
 export * from "./inception/inception-blueprint.js";
