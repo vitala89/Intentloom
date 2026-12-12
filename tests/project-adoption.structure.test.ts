@@ -30,9 +30,6 @@ const importComponents = [
 
 const reexportComponents = [
   [
-    "approved-apply-engine.ts",
-    "bounded-execution-apply.ts",
-    "bounded-execution-workspace.ts",
     "existing-project-adoption-apply-gates.ts",
     "existing-project-adoption-apply-health.ts",
     "existing-project-adoption-apply.ts",
@@ -43,9 +40,6 @@ const reexportComponents = [
     "existing-project-adoption-prepared-plan.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
-    "harness/harness-benchmark-sample.ts",
-    "harness/harness-benchmark.ts",
-    "harness/harness.ts",
     "inception-flow.ts",
     "index.ts",
   ],
@@ -205,8 +199,8 @@ describe("Existing project adoption structure", () => {
     expect(members).not.toContain("approved-apply-baseline.ts");
     expect(members).not.toContain("generated-file-sync-declared.ts");
     expect(members).toContain("index.ts");
-    expect(members).toContain("approved-apply-engine.ts");
-    expect(applicationCycles(true)[0]).toHaveLength(18);
+    expect(members).not.toContain("approved-apply-engine.ts");
+    expect(applicationCycles(true)[0]).toHaveLength(12);
     const baseline = readFileSync(
       `${sourceRoot}/approved-apply-baseline.ts`,
       "utf8",
@@ -240,7 +234,10 @@ describe("Existing project adoption structure", () => {
     expect(declared).toContain(
       'import { ApplyBlockedBeforeWrite } from "./approved-apply-baseline.js"',
     );
-    expect(engine).toMatch(/from ["']\.\/index\.js["']/);
+    expect(engine).not.toMatch(/from ["'][^"']*index\.js["']/);
+    expect(engine).toContain(
+      'from "./generated-file/generated-file-synchronization.js"',
+    );
     expect(engine).toContain("synchronizeGeneratedFiles");
 
     for (const relativePath of modules) {
@@ -261,8 +258,8 @@ describe("Existing project adoption structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 574,
-      physicalLines: 603,
+      effectiveCodeLines: 556,
+      physicalLines: 584,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(2561);
     expect(indexMetrics.physicalLines).toBeLessThan(2736);

@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-12, Approved Apply dispatcher implementation
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Cursor (Grok 4.7).
+- **Branch / PR:** `refactor/approved-apply-dispatcher`,
+  [PR #719](https://github.com/vitala89/Intentloom/pull/719).
+- **Objective:** implement the Owner-approved P1K.14 Option B dispatcher
+  extraction from the design merged in PR #718.
+- **Completed:** characterized gate, metadata, baseline, and rollback
+  behavior, then moved `synchronizeGeneratedFiles` to the generated-file
+  leaf and retargeted the engine and harness sample. The barrel baseline
+  is now 556 / 584. Import-only cycles stay the Neutron trio. The
+  re-export barrel component is the predicted 12 members.
+- **Validation:** Stage A passed before and after the move (14 tests).
+  `pnpm deps:check` reported two grandfathered cycles and zero layer
+  violations. `pnpm verify` passed: 430 files, 3626 passed, 3 skipped.
+  `pnpm docs:build` completed and `git diff --check` was clean.
+- **Not completed / risks:** independent review and merge remain open.
+  The barrel is three lines above the in-memory 553 / 581 model. P1K.15
+  has not started.
+- **Next first action:** review the Stage A and Stage B commits, the
+  engine function hash, and the exact SCC arrays before merge.
+
 ### 2026-12-12, Approved Apply Dispatcher design gate
 
 - **Status:** complete for design preparation.
@@ -229,35 +252,3 @@ month, newest first. They are history, not current authority.
   The four CLI cycle exceptions remain for the rest of AFS-5.
 - **Next first action:** review the imports, public export comparison, and
   hosted checks on the linked pull request.
-
-### 2026-12-11, AFS-4c engineering quality CLI presentation
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/engineering-quality-cli-presentation`.
-  [PR #709](https://github.com/vitala89/Intentloom/pull/709).
-- **Objective:** implement the Project Owner-approved AFS-4c slice of the
-  [application CLI presentation design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md).
-- **Completed:** captured 126 output snapshots and two packed process cases
-  against the baseline. Moved engineering quality and specialized-pack
-  presentation into CLI, kept typed application contracts, and enabled the
-  application terminal boundary check. Removed the final CLI forwarding
-  filename exception. Retargeted the external apply import and narrowed the
-  application root-barrel cycle from 23 to 18 modules. The residual contains
-  no engineering quality module and still closes through approved apply,
-  existing-project adoption, bounded execution, and harness modules.
-- **Windows follow-up:** normalized the raw and JSON-escaped resolved fixture
-  root in both captured channels. The engineering quality fixtures already
-  emit stable paths. Both snapshot files retain their original bytes.
-- **Validation:** snapshots and packed process cases passed before and after
-  extraction. Staged checks and full `pnpm verify` passed (424 test files,
-  3,572 passed, 3 skipped). The dependency check reported zero violations.
-  New CLI source files range from 63 to 159 physical lines. Graphify was
-  refreshed locally.
-- **Windows follow-up validation:** both characterization files passed all 14
-  tests without snapshot updates. A Windows drive-root simulation passed.
-  Full `pnpm verify` passed again with 3,572 tests passed and three skipped.
-  [Hosted Compatibility jobs](https://github.com/vitala89/Intentloom/pull/709/checks).
-- **Not completed / risks:** independent review is pending.
-- **Next first action:** review the packed output, terminal boundary fixtures,
-  measured residual cycle, and Windows Compatibility results in the pull request.

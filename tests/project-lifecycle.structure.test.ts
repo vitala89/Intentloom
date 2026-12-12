@@ -36,9 +36,6 @@ const importComponents = [
 
 const reexportComponents = [
   [
-    "approved-apply-engine.ts",
-    "bounded-execution-apply.ts",
-    "bounded-execution-workspace.ts",
     "existing-project-adoption-apply-gates.ts",
     "existing-project-adoption-apply-health.ts",
     "existing-project-adoption-apply.ts",
@@ -49,9 +46,6 @@ const reexportComponents = [
     "existing-project-adoption-prepared-plan.ts",
     "existing-project-workspace.ts",
     "foundation-flow.ts",
-    "harness/harness-benchmark-sample.ts",
-    "harness/harness-benchmark.ts",
-    "harness/harness.ts",
     "inception-flow.ts",
     "index.ts",
   ],
@@ -236,8 +230,8 @@ describe("Project lifecycle structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 574,
-      physicalLines: 603,
+      effectiveCodeLines: 556,
+      physicalLines: 584,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(3760);
     expect(indexMetrics.physicalLines).toBeLessThan(3956);

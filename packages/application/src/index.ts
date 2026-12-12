@@ -1,8 +1,5 @@
 // Private project-operation layer. It must remain independent of CLI/process code.
-import type { GeneratedFile } from "@intentloom/core";
-import { synchronizeDeclaredProjectPaths } from "./generated-file-sync-declared.js";
-import { commitOwnedGeneratedFiles } from "./generated-file/generated-file-transaction.js";
-import { isDeclaredPathsOnlySyncMode } from "./generated-file/sync-mode.js";
+import { synchronizeGeneratedFiles } from "./generated-file/generated-file-synchronization.js";
 import type {
   TransactionOptions,
   TransactionResult,
@@ -314,23 +311,7 @@ export {
   type GeneratedFileSyncMode,
 } from "./generated-file-sync-declared.js";
 
-interface TransactionMetadata {
-  readonly manifest: string;
-  readonly sourceMap: string;
-}
-
-export async function synchronizeGeneratedFiles(
-  root: string,
-  files: readonly GeneratedFile[],
-  fs: FileSystem,
-  options: TransactionOptions = {},
-  validatedMetadata?: TransactionMetadata,
-): Promise<TransactionResult> {
-  if (isDeclaredPathsOnlySyncMode(options.syncMode)) {
-    return synchronizeDeclaredProjectPaths(root, files, fs, options);
-  }
-  return commitOwnedGeneratedFiles(root, files, fs, options, validatedMetadata);
-}
+export { synchronizeGeneratedFiles };
 
 export async function syncProject(
   options: SyncOptions,
