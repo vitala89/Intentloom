@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-12.
+Last verified: 2026-12-13.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -138,18 +138,17 @@ before a new release or implementation milestone is declared complete.
    [PR #719](https://github.com/vitala89/Intentloom/pull/719).
    P1K.15 is closed from the AFS-4c evidence in
    [PR #709](https://github.com/vitala89/Intentloom/pull/709).
-   The Project Owner approved the P1K.16 adoption-retarget design in
-   [PR #720](https://github.com/vitala89/Intentloom/pull/720)
-   (`b90303cf1b7bc5c67652ca288afc95a057ef94ba`) on 2026-12-12.
-   The implementation merged in
+   P1K.16 is closed. The implementation merged in
    [PR #721](https://github.com/vitala89/Intentloom/pull/721)
-   as squash `323f9d9`, which still had file-wide `no-shadow` disables.
-   The remaining correction is open in
-   [PR #722](https://github.com/vitala89/Intentloom/pull/722).
-   Its net diff against `main` is the reviewed function-scoped
-   suppressions. The owner merges PR #722. Do not revert the
-   implementation again.
-   P1K.17 remains deferred.
+   as squash `323f9d9`.
+   [PR #723](https://github.com/vitala89/Intentloom/pull/723)
+   merged the reviewed tree onto the recovery branch.
+   [PR #722](https://github.com/vitala89/Intentloom/pull/722)
+   merged the function-scoped `no-shadow` correction as `8c7522e`.
+   Do not revert that implementation.
+   The export-only design gate is
+   [section 31](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
+   Its implementation has not started.
    P1K.13 merged in
    [PR #717](https://github.com/vitala89/Intentloom/pull/717).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
