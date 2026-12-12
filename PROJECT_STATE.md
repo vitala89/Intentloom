@@ -138,9 +138,10 @@ before a new release or implementation milestone is declared complete.
    [PR #719](https://github.com/vitala89/Intentloom/pull/719).
    P1K.15 is closed from the AFS-4c evidence in
    [PR #709](https://github.com/vitala89/Intentloom/pull/709).
-   The P1K.16 adoption-retarget design is proposed in
+   The Project Owner approved the P1K.16 adoption-retarget design in
    [PR #720](https://github.com/vitala89/Intentloom/pull/720)
-   and awaits explicit Owner approval before implementation.
+   (`b90303cf1b7bc5c67652ca288afc95a057ef94ba`) on 2026-12-12.
+   Implementation is in progress. Main CI at that SHA passed.
    P1K.17 remains deferred. P1K.13 merged in
    [PR #717](https://github.com/vitala89/Intentloom/pull/717).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
