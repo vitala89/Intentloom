@@ -6956,14 +6956,33 @@ to that measurement. The other moved files measured:
 | Module                                        | Effective / physical |
 | --------------------------------------------- | -------------------: |
 | `project-lifecycle/project-sync.ts`           |             99 / 104 |
-| `project-adoption/generated-file-adoption.ts` |            240 / 253 |
-| `workspace/workspace-proposal-lifecycle.ts`   |            159 / 175 |
+| `project-adoption/generated-file-adoption.ts` |            240 / 256 |
+| `workspace/workspace-proposal-lifecycle.ts`   |            165 / 180 |
 | `existing-project-adoption-apply.ts`          |            256 / 263 |
 
-The two adoption and workspace files are one physical line above the
-unformatted model because each file disables `no-shadow` for the shared
-port name. That comment is outside the hashed functions. Import-only and
-re-export-inclusive cycles are both exactly:
+Review of PR #721 replaced the two file-wide `no-shadow` disables with
+function-scoped suppressions. The rule is `no-shadow`. Each suppressed
+function has one port parameter that shadows the imported binding, and the
+limit is no unsuppressed shadow. Renaming `adoptGeneratedFiles`'s parameter
+would change its approved hash. The other four suppressions keep that
+function's port name, or the workspace operation port name, aligned until
+the next edit of that function, which should rename the parameter and
+remove the suppression. The scope is the individual function. The owners
+are Project Adoption and Workspace proposals. The comments sit outside the
+hashed function text.
+
+PR #721 then merged to `main` as squash `323f9d9` while those suppressions
+were still file-wide. The recovery branch reverted that squash and
+[PR #723](https://github.com/vitala89/Intentloom/pull/723) merged the
+reviewed tree back onto the branch. The net diff of
+[PR #722](https://github.com/vitala89/Intentloom/pull/722) against `main`
+is this function-scoped correction, not another revert of the
+implementation. The `index.ts` baseline stays 488 / 511. The approved
+function hashes and the Neutron-only component stay as recorded here. Do
+not revert the implementation again. The owner merges PR #722. P1K.17 has
+not started.
+
+Import-only and re-export-inclusive cycles are both exactly:
 
 ```text
 neutron/mutation/apply/neutron-mutation-apply-durable-record.ts

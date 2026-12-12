@@ -141,9 +141,15 @@ before a new release or implementation milestone is declared complete.
    The Project Owner approved the P1K.16 adoption-retarget design in
    [PR #720](https://github.com/vitala89/Intentloom/pull/720)
    (`b90303cf1b7bc5c67652ca288afc95a057ef94ba`) on 2026-12-12.
-   The implementation is open in
-   [PR #721](https://github.com/vitala89/Intentloom/pull/721).
-   P1K.17 remains deferred. Do not merge PR #721 from this record.
+   The implementation merged in
+   [PR #721](https://github.com/vitala89/Intentloom/pull/721)
+   as squash `323f9d9`, which still had file-wide `no-shadow` disables.
+   The remaining correction is open in
+   [PR #722](https://github.com/vitala89/Intentloom/pull/722).
+   Its net diff against `main` is the reviewed function-scoped
+   suppressions. The owner merges PR #722. Do not revert the
+   implementation again.
+   P1K.17 remains deferred.
    P1K.13 merged in
    [PR #717](https://github.com/vitala89/Intentloom/pull/717).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
