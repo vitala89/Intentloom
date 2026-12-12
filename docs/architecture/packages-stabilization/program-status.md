@@ -243,9 +243,12 @@ was approved by the Project Owner on 2026-12-12 against
 [PR #719](https://github.com/vitala89/Intentloom/pull/719)
 (`aea531da5380cc0831152fba93b0be60a956b15e`). P1K.15 is closed by
 reconciliation with AFS-4c, PR #709. The Project Owner approved the P1K.16 design on 2026-12-12 against
-`b90303cf1b7bc5c67652ca288afc95a057ef94ba`. The implementation is open in
-[PR #721](https://github.com/vitala89/Intentloom/pull/721).
-P1K.17 remains deferred. Do not merge that pull request from this record.
+`b90303cf1b7bc5c67652ca288afc95a057ef94ba`. The implementation merged in
+[PR #721](https://github.com/vitala89/Intentloom/pull/721)
+as squash `323f9d9`. The scoped `no-shadow` correction is open in
+[PR #722](https://github.com/vitala89/Intentloom/pull/722).
+The owner merges that pull request. Do not revert the implementation again.
+P1K.17 remains deferred.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the

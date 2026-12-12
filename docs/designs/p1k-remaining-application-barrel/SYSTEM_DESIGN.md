@@ -6969,8 +6969,20 @@ function's port name, or the workspace operation port name, aligned until
 the next edit of that function, which should rename the parameter and
 remove the suppression. The scope is the individual function. The owners
 are Project Adoption and Workspace proposals. The comments sit outside the
-hashed function text. Import-only and
-re-export-inclusive cycles are both exactly:
+hashed function text.
+
+PR #721 then merged to `main` as squash `323f9d9` while those suppressions
+were still file-wide. The recovery branch reverted that squash and
+[PR #723](https://github.com/vitala89/Intentloom/pull/723) merged the
+reviewed tree back onto the branch. The net diff of
+[PR #722](https://github.com/vitala89/Intentloom/pull/722) against `main`
+is this function-scoped correction, not another revert of the
+implementation. The `index.ts` baseline stays 488 / 511. The approved
+function hashes and the Neutron-only component stay as recorded here. Do
+not revert the implementation again. The owner merges PR #722. P1K.17 has
+not started.
+
+Import-only and re-export-inclusive cycles are both exactly:
 
 ```text
 neutron/mutation/apply/neutron-mutation-apply-durable-record.ts
