@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete for design preparation.
 - **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `docs/adoption-import-retarget`.
+- **Branch / PR:** `docs/adoption-import-retarget`,
+  [PR #720](https://github.com/vitala89/Intentloom/pull/720).
 - **Objective:** Close P1K.15 from merged evidence and publish the P1K.16
   design gate.
 - **Completed:** Recorded the PR #719 merge and its hosted checks. Verified

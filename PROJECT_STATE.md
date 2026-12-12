@@ -139,7 +139,7 @@ before a new release or implementation milestone is declared complete.
    P1K.15 is closed from the AFS-4c evidence in
    [PR #709](https://github.com/vitala89/Intentloom/pull/709).
    The P1K.16 adoption-retarget design is proposed in
-   [section 30](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#30-p1k15-closure-and-p1k16-adoption-import-retarget--design-first-gate)
+   [PR #720](https://github.com/vitala89/Intentloom/pull/720)
    and awaits explicit Owner approval before implementation.
    P1K.17 remains deferred. P1K.13 merged in
    [PR #717](https://github.com/vitala89/Intentloom/pull/717).
