@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as application from "../packages/application/src/index.js";
+import { syncProject as syncProjectOwner } from "../packages/application/src/project-lifecycle/project-sync.js";
 import { ArtifactValidationFailure } from "../packages/application/src/artifact-validation-failure.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 import { applicationCycles } from "./application-source-cycles.js";
@@ -34,23 +35,7 @@ const importComponents = [
   ],
 ];
 
-const reexportComponents = [
-  [
-    "existing-project-adoption-apply-gates.ts",
-    "existing-project-adoption-apply-health.ts",
-    "existing-project-adoption-apply.ts",
-    "existing-project-adoption-approval.ts",
-    "existing-project-adoption-decisions.ts",
-    "existing-project-adoption-plan.ts",
-    "existing-project-adoption-prepared-plan-revalidate.ts",
-    "existing-project-adoption-prepared-plan.ts",
-    "existing-project-workspace.ts",
-    "foundation-flow.ts",
-    "inception-flow.ts",
-    "index.ts",
-  ],
-  importComponents[0],
-];
+const reexportComponents = importComponents;
 
 function functionSlices(source: string): { name: string; source: string }[] {
   const slices: { name: string; source: string }[] = [];
@@ -133,12 +118,17 @@ describe("Project lifecycle structure", () => {
       `${sourceRoot}/project-lifecycle/project-sync.ts`,
       "utf8",
     );
-    expect(indexSource).toMatch(
+    expect(syncSource).toMatch(
       /export async function syncProject\(\s*options: SyncOptions,\s*fs: FileSystem,\s*transactionOptions: TransactionOptions = \{\},/,
     );
-    expect(indexSource).toMatch(
+    expect(syncSource).toMatch(
       /return executeProjectSync\(\s*options,\s*fs,\s*transactionOptions,\s*synchronizeGeneratedFiles,/,
     );
+    expect(indexSource).toContain(
+      'export { syncProject } from "./project-lifecycle/project-sync.js"',
+    );
+    expect(indexSource).not.toMatch(/export async function syncProject\(/);
+    expect(application.syncProject).toBe(syncProjectOwner);
     expect(syncSource).not.toContain("approved-apply");
     expect(syncSource).not.toContain("synchronizeDeclaredProjectPaths");
     expect(syncSource).not.toContain("executeApprovedApplyPlan");
@@ -230,8 +220,8 @@ describe("Project lifecycle structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 556,
-      physicalLines: 584,
+      effectiveCodeLines: 488,
+      physicalLines: 511,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(3760);
     expect(indexMetrics.physicalLines).toBeLessThan(3956);

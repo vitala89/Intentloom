@@ -1,11 +1,9 @@
 import type { ExistingProjectAdoptionApplyViewModel } from "@intentloom/protocol";
 import type { FileSystem } from "./host-file-system.js";
-import {
-  diffProject,
-  doctorProject,
-  inspectProject,
-  type InitOptions,
-} from "./index.js";
+import { doctorProject } from "./project-lifecycle/doctor-project.js";
+import { inspectProject } from "./project-lifecycle/project-inspection.js";
+import type { InitOptions } from "./project-lifecycle/project-lifecycle-contracts.js";
+import { diffProject } from "./project-lifecycle/project-plan.js";
 
 function secretLikePath(path: string): boolean {
   return path

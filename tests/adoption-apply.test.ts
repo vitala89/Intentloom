@@ -13,6 +13,16 @@ const options = {
 };
 
 describe("adoption apply", () => {
+  it("keeps public adoption arity and the empty transaction default", async () => {
+    expect(adoptProject.length).toBe(2);
+    const fs = createMemoryFileSystem({ "/project/README.md": "project\n" });
+    const dry = { ...options, dryRun: true };
+    const omitted = await adoptProject(dry, fs);
+    const explicit = await adoptProject(dry, fs, {});
+    expect(omitted).toEqual(explicit);
+    expect(fs.files.size).toBe(1);
+  });
+
   it("transactionally applies a reviewed clean proposal and is idempotent", async () => {
     const fs = createMemoryFileSystem({ "/project/README.md": "project\n" });
     const first = await adoptProject(options, fs);

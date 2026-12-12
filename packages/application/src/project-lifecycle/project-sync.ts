@@ -9,6 +9,7 @@ import type {
   TransactionOptions,
   TransactionResult,
 } from "../generated-file/transaction-contracts.js";
+import { synchronizeGeneratedFiles } from "../generated-file/generated-file-synchronization.js";
 import type { FileSystem } from "../host-file-system.js";
 import type { Change, Plan } from "../project-change.js";
 import { desired } from "./desired-generated-state.js";
@@ -87,4 +88,17 @@ function rejectedSyncResult(
     consistencyValidated: false,
     cleanupCompleted: false,
   };
+}
+
+export async function syncProject(
+  options: SyncOptions,
+  fs: FileSystem,
+  transactionOptions: TransactionOptions = {},
+): Promise<SyncDryRunResult | TransactionResult> {
+  return executeProjectSync(
+    options,
+    fs,
+    transactionOptions,
+    synchronizeGeneratedFiles,
+  );
 }

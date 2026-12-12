@@ -140,6 +140,17 @@ describe("Project lifecycle behavior", () => {
     ).toBe(true);
   });
 
+  it("keeps public sync arity and the empty transaction default", async () => {
+    expect(syncProject.length).toBe(2);
+    const fs = createMemoryFileSystem();
+    const options = { ...projectOptions, catalogRoot, dryRun: true };
+    const omitted = await syncProject(options, fs);
+    const explicit = await syncProject(options, fs, {});
+    expect(omitted).toEqual(explicit);
+    expect("dryRun" in omitted).toBe(true);
+    expect(fs.files.size).toBe(0);
+  });
+
   it("writes ordinary sync through the generated-file transaction", async () => {
     const fs = createMemoryFileSystem();
     const result = await syncProject(projectOptions, fs);

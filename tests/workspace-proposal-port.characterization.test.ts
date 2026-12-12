@@ -308,6 +308,9 @@ describe("Workspace proposal adoption port", () => {
   });
 
   it("keeps public memory-filesystem wrappers compatible with port-injected adoptProject", async () => {
+    expect(promoteWorkspaceConversationToProposal.length).toBe(1);
+    expect(reviewWorkspaceProposal.length).toBe(1);
+    expect(applyWorkspaceProposal.length).toBe(1);
     const fs = createMemoryFileSystem();
     await initProject({ root, adapters: ["codex"] }, fs);
     const conv = await startWorkspaceConversation(

@@ -487,7 +487,7 @@ describe("SARIF security import extraction", () => {
     const reexportComponents = applicationCycles(true);
     expect(importComponents.map((component) => component.length)).toEqual([3]);
     expect(reexportComponents.map((component) => component.length)).toEqual([
-      12, 3,
+      3,
     ]);
     expect(importComponents).toEqual([
       [
@@ -496,23 +496,10 @@ describe("SARIF security import extraction", () => {
         "neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts",
       ],
     ]);
-    expect(reexportComponents[0]).toEqual([
-      "existing-project-adoption-apply-gates.ts",
-      "existing-project-adoption-apply-health.ts",
-      "existing-project-adoption-apply.ts",
-      "existing-project-adoption-approval.ts",
-      "existing-project-adoption-decisions.ts",
-      "existing-project-adoption-plan.ts",
-      "existing-project-adoption-prepared-plan-revalidate.ts",
-      "existing-project-adoption-prepared-plan.ts",
-      "existing-project-workspace.ts",
-      "foundation-flow.ts",
-      "inception-flow.ts",
-      "index.ts",
-    ]);
+    expect(reexportComponents).toEqual(importComponents);
+    expect(reexportComponents.flat()).not.toContain("index.ts");
+    expect(reexportComponents.flat()).not.toContain("inception-flow.ts");
 
-    expect(reexportComponents[0]).toContain("index.ts");
-    expect(reexportComponents[1]).toEqual(importComponents[0]);
     const members = new Set(
       [...importComponents, ...reexportComponents].flat(),
     );

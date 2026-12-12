@@ -1,7 +1,9 @@
+/* oxlint-disable no-shadow -- the public wrappers and lifecycle operations share the adoptProject port name */
 import { dirname } from "node:path";
 import type { SandboxEvaluationResult } from "@intentloom/protocol";
 import type { AdoptionProposal } from "../project-adoption/generated-file-adoption-contracts.js";
-import type { FileSystem } from "../host-file-system.js";
+import { adoptProject } from "../project-adoption/generated-file-adoption.js";
+import { nodeFileSystem, type FileSystem } from "../host-file-system.js";
 import type { TransactionOptions } from "../generated-file/transaction-contracts.js";
 import type { InitOptions } from "../project-lifecycle/project-lifecycle-contracts.js";
 import { inside } from "../project-path.js";
@@ -131,4 +133,43 @@ export async function applyWorkspaceProposalOperation(
     },
     fs,
   );
+}
+
+export async function promoteWorkspaceConversationToProposal(
+  options: {
+    root: string;
+    conversationId: string;
+    proposalId?: string;
+  },
+  fs: FileSystem = nodeFileSystem,
+): Promise<AdoptionProposal> {
+  return promoteWorkspaceConversationToProposalOperation(
+    options,
+    fs,
+    adoptProject,
+  );
+}
+
+export async function reviewWorkspaceProposal(
+  options: {
+    root: string;
+    proposalId: string;
+    policyPath?: string;
+  },
+  fs: FileSystem = nodeFileSystem,
+): Promise<WorkspaceProposalReviewResult> {
+  return reviewWorkspaceProposalOperation(options, fs, adoptProject);
+}
+
+export async function applyWorkspaceProposal(
+  options: {
+    root: string;
+    proposalId: string;
+    approvedBy: string;
+    planFile?: string;
+    dryRun?: boolean;
+  },
+  fs: FileSystem = nodeFileSystem,
+): Promise<AdoptionProposal> {
+  return applyWorkspaceProposalOperation(options, fs, adoptProject);
 }

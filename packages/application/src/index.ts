@@ -1,9 +1,4 @@
 // Private project-operation layer. It must remain independent of CLI/process code.
-import { synchronizeGeneratedFiles } from "./generated-file/generated-file-synchronization.js";
-import type {
-  TransactionOptions,
-  TransactionResult,
-} from "./generated-file/transaction-contracts.js";
 import type {
   DetectedProfile,
   EngineeringProfile,
@@ -11,20 +6,11 @@ import type {
   ProfileDetectionResult,
   WorkspaceTopology,
 } from "./project-profile-detection.js";
-import { nodeFileSystem, type FileSystem } from "./host-file-system.js";
-import type { AdoptionProposal } from "./project-adoption/generated-file-adoption-contracts.js";
-import { adoptGeneratedFiles } from "./project-adoption/generated-file-adoption.js";
 import { planProjectAdoption } from "./project-adoption/governance-adoption-plan.js";
 import { doctorProject } from "./project-lifecycle/doctor-project.js";
 import { inspectProject } from "./project-lifecycle/project-inspection.js";
 import { initProject } from "./project-lifecycle/project-init.js";
 import { diffProject } from "./project-lifecycle/project-plan.js";
-import { executeProjectSync } from "./project-lifecycle/project-sync.js";
-import {
-  type InitOptions,
-  type SyncDryRunResult,
-  type SyncOptions,
-} from "./project-lifecycle/project-lifecycle-contracts.js";
 import {
   type RetentionState,
   type SessionSummary,
@@ -292,9 +278,9 @@ export {
 } from "./project-profile-detection.js";
 export { ignoredScanPath } from "./project-scan-exclusions.js";
 
-export type { AdoptionProposal };
 export type {
   AdoptionAction,
+  AdoptionProposal,
   AdoptionProposalItem,
   AdoptionTransactionOutcome,
 } from "./project-adoption/generated-file-adoption-contracts.js";
@@ -311,28 +297,9 @@ export {
   type GeneratedFileSyncMode,
 } from "./generated-file-sync-declared.js";
 
-export { synchronizeGeneratedFiles };
-
-export async function syncProject(
-  options: SyncOptions,
-  fs: FileSystem,
-  transactionOptions: TransactionOptions = {},
-): Promise<SyncDryRunResult | TransactionResult> {
-  return executeProjectSync(
-    options,
-    fs,
-    transactionOptions,
-    synchronizeGeneratedFiles,
-  );
-}
-
-export async function adoptProject(
-  options: InitOptions,
-  fs: FileSystem,
-  transactionOptions: TransactionOptions = {},
-): Promise<AdoptionProposal> {
-  return adoptGeneratedFiles(options, fs, transactionOptions, syncProject);
-}
+export { synchronizeGeneratedFiles } from "./generated-file/generated-file-synchronization.js";
+export { syncProject } from "./project-lifecycle/project-sync.js";
+export { adoptProject } from "./project-adoption/generated-file-adoption.js";
 
 export { planFeature } from "./feature-intent/plan-feature.js";
 
@@ -518,52 +485,12 @@ export {
   startWorkspaceConversation,
 };
 
-import type { WorkspaceProposalReviewResult } from "./workspace/workspace-proposal-lifecycle.js";
 export type { WorkspaceProposalReviewResult } from "./workspace/workspace-proposal-lifecycle.js";
-import {
-  applyWorkspaceProposalOperation,
-  promoteWorkspaceConversationToProposalOperation,
-  reviewWorkspaceProposalOperation,
+export {
+  applyWorkspaceProposal,
+  promoteWorkspaceConversationToProposal,
+  reviewWorkspaceProposal,
 } from "./workspace/workspace-proposal-lifecycle.js";
-
-export async function promoteWorkspaceConversationToProposal(
-  options: {
-    root: string;
-    conversationId: string;
-    proposalId?: string;
-  },
-  fs: FileSystem = nodeFileSystem,
-): Promise<AdoptionProposal> {
-  return promoteWorkspaceConversationToProposalOperation(
-    options,
-    fs,
-    adoptProject,
-  );
-}
-
-export async function reviewWorkspaceProposal(
-  options: {
-    root: string;
-    proposalId: string;
-    policyPath?: string;
-  },
-  fs: FileSystem = nodeFileSystem,
-): Promise<WorkspaceProposalReviewResult> {
-  return reviewWorkspaceProposalOperation(options, fs, adoptProject);
-}
-
-export async function applyWorkspaceProposal(
-  options: {
-    root: string;
-    proposalId: string;
-    approvedBy: string;
-    planFile?: string;
-    dryRun?: boolean;
-  },
-  fs: FileSystem = nodeFileSystem,
-): Promise<AdoptionProposal> {
-  return applyWorkspaceProposalOperation(options, fs, adoptProject);
-}
 
 export { syncLocalWorkspaceState } from "./workspace/workspace-local-sync.js";
 export * from "./inception.js";

@@ -8,7 +8,7 @@ import {
   type ExistingProjectAdoptionPreparedPlan,
 } from "@intentloom/protocol";
 import type { FileSystem } from "./host-file-system.js";
-import { inspectProject } from "./index.js";
+import { inspectProject } from "./project-lifecycle/project-inspection.js";
 import {
   spreadExistingProjectAdoptionGeneration,
   type ExistingProjectAdoptionGenerationOptions,
