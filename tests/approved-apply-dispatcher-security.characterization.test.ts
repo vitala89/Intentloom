@@ -16,6 +16,10 @@ import {
 const ENGINE_FUNCTION_SHA256 =
   "465779c141436228a82c9fda5efa4af3fccc1b4795c3cc5cfdad4fbc3a206681";
 
+function normalizeCharacterizedPath(path: string): string {
+  return path.replaceAll("\\", "/").replace(/^[A-Za-z]:/u, "");
+}
+
 function generated(path: string, content: string): GeneratedFile {
   return { path, content, sources: ["test"], checksum: checksum(content) };
 }
@@ -53,7 +57,7 @@ function observe(initial: Record<string, string> = {}) {
       return inner.read(path);
     },
     async write(path, content) {
-      writes.push(path);
+      writes.push(normalizeCharacterizedPath(path));
       await inner.write(path, content);
     },
   };
@@ -323,7 +327,7 @@ describe("Approved Apply dispatcher security characterization", () => {
         return text;
       },
       async write(path, content) {
-        writes.push(path);
+        writes.push(normalizeCharacterizedPath(path));
         await inner.write(path, content);
       },
     };

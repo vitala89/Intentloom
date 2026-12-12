@@ -20,6 +20,10 @@ const STAGE_IDS = [
   "rollback",
 ] as const;
 
+function normalizeCharacterizedPath(path: string): string {
+  return path.replaceAll("\\", "/").replace(/^[A-Za-z]:/u, "");
+}
+
 function generated(path: string, content: string): GeneratedFile {
   return { path, content, sources: ["test"], checksum: checksum(content) };
 }
@@ -45,7 +49,7 @@ function observe(initial: Record<string, string> = {}) {
   const fs: FileSystem = {
     ...inner,
     async write(path, content) {
-      writes.push(path);
+      writes.push(normalizeCharacterizedPath(path));
       await inner.write(path, content);
     },
   };
