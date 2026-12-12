@@ -52,19 +52,6 @@
     {
       "path": "packages/application/src/index.ts",
       "rule": "existing-oversized-growth",
-      "baseEffectiveCodeLines": 488,
-      "headEffectiveCodeLines": 556,
-      "basePhysicalLines": 511,
-      "headPhysicalLines": 584,
-      "reason": "Revert of the accidental PR #721 squash restores the previous application barrel until the reviewed adoption import retarget lands again.",
-      "owner": "Project Owner",
-      "scope": "revert of 323f9d99e5053c82212f91f0ed68ee414cc1fe95",
-      "reviewTrigger": "Remove this exception when the reviewed adoption import retarget replaces the revert.",
-      "expires": "2026-12-31"
-    },
-    {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
       "baseLines": 7148,
       "headLines": 7151,
       "reason": "Existing-project Apply must pass profileConfirmed into generated-file planning so approved adoption can update already-present .aif metadata and AIF-owned outputs instead of treating them as sync collisions.",
