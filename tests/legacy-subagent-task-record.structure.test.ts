@@ -157,10 +157,14 @@ describe("Legacy subagent task record structure", () => {
     expect(indexSource).toMatch(
       /export \{\s*getNeutronSubagentTask,\s*listNeutronSubagentTasks,\s*spawnNeutronSubagentTask,\s*\};/,
     );
-    expect(indexSource).toMatch(
+    const localSync = readFileSync(
+      "packages/application/src/workspace/workspace-local-sync.ts",
+      "utf8",
+    );
+    expect(localSync).toMatch(
       /export async function syncLocalWorkspaceState\(/,
     );
-    expect(indexSource).toMatch(
+    expect(localSync).toMatch(
       /return assembleLocalWorkspaceSyncState\(options, fs, \{\s*inspectProject,\s*doctorProject,\s*listWorkspaceConversations,\s*listNeutronSubagentTasks,\s*\}\);/,
     );
     expect(typeof application.syncLocalWorkspaceState).toBe("function");
@@ -242,8 +246,8 @@ describe("Legacy subagent task record structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 629,
-      physicalLines: 659,
+      effectiveCodeLines: 574,
+      physicalLines: 603,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1878);
     expect(indexMetrics.physicalLines).toBeLessThan(2034);

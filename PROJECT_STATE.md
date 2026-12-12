@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-11.
+Last verified: 2026-12-12.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -133,12 +133,11 @@ before a new release or implementation milestone is declared complete.
    AFS-6 is separately blocked on
    stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
-2. **P1K.13 workspace composition bindings and P1K.14 to P1K.17** are
-   deferred until the ordered audit follow-up work is complete. P1K.13's
-   design merged (PR #658, `7911573`) and was corrected (PR #661).
-   Section 28.18 rows 1 to 10 were accepted on 2026-12-04 (PR #663).
-   Row 11 is pending. Implementation needs a separate Project Owner
-   statement that names a verified design-merge commit.
+2. **P1K.13 workspace composition bindings** is the active stabilization slice.
+   The ordered audit follow-up is complete. The [approved design and
+   authorization](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#2818-owner-approval-matrix)
+   govern the implementation and its independent review. P1K.14 to P1K.17
+   remain deferred.
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
 4. **P4** may receive a separate maintainer brief. Do not start it from this

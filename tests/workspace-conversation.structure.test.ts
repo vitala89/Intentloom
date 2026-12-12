@@ -275,13 +275,17 @@ describe("Workspace conversation store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 629,
-      physicalLines: 659,
+      effectiveCodeLines: 574,
+      physicalLines: 603,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(965);
     expect(indexMetrics.physicalLines).toBeLessThan(1023);
 
-    expect(indexSource).toMatch(
+    const localSync = readFileSync(
+      "packages/application/src/workspace/workspace-local-sync.ts",
+      "utf8",
+    );
+    expect(localSync).toMatch(
       /export async function syncLocalWorkspaceState\(/,
     );
     expect(indexSource).toContain("listWorkspaceConversations");

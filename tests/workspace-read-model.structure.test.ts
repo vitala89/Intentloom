@@ -99,15 +99,25 @@ describe("Interactive workspace read model structure", () => {
     expect(source).not.toContain("continuous-security-audit");
     expect(source).not.toContain("index.js");
     expect(source).not.toContain("@intentloom/application");
-    expect(indexSource).toContain(
+    const interactiveComposition = readFileSync(
+      "packages/application/src/workspace/workspace-interactive-composition.ts",
+      "utf8",
+    );
+    const localSync = readFileSync(
+      "packages/application/src/workspace/workspace-local-sync.ts",
+      "utf8",
+    );
+    expect(interactiveComposition).toContain(
       "return assembleInteractiveWorkspaceState(options, fs, {",
     );
-    expect(indexSource).toContain(
+    expect(localSync).toContain(
       "return assembleLocalWorkspaceSyncState(options, fs, {",
     );
     expect(indexSource).toContain("export type { LocalWorkspaceSyncState }");
     expect(indexSource).not.toContain("interface LocalWorkspaceSyncState");
-    expect(indexSource).toContain("export interface InteractiveWorkspaceState");
+    expect(interactiveComposition).toContain(
+      "export interface InteractiveWorkspaceState",
+    );
 
     const importComponents = applicationCycles(false);
     const reexportComponents = applicationCycles(true);
@@ -183,8 +193,8 @@ describe("Interactive workspace read model structure", () => {
     });
     expect(moduleMetrics.effectiveCodeLines).toBeLessThanOrEqual(250);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 629,
-      physicalLines: 659,
+      effectiveCodeLines: 574,
+      physicalLines: 603,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(4547);
     expect(indexMetrics.physicalLines).toBeLessThan(4769);

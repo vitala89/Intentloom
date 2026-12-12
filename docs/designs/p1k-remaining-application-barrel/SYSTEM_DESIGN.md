@@ -4995,12 +4995,10 @@ documentation only. Current-main verification of that commit is section
 
 ## 28. P1K.13 workspace composition bindings — Design First gate
 
-Status: rows 1 through 10 of section 28.18 are **ACCEPTED**. Row 11 is
-**PENDING**. This section is the Design First gate for slice P1K.13 only. It
-does not authorize implementation. The acceptance record is in section 28.18.
-Merging this design, a previous roadmap approval, and the task prompt that
-requested this section were not owner acceptance of section 28.18. The parent roadmap in sections 9 and 10
-remains the sequencing sketch. Section 28 is the verified contract.
+Rows 1 through 10 are **ACCEPTED**. The Project Owner separately authorized
+implementation under row 11 before Stage A. [Section 28.18](#2818-owner-approval-matrix)
+records both decisions and the verified design-merge commit. Section 28
+governs P1K.13. Sections 9 and 10 describe the broader sequence.
 
 Feasibility verdict: **feasible**. Alternative B is the recommended
 architecture. No proposed leaf needs to import `packages/application/src/index.ts`.
@@ -6088,19 +6086,35 @@ Non-goals:
 
 ### 28.18 Owner approval matrix
 
-Rows 1 through 10 are **ACCEPTED**. Row 11 is **PENDING**. Green CI on this
-design did not accept a row. The Project Owner accepts or rejects each row
-explicitly. Acceptance of this matrix is not implementation authorization.
-Implementation still needs the separate statement in row 11, after main
-verification of the design merge.
+Rows 1 through 10 are **ACCEPTED**. Row 11 is **ACCEPTED** through the
+separate Project Owner authorization recorded below. Section 28.22 records
+the two post-cleanup adjustments the owner confirmed before authorization.
+
+**Row 11 authorization record.** On 2026-12-12 in the supervising Codex
+conversation, the assistant requested an explicit grant for P1K.13 under
+row 11 identifying the verified design merge. The Project Owner then sent
+the following two messages (times in Europe/Berlin):
+
+| Time     | Owner message                              | Source message ID                      |
+| -------- | ------------------------------------------ | -------------------------------------- |
+| 00:48:04 | “I authorize” (English translation)        | `01a26781-b7ae-7891-b34d-f9b59da5593d` |
+| 00:48:42 | `79115732fcb099d86b8b0850e7ba2fee17029261` | `01a26782-4edc-7fc2-8b96-f071b58758b3` |
+
+Between the two messages the assistant asked the owner to supply the full
+SHA and held Stage A pending that reply. The SHA identifies the verified
+[design merge in PR #658](https://github.com/vitala89/Intentloom/pull/658).
+The source is Codex conversation _P1K.13 Workspace Bindings_, thread
+`01a26772-fb73-7cf2-9c4e-018a11236270`. Both owner messages precede
+[the Stage A commit](https://github.com/vitala89/Intentloom/commit/127a9199eda6c04808cddeaeaa3c90b239f4751f)
+at 00:52:01 Europe/Berlin.
 
 **Acceptance record.** The Project Owner accepted rows 1 through 10 in the
 supervising conversation at 2026-12-04 22:11 Europe/Berlin, in an explicit
 statement that accepted those rows. That was after design PR #658 merged
 (`7911573`) and after the independent review in section 28.21. The rows were
-accepted as written. Their text has not changed since the design merge. This
-repository has no GitHub review identifier for the acceptance. Row 11 was
-not accepted and no statement authorizing implementation exists.
+accepted as written. This repository has no GitHub review identifier for
+that acceptance. The separate authorization above was given after the
+ordered audit follow-up work merged.
 
 | #   | Proposed decision                                                                                                                                                                                                      | Rationale                                                                                                        | Evidence                                                      | Status   |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | -------- |
@@ -6114,7 +6128,7 @@ not accepted and no statement authorizing implementation exists.
 | 8   | Stage B checks ownership, direct re-exports, function identity, unchanged package exports, exact SCC members, the relocated four-port assertion, observed barrel size, and unchanged Neutron topology                  | Path updates must not weaken the contracts                                                                       | Section 28.16                                                 | ACCEPTED |
 | 9   | Preserve current error propagation, filesystem defaults, read-model audit reads, and the absence of `runContinuousSecurityAudit` on these paths                                                                        | The bindings do not catch and do not call `FileSystem` methods. The assembler behavior stays                     | Section 28.9 and section 28.10                                | ACCEPTED |
 | 10  | Limit the future implementation to section 28.17. Roll back by reverting those commits. Do not start later slices                                                                                                      | The public API does not change, so rollback has no migration                                                     | Section 28.17                                                 | ACCEPTED |
-| 11  | Do not authorize implementation by this design, by its merge, or by main verification alone. Implementation starts only after a later Project Owner statement that names the verified design-merge commit              | P1K.11 and P1K.12 required a separate authorization after design acceptance and main verification                | Section 28.14 and section 28.17                               | PENDING  |
+| 11  | Do not authorize implementation by this design, by its merge, or by main verification alone. Implementation starts only after a later Project Owner statement that names the verified design-merge commit              | P1K.11 and P1K.12 required a separate authorization after design acceptance and main verification                | Section 28.14 and section 28.17                               | ACCEPTED |
 
 ### 28.19 Questions resolved from the repository
 
@@ -6264,22 +6278,65 @@ still the Project Owner's, and it must name a verified commit.
 
 ### 28.22 Implementation record and post-merge reconciliation
 
-Reserved for the implementation pull request. No implementation exists, so no
-value is recorded here. The pull request that implements P1K.13 fills this
-subsection with observed values only and keeps section 28.21 as written.
+The implementation uses Alternative B on main baseline
+`7316f2fdfa4f10c79d98223201cc0fc7e2be4970`. After the ordered audit follow-up
+merged, the Project Owner confirmed two adjustments:
 
-The implementation record names:
+- Row 2 uses the current filename prefix rule. The interactive binding and
+  type move to `workspace/workspace-interactive-composition.ts`. The sync
+  binding moves to `workspace/workspace-local-sync.ts`. The approved ownership,
+  direct imports, port order, and package-root contracts stay in effect.
+- The Application barrel's grandfathered baseline in
+  `docs/governance/quality-exceptions.json` tracks the observed Stage B size
+  under the five-line ratchet. The historical exception records are preserved.
 
-- the Stage A commit or commits, the Stage A test file or files, and their
-  measured line counts;
-- the production extraction commit and the two leaves;
-- the Stage A command, its commit, and its result before and after the move;
-- the observed `index.ts` and leaf measurements from `measureProductionSource`;
-- the `applicationCycles(false)` and `applicationCycles(true)` member arrays
-  compared with section 8.1;
-- `pnpm verify` on the final head, and the pull request CI by job and run id.
+Stage A commit `127a9199eda6c04808cddeaeaa3c90b239f4751f` added
+`tests/workspace-composition-bindings.characterization.test.ts` (91 physical
+lines) and `tests/workspace-composition-readers.characterization.test.ts`
+(209 physical lines). The same command passed all 23 tests before and
+after the Stage B extraction:
 
-The post-merge reconciliation names the merge commit and its time, the CI runs
-on that commit by job, and any cancelled or failed job, recorded as such. It
-updates `PROJECT_STATE.md`, `DUTY_WATCH.md`, `CHANGELOG.md`, and the
+```sh
+pnpm exec vitest run tests/workspace-composition-bindings.characterization.test.ts tests/workspace-composition-readers.characterization.test.ts
+```
+
+The injected filesystem recorded one fixture write, zero mkdir calls, and
+zero remove calls before both readers. Those counts held after each reader.
+The counters cover the injected filesystem. The timeline port can use the
+host filesystem and Git independently.
+
+The production extraction is the Stage B commit in the
+[implementation pull request](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fworkspace-composition-bindings).
+Observed with `measureProductionSource`:
+
+| Source file or declaration                       | Effective | Physical |
+| ------------------------------------------------ | --------: | -------: |
+| `packages/application/src/index.ts` before       |       629 |      659 |
+| `packages/application/src/index.ts` after        |       574 |      603 |
+| `workspace/workspace-interactive-composition.ts` |        59 |       61 |
+| `InteractiveWorkspaceState`                      |        19 |       19 |
+| `getInteractiveWorkspaceState`                   |        22 |       22 |
+| `workspace/workspace-local-sync.ts`              |        20 |       21 |
+| `syncLocalWorkspaceState`                        |        11 |       11 |
+| `workspace/interactive-workspace-read-model.ts`  |       205 |      219 |
+
+Stage B updated the 17 existing barrel-size locks to 574/603.
+`tests/workspace-composition-bindings.structure.test.ts` (135 physical lines)
+checks direct re-exports, function identity, the 12 current export keys and
+targets, and the direct-owner imports. The two Neutron export paths renamed
+in AFS-2 remain in their current form. The CLI consumers are
+`commands/ui/ui-command.ts` and `commands/neutron/neutron-command.ts`.
+
+The exact ordered Application member arrays equal the post-cleanup
+[dependency exception records](../../governance/dependency-exceptions.json)
+before and after extraction. Import-only is the frozen Neutron mutation trio
+`[3]`. Re-export-inclusive is the 18-member Application root-barrel
+component followed by that same trio `[18, 3]`. AFS-4 and AFS-5 account for
+the difference from the historical section 8.1 arrays. The read model and
+both new leaves are outside every component.
+
+The focused Stage B run passed 124 tests across 15 files. The implementation
+pull request records the full local verification and hosted runs by final
+head. Post-merge reconciliation records the merge commit and its CI
+separately, and updates Project State, Duty Watch, the changelog, and the
 stabilization plan.
