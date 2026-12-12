@@ -1,8 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as application from "../packages/application/src/index.js";
+import { adoptProject as adoptProjectOwner } from "../packages/application/src/project-adoption/generated-file-adoption.js";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
-import { applicationCycles } from "./application-source-cycles.js";
+import {
+  applicationCycles,
+  relativeSpecifiers,
+} from "./application-source-cycles.js";
 import { qualityExceptionPathsFor } from "./quality-exception-ownership.js";
 
 const sourceRoot = "packages/application/src";
@@ -28,23 +32,7 @@ const importComponents = [
   ],
 ];
 
-const reexportComponents = [
-  [
-    "existing-project-adoption-apply-gates.ts",
-    "existing-project-adoption-apply-health.ts",
-    "existing-project-adoption-apply.ts",
-    "existing-project-adoption-approval.ts",
-    "existing-project-adoption-decisions.ts",
-    "existing-project-adoption-plan.ts",
-    "existing-project-adoption-prepared-plan-revalidate.ts",
-    "existing-project-adoption-prepared-plan.ts",
-    "existing-project-workspace.ts",
-    "foundation-flow.ts",
-    "inception-flow.ts",
-    "index.ts",
-  ],
-  importComponents[0],
-];
+const reexportComponents = importComponents;
 
 function functionSlices(source: string): { name: string; source: string }[] {
   const slices: { name: string; source: string }[] = [];
@@ -128,12 +116,36 @@ describe("Existing project adoption structure", () => {
       expect(existsSync(`${sourceRoot}/${relativePath}`)).toBe(true);
 
     const indexSource = readFileSync(`${sourceRoot}/index.ts`, "utf8");
-    expect(indexSource).toMatch(
+    const adoptionSource = readFileSync(
+      `${sourceRoot}/project-adoption/generated-file-adoption.ts`,
+      "utf8",
+    );
+    expect(adoptionSource).toMatch(
       /export async function adoptProject\(\s*options: InitOptions,\s*fs: FileSystem,\s*transactionOptions: TransactionOptions = \{\},/,
     );
-    expect(indexSource).toMatch(
+    expect(adoptionSource).toMatch(
       /return adoptGeneratedFiles\(\s*options,\s*fs,\s*transactionOptions,\s*syncProject\s*[,)]/,
     );
+    expect(indexSource).toContain(
+      'export { adoptProject } from "./project-adoption/generated-file-adoption.js"',
+    );
+    expect(indexSource).not.toMatch(/export async function adoptProject\(/);
+    expect(application.adoptProject).toBe(adoptProjectOwner);
+    for (const file of [
+      "existing-project-workspace.ts",
+      "existing-project-adoption-plan.ts",
+      "existing-project-adoption-decisions.ts",
+      "existing-project-adoption-apply.ts",
+      "existing-project-adoption-apply-health.ts",
+      "existing-project-adoption-apply-gates.ts",
+      "project-lifecycle/project-sync.ts",
+      "project-adoption/generated-file-adoption.ts",
+      "workspace/workspace-proposal-lifecycle.ts",
+    ]) {
+      expect(relativeSpecifiers(file, true).join("\n")).not.toContain(
+        "index.js",
+      );
+    }
     expect(indexSource).not.toMatch(/export async function planPackUpdate\(/);
     expect(indexSource).not.toMatch(/planProjectAdoption\(/);
     expect(indexSource).toContain("export { planProjectAdoption }");
@@ -198,9 +210,9 @@ describe("Existing project adoption structure", () => {
     expect(applicationCycles(false).flat()).not.toContain("index.ts");
     expect(members).not.toContain("approved-apply-baseline.ts");
     expect(members).not.toContain("generated-file-sync-declared.ts");
-    expect(members).toContain("index.ts");
+    expect(members).not.toContain("index.ts");
     expect(members).not.toContain("approved-apply-engine.ts");
-    expect(applicationCycles(true)[0]).toHaveLength(12);
+    expect(applicationCycles(true)[0]).toHaveLength(3);
     const baseline = readFileSync(
       `${sourceRoot}/approved-apply-baseline.ts`,
       "utf8",
@@ -258,8 +270,8 @@ describe("Existing project adoption structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 556,
-      physicalLines: 584,
+      effectiveCodeLines: 488,
+      physicalLines: 511,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(2561);
     expect(indexMetrics.physicalLines).toBeLessThan(2736);

@@ -1,3 +1,4 @@
+/* oxlint-disable no-shadow -- the public wrapper and adoptGeneratedFiles share the syncProject port name */
 import type { GeneratedFile } from "@intentloom/core";
 import type {
   TransactionOptions,
@@ -13,6 +14,7 @@ import { detectProjectProfiles } from "../project-profile-detection.js";
 import type { ProfileDetectionResult } from "../project-profile-detection.js";
 import { inside } from "../project-path.js";
 import { desired } from "../project-lifecycle/desired-generated-state.js";
+import { syncProject } from "../project-lifecycle/project-sync.js";
 import { ownership } from "../project-lifecycle/ownership-state.js";
 import { plan } from "../project-lifecycle/project-plan.js";
 import {
@@ -240,4 +242,12 @@ function adoptionProposal(
     applicationStatus: write.applicationStatus,
     transactionOutcome: write.transactionOutcome,
   };
+}
+
+export async function adoptProject(
+  options: InitOptions,
+  fs: FileSystem,
+  transactionOptions: TransactionOptions = {},
+): Promise<AdoptionProposal> {
+  return adoptGeneratedFiles(options, fs, transactionOptions, syncProject);
 }

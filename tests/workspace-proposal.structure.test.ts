@@ -18,23 +18,7 @@ const importComponents = [
   ],
 ];
 
-const reexportComponents = [
-  [
-    "existing-project-adoption-apply-gates.ts",
-    "existing-project-adoption-apply-health.ts",
-    "existing-project-adoption-apply.ts",
-    "existing-project-adoption-approval.ts",
-    "existing-project-adoption-decisions.ts",
-    "existing-project-adoption-plan.ts",
-    "existing-project-adoption-prepared-plan-revalidate.ts",
-    "existing-project-adoption-prepared-plan.ts",
-    "existing-project-workspace.ts",
-    "foundation-flow.ts",
-    "inception-flow.ts",
-    "index.ts",
-  ],
-  importComponents[0],
-];
+const reexportComponents = importComponents;
 
 const publicProposalExports = [
   "promoteWorkspaceConversationToProposal",
@@ -91,16 +75,19 @@ describe("Workspace proposal lifecycle structure", () => {
     expect(indexSource).toMatch(
       /from "\.\/workspace\/workspace-proposal-lifecycle\.js";/,
     );
-    expect(indexSource).toMatch(
+    expect(indexSource).not.toMatch(
+      /export async function promoteWorkspaceConversationToProposal\(/,
+    );
+    expect(leaf).toMatch(
       /return promoteWorkspaceConversationToProposalOperation\([\s\S]*adoptProject,/,
     );
-    expect(indexSource).toMatch(
+    expect(leaf).toMatch(
       /return reviewWorkspaceProposalOperation\(options, fs, adoptProject\)/,
     );
-    expect(indexSource).toMatch(
+    expect(leaf).toMatch(
       /return applyWorkspaceProposalOperation\(options, fs, adoptProject\)/,
     );
-    expect(indexSource).toMatch(
+    expect(leaf).toMatch(
       /export async function promoteWorkspaceConversationToProposal\(/,
     );
     expect(indexSource).toMatch(
@@ -115,9 +102,12 @@ describe("Workspace proposal lifecycle structure", () => {
         ),
       );
       expect(implementations.map((f) => f.split(sep).join("/"))).toEqual([
-        indexPath,
+        leafPath,
       ]);
       expect(typeof application[name]).toBe("function");
+      expect(application[name]).toBe(
+        proposalLeaf[name as keyof typeof proposalLeaf],
+      );
       expect(application[name]).not.toBe(
         proposalLeaf[`${name}Operation` as keyof typeof proposalLeaf],
       );
@@ -147,7 +137,7 @@ describe("Workspace proposal lifecycle structure", () => {
     expect(leaf).not.toContain("@intentloom/application");
     expect(leaf).not.toMatch(/from ["'][^"']*\/neutron\//);
     expect(leaf).not.toMatch(/approved-apply/);
-    expect(leaf).not.toMatch(
+    expect(leaf).toMatch(
       /export async function promoteWorkspaceConversationToProposal\(/,
     );
 
@@ -163,7 +153,7 @@ describe("Workspace proposal lifecycle structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([12, 3]);
+    ).toEqual([3]);
 
     const leafMetrics = measureProductionSource(leaf, leafPath);
     expect(leafMetrics.effectiveCodeLines).toBeLessThanOrEqual(250);
