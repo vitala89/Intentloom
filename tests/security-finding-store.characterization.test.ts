@@ -436,7 +436,7 @@ describe("Security finding store and coverage", () => {
     const reexportComponents = applicationCycles(true);
     expect(importComponents.map((component) => component.length)).toEqual([3]);
     expect(reexportComponents.map((component) => component.length)).toEqual([
-      18, 3,
+      12, 3,
     ]);
     expect(importComponents).toEqual([
       [
@@ -446,9 +446,6 @@ describe("Security finding store and coverage", () => {
       ],
     ]);
     expect(reexportComponents[0]).toEqual([
-      "approved-apply-engine.ts",
-      "bounded-execution-apply.ts",
-      "bounded-execution-workspace.ts",
       "existing-project-adoption-apply-gates.ts",
       "existing-project-adoption-apply-health.ts",
       "existing-project-adoption-apply.ts",
@@ -459,9 +456,6 @@ describe("Security finding store and coverage", () => {
       "existing-project-adoption-prepared-plan.ts",
       "existing-project-workspace.ts",
       "foundation-flow.ts",
-      "harness/harness-benchmark-sample.ts",
-      "harness/harness-benchmark.ts",
-      "harness/harness.ts",
       "inception-flow.ts",
       "index.ts",
     ]);

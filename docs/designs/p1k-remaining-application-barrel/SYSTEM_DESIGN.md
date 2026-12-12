@@ -6475,17 +6475,82 @@ shrink-only baseline edits:
 
 ### 29.5 Owner decisions and handoff
 
-| Decision requested                                                | Proposed disposition                                                                                                           | Status  |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| Approve Option B ownership, filename, and bounded retarget        | Adopt section 29.1 with the exact direct re-exports and no new dispatcher override.                                            | Pending |
-| Accept the budget and SCC targets                                 | Accept the import-only treatment of the existing 111-line engine function and the shrink-only changes in sections 16 and 29.3. | Pending |
-| Approve preservation of the trust boundary and evidence contracts | Adopt section 29.2 and require review of failure paths by the implementation reviewer.                                         | Pending |
-| Authorize the staged implementation                               | After explicit approval, implement Stage A before Stage B in a separate PR using section 29.4.                                 | Pending |
+| Decision requested                                                | Proposed disposition                                                                                                           | Status   |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| Approve Option B ownership, filename, and bounded retarget        | Adopt section 29.1 with the exact direct re-exports and no new dispatcher override.                                            | Approved |
+| Accept the budget and SCC targets                                 | Accept the import-only treatment of the existing 111-line engine function and the shrink-only changes in sections 16 and 29.3. | Approved |
+| Approve preservation of the trust boundary and evidence contracts | Adopt section 29.2 and require review of failure paths by the implementation reviewer.                                         | Approved |
+| Authorize the staged implementation                               | After explicit approval, implement Stage A before Stage B in a separate PR using section 29.4.                                 | Approved |
 
-The Project Owner approves scope and sequencing. The implementation author
-captures baseline and post-move evidence. An independent reviewer checks
-permissions, contracts, rollback, and topology. The main risks are an
-accidental type-only cycle or changed dispatch arguments. The exact SCC
-arrays, four-argument check, and Stage A filesystem observations are the
-review evidence. ADR-0053 remains sufficient for this refactor. Opening
-this design PR ends the current task. P1K.15 and later work remain deferred.
+The Project Owner explicitly approved all four decisions on 2026-12-12 and
+authorized Stage A and Stage B against design merge
+`35dde9ce3418b4aaf05277f8aaf528ecdc113f89` (PR #718), conditional on
+successful main CI. That approval is the authorization for this
+implementation. It is not inferred from the design merge. Main at that SHA
+completed Documentation, CodeQL (javascript-typescript and actions), and all
+six Compatibility jobs successfully. Governance, Dependency Review, Desktop
+Rust, Desktop SEA, Harness Performance Benchmark, and Release do not run on
+a documentation push to `main`. The implementation author captures baseline
+and post-move evidence. An independent reviewer checks permissions,
+contracts, rollback, and topology. The main risks are an accidental
+type-only cycle or changed dispatch arguments. The exact SCC arrays,
+four-argument check, and Stage A filesystem observations are the review
+evidence. ADR-0053 remains sufficient for this refactor. P1K.15 and later
+work remain deferred.
+
+### 29.6 Implementation record
+
+Stage A committed the security and transaction characterization tests
+before any production edit. Those 14 tests passed on the pre-extraction
+tree and again after Stage B. Stage B moved the dispatcher and its private
+`TransactionMetadata` into
+`generated-file/generated-file-synchronization.ts`, retargeted
+`approved-apply-engine.ts` and `harness/harness-benchmark-sample.ts`, and
+kept `export { synchronizeGeneratedFiles }` bound to that leaf.
+
+`measureProductionSource` after formatting:
+
+| Module                                | Model from section 29.3 | Remeasured |
+| ------------------------------------- | ----------------------: | ---------: |
+| `index.ts`                            |               553 / 581 |  556 / 584 |
+| `approved-apply-engine.ts`            |               143 / 157 |  143 / 157 |
+| `harness/harness-benchmark-sample.ts` |               199 / 211 |  199 / 211 |
+| `generated-file-synchronization.ts`   |                 25 / 27 |    25 / 27 |
+
+The barrel is three effective lines and three physical lines above the
+in-memory model. The extraction removes the four dispatcher-only imports
+and the 16-line private type plus function, and adds one local import and
+one direct export. That is an 18-effective-line and 19-physical-line drop
+from the verified 574 / 603 baseline. The quality baseline is lowered to
+the remeasured 556 / 584. No file or naming exception was added.
+
+The engine function `executeApprovedApplyPlan` remains the pre-extraction
+bytes, SHA-256
+`465779c141436228a82c9fda5efa4af3fccc1b4795c3cc5cfdad4fbc3a206681`,
+111 physical lines. Its import-only carry-forward is the approved budget
+exception. The dispatcher body is unchanged, including the four-argument
+declared call and the fifth-argument owned call.
+
+Import-only cycles are exactly the frozen Neutron trio. Re-export-inclusive
+cycles are exactly that trio plus this barrel component, in order:
+
+```text
+existing-project-adoption-apply-gates.ts
+existing-project-adoption-apply-health.ts
+existing-project-adoption-apply.ts
+existing-project-adoption-approval.ts
+existing-project-adoption-decisions.ts
+existing-project-adoption-plan.ts
+existing-project-adoption-prepared-plan-revalidate.ts
+existing-project-adoption-prepared-plan.ts
+existing-project-workspace.ts
+foundation-flow.ts
+inception-flow.ts
+index.ts
+```
+
+`pnpm deps:check` reports those two grandfathered cycles and zero layer
+violations. `pnpm verify` passed on this implementation: 430 test files,
+3626 passed, 3 skipped. `pnpm docs:build` completed, and `git diff --check`
+was clean. Package exports and production dependencies are unchanged.
+Neutron topology files were not edited. P1K.15 has not started.

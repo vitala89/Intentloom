@@ -8,12 +8,9 @@ import type { GeneratedFile } from "@intentloom/core";
 import { evaluateApprovedApplyPlan } from "./approved-apply-gate.js";
 import type { GeneratedFileSyncMode } from "./generated-file-sync-declared.js";
 import { isDeclaredPathsOnlySyncMode } from "./generated-file-sync-declared.js";
-import {
-  synchronizeGeneratedFiles,
-  nodeFileSystem,
-  type FileSystem,
-  type TransactionOptions,
-} from "./index.js";
+import { synchronizeGeneratedFiles } from "./generated-file/generated-file-synchronization.js";
+import type { TransactionOptions } from "./generated-file/transaction-contracts.js";
+import { nodeFileSystem, type FileSystem } from "./host-file-system.js";
 import { exactNeutronMutationPathSetsEqual } from "../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
 import {
   assertApprovedApplyBaselineCurrent,
