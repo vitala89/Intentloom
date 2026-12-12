@@ -1,10 +1,12 @@
 # Remaining application barrel completion
 
-P1K.1 through P1K.14 have merged. P1K.15 is closed by the reconciliation in
+P1K.1 through P1K.16 have merged. P1K.15 is closed by the reconciliation in
 [section 30](#30-p1k15-closure-and-p1k16-adoption-import-retarget--design-first-gate).
-The P1K.16 Design First gate in that section is approved for implementation.
-Sections 1–8 record the original planning baseline. Sections 16 and 30 carry
-the current graph and the adoption-retarget proposal.
+P1K.16's implementation and scoped suppression correction are closed in
+[section 31](#31-p1k17-export-only-application-barrel--design-first-gate).
+That section is the export-only Design First gate. Sections 1–8 record the
+original planning baseline. Sections 16 and 30 carry the adoption-retarget
+record. Section 31 carries the current graph.
 
 ## 1. Executive summary
 
@@ -1291,15 +1293,9 @@ Implementation waits for explicit approval of that gate.
 
 ### P1K.17 Export-from barrel
 
-- Responsibility: delete residual value imports and express the public
-  surface as `export ... from` only. Remeasure `index.ts`.
-- Prerequisites: P1K.13, P1K.15, and P1K.16.
-- SCC: unchanged from P1K.16.
-- Non-goals: removing a public name, splitting the package, or adding a
-  subpath.
-- Acceptance: measured effective lines are at most 400 and physical lines
-  at most 700, or the pull request stops and names the declarations that
-  still prevent it. This design does not pre-approve an exception.
+The [Design First gate](#31-p1k17-export-only-application-barrel--design-first-gate)
+defines the export-only replacement, the measured budgets, the stages, and
+the Owner decisions. Implementation waits for explicit approval of that gate.
 
 ## 11. Public compatibility strategy
 
@@ -1546,6 +1542,11 @@ surface. Those lists are not an approved exception. P1K.17 measures the file.
 If the result is over 400, that pull request stops and names the lines. It
 does not declare P1 complete.
 
+Section 31 remeasures the formatted export-only model on `8c7522e` at 346
+effective lines and 347 physical lines. That measurement supersedes the 381
+central forecast and the 420 upper band. The arithmetic above stays as the
+record of the original plan.
+
 Physical lines stay under 700 in both the central estimate and a band of
 about 80 extra blank or wrapping lines.
 
@@ -1559,7 +1560,10 @@ Section 30 replaces that assumption with the measured colocated model.
 
 ## 16. Current and proposed SCC membership
 
-Observed main is `aea531da5380cc0831152fba93b0be60a956b15e` (PR #719).
+Observed main at the time of this section was
+`aea531da5380cc0831152fba93b0be60a956b15e` (PR #719). Section 31 remeasures
+`8c7522e`. Both graphs there are the Neutron trio. The 12-member array below
+is the pre-P1K.16 observation.
 Run `cyclesForRoot` from `scripts/check-dependencies.mjs` on tracked
 sources for `packages/application/src`, with `includeReexports` false and
 true. The tokenizer counts type-only edges. Section 30 applies the
@@ -1675,10 +1679,10 @@ P1 is complete only when all of the following are true on `main`:
       meets the measurements below.
 - [ ] `measureProductionSource` reports `index.ts` at or below 400 effective
       lines and 700 physical lines, without an unapproved exception.
-- [ ] `applicationCycles(false)` is only the Neutron trio.
-- [ ] `applicationCycles(true)` is the extension quartet and the Neutron
-      trio. `index.ts` is in neither. `approved-apply-engine.ts` is in
-      neither.
+- [ ] `applicationCycles(false)` and `applicationCycles(true)` are each only
+      the Neutron trio in section 31. `index.ts` is in neither. The
+      extension-quartet forecast is obsolete. `approved-apply-engine.ts`
+      stays outside both graphs.
 - [ ] No new component exists.
 - [ ] `tests/application-neutron-topology.test.ts` passes without allowlist
       edits.
@@ -1710,7 +1714,9 @@ This checklist is not satisfied by merging the design.
    yes.
 7. No line-budget exception is granted by this document. If P1K.17 measures
    above 400, the maintainer decides whether to name an exception or cut
-   more re-export surface.
+   more re-export surface. Section 31 measures the formatted model inside
+   both hard limits and asks the owner to remove the baseline instead of
+   granting an exception.
 
 Project Sable and other future product ideas are unchanged and are not
 decided here.
@@ -6979,8 +6985,8 @@ reviewed tree back onto the branch. The net diff of
 is this function-scoped correction, not another revert of the
 implementation. The `index.ts` baseline stays 488 / 511. The approved
 function hashes and the Neutron-only component stay as recorded here. Do
-not revert the implementation again. The owner merges PR #722. P1K.17 has
-not started.
+not revert the implementation again. Section 31 records the merge of
+PR #722. Do not revert the implementation.
 
 Import-only and re-export-inclusive cycles are both exactly:
 
@@ -6992,5 +6998,442 @@ neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts
 
 `collectDependencyReport` reports that one cycle and zero layer violations.
 The `application-root-barrel` exception is deleted. The Neutron exception
-is unchanged. Package exports and Neutron topology are unchanged. P1K.17
-has not started.
+is unchanged. Package exports and Neutron topology are unchanged.
+Section 31 is the export-only gate. Its implementation has not started.
+
+## 31. P1K.17 export-only application barrel — Design First gate
+
+Status: design gate, not approved for implementation. Preflight on
+2026-12-13 verified remote `main` at
+`8c7522e5913fb669384a2473401d9769f9360b23`. Documentation, CodeQL
+(`javascript-typescript` and `actions`), and all six Compatibility jobs
+succeeded:
+[Compatibility](https://github.com/vitala89/Intentloom/actions/runs/49038988667),
+[CodeQL](https://github.com/vitala89/Intentloom/actions/runs/49038988652),
+and
+[Documentation](https://github.com/vitala89/Intentloom/actions/runs/49038988574).
+Governance, Dependency Review, Desktop Rust, Desktop SEA, Harness
+Performance Benchmark, and Release did not run on this push.
+
+Task triage is 8/10 (radius 2, ambiguity 1, risk 1, verification 2,
+unknowns 2), frontier tier, high effort, large budget, no delegation.
+[Architecture](../../architecture/ARCHITECTURE.md),
+[domain modeling](../../governance/DOMAIN_MODELING.md),
+[naming](../../governance/NAMING_CONVENTIONS.md),
+[code quality](../../governance/CODE_QUALITY_STANDARDS.md), and
+[Design First](../../governance/DESIGN_FIRST_POLICY.md) govern the slice.
+The application package remains the use-case layer. This slice does not
+change domain behavior, so it does not add language terms. The installed
+Graphify index did not resolve `packages/application/src/index.ts` import
+edges. Cycle evidence comes from `cyclesForRoot` and
+`collectDependencyReport`. Measurements use `measureProductionSource` on
+Node v22.23.2 and pnpm 10.12.4.
+
+This section does not approve a merge, a release, or the P1 gate. Stage A
+and Stage B wait for an explicit Owner decision. No production file, test,
+dependency, package subpath, context barrel, or lint suppression is added
+here.
+
+### 31.1 P1K.16 closure
+
+P1K.16 is closed. The implementation was not reverted.
+
+| Pull request                                               | Result                                                                                                                                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [PR #721](https://github.com/vitala89/Intentloom/pull/721) | Merged to `main` at 2026-12-12 21:21 UTC as squash `323f9d99e5053c82212f91f0ed68ee414cc1fe95`.                                                                     |
+| [PR #723](https://github.com/vitala89/Intentloom/pull/723) | Merged at 2026-12-12 22:54 UTC as `ccc1b7f34638a8839d02e7b0a489eaff0df0a92d` onto `revert/adoption-import-retarget`. It restored the reviewed tree on that branch. |
+| [PR #722](https://github.com/vitala89/Intentloom/pull/722) | Merged to `main` at 2026-12-12 23:14 UTC as `8c7522e5913fb669384a2473401d9769f9360b23`. The net diff is the function-scoped `no-shadow` correction.                |
+
+PR #722's hosted checks succeeded before merge, including Governance,
+CodeQL, and all six Compatibility jobs. Post-merge `main` at `8c7522e`
+then passed the push gates named above. The barrel baseline remains
+488 effective and 511 physical lines. The approved function hashes and the
+Neutron-only component stay as recorded in section 30.8.
+
+### 31.2 Inventory
+
+`packages/application/src/index.ts` on this `main` has no local function,
+class, const, or other implementation. It has one file comment, 17 import
+declarations, export clauses that re-export those imports, and 68
+`export ... from` statements. Twenty-one of those 68 are `export *`.
+Explicit export names, value and type together, number 258. There is no
+`export default`, no namespace import, and no side-effect import. No
+imported binding is unused. No value import is re-exported only as a type,
+so every runtime import is also a value export.
+
+The 17 imports, in source order:
+
+| Kind                        | Module                                           | Bindings                                                                                                                                            |
+| --------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type                        | `./project-profile-detection.js`                 | `DetectedProfile`, `EngineeringProfile`, `ProfileCandidate`, `ProfileDetectionResult`, `WorkspaceTopology`                                          |
+| value                       | `./project-adoption/governance-adoption-plan.js` | `planProjectAdoption`                                                                                                                               |
+| value                       | `./project-lifecycle/doctor-project.js`          | `doctorProject`                                                                                                                                     |
+| value                       | `./project-lifecycle/project-inspection.js`      | `inspectProject`                                                                                                                                    |
+| value                       | `./project-lifecycle/project-init.js`            | `initProject`                                                                                                                                       |
+| value                       | `./project-lifecycle/project-plan.js`            | `diffProject`                                                                                                                                       |
+| value, with type specifiers | `@intentloom/protocol`                           | 21 `validate*` functions and the type names in the replacement below                                                                                |
+| value                       | `./project-lifecycle/project-root.js`            | `assertCanonicalProjectRoot`, `ProjectRootError`, `timelineProject`                                                                                 |
+| type                        | `./project-lifecycle/project-root.js`            | `ProjectTimeline`, `ProjectTimelineOptions`                                                                                                         |
+| value                       | `./memory/semantic-ranking.js`                   | `getSemanticRankingConfig`, `rankProceduralMemory`, `updateSemanticRankingConfig`                                                                   |
+| value                       | `./memory/profile-store.js`                      | `createProfile`, `getProfile`, `listProfiles`                                                                                                       |
+| value                       | `./memory/role-delegation.js`                    | `delegateTaskRole`                                                                                                                                  |
+| value                       | `./memory/task-session-summary-store.js`         | `getTaskSummary`, `listSessionSummaries`, `listTaskSummaries`, `recordSessionSummary`, `recordTaskSummary`                                          |
+| value                       | `./memory/task-checkpoint-store.js`              | `cancelTask`, `createTaskCheckpoint`, `deleteTaskCheckpoint`, `getTaskCheckpoint`, `listTaskCheckpoints`, `pauseTask`, `redirectTask`, `resumeTask` |
+| value                       | `./memory/bounded-project-context.js`            | `getBoundedProjectContext`                                                                                                                          |
+| value                       | `./workspace/workspace-conversation-store.js`    | `appendWorkspaceMessage`, `getWorkspaceConversation`, `listWorkspaceConversations`, `startWorkspaceConversation`                                    |
+| value                       | `./workspace/legacy-subagent-task-record.js`     | `getNeutronSubagentTask`, `listNeutronSubagentTasks`, `spawnNeutronSubagentTask`                                                                    |
+
+`export { detectProjectProfiles, engineeringProfiles } from "./project-profile-detection.js"` is already an export-from statement. It stays. The type import above is separate.
+
+`packages/application/package.json` has these 12 export entries, unchanged by this gate:
+
+```text
+.
+./model-adapter
+./ollama-model-adapter
+./neutron-runtime
+./neutron-read-only-loop
+./neutron-context-assembly
+./neutron-tool-router
+./neutron-scheduler
+./neutron-graph-mutation
+./neutron-session
+./engineering-assessment
+./engineering-quality
+```
+
+### 31.3 Replacement
+
+Delete every import declaration. Replace each import-backed `export` and
+`export type` clause in place of that import, using `export { ... } from`
+for values and `export type { ... } from` for types. Keep every existing
+`export ... from` and `export * from` statement, including its specifier
+and names. Keep the file comment:
+`Private project-operation layer. It must remain independent of CLI/process code.`
+
+Names move to the import's source position so the first runtime request of
+each module stays in today's order. Relative order inside a moved clause
+stays the clause order. There are no aliases. `export { name } from` is the
+same live binding as `import { name }` plus `export { name }`. A type-only
+import becomes `export type` and stays erased. Placing the named re-export
+at the import means those names appear earlier in the module export list
+than an `export *` or `export from` that currently sits between the import
+and the clause. The set of names does not change. Tests that lock
+`package.json` export keys do not lock runtime namespace enumeration order.
+
+`export {} from` would keep both initialization order and export-entry
+order, and `unicorn/require-module-specifiers` rejects it. This gate does
+not add a suppression.
+
+The import replacements, after Prettier, are:
+
+```ts
+export type {
+  DetectedProfile,
+  EngineeringProfile,
+  ProfileCandidate,
+  ProfileDetectionResult,
+  WorkspaceTopology,
+} from "./project-profile-detection.js";
+export { planProjectAdoption } from "./project-adoption/governance-adoption-plan.js";
+export { doctorProject } from "./project-lifecycle/doctor-project.js";
+export { inspectProject } from "./project-lifecycle/project-inspection.js";
+export { initProject } from "./project-lifecycle/project-init.js";
+export { diffProject } from "./project-lifecycle/project-plan.js";
+export {
+  validateNeutronSubagentTaskRecord,
+  validateWorkspaceConversationRecord,
+  validateSessionSummary,
+  validateSkillCatalogMetadata,
+  validateSkillDiscoveryResult,
+  validateSkillEvaluationResult,
+  validateSkillMutationPlan,
+  validateSkillProposal,
+  validateTaskCheckpoint,
+  validateTaskRedirectRequest,
+  validateSemanticRankingConfig,
+  validateSemanticRankResult,
+  validateProfileDefinition,
+  validateDelegationRequest,
+  validateDelegationResult,
+  validateContextRetrievalRequest,
+  validateContextRetrievalResult,
+  validatePersistentMemoryItem,
+  validatePersistentMemoryExport,
+  validatePersistentMemorySearchResult,
+  validateTaskSummary,
+} from "@intentloom/protocol";
+export type {
+  RetentionState,
+  SessionSummary,
+  SkillCatalogMetadata,
+  SkillDiscoveryDecision,
+  SkillDiscoveryResult,
+  SkillExecutionContract,
+  SkillLoadingLevel,
+  SkillProcedure,
+  SkillProposal,
+  SkillProposalState,
+  EvaluationCase,
+  EvaluationOutcome,
+  SkillEvaluationResult,
+  ProceduralMemorySummary,
+  ProceduralMemoryInspection,
+  SkillMutationPlan,
+  TaskCheckpointState,
+  TaskCheckpoint,
+  TaskRedirectRequest,
+  TaskResumeResult,
+  SemanticRankingProvider,
+  SemanticRankingConfig,
+  SemanticRankItem,
+  SemanticRankResult,
+  DelegatedAgentRole,
+  AgentRoleCapabilities,
+  ProfileDefinition,
+  DelegationRequest,
+  DelegationResult,
+  ContextSourceType,
+  ContextSource,
+  ContextRetrievalRequest,
+  ContextRetrievalResult,
+  MemoryClassification,
+  PersistentMemoryItem,
+  PersistentMemoryExport,
+  MemoryRenderTarget,
+  PersistentMemorySearchResult,
+  TaskSummary,
+  TrustClass,
+  AgentSessionState,
+  AgentSessionItem,
+  AgentSessionExportResult,
+  SecurityFindingSeverity,
+  SecurityFindingState,
+  SecurityEvidence,
+  AcceptedSecurityRisk,
+  SecurityFinding,
+  SecurityCoverageReport,
+  SarifImportResult,
+  SecurityAdapterCategory,
+  SecurityAdapterMetadata,
+  SecurityAdapterResult,
+  SecurityPolicyEnforcementLevel,
+  SecurityPolicyRule,
+  SecurityPolicy,
+  SecurityBaseline,
+  SecurityBaselineCheckResult,
+  SandboxCapabilityMode,
+  SandboxPathRule,
+  SandboxCommandRule,
+  SandboxCapabilityPolicy,
+  SandboxEvaluationResult,
+  SecurityInvariantStatus,
+  SecurityInvariantCheck,
+  ContinuousSecurityAuditReport,
+  AgentWorkspaceMode,
+  WorkspaceMessage,
+  WorkspaceConversationRecord,
+  NeutronSubagentRole,
+  NeutronSubagentStatus,
+  NeutronSubagentTaskRecord,
+} from "@intentloom/protocol";
+export {
+  assertCanonicalProjectRoot,
+  ProjectRootError,
+  timelineProject,
+} from "./project-lifecycle/project-root.js";
+export type {
+  ProjectTimeline,
+  ProjectTimelineOptions,
+} from "./project-lifecycle/project-root.js";
+export {
+  getSemanticRankingConfig,
+  rankProceduralMemory,
+  updateSemanticRankingConfig,
+} from "./memory/semantic-ranking.js";
+export {
+  createProfile,
+  getProfile,
+  listProfiles,
+} from "./memory/profile-store.js";
+export { delegateTaskRole } from "./memory/role-delegation.js";
+export {
+  getTaskSummary,
+  listSessionSummaries,
+  listTaskSummaries,
+  recordSessionSummary,
+  recordTaskSummary,
+} from "./memory/task-session-summary-store.js";
+export {
+  cancelTask,
+  createTaskCheckpoint,
+  deleteTaskCheckpoint,
+  getTaskCheckpoint,
+  listTaskCheckpoints,
+  pauseTask,
+  redirectTask,
+  resumeTask,
+} from "./memory/task-checkpoint-store.js";
+export { getBoundedProjectContext } from "./memory/bounded-project-context.js";
+export {
+  appendWorkspaceMessage,
+  getWorkspaceConversation,
+  listWorkspaceConversations,
+  startWorkspaceConversation,
+} from "./workspace/workspace-conversation-store.js";
+export {
+  getNeutronSubagentTask,
+  listNeutronSubagentTasks,
+  spawnNeutronSubagentTask,
+} from "./workspace/legacy-subagent-task-record.js";
+```
+
+These statements are inserted where the imports sit today, among the kept
+export-from statements. They are not a new prefix that discards the current
+`export *` positions.
+
+### 31.4 Budgets, dependencies, and SCC
+
+`measureProductionSource` on current `main` is 488 effective and 511
+physical lines. The same function on the Prettier-formatted model, with no
+inserted blank lines, is **346 effective and 347 physical** lines. A model
+that keeps one blank line between statements is 346 effective and 431
+physical. Both are inside the hard limits of 400 effective and 700 physical
+lines. Preferred size remains 250 effective lines. This gate does not split
+the barrel further to reach 250. The file has no function, so the 40- and
+80-line function budgets do not apply.
+
+The model has zero import declarations and zero local implementations. The
+explicit name set matches 258 for 258. The 21 star specifiers match. The
+ordered list of runtime module specifiers matches. `collectDependencyReport`
+on the model reports the same application cycles as `main` and zero layer
+violations. Both graphs are only:
+
+```text
+neutron/mutation/apply/neutron-mutation-apply-durable-record.ts
+neutron/mutation/apply/neutron-mutation-apply-store.ts
+neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts
+```
+
+`index.ts` is in neither graph. The Neutron exception in
+`docs/governance/dependency-exceptions.json` stays byte-for-byte. There is
+no `application-root-barrel` exception left to delete. No workspace
+dependency is added. `@intentloom/protocol` is already a dependency; the
+value import becomes a value re-export. Application still must not import
+CLI, daemon, MCP, or Desktop.
+
+```mermaid
+flowchart LR
+  callers["CLI, daemon, MCP, and Neutron callers"]
+  index["Application index"]
+  owned["Owned modules and protocol"]
+  stars["Existing export-star modules"]
+  trio["Neutron trio, unchanged"]
+  callers --> index
+  index -->|"export and export type from"| owned
+  index -->|"export star, unchanged"| stars
+```
+
+The diagram is the proposed dependency shape. The Neutron trio is not a
+member of the barrel and is not retargeted. There is no UI, so
+accessibility does not change. Approval, filesystem, and trust behavior do
+not change. No ADR is required.
+
+### 31.5 Stage A and Stage B
+
+**Stage A.** On the pre-edit tree, before production edits, characterize
+the public surface:
+
+- Record 17 import declarations, zero local implementations, and 488 / 511.
+- Record the ordered runtime module specifiers, the 258 explicit export
+  names, and the 21 `export *` specifiers.
+- For every explicit value export, assert the package binding is the same
+  object as the owning module binding.
+- Run the structure tests that already lock 488 / 511 and the Neutron trio.
+- Do not add a behavior test. Do not change `package.json` exports.
+
+**Stage B.** One structural change after Stage A, in a separate pull
+request:
+
+- Apply section 31.3 and format with Prettier.
+- Require zero import declarations and zero local implementations.
+- Require the same explicit name set, the same star specifiers, the same
+  runtime specifier order, and the same value identities.
+- Remeasure with `measureProductionSource`. Accept only if effective lines
+  are at most 400 and physical lines are at most 700. The model predicts
+  346 / 347. If formatting lands above either limit, stop and name the
+  lines. Do not add a quality exception.
+- When both limits hold, delete the `packages/application/src/index.ts`
+  grandfathered baseline. Leaving it fails the baseline check once the file
+  is inside the limits. Also delete the seven
+  `existing-oversized-growth` entries whose path is that same file. Their
+  scopes are existing-project adoption Apply, Inception I10, E5 doctor
+  health, E7 knowledge provider, oxlint `no-shadow`, Approved Apply
+  re-exports, and Engineering Assessment re-exports. They match historical
+  diffs of a multi-thousand-line barrel and cannot match this file again.
+  Leave every other package's exception in place.
+- Update the 488 / 511 expectations in
+  `tests/approved-apply-dispatcher.structure.test.ts`,
+  `tests/bounded-project-context.structure.test.ts`,
+  `tests/generated-file-transaction.structure.test.ts`,
+  `tests/legacy-subagent-task-record.structure.test.ts`,
+  `tests/plan-feature.structure.test.ts`,
+  `tests/plan-pack-update.structure.test.ts`,
+  `tests/profile-store.structure.test.ts`,
+  `tests/project-adoption.structure.test.ts`,
+  `tests/project-lifecycle.structure.test.ts`,
+  `tests/project-root.structure.test.ts`,
+  `tests/role-delegation.structure.test.ts`,
+  `tests/security-adapter.structure.test.ts`,
+  `tests/security-audit.structure.test.ts`,
+  `tests/semantic-ranking.structure.test.ts`,
+  `tests/task-checkpoint-store.structure.test.ts`,
+  `tests/task-session-summary-store.structure.test.ts`,
+  `tests/workspace-conversation.structure.test.ts`, and
+  `tests/workspace-read-model.structure.test.ts`.
+- Keep the 12 package export entries and
+  `tests/application-neutron-topology.test.ts` unchanged.
+- Run staged checks, `pnpm deps:check`, `pnpm verify`, `pnpm docs:build`,
+  and `git diff --check`.
+
+### 31.6 Obsolete forecasts and P1 completion
+
+Section 15's 381 effective-line forecast and 420 upper band described an
+earlier barrel. The formatted model is 346 / 347. Section 16's 12-member
+barrel component was the pre-P1K.16 graph. On `8c7522e` both graphs are the
+Neutron trio, and this slice keeps that membership. Section 20's
+extension-quartet completion bullet is withdrawn. P1 is not complete when
+this design merges. P1 still requires the approved implementation on
+`main`, the measured limits without a baseline, the Neutron-only cycles,
+unchanged topology and package exports, and `pnpm verify`.
+
+### 31.7 Alternatives, risks, rollback, and Owner decisions
+
+| Alternative                                                               | Disposition                                                                                                                                            |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Leave the 17 imports and the export clauses                               | The surface stays correct and the file stays at 488 / 511, above the hard limit.                                                                       |
+| `export {} from` at each value import, named re-export left on the clause | Preserves export-entry order and initialization order. `unicorn/require-module-specifiers` rejects the empty specifier. A suppression is out of scope. |
+| Move the named re-export to the clause and delete the import              | Preserves export-entry order and evaluates those modules later, after intervening `export *` statements.                                               |
+| Replace groups with `export *`                                            | Can publish names the barrel does not export today.                                                                                                    |
+| Add a context barrel, package subpath, or dependency                      | Rejected. Naming and package exports stay as they are.                                                                                                 |
+| Grant a line-budget exception                                             | The formatted model is inside both hard limits, so no exception is requested.                                                                          |
+
+| Decision requested                                                                    | Proposed disposition                                                                     | Status    |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------- |
+| Approve the import-site `export` and `export type` replacement                        | Adopt sections 31.2 and 31.3, including the earlier export-list position of moved names. | Requested |
+| Accept 346 / 347 as the model and the 400 / 700 gate as the limit                     | Stage B remeasures the formatted file and stops if either limit fails.                   | Requested |
+| Remove the barrel baseline and the seven obsolete growth entries when the limits hold | Adopt section 31.5. The Neutron dependency exception stays.                              | Requested |
+| Preserve initialization order, symbol identity, and the 12 package exports            | Value specifier order and `===` identity are Stage B checks.                             | Requested |
+| Authorize Stage A and Stage B only after this section is approved                     | A separate implementation pull request. This design does not start it.                   | Requested |
+
+| RAID item  | Record                                                                                                                                         |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Risk       | Export-entry order changes even though the name set and live bindings do not. Stage A records both sequences.                                  |
+| Risk       | Prettier can move the physical count between 347 and 431. Effective stays 346 in both models. Stage B remeasures before deleting the baseline. |
+| Assumption | No in-repo test asserts runtime namespace key order. Package export-map key order is already locked and stays.                                 |
+| Dependency | Owner approval of this section, with green `main` at implementation time.                                                                      |
+| Issue      | P1 is not complete at this design. Undo U4, Desktop Undo U5, and P2 through P6 stay unstarted.                                                 |
+
+Rollback of the implementation is reverting that pull request. No data
+format changes, so revert needs no migration. There is no accessibility
+change and no new trust boundary.

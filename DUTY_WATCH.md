@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-13, Export-only application barrel design
+
+- **Status:** complete for design preparation. Implementation has not started.
+- **Agent/tool:** Cursor (Grok 4.7).
+- **Branch / PR:** `docs/export-only-application-barrel`,
+  [PR #724](https://github.com/vitala89/Intentloom/pull/724).
+- **Objective:** Close P1K.16 from merged evidence and publish the P1K.17
+  export-only barrel design.
+- **Completed:** Recorded PRs #721, #722, and #723. Measured the formatted
+  export-from model at 346 effective and 347 physical lines. Neutron-only
+  SCC membership and zero layer violations stay.
+  [Section 31](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
+- **Validation:** `pnpm verify` passed: 430 files, 3628 passed, 3 skipped.
+  `pnpm deps:check` reported one grandfathered cycle and zero layer
+  violations. `pnpm docs:build` completed. `git diff --check` was clean.
+  Main CI on `8c7522e` is linked from section 31.
+- **Not completed / risks:** Owner approval, Stage A, and Stage B have not
+  started. Moved names appear earlier in the export list. Initialization
+  order stays.
+- **Next first action:** The owner reviews section 31. Do not edit production
+  code, add tests, merge, release, or run the P1 gate.
+
 ### 2026-12-13, Adoption import retarget recovery closure
 
 - **Status:** complete for the recovery record. Owner merge is pending.
@@ -238,23 +260,3 @@ month, newest first. They are history, not current authority.
   follow upstream documentation read on 2026-12-11.
 - **Next first action:** after merge, record a ccusage baseline before
   installing RTK or TokenEconomizer, then follow the guide one tool at a time.
-
-### 2026-12-11, Agent token tooling design
-
-- **Status:** complete for design preparation and local verification.
-- **Agent/tool:** Claude Code.
-- **Branch / PR:** `docs/agent-token-tooling-design`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fagent-token-tooling-design).
-- **Objective:** propose opt-in local tools that reduce agent token use while
-  working on this repository, within the telemetry, hook, and install rules.
-- **Completed:** checked repository and session tool state, read upstream
-  documentation for nine candidates, and proposed keeping Graphify, adding
-  RTK, a measured TokenEconomizer trial, optional context-mode, and offline
-  ccusage. [System design](docs/designs/agent-token-tooling/SYSTEM_DESIGN.md).
-  Corrected the AFS-7 line in `PROJECT_STATE.md`: PR #713 merged.
-- **Validation:** see the linked pull request for `pnpm verify` results.
-- **Not completed / risks:** the Project Owner approved the design on
-  2026-12-11, deferring context-mode and dropping the check script. The
-  design merged in [PR #714](https://github.com/vitala89/Intentloom/pull/714).
-  No tool is installed. Savings figures are vendor-reported.
-- **Next first action:** see the guide entry above.

@@ -245,10 +245,15 @@ was approved by the Project Owner on 2026-12-12 against
 reconciliation with AFS-4c, PR #709. The Project Owner approved the P1K.16 design on 2026-12-12 against
 `b90303cf1b7bc5c67652ca288afc95a057ef94ba`. The implementation merged in
 [PR #721](https://github.com/vitala89/Intentloom/pull/721)
-as squash `323f9d9`. The scoped `no-shadow` correction is open in
-[PR #722](https://github.com/vitala89/Intentloom/pull/722).
-The owner merges that pull request. Do not revert the implementation again.
-P1K.17 remains deferred.
+as squash `323f9d9`.
+[PR #723](https://github.com/vitala89/Intentloom/pull/723)
+merged the reviewed tree onto the recovery branch.
+[PR #722](https://github.com/vitala89/Intentloom/pull/722)
+merged the function-scoped `no-shadow` correction as `8c7522e`.
+Do not revert that implementation.
+The P1K.17 export-only design is
+[section 31](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
+Its implementation has not started.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the
