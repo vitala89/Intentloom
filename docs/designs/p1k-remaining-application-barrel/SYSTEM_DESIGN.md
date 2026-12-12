@@ -2,7 +2,7 @@
 
 P1K.1 through P1K.14 have merged. P1K.15 is closed by the reconciliation in
 [section 30](#30-p1k15-closure-and-p1k16-adoption-import-retarget--design-first-gate).
-The P1K.16 Design First gate in that section awaits explicit Owner approval.
+The P1K.16 Design First gate in that section is approved for implementation.
 Sections 1–8 record the original planning baseline. Sections 16 and 30 carry
 the current graph and the adoption-retarget proposal.
 
@@ -6541,7 +6541,8 @@ records the P1K.15 closure and the P1K.16 gate.
 ## 30. P1K.15 closure and P1K.16 adoption import retarget — Design First gate
 
 Status: P1K.15 is closed by the evidence in section 30.1. P1K.16 is
-proposed for explicit Project Owner approval. Preflight on 2026-12-12
+approved for implementation against design merge
+`b90303cf1b7bc5c67652ca288afc95a057ef94ba`. Preflight on 2026-12-12
 verified remote `main` at `aea531da5380cc0831152fba93b0be60a956b15e`.
 Documentation, CodeQL (`javascript-typescript` and `actions`), and all six
 Compatibility jobs succeeded:
@@ -6904,17 +6905,28 @@ expectations again after Stage B.
 
 | Decision requested                                            | Proposed disposition                                                                                  | Status   |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------- |
-| Approve colocated owners and verbatim moves                   | Adopt section 30.2 and the direct re-exports.                                                         | Proposed |
-| Approve the six-module retarget and preserved Neutron imports | Adopt section 30.3.                                                                                   | Proposed |
-| Accept the budget and SCC targets                             | Adopt sections 16 and 30.5, including the two-line Apply growth and deletion of the barrel exception. | Proposed |
-| Preserve approval, transaction, and rollback behavior         | Adopt section 30.4. The implementation reviewer checks the failure paths.                             | Proposed |
-| Authorize staged implementation                               | After explicit approval, Stage A precedes Stage B in a separate pull request.                         | Proposed |
+| Approve colocated owners and verbatim moves                   | Adopt section 30.2 and the direct re-exports.                                                         | Approved |
+| Approve the six-module retarget and preserved Neutron imports | Adopt section 30.3.                                                                                   | Approved |
+| Accept the budget and SCC targets                             | Adopt sections 16 and 30.5, including the two-line Apply growth and deletion of the barrel exception. | Approved |
+| Preserve approval, transaction, and rollback behavior         | Adopt section 30.4. The implementation reviewer checks the failure paths.                             | Approved |
+| Authorize staged implementation                               | After explicit approval, Stage A precedes Stage B in a separate pull request.                         | Approved |
 
-These recommendations are not approval. Silence does not authorize
-production edits, new tests, or P1K.17. ADR-0053 continues to govern
-Approved Apply and is unchanged. This refactor does not need a new ADR
-unless the Owner rejects colocated ownership and asks for a new public
-surface.
+The Project Owner explicitly approved all five decisions on 2026-12-12 and
+authorized Stage A and Stage B of P1K.16 against design merge
+`b90303cf1b7bc5c67652ca288afc95a057ef94ba` (PR #720), conditional on
+successful main CI. That approval is the authorization for this
+implementation. It is not inferred from the design merge. Main at that SHA
+completed Documentation
+([run 48997860762](https://github.com/vitala89/Intentloom/actions/runs/48997860762)),
+CodeQL `javascript-typescript` and `actions`
+([run 48997860696](https://github.com/vitala89/Intentloom/actions/runs/48997860696)),
+and all six Compatibility jobs
+([run 48997860670](https://github.com/vitala89/Intentloom/actions/runs/48997860670)).
+Governance, Dependency Review, Desktop Rust, Desktop SEA, Harness
+Performance Benchmark, and Release do not run on a documentation push to
+`main`. This authorization does not cover a merge, a release, or P1K.17.
+ADR-0053 continues to govern Approved Apply and is unchanged. This refactor
+does not need a new ADR.
 
 | RAID item  | Record                                                                                                                   |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
