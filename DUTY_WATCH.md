@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete for implementation and local verification.
 - **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/approved-apply-dispatcher`.
+- **Branch / PR:** `refactor/approved-apply-dispatcher`,
+  [PR #719](https://github.com/vitala89/Intentloom/pull/719).
 - **Objective:** implement the Owner-approved P1K.14 Option B dispatcher
   extraction from the design merged in PR #718.
 - **Completed:** characterized gate, metadata, baseline, and rollback

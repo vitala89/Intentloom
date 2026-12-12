@@ -239,8 +239,9 @@ govern the extraction merged in
 CodeQL, and all six Compatibility jobs green. The
 [P1K.14 Option B design](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#29-p1k14-approved-apply-dispatcher--design-first-gate)
 was approved by the Project Owner on 2026-12-12 against
-`35dde9ce3418b4aaf05277f8aaf528ecdc113f89`. Its implementation is open for
-review and is not merged. P1K.15 through P1K.17 remain deferred.
+`35dde9ce3418b4aaf05277f8aaf528ecdc113f89`. Its implementation is open in
+[PR #719](https://github.com/vitala89/Intentloom/pull/719) and is not merged.
+P1K.15 through P1K.17 remain deferred.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the

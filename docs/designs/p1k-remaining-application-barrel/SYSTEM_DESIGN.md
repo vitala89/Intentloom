@@ -6553,4 +6553,6 @@ index.ts
 violations. `pnpm verify` passed on this implementation: 430 test files,
 3626 passed, 3 skipped. `pnpm docs:build` completed, and `git diff --check`
 was clean. Package exports and production dependencies are unchanged.
-Neutron topology files were not edited. P1K.15 has not started.
+Neutron topology files were not edited. The implementation pull request is
+[PR #719](https://github.com/vitala89/Intentloom/pull/719). P1K.15 has not
+started.

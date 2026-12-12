@@ -133,7 +133,8 @@ before a new release or implementation milestone is declared complete.
    AFS-6 is separately blocked on
    stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
-2. **P1K.14 Approved Apply Dispatcher** implementation is open for review.
+2. **P1K.14 Approved Apply Dispatcher** implementation is open in
+   [PR #719](https://github.com/vitala89/Intentloom/pull/719).
    The Project Owner approved Option B on 2026-12-12 against design merge
    `35dde9ce3418b4aaf05277f8aaf528ecdc113f89`
    ([PR #718](https://github.com/vitala89/Intentloom/pull/718)).
