@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-12, Adoption import retarget review correction
+
+- **Status:** complete for the review correction and local verification.
+- **Agent/tool:** Cursor (Grok 4.7).
+- **Branch / PR:** `refactor/adoption-import-retarget`,
+  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
+- **Objective:** Replace the two file-wide `no-shadow` disables with
+  function-scoped suppressions.
+- **Completed:** Scoped the rule to `adoptGeneratedFiles`,
+  `applyPermittedAdoptionSync`, and the three workspace proposal operations.
+  Each comment names the rule, the one-parameter shadow, the owner, and the
+  review trigger. Approved function hashes are unchanged.
+- **Validation:** `pnpm verify` passed: 430 files, 3628 passed, 3 skipped.
+  `pnpm deps:check` reported one grandfathered cycle and zero layer
+  violations. `git diff --check` was clean. Section 30.8 records adoption
+  240 / 256 and workspace lifecycle 165 / 180.
+- **Not completed / risks:** Hosted checks on the correction are pending.
+  Merge and P1K.17 have not started. The next edit to a suppressed function
+  should rename its port parameter and remove that suppression.
+- **Next first action:** Review the function-scoped suppressions in PR #721.
+  Do not merge and do not start P1K.17.
+
 ### 2026-12-12, Adoption import retarget implementation
 
 - **Status:** complete for implementation and local verification.
@@ -235,22 +257,3 @@ month, newest first. They are history, not current authority.
   and merge are pending.
 - **Next first action:** review the rename commit, parser extractions, and
   boundary fixtures against the approved design.
-
-### 2026-12-11, AFS-7 CLI source layout design
-
-- **Status:** complete for design preparation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `docs/cli-source-layout`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fcli-source-layout).
-- **Objective:** prepare the AFS-7 design and address review feedback in PR #712.
-- **Completed:** rechecked the 94 source paths, 12 extraction rows, and 65
-  naming exceptions against main. Proposed the collection-directory prefix
-  rule, corrected seven target names, and clarified ownership and the
-  two-commit migration.
-  [System design](docs/designs/cli-source-layout/SYSTEM_DESIGN.md).
-- **Validation:** see the linked pull request for staged and full verification.
-  As of this watch, AFS-5 part 2 has merged and all five hosted workflows
-  passed on its [reviewed head](https://github.com/vitala89/Intentloom/pull/711/checks).
-- **Not completed / risks:** design approval and merge are pending.
-- **Next first action:** review the naming amendment and commit sequence
-  in PR #712. Implementation requires explicit Owner approval and merge.

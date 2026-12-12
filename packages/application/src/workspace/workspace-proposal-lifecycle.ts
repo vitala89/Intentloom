@@ -1,4 +1,3 @@
-/* oxlint-disable no-shadow -- the public wrappers and lifecycle operations share the adoptProject port name */
 import { dirname } from "node:path";
 import type { SandboxEvaluationResult } from "@intentloom/protocol";
 import type { AdoptionProposal } from "../project-adoption/generated-file-adoption-contracts.js";
@@ -20,6 +19,7 @@ function workspaceProposalPath(root: string, proposalId: string): string {
   return inside(root, `.aif/proposals/${proposalId}.json`);
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: promoteWorkspaceConversationToProposalOperation. Owner: Workspace proposals. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 export async function promoteWorkspaceConversationToProposalOperation(
   options: {
     root: string;
@@ -57,6 +57,7 @@ export async function promoteWorkspaceConversationToProposalOperation(
 
   return proposalData;
 }
+/* oxlint-enable no-shadow */
 
 export interface WorkspaceProposalReviewResult {
   readonly proposalId: string;
@@ -67,6 +68,7 @@ export interface WorkspaceProposalReviewResult {
   readonly readyToApply: boolean;
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: reviewWorkspaceProposalOperation. Owner: Workspace proposals. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 export async function reviewWorkspaceProposalOperation(
   options: {
     root: string;
@@ -108,7 +110,9 @@ export async function reviewWorkspaceProposalOperation(
     readyToApply: sandboxEval.allowed,
   };
 }
+/* oxlint-enable no-shadow */
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: applyWorkspaceProposalOperation. Owner: Workspace proposals. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 export async function applyWorkspaceProposalOperation(
   options: {
     root: string;
@@ -134,6 +138,7 @@ export async function applyWorkspaceProposalOperation(
     fs,
   );
 }
+/* oxlint-enable no-shadow */
 
 export async function promoteWorkspaceConversationToProposal(
   options: {

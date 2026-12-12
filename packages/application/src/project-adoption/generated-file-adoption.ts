@@ -1,4 +1,3 @@
-/* oxlint-disable no-shadow -- the public wrapper and adoptGeneratedFiles share the syncProject port name */
 import type { GeneratedFile } from "@intentloom/core";
 import type {
   TransactionOptions,
@@ -63,6 +62,7 @@ interface AdoptionWriteState {
   readonly transactionOutcome: AdoptionTransactionOutcome | null;
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Renaming it would change the approved function text. Scope: adoptGeneratedFiles. Owner: Project Adoption. Review trigger: the next edit that can rename the parameter without changing the approved hash. */
 export async function adoptGeneratedFiles(
   options: InitOptions,
   fs: FileSystem,
@@ -105,6 +105,7 @@ export async function adoptGeneratedFiles(
     write,
   );
 }
+/* oxlint-enable no-shadow */
 
 async function readGeneratedAdoptionContext(
   options: InitOptions,
@@ -170,6 +171,7 @@ function adoptionWriteDecision(
   };
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: applyPermittedAdoptionSync. Owner: Project Adoption. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 async function applyPermittedAdoptionSync(
   options: InitOptions,
   fs: FileSystem,
@@ -191,6 +193,7 @@ async function applyPermittedAdoptionSync(
     transactionOutcome: mapped.transactionOutcome,
   };
 }
+/* oxlint-enable no-shadow */
 
 function idleAdoptionWrite(
   decision: AdoptionWriteDecision,
