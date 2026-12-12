@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete for design preparation. Implementation has not started.
 - **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `docs/export-only-application-barrel`.
+- **Branch / PR:** `docs/export-only-application-barrel`,
+  [PR #724](https://github.com/vitala89/Intentloom/pull/724).
 - **Objective:** Close P1K.16 from merged evidence and publish the P1K.17
   export-only barrel design.
 - **Completed:** Recorded PRs #721, #722, and #723. Measured the formatted
