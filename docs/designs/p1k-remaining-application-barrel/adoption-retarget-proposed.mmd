@@ -1,0 +1,16 @@
+flowchart LR
+  index["Application index"]
+  sync["project-sync.ts"]
+  adopt["generated-file-adoption.ts"]
+  proposals["workspace-proposal-lifecycle.ts"]
+  existing["Existing-project modules"]
+  leaves["Lifecycle and contract leaves"]
+
+  index -->|re-export syncProject| sync
+  index -->|re-export adoptProject| adopt
+  index -->|re-export proposal wrappers| proposals
+  proposals -->|adoptProject| adopt
+  adopt -->|syncProject| sync
+  existing --> adopt
+  existing --> sync
+  existing --> leaves
