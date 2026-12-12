@@ -58,6 +58,22 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-12, Approved Apply Dispatcher design gate
+
+- **Status:** complete for design preparation.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `docs/approved-apply-dispatcher-design`.
+  [Design PR](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fapproved-apply-dispatcher-design).
+- **Completed:** reconciled the P1K.13 merge and documented Option B,
+  measured source budgets, exact cycle evidence, and staged acceptance.
+  [Design and approval decisions](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#29-p1k14-approved-apply-dispatcher--design-first-gate).
+- **Validation:** verified main and all hosted jobs at the P1K.13 merge.
+  The design PR records local validation.
+- **Pending:** explicit Project Owner approval. Stage A and Stage B await
+  approval. P1K.15 and later slices remain deferred.
+- **Next first action:** review section 29.5 against the Option B evidence
+  and record the Owner decision.
+
 ### 2026-12-12, Workspace composition review closure
 
 - **Status:** complete for documentation and local verification.
@@ -245,21 +261,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** independent review is pending.
 - **Next first action:** review the packed output, terminal boundary fixtures,
   measured residual cycle, and Windows Compatibility results in the pull request.
-
-### 2026-12-10, Agent team intelligence and memory roadmap
-
-- **Status:** partial; documentation prepared, hosted validation pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `docs/agent-team-intelligence-memory`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fagent-team-intelligence-memory).
-- **Objective:** refine future controlled learning, handoffs, team review,
-  and local memory/provider evaluation without changing active milestones.
-- **Completed:** reviewed current memory store, Graphify reference adapter
-  and roadmap; documented optional external episodic and graph providers,
-  SQLite FTS5 index candidate, scope, evaluation and approval boundaries.
-- **Validation:** documentation anchors and watch rotation checked during
-  preparation. Local pnpm checks not run; see pull request for hosted checks.
-- **Not completed / risks:** no runtime, installation, storage migration or
-  implementation approval. Upstream compatibility and benchmark unverified.
-- **Next first action:** review the documentation PR and hosted checks;
-  retain the active stabilization sequence.
