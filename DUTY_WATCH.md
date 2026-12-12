@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-12, Adoption import retarget implementation
+
+- **Status:** complete for implementation and local verification.
+- **Agent/tool:** Cursor (Grok 4.7).
+- **Branch / PR:** `refactor/adoption-import-retarget`,
+  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
+- **Objective:** Implement the approved P1K.16 adoption import retarget.
+- **Completed:** Recorded Owner approval of the five section 30.7 decisions
+  against `b90303cf`. Moved five wrappers verbatim and retargeted six
+  imports. Removed the application-root-barrel exception. Lowered the
+  `index.ts` baseline to 488 / 511. Both SCC graphs are the Neutron trio.
+- **Validation:** Stage A before the move: 10 files, 50 tests. `pnpm verify`
+  passed: 430 files, 3628 passed, 3 skipped. `pnpm deps:check` reported one
+  grandfathered cycle and zero layer violations. `pnpm docs:build` completed.
+  `git diff --check` was clean. Main CI at the design SHA is linked from
+  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
+- **Not completed / risks:** Independent review, hosted checks, and merge
+  are pending. `index.ts` remains above 400 effective lines. P1K.17 has
+  not started. Graphify had no local index at the start of this session.
+- **Next first action:** Review the failure paths and Neutron-only SCC
+  arrays in PR #721. Do not merge and do not start P1K.17.
+
 ### 2026-12-12, Adoption import retarget design
 
 - **Status:** complete for design preparation.
@@ -232,24 +254,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** design approval and merge are pending.
 - **Next first action:** review the naming amendment and commit sequence
   in PR #712. Implementation requires explicit Owner approval and merge.
-
-### 2026-12-11, AFS-5 part 2 CLI import cycles
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/remove-cli-import-cycles`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fremove-cli-import-cycles).
-- **Objective:** complete the owner-approved AFS-5 behavior-preserving
-  import-cycle cleanup.
-- **Completed:** moved CLI dispatch declarations and the existing extension
-  filesystem declaration into their owning leaf modules. Removed four CLI
-  exceptions and the application extension-update exception and updated the
-  topology assertions that recorded it. The two
-  remaining application exceptions retain their stabilization pointers.
-- **Validation:** the same 17 focused test files passed before and after
-  (246 passed, one skipped), including CLI process tests and all four AFS-4
-  characterization suites. See the pull request for staged and full
-  verification results.
-- **Not completed / risks:** independent review and hosted checks are pending.
-- **Next first action:** review the retained P1 and R4A exceptions and check
-  the hosted verification on the linked pull request.
