@@ -13,6 +13,7 @@ import { detectProjectProfiles } from "../project-profile-detection.js";
 import type { ProfileDetectionResult } from "../project-profile-detection.js";
 import { inside } from "../project-path.js";
 import { desired } from "../project-lifecycle/desired-generated-state.js";
+import { syncProject } from "../project-lifecycle/project-sync.js";
 import { ownership } from "../project-lifecycle/ownership-state.js";
 import { plan } from "../project-lifecycle/project-plan.js";
 import {
@@ -61,6 +62,7 @@ interface AdoptionWriteState {
   readonly transactionOutcome: AdoptionTransactionOutcome | null;
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Renaming it would change the approved function text. Scope: adoptGeneratedFiles. Owner: Project Adoption. Review trigger: the next edit that can rename the parameter without changing the approved hash. */
 export async function adoptGeneratedFiles(
   options: InitOptions,
   fs: FileSystem,
@@ -103,6 +105,7 @@ export async function adoptGeneratedFiles(
     write,
   );
 }
+/* oxlint-enable no-shadow */
 
 async function readGeneratedAdoptionContext(
   options: InitOptions,
@@ -168,6 +171,7 @@ function adoptionWriteDecision(
   };
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: applyPermittedAdoptionSync. Owner: Project Adoption. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 async function applyPermittedAdoptionSync(
   options: InitOptions,
   fs: FileSystem,
@@ -189,6 +193,7 @@ async function applyPermittedAdoptionSync(
     transactionOutcome: mapped.transactionOutcome,
   };
 }
+/* oxlint-enable no-shadow */
 
 function idleAdoptionWrite(
   decision: AdoptionWriteDecision,
@@ -240,4 +245,12 @@ function adoptionProposal(
     applicationStatus: write.applicationStatus,
     transactionOutcome: write.transactionOutcome,
   };
+}
+
+export async function adoptProject(
+  options: InitOptions,
+  fs: FileSystem,
+  transactionOptions: TransactionOptions = {},
+): Promise<AdoptionProposal> {
+  return adoptGeneratedFiles(options, fs, transactionOptions, syncProject);
 }

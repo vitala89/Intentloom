@@ -9,8 +9,8 @@
   "grandfatheredBaselines": [
     {
       "path": "packages/application/src/index.ts",
-      "effectiveCodeLines": 556,
-      "physicalLines": 584
+      "effectiveCodeLines": 488,
+      "physicalLines": 511
     },
     {
       "path": "packages/protocol/src/index.ts",
@@ -49,19 +49,6 @@
     }
   ],
   "exceptions": [
-    {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseEffectiveCodeLines": 488,
-      "headEffectiveCodeLines": 556,
-      "basePhysicalLines": 511,
-      "headPhysicalLines": 584,
-      "reason": "Revert of the accidental PR #721 squash restores the previous application barrel until the reviewed adoption import retarget lands again.",
-      "owner": "Project Owner",
-      "scope": "revert of 323f9d99e5053c82212f91f0ed68ee414cc1fe95",
-      "reviewTrigger": "Remove this exception when the reviewed adoption import retarget replaces the revert.",
-      "expires": "2026-12-31"
-    },
     {
       "path": "packages/application/src/index.ts",
       "rule": "existing-oversized-growth",

@@ -1,7 +1,8 @@
 import { dirname } from "node:path";
 import type { SandboxEvaluationResult } from "@intentloom/protocol";
 import type { AdoptionProposal } from "../project-adoption/generated-file-adoption-contracts.js";
-import type { FileSystem } from "../host-file-system.js";
+import { adoptProject } from "../project-adoption/generated-file-adoption.js";
+import { nodeFileSystem, type FileSystem } from "../host-file-system.js";
 import type { TransactionOptions } from "../generated-file/transaction-contracts.js";
 import type { InitOptions } from "../project-lifecycle/project-lifecycle-contracts.js";
 import { inside } from "../project-path.js";
@@ -18,6 +19,7 @@ function workspaceProposalPath(root: string, proposalId: string): string {
   return inside(root, `.aif/proposals/${proposalId}.json`);
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: promoteWorkspaceConversationToProposalOperation. Owner: Workspace proposals. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 export async function promoteWorkspaceConversationToProposalOperation(
   options: {
     root: string;
@@ -55,6 +57,7 @@ export async function promoteWorkspaceConversationToProposalOperation(
 
   return proposalData;
 }
+/* oxlint-enable no-shadow */
 
 export interface WorkspaceProposalReviewResult {
   readonly proposalId: string;
@@ -65,6 +68,7 @@ export interface WorkspaceProposalReviewResult {
   readonly readyToApply: boolean;
 }
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: reviewWorkspaceProposalOperation. Owner: Workspace proposals. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 export async function reviewWorkspaceProposalOperation(
   options: {
     root: string;
@@ -106,7 +110,9 @@ export async function reviewWorkspaceProposalOperation(
     readyToApply: sandboxEval.allowed,
   };
 }
+/* oxlint-enable no-shadow */
 
+/* oxlint-disable no-shadow -- Rule no-shadow. One port parameter shadows the imported binding; the limit is no unsuppressed shadow. Scope: applyWorkspaceProposalOperation. Owner: Workspace proposals. Review trigger: the next edit to this function, which should rename the parameter and remove this suppression. */
 export async function applyWorkspaceProposalOperation(
   options: {
     root: string;
@@ -131,4 +137,44 @@ export async function applyWorkspaceProposalOperation(
     },
     fs,
   );
+}
+/* oxlint-enable no-shadow */
+
+export async function promoteWorkspaceConversationToProposal(
+  options: {
+    root: string;
+    conversationId: string;
+    proposalId?: string;
+  },
+  fs: FileSystem = nodeFileSystem,
+): Promise<AdoptionProposal> {
+  return promoteWorkspaceConversationToProposalOperation(
+    options,
+    fs,
+    adoptProject,
+  );
+}
+
+export async function reviewWorkspaceProposal(
+  options: {
+    root: string;
+    proposalId: string;
+    policyPath?: string;
+  },
+  fs: FileSystem = nodeFileSystem,
+): Promise<WorkspaceProposalReviewResult> {
+  return reviewWorkspaceProposalOperation(options, fs, adoptProject);
+}
+
+export async function applyWorkspaceProposal(
+  options: {
+    root: string;
+    proposalId: string;
+    approvedBy: string;
+    planFile?: string;
+    dryRun?: boolean;
+  },
+  fs: FileSystem = nodeFileSystem,
+): Promise<AdoptionProposal> {
+  return applyWorkspaceProposalOperation(options, fs, adoptProject);
 }

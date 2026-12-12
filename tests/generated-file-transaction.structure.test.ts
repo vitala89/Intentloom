@@ -64,23 +64,7 @@ const importComponents = [
   ],
 ];
 
-const reexportComponents = [
-  [
-    "existing-project-adoption-apply-gates.ts",
-    "existing-project-adoption-apply-health.ts",
-    "existing-project-adoption-apply.ts",
-    "existing-project-adoption-approval.ts",
-    "existing-project-adoption-decisions.ts",
-    "existing-project-adoption-plan.ts",
-    "existing-project-adoption-prepared-plan-revalidate.ts",
-    "existing-project-adoption-prepared-plan.ts",
-    "existing-project-workspace.ts",
-    "foundation-flow.ts",
-    "inception-flow.ts",
-    "index.ts",
-  ],
-  importComponents[0],
-];
+const reexportComponents = importComponents;
 
 function functionSlices(source: string): { name: string; source: string }[] {
   const slices: { name: string; source: string }[] = [];
@@ -172,7 +156,9 @@ describe("Generated-file transaction structure", () => {
     );
     expect(indexSource).not.toContain("return commitOwnedGeneratedFiles(");
     expect(indexSource).not.toContain("interface TransactionMetadata");
-    expect(indexSource).toContain("export { synchronizeGeneratedFiles };");
+    expect(indexSource).toContain(
+      'export { synchronizeGeneratedFiles } from "./generated-file/generated-file-synchronization.js"',
+    );
     expect(indexSource).not.toContain(
       "function validateCommittedOwnershipState",
     );
@@ -250,8 +236,8 @@ describe("Generated-file transaction structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 556,
-      physicalLines: 584,
+      effectiveCodeLines: 488,
+      physicalLines: 511,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(4547);
     const declaredMetrics = measureProductionSource(
