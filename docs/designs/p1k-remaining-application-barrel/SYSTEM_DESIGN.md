@@ -4995,12 +4995,10 @@ documentation only. Current-main verification of that commit is section
 
 ## 28. P1K.13 workspace composition bindings — Design First gate
 
-Status: rows 1 through 10 of section 28.18 are **ACCEPTED**. Row 11 is
-**PENDING**. This section is the Design First gate for slice P1K.13 only. It
-does not authorize implementation. The acceptance record is in section 28.18.
-Merging this design, a previous roadmap approval, and the task prompt that
-requested this section were not owner acceptance of section 28.18. The parent roadmap in sections 9 and 10
-remains the sequencing sketch. Section 28 is the verified contract.
+Rows 1 through 10 are **ACCEPTED**. The Project Owner separately authorized
+implementation under row 11 before Stage A. [Section 28.18](#2818-owner-approval-matrix)
+records both decisions and the verified design-merge commit. Section 28
+governs P1K.13. Sections 9 and 10 describe the broader sequence.
 
 Feasibility verdict: **feasible**. Alternative B is the recommended
 architecture. No proposed leaf needs to import `packages/application/src/index.ts`.
@@ -6088,11 +6086,27 @@ Non-goals:
 
 ### 28.18 Owner approval matrix
 
-Rows 1 through 10 are **ACCEPTED**. The Project Owner separately authorized
-implementation under row 11 on 2026-12-12 and named the verified design-merge
-commit `79115732fcb099d86b8b0850e7ba2fee17029261`. The authorization is
-recorded in the supervising conversation. Section 28.22 records the two
-post-cleanup adjustments the owner confirmed before authorization.
+Rows 1 through 10 are **ACCEPTED**. Row 11 is **ACCEPTED** through the
+separate Project Owner authorization recorded below. Section 28.22 records
+the two post-cleanup adjustments the owner confirmed before authorization.
+
+**Row 11 authorization record.** On 2026-12-12 in the supervising Codex
+conversation, the assistant requested an explicit grant for P1K.13 under
+row 11 identifying the verified design merge. The Project Owner then sent
+the following two messages (times in Europe/Berlin):
+
+| Time     | Owner message                              | Source message ID                      |
+| -------- | ------------------------------------------ | -------------------------------------- |
+| 00:48:04 | “I authorize” (English translation)        | `01a26781-b7ae-7891-b34d-f9b59da5593d` |
+| 00:48:42 | `79115732fcb099d86b8b0850e7ba2fee17029261` | `01a26782-4edc-7fc2-8b96-f071b58758b3` |
+
+Between the two messages the assistant asked the owner to supply the full
+SHA and held Stage A pending that reply. The SHA identifies the verified
+[design merge in PR #658](https://github.com/vitala89/Intentloom/pull/658).
+The source is Codex conversation _P1K.13 Workspace Bindings_, thread
+`01a26772-fb73-7cf2-9c4e-018a11236270`. Both owner messages precede
+[the Stage A commit](https://github.com/vitala89/Intentloom/commit/127a9199eda6c04808cddeaeaa3c90b239f4751f)
+at 00:52:01 Europe/Berlin.
 
 **Acceptance record.** The Project Owner accepted rows 1 through 10 in the
 supervising conversation at 2026-12-04 22:11 Europe/Berlin, in an explicit

@@ -58,6 +58,23 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-12, Workspace composition review closure
+
+- **Status:** complete for documentation and local verification.
+- **Agent/tool:** Codex.
+- **Branch / PR:** `refactor/workspace-composition-bindings`,
+  [PR #717](https://github.com/vitala89/Intentloom/pull/717).
+- **Objective:** close the P1K.13 authorization and approval-status review.
+- **Completed:** verified the two original Owner messages against the
+  Stage A commit, recorded the evidence in section 28.18, and aligned the
+  section 28 opening with the current decision. Section 28.21 retains the
+  historical pending status.
+- **Validation:** the pull request records checks on the documentation
+  follow-up. The follow-up diff contains documentation only.
+- **Not completed / risks:** the pull request remains open for the maintainer.
+- **Next first action:** review the Row 11 source references and checks in
+  PR #717.
+
 ### 2026-12-12, Workspace composition bindings
 
 - **Status:** complete for implementation and local verification.
@@ -246,25 +263,3 @@ month, newest first. They are history, not current authority.
   implementation approval. Upstream compatibility and benchmark unverified.
 - **Next first action:** review the documentation PR and hosted checks;
   retain the active stabilization sequence.
-
-### 2026-12-10, AFS-4b workspace CLI presentation
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/workspace-cli-presentation`,
-  [PR #706](https://github.com/vitala89/Intentloom/pull/706).
-- **Objective:** implement the Project Owner-approved AFS-4b slice of the
-  [application CLI presentation design](docs/designs/application-cli-presentation/SYSTEM_DESIGN.md).
-- **Completed:** captured both output channels and exit codes before moving
-  the four command adapters and text renderers. Kept typed operations and
-  view model builders in application for CLI and daemon consumers. Removed
-  filename exceptions and reduced the application root cycle from 25 to 23
-  modules. Recorded the AFS-4a merge. The approved extraction and
-  characterization commits retain their original SHAs.
-- **Validation:** all 80 snapshots passed on the baseline and after the
-  extraction. Staged checks, daemon and packed CLI tests, and full
-  `pnpm verify` passed. The full suite ran 421 files with 3,529 passing
-  tests and three skips.
-- **Not completed / risks:** AFS-4b passed review. Hosted checks on the
-  revised head and merge are pending.
-- **Next first action:** confirm the hosted checks for PR #706.
