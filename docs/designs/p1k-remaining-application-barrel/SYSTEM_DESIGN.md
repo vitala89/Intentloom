@@ -1,18 +1,10 @@
 # Remaining application barrel completion
 
-Status: **proposal, awaiting maintainer approval**. This document does not
-implement a move. It does not approve itself. **P1K is a working label for
-this planning slice, not an approved roadmap milestone.** The packages plan
-already uses P1A through P1J. A maintainer may keep P1K, rename it, or reject
-the sequence. No slice below is approved for implementation.
-
-Selected recommendation for the Approved Apply barrel edge: **Option B
-only**. Move `synchronizeGeneratedFiles` unchanged onto
-`packages/application/src/generated-file/synchronize-generated-files.ts`.
-Retarget every `index.ts` import in `approved-apply-engine.ts` onto canonical
-leaf owners. Preserve the exact existing `ApprovedApplyEngineOptions` public
-contract. Do not add an optional dispatcher override or any new public callback.
-Do not replace the dispatcher with direct transaction calls.
+P1K.1 through P1K.13 have merged. The
+[P1K.14 Design First gate](#29-p1k14-approved-apply-dispatcher--design-first-gate)
+proposes Option B and awaits explicit Owner approval. Sections 1–8 record
+the original planning baseline. Sections 16 and 29 carry the current graph
+and source evidence for P1K.14.
 
 ## 1. Executive summary
 
@@ -140,15 +132,15 @@ from their new modules so CLI, daemon, and MCP keep importing
 
 ### 3.1 Local types and class
 
-| Name                            | Lines     | Eff | Phys | Exported | Proposed owner                                   | Stays in the final barrel as    |
-| ------------------------------- | --------- | --: | ---: | -------- | ------------------------------------------------ | ------------------------------- |
-| `ProjectTimelineOptions`        | 294–301   |   8 |    8 | yes      | `project-lifecycle/project-root.ts`              | re-export                       |
-| `ProjectTimeline`               | 303–306   |   4 |    4 | yes      | same                                             | re-export                       |
-| `ProjectRootError`              | 308–316   |   9 |    9 | yes      | same                                             | re-export                       |
-| `TransactionMetadata`           | 387–390   |   4 |    4 | private  | `generated-file/synchronize-generated-files.ts`  | no; it is an internal parameter |
-| `PlanPackUpdateOptions`         | 375–380   |   6 |    6 | yes      | `project-adoption/plan-pack-update.ts`           | re-export                       |
-| `InteractiveWorkspaceState`     | 1635–1653 |  19 |   19 | yes      | `workspace/interactive-workspace-composition.ts` | re-export                       |
-| `WorkspaceProposalReviewResult` | 1852–1859 |   8 |    8 | yes      | `workspace/workspace-proposal-lifecycle.ts`      | re-export                       |
+| Name                            | Lines     | Eff | Phys | Exported | Proposed owner                                     | Stays in the final barrel as    |
+| ------------------------------- | --------- | --: | ---: | -------- | -------------------------------------------------- | ------------------------------- |
+| `ProjectTimelineOptions`        | 294–301   |   8 |    8 | yes      | `project-lifecycle/project-root.ts`                | re-export                       |
+| `ProjectTimeline`               | 303–306   |   4 |    4 | yes      | same                                               | re-export                       |
+| `ProjectRootError`              | 308–316   |   9 |    9 | yes      | same                                               | re-export                       |
+| `TransactionMetadata`           | 387–390   |   4 |    4 | private  | `generated-file/generated-file-synchronization.ts` | no; it is an internal parameter |
+| `PlanPackUpdateOptions`         | 375–380   |   6 |    6 | yes      | `project-adoption/plan-pack-update.ts`             | re-export                       |
+| `InteractiveWorkspaceState`     | 1635–1653 |  19 |   19 | yes      | `workspace/interactive-workspace-composition.ts`   | re-export                       |
+| `WorkspaceProposalReviewResult` | 1852–1859 |   8 |    8 | yes      | `workspace/workspace-proposal-lifecycle.ts`        | re-export                       |
 
 ### 3.2 Project root, timeline, and generated-file composition
 
@@ -792,7 +784,7 @@ flowchart TB
   barrel --> pack["project-adoption/plan-pack-update.ts"]
   barrel --> syncBind["project-lifecycle/project-sync-binding.ts"]
   barrel --> adoptBind["project-adoption/generated-file-adoption-binding.ts"]
-  barrel --> dispatcher["generated-file/synchronize-generated-files.ts"]
+  barrel --> dispatcher["generated-file/generated-file-synchronization.ts"]
 
   adapters --> correlation["security/security-adapter-correlation.ts"]
   adapters --> dependency["security/security-adapter-dependency.ts"]
@@ -945,117 +937,20 @@ The Neutron trio is not on these paths. No slice rewrites it.
 
 ### 8.3 Options
 
-```mermaid
-flowchart TB
-  subgraph optionA ["Option A keep dispatcher on the barrel"]
-    aEngine["engine imports index.ts"]
-    aBarrel["synchronizeGeneratedFiles stays in index.ts"]
-    aEngine --> aBarrel
-  end
+**Selected for the P1K.14 proposal: Option B only.** Move the existing
+dispatcher and its private metadata type to
+`generated-file/generated-file-synchronization.ts`. Internal consumers
+import the canonical owners directly. The package root re-exports the
+dispatcher directly and retains the local import needed by `syncProject`.
+See [the gate](#29-p1k14-approved-apply-dispatcher--design-first-gate) and
+[the current graph evidence](#16-current-and-proposed-scc-membership).
 
-  subgraph optionB ["Option B leaf dispatcher recommended"]
-    bEngine["engine imports the leaf"]
-    bLeaf["generated-file/synchronize-generated-files.ts"]
-    bDeclared["declared-path sync"]
-    bCommit["owned generated-file commit"]
-    bEngine --> bLeaf
-    bLeaf --> bDeclared
-    bLeaf --> bCommit
-  end
-
-  subgraph optionC ["Option C optional injection rejected"]
-    cRejected["rejected for P1K"]
-    cOverride["would add options.synchronizeGeneratedFiles"]
-    cRisk["could report applied true without a real write"]
-    cRejected --> cOverride
-    cOverride --> cRisk
-  end
-
-  subgraph optionD ["Option D composition module viable not necessary"]
-    dIndex["index re-exports composition"]
-    dComp["approved-apply-composition.ts"]
-    dEngine["engine without an index import"]
-    dLeaf["leaf dispatcher"]
-    dIndex --> dComp
-    dComp --> dEngine
-    dComp --> dLeaf
-  end
-```
-
-Source: `approved-apply-alternatives.mmd`.
-
-**Option A. Keep the dispatcher on the barrel.** Edges stay
-engine to `index.ts` for the function, `nodeFileSystem`, `FileSystem`, and
-`TransactionOptions`. The 27-file component continues to contain both files.
-Public signatures stay. Authorization, before-write failure, stages,
-diagnostics, and rollback stay because nothing moves. Tests stay as they
-are. Migration cost is zero. The P1 gate cannot be met. Option A is the
-honest description of today's code, not a completion plan.
-
-**Option B. Leaf-owned dispatcher.** New module
-`generated-file/synchronize-generated-files.ts` contains the current
-function body and the private `TransactionMetadata` type. Runtime edges:
-`isDeclaredPathsOnlySyncMode`, `synchronizeDeclaredProjectPaths`,
-`commitOwnedGeneratedFiles`. Type edges: `GeneratedFile`, `FileSystem`,
-`TransactionOptions`, `TransactionResult`, `Plan` is not required if the
-metadata type moves with the function. No edge to `index.ts`. The engine
-retargets `synchronizeGeneratedFiles` to the leaf, `nodeFileSystem` and
-`FileSystem` to `host-file-system.ts`, and `TransactionOptions` to
-`generated-file/transaction-contracts.ts`. The barrel re-exports the
-dispatcher, a one-way edge. SCC: the engine and bounded execution leave the
-index component. Harness leaves only if its import is retargeted in the
-same slice. Quality and adoption stay until their slices. Public
-`executeApprovedApplyPlan(request, files, options)` stays. Authorization
-stays in `evaluateApprovedApplyPlan`, still before the dispatcher. Failure
-diagnostics and rollback stay because the same function is called with the
-same arguments. Tests: `tests/approved-apply-engine.test.ts`, declared-path
-and generated-file transaction tests, and the harness benchmark test.
-Migration cost is one small module and import edits. Risk: a retarget that
-still imports a type from the barrel leaves the SCC edge in place. The
-slice is done only when the engine source has no `index.js` specifier.
-
-**Option C. Optional dispatcher injection on the engine.** This would add
-`ApprovedApplyEngineOptions.synchronizeGeneratedFiles`, allowing a caller to
-substitute the synchronization function. A substitute could return
-`status: "success"` without executing the real transaction, yielding
-`applied: true` without a successful write. That is a new public
-transaction-control surface. SCC removal does not require it: Option B alone
-removes the engine's `index.ts` import and breaks the Approved Apply edge from
-the 27-file component. Existing injected `FileSystem`, `failAt`, and
-`rollbackFailPaths` are sufficient for current transaction test scenarios.
-Option C is **explicitly rejected** for P1K.14. No new dependency-injection
-framework is introduced.
-
-**Option D. Composition module.** `approved-apply-composition.ts` would
-import the engine and the leaf and export the wired function. The barrel
-would re-export the composition module instead of owning the wiring. This
-matches `syncProject` calling `executeProjectSync`, and it avoids an options
-field. It also moves the public function's home. Every current importer of
-`executeApprovedApplyPlan` from the engine file, including
-`bounded-execution-apply.ts`, would have to follow the move or keep a
-re-export from the engine file. That re-export is safe only if the engine
-file does not import the composition module. SCC impact can match Option B.
-Authorization and rollback can match today. Migration cost is higher than Option B because the public function changes
-modules even when the signature does not. The extra module does not remove a
-cycle that Option B already removes. Option D is a viable alternative but
-not necessary for P1 completion.
-
-**Recommendation: Option B only.** The dispatcher stays one function with the
-current branch inside the extracted leaf. The engine stops importing the
-barrel and calls the real leaf dispatcher directly. Public function signatures
-stay unchanged. The Approved Apply authorization boundary, transaction stages,
-rollback, and diagnostics stay unchanged. No new public option is added.
-Option A is rejected for P1 completion because it preserves the barrel
-dependency. Option C is rejected as unnecessary for SCC removal and as an
-unsafe injection point. Option D remains acceptable but optional. No option may
-inline `commitOwnedGeneratedFiles` or `synchronizeDeclaredProjectPaths` inside
-the engine unless a later design proves the diagnostics, stages, and rollback
-match the dispatcher exactly. This design does not make that proof and does not
-recommend the inline.
-
-Harness retarget belongs in the same slice as the leaf, because it is the
-second value importer of the same function. It is not an Apply behavior
-change.
+- Option A retains the barrel back-edges and the cycle.
+- Option C adds a substitution point that could report a successful apply
+  without executing the transaction. Existing filesystem and fault options
+  cover verification of the real transaction.
+- Option D moves the engine's public function into a composition module and
+  adds caller migration for the same cycle reduction.
 
 ## 9. Recommended sequencing
 
@@ -1375,44 +1270,10 @@ the Option B recommendation in sections 6 and 8.
 
 ### P1K.14 Dispatcher and Approved Apply retarget
 
-- Responsibility: **Option B only** from section 8.3.
-- Move `synchronizeGeneratedFiles` and the private `TransactionMetadata`
-  contract unchanged into
-  `packages/application/src/generated-file/synchronize-generated-files.ts`.
-- Retarget all imports in `approved-apply-engine.ts` to canonical leaf owners
-  (`nodeFileSystem` and `FileSystem` from `host-file-system.ts`,
-  `TransactionOptions` from `generated-file/transaction-contracts.ts`, the
-  dispatcher from the new leaf).
-- Retarget `harness/harness-benchmark-sample.ts` to import the dispatcher from
-  the leaf. Do not edit files under `src/neutron/`.
-- Preserve: evaluate the Approved Apply gate; validate declared-path scope;
-  capture or validate baseline; call the **existing** dispatcher unchanged;
-  preserve transaction stages, rollback, and diagnostics; return the existing
-  validated result shape.
-- Preserve: existing `ApprovedApplyEngineOptions` fields (`fs`, `failAt`,
-  `rollbackFailPaths`, and any others today). **No** public callback or
-  dispatcher override.
-- Preserve: `tests/approved-apply-engine.test.ts`, generated-file transaction
-  tests, harness benchmark tests. Use existing filesystem fault injection and
-  transaction options for regression tests.
-- Lines removed from the barrel: 12 effective. Re-export glue about 3.
-- SCC: engine and bounded execution leave the 27-file component. Harness
-  leaves with its retarget. Predicted index component size: 19. Membership
-  is section 16. No new component. Re-measured membership must match the
-  approved prediction; this design makes no guarantee beyond the forecast.
-- Prerequisites: this design's **Option B** choice. Not dependent on the memory
-  slices.
-- Non-goals: changing gate checks, path-scope checks, baseline behavior,
-  stage names, rollback, or adding `ApprovedApplyEngineOptions` fields.
-- Acceptance:
-  - No import of `index.ts` from `approved-apply-engine.ts`, including
-    type-only imports (no `index.js` specifier in engine source).
-  - No new public dispatcher override on `ApprovedApplyEngineOptions`.
-  - No behavioral change to Apply, transactions, or rollback.
-  - Measured SCC membership after the slice matches the section 16 prediction
-    for this slice.
-  - Existing Approved Apply, transaction, and rollback tests pass.
-  - Declared-path mode still does not receive `validatedMetadata`.
+The [Design First gate](#29-p1k14-approved-apply-dispatcher--design-first-gate)
+defines the code boundary, contracts, test stages, and Owner decisions.
+Section 16 is the exact graph target. Preconditions are green main and
+explicit Owner approval of this gate. Memory slices are independent.
 
 ### P1K.15 Engineering-quality root retarget
 
@@ -1670,11 +1531,11 @@ Physical forecast:
 | P1K.11      |                 655 | planFeature                       |
 | P1K.12      |                 615 | pack update                       |
 | P1K.13      |                 569 | workspace composition             |
-| P1K.14      |                 560 | dispatcher re-export              |
+| P1K.14      |                 553 | Option B model on P1K.13 main     |
 | P1K.16      |           about 520 | bindings and proposal wrappers    |
 | P1K.17      |                 381 | bottom-up identity below          |
 
-P1K.15 does not change the barrel size. Rows P1K.1 through P1K.16 are rounded
+P1K.15 does not change the barrel size. Except for the P1K.14 model, rows P1K.1 through P1K.16 are rounded
 running estimates of function-body removal. They still contain the import
 preamble. P1K.17 is not "the previous row minus 146". The completion number
 is the bottom-up identity, 381. Each implementation pull request remeasures.
@@ -1706,44 +1567,66 @@ on the final barrel, is `syncProject`, `adoptProject`, the two workspace
 bindings, and the dispatcher. Their bodies are about 64 effective lines. The
 forecast assumes they live in the binding modules in section 7.
 
-## 16. Full SCC membership forecasts
+<a id="16-current-and-proposed-scc-membership"></a>
 
-Current membership is section 8.1. Predictions:
+## 16. Current and proposed SCC membership
 
-| Slice    | Import-only            | Re-export component containing `index.ts`               | Engine component              |
-| -------- | ---------------------- | ------------------------------------------------------- | ----------------------------- |
-| P1K.1–13 | still the Neutron trio | still the same 27 files                                 | engine remains inside that 27 |
-| P1K.14   | unchanged              | 19 files, engine and harness and bounded execution gone | engine is in no component     |
-| P1K.15   | unchanged              | 14 files, quality chain gone                            | engine stays out              |
-| P1K.16   | unchanged              | none                                                    | engine stays out              |
-| P1K.17   | unchanged              | none                                                    | engine stays out              |
+Baseline is main `49d272e32a78805ba21c5a9c76f17b8bfb1e32ef`. Run
+`cyclesForRoot` from `scripts/check-dependencies.mjs` on the tracked
+source map for `packages/application/src` with `includeReexports` false
+and true. Its tokenizer counts type-only edges. For the design comparison,
+run the same checker against an in-memory source map with only the four
+module changes in section 29. The comparison uses the proposed import and
+re-export specifiers, moves the two declarations, and leaves all other
+sources as on main. This is a modeled topology, to be verified against the
+actual staged source in Stage B. Section 8.1 documents the earlier baseline.
 
-P1K.1 through P1K.13 add modules that must stay outside every component.
-They do not retarget existing edges, so membership is unchanged. They do not
-create a component.
+| Graph               | Observed main                                       | Option B model                                    |
+| ------------------- | --------------------------------------------------- | ------------------------------------------------- |
+| Import-only         | Frozen Neutron trio                                 | Same trio                                         |
+| Re-export-inclusive | Barrel component (18), then frozen Neutron trio (3) | Reduced barrel component (12), then same trio (3) |
 
-P1K.14 removes these eight files from the index component:
-`approved-apply-engine.ts`, `bounded-execution-apply.ts`,
-`bounded-execution-w11.ts`, `bounded-execution-workspace.ts`,
-`bounded-execution-workspace-cli.ts`, `harness/harness.ts`,
-`harness/harness-benchmark.ts`, and
-`harness/harness-benchmark-sample.ts`. The remaining 19 are `index.ts`,
-`inception-flow.ts`, `foundation-flow.ts`, the existing-project files listed
-in section 8.1, and the five engineering-quality files listed there.
+The exact frozen trio in both graphs on both sides, relative to Application
+`src/`, is:
 
-P1K.15 removes the five engineering-quality files. The remaining 14 are
-`index.ts`, `inception-flow.ts`, `foundation-flow.ts`, and the eleven
-existing-project files in section 8.1.
+```text
+neutron/mutation/apply/neutron-mutation-apply-durable-record.ts
+neutron/mutation/apply/neutron-mutation-apply-store.ts
+neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts
+```
 
-P1K.16 removes the adoption back-edges. That component disappears. The
-extension quartet stays size 4 with the same four files. The Neutron trio
-stays size 3 with the same three files, on both import-only and re-export
-graphs. No new component is predicted. A new component in an implementation
-slice is a failed acceptance check.
+The exact re-export-inclusive barrel component is below. Rows marked
+**leaves** are members on main and are absent from every modeled SCC.
+Reading the **stays** rows in order gives the full proposed barrel component.
 
-Type-only retargets matter because the cycle detector counts them. P1K.14
-is not complete if `FileSystem` or `TransactionOptions` still come from
-`index.ts`.
+| Module                                                  | Option B |
+| ------------------------------------------------------- | -------- |
+| `approved-apply-engine.ts`                              | leaves   |
+| `bounded-execution-apply.ts`                            | leaves   |
+| `bounded-execution-workspace.ts`                        | leaves   |
+| `existing-project-adoption-apply-gates.ts`              | stays    |
+| `existing-project-adoption-apply-health.ts`             | stays    |
+| `existing-project-adoption-apply.ts`                    | stays    |
+| `existing-project-adoption-approval.ts`                 | stays    |
+| `existing-project-adoption-decisions.ts`                | stays    |
+| `existing-project-adoption-plan.ts`                     | stays    |
+| `existing-project-adoption-prepared-plan-revalidate.ts` | stays    |
+| `existing-project-adoption-prepared-plan.ts`            | stays    |
+| `existing-project-workspace.ts`                         | stays    |
+| `foundation-flow.ts`                                    | stays    |
+| `harness/harness-benchmark-sample.ts`                   | leaves   |
+| `harness/harness-benchmark.ts`                          | leaves   |
+| `harness/harness.ts`                                    | leaves   |
+| `inception-flow.ts`                                     | stays    |
+| `index.ts`                                              | stays    |
+
+`collectDependencyReport` reports these two components as the only
+repository-wide re-export-inclusive cycles in each source map, with zero
+layer violations. The new leaf is outside both graphs' components.
+Stage B must shrink the existing barrel exception to the 12 members and
+preserve the Neutron exception exactly. Later slices must remeasure their
+own baselines. Engineering quality is already outside the barrel component
+following AFS-4, and the extension-update component was removed by AFS-5.
 
 ## 17. Regression testing strategy
 
@@ -1767,7 +1650,7 @@ Behavior tests to keep green across the program:
 
 P1K.6 and P1K.7 add characterization tests before the split: context
 ordering, token budget, exclusion count, adapter category order, finding
-ids, and empty categories. P1K.14 relies on existing Approved Apply and generated-file transaction tests
+ids, and empty categories. P1K.14 adds the staged coverage specified in section 29 alongside existing Approved Apply and generated-file transaction tests
 plus existing `failAt` and `rollbackFailPaths` fault injection. It does not
 require a new public override seam or new production diagnostics.
 
@@ -5691,9 +5574,8 @@ leave that membership unchanged:
 - Re-export size 3: the same Neutron trio.
 
 Both new files stay outside every component. The read model stays outside
-every component. No cycle allowlist is extended. P1K.14's predicted drop
-from 27 to 19 files is unchanged because this slice does not retarget the
-engine, harness, quality, or adoption back-edges.
+every component. No cycle allowlist is extended. P1K.13 leaves the Approved
+Apply edge in place. Section 16 supersedes the historical P1K.14 estimate.
 
 ### 28.14 Planning
 
@@ -6276,6 +6158,8 @@ The review raised these points. This documentation pull request resolves them:
 Row 11 stays **PENDING**, including after the acceptance of rows 1 through 10. Main verification of the design merge commit `7911573` is recorded above. The statement that authorizes implementation is
 still the Project Owner's, and it must name a verified commit.
 
+<a id="2822-implementation-record-and-post-merge-reconciliation"></a>
+
 ### 28.22 Implementation record and post-merge reconciliation
 
 The implementation uses Alternative B on main baseline
@@ -6337,6 +6221,271 @@ both new leaves are outside every component.
 
 The focused Stage B run passed 124 tests across 15 files. The implementation
 pull request records the full local verification and hosted runs by final
-head. Post-merge reconciliation records the merge commit and its CI
-separately, and updates Project State, Duty Watch, the changelog, and the
-stabilization plan.
+head. [PR #717](https://github.com/vitala89/Intentloom/pull/717) merged on
+2026-12-12 at 11:48:29 UTC as
+`49d272e32a78805ba21c5a9c76f17b8bfb1e32ef`. The final PR head was
+`440216510453c83c8e420cac9b5d344a1876666b`. On the merge commit,
+[Documentation](https://github.com/vitala89/Intentloom/actions/runs/48970591335),
+both [CodeQL jobs](https://github.com/vitala89/Intentloom/actions/runs/48970591378),
+and all six [Compatibility jobs](https://github.com/vitala89/Intentloom/actions/runs/48970591394)
+passed. The Compatibility matrix covers Node 22 and 24 on Ubuntu, macOS,
+and Windows. Section 28.18 records the Owner decisions that preceded the
+merge. P1K.14's baseline uses this merge commit.
+
+<a id="29-p1k14-approved-apply-dispatcher--design-first-gate"></a>
+
+## 29. P1K.14 Approved Apply Dispatcher — Design First gate
+
+Status: proposed for explicit Project Owner approval. P1K.13 is merged
+(section 28.22). Preflight verified current main at that merge commit and
+all hosted jobs on it. The 15 open PRs were dependency updates
+(#562–#572, #593, #631–#633). Graphify and a local graph index were absent
+from this checkout.
+
+Task triage is 5/10 (radius 0, ambiguity 0, risk 2, verification 2, unknowns
+1), mid tier, high effort, larger budget, no delegation. This is the P1K
+stabilization program's next boundary change. The latest prior Duty Watch
+entry was Workspace composition review closure. Option B was specified by
+the Owner, so the review matrix below is the remaining decision gate.
+[Architecture](../../architecture/ARCHITECTURE.md),
+[domain modeling](../../governance/DOMAIN_MODELING.md),
+[naming](../../governance/NAMING_CONVENTIONS.md),
+[code quality](../../governance/CODE_QUALITY_STANDARDS.md), and
+[Design First](../../governance/DESIGN_FIRST_POLICY.md) govern the slice.
+[ADR-0053](../../decisions/ADR-0053-approved-apply-transaction-engine.md)
+continues to govern approval and the mutation boundary.
+
+### 29.1 Ownership and dependencies
+
+The Application engine owns Approved Apply orchestration. Protocol owns
+the versioned request and result, Validator checks the contracts, and the
+generated-file context owns dispatch, transaction order, metadata, and
+rollback. The filesystem remains behind the existing `FileSystem` port.
+The same in-process dependencies serve both callers, with no new package,
+dependency, subpath, service, network interaction, or persistence format.
+
+Current dependencies, including the two back-edges to the barrel:
+
+```mermaid
+flowchart LR
+  N["Neutron trusted Apply"] --> E["Approved Apply engine"]
+  B["Bounded execution Apply"] --> E
+  C["Package consumers"] --> I["Application index and dispatcher"]
+  I -->|re-export chain| B
+  I -->|re-export chain| H["Harness benchmark sample"]
+  H --> I
+  E --> I
+  I --> D["Declared-path transaction"]
+  I --> O["Owned generated-file transaction"]
+  D --> F["Project filesystem"]
+  O --> F
+```
+
+Proposed Option B dependencies:
+
+```mermaid
+flowchart LR
+  N["Neutron trusted Apply"] --> E["Approved Apply engine"]
+  B["Bounded execution Apply"] --> E
+  C["Package consumers"] --> I["Application index"]
+  I -->|syncProject binding and direct export| L["Generated-file synchronization"]
+  I -->|existing re-export chain| B
+  I -->|existing re-export chain| H["Harness benchmark sample"]
+  E --> L
+  H --> L
+  L --> D["Declared-path transaction"]
+  L --> O["Owned generated-file transaction"]
+  D --> F["Project filesystem"]
+  O --> F
+```
+
+| File under Application `src/`                      | Option B edit                                                                                                                                                                                                                                                                                                                                    |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `generated-file/generated-file-synchronization.ts` | Own the unchanged dispatcher body and private two-string `TransactionMetadata` interface. Import `GeneratedFile` from Core, `FileSystem` from `host-file-system.ts`, transaction types from `generated-file/transaction-contracts.ts`, the mode predicate from `generated-file/sync-mode.ts`, and the two operations from their existing owners. |
+| `index.ts`                                         | Directly re-export `synchronizeGeneratedFiles` from the leaf and use the same local leaf binding for `executeProjectSync`. Keep existing public type and value re-exports. Drop dispatcher-only imports.                                                                                                                                         |
+| `approved-apply-engine.ts`                         | Use the leaf, `host-file-system.ts` for `nodeFileSystem` and `FileSystem`, and `generated-file/transaction-contracts.ts` for `TransactionOptions`.                                                                                                                                                                                               |
+| `harness/harness-benchmark-sample.ts`              | Use the leaf and remove the comment describing the former cycle. The six-stage benchmark and its in-memory rollback drill stay byte-for-byte equivalent in behavior.                                                                                                                                                                             |
+
+The transaction metadata interface in `transaction-metadata.ts` continues
+to belong to the owned transaction and project synchronization. The
+barrel's separate private structural type moves with its public function
+signature. `syncProject` and `adoptProject` retain their existing binding
+and callback chain. Bounded execution calls the engine with its mapped
+approval and digests. The Neutron trusted Apply caller passes declared-path
+mode, a current state digest, and its existing filesystem and baseline
+inputs. Both callers keep their imports and behavior. The harness directly
+exercises the default owned branch in memory with a
+`source-map-finalize` fault. Package-root callers retain function identity,
+defaulted options, the optional fifth argument, and result types.
+
+### 29.2 Security review and failure paths
+
+`aif-security-review` findings and required mitigations:
+
+| Finding                                                                                               | Required mitigation and residual risk                                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Moving the dispatch boundary could route around explicit approval or let a substitute report success. | Keep `evaluateApprovedApplyPlan` before path checks and filesystem operations. Retain the direct call to the existing transaction via the leaf. The current options are `now`, `currentProjectStateDigest`, `fs`, `syncMode`, `failAt`, `rollbackFailPaths`, and `baseline`. Freeze this set.                                                                                                                                     |
+| Engine and caller digest responsibilities differ.                                                     | Preserve request validation (including nonempty plan and project-state digests), expiration, explicit `atomic-commit-approval`, and the comparison when the current state digest is supplied. Preserve Neutron's upstream digest bindings and the original plan digest in rollback evidence. The legacy engine does not recompute the plan digest or require the optional current digest. That existing trust assumption remains. |
+| Declared-path dispatch could accidentally mutate ownership metadata.                                  | Compare the exact input and approved path sets before baseline or write work in the engine. The leaf calls declared-path sync with exactly four arguments. The fifth argument `validatedMetadata` flows only to the owned transaction. Verify no ownership lock or source-map side writes in declared mode unless those paths themselves are valid declared targets under the existing contract.                                  |
+| Project bytes can shift between approval, capture and commit.                                         | Keep legacy capture and trusted baseline validation distinct. Preserve symlink/path safety and the supplied-baseline filesystem guard before the first write to each guarded path. Existing concurrent filesystem and rollback failure risks remain. Keep the existing stage and partial-rollback reporting.                                                                                                                      |
+| Rollback evidence can contain prior project contents.                                                 | Keep evidence in existing validated results and storage owners. Preserve diagnostic labels and ordering, with no new logging or disclosure destination.                                                                                                                                                                                                                                                                           |
+
+The sequence applies before and after the extraction, with the dispatcher
+owned by the barrel today and by the leaf in the proposal:
+
+```mermaid
+sequenceDiagram
+  participant C as Existing Apply caller
+  participant E as Approved Apply engine
+  participant G as Request validation and gate
+  participant F as Baseline and filesystem
+  participant D as Synchronize generated files
+  participant T as Selected transaction
+  C->>E: Request, generated files, existing options
+  E->>G: Validate request and evaluate approval
+  alt Malformed request
+    G-->>E: Validation throws
+    E-->>C: Validation error propagates
+  else Rejected approval, expiry, or state digest
+    E-->>C: Validated rejection and gate diagnostics
+  else Gate passed but declared scope differs
+    E-->>C: path-scope-mismatch
+  else Gate and scope pass
+    E->>F: Capture legacy baseline or recheck supplied baseline
+    alt Trusted baseline stale before dispatch
+      E-->>C: ApplyBlockedBeforeWrite
+    else Ready to dispatch
+      E->>D: Root, files, guarded or legacy filesystem, options
+      D->>T: Declared or owned transaction
+      alt Before-write guard throws in declared mode
+        T-->>D: ApplyBlockedBeforeWrite throws
+        D-->>E: Guard failure propagates
+        E-->>C: Guard failure propagates
+      else Transaction returns failure
+        T-->>D: Stage and rollback outcome
+        D-->>E: Transaction failure result
+        E-->>C: Validated applied false with inverse evidence and diagnostics
+      else Transaction succeeds
+        T-->>D: Success after consistency validation and cleanup
+        D-->>E: Transaction success result
+        E-->>C: Validated applied true with inverse evidence
+      end
+    end
+  end
+```
+
+| Path                                    | Observable contract                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Invalid request shape                   | Validator exception propagates, with no transaction.                                                                                                                                                                                                                                                                                                                                                                                           |
+| Gate or scope rejects                   | `applied: false`, validated result and ordered diagnostics, no rollback evidence or writes.                                                                                                                                                                                                                                                                                                                                                    |
+| Trusted supplied baseline recheck fails | Preserve the before-write exception and the Neutron caller's existing failure mapping. Declared-path transaction also propagates its guarded before-write failure when no write has succeeded.                                                                                                                                                                                                                                                 |
+| Owned transaction                       | Stage generated files, manifest, and source map. Commit generated bytes, finalize manifest then source map, check persisted consistency, and finish cleanup. Preserve rejection for path/collision checks and post-write consistency failures.                                                                                                                                                                                                 |
+| Declared-path transaction               | Check paths/collisions, write declared files, validate committed bytes, and finish cleanup. Preserve stage cursor and existing rollback behavior.                                                                                                                                                                                                                                                                                              |
+| Transaction reports failure             | Preserve original transaction diagnostic and rollback details at the transaction boundary. Engine returns `transaction-failed:<status>`, optional `failed-stage:<stage>`, optional `rollback-attempted`, then optional `rollback-failures:<paths>`, with inverse evidence under the same plan digest and root. Successful rollback restores originals and removes created paths. Partial rollback reports every failed path in existing order. |
+| Transaction reports success             | Validated `schemaVersion: 1` result, `applied: true`, original baseline evidence and empty engine diagnostics.                                                                                                                                                                                                                                                                                                                                 |
+
+No new retry, timeout, idempotency, or user-facing behavior is proposed.
+No migration, accessibility changes, or benchmark threshold changes apply.
+If implementation must be reverted, revert its Stage B commit with the
+ratchet and structural expectations from the same commit, then rerun the
+characterization suite and dependency gate.
+
+### 29.3 Source and function budgets
+
+Measurements use the repository's `measureProductionSource` on the
+verified main texts and the Option B in-memory model, effective/physical:
+
+| Module                                |      Main |     Model |
+| ------------------------------------- | --------: | --------: |
+| `index.ts`                            | 574 / 603 | 553 / 581 |
+| `approved-apply-engine.ts`            | 146 / 160 | 143 / 157 |
+| `harness/harness-benchmark-sample.ts` | 199 / 215 | 199 / 211 |
+| Proposed generated-file leaf          |         — |   25 / 27 |
+
+The 12/12 dispatcher moves as-is, with one branch, one nesting level,
+and five existing positional parameters. Its 4/4 private type moves
+alongside it. The 29/29 harness rollback check and 22/23 stage orchestrator
+keep their bodies. Engine options projection is 11/11. The existing engine
+function is 104/111 and exceeds the 80-line hard function limit.
+With a base of one and counting decision operators (including short-circuit,
+nullish and ternary operators), the engine function has complexity 15 and
+maximum control nesting of two. The dispatcher has complexity two.
+Keep the engine function byte-identical under an explicit Owner-approved
+carry-forward limited to this import retarget. A later decomposition would
+need its own review of ordering and diagnostics. Preferred source target
+is 250 effective, review begins above 300, and hard limits are 400
+effective and 700 physical. Remeasure formatted Stage B, lower the barrel
+quality baseline and existing size locks within the five-line ratchet, and
+introduce no file or naming exception.
+
+### 29.4 Implementation acceptance after approval
+
+**Stage A.** Commit characterization separately with production source and
+expectations from main. Use existing memory filesystems, the existing
+filesystem port for ordering and write counts, and existing transaction
+fault options. Assert observable results and filesystem state:
+
+- Missing approval, expired plan, and mismatched supplied state digest
+  fail before writes with the exact current diagnostics. Malformed digest
+  fields preserve the validation exception. Capture schema version,
+  diagnostics order, evidence presence, and public function/default shapes.
+- In declared mode, unequal path sets reject before baseline reads or
+  writes. On success, preserve the declared bytes, unrelated files, and
+  manifest/source-map sentinels. Pass sentinel fifth-argument metadata to
+  the public dispatcher to show declared-mode isolation, and prove that
+  matching valid supplied metadata is honored by the owned branch.
+- An absent baseline exercises legacy capture and new/existing-file
+  evidence. A valid trusted baseline proceeds. A stale supplied baseline
+  rejects before dispatch and an intervening drift before first write keeps
+  the existing declared-mode before-write failure behavior.
+- Record owned success write order, post-write consistency, and cleanup.
+  For both modes exercise failure after a write, existing-file restoration,
+  new-file removal, and deterministic diagnostics for incomplete rollback.
+  Exercise the real harness rollback stage and retain its six-stage
+  evidence and digest behavior.
+
+Run existing `approved-apply-gate.test.ts`, `approved-apply-engine.test.ts`,
+`transaction-consistency.test.ts`, `post-write-success.test.ts`,
+`post-write-corruption.test.ts`, `generated-file-symlink-safety.test.ts`,
+`neutron-mutation-apply.test.ts`, and `harness-benchmark.test.ts`.
+Run the Stage A assertions again against Stage B with the same expectations.
+
+**Stage B.** Commit the extraction with the structural checks and
+shrink-only baseline edits:
+
+- Use parsed module specifiers to require canonical runtime and type
+  owners for both internal consumers. Reject Application barrel imports
+  from the engine, sample, and new leaf. Require the exact leaf dependency
+  set and forbid a context barrel, package export change, production
+  dependency, or addition to the public engine options.
+- Assert the direct root re-export and function identity. Retarget the
+  existing branch-routing assertions in
+  `generated-file-transaction.structure.test.ts` to the new leaf and
+  preserve its transaction boundary checks. Verify the four-argument
+  declared dispatch structurally and keep the metadata type private.
+- Compare exact component arrays in both modes with section 16. Shrink
+  only the existing barrel dependency exception and lower the barrel
+  quality baseline and size locks across structure suites. Run the
+  Application, Protocol, Validator, and Daemon Neutron topology checks
+  unchanged. The R4A file topology, subpaths, imports, and exception
+  membership stay frozen.
+- Run staged checks, `pnpm deps:check`, `pnpm verify`, documentation
+  build, and diff checks. Independent review compares the moves and
+  import-only engine diff to this design before requesting merge.
+
+### 29.5 Owner decisions and handoff
+
+| Decision requested                                                | Proposed disposition                                                                                                           | Status  |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| Approve Option B ownership, filename, and bounded retarget        | Adopt section 29.1 with the exact direct re-exports and no new dispatcher override.                                            | Pending |
+| Accept the budget and SCC targets                                 | Accept the import-only treatment of the existing 111-line engine function and the shrink-only changes in sections 16 and 29.3. | Pending |
+| Approve preservation of the trust boundary and evidence contracts | Adopt section 29.2 and require review of failure paths by the implementation reviewer.                                         | Pending |
+| Authorize the staged implementation                               | After explicit approval, implement Stage A before Stage B in a separate PR using section 29.4.                                 | Pending |
+
+The Project Owner approves scope and sequencing. The implementation author
+captures baseline and post-move evidence. An independent reviewer checks
+permissions, contracts, rollback, and topology. The main risks are an
+accidental type-only cycle or changed dispatch arguments. The exact SCC
+arrays, four-argument check, and Stage A filesystem observations are the
+review evidence. ADR-0053 remains sufficient for this refactor. Opening
+this design PR ends the current task. P1K.15 and later work remain deferred.

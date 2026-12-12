@@ -231,11 +231,14 @@ including `pnpm test`, and `macos-latest / Node 24` was cancelled with
 runner id 0 and no steps. That job is not counted as a pass. PR #657
 (`3d641e4`) is documentation only, and main at that time passed
 Documentation, CodeQL, and all six Compatibility jobs. The P1K.13 design
-merged as PR #658 (`7911573`), and Compatibility, CodeQL, and Documentation
-passed on it. The Project Owner accepted rows 1 through 10 of section 28.18
-at 2026-12-04 22:11 Europe/Berlin. Row 11 is still pending, and the design is
-not implementation authorization. P1K.14 through P1K.17
-have not started.
+merged in PR #658 (`7911573`) and was corrected in PR #661. The
+[Owner authorization and implementation record](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#2818-owner-approval-matrix)
+govern the extraction merged in
+[PR #717](https://github.com/vitala89/Intentloom/pull/717)
+(`49d272e32a78805ba21c5a9c76f17b8bfb1e32ef`), with Documentation,
+CodeQL, and all six Compatibility jobs green. The
+[P1K.14 Option B design](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#29-p1k14-approved-apply-dispatcher--design-first-gate)
+awaits explicit Owner approval. P1K.15 through P1K.17 remain deferred.
 Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
 Neutron's R4A topology stays frozen.
 The measurements below remain the P1A baseline and are not restated as the

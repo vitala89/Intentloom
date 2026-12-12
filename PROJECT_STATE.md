@@ -90,7 +90,7 @@ history.
 - **Undo:** U1 to U3 merged. U4 and Desktop Undo U5 not started.
 - **Architecture stabilization:** Desktop R1 to R3 and Backend R4A to R4D
   complete. R4A Neutron topology is frozen.
-- **Packages stabilization P1:** P1A to P1K.12 merged. See
+- **Packages stabilization P1:** P1A to P1K.13 merged. See
   [`packages stabilization plan`](docs/architecture/packages-stabilization/README.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
@@ -133,11 +133,12 @@ before a new release or implementation milestone is declared complete.
    AFS-6 is separately blocked on
    stable TypeScript 7.1.
    See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
-2. **P1K.13 workspace composition bindings** is the active stabilization slice.
-   The ordered audit follow-up is complete. The [approved design and
-   authorization](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#2818-owner-approval-matrix)
-   govern the implementation and its independent review. P1K.14 to P1K.17
-   remain deferred.
+2. **P1K.14 Approved Apply Dispatcher** is at Design First review.
+   P1K.13 workspace composition bindings merged in
+   [PR #717](https://github.com/vitala89/Intentloom/pull/717).
+   [Option B](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#29-p1k14-approved-apply-dispatcher--design-first-gate)
+   awaits explicit Project Owner approval before implementation.
+   P1K.15 to P1K.17 remain deferred.
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
 4. **P4** may receive a separate maintainer brief. Do not start it from this
