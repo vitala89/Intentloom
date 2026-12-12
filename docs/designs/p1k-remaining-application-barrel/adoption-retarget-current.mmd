@@ -1,0 +1,19 @@
+flowchart LR
+  index["Application index"]
+  inception["inception-flow.ts"]
+  foundation["foundation-flow.ts"]
+  existing["Six existing-project modules"]
+  syncFn["syncProject wrapper"]
+  adoptFn["adoptProject wrapper"]
+  syncImpl["executeProjectSync"]
+  adoptImpl["adoptGeneratedFiles"]
+
+  index -->|re-export| inception
+  inception -->|re-export| foundation
+  foundation -->|re-export| existing
+  existing -->|imports| index
+  index --> syncFn
+  index --> adoptFn
+  syncFn --> syncImpl
+  adoptFn --> syncFn
+  adoptFn --> adoptImpl

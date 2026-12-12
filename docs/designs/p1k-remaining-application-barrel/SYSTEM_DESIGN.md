@@ -1,10 +1,10 @@
 # Remaining application barrel completion
 
-P1K.1 through P1K.13 have merged. The
-[P1K.14 Design First gate](#29-p1k14-approved-apply-dispatcher--design-first-gate)
-proposes Option B and awaits explicit Owner approval. Sections 1–8 record
-the original planning baseline. Sections 16 and 29 carry the current graph
-and source evidence for P1K.14.
+P1K.1 through P1K.14 have merged. P1K.15 is closed by the reconciliation in
+[section 30](#30-p1k15-closure-and-p1k16-adoption-import-retarget--design-first-gate).
+The P1K.16 Design First gate in that section awaits explicit Owner approval.
+Sections 1–8 record the original planning baseline. Sections 16 and 30 carry
+the current graph and the adoption-retarget proposal.
 
 ## 1. Executive summary
 
@@ -800,8 +800,10 @@ flowchart TB
 ```
 
 Source: `future-module-layout.mmd`. This is the end state. P1K.9 may inject
-`adoptProject` before `generated-file-adoption-binding.ts` exists. P1K.16
-removes that injection once the binding module is the owner.
+`adoptProject` before a direct owner exists. Section 30 supersedes the two
+`*-binding.ts` filenames in this diagram. `syncProject` moves into
+`project-lifecycle/project-sync.ts`, and `adoptProject` moves into
+`project-adoption/generated-file-adoption.ts`.
 
 ## 8. Approved Apply SCC analysis
 
@@ -1277,30 +1279,15 @@ explicit Owner approval of this gate. Memory slices are independent.
 
 ### P1K.15 Engineering-quality root retarget
 
-- Responsibility: point specialized-pack external apply at the project-root
-  leaf.
-- No barrel body remains for this symbol after P1K.10.
-- SCC: the five engineering-quality files leave the index component.
-  Predicted size: 14.
-- Prerequisites: P1K.10.
-- Non-goals: lockfile or activation behavior.
-- Acceptance: quality module has no `index.js` import; daemon handlers still
-  import `assertCanonicalProjectRoot` from the package root.
+Closed by reconciliation in
+[section 30.1](#301-p1k15-reconciliation). The slice has no further
+implementation.
 
 ### P1K.16 Adoption import retarget
 
-- Responsibility: move `syncProject` and `adoptProject` to
-  `project-lifecycle/project-sync-binding.ts` and
-  `project-adoption/generated-file-adoption-binding.ts`. Retarget
-  existing-project imports of lifecycle functions, adoption bindings,
-  `ProjectMapping`, `InitOptions`, and `TransactionOptions` onto their
-  leaves. Replace P1K.9 barrel wrappers with re-exports once the proposal
-  leaf can import the adoption binding.
-- SCC: the remaining index component dissolves. `index.ts` is in no
-  component. Extension quartet and Neutron trio stay.
-- Prerequisites: P1K.12, P1K.14, and P1K.9.
-- Non-goals: adoption approval rules or health checks.
-- Acceptance: no file that `index.ts` re-exports imports `index.ts`.
+The [Design First gate](#30-p1k15-closure-and-p1k16-adoption-import-retarget--design-first-gate)
+defines ownership, retargets, budgets, SCC arrays, and Owner decisions.
+Implementation waits for explicit approval of that gate.
 
 ### P1K.17 Export-from barrel
 
@@ -1566,28 +1553,27 @@ Composition that must still exist somewhere, and must not remain as bodies
 on the final barrel, is `syncProject`, `adoptProject`, the two workspace
 bindings, and the dispatcher. Their bodies are about 64 effective lines. The
 forecast assumes they live in the binding modules in section 7.
+Section 30 replaces that assumption with the measured colocated model.
 
 <a id="16-current-and-proposed-scc-membership"></a>
 
 ## 16. Current and proposed SCC membership
 
-Baseline is main `49d272e32a78805ba21c5a9c76f17b8bfb1e32ef`. Run
-`cyclesForRoot` from `scripts/check-dependencies.mjs` on the tracked
-source map for `packages/application/src` with `includeReexports` false
-and true. Its tokenizer counts type-only edges. For the design comparison,
-run the same checker against an in-memory source map with only the four
-module changes in section 29. The comparison uses the proposed import and
-re-export specifiers, moves the two declarations, and leaves all other
-sources as on main. This is a modeled topology, to be verified against the
-actual staged source in Stage B. Section 8.1 documents the earlier baseline.
+Observed main is `aea531da5380cc0831152fba93b0be60a956b15e` (PR #719).
+Run `cyclesForRoot` from `scripts/check-dependencies.mjs` on tracked
+sources for `packages/application/src`, with `includeReexports` false and
+true. The tokenizer counts type-only edges. Section 30 applies the
+adoption retarget to that source map and reruns `collectDependencyReport`.
+Section 8.1 is the original planning baseline. Section 29.6 records the
+P1K.14 measurement that this section now uses as the observed graph.
 
-| Graph               | Observed main                                       | Option B model                                    |
-| ------------------- | --------------------------------------------------- | ------------------------------------------------- |
-| Import-only         | Frozen Neutron trio                                 | Same trio                                         |
-| Re-export-inclusive | Barrel component (18), then frozen Neutron trio (3) | Reduced barrel component (12), then same trio (3) |
+| Graph               | Observed main                                       | P1K.16 model        |
+| ------------------- | --------------------------------------------------- | ------------------- |
+| Import-only         | Frozen Neutron trio                                 | Same trio           |
+| Re-export-inclusive | Barrel component (12), then frozen Neutron trio (3) | Frozen Neutron trio |
 
-The exact frozen trio in both graphs on both sides, relative to Application
-`src/`, is:
+The exact frozen trio, in both graphs and on both sides, relative to
+Application `src/`, is:
 
 ```text
 neutron/mutation/apply/neutron-mutation-apply-durable-record.ts
@@ -1595,38 +1581,30 @@ neutron/mutation/apply/neutron-mutation-apply-store.ts
 neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts
 ```
 
-The exact re-export-inclusive barrel component is below. Rows marked
-**leaves** are members on main and are absent from every modeled SCC.
-Reading the **stays** rows in order gives the full proposed barrel component.
+The exact observed re-export-inclusive barrel component is below. The
+P1K.16 model removes this component. `index.ts` is in no component.
 
-| Module                                                  | Option B |
-| ------------------------------------------------------- | -------- |
-| `approved-apply-engine.ts`                              | leaves   |
-| `bounded-execution-apply.ts`                            | leaves   |
-| `bounded-execution-workspace.ts`                        | leaves   |
-| `existing-project-adoption-apply-gates.ts`              | stays    |
-| `existing-project-adoption-apply-health.ts`             | stays    |
-| `existing-project-adoption-apply.ts`                    | stays    |
-| `existing-project-adoption-approval.ts`                 | stays    |
-| `existing-project-adoption-decisions.ts`                | stays    |
-| `existing-project-adoption-plan.ts`                     | stays    |
-| `existing-project-adoption-prepared-plan-revalidate.ts` | stays    |
-| `existing-project-adoption-prepared-plan.ts`            | stays    |
-| `existing-project-workspace.ts`                         | stays    |
-| `foundation-flow.ts`                                    | stays    |
-| `harness/harness-benchmark-sample.ts`                   | leaves   |
-| `harness/harness-benchmark.ts`                          | leaves   |
-| `harness/harness.ts`                                    | leaves   |
-| `inception-flow.ts`                                     | stays    |
-| `index.ts`                                              | stays    |
+```text
+existing-project-adoption-apply-gates.ts
+existing-project-adoption-apply-health.ts
+existing-project-adoption-apply.ts
+existing-project-adoption-approval.ts
+existing-project-adoption-decisions.ts
+existing-project-adoption-plan.ts
+existing-project-adoption-prepared-plan-revalidate.ts
+existing-project-adoption-prepared-plan.ts
+existing-project-workspace.ts
+foundation-flow.ts
+inception-flow.ts
+index.ts
+```
 
-`collectDependencyReport` reports these two components as the only
-repository-wide re-export-inclusive cycles in each source map, with zero
-layer violations. The new leaf is outside both graphs' components.
-Stage B must shrink the existing barrel exception to the 12 members and
-preserve the Neutron exception exactly. Later slices must remeasure their
-own baselines. Engineering quality is already outside the barrel component
-following AFS-4, and the extension-update component was removed by AFS-5.
+`collectDependencyReport` on observed main reports these two cycles and
+zero layer violations. The same report on the section 30 model reports
+only the Neutron trio and zero layer violations. Stage B deletes the
+`application-root-barrel` exception and preserves the Neutron exception
+exactly. Engineering-quality files are already outside the barrel
+component, as reconciled in section 30.1.
 
 ## 17. Regression testing strategy
 
@@ -2055,6 +2033,9 @@ tests first, then move code):
 | P1K.13 interactive read sequence        | `workspace-composition-sequence.mmd`         | 28      |
 | P1K.13 local sync sequence              | `workspace-composition-sync-sequence.mmd`    | 28      |
 | P1K.13 failure classes                  | `workspace-composition-failure-sequence.mmd` | 28      |
+| P1K.16 current adoption cycle           | `adoption-retarget-current.mmd`              | 30      |
+| P1K.16 proposed adoption owners         | `adoption-retarget-proposed.mmd`             | 30      |
+| P1K.16 Apply dry-run and rollback       | `adoption-retarget-sequence.mmd`             | 30      |
 
 ## 24. P1K.9 workspace proposal lifecycle — Design First gate
 
@@ -6554,5 +6535,391 @@ violations. `pnpm verify` passed on this implementation: 430 test files,
 3626 passed, 3 skipped. `pnpm docs:build` completed, and `git diff --check`
 was clean. Package exports and production dependencies are unchanged.
 Neutron topology files were not edited. The implementation pull request is
-[PR #719](https://github.com/vitala89/Intentloom/pull/719). P1K.15 has not
-started.
+[PR #719](https://github.com/vitala89/Intentloom/pull/719). Section 30
+records the P1K.15 closure and the P1K.16 gate.
+
+## 30. P1K.15 closure and P1K.16 adoption import retarget — Design First gate
+
+Status: P1K.15 is closed by the evidence in section 30.1. P1K.16 is
+proposed for explicit Project Owner approval. Preflight on 2026-12-12
+verified remote `main` at `aea531da5380cc0831152fba93b0be60a956b15e`.
+Documentation, CodeQL (`javascript-typescript` and `actions`), and all six
+Compatibility jobs succeeded:
+[Compatibility](https://github.com/vitala89/Intentloom/actions/runs/48989188330),
+[CodeQL](https://github.com/vitala89/Intentloom/actions/runs/48989188365),
+and
+[Documentation](https://github.com/vitala89/Intentloom/actions/runs/48989188327).
+Governance, Dependency Review, Desktop Rust, Desktop SEA, Harness
+Performance Benchmark, and Release did not run on this push.
+
+Task triage is 7/10 (radius 1, ambiguity 1, risk 1, verification 2,
+unknowns 2), frontier tier, high effort, large budget, no delegation.
+[Architecture](../../architecture/ARCHITECTURE.md),
+[domain modeling](../../governance/DOMAIN_MODELING.md),
+[naming](../../governance/NAMING_CONVENTIONS.md),
+[code quality](../../governance/CODE_QUALITY_STANDARDS.md), and
+[Design First](../../governance/DESIGN_FIRST_POLICY.md) govern the slice.
+Project Adoption and Synchronization are the owning language terms.
+Graphify located `syncProject` and `adoptProject` on `index.ts`. The SCC
+arrays come from `cyclesForRoot` and `collectDependencyReport`.
+
+### 30.1 P1K.15 reconciliation
+
+P1K.15 asked for direct project-root imports, preserved daemon contracts,
+and the absence of Engineering Quality members from the application barrel
+SCC. That acceptance is already true. This closure does not duplicate the
+implementation.
+
+AFS-4c merged in [PR #709](https://github.com/vitala89/Intentloom/pull/709)
+at `5cc58b5527b8692fe2ffd9d1c43399243d5740f0`. At that commit and on current
+`main`:
+
+- `engineering-quality/specialized-pack-external-apply.ts` imports
+  `assertCanonicalProjectRoot` and `ProjectRootError` from
+  `project-lifecycle/project-root.ts`.
+- No Engineering Quality module imports the application barrel. The context
+  barrels `engineering-quality.ts` and `engineering-quality/index.ts` remain
+  the grandfathered quality surfaces.
+- The application cycle exception contains no Engineering Quality path.
+  The historical five quality members are absent.
+- Daemon handlers in `engineering-quality-handlers.ts`,
+  `specialized-pack-handlers.ts`, and
+  `specialized-pack-external-handlers.ts` still import
+  `assertCanonicalProjectRoot` from `@intentloom/application`.
+- `packages/daemon/src/bin.ts` still routes timeline work through
+  `timelineProject` and does not call `assertCanonicalProjectRoot`.
+
+PR #719 then removed the Approved Apply, bounded-execution, and harness
+members. The remaining barrel component is the 12-member array in section 16. P1K.15 has no production diff of its own.
+
+### 30.2 Ownership
+
+`syncProject` is the public synchronization wrapper. Its body calls
+`executeProjectSync` in `project-lifecycle/project-sync.ts` and passes
+`synchronizeGeneratedFiles`. `adoptProject` is the public adoption wrapper.
+Its body calls `adoptGeneratedFiles` in
+`project-adoption/generated-file-adoption.ts` and passes `syncProject`.
+
+The recommended owners are those two existing modules. `-binding` is not a
+naming suffix, and this slice does not add one or amend
+`NAMING_CONVENTIONS.md`. Section 7's `project-sync-binding.ts` and
+`generated-file-adoption-binding.ts` names are superseded for this slice.
+
+Move each wrapper verbatim into its owner and re-export it from `index.ts`:
+
+```ts
+export { syncProject } from "./project-lifecycle/project-sync.js";
+export { adoptProject } from "./project-adoption/generated-file-adoption.js";
+```
+
+`project-sync.ts` imports `synchronizeGeneratedFiles` from
+`generated-file/generated-file-synchronization.ts`.
+`generated-file-adoption.ts` imports `syncProject` from
+`project-lifecycle/project-sync.ts`. Neither owner imports `index.ts`.
+
+The three public workspace functions move verbatim into
+`workspace/workspace-proposal-lifecycle.ts`. `index.ts` re-exports
+`promoteWorkspaceConversationToProposal`, `reviewWorkspaceProposal`, and
+`applyWorkspaceProposal` from that module. The moved functions keep
+`fs = nodeFileSystem` and pass the owner's `adoptProject` into the existing
+operations. The internal `WorkspaceProposalAdoption` port stays available
+to direct leaf tests. It stays off the public options.
+
+Current cycle, source `adoption-retarget-current.mmd`:
+
+```mermaid
+flowchart LR
+  index["Application index"]
+  inception["inception-flow.ts"]
+  foundation["foundation-flow.ts"]
+  existing["Six existing-project modules"]
+  syncFn["syncProject wrapper"]
+  adoptFn["adoptProject wrapper"]
+  index -->|re-export| inception
+  inception -->|re-export| foundation
+  foundation -->|re-export| existing
+  existing -->|imports| index
+  index --> syncFn
+  index --> adoptFn
+  adoptFn --> syncFn
+```
+
+Proposed dependencies, source `adoption-retarget-proposed.mmd`:
+
+```mermaid
+flowchart LR
+  index["Application index"]
+  sync["project-sync.ts"]
+  adopt["generated-file-adoption.ts"]
+  proposals["workspace-proposal-lifecycle.ts"]
+  existing["Existing-project modules"]
+  leaves["Lifecycle and contract leaves"]
+  index -->|re-export syncProject| sync
+  index -->|re-export adoptProject| adopt
+  index -->|re-export proposal wrappers| proposals
+  proposals -->|adoptProject| adopt
+  adopt -->|syncProject| sync
+  existing --> adopt
+  existing --> sync
+  existing --> leaves
+```
+
+### 30.3 Existing-project retarget
+
+These six modules import the barrel and close the re-export cycle through
+`index.ts` → `inception-flow.ts` → `foundation-flow.ts`. Retarget only the
+symbols they take from the barrel.
+
+| Module                                      | Current barrel symbols                                          | Leaf owners                                                                                       |
+| ------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `existing-project-workspace.ts`             | `doctorProject`, `inspectProject`, `planProjectAdoption`        | `doctor-project.ts`, `project-inspection.ts`, `governance-adoption-plan.ts`                       |
+| `existing-project-adoption-plan.ts`         | `ProjectMapping`, `adoptProject`, `inspectProject`              | `project-lifecycle-contracts.ts`, `generated-file-adoption.ts`, `project-inspection.ts`           |
+| `existing-project-adoption-decisions.ts`    | `ProjectMapping`                                                | `project-lifecycle-contracts.ts`                                                                  |
+| `existing-project-adoption-apply.ts`        | `adoptProject`, `syncProject`, `TransactionOptions`             | `generated-file-adoption.ts`, `project-sync.ts`, `transaction-contracts.ts`                       |
+| `existing-project-adoption-apply-health.ts` | `diffProject`, `doctorProject`, `inspectProject`, `InitOptions` | `project-plan.ts`, `doctor-project.ts`, `project-inspection.ts`, `project-lifecycle-contracts.ts` |
+| `existing-project-adoption-apply-gates.ts`  | `inspectProject`                                                | `project-inspection.ts`                                                                           |
+
+`existing-project-adoption-approval.ts`,
+`existing-project-adoption-prepared-plan.ts`, and
+`existing-project-adoption-prepared-plan-revalidate.ts` stay in the
+observed component because `foundation-flow.ts` re-exports them. They do
+not import the barrel. After the six retargets they leave the component
+with no further edit.
+
+`resolve-project-doctor-init.ts` still imports `FileSystem`, `InitOptions`,
+and `ProjectMapping` from the barrel. It is outside the component. This
+slice leaves it in place. Neutron files keep their current barrel imports.
+Package exports, production dependencies, context barrels, and public
+option fields stay as they are.
+
+### 30.4 Contracts, failure, and rollback
+
+Public signatures stay:
+
+- `syncProject(options, fs, transactionOptions = {})`
+- `adoptProject(options, fs, transactionOptions = {})`
+- `promoteWorkspaceConversationToProposal(options, fs = nodeFileSystem)`
+- `reviewWorkspaceProposal(options, fs = nodeFileSystem)`
+- `applyWorkspaceProposal(options, fs = nodeFileSystem)`
+
+Package consumers receive the same function objects as the owners
+(`export { name } from owner`). SHA-256 of the current function text, which
+Stage B moves verbatim:
+
+| Function                                 | Effective / physical | SHA-256                                                            |
+| ---------------------------------------- | -------------------: | ------------------------------------------------------------------ |
+| `syncProject`                            |              12 / 12 | `0818654b348ce978a9d58de4a383b5f5fb65083690431e4d2d3ce2ca3c6eceea` |
+| `adoptProject`                           |                7 / 7 | `574b2faeffc67cb63215a8ba1d2026f8092d68f16c297afde81d78e79b0a31f0` |
+| `promoteWorkspaceConversationToProposal` |              14 / 14 | `8c06218cc508f47ed2a7a93778dddb28661cd1a629956555b732e6d489fd904e` |
+| `reviewWorkspaceProposal`                |              10 / 10 | `aa1e2d6614c59b1bf8be8f12503d64c44539d6bd8c44e2640f177fe1d0b0b078` |
+| `applyWorkspaceProposal`                 |              12 / 12 | `f504b24bddc77f6357785c3db9fa90ab44561eec7a28db788f051c04c80ffe1f` |
+
+`adoptGeneratedFiles` stays byte-identical, SHA-256
+`c7d25a3a03ad163a0ea79887277b878e066fb6e363f177e9a58f05cb4da36d11`,
+42 physical lines. `executeProjectSync` stays byte-identical, SHA-256
+`056518329e0d3db38c0f3ae4fc816031584cfc7828cf1817396c39dc0a32e9ad`,
+24 physical lines. Each moved function is a single return. Complexity is 1
+and nesting is 1. The 42-line `adoptGeneratedFiles` function remains above
+the preferred 40-line target and under the 80-line hard limit. This slice
+does not split it.
+
+Security invariants for the move:
+
+- `syncProject` continues to pass `synchronizeGeneratedFiles`. Callers
+  cannot substitute the synchronizer.
+- `adoptProject` continues to pass that same `syncProject` into
+  `adoptGeneratedFiles`. There is no public adoption override.
+- The workspace wrappers continue to pass that `adoptProject` into the
+  existing operations. The internal port remains a leaf-test seam.
+- Existing-project Apply still takes the canonical root lock, evaluates
+  gates, and denies blocking reasons before `syncProject`. A dry run with
+  conflicts denies before `adoptProject`. `failed-restored` still becomes
+  the rolled-back view model. Gate, approval, health, and lock modules are
+  not rewritten.
+- Transaction defaults stay `{}`. Rollback reporting stays inside the
+  current transaction result and the existing Apply status mapping.
+- Daemon handlers continue to import `assertCanonicalProjectRoot` from the
+  package root. This slice does not edit the daemon, CLI, or Neutron.
+
+Apply sequence, source `adoption-retarget-sequence.mmd`:
+
+```mermaid
+sequenceDiagram
+  participant Caller as Existing-project Apply
+  participant Gate as Apply gates
+  participant Sync as syncProject
+  participant Plan as executeProjectSync
+  participant Adopt as adoptProject
+  participant Files as adoptGeneratedFiles
+  Caller->>Gate: Prepared plan, approval, filesystem
+  alt Blocking gate reason
+    Gate-->>Caller: Denied view model, no sync
+  else Gates allow a dry run
+    Caller->>Sync: Dry-run options and filesystem
+    Sync->>Plan: Same arguments plus synchronizeGeneratedFiles
+    alt Dry run reports conflicts or a failed transaction
+      Plan-->>Caller: Collision denial, no adopt
+    else Dry run has no writes
+      Plan-->>Caller: Existing already-applied path
+    else Dry run names writes
+      Caller->>Adopt: Apply options, filesystem, transaction options
+      Adopt->>Files: Same arguments plus syncProject
+      alt Application status failed-restored
+        Files-->>Caller: Rolled-back view model
+      else Other existing status
+        Files-->>Caller: Current status mapping
+      end
+    end
+  end
+```
+
+`executeProjectSync` still returns a dry-run result when `dryRun` is set,
+a failed transaction when blocking changes or diagnostics are present, and
+otherwise calls `synchronizeGeneratedFiles`. No new retry, timeout,
+idempotency key, log destination, or persistence format is added. There is
+no migration and no accessibility change. Revert the Stage B commit to
+restore the wrappers, the six imports, the cycle exception, and the barrel
+baseline, then rerun the Stage A suites and `pnpm deps:check`.
+
+### 30.5 Budgets and SCC
+
+`measureProductionSource` on current `main` and on the in-memory model.
+The model is unformatted. Stage B remeasures after formatting and lowers
+the barrel quality baseline to that measurement.
+
+| Module                                        |      Main |     Model |
+| --------------------------------------------- | --------: | --------: |
+| `index.ts`                                    | 556 / 584 | 492 / 526 |
+| `project-lifecycle/project-sync.ts`           |   86 / 90 |  99 / 104 |
+| `project-adoption/generated-file-adoption.ts` | 232 / 243 | 240 / 252 |
+| `workspace/workspace-proposal-lifecycle.ts`   | 122 / 134 | 159 / 174 |
+| `existing-project-workspace.ts`               | 231 / 247 | 233 / 249 |
+| `existing-project-adoption-plan.ts`           |   84 / 87 |   85 / 88 |
+| `existing-project-adoption-decisions.ts`      | 198 / 204 | 198 / 204 |
+| `existing-project-adoption-apply.ts`          | 254 / 261 | 256 / 263 |
+| `existing-project-adoption-apply-health.ts`   |   64 / 67 |   62 / 65 |
+| `existing-project-adoption-apply-gates.ts`    | 157 / 162 | 157 / 162 |
+
+Preferred source target is 250 effective lines, review begins above 300,
+and hard limits are 400 effective and 700 physical. Preferred function
+size is 40 lines and the hard function limit is 80. The barrel remains
+above 400, so P1K.17 stays open. `existing-project-adoption-apply.ts`
+grows by two effective lines because one barrel import becomes three leaf
+imports. It stays under the 300-line review threshold and has no
+quality-exception baseline. The other modeled files stay within the hard
+limits. No new file, naming exception, package subpath, or dependency is
+introduced.
+
+Before, import-only:
+
+```text
+neutron/mutation/apply/neutron-mutation-apply-durable-record.ts
+neutron/mutation/apply/neutron-mutation-apply-store.ts
+neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts
+```
+
+Before, re-export-inclusive, in report order: the 12-member array in
+section 16, then the same trio.
+
+After, both graphs and the repository report contain only that trio.
+`collectDependencyReport` on the model reports one cycle and zero layer
+violations. The seven edges that close today's barrel component are the
+six imports in section 30.3 and `index.ts --re-export--> inception-flow.ts`.
+
+### 30.6 Stage A and Stage B
+
+**Stage A.** On the pre-move tree, run the existing characterization and
+adoption suites before any production edit:
+
+- `tests/project-lifecycle.characterization.test.ts`
+- `tests/project-adoption.characterization.test.ts`
+- `tests/project-adoption-evaluation-order.characterization.test.ts`
+- `tests/adoption-proposal.test.ts`
+- `tests/adoption-apply.test.ts`
+- `tests/existing-project-adoption-plan.test.ts`
+- `tests/existing-project-adoption-apply-immediate-stale.test.ts`
+- `tests/existing-project-adoption-post-apply-consistency.test.ts`
+- `tests/workspace-proposal-port.characterization.test.ts`
+- `tests/cli-provider-sync.test.ts`
+
+Add an assertion to an existing characterization only where that list does
+not already lock public arity, the `transactionOptions` default, dry-run
+conflict denial, or the `failed-restored` rollback mapping. Run the same
+expectations again after Stage B.
+
+**Stage B.** One structural commit after Stage A:
+
+- Move the five functions verbatim and retarget the six modules.
+- Drop the barrel imports that only served the moved wrappers:
+  `executeProjectSync`, `adoptGeneratedFiles`, and the type imports used
+  only by those signatures. Keep the public type re-exports.
+- Require parsed specifiers from the six modules, both owners, and the
+  proposal lifecycle to avoid `index.js`. Require
+  `application.syncProject === syncOwner.syncProject` and the same identity
+  for `adoptProject` and the three workspace functions.
+- Extend the existing structure tests that embed the 12-member array so
+  re-export-inclusive cycles are exactly the Neutron trio. The current
+  locks are in `tests/application-foundation-scaffold-cycle.test.ts`,
+  `tests/application-inception-cycle.test.ts`,
+  `tests/approved-apply-dispatcher.structure.test.ts`,
+  `tests/bounded-project-context.structure.test.ts`,
+  `tests/generated-file-transaction.structure.test.ts`,
+  `tests/legacy-subagent-task-record.structure.test.ts`,
+  `tests/plan-feature.structure.test.ts`,
+  `tests/plan-pack-update.structure.test.ts`,
+  `tests/profile-store.structure.test.ts`,
+  `tests/project-adoption.structure.test.ts`,
+  `tests/project-lifecycle.structure.test.ts`,
+  `tests/project-root.structure.test.ts`,
+  `tests/role-delegation.structure.test.ts`,
+  `tests/sarif-security-import.characterization.test.ts`,
+  `tests/security-adapter.structure.test.ts`,
+  `tests/security-audit.structure.test.ts`,
+  `tests/security-finding-store.characterization.test.ts`,
+  `tests/security-policy-baseline.characterization.test.ts`,
+  `tests/security-sandbox-evaluation.characterization.test.ts`,
+  `tests/semantic-ranking.structure.test.ts`,
+  `tests/skill-catalog-read.characterization.test.ts`,
+  `tests/skill-procedural-memory.characterization.test.ts`,
+  `tests/skill-proposal-evaluation.characterization.test.ts`,
+  `tests/task-checkpoint-store.structure.test.ts`,
+  `tests/task-session-summary-store.structure.test.ts`,
+  `tests/workspace-conversation.structure.test.ts`,
+  `tests/workspace-proposal.structure.test.ts`, and
+  `tests/workspace-read-model.structure.test.ts`.
+- Delete the `application-root-barrel` exception. Preserve the Neutron
+  exception bytes. Lower the `index.ts` quality baseline to the formatted
+  measurement. Run `tests/application-neutron-topology.test.ts` unchanged.
+- Run staged checks, `pnpm deps:check`, `pnpm verify`, `pnpm docs:build`,
+  and `git diff --check`.
+
+### 30.7 Alternatives and Owner decisions
+
+| Alternative                                                        | Disposition                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New `*-binding.ts` modules from section 7                          | Rejected for this proposal. The suffix is not in the naming table, and the behavior already has owners. A separate-file placement also reduces the graph to the Neutron trio, but it needs a new measured budget before Stage B. |
+| Leave the three workspace wrappers on the barrel                   | The SCC still dissolves. The barrel stays larger, and the P1K.9 injection remains at `index.ts`.                                                                                                                                 |
+| Retarget Neutron or `resolve-project-doctor-init.ts` in this slice | Rejected. They are outside the 12-member component.                                                                                                                                                                              |
+| Add a public synchronizer or adoption callback                     | Rejected. It would change the public contract and the approval boundary.                                                                                                                                                         |
+
+| Decision requested                                            | Proposed disposition                                                                                  | Status   |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------- |
+| Approve colocated owners and verbatim moves                   | Adopt section 30.2 and the direct re-exports.                                                         | Proposed |
+| Approve the six-module retarget and preserved Neutron imports | Adopt section 30.3.                                                                                   | Proposed |
+| Accept the budget and SCC targets                             | Adopt sections 16 and 30.5, including the two-line Apply growth and deletion of the barrel exception. | Proposed |
+| Preserve approval, transaction, and rollback behavior         | Adopt section 30.4. The implementation reviewer checks the failure paths.                             | Proposed |
+| Authorize staged implementation                               | After explicit approval, Stage A precedes Stage B in a separate pull request.                         | Proposed |
+
+These recommendations are not approval. Silence does not authorize
+production edits, new tests, or P1K.17. ADR-0053 continues to govern
+Approved Apply and is unchanged. This refactor does not need a new ADR
+unless the Owner rejects colocated ownership and asks for a new public
+surface.
+
+| RAID item  | Record                                                                                                                   |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Risk       | A type-only barrel import survives and keeps the 12-member component. Stage B compares the exact arrays.                 |
+| Risk       | Formatting moves the barrel a few lines from 492 / 526. Stage B remeasures before lowering the baseline.                 |
+| Assumption | Existing characterization already locks dry-run, conflict, and rollback behavior. Stage A confirms that before the move. |
+| Dependency | Owner approval of this section, with green `main` at implementation time.                                                |
+| Issue      | `index.ts` remains above 400 effective lines. P1K.17 is the size slice.                                                  |

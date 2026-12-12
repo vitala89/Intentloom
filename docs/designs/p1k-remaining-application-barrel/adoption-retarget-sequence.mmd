@@ -1,0 +1,27 @@
+sequenceDiagram
+  participant Caller as Existing-project Apply
+  participant Gate as Apply gates
+  participant Sync as syncProject
+  participant Plan as executeProjectSync
+  participant Adopt as adoptProject
+  participant Files as adoptGeneratedFiles
+  Caller->>Gate: Prepared plan, approval, filesystem
+  alt Blocking gate reason
+    Gate-->>Caller: Denied view model, no sync
+  else Gates allow a dry run
+    Caller->>Sync: Dry-run options and filesystem
+    Sync->>Plan: Same arguments plus synchronizeGeneratedFiles
+    alt Dry run reports conflicts or a failed transaction
+      Plan-->>Caller: Collision denial, no adopt
+    else Dry run has no writes
+      Plan-->>Caller: Existing already-applied path
+    else Dry run names writes
+      Caller->>Adopt: Apply options, filesystem, transaction options
+      Adopt->>Files: Same arguments plus syncProject
+      alt Application status failed-restored
+        Files-->>Caller: Rolled-back view model
+      else Other existing status
+        Files-->>Caller: Current status mapping
+      end
+    end
+  end

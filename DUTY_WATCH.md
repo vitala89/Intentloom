@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-12, Adoption import retarget design
+
+- **Status:** complete for design preparation.
+- **Agent/tool:** Cursor (Grok 4.7).
+- **Branch / PR:** `docs/adoption-import-retarget`.
+- **Objective:** Close P1K.15 from merged evidence and publish the P1K.16
+  design gate.
+- **Completed:** Recorded the PR #719 merge and its hosted checks. Verified
+  the P1K.15 acceptance against PR #709. Measured the 12-member barrel and
+  the proposed Neutron-only graph in section 30.
+- **Validation:** `pnpm verify:staged` passed. `pnpm deps:check` reported two
+  grandfathered cycles and zero layer violations. `pnpm verify` passed:
+  430 files, 3626 passed, 3 skipped. `pnpm docs:build` completed, and
+  `git diff --check` was clean.
+- **Not completed / risks:** Section 30.7 awaits explicit Owner approval.
+  P1K.17 has not started. Formatting can move the modeled barrel size by a
+  few lines.
+- **Next first action:** Review the colocated owners, six retargets, and
+  SCC arrays in section 30, then record the Owner decision before any
+  production edit.
+
 ### 2026-12-12, Approved Apply dispatcher implementation
 
 - **Status:** complete for implementation and local verification.
@@ -231,24 +252,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** independent review and hosted checks are pending.
 - **Next first action:** review the retained P1 and R4A exceptions and check
   the hosted verification on the linked pull request.
-
-### 2026-12-11, AFS-5 part 1 platform import cycles
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/remove-platform-import-cycles`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fremove-platform-import-cycles).
-- **Objective:** complete the owner-approved AFS-5 part 1 behavior-preserving
-  refactor in protocol, validator, and evidence provider.
-- **Completed:** extracted shared declarations to their owning contract modules,
-  routed internal imports directly, moved the validator scenario re-export to
-  the root, and removed eight cycle exceptions. Git also confirmed AFS-4c
-  merged in PR #709, which is now recorded in Project State.
-- **Validation:** 180 characterization tests passed before and after. The
-  exported-name diff is empty for TypeScript declarations and runtime exports
-  across all 19 entry points. The dependency checker found seven grandfathered
-  cycles and zero layer violations. See the pull request for full verification.
-- **Not completed / risks:** independent review and hosted checks are pending.
-  The four CLI cycle exceptions remain for the rest of AFS-5.
-- **Next first action:** review the imports, public export comparison, and
-  hosted checks on the linked pull request.
