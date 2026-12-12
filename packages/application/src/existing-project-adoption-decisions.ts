@@ -9,7 +9,7 @@ import {
   type SelectedAdoptionDecision,
 } from "@intentloom/protocol";
 import type { FileSystem } from "./host-file-system.js";
-import type { ProjectMapping } from "./index.js";
+import type { ProjectMapping } from "./project-lifecycle/project-lifecycle-contracts.js";
 import {
   spreadExistingProjectAdoptionGeneration,
   type ExistingProjectAdoptionGenerationOptions,

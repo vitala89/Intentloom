@@ -6935,3 +6935,43 @@ does not need a new ADR.
 | Assumption | Existing characterization already locks dry-run, conflict, and rollback behavior. Stage A confirms that before the move. |
 | Dependency | Owner approval of this section, with green `main` at implementation time.                                                |
 | Issue      | `index.ts` remains above 400 effective lines. P1K.17 is the size slice.                                                  |
+
+### 30.8 Implementation record
+
+Stage A ran the ten characterization and adoption suites on the pre-move
+tree: 10 files, 50 tests passed. The same suites did not lock public arity
+or the empty `transactionOptions` default, so those assertions were added
+and passed before any production edit: `syncProject.length` and
+`adoptProject.length` are 2, and the three workspace wrappers have length 1.
+Dry-run conflict denial and `failed-restored` rollback mapping were already
+locked by the listed suites. The same Stage A expectations passed again
+after the move.
+
+Stage B moved the five functions verbatim. Their SHA-256 values match
+section 30.4, as do `adoptGeneratedFiles` and `executeProjectSync`.
+`index.ts` measured 488 effective and 511 physical lines after formatting,
+below the unformatted 492 / 526 model, and the quality baseline was lowered
+to that measurement. The other moved files measured:
+
+| Module                                        | Effective / physical |
+| --------------------------------------------- | -------------------: |
+| `project-lifecycle/project-sync.ts`           |             99 / 104 |
+| `project-adoption/generated-file-adoption.ts` |            240 / 253 |
+| `workspace/workspace-proposal-lifecycle.ts`   |            159 / 175 |
+| `existing-project-adoption-apply.ts`          |            256 / 263 |
+
+The two adoption and workspace files are one physical line above the
+unformatted model because each file disables `no-shadow` for the shared
+port name. That comment is outside the hashed functions. Import-only and
+re-export-inclusive cycles are both exactly:
+
+```text
+neutron/mutation/apply/neutron-mutation-apply-durable-record.ts
+neutron/mutation/apply/neutron-mutation-apply-store.ts
+neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts
+```
+
+`collectDependencyReport` reports that one cycle and zero layer violations.
+The `application-root-barrel` exception is deleted. The Neutron exception
+is unchanged. Package exports and Neutron topology are unchanged. P1K.17
+has not started.
