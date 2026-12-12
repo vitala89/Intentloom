@@ -33,22 +33,7 @@ const workshopCycle = [
 const understandingTypes = "foundation/foundation-understanding-types.ts";
 const workshopLookup = "foundation/foundation-workshop-lookup.ts";
 
-const indexReexportComponent = [
-  "existing-project-adoption-apply-gates.ts",
-  "existing-project-adoption-apply-health.ts",
-  "existing-project-adoption-apply.ts",
-  "existing-project-adoption-approval.ts",
-  "existing-project-adoption-decisions.ts",
-  "existing-project-adoption-plan.ts",
-  "existing-project-adoption-prepared-plan-revalidate.ts",
-  "existing-project-adoption-prepared-plan.ts",
-  "existing-project-workspace.ts",
-  "foundation-flow.ts",
-  "inception-flow.ts",
-  "index.ts",
-];
-
-const reexportComponents = [indexReexportComponent, neutronMutationComponent];
+const reexportComponents = [neutronMutationComponent];
 
 const fileRow = {
   path: "README.md",
@@ -110,9 +95,7 @@ describe("application foundation scaffold viewmodel cycle", () => {
     expect(importCycles).toEqual(importComponents);
     expect(reexportCycles).toEqual(reexportComponents);
     expect(importCycles.map((component) => component.length)).toEqual([3]);
-    expect(reexportCycles.map((component) => component.length)).toEqual([
-      12, 3,
-    ]);
+    expect(reexportCycles.map((component) => component.length)).toEqual([3]);
     expect(
       importCycles.some((component) => component.includes(clientViewModel)),
     ).toBe(false);
@@ -124,9 +107,9 @@ describe("application foundation scaffold viewmodel cycle", () => {
         false,
       );
     }
-    expect(reexportCycles[0]).toContain("inception-flow.ts");
-    expect(reexportCycles[0]).toContain("index.ts");
-    expect(reexportCycles[0]).toHaveLength(12);
+    expect(reexportCycles.flat()).not.toContain("inception-flow.ts");
+    expect(reexportCycles.flat()).not.toContain("index.ts");
+    expect(reexportCycles[0]).toHaveLength(3);
   });
 
   it("keeps the workshop type and validated lookup off the old cycle", () => {

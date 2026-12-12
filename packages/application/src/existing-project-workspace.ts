@@ -13,7 +13,9 @@ import type {
 import { EXISTING_PROJECT_WORKSPACE_OVERVIEW_SCHEMA_URN } from "@intentloom/protocol";
 import { validateExistingProjectWorkspaceOverview } from "@intentloom/validator";
 import type { FileSystem } from "./host-file-system.js";
-import { doctorProject, inspectProject, planProjectAdoption } from "./index.js";
+import { planProjectAdoption } from "./project-adoption/governance-adoption-plan.js";
+import { doctorProject } from "./project-lifecycle/doctor-project.js";
+import { inspectProject } from "./project-lifecycle/project-inspection.js";
 import { assessProject } from "./engineering-assessment/assess.js";
 import { buildAssessmentViewModel } from "./engineering-assessment/viewmodel.js";
 import { getFirstPartySpecializedPackEntries } from "./engineering-quality/first-party-specialized-pack-runtime.js";

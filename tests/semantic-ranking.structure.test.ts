@@ -19,23 +19,7 @@ const importComponents = [
   ],
 ];
 
-const reexportComponents = [
-  [
-    "existing-project-adoption-apply-gates.ts",
-    "existing-project-adoption-apply-health.ts",
-    "existing-project-adoption-apply.ts",
-    "existing-project-adoption-approval.ts",
-    "existing-project-adoption-decisions.ts",
-    "existing-project-adoption-plan.ts",
-    "existing-project-adoption-prepared-plan-revalidate.ts",
-    "existing-project-adoption-prepared-plan.ts",
-    "existing-project-workspace.ts",
-    "foundation-flow.ts",
-    "inception-flow.ts",
-    "index.ts",
-  ],
-  importComponents[0],
-];
+const reexportComponents = importComponents;
 
 const movedFunctions = {
   getSemanticRankingConfig: { effectiveCodeLines: 23, physicalLines: 23 },
@@ -236,7 +220,7 @@ describe("Semantic ranking structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([12, 3]);
+    ).toEqual([3]);
 
     const leafMetrics = measureProductionSource(leaf, leafPath);
     expect(leafMetrics).toMatchObject({
@@ -260,8 +244,8 @@ describe("Semantic ranking structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 556,
-      physicalLines: 584,
+      effectiveCodeLines: 488,
+      physicalLines: 511,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1388);
     expect(indexMetrics.physicalLines).toBeLessThan(1483);

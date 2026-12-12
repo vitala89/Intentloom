@@ -105,15 +105,12 @@ describe("Workspace composition bindings structure", () => {
       ({ root }) => root === sourceRoot,
     );
     expect(components.map(({ name }) => name)).toEqual([
-      "application-root-barrel",
       "application-neutron-mutation-apply-verification",
     ]);
     const reexportComponents = applicationCycles(true);
     const importComponents = applicationCycles(false);
     expect(reexportComponents).toEqual(components.map(({ files }) => files));
-    expect(importComponents).toEqual(
-      components.slice(1).map(({ files }) => files),
-    );
+    expect(importComponents).toEqual(components.map(({ files }) => files));
     for (const members of [
       importComponents.flat(),
       reexportComponents.flat(),
