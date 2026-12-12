@@ -9,10 +9,8 @@ import {
   type ExistingProjectAdoptionApproval,
   type ExistingProjectAdoptionPreparedPlan,
 } from "@intentloom/protocol";
-import type { TransactionOptions } from "./generated-file/transaction-contracts.js";
 import type { FileSystem } from "./host-file-system.js";
-import { adoptProject } from "./project-adoption/generated-file-adoption.js";
-import { syncProject } from "./project-lifecycle/project-sync.js";
+import { adoptProject, syncProject, type TransactionOptions } from "./index.js";
 import { mappingsFromSelectedAdoptionDecisions } from "./existing-project-adoption-decisions.js";
 import {
   spreadExistingProjectAdoptionGeneration,

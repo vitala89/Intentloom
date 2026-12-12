@@ -2,9 +2,8 @@ import { resolve } from "node:path";
 import type { ExistingProjectAdoptionPlanViewModel } from "@intentloom/protocol";
 import { parseExistingProjectAdoptionPlanViewModel } from "@intentloom/protocol";
 import type { FileSystem } from "./host-file-system.js";
-import { adoptProject } from "./project-adoption/generated-file-adoption.js";
-import { inspectProject } from "./project-lifecycle/project-inspection.js";
-import type { ProjectMapping } from "./project-lifecycle/project-lifecycle-contracts.js";
+import type { ProjectMapping } from "./index.js";
+import { adoptProject, inspectProject } from "./index.js";
 import {
   spreadExistingProjectAdoptionGeneration,
   withExistingProjectAdoptionCatalog,

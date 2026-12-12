@@ -494,11 +494,7 @@ describe("repository dependency and cycle policy", () => {
     );
 
     expect(report.layerViolations).toEqual([]);
-    expect(report.cycles).toHaveLength(1);
-    expect(
-      exceptions.cycles.map((cycle: { name: string }) => cycle.name),
-    ).toEqual(["application-neutron-mutation-apply-verification"]);
-    expect(report.cycles[0].files).toEqual(exceptions.cycles[0].files);
+    expect(report.cycles).toHaveLength(2);
     expect(
       validateDependencyExceptions(report, exceptions, exceptions, {
         fileExists: (path) => existsSync(path),

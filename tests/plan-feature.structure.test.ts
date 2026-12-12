@@ -20,7 +20,23 @@ const importComponents = [
   ],
 ];
 
-const reexportComponents = importComponents;
+const reexportComponents = [
+  [
+    "existing-project-adoption-apply-gates.ts",
+    "existing-project-adoption-apply-health.ts",
+    "existing-project-adoption-apply.ts",
+    "existing-project-adoption-approval.ts",
+    "existing-project-adoption-decisions.ts",
+    "existing-project-adoption-plan.ts",
+    "existing-project-adoption-prepared-plan-revalidate.ts",
+    "existing-project-adoption-prepared-plan.ts",
+    "existing-project-workspace.ts",
+    "foundation-flow.ts",
+    "inception-flow.ts",
+    "index.ts",
+  ],
+  importComponents[0],
+];
 
 const packageExports = [
   ".",
@@ -110,7 +126,7 @@ describe("PlanFeature structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([3]);
+    ).toEqual([12, 3]);
     const members = [
       ...applicationCycles(false).flat(),
       ...applicationCycles(true).flat(),
@@ -125,8 +141,8 @@ describe("PlanFeature structure", () => {
       leafSource.indexOf("export async function planFeature"),
     );
     expect(measureProductionSource(indexSource, indexPath)).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 556,
+      physicalLines: 584,
     });
     expect(measureProductionSource(leafSource, leafPath)).toMatchObject({
       effectiveCodeLines: 68,

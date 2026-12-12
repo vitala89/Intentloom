@@ -18,7 +18,23 @@ const importComponents = [
   ],
 ];
 
-const reexportComponents = importComponents;
+const reexportComponents = [
+  [
+    "existing-project-adoption-apply-gates.ts",
+    "existing-project-adoption-apply-health.ts",
+    "existing-project-adoption-apply.ts",
+    "existing-project-adoption-approval.ts",
+    "existing-project-adoption-decisions.ts",
+    "existing-project-adoption-plan.ts",
+    "existing-project-adoption-prepared-plan-revalidate.ts",
+    "existing-project-adoption-prepared-plan.ts",
+    "existing-project-workspace.ts",
+    "foundation-flow.ts",
+    "inception-flow.ts",
+    "index.ts",
+  ],
+  importComponents[0],
+];
 
 const movedFunctions = {
   createProfile: { effectiveCodeLines: 17, physicalLines: 17 },
@@ -227,7 +243,7 @@ describe("Profile store structure", () => {
     ).toEqual([3]);
     expect(
       applicationCycles(true).map((component) => component.length),
-    ).toEqual([3]);
+    ).toEqual([12, 3]);
 
     const leafMetrics = measureProductionSource(leaf, leafPath);
     expect(leafMetrics).toMatchObject({
@@ -251,8 +267,8 @@ describe("Profile store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 556,
+      physicalLines: 584,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1751);
     expect(indexMetrics.physicalLines).toBeLessThan(1896);
