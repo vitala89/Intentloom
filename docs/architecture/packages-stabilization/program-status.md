@@ -9,9 +9,9 @@ The gate audit is
 [SYSTEM_DESIGN.md §32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
 P2A design Revision 4 is merged
 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)). B0
-private protocol value helpers are in review on
-`refactor/protocol-private-value-helpers`. B1–B22, P3 through P6, Undo
-U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
+private protocol value helpers are in review
+([PR #728](https://github.com/vitala89/Intentloom/pull/728)). B1–B22,
+P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
 
@@ -275,12 +275,12 @@ Implementation merged in
 as `843a0633d088ad16588a417fa84297c22535c1cc`. The P1 gate audit PASSed in
 [section 32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
 P1 is complete. Section 14 records that closure. P2A design Revision 4
-merged on PR #727. B0 is in review on
-`refactor/protocol-private-value-helpers`. B1–B22, P3 through P6, Undo
-U4, Desktop Undo U5, and AFS-6 have not started. Neutron's R4A topology
-stays frozen, and protocol R4B stays with it. Documented security
-limitations from earlier slices (including symlink following and
-caller-supplied task-id traversal) stay open.
+merged on PR #727. B0 is in review as
+[PR #728](https://github.com/vitala89/Intentloom/pull/728). B1–B22, P3
+through P6, Undo U4, Desktop Undo U5, and AFS-6 have not started.
+Neutron's R4A topology stays frozen, and protocol R4B stays with it.
+Documented security limitations from earlier slices (including symlink
+following and caller-supplied task-id traversal) stay open.
 
 The measurements in the remainder of this file are the historical P1A
 baseline from `main` at `f0b19c885d2aa95b041a4582e5218d2f3539f525`. They are

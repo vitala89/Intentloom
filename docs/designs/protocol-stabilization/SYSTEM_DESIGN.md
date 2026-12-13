@@ -3,8 +3,9 @@
 **Status.** Accepted. **Revision 4** merged as
 [PR #727](https://github.com/vitala89/Intentloom/pull/727) on
 `78f54b756cb1cacc6fc48e185844d155b5e3aca1`. The Owner authorized B0
-implementation under that design. B0 is in delivery on
-`refactor/protocol-private-value-helpers`. B1–B22 have not started.
+implementation under that design. B0 is in review as
+[PR #728](https://github.com/vitala89/Intentloom/pull/728). B1–B22 have
+not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

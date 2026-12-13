@@ -62,8 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete for B0 delivery. Owner merge is pending.
 - **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-private-value-helpers` (PR pending
-  in this handoff).
+- **Branch / PR:** `refactor/protocol-private-value-helpers`,
+  [PR #728](https://github.com/vitala89/Intentloom/pull/728).
 - **Objective:** Extract the six private protocol value helpers under
   Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
 - **Completed:** Stage A characterization locked success, rejection,

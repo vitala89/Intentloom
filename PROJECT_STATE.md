@@ -125,7 +125,8 @@ before a new release or implementation milestone is declared complete.
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Revision 4 design is merged
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)). B0
-   extracts private protocol value helpers per
+   extracts private protocol value helpers
+   ([PR #728](https://github.com/vitala89/Intentloom/pull/728)) per
    [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
    Do not start B1–B22, P3 through P6, Undo U4, Desktop Undo U5, or
    AFS-6 until the Owner asks.
