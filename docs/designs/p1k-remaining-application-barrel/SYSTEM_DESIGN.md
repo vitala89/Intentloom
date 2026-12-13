@@ -7470,5 +7470,6 @@ star specifiers, runtime module order, value identities, Neutron-only
 cycle, and 12 package exports match Stage A. The application barrel
 baseline and its seven `existing-oversized-growth` entries are removed.
 The Neutron dependency exception is unchanged. P1 is not complete. Undo
-U4, Desktop Undo U5, and P2 through P6 stay unstarted. Owner merge is
-separate from this record. There is no release and no P1 gate run.
+U4, Desktop Undo U5, and P2 through P6 stay unstarted. Owner merge of
+[PR #725](https://github.com/vitala89/Intentloom/pull/725) is separate
+from this record. There is no release and no P1 gate run.

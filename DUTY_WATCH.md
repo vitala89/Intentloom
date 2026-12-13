@@ -62,7 +62,8 @@ month, newest first. They are history, not current authority.
 
 - **Status:** complete for implementation review. Owner merge is pending.
 - **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/export-only-application-barrel`.
+- **Branch / PR:** `refactor/export-only-application-barrel`,
+  [PR #725](https://github.com/vitala89/Intentloom/pull/725).
 - **Objective:** Replace import-backed application barrel exports with direct
   re-exports.
 - **Completed:** Stage A locked 17 imports, 258 names, 21 stars, 76 runtime
