@@ -2,6 +2,16 @@
 
 [Packages stabilization index](README.md)
 
+**Present state (2026-12-13):** P1 is complete. P1A through P1K.17 have
+merged. The final implementation is
+[PR #725](https://github.com/vitala89/Intentloom/pull/725) at `843a063`.
+The gate audit is
+[SYSTEM_DESIGN.md §32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
+P2 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not started. The
+narrative below is chronological history. Sentences such as “P1 is not
+complete” describe the program at that point in the sequence, not the
+present state.
+
 Context: the early code in `packages/` was written by AI coding agents on
 purpose without instructions, rules or architecture guidance, as an
 experiment in how agents behave on their own. This program fixes the
@@ -11,7 +21,7 @@ experiment: the same kind of work, done by agents under the current rules,
 Design First, and file and function budgets. See the project stage section
 in the [README](../../../README.md#project-stage).
 
-Status: **P1A audit merged** (PR #557,
+Status history: **P1A audit merged** (PR #557,
 `ded6e0a7031d31f3181e22d0495418552aa60745`). **P1B** extracts the six
 conformance summary operations into
 `packages/application/src/project-conformance-summaries.ts` and is merged
@@ -21,7 +31,8 @@ host filesystem port and adapters into
 `762f979890f90a8064de756cd038195bb49646ef`). **P1D** extracts
 `secretLikePath`, `inside`, and `projectRelativePaths` into
 `packages/application/src/project-path.ts` and is merged (PR #560,
-`7713318aa0390cad0ecb2e0313422ba0f66ae6bb`). P1 is not complete.
+`7713318aa0390cad0ecb2e0313422ba0f66ae6bb`). At that point P1 was not
+complete.
 **P1E.1** retargets Engineering Quality filesystem-port imports onto
 `host-file-system.ts` and is merged (PR #561,
 `d64eebadf099019c26cb806a3f814de8ace1d7c5`). **P1E.2** measured the
@@ -150,22 +161,24 @@ physical lines, down from 1,878 and 2,034. The leaf
 and 100 physical lines and is outside every SCC. No runtime behavior
 changed. The implementation is merged as PR #626
 (https://github.com/vitala89/Intentloom/pull/626,
-`5efc30a0ae21525312425e69ef82ccd30e138c8a`). Symlink following and caller-supplied task-id
-traversal inside the project root remain unresolved. P1 is not complete.
+`5efc30a0ae21525312425e69ef82ccd30e138c8a`). Symlink following and
+caller-supplied task-id traversal inside the project root remain documented
+security limitations; they were not fixed by P1. At that point P1 was not
+complete.
 The remaining-barrel completion design is
 [`docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md`](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md),
 merged as PR #627 (https://github.com/vitala89/Intentloom/pull/627,
-`1abb80e1e5c7fdcb3a16c14b2897a6a6549446c9`). P1K.1 moves
+`1abb80e1e5c7fdcb3a16c14b2897a6a6549446c9`). P1K.1 moved
 `createProfile`, `getProfile`, and `listProfiles` to
-`packages/application/src/memory/profile-store.ts`. That implementation
-is open as PR #628 (https://github.com/vitala89/Intentloom/pull/628),
-pending review and not merged. Measured with
-`measureProductionSource`, `index.ts` is 1,751 effective lines and
-1,896 physical lines, down from 1,804 and 1,953. The leaf is 66
-effective lines and 72 physical lines and is outside every SCC. The
-moved functions stay at 17, 14, and 27 effective lines. Measured
-import-only SCC membership is `[3]`. Measured re-export SCC membership
-is `[4, 27, 3]`, with the same members. P1K.1 is merged (PR #628,
+`packages/application/src/memory/profile-store.ts`. While that
+implementation was open as PR #628
+(https://github.com/vitala89/Intentloom/pull/628), measurements with
+`measureProductionSource` showed `index.ts` at 1,751 effective lines and
+1,896 physical lines, down from 1,804 and 1,953. The leaf was 66
+effective lines and 72 physical lines and outside every SCC. The
+moved functions stayed at 17, 14, and 27 effective lines. Measured
+import-only SCC membership was `[3]`. Measured re-export SCC membership
+was `[4, 27, 3]`, with the same members. P1K.1 then merged (PR #628,
 `e808234d2f51d3664871f9ab294e6e7ec6c05fc8`). P1K.2 is merged (PR #629,
 `b4d0ed69690408764988ca57cf4845f373410c4c`). P1K.3 is merged (PR #630,
 `952555df6daa2affaf17e61151e8a0fe21c3cc60`). P1K.4 is merged (PR #634,
@@ -260,12 +273,17 @@ as `843a0633d088ad16588a417fa84297c22535c1cc`. The P1 gate audit PASSed in
 [section 32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
 P1 is complete. Section 14 records that closure. Undo U4, Desktop Undo U5,
 AFS-6, and P2 through P6 have not started. Neutron's R4A topology stays
-frozen.
-The measurements below remain the P1A baseline and are not restated as the
-post-extraction size.
+frozen. Documented security limitations from earlier slices (including
+symlink following and caller-supplied task-id traversal) stay open.
 
-This is the canonical plan for the packages stabilization program. It records
-evidence from `main` at `f0b19c885d2aa95b041a4582e5218d2f3539f525`. It does not
+The measurements in the remainder of this file are the historical P1A
+baseline from `main` at `f0b19c885d2aa95b041a4582e5218d2f3539f525`. They are
+not the post-P1K.17 barrel size. Present size and gate evidence are in
+[SYSTEM_DESIGN.md §32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)
+and the [stabilization README](README.md).
+
+This is the canonical plan for the packages stabilization program. The
+paragraphs below continue the chronological record. They do not
 add governance rules. P1B is merged. P1C is merged (PR #559,
 `762f979890f90a8064de756cd038195bb49646ef`). P1D is merged (PR #560,
 `7713318aa0390cad0ecb2e0313422ba0f66ae6bb`). P1E.1 is merged (PR #561,

@@ -58,11 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-13, P1 gate audit documentation correction
+
+- **Status:** complete for documentation correction. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `docs/p1-stabilization-closure`,
+  [PR #726](https://github.com/vitala89/Intentloom/pull/726).
+- **Objective:** Correct stale present-state wording and strengthen §32.2
+  behavior-preservation evidence without changing the PASS verdict.
+- **Completed:** Distinguished historical baselines from present state in
+  the SYSTEM_DESIGN opening and program-status. Expanded §32.2.1 with
+  approved slice characterization and review records. Recorded preserved
+  security limitations and deferred work in §32.4.
+- **Validation:** `pnpm docs:build`, `pnpm verify:staged`, documentation
+  boundaries, and `git diff --check` on this correction. Prior gate
+  `pnpm verify` evidence remains on the branch.
+- **Not completed / risks:** Owner merge remains. No release.
+- **Next first action:** Owner reviews and merges PR #726. Do not start
+  P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-13, P1 gate final stabilization audit
 
 - **Status:** complete for documentation audit. Owner merge is pending.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/p1-stabilization-closure`.
+- **Branch / PR:** `docs/p1-stabilization-closure`,
+  [PR #726](https://github.com/vitala89/Intentloom/pull/726).
 - **Objective:** Run the P1 gate against merged PR #725 and declare P1
   complete only if every criterion PASSes.
 - **Completed:** Preflight matched `main` `843a063`, a clean tree, and green
