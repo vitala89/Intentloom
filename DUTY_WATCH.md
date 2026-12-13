@@ -58,6 +58,51 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-13, Protocol stabilization design Revision 4
+
+- **Status:** complete for design revision. Owner merge is pending.
+- **Agent/tool:** Cursor (Grok).
+- **Branch / PR:** `docs/protocol-stabilization-design`,
+  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
+- **Objective:** Keep accepted Revision 4 architecture; correct Stage B
+  verification to the repository checker.
+- **Completed:** `extraction-graph-simulation.mjs` is a planned model
+  only. Stage B uses `cyclesForRoot` (import-only and re-export
+  inclusive, type-only included) and `collectDependencyReport`. Any
+  protocol SCC or layer violation fails the slice. No second engine.
+  B0–B22 order and Rev 3/4 architecture unchanged.
+- **Validation:** Local checks in the pull request. Documentation only.
+- **Not completed / risks:** Owner review and merge. No implementation.
+- **Next first action:** Owner reviews Revision 4 on PR #727. Do not
+  start B0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
+### 2026-12-13, Protocol stabilization design Revision 3
+
+- **Status:** complete for design revision. Superseded by Revision 4.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `docs/protocol-stabilization-design`,
+  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
+- **Objective:** Complete the B-slice dependency DAG on accepted Rev 2.
+- **Completed:** B1 lifecycle; finding before policy; B0–B22 declared DAG.
+- **Validation:** Local checks in the pull request. Documentation only.
+- **Not completed / risks:** Superseded by the Revision 4 entry above.
+- **Next first action:** Read the Revision 4 entry above.
+
+### 2026-12-13, Protocol stabilization design Revision 2
+
+- **Status:** complete for design revision. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `docs/protocol-stabilization-design`,
+  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
+- **Objective:** Resolve independent review findings on the P2A design.
+- **Completed:** B0 moved to `protocol-value/`; shared workflow
+  contracts before transition; subagent block kept in `index.ts`;
+  quality parsers assigned; measured forecasts and exact export map;
+  PR-01/PR-06/PR-09 tightened.
+- **Validation:** Local checks in the pull request. Documentation only.
+- **Not completed / risks:** Superseded by Revision 3 on the same PR.
+- **Next first action:** Read the Revision 3 entry above.
+
 ### 2026-12-13, P1 gate audit documentation correction
 
 - **Status:** complete for documentation correction. Owner merge is pending.
@@ -191,86 +236,3 @@ month, newest first. They are history, not current authority.
   should rename its port parameter and remove that suppression.
 - **Next first action:** Review the function-scoped suppressions in PR #721.
   Do not merge and do not start P1K.17.
-
-### 2026-12-12, Adoption import retarget implementation
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/adoption-import-retarget`,
-  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
-- **Objective:** Implement the approved P1K.16 adoption import retarget.
-- **Completed:** Recorded Owner approval of the five section 30.7 decisions
-  against `b90303cf`. Moved five wrappers verbatim and retargeted six
-  imports. Removed the application-root-barrel exception. Lowered the
-  `index.ts` baseline to 488 / 511. Both SCC graphs are the Neutron trio.
-- **Validation:** Stage A before the move: 10 files, 50 tests. `pnpm verify`
-  passed: 430 files, 3628 passed, 3 skipped. `pnpm deps:check` reported one
-  grandfathered cycle and zero layer violations. `pnpm docs:build` completed.
-  `git diff --check` was clean. Main CI at the design SHA is linked from
-  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
-- **Not completed / risks:** Independent review, hosted checks, and merge
-  are pending. `index.ts` remains above 400 effective lines. P1K.17 has
-  not started. Graphify had no local index at the start of this session.
-- **Next first action:** Review the failure paths and Neutron-only SCC
-  arrays in PR #721. Do not merge and do not start P1K.17.
-
-### 2026-12-12, Adoption import retarget design
-
-- **Status:** complete for design preparation.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `docs/adoption-import-retarget`,
-  [PR #720](https://github.com/vitala89/Intentloom/pull/720).
-- **Objective:** Close P1K.15 from merged evidence and publish the P1K.16
-  design gate.
-- **Completed:** Recorded the PR #719 merge and its hosted checks. Verified
-  the P1K.15 acceptance against PR #709. Measured the 12-member barrel and
-  the proposed Neutron-only graph in section 30.
-- **Validation:** `pnpm verify:staged` passed. `pnpm deps:check` reported two
-  grandfathered cycles and zero layer violations. `pnpm verify` passed:
-  430 files, 3626 passed, 3 skipped. `pnpm docs:build` completed, and
-  `git diff --check` was clean.
-- **Not completed / risks:** Section 30.7 awaits explicit Owner approval.
-  P1K.17 has not started. Formatting can move the modeled barrel size by a
-  few lines.
-- **Next first action:** Review the colocated owners, six retargets, and
-  SCC arrays in section 30, then record the Owner decision before any
-  production edit.
-
-### 2026-12-12, Approved Apply dispatcher implementation
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/approved-apply-dispatcher`,
-  [PR #719](https://github.com/vitala89/Intentloom/pull/719).
-- **Objective:** implement the Owner-approved P1K.14 Option B dispatcher
-  extraction from the design merged in PR #718.
-- **Completed:** characterized gate, metadata, baseline, and rollback
-  behavior, then moved `synchronizeGeneratedFiles` to the generated-file
-  leaf and retargeted the engine and harness sample. The barrel baseline
-  is now 556 / 584. Import-only cycles stay the Neutron trio. The
-  re-export barrel component is the predicted 12 members.
-- **Validation:** Stage A passed before and after the move (14 tests).
-  `pnpm deps:check` reported two grandfathered cycles and zero layer
-  violations. `pnpm verify` passed: 430 files, 3626 passed, 3 skipped.
-  `pnpm docs:build` completed and `git diff --check` was clean.
-- **Not completed / risks:** independent review and merge remain open.
-  The barrel is three lines above the in-memory 553 / 581 model. P1K.15
-  has not started.
-- **Next first action:** review the Stage A and Stage B commits, the
-  engine function hash, and the exact SCC arrays before merge.
-
-### 2026-12-12, Approved Apply Dispatcher design gate
-
-- **Status:** complete for design preparation.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `docs/approved-apply-dispatcher-design`.
-  [Design PR](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fapproved-apply-dispatcher-design).
-- **Completed:** reconciled the P1K.13 merge and documented Option B,
-  measured source budgets, exact cycle evidence, and staged acceptance.
-  [Design and approval decisions](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#29-p1k14-approved-apply-dispatcher--design-first-gate).
-- **Validation:** verified main and all hosted jobs at the P1K.13 merge.
-  The design PR records local validation.
-- **Pending:** explicit Project Owner approval. Stage A and Stage B await
-  approval. P1K.15 and later slices remain deferred.
-- **Next first action:** review section 29.5 against the Option B evidence
-  and record the Owner decision.

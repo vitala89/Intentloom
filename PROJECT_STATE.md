@@ -120,11 +120,15 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Packages stabilization P1 is complete.** Final implementation
-   [PR #725](https://github.com/vitala89/Intentloom/pull/725) merged as
-   `843a063`. Gate evidence is
-   [SYSTEM_DESIGN.md §32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
-   Do not start P2 through P6 from this file.
+1. **Packages stabilization P2A design is in review (Revision 4).** P1 is
+   complete ([PR #725](https://github.com/vitala89/Intentloom/pull/725),
+   gate
+   [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
+   The protocol design is
+   [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md)
+   on [PR #727](https://github.com/vitala89/Intentloom/pull/727). Do not
+   start P2 implementation, P3 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
