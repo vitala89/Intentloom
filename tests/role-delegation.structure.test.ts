@@ -143,9 +143,11 @@ describe("Role delegation structure", () => {
     expect(typeof application.delegateTaskRole).toBe("function");
     expect(application.delegateTaskRole).toBe(leafModule.delegateTaskRole);
     expect(indexSource).toMatch(
-      /import \{\s*delegateTaskRole\s*\} from "\.\/memory\/role-delegation\.js";/,
+      /export \{ delegateTaskRole \} from "\.\/memory\/role-delegation\.js";/,
     );
-    expect(indexSource).toMatch(/export \{[\s\S]*recordTaskSummary,[\s\S]*\};/);
+    expect(indexSource).toMatch(
+      /export \{[\s\S]*recordTaskSummary,[\s\S]*\} from "\.\/memory\/task-session-summary-store\.js";/,
+    );
     expect(indexSource).not.toContain('from "./memory/index.js"');
 
     const profileLeaf = readFileSync(profileLeafPath, "utf8");
@@ -225,8 +227,8 @@ describe("Role delegation structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1751);
     expect(indexMetrics.physicalLines).toBeLessThan(1896);

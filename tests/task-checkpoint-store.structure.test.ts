@@ -166,10 +166,7 @@ describe("Task checkpoint store structure", () => {
     }
 
     expect(indexSource).toMatch(
-      /import \{\s*cancelTask,\s*createTaskCheckpoint,\s*deleteTaskCheckpoint,\s*getTaskCheckpoint,\s*listTaskCheckpoints,\s*pauseTask,\s*redirectTask,\s*resumeTask,\s*\} from "\.\/memory\/task-checkpoint-store\.js";/,
-    );
-    expect(indexSource).toMatch(
-      /export \{[\s\S]*createTaskCheckpoint,[\s\S]*resumeTask,[\s\S]*\};/,
+      /export \{\s*cancelTask,\s*createTaskCheckpoint,\s*deleteTaskCheckpoint,\s*getTaskCheckpoint,\s*listTaskCheckpoints,\s*pauseTask,\s*redirectTask,\s*resumeTask,\s*\} from "\.\/memory\/task-checkpoint-store\.js";/,
     );
     expect(indexSource).not.toContain('from "./memory/index.js"');
     expect(indexSource).not.toMatch(/import \{ createHash \}/);
@@ -259,8 +256,8 @@ describe("Task checkpoint store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1507);
     expect(indexMetrics.physicalLines).toBeLessThan(1642);

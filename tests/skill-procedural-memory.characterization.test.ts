@@ -379,11 +379,12 @@ describe("Procedural memory extraction", () => {
     expect(evaluationSpecs).not.toContain("../index.js");
 
     const indexImports = relativeSpecifiers("index.ts", false);
-    expect(indexImports).toContain("./memory/semantic-ranking.js");
+    expect(indexImports).not.toContain("./memory/semantic-ranking.js");
     expect(indexImports).not.toContain("./skills/skill-proposal-store.js");
     expect(indexImports).not.toContain("./skills/skill-evaluation.js");
     expect(indexImports).not.toContain("./skills/skill-mutation.js");
     const indexReexports = relativeSpecifiers("index.ts", true);
+    expect(indexReexports).toContain("./memory/semantic-ranking.js");
     expect(indexReexports).toContain("./skills/skill-mutation.js");
     expect(indexReexports).toContain("./skills/skill-procedural-memory.js");
   });

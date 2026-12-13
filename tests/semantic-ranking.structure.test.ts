@@ -160,10 +160,7 @@ describe("Semantic ranking structure", () => {
     }
 
     expect(indexSource).toMatch(
-      /import \{\s*getSemanticRankingConfig,\s*rankProceduralMemory,\s*updateSemanticRankingConfig,\s*\} from "\.\/memory\/semantic-ranking\.js";/,
-    );
-    expect(indexSource).toMatch(
-      /export \{[\s\S]*getSemanticRankingConfig,[\s\S]*updateSemanticRankingConfig,[\s\S]*\};/,
+      /export \{\s*getSemanticRankingConfig,\s*rankProceduralMemory,\s*updateSemanticRankingConfig,\s*\} from "\.\/memory\/semantic-ranking\.js";/,
     );
     expect(indexSource).not.toContain('from "./memory/index.js"');
 
@@ -244,8 +241,8 @@ describe("Semantic ranking structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1388);
     expect(indexMetrics.physicalLines).toBeLessThan(1483);

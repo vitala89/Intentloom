@@ -12,8 +12,8 @@ import { applicationCycles } from "./application-source-cycles.js";
 const indexPath = "packages/application/src/index.ts";
 const sourceRoot = "packages/application/src";
 
-const importDeclarationCount = 17;
-const barrelMetrics = { effectiveCodeLines: 488, physicalLines: 511 };
+const importDeclarationCount = 0;
+const barrelMetrics = { effectiveCodeLines: 346, physicalLines: 347 };
 
 const neutronCycle = [
   "neutron/mutation/apply/neutron-mutation-apply-durable-record.ts",

@@ -140,7 +140,7 @@ describe("Workspace conversation store structure", () => {
       /from "\.\/workspace\/workspace-conversation-store\.js";/,
     );
     expect(indexSource).toMatch(
-      /export \{[\s\S]*startWorkspaceConversation,[\s\S]*appendWorkspaceMessage,[\s\S]*\};/,
+      /export \{\s*appendWorkspaceMessage,\s*getWorkspaceConversation,\s*listWorkspaceConversations,\s*startWorkspaceConversation,\s*\} from "\.\/workspace\/workspace-conversation-store\.js";/,
     );
 
     for (const name of publicConversationExports) {
@@ -253,8 +253,8 @@ describe("Workspace conversation store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(965);
     expect(indexMetrics.physicalLines).toBeLessThan(1023);

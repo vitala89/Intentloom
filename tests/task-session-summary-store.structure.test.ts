@@ -160,10 +160,7 @@ describe("Task and session summary store structure", () => {
     }
 
     expect(indexSource).toMatch(
-      /import \{\s*getTaskSummary,\s*listSessionSummaries,\s*listTaskSummaries,\s*recordSessionSummary,\s*recordTaskSummary,\s*\} from "\.\/memory\/task-session-summary-store\.js";/,
-    );
-    expect(indexSource).toMatch(
-      /export \{[\s\S]*getTaskSummary,[\s\S]*recordTaskSummary,[\s\S]*\};/,
+      /export \{\s*getTaskSummary,\s*listSessionSummaries,\s*listTaskSummaries,\s*recordSessionSummary,\s*recordTaskSummary,\s*\} from "\.\/memory\/task-session-summary-store\.js";/,
     );
     expect(indexSource).not.toContain('from "./memory/index.js"');
 
@@ -256,8 +253,8 @@ describe("Task and session summary store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1507);
     expect(indexMetrics.physicalLines).toBeLessThan(1642);
