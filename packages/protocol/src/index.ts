@@ -34,6 +34,14 @@ import type { CapabilityClassification, DaemonCapability, DaemonLimits, DaemonIn
 // prettier-ignore
 import type { ProjectDiffParams, ProjectDiffChange, ProjectDiffResult, ProjectDiffRequest, ProjectDiffResponse } from "./diff.js";
 import { projectHealthParams } from "./project-health-params.js";
+import {
+  isObject,
+  nonNegativeIntegerField,
+  positiveInteger,
+  requestId,
+  stringArray,
+  stringValue,
+} from "./protocol-value/protocol-value.js";
 
 import type {
   QualityCatalogRequest,
@@ -376,57 +384,6 @@ export type DaemonResponse =
   | SpecializedPacksCatalogResponse
   | SpecializedPacksDetectResponse
   | WorkspaceDaemonResponse;
-
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function requestId(value: unknown): RequestId {
-  if (typeof value === "string" || typeof value === "number") return value;
-  throw new ProtocolValidationError(
-    -32600,
-    "request id must be a string or number",
-  );
-}
-
-function stringValue(value: unknown, field: string): string {
-  if (typeof value === "string" && value.length > 0) return value;
-  throw new ProtocolValidationError(
-    -32602,
-    `${field} must be a non-empty string`,
-  );
-}
-
-function stringArray(value: unknown, field: string): readonly string[] {
-  if (Array.isArray(value) && value.every((entry) => typeof entry === "string"))
-    return value;
-  throw new ProtocolValidationError(
-    -32602,
-    `${field} must be an array of strings`,
-  );
-}
-
-function positiveInteger(value: unknown, field: string): number {
-  if (typeof value === "number" && Number.isInteger(value) && value > 0)
-    return value;
-  throw new ProtocolValidationError(
-    -32602,
-    `${field} must be a positive integer`,
-  );
-}
-
-function nonNegativeIntegerField(
-  source: Record<string, unknown>,
-  field: string,
-): number {
-  const result = source[field];
-  if (typeof result !== "number" || !Number.isInteger(result) || result < 0)
-    throw new ProtocolValidationError(
-      -32602,
-      `${field} must be a non-negative integer`,
-    );
-  return result;
-}
 
 function validateTimelineBounds(
   limit: number,

@@ -21,6 +21,8 @@ import {
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
+const protocolValuePath =
+  "packages/protocol/src/protocol-value/protocol-value.ts";
 const protocolRoot = "packages/protocol/src";
 const privateHelpers = [
   "isObject",
@@ -42,7 +44,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 4280, physicalLines: 4578 };
+const barrelMetrics = { effectiveCodeLines: 4243, physicalLines: 4535 };
+const protocolValueMetrics = {
+  effectiveCodeLines: 47,
+  physicalLines: 53,
+};
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -82,14 +88,15 @@ function thrownProtocolError(run: () => unknown): {
   code: ProtocolValidationError["code"];
   message: string;
 } {
+  let caught: unknown;
   try {
     run();
   } catch (error) {
-    expect(error).toBeInstanceOf(ProtocolValidationError);
-    const failure = error as ProtocolValidationError;
-    return { code: failure.code, message: failure.message };
+    caught = error;
   }
-  throw new Error("expected ProtocolValidationError");
+  expect(caught).toBeInstanceOf(ProtocolValidationError);
+  const failure = caught as ProtocolValidationError;
+  return { code: failure.code, message: failure.message };
 }
 
 function timelineRequest(params: Record<string, unknown>): unknown {
@@ -110,16 +117,26 @@ function timelineRequest(params: Record<string, unknown>): unknown {
 }
 
 describe("protocol private value helpers (P2.B0 Stage A)", () => {
-  it("records baseline barrel metrics, package exports, and public name set", async () => {
+  it("records barrel and protocol-value metrics, package exports, and public name set", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const protocolValueSource = readFileSync(protocolValuePath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
+    expect(
+      measureProductionSource(protocolValueSource, protocolValuePath),
+    ).toMatchObject(protocolValueMetrics);
+    expect(source).toContain('from "./protocol-value/protocol-value.js"');
+    expect(protocolValueSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(protocolValueSource).toContain('from "../jsonrpc.js"');
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
     ) as { exports: Record<string, string> };
     expect(packageJson.exports).toEqual(packageExports);
+    expect(packageJson.exports).not.toHaveProperty("./protocol-value");
 
     const protocol = await import("../packages/protocol/src/index.js");
     const names = Object.keys(protocol).toSorted();
@@ -132,6 +149,10 @@ describe("protocol private value helpers (P2.B0 Stage A)", () => {
       );
       expect(source).not.toMatch(
         new RegExp(`^export \\{[^}]*\\b${helper}\\b`, "m"),
+      );
+      expect(source).not.toMatch(new RegExp(`^function ${helper}\\(`, "m"));
+      expect(protocolValueSource).toMatch(
+        new RegExp(`^export function ${helper}\\(`, "m"),
       );
     }
   });
