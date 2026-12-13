@@ -58,11 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-13, Protocol stabilization design Revision 2
+
+- **Status:** complete for design revision. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `docs/protocol-stabilization-design`,
+  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
+- **Objective:** Resolve independent review findings on the P2A design.
+- **Completed:** B0 moved to `protocol-value/`; B1 shared contracts
+  before transition; subagent block kept in `index.ts`; quality parsers
+  assigned to B15; measured forecasts and exact export map recorded;
+  PR-01/PR-06/PR-09 tightened for exact API and rejection locks.
+- **Validation:** Local checks in the pull request. Documentation only.
+- **Not completed / risks:** Owner review and merge. No implementation.
+- **Next first action:** Owner reviews Revision 2 on PR #727. Do not
+  start B0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-13, Protocol stabilization design
 
 - **Status:** complete for design preparation. Owner merge is pending.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/protocol-stabilization-design`.
+- **Branch / PR:** `docs/protocol-stabilization-design`,
+  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
 - **Objective:** Design First for P2A protocol barrel, subpaths, and
   source layout. No production edit.
 - **Completed:** Remeasured `packages/protocol` on `fd16dbd`. Recorded
@@ -72,12 +89,8 @@ month, newest first. They are history, not current authority.
 - **Validation:** Remote main matches `fd16dbd`. Documentation, CodeQL,
   and Compatibility succeeded on that commit. Local checks are in the
   pull request.
-- **Not completed / risks:** Owner review and merge. Implementation has
-  not started. Parser-split slices can change a rejection message if
-  Stage A is skipped.
-- **Next first action:** Owner reviews and merges the design pull
-  request. Do not start B0, P3 through P6, Undo U4, Desktop Undo U5, or
-  AFS-6.
+- **Not completed / risks:** Superseded by Revision 2 on the same PR.
+- **Next first action:** Read the Revision 2 entry above.
 
 ### 2026-12-13, P1 gate audit documentation correction
 
@@ -256,26 +269,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Review the colocated owners, six retargets, and
   SCC arrays in section 30, then record the Owner decision before any
   production edit.
-
-### 2026-12-12, Approved Apply dispatcher implementation
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/approved-apply-dispatcher`,
-  [PR #719](https://github.com/vitala89/Intentloom/pull/719).
-- **Objective:** implement the Owner-approved P1K.14 Option B dispatcher
-  extraction from the design merged in PR #718.
-- **Completed:** characterized gate, metadata, baseline, and rollback
-  behavior, then moved `synchronizeGeneratedFiles` to the generated-file
-  leaf and retargeted the engine and harness sample. The barrel baseline
-  is now 556 / 584. Import-only cycles stay the Neutron trio. The
-  re-export barrel component is the predicted 12 members.
-- **Validation:** Stage A passed before and after the move (14 tests).
-  `pnpm deps:check` reported two grandfathered cycles and zero layer
-  violations. `pnpm verify` passed: 430 files, 3626 passed, 3 skipped.
-  `pnpm docs:build` completed and `git diff --check` was clean.
-- **Not completed / risks:** independent review and merge remain open.
-  The barrel is three lines above the in-memory 553 / 581 model. P1K.15
-  has not started.
-- **Next first action:** review the Stage A and Stage B commits, the
-  engine function hash, and the exact SCC arrays before merge.

@@ -1,9 +1,13 @@
 # Protocol package stabilization
 
-**Status.** Proposed for Project Owner review. The Owner authorized P2
-discovery and this Design First document on 2026-12-13. Implementation
-requires this design to be merged and explicitly approved. This pull
-request does not approve itself.
+**Status.** Proposed for Project Owner review. **Revision 2**
+(2026-12-13) resolves the independent review findings on PR #727:
+B0 placement, the B0–B18 dependency DAG, NeutronSubagentTaskRecord
+topology, quality-parser slice assignment, measured forecasts, the
+exact final export map, and exact public-API / parser-rejection locks.
+The Owner authorized P2 discovery and Design First on 2026-12-13.
+Implementation requires this design to be merged and explicitly
+approved. This pull request does not approve itself.
 
 **Baseline.** `main` at `fd16dbd360bf403c15911c7deaf9677450781831`
 (2026-12-13, Europe/Berlin), the squash of
@@ -52,16 +56,17 @@ shape, its allowlists, and its four subpath targets stay as they are.
 AFS-5 already removed the protocol cycles. This design does not repeat
 that work.
 
-| ID    | Acceptance criterion                                                                                                                                                                                                                                                  |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PR-01 | `packages/protocol/src/index.ts` is at or below 400 effective lines and 700 physical lines. Its export names are a superset of the names exported on this baseline.                                                                                                   |
-| PR-02 | At most eight tracked files sit directly under `src/` besides `index.ts`. The files that remain are the ones named in section 4.                                                                                                                                      |
-| PR-03 | `tests/protocol-neutron.topology.test.ts` still passes. Its Neutron directory lists, cross-subfeature edges, mutation-stage edges, schema URNs, and the four Neutron subpath targets are unchanged. The export-map assertion grows only by the subpaths in section 6. |
-| PR-04 | There is no `packages/protocol/src/neutron/index.ts`. No new `index.ts` appears under any context. The two existing context barrels, `engineering-assessment/index.ts` and `engineering-quality/index.ts`, stay.                                                      |
-| PR-05 | `pnpm deps:check` reports no cycle and no layer violation in `packages/protocol/src`. `docs/governance/dependency-exceptions.json` gains no protocol entry.                                                                                                           |
-| PR-06 | Versioned method strings, schema URNs, JSON-RPC error codes, and `ProtocolValidationError` messages used by current tests stay byte-for-byte. Serialization remains `JSON.stringify` of the same shapes.                                                              |
-| PR-07 | Every file outside the package that imports `packages/protocol/src/**` by a relative path imports a package subpath instead.                                                                                                                                          |
-| PR-08 | `pnpm verify` passes on each implementation pull request. Undo U4, Desktop Undo U5, P3 through P6, and AFS-6 stay unstarted. No new dependency is added.                                                                                                              |
+| ID    | Acceptance criterion                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PR-01 | `packages/protocol/src/index.ts` is at or below 400 effective lines and 700 physical lines. The set of root export names equals the baseline set exactly: no name added, no name removed, no rename.                                                                                                                                                                                                   |
+| PR-02 | At most eight tracked files sit directly under `src/` besides `index.ts`. The files that remain are exactly the ones named in section 4. No slice adds a new root file while the loose-file count is above eight, and no new file-name or quality exception is added.                                                                                                                                  |
+| PR-03 | `tests/protocol-neutron.topology.test.ts` still passes without editing frozen Neutron invariants. Directory lists, cross-subfeature edges, mutation-stage edges, schema URNs, the four Neutron subpath targets, the workspace re-export assertions, and the requirement that `index.ts` contains `export interface NeutronSubagentTaskRecord` stay. The export-map assertion equals section 6 exactly. |
+| PR-04 | There is no `packages/protocol/src/neutron/index.ts`. No new `index.ts` appears under any context. The two existing context barrels, `engineering-assessment/index.ts` and `engineering-quality/index.ts`, stay.                                                                                                                                                                                       |
+| PR-05 | `pnpm deps:check` reports no cycle and no layer violation in `packages/protocol/src`. `docs/governance/dependency-exceptions.json` gains no protocol entry. No extracted module imports `index.ts`.                                                                                                                                                                                                    |
+| PR-06 | Versioned method strings, schema URNs, JSON-RPC error codes, rejection precedence (check order), `ProtocolValidationError` messages, and `serializeRequest` / `JSON.stringify` output stay byte-for-byte with the baseline for every Stage A fixture.                                                                                                                                                  |
+| PR-07 | Every file outside the package that imports `packages/protocol/src/**` by a relative path imports a package subpath from section 6 instead.                                                                                                                                                                                                                                                            |
+| PR-08 | `pnpm verify` passes on each implementation pull request. Undo U4, Desktop Undo U5, P3 through P6, and AFS-6 stay unstarted. No new dependency is added.                                                                                                                                                                                                                                               |
+| PR-09 | `packages/protocol/package.json` `exports` equals the exact map in section 6. Existing keys and targets stay until a layout slice updates a non-Neutron target path in the same commit as the move.                                                                                                                                                                                                    |
 
 ### Non-goals
 
@@ -366,28 +371,48 @@ imports no workspace package.
 
 Neutron execution messages stay under `src/neutron/` exactly as R4B
 specifies: `runtime/`, `session/`, `graph/`, and `mutation/` with the
-current stage directories. The subagent task record in the root barrel
-is a client-visible record. It does not move under `neutron/`, because
-that would add a file the topology test does not list.
+current stage directories. Do not move a file that already lives under
+`neutron/`.
 
-Proposed root, seven files, which is within the eight-file allowance:
+### NeutronSubagentTaskRecord (frozen)
+
+`tests/protocol-neutron.topology.test.ts` requires all of the following
+on every P2 commit:
+
+- `index.ts` contains the exact text `export interface NeutronSubagentTaskRecord`;
+- `index.ts` still has `export * from "./workspace-daemon-request.js"`;
+- `index.ts` does not import from `"./neutron/`;
+- `workspace-daemon-request.ts` still re-exports the Neutron session and
+  graph RPC modules.
+
+A `export type { NeutronSubagentTaskRecord } from "..."` re-export does
+**not** satisfy the interface assertion. Revision 2 therefore keeps the
+entire subagent block (baseline lines 3683–3763: role and status types,
+`NeutronSubagentTaskRecord`, and `validateNeutronSubagentTaskRecord`)
+inside `index.ts` for the P2 gate. No `subagent/` directory is created.
+Moving that block later needs an Owner-approved topology-test change and
+is outside this design.
+
+### Final root (six files besides `index.ts`)
 
 ```text
 packages/protocol/src/
-  index.ts                          re-export barrel only
+  index.ts                          re-export barrel plus frozen subagent block
   jsonrpc.ts                        package-wide JSON-RPC envelope
   protocol-validation-error.ts      package-wide error contract
-  protocol-value.ts                 unexported object and scalar parsers
   model-adapter.ts                  existing subpath target
   engineering-assessment.ts         existing subpath target
   engineering-quality.ts            existing subpath target
   workspace-daemon-request.ts       package-wide request union
 ```
 
-`protocol-value.ts` is new. It receives the six private helpers. It is
-not exported from the root barrel. `workspace-daemon-request.ts` stays
-at the root because it is the package-wide union and moving it does not
-shrink the barrel.
+`protocol-value` is **not** a root file. B0 places helpers at
+`protocol-value/protocol-value.ts` so the slice never adds a seventh
+loose root file and never needs a new `loose-file` exception while the
+root still has 63 grandfathered loose files.
+
+`workspace-daemon-request.ts` stays at the root because it is the
+package-wide union and the topology test pins its Neutron re-exports.
 
 Every other current root file moves into a context directory. Existing
 basenames stay. New files take the context prefix from
@@ -396,6 +421,7 @@ Directories stay at most three levels under `src/`. No new `index.ts`.
 
 | Directory              | Files                                                                                                                                                                                              |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `protocol-value/`      | `protocol-value.ts` (private helpers; not a package export)                                                                                                                                        |
 | `adoption/`            | The thirteen `adoption-*` root files                                                                                                                                                               |
 | `foundation/`          | The eight `foundation-*` root files, including the grandfathered RPC module                                                                                                                        |
 | `inception/`           | `inception.ts`, `inception-common.ts`, `inception-daemon-rpc.ts`                                                                                                                                   |
@@ -414,27 +440,29 @@ Directories stay at most three levels under `src/`. No new `index.ts`.
 | `project-health/`      | `project-health-params.ts`                                                                                                                                                                         |
 | `engineering-quality/` | `engineering-quality-entry.ts`, beside the existing context                                                                                                                                        |
 
-New directories for code that leaves `index.ts`:
+New directories for code that leaves `index.ts` (except the frozen
+subagent block):
 
-| Directory                  | Owns                                                                   |
-| -------------------------- | ---------------------------------------------------------------------- |
-| `skill/`                   | Catalog, discovery, proposal, evaluation, mutation plan                |
-| `task-summary/`            | Task and session summaries                                             |
-| `task-checkpoint/`         | Checkpoint, redirect, and resume shapes                                |
-| `semantic-ranking/`        | Ranking config and result                                              |
-| `delegation/`              | Profile and delegation                                                 |
-| `context-retrieval/`       | Context source and retrieval                                           |
-| `persistent-memory/`       | Memory item, export, and search result                                 |
-| `agent-session/`           | Agent session item and export                                          |
-| `security/`                | Finding, adapter, policy, baseline, sandbox, continuous audit          |
-| `workspace-conversation/`  | Workspace conversation record                                          |
-| `subagent/`                | `NeutronSubagentTaskRecord`, outside `neutron/`                        |
-| `engineering-conformance/` | Workflow policy, generic timeline, conformance report                  |
-| `workflow-summary/`        | Variant, duration, trend, repetition, and transition reports           |
-| `daemon-read/`             | Read-only daemon RPC contracts, factories, parsers, and the dispatcher |
+| Directory                  | Owns                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| `protocol-value/`          | Private object and scalar parsers                                              |
+| `skill/`                   | Catalog, discovery, proposal, evaluation, mutation plan                        |
+| `task-summary/`            | Task and session summaries                                                     |
+| `task-checkpoint/`         | Checkpoint, redirect, and resume shapes                                        |
+| `semantic-ranking/`        | Ranking config and result                                                      |
+| `delegation/`              | Profile and delegation                                                         |
+| `context-retrieval/`       | Context source and retrieval                                                   |
+| `persistent-memory/`       | Memory item, export, and search result                                         |
+| `agent-session/`           | Agent session item and export                                                  |
+| `security/`                | Finding, adapter, policy, baseline, sandbox, continuous audit                  |
+| `workspace-conversation/`  | Workspace conversation record                                                  |
+| `engineering-conformance/` | Workflow policy, generic timeline, conformance report (after shared contracts) |
+| `workflow-summary/`        | Shared workflow contracts, then variant/duration/trend/repetition/transition   |
+| `daemon-read/`             | Read-only daemon RPC contracts, factories, parsers, quality parsers, dispatch  |
 
 `engineering-assessment/` and `engineering-quality/` already exist and
-keep their barrels. `neutron/` is not a move target.
+keep their barrels. `neutron/` is not a move target. There is no
+`subagent/` directory in this design.
 
 ## 5. Current and proposed dependencies
 
@@ -468,24 +496,82 @@ flowchart BT
   session --> mutation
 ```
 
-Proposed direction. Context modules import `protocol-value.ts`,
-`protocol-validation-error.ts`, and `jsonrpc.ts`. They do not import
-`index.ts`. The barrel only re-exports. Neutron's arrows stay the
+Proposed direction after P2. Context modules import
+`protocol-value/protocol-value.ts`, `protocol-validation-error.ts`, and
+`jsonrpc.ts`. They do not import `index.ts`. The barrel only re-exports,
+except for the frozen subagent block. Neutron's arrows stay the
 allowlist.
 
 ```mermaid
 flowchart BT
-  index["index.ts barrel"] --> contexts["context modules"]
+  index["index.ts barrel + frozen subagent"] --> contexts["context modules"]
   index --> neutron["neutron/ unchanged"]
-  contexts --> value["protocol-value.ts"]
+  contexts --> value["protocol-value/protocol-value.ts"]
   contexts --> error["protocol-validation-error.ts"]
   contexts --> jsonrpc["jsonrpc.ts"]
+  transition["workflow-summary-transition"] --> contracts["workflow-summary-contracts"]
+  reports["workflow-summary-reports"] --> contracts
+  conformance["engineering-conformance-report"] --> contracts
+  transition --> value
+  reports --> value
+  conformance --> value
   session["neutron/session"] --> runtime["neutron/runtime"]
   graph["neutron/graph"] --> runtime
   mutation["neutron/mutation"] --> runtime
   session --> graph
   session --> mutation
 ```
+
+### B0–B18 dependency DAG
+
+Edges mean “Stage B of the target may start only after Stage B of the
+source has merged.” No reverse edge toward `index.ts` is allowed.
+
+```mermaid
+flowchart LR
+  B0["B0 protocol-value"] --> B1["B1 shared contracts"]
+  B0 --> B5
+  B0 --> B6
+  B0 --> B7
+  B0 --> B8
+  B0 --> B9
+  B0 --> B10
+  B0 --> B11
+  B0 --> B12
+  B0 --> B13
+  B0 --> B14
+  B0 --> B15
+  B0 --> B16
+  B0 --> B17
+  B0 --> B18
+  B1 --> B2["B2 transition"]
+  B1 --> B3["B3 reports"]
+  B1 --> B4["B4 conformance"]
+  B14 --> B18
+  B15 --> B18
+  B16 --> B18
+  B17 --> B18
+```
+
+Exact prerequisites:
+
+| Slice   | Depends on  | Why                                                                                                                                         |
+| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| B0      | —           | Foundation helpers.                                                                                                                         |
+| B1      | B0          | `engineeringCaseType` calls `stringValue`.                                                                                                  |
+| B2      | B0, B1      | Transition validator needs `WorkflowElapsedMinutes`, `WorkflowTimestampCoverage`, `EngineeringWorkflowCaseType`, and `engineeringCaseType`. |
+| B3      | B0, B1      | Reports import the same shared contracts; they do not define them.                                                                          |
+| B4      | B0, B1      | Conformance report keeps policy types and validators; it imports `EngineeringWorkflowCaseType` and `engineeringCaseType` from B1.           |
+| B5–B13  | B0          | Validators use the private helpers.                                                                                                         |
+| B14–B17 | B0          | Daemon-read parsers use the helpers.                                                                                                        |
+| B18     | B0, B14–B17 | Dispatch remains after method arms and quality parsers have moved.                                                                          |
+| S1      | B0–B18      | Export map names only files that already exist.                                                                                             |
+| R1–R4   | S1          | Callers need the keys.                                                                                                                      |
+| L1–L7   | R1–R4       | Layout rewrites subpath targets, not hundreds of relative imports.                                                                          |
+
+B2 must not run before B1. The Revision 1 order (transition before
+reports/conformance) is rejected because it required reverse imports of
+types that still lived in later slices.
 
 A failed parse still throws `ProtocolValidationError` and does not
 return a partial object. There is no retry, timeout, or persistence in
@@ -495,85 +581,96 @@ re-exports the moved names.
 
 ## 6. Public subpaths
 
-Existing keys stay, including their target files. `./neutron-graph`
-points at `neutron-graph-rpc.ts`. Relative imports of the snapshot
-module point at `neutron-graph.ts`, so the snapshot needs its own key.
-The topology test compares `package.json` `exports` with an exact
-object. The subpath slice updates that expected object. It does not
-change Neutron directories, edges, URNs, or the four Neutron target
-paths.
+### Exact final `exports` map
 
-| Key                                            | Target                                                                            | Why this key                                                            |
-| ---------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `.`                                            | `src/index.ts`                                                                    | Already public. Root compatibility surface.                             |
-| `./model-adapter`                              | `src/model-adapter.ts`                                                            | Already public.                                                         |
-| `./neutron-runtime`                            | `src/neutron/runtime/neutron-runtime.ts`                                          | Already public. 69 application relative sites.                          |
-| `./neutron-mutation`                           | `src/neutron/mutation/neutron-mutation.ts`                                        | Already public.                                                         |
-| `./neutron-session`                            | `src/neutron/session/neutron-session-rpc.ts`                                      | Already public. Desktop imports it.                                     |
-| `./neutron-graph`                              | `src/neutron/graph/neutron-graph-rpc.ts`                                          | Already public. Stays the RPC module.                                   |
-| `./engineering-assessment`                     | `src/engineering-assessment.ts`                                                   | Already public.                                                         |
-| `./engineering-quality`                        | `src/engineering-quality.ts`                                                      | Already public.                                                         |
-| `./neutron-graph-snapshot`                     | `src/neutron/graph/neutron-graph.ts`                                              | Relative target is the snapshot module, and `./neutron-graph` is taken. |
-| `./neutron-session-activity`                   | `src/neutron/session/neutron-session-activity.ts`                                 | Application and validator relative imports.                             |
-| `./neutron-graph-mutation`                     | `src/neutron/mutation/neutron-graph-mutation.ts`                                  | Application relative imports.                                           |
-| `./neutron-mutation-apply`                     | `src/neutron/mutation/apply/neutron-mutation-apply.ts`                            | Application, validator, and tests.                                      |
-| `./neutron-mutation-approval`                  | `src/neutron/mutation/approval/neutron-mutation-approval.ts`                      | Application and validator.                                              |
-| `./neutron-mutation-approval-intent`           | `src/neutron/mutation/approval/neutron-mutation-approval-intent.ts`               | Application, validator, and tests.                                      |
-| `./neutron-mutation-approve-apply-result`      | `src/neutron/mutation/approval/neutron-mutation-approve-apply-result.ts`          | Application relative imports.                                           |
-| `./neutron-mutation-approve-apply-rpc`         | `src/neutron/mutation/approval/neutron-mutation-approve-apply-rpc.ts`             | Application relative imports.                                           |
-| `./neutron-mutation-proposal-candidate`        | `src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.ts`            | Application, validator, and tests.                                      |
-| `./neutron-mutation-review-artifact`           | `src/neutron/mutation/review/neutron-mutation-review-artifact.ts`                 | Application, validator, and tests.                                      |
-| `./neutron-mutation-review-view`               | `src/neutron/mutation/review/neutron-mutation-review-view.ts`                     | Application, validator, and tests.                                      |
-| `./neutron-mutation-status-result`             | `src/neutron/mutation/status/neutron-mutation-status-result.ts`                   | Application relative imports.                                           |
-| `./neutron-mutation-status-rpc`                | `src/neutron/mutation/status/neutron-mutation-status-rpc.ts`                      | Application relative imports.                                           |
-| `./neutron-mutation-undo`                      | `src/neutron/mutation/undo/neutron-mutation-undo.ts`                              | Application and tests.                                                  |
-| `./neutron-mutation-undo-execution`            | `src/neutron/mutation/undo/neutron-mutation-undo-execution.ts`                    | Application relative imports.                                           |
-| `./neutron-mutation-undo-request`              | `src/neutron/mutation/undo/neutron-mutation-undo-request.ts`                      | Application and tests.                                                  |
-| `./neutron-mutation-undo-result`               | `src/neutron/mutation/undo/neutron-mutation-undo-result.ts`                       | Application relative imports.                                           |
-| `./neutron-mutation-undo-snapshot`             | `src/neutron/mutation/undo/neutron-mutation-undo-snapshot.ts`                     | Application and validator.                                              |
-| `./neutron-mutation-verification`              | `src/neutron/mutation/verification/neutron-mutation-verification.ts`              | Application and validator.                                              |
-| `./neutron-mutation-verification-retry-result` | `src/neutron/mutation/verification/neutron-mutation-verification-retry-result.ts` | Application relative imports.                                           |
-| `./neutron-mutation-verification-retry-rpc`    | `src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.ts`    | Application and tests.                                                  |
-| `./approved-apply`                             | `src/approved-apply.ts`                                                           | Application and tests. Not the root barrel.                             |
-| `./jsonrpc`                                    | `src/jsonrpc.ts`                                                                  | Application, validator, and tests.                                      |
-| `./protocol-validation-error`                  | `src/protocol-validation-error.ts`                                                | Application relative imports.                                           |
+This is the complete `package.json` `exports` object after S1 and after
+layout path updates for non-Neutron keys. Existing keys stay. New keys
+exist only for cross-package relative-import targets that are not
+already covered. Extracted barrel modules are **not** given subpaths;
+the root barrel re-exports their public names.
 
-Keys follow the existing Neutron style: the file stem, with a qualifier
-when the stem would collide. No milestone code appears in a key. No key
-points at a directory or a new barrel.
+```json
+{
+  ".": "./src/index.ts",
+  "./model-adapter": "./src/model-adapter.ts",
+  "./neutron-runtime": "./src/neutron/runtime/neutron-runtime.ts",
+  "./neutron-mutation": "./src/neutron/mutation/neutron-mutation.ts",
+  "./neutron-session": "./src/neutron/session/neutron-session-rpc.ts",
+  "./neutron-graph": "./src/neutron/graph/neutron-graph-rpc.ts",
+  "./engineering-assessment": "./src/engineering-assessment.ts",
+  "./engineering-quality": "./src/engineering-quality.ts",
+  "./neutron-graph-snapshot": "./src/neutron/graph/neutron-graph.ts",
+  "./neutron-session-activity": "./src/neutron/session/neutron-session-activity.ts",
+  "./neutron-graph-mutation": "./src/neutron/mutation/neutron-graph-mutation.ts",
+  "./neutron-mutation-apply": "./src/neutron/mutation/apply/neutron-mutation-apply.ts",
+  "./neutron-mutation-approval": "./src/neutron/mutation/approval/neutron-mutation-approval.ts",
+  "./neutron-mutation-approval-intent": "./src/neutron/mutation/approval/neutron-mutation-approval-intent.ts",
+  "./neutron-mutation-approve-apply-result": "./src/neutron/mutation/approval/neutron-mutation-approve-apply-result.ts",
+  "./neutron-mutation-approve-apply-rpc": "./src/neutron/mutation/approval/neutron-mutation-approve-apply-rpc.ts",
+  "./neutron-mutation-proposal-candidate": "./src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.ts",
+  "./neutron-mutation-review-artifact": "./src/neutron/mutation/review/neutron-mutation-review-artifact.ts",
+  "./neutron-mutation-review-view": "./src/neutron/mutation/review/neutron-mutation-review-view.ts",
+  "./neutron-mutation-status-result": "./src/neutron/mutation/status/neutron-mutation-status-result.ts",
+  "./neutron-mutation-status-rpc": "./src/neutron/mutation/status/neutron-mutation-status-rpc.ts",
+  "./neutron-mutation-undo": "./src/neutron/mutation/undo/neutron-mutation-undo.ts",
+  "./neutron-mutation-undo-execution": "./src/neutron/mutation/undo/neutron-mutation-undo-execution.ts",
+  "./neutron-mutation-undo-request": "./src/neutron/mutation/undo/neutron-mutation-undo-request.ts",
+  "./neutron-mutation-undo-result": "./src/neutron/mutation/undo/neutron-mutation-undo-result.ts",
+  "./neutron-mutation-undo-snapshot": "./src/neutron/mutation/undo/neutron-mutation-undo-snapshot.ts",
+  "./neutron-mutation-verification": "./src/neutron/mutation/verification/neutron-mutation-verification.ts",
+  "./neutron-mutation-verification-retry-result": "./src/neutron/mutation/verification/neutron-mutation-verification-retry-result.ts",
+  "./neutron-mutation-verification-retry-rpc": "./src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.ts",
+  "./approved-apply": "./src/approved-apply/approved-apply.ts",
+  "./jsonrpc": "./src/jsonrpc.ts",
+  "./protocol-validation-error": "./src/protocol-validation-error.ts"
+}
+```
 
-Layout slices may change a non-Neutron target path in the same commit
-as the move. The key stays. Neutron targets in this table do not change
-path. After layout, `./approved-apply` points at
-`src/approved-apply/approved-apply.ts`, and the same pattern applies to
-the other moved non-Neutron files. The subpath slice lands before those
-moves, while the files are still at the paths in the table.
+S1 may land the new keys while `./approved-apply` still points at
+`./src/approved-apply.ts`. L7 updates that target to
+`./src/approved-apply/approved-apply.ts` in the same commit as the move.
+Neutron targets never change path.
 
-Modules extracted from `index.ts` get a subpath in the slice that
-creates them, using the new file stem. The root barrel keeps
-re-exporting those names so existing `@intentloom/protocol` imports
-keep working.
+### Justification for each new key
+
+| New key                                                       | Relative target covered          | Why public                                                         |
+| ------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
+| `./neutron-graph-snapshot`                                    | `neutron/graph/neutron-graph.ts` | `./neutron-graph` is already the RPC module.                       |
+| `./neutron-session-activity`                                  | session activity module          | Application and validator relative imports.                        |
+| `./neutron-graph-mutation`                                    | graph-mutation evidence module   | Application relative imports.                                      |
+| `./neutron-mutation-*` (apply through verification-retry-rpc) | The listed mutation stage files  | Application, validator, and/or tests import them relatively today. |
+| `./approved-apply`                                            | `approved-apply.ts`              | Application and tests; not the root barrel.                        |
+| `./jsonrpc`                                                   | `jsonrpc.ts`                     | Application, validator, and tests.                                 |
+| `./protocol-validation-error`                                 | `protocol-validation-error.ts`   | Application relative imports.                                      |
+
+No subpath for `protocol-value/`, `daemon-read/*`, `workflow-summary/*`,
+`security/*`, or other barrel extractions. Those names stay available
+only through `@intentloom/protocol`. No subpath for the frozen subagent
+block.
+
+Keys follow the existing Neutron style. No milestone code. No key points
+at a directory or a new barrel. The topology test's expected
+`PACKAGE_EXPORTS` object is updated once to this exact map (with the
+pre-layout `./approved-apply` target during S1 if L7 has not landed).
 
 ## 7. Compatibility
 
-- **Public API.** Every name exported from the root on this baseline
-  remains exported from the root. Star re-exports may become named
-  re-exports only when the name set is identical. Subpath keys that
-  exist today keep their current targets through the barrel slices.
+- **Public API.** The root export **name set** equals the baseline set
+  exactly. Star re-exports may become named re-exports only when the
+  emitted names are identical. No aliasing rename.
 - **Wire format.** The 79 method strings and 108 schema URNs stay
-  literals. Field names and `protocolVersion: 1` stay. `serializeRequest`
-  still returns `JSON.stringify` of the request object.
-- **Errors.** `ProtocolValidationError` still carries `-32600`,
-  `-32601`, or `-32602`. Messages asserted by tests stay identical,
-  including the interpolated field names. A split function must throw
-  the same code and message the original branch threw.
-- **Serialization.** No new envelope, no version bump, and no second
-  parser for an existing method.
-
-Consumers that import `@intentloom/protocol` are CLI, daemon, Desktop,
-application, validator, tests, and the two evidence packages. They are
-the compatibility suite. `pnpm typecheck` is the check that a name was
-not dropped.
+  literals. Field names and `protocolVersion: 1` stay.
+- **Errors and rejection precedence.** For every moved or split parser,
+  Stage A records the ordered sequence of thrown
+  `ProtocolValidationError` code+message pairs on the baseline fixtures.
+  Stage B must throw the same codes and messages in the same order for
+  those fixtures. A split function may not reorder checks.
+- **Serialization.** `serializeRequest` remains `JSON.stringify` of the
+  same request object. `parseSerializedRequest` round-trips the same
+  bytes. No new envelope and no version bump.
+- **Consumers.** CLI, daemon, Desktop, application, validator, tests,
+  and the two evidence packages typecheck against the root barrel after
+  every slice.
 
 ## 8. Slices
 
@@ -585,80 +682,121 @@ move.
 
 Shared Stage A for a barrel slice: tests call the moved factories and
 parsers with the accepted fixture and with one rejected payload per
-`ProtocolValidationError` message that function throws. Existing tests
-count when they already lock that message. Stage B: move the family
-into the named files, leave `export ... from` on the root, import
-helpers from `protocol-value.ts`, and lower the `index.ts` quality
-baseline in the same commit. The new file stays within 400 effective
-and 700 physical lines. Functions listed in the split column are
-divided by named checks so each resulting function is at most 80 lines.
-The thrown code and message stay.
+baseline rejection (code, message, and precedence). Existing tests count
+when they already lock that message. Stage B: move the family into the
+named files, leave `export ... from` on the root, import helpers from
+`protocol-value/protocol-value.ts`, and lower the `index.ts` quality
+baseline in the same commit. The new file stays within 400 effective and
+700 physical lines. Forecasts below are measured from the baseline
+`index.ts` with `measureProductionSource`. Functions listed in the split
+column are divided by named checks so each resulting function is at most
+80 lines. The thrown code, message, and check order stay.
 
-Shared Stage A for a layout slice: record the relative import edges
-into the files being moved. Stage B: `git mv`, update those edges and
-the subpath target paths, and delete the `loose-file` exception rows
-for the moved paths. Do not edit function bodies.
+Shared Stage A for a layout slice: record the relative import edges into
+the files being moved. Stage B: `git mv`, update those edges and the
+subpath target paths, and delete the `loose-file` exception rows for the
+moved paths. Do not edit function bodies. Do not add a new root file.
 
 Shared Stage A for a retarget slice: `pnpm typecheck` on the baseline.
 Stage B: replace relative `packages/protocol/src` imports with the
 subpath specifier. No other edit.
 
-| Slice | Stage B move                                                                                                                                                                                                    | Split in that slice                                                                                                                      |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| B0    | Private helpers from lines 380–429 into `protocol-value.ts`. Not exported from the root.                                                                                                                        | None. Each helper is short.                                                                                                              |
-| B1    | Lines 4450–4578 into `workflow-summary/workflow-summary-transition.ts`.                                                                                                                                         | `validateWorkflowTransitionIntervalsReport`                                                                                              |
-| B2    | Lines 4119–4449 into `workflow-summary/workflow-summary-reports.ts`.                                                                                                                                            | None over 80.                                                                                                                            |
-| B3    | Lines 3764–4118 into `engineering-conformance/engineering-conformance-report.ts`.                                                                                                                               | `validateEngineeringConformanceReport`, `validateEngineeringWorkflowPolicy`                                                              |
-| B4    | Lines 3603–3682 into `workspace-conversation/workspace-conversation-record.ts`. Lines 3683–3763 into `subagent/subagent-task-record.ts`.                                                                        | None over 80.                                                                                                                            |
-| B5    | Sandbox and continuous-audit declarations, lines 3386–3602, into `security/security-sandbox.ts` and `security/security-continuous-audit.ts`.                                                                    | None over 80.                                                                                                                            |
-| B6    | Security policy and baseline, lines 3214–3385, into `security/security-policy.ts`.                                                                                                                              | None over 80.                                                                                                                            |
-| B7    | Finding, coverage, SARIF, and adapter, lines 2899–3213, into `security/security-finding.ts` and `security/security-adapter.ts`.                                                                                 | `validateSecurityFinding`                                                                                                                |
-| B8    | Persistent memory and agent session, lines 2628–2898, into `persistent-memory/persistent-memory-item.ts` and `agent-session/agent-session-item.ts`.                                                             | None over 80. `validatePersistentMemoryItem` is 79 lines and stays one function.                                                         |
-| B9    | Delegation and context retrieval, lines 2319–2627, into `delegation/delegation-profile.ts` and `context-retrieval/context-retrieval.ts`.                                                                        | None over 80.                                                                                                                            |
-| B10   | Checkpoint and semantic ranking, lines 2077–2318, into `task-checkpoint/task-checkpoint.ts` and `semantic-ranking/semantic-ranking.ts`.                                                                         | None over 80.                                                                                                                            |
-| B11   | Skill proposal, evaluation, and mutation plan, lines 1799–2076, into `skill/skill-proposal.ts` and `skill/skill-evaluation.ts`.                                                                                 | `validateSkillProposal`                                                                                                                  |
-| B12   | Task summary and skill catalog, lines 1503–1798, into `task-summary/task-summary.ts` and `skill/skill-catalog.ts`.                                                                                              | None over 80.                                                                                                                            |
-| B13   | Timeline, doctor, and inspect contracts, factories, and response parsers, including `validateTimelineBounds` and each function's arm of `parseDaemonRequest`. Destination `daemon-read/daemon-read-project.ts`. | The timeline and doctor arms leave the dispatcher. The dispatcher itself is split in B18.                                                |
-| B14   | Daemon info and project diff, same pattern, into `daemon-read/daemon-read-info.ts`.                                                                                                                             | `parseDaemonInfoResponse`                                                                                                                |
-| B15   | Security audit, memory search, and memory evaluation list, into `daemon-read/daemon-read-memory.ts`.                                                                                                            | None over 80 beyond the dispatcher arm.                                                                                                  |
-| B16   | Engineering conformance and workflow-summary request types and factories, into `daemon-read/daemon-read-conformance.ts`. The report validators already moved in B2 and B3.                                      | None over 80 beyond the dispatcher arm.                                                                                                  |
-| B17   | Session get and approved-apply RPC, into `daemon-read/daemon-read-session.ts`.                                                                                                                                  | None over 80 beyond the dispatcher arm.                                                                                                  |
-| B18   | `DaemonRequest`, `DaemonResponse`, `serializeRequest`, `parseSerializedRequest`, and the remaining `parseDaemonRequest`. Destination `daemon-read/daemon-read-dispatch.ts`.                                     | `parseDaemonRequest` must be at most 80 lines after the arms have moved. If it is still longer, split by method group inside this slice. |
-| S1    | Add the new subpath keys in section 6. Update the topology test's expected export map to that exact object. Do not retarget callers yet.                                                                        | None.                                                                                                                                    |
-| R1    | Retarget application relative protocol imports to subpaths.                                                                                                                                                     | None.                                                                                                                                    |
-| R2    | Retarget validator relative protocol imports to subpaths.                                                                                                                                                       | None.                                                                                                                                    |
-| R3    | Retarget test relative protocol imports to subpaths.                                                                                                                                                            | None.                                                                                                                                    |
-| R4    | Retarget the two CLI and one daemon relative imports.                                                                                                                                                           | None.                                                                                                                                    |
-| L1    | Move `adoption-*` into `adoption/`.                                                                                                                                                                             | None.                                                                                                                                    |
-| L2    | Move `foundation-*` into `foundation/`. Update the quality-exception path for `foundation-daemon-rpc.ts`. Do not grow that file.                                                                                | None.                                                                                                                                    |
-| L3    | Move `inception*` into `inception/`.                                                                                                                                                                            | None.                                                                                                                                    |
-| L4    | Move root `harness*.ts` into `harness/`.                                                                                                                                                                        | None.                                                                                                                                    |
-| L5    | Move `extension-lifecycle.ts` into `extension-lifecycle/`. Move the other extension root files into `extension/`.                                                                                               | None.                                                                                                                                    |
-| L6    | Move the workspace family listed in section 4 into `workspace/`. Leave `workspace-daemon-request.ts` at the root.                                                                                               | None.                                                                                                                                    |
-| L7    | Move the remaining singleton root modules listed in section 4.                                                                                                                                                  | None.                                                                                                                                    |
+### Measured per-slice forecasts
 
-Barrel slices run from B0 through B18 before S1, so new modules exist
-before their subpaths are added. S1 may add a key for each new module
-in the same pull request as the table above, or each B slice may add
-its own key. Prefer adding the key in the B slice that creates the
-file, and keep S1 for the twenty-four existing targets. Retarget slices
-run after S1 and after the B slices, and before layout, so layout
-edits subpath targets instead of hundreds of relative paths.
-Layout order is L1 through L7.
+| Slice | Destination file(s)                                                                  | Baseline lines moved                                                                                                                                                                                                                |                                             Forecast new-file effective / physical | Split in that slice                                                                 |
+| ----- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------- |
+| B0    | `protocol-value/protocol-value.ts`                                                   | 380–429                                                                                                                                                                                                                             |                                                                            45 / 50 | None.                                                                               |
+| B1    | `workflow-summary/workflow-summary-contracts.ts`                                     | `EngineeringWorkflowCaseType`, `WorkflowTimestampCoverage`, `WorkflowElapsedMinutes`, `engineeringCaseTypes`, `engineeringCaseType`                                                                                                 |                                                                            43 / 45 | None.                                                                               |
+| B2    | `workflow-summary/workflow-summary-transition.ts`                                    | 4450–4578                                                                                                                                                                                                                           |                                    127 / 129 before split; each function ≤80 after | `validateWorkflowTransitionIntervalsReport` (112 → ≤80)                             |
+| B3    | `workflow-summary/workflow-summary-reports.ts`                                       | 4119–4449 minus B1 types                                                                                                                                                                                                            |                                                                         ≤317 / 331 | None over 80.                                                                       |
+| B4    | `engineering-conformance/engineering-conformance-report.ts`                          | 3764–4118 minus B1 symbols                                                                                                                                                                                                          |                                                                         ≤348 / 355 | `validateEngineeringConformanceReport`, `validateEngineeringWorkflowPolicy`         |
+| B5    | `workspace-conversation/workspace-conversation-record.ts`                            | 3603–3682                                                                                                                                                                                                                           |                                                                            72 / 80 | None. Subagent block stays in `index.ts`.                                           |
+| B6    | `security/security-sandbox.ts`, `security/security-continuous-audit.ts`              | 3386–3602                                                                                                                                                                                                                           |                                     195 / 217 combined, split across the two files | None over 80.                                                                       |
+| B7    | `security/security-policy.ts`                                                        | 3214–3385                                                                                                                                                                                                                           |                                                                          157 / 172 | None over 80.                                                                       |
+| B8    | `security/security-finding.ts`, `security/security-adapter.ts`                       | 2899–3213                                                                                                                                                                                                                           |                                                                 287 / 315 combined | `validateSecurityFinding`                                                           |
+| B9    | `persistent-memory/persistent-memory-item.ts`, `agent-session/agent-session-item.ts` | 2628–2898                                                                                                                                                                                                                           |                                                                 257 / 271 combined | None over 80.                                                                       |
+| B10   | `delegation/delegation-profile.ts`, `context-retrieval/context-retrieval.ts`         | 2319–2627                                                                                                                                                                                                                           |                                                                 279 / 309 combined | None over 80.                                                                       |
+| B11   | `task-checkpoint/task-checkpoint.ts`, `semantic-ranking/semantic-ranking.ts`         | 2077–2318                                                                                                                                                                                                                           |                                                                 219 / 242 combined | None over 80.                                                                       |
+| B12   | `skill/skill-proposal.ts`, `skill/skill-evaluation.ts`                               | 1799–2076                                                                                                                                                                                                                           |                                                                 255 / 278 combined | `validateSkillProposal`                                                             |
+| B13   | `task-summary/task-summary.ts`, `skill/skill-catalog.ts`                             | 1503–1798                                                                                                                                                                                                                           |                                                                 270 / 296 combined | None over 80.                                                                       |
+| B14   | `daemon-read/daemon-read-project.ts`                                                 | Timeline/doctor/inspect contracts, factories, response parsers, `validateTimelineBounds`, those arms of `parseDaemonRequest`                                                                                                        |    ≤536 / 560 combined source before file split; keep each new file ≤400 effective | Dispatcher arms leave B18.                                                          |
+| B15   | `daemon-read/daemon-read-info.ts`, `daemon-read/daemon-read-quality.ts`              | Daemon info and project-diff parsers/factories; **and** private `parseQualityResponse` plus `parseQualityStandardsResponse`, `parseQualityCatalogResponse`, `parseQualityCheckersResponse`, `parseQualityGraphResponse` (1330–1375) |             info/diff portion from 955–1328 and related contracts; quality 42 / 46 | `parseDaemonInfoResponse`; quality helper stays private in `daemon-read-quality.ts` |
+| B16   | `daemon-read/daemon-read-memory.ts`                                                  | Security audit, memory search, memory evaluation list                                                                                                                                                                               |                             from remaining daemon-read contracts/factories/parsers | None over 80 beyond the dispatcher arm.                                             |
+| B17   | `daemon-read/daemon-read-conformance.ts`, `daemon-read/daemon-read-session.ts`       | Conformance/workflow-summary request types and factories; session get and approved-apply RPC                                                                                                                                        |                                                 from remaining daemon-read surface | None over 80 beyond the dispatcher arm.                                             |
+| B18   | `daemon-read/daemon-read-dispatch.ts`                                                | `DaemonRequest`, `DaemonResponse`, `serializeRequest`, `parseSerializedRequest`, remaining `parseDaemonRequest`                                                                                                                     | residual dispatcher after B14–B17; must be ≤400 / 700 and `parseDaemonRequest` ≤80 | Split `parseDaemonRequest` by method group if still >80                             |
 
-A slice may merge with the next one only when the combined new file
-would stay at or below 300 effective lines and no function would exceed 80. The default is the table.
+When a row says “combined,” the slice may use one or two files as named.
+If a single file would exceed 400 effective lines, the slice must use the
+two named files. B14 must not leave a file above 400 effective lines.
+
+### Final barrel forecast
+
+Constructed from the baseline by retaining the existing star/named
+re-exports, adding one `export *` line per extracted module listed in
+section 4, importing helpers for the frozen subagent block, and keeping
+lines 3683–3763 in place:
+
+| Metric          |                     Forecast |
+| --------------- | ---------------------------: |
+| Effective lines |                      **120** |
+| Physical lines  |                      **129** |
+| Hard budgets    |                    400 / 700 |
+| Margin          | 280 effective / 571 physical |
+
+The forecast includes the frozen subagent block (74 effective / 81
+physical). Remeasure with `measureProductionSource` after B18; if the
+barrel is above 400 / 700, stop and split a re-export group before any
+layout slice.
+
+### Slice table (Stage B)
+
+| Slice | Stage B move                                                                                                                   | Notes                                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| B0    | Private helpers from lines 380–429 into `protocol-value/protocol-value.ts`. Not exported from the root or `package.json`.      | Avoids a new root loose file and a new exception. |
+| B1    | Shared contracts into `workflow-summary/workflow-summary-contracts.ts`.                                                        | Unblocks B2–B4.                                   |
+| B2    | Lines 4450–4578 into `workflow-summary/workflow-summary-transition.ts`.                                                        | Imports B1; no reverse barrel import.             |
+| B3    | Remaining lines 4119–4449 into `workflow-summary/workflow-summary-reports.ts`.                                                 | Imports B1.                                       |
+| B4    | Remaining lines 3764–4118 into `engineering-conformance/engineering-conformance-report.ts`.                                    | Imports B1.                                       |
+| B5    | Lines 3603–3682 into `workspace-conversation/workspace-conversation-record.ts`.                                                | Does **not** move lines 3683–3763.                |
+| B6    | Lines 3386–3602 into the two security files above.                                                                             |                                                   |
+| B7    | Lines 3214–3385 into `security/security-policy.ts`.                                                                            |                                                   |
+| B8    | Lines 2899–3213 into the two security files above.                                                                             |                                                   |
+| B9    | Lines 2628–2898 into persistent-memory and agent-session files.                                                                |                                                   |
+| B10   | Lines 2319–2627 into delegation and context-retrieval files.                                                                   |                                                   |
+| B11   | Lines 2077–2318 into task-checkpoint and semantic-ranking files.                                                               |                                                   |
+| B12   | Lines 1799–2076 into skill proposal and evaluation files.                                                                      |                                                   |
+| B13   | Lines 1503–1798 into task-summary and skill-catalog files.                                                                     |                                                   |
+| B14   | Timeline, doctor, and inspect family into `daemon-read-project.ts`.                                                            |                                                   |
+| B15   | Daemon info, project diff, and **all quality response parsers** into `daemon-read-info.ts` and `daemon-read-quality.ts`.       | Quality assignment is explicit.                   |
+| B16   | Security audit and memory methods into `daemon-read-memory.ts`.                                                                |                                                   |
+| B17   | Conformance/workflow request factories and session/approved-apply RPC into the two files above.                                |                                                   |
+| B18   | Unions, serialize helpers, and remaining `parseDaemonRequest` into `daemon-read-dispatch.ts`.                                  |                                                   |
+| S1    | Set `exports` to the section 6 map (pre-layout `./approved-apply` path allowed). Update the topology expected object to match. | No caller retarget yet.                           |
+| R1    | Retarget application relative protocol imports.                                                                                |                                                   |
+| R2    | Retarget validator relative protocol imports.                                                                                  |                                                   |
+| R3    | Retarget test relative protocol imports.                                                                                       |                                                   |
+| R4    | Retarget the two CLI and one daemon relative imports.                                                                          |                                                   |
+| L1–L7 | Layout moves as in Revision 1, leaving `workspace-daemon-request.ts` and the six final root files.                             | L7 updates `./approved-apply` target.             |
+
+Order: B0→B18 (respecting the DAG), then S1, then R1–R4, then L1–L7.
+A slice may merge with the next one only when every new file stays at or
+below 300 effective lines and no function exceeds 80. The default is the
+table.
 
 ## 9. Alternatives
 
-| Option                                            | Result                                                                                                                         |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Add subpaths and leave `index.ts` in place        | Relative imports can move, and the barrel stays at 4,280 lines. Rejected. PR-01 fails.                                         |
-| Thin the barrel and leave the 63 loose root files | Meets the line budget and misses the source layout. Rejected. PR-02 fails.                                                     |
-| Move Neutron files into the new directories       | Breaks the R4B allowlists. Rejected.                                                                                           |
-| Drop root names once a subpath exists             | Breaks CLI, daemon, Desktop, and application imports of `@intentloom/protocol` in the same release. Rejected. Root names stay. |
-| Publish `@intentloom/protocol`                    | Contradicts ADR-0008. Rejected.                                                                                                |
-| This sequence                                     | Barrel, then subpaths, then retarget, then layout. Accepted proposal.                                                          |
+| Option                                                        | Result                                                                                                                                                                         |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Add subpaths and leave `index.ts` in place                    | Relative imports can move, and the barrel stays at 4,280 lines. Rejected. PR-01 fails.                                                                                         |
+| Thin the barrel and leave the 63 loose root files             | Meets the line budget and misses the source layout. Rejected. PR-02 fails.                                                                                                     |
+| Place B0 helpers as a new root `protocol-value.ts`            | Adds a loose root file while 63 grandfathered loose files remain, which forces a new exception or a PR-02 failure mid-program. Rejected.                                       |
+| Extract shared workflow types inside B2/B3 after transition   | Creates reverse imports or duplicate types. Rejected. B1 extracts contracts first.                                                                                             |
+| Move `NeutronSubagentTaskRecord` to `subagent/` and re-export | Fails the topology assertion that `index.ts` contain `export interface NeutronSubagentTaskRecord`. Rejected for P2.                                                            |
+| Give every extracted module a package subpath                 | Unnecessary public surface. Rejected. Only relative-import targets get keys.                                                                                                   |
+| Move Neutron files into new directories                       | Breaks the R4B allowlists. Rejected.                                                                                                                                           |
+| Drop root names once a subpath exists                         | Breaks root barrel consumers. Rejected. Exact name set stays.                                                                                                                  |
+| Publish `@intentloom/protocol`                                | Contradicts ADR-0008. Rejected.                                                                                                                                                |
+| This Revision 2 sequence                                      | B0 in a context dir, shared contracts before transition, frozen subagent in the barrel, quality parsers in B15, exact export map, then retarget and layout. Accepted proposal. |
 
 ## 10. Security, privacy, and accessibility
 
@@ -675,30 +813,39 @@ has no UI criterion to apply.
 `-32601` (method not found), and `-32602` (invalid params), matching
 ADR-0008.
 
-## 11. SWOT, RACI, and RAID
+## 11. SWOT, RACI, RAID, and Owner decision
 
 **Strengths.** The barrel line count matches the grandfathered baseline.
 Protocol cycles are already gone. Sixteen modules are already
-star-exported. Neutron's topology test is an executable allowlist.
+star-exported. Neutron's topology test is an executable allowlist. The
+final-barrel forecast is 120 / 129.
 
-**Weaknesses.** The root still contains 86 functions and the read-only
-dispatcher. Sixty-three loose files sit beside it. Twenty-four relative
-targets have no subpath.
+**Weaknesses.** The root still contains the read-only dispatcher and the
+frozen subagent block. Sixty-three loose files sit beside it.
+Twenty-four relative targets have no subpath until S1.
 
 **Opportunities.** The same export-only barrel pattern that closed P1
 applies here, with a smaller public surface and no UI.
 
 **Threats.** A layout pull request that forgets a relative import fails
-typecheck. A parser split that edits a message fails the
-characterization. Widening the Neutron allowlist to make a move easier
-would undo R4B.
+typecheck. A parser split that edits a message or reorders checks fails
+characterization. Widening the Neutron allowlist to move the subagent
+block would undo R4B.
 
-**Decision.** Proceed with section 8. Deferring P2 leaves the 4,280-line
-barrel as the package entry for every consumer.
+**Decision.** Proceed with Revision 2 sections 4–8. Deferring P2 leaves
+the 4,280-line barrel as the package entry for every consumer.
+
+### Owner decision matrix
+
+| Decision           | When to choose it                                                                            | Effect                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Approve Revision 2 | PR-01–PR-09, the B0–B18 DAG, the exact export map, and the frozen subagent rule are accepted | Authorizes separate implementation PRs starting at B0; this PR still does not implement |
+| Request changes    | A slice forecast, export key, or topology rule is wrong or incomplete                        | Design PR stays open; no implementation                                                 |
+| Reject             | Prefer leaving the god barrel, or require a topology-test change in the same program         | P2 stays unstarted; document the reason in Duty Watch                                   |
 
 | Deliverable               | Responsible     | Accountable   | Consulted            | Informed    |
 | ------------------------- | --------------- | ------------- | -------------------- | ----------- |
-| This design               | AI coding agent | Project Owner | Independent reviewer | Maintainers |
+| This design (Revision 2)  | AI coding agent | Project Owner | Independent reviewer | Maintainers |
 | Each implementation slice | AI coding agent | Project Owner | Independent reviewer | Maintainers |
 
 One person may hold more than one role. The Owner merges. The
@@ -706,48 +853,58 @@ independent reviewer reads the characterization and the production diff.
 No personal names are assigned.
 
 Estimates are T-shirt sizes for agent execution, not calendar dates.
-Discovery and this design are size S and are this pull request. Each B
-slice is S. S1 is S. R1 is M because application has 259 relative sites.
-R2 is S. R3 is M because tests have 103 sites. R4, and each L slice, are
-S. Human review is one pass per pull request. Confidence is medium: the
-dispatcher split in B18 is the slice most likely to need a correction.
+Discovery and this design are size S. Each B slice is S. S1 is S. R1 is
+M. R2 is S. R3 is M. R4 and each L slice are S. Human review is one pass
+per pull request. Confidence is medium: B14 file splitting and B18
+dispatcher reduction are the slices most likely to need a correction.
 Assumptions: the baseline SHA is still the merge base when
 implementation starts; if `main` has moved, remeasure `index.ts` and the
 relative-target set before B0.
 
 ```text
-Risk: A parser split accepts a payload the baseline rejected.
-Cause: A branch of parseDaemonRequest or a validate* function is dropped during the move.
-Potential impact: A daemon caller receives a success result for an invalid request.
-Likelihood: low if Stage A lists every thrown message, medium if a slice skips Stage A.
+Risk: A parser split accepts a payload the baseline rejected, or reorders checks.
+Cause: A branch of parseDaemonRequest, parseQualityResponse, or a validate* function is dropped or reordered.
+Potential impact: A daemon caller receives a success result for an invalid request, or a different error message.
+Likelihood: low if Stage A locks code, message, and precedence; medium if a slice skips Stage A.
 Severity: high for the wire contract.
-Mitigation: Stage A asserts code and message before Stage B. The slice does not change copy.
+Mitigation: Stage A asserts ordered code+message pairs before Stage B. The slice does not change copy or check order.
 Contingency: Revert that pull request.
 Responsible: AI coding agent for the slice.
-Trigger: A characterization assertion fails, or review finds a message diff.
+Trigger: A characterization assertion fails, or review finds a message or order diff.
 Status: open until B18 merges.
 
-Risk: Layout or retarget creates a protocol import cycle.
-Cause: A moved module imports index.ts, or index.ts both re-exports and is imported by that module.
-Potential impact: pnpm deps:check fails, or a new exception is proposed.
-Likelihood: low. The current graph has no protocol cycle, and the rule is explicit.
+Risk: B0 adds a root loose file or a new exception.
+Cause: Helpers land as src/protocol-value.ts while 63 loose files remain.
+Potential impact: file-name check fails, or the exception list grows.
+Likelihood: low under Revision 2 (context directory).
 Severity: medium.
-Mitigation: New modules import protocol-value.ts and protocol-validation-error.ts, never index.ts.
+Mitigation: B0 writes protocol-value/protocol-value.ts only.
+Contingency: Revert B0.
+Responsible: AI coding agent for B0.
+Trigger: A new loose-file or exception entry appears.
+Status: open until B0 merges.
+
+Risk: Layout or retarget creates a protocol import cycle.
+Cause: A moved module imports index.ts.
+Potential impact: pnpm deps:check fails, or a new exception is proposed.
+Likelihood: low.
+Severity: medium.
+Mitigation: New modules import protocol-value/protocol-value.ts and protocol-validation-error.ts, never index.ts.
 Contingency: Revert the slice. Do not add a dependency exception.
 Responsible: AI coding agent for the slice.
 Trigger: deps:check reports a protocol component.
 Status: open until L7 merges.
 
-Risk: The Neutron topology test is edited to allow a new edge or a new neutron file.
-Cause: A slice tries to place the subagent record under neutron/ or to retarget ./neutron-graph.
+Risk: The Neutron topology test is edited to allow moving NeutronSubagentTaskRecord or a new neutron file.
+Cause: A slice tries to satisfy PR-01 by relocating the subagent block or widening allowlists.
 Potential impact: R4B stops being an executable allowlist.
 Likelihood: low if PR-03 is the review check.
 Severity: high for the architecture ratchet.
-Mitigation: Subagent record lives in subagent/. ./neutron-graph stays on the RPC file.
+Mitigation: Subagent block stays in index.ts. ./neutron-graph stays on the RPC file. Export-map assertion may change only to the section 6 object.
 Contingency: Revert the test edit and the move.
 Responsible: Independent reviewer.
-Trigger: The topology diff changes an allowlist other than the export map.
-Status: open until the last Neutron-adjacent subpath slice merges.
+Trigger: The topology diff changes an allowlist other than PACKAGE_EXPORTS matching section 6.
+Status: open until P2 completes.
 ```
 
 Issue: none open against this baseline. The P1A "48" figure is a
@@ -761,6 +918,8 @@ only after P2's barrel gate is met, and this document does not start P3.
 
 These stay outside the P2 gate:
 
+- The frozen subagent block in `index.ts` (74 effective / 81 physical on
+  this baseline), required by the topology test.
 - `foundation-daemon-rpc.ts` at 473 / 525, still grandfathered after L2
   updates its path.
 - `parseWorkspaceDaemonRequest` at 195 lines in the root union file.
@@ -770,24 +929,25 @@ These stay outside the P2 gate:
 - Neutron session RPC at 271 effective lines, inside the frozen tree.
 
 A later slice may split the three adoption parsers and
-`parseWorkspaceDaemonRequest`. That slice is not required for PR-01
-through PR-08. It needs its own characterization because it edits
-parser bodies that this design only moves or leaves in place.
+`parseWorkspaceDaemonRequest`, or relocate the subagent block after an
+Owner-approved topology-test change. Those slices are not required for
+PR-01 through PR-09.
 
 Rollback of any implementation slice is `git revert` of that pull
 request. There is no data migration. Partial progress is safe while the
 root re-exports every moved name. Do not revert AFS-5 or the Neutron
 topology in order to finish a slice.
 
-P2 is complete when PR-01 through PR-08 hold on `main`, the
-`index.ts` quality exception is gone, the protocol `loose-file`
-exceptions are gone except for any root file section 4 keeps, and
+P2 is complete when PR-01 through PR-09 hold on `main`, the `index.ts`
+quality exception is gone, the protocol `loose-file` exceptions are gone
+except for the six root files section 4 keeps, the final barrel is at or
+below 400 / 700 on a fresh `measureProductionSource` reading, and
 `DUTY_WATCH.md` records the implementation handoff. Until then,
 `PROJECT_STATE.md` says the design is in review or, after merge, that
 implementation has not started until the Owner asks for B0.
 
 ## 13. What this pull request does not do
 
-This pull request adds the design and updates the program status, the
-project state, and the duty watch. It does not move source, add a
-subpath, add a test, add a dependency, or start B0.
+This pull request revises the design (Revision 2) and updates the
+handoff. It does not move source, add a subpath, add a test, add a
+dependency, start B0, or merge itself.
