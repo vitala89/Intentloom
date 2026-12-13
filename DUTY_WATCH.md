@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-13, Protocol stabilization design
+
+- **Status:** complete for design preparation. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `docs/protocol-stabilization-design`.
+- **Objective:** Design First for P2A protocol barrel, subpaths, and
+  source layout. No production edit.
+- **Completed:** Remeasured `packages/protocol` on `fd16dbd`. Recorded
+  the empty SCC, the 47-file relative-import recount, and the slice
+  sequence in
+  [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
+- **Validation:** Remote main matches `fd16dbd`. Documentation, CodeQL,
+  and Compatibility succeeded on that commit. Local checks are in the
+  pull request.
+- **Not completed / risks:** Owner review and merge. Implementation has
+  not started. Parser-split slices can change a rejection message if
+  Stage A is skipped.
+- **Next first action:** Owner reviews and merges the design pull
+  request. Do not start B0, P3 through P6, Undo U4, Desktop Undo U5, or
+  AFS-6.
+
 ### 2026-12-13, P1 gate audit documentation correction
 
 - **Status:** complete for documentation correction. Owner merge is pending.
@@ -258,19 +279,3 @@ month, newest first. They are history, not current authority.
   has not started.
 - **Next first action:** review the Stage A and Stage B commits, the
   engine function hash, and the exact SCC arrays before merge.
-
-### 2026-12-12, Approved Apply Dispatcher design gate
-
-- **Status:** complete for design preparation.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `docs/approved-apply-dispatcher-design`.
-  [Design PR](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fapproved-apply-dispatcher-design).
-- **Completed:** reconciled the P1K.13 merge and documented Option B,
-  measured source budgets, exact cycle evidence, and staged acceptance.
-  [Design and approval decisions](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#29-p1k14-approved-apply-dispatcher--design-first-gate).
-- **Validation:** verified main and all hosted jobs at the P1K.13 merge.
-  The design PR records local validation.
-- **Pending:** explicit Project Owner approval. Stage A and Stage B await
-  approval. P1K.15 and later slices remain deferred.
-- **Next first action:** review section 29.5 against the Option B evidence
-  and record the Owner decision.
