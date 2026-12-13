@@ -55,13 +55,21 @@ can review it. It does not complete P1.
   declarations still left and why another slice is unsafe.
 - The file-cycle ratchet shows no component beyond the baseline in section 5,
   and the Approved Apply component no longer includes `index.ts`.
-- `tests/application-neutron-topology.test.ts` still passes without edits
+- `tests/application-neutron.topology.test.ts` still passes without edits
   that widen its allowlists.
 - CLI, daemon, and MCP still typecheck against the root barrel with no
   removed export they import.
 - `pnpm verify` passes.
 - U4 and U5 are still unstarted.
 - No slice mixed a behavior change into a move.
+
+**P1 gate (2026-12-13):** all bullets above PASS on `main`
+`843a0633d088ad16588a417fa84297c22535c1cc` after
+[PR #725](https://github.com/vitala89/Intentloom/pull/725). The evidence
+matrix is
+[SYSTEM_DESIGN.md §32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
+P1 is complete. P2 through P6, Undo U4, Desktop Undo U5, and AFS-6 stay
+unstarted.
 
 ## 15. What this PR does not do
 

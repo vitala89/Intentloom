@@ -254,11 +254,13 @@ Do not revert that implementation.
 The P1K.17 export-only design is
 [section 31](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
 The Project Owner approved it against `dadeb8ac8bebedbd00b6ff84b538dfe38d22fa9c`.
-Implementation is in review in
+Implementation merged in
 [PR #725](https://github.com/vitala89/Intentloom/pull/725)
-and is not merged.
-Section 14 is unchanged. Undo U4 and Desktop Undo U5 have not started.
-Neutron's R4A topology stays frozen.
+as `843a0633d088ad16588a417fa84297c22535c1cc`. The P1 gate audit PASSed in
+[section 32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
+P1 is complete. Section 14 records that closure. Undo U4, Desktop Undo U5,
+AFS-6, and P2 through P6 have not started. Neutron's R4A topology stays
+frozen.
 The measurements below remain the P1A baseline and are not restated as the
 post-extraction size.
 

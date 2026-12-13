@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-13, P1 gate final stabilization audit
+
+- **Status:** complete for documentation audit. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `docs/p1-stabilization-closure`.
+- **Objective:** Run the P1 gate against merged PR #725 and declare P1
+  complete only if every criterion PASSes.
+- **Completed:** Preflight matched `main` `843a063`, a clean tree, and green
+  hosted CI. The section 20 and section 14 matrix is all PASS in
+  [SYSTEM_DESIGN.md §32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
+  Reconciled `PROJECT_STATE.md`, program status, the stabilization README,
+  ratchets §14, and this handoff. AFS-6, P2–P6, Undo U4, and Desktop Undo
+  U5 stay deferred or unstarted.
+- **Validation:** `pnpm deps:check` → 1 grandfathered cycle, 0 layer
+  violations. `pnpm verify` → 431 files, 3630 passed, 3 skipped.
+  Topology and barrel surface tests passed. `pnpm docs:build` completed.
+  `pnpm verify:staged` and `git diff --check` were clean. Node v22.23.2,
+  pnpm 10.12.4.
+- **Not completed / risks:** Owner merge of this documentation pull request
+  remains. No release.
+- **Next first action:** Owner reviews and merges the documentation pull
+  request. Do not start P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-13, Export-only application barrel implementation
 
 - **Status:** complete for implementation review. Owner merge is pending.
@@ -231,38 +254,3 @@ month, newest first. They are history, not current authority.
   approval. P1K.15 and later slices remain deferred.
 - **Next first action:** review section 29.5 against the Option B evidence
   and record the Owner decision.
-
-### 2026-12-12, Workspace composition review closure
-
-- **Status:** complete for documentation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/workspace-composition-bindings`,
-  [PR #717](https://github.com/vitala89/Intentloom/pull/717).
-- **Objective:** close the P1K.13 authorization and approval-status review.
-- **Completed:** verified the two original Owner messages against the
-  Stage A commit, recorded the evidence in section 28.18, and aligned the
-  section 28 opening with the current decision. Section 28.21 retains the
-  historical pending status.
-- **Validation:** the pull request records checks on the documentation
-  follow-up. The follow-up diff contains documentation only.
-- **Not completed / risks:** the pull request remains open for the maintainer.
-- **Next first action:** review the Row 11 source references and checks in
-  PR #717.
-
-### 2026-12-12, Workspace composition bindings
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Codex.
-- **Branch / PR:** `refactor/workspace-composition-bindings`.
-  [Implementation pull request](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Arefactor%2Fworkspace-composition-bindings).
-- **Objective:** implement the authorized P1K.13 workspace composition extraction.
-- **Completed:** committed characterization first, then moved the three
-  declarations to their owning modules and lowered the barrel baseline.
-  Section 28.22 records the approved adjustments and measurements.
-- **Validation:** all 23 characterization tests passed before and after the
-  move. Exact cycle arrays matched the post-cleanup baseline. The pull
-  request records local verification and hosted checks on its final head.
-- **Not completed / risks:** independent review and merge remain open.
-  AFS-6 remains deferred.
-- **Next first action:** independently review the two commits, their
-  verification evidence, and the dependency and public surface assertions.
