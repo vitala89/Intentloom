@@ -69,7 +69,7 @@ describe("Project root and timeline structure", () => {
       /from "\.\/project-lifecycle\/project-root\.js";/,
     );
     expect(indexSource).toMatch(
-      /export \{ assertCanonicalProjectRoot, ProjectRootError, timelineProject \};/,
+      /export \{\s*assertCanonicalProjectRoot,\s*ProjectRootError,\s*timelineProject,\s*\} from "\.\/project-lifecycle\/project-root\.js";/,
     );
     expect(indexSource).toMatch(/timelineProject,/);
     expect(leafSource).toMatch(/from "\.\.\/host-file-system\.js";/);
@@ -83,7 +83,7 @@ describe("Project root and timeline structure", () => {
     );
     expect(application.timelineProject).toBe(leaf.timelineProject);
     expect(indexSource).toMatch(
-      /export type \{ ProjectTimeline, ProjectTimelineOptions \};/,
+      /export type \{\s*ProjectTimeline,\s*ProjectTimelineOptions,\s*\} from "\.\/project-lifecycle\/project-root\.js";/,
     );
 
     const applicationPackage = JSON.parse(
@@ -111,8 +111,8 @@ describe("Project root and timeline structure", () => {
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     const leafMetrics = measureProductionSource(leafSource, leafPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(leafMetrics).toMatchObject({
       effectiveCodeLines: 64,

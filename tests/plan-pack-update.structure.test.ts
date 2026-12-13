@@ -144,8 +144,8 @@ describe("PlanPackUpdate structure", () => {
       leafSource.indexOf("export async function planPackUpdate"),
     );
     expect(measureProductionSource(indexSource, indexPath)).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(measureProductionSource(leafSource, leafPath)).toMatchObject({
       effectiveCodeLines: 52,

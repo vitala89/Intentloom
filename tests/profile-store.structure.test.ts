@@ -159,15 +159,17 @@ describe("Profile store structure", () => {
       );
     }
     expect(indexSource).toMatch(
-      /import \{\s*createProfile,\s*getProfile,\s*listProfiles,\s*\} from "\.\/memory\/profile-store\.js";/,
+      /export \{\s*createProfile,\s*getProfile,\s*listProfiles,\s*\} from "\.\/memory\/profile-store\.js";/,
     );
     expect(indexSource).toMatch(
-      /import \{\s*delegateTaskRole\s*\} from "\.\/memory\/role-delegation\.js";/,
+      /export \{ delegateTaskRole \} from "\.\/memory\/role-delegation\.js";/,
     );
-    expect(indexSource).toMatch(/export \{[\s\S]*recordTaskSummary,[\s\S]*\};/);
+    expect(indexSource).toMatch(
+      /export \{[\s\S]*recordTaskSummary,[\s\S]*\} from "\.\/memory\/task-session-summary-store\.js";/,
+    );
     expect(indexSource).not.toMatch(/function delegateTaskRole\(/);
     expect(indexSource).toMatch(
-      /import \{\s*delegateTaskRole\s*\} from "\.\/memory\/role-delegation\.js";/,
+      /export \{ delegateTaskRole \} from "\.\/memory\/role-delegation\.js";/,
     );
     expect(indexSource).not.toContain('from "./memory/index.js"');
 
@@ -251,8 +253,8 @@ describe("Profile store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1751);
     expect(indexMetrics.physicalLines).toBeLessThan(1896);

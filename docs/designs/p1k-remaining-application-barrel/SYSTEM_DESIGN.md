@@ -6999,11 +6999,14 @@ neutron/mutation/verification/neutron-mutation-verification-retry-eligibility.ts
 `collectDependencyReport` reports that one cycle and zero layer violations.
 The `application-root-barrel` exception is deleted. The Neutron exception
 is unchanged. Package exports and Neutron topology are unchanged.
-Section 31 is the export-only gate. Its implementation has not started.
+Section 31 is the export-only gate. Its implementation record is
+[section 31.8](#318-implementation-record).
 
 ## 31. P1K.17 export-only application barrel — Design First gate
 
-Status: design gate, not approved for implementation. Preflight on
+Status: approved for implementation on 2026-12-13 against
+`dadeb8ac8bebedbd00b6ff84b538dfe38d22fa9c`. The five section 31.7
+decisions are approved. Preflight on
 2026-12-13 verified remote `main` at
 `8c7522e5913fb669384a2473401d9769f9360b23`. Documentation, CodeQL
 (`javascript-typescript` and `actions`), and all six Compatibility jobs
@@ -7418,13 +7421,13 @@ unchanged topology and package exports, and `pnpm verify`.
 | Add a context barrel, package subpath, or dependency                      | Rejected. Naming and package exports stay as they are.                                                                                                 |
 | Grant a line-budget exception                                             | The formatted model is inside both hard limits, so no exception is requested.                                                                          |
 
-| Decision requested                                                                    | Proposed disposition                                                                     | Status    |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------- |
-| Approve the import-site `export` and `export type` replacement                        | Adopt sections 31.2 and 31.3, including the earlier export-list position of moved names. | Requested |
-| Accept 346 / 347 as the model and the 400 / 700 gate as the limit                     | Stage B remeasures the formatted file and stops if either limit fails.                   | Requested |
-| Remove the barrel baseline and the seven obsolete growth entries when the limits hold | Adopt section 31.5. The Neutron dependency exception stays.                              | Requested |
-| Preserve initialization order, symbol identity, and the 12 package exports            | Value specifier order and `===` identity are Stage B checks.                             | Requested |
-| Authorize Stage A and Stage B only after this section is approved                     | A separate implementation pull request. This design does not start it.                   | Requested |
+| Decision requested                                                                    | Proposed disposition                                                                     | Status   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------- |
+| Approve the import-site `export` and `export type` replacement                        | Adopt sections 31.2 and 31.3, including the earlier export-list position of moved names. | Approved |
+| Accept 346 / 347 as the model and the 400 / 700 gate as the limit                     | Stage B remeasures the formatted file and stops if either limit fails.                   | Approved |
+| Remove the barrel baseline and the seven obsolete growth entries when the limits hold | Adopt section 31.5. The Neutron dependency exception stays.                              | Approved |
+| Preserve initialization order, symbol identity, and the 12 package exports            | Value specifier order and `===` identity are Stage B checks.                             | Approved |
+| Authorize Stage A and Stage B only after this section is approved                     | A separate implementation pull request. This design does not start it.                   | Approved |
 
 | RAID item  | Record                                                                                                                                         |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7437,3 +7440,36 @@ unchanged topology and package exports, and `pnpm verify`.
 Rollback of the implementation is reverting that pull request. No data
 format changes, so revert needs no migration. There is no accessibility
 change and no new trust boundary.
+
+### 31.8 Implementation record
+
+The Project Owner approved all five section 31.7 decisions on 2026-12-13
+and authorized Stage A and Stage B against design merge
+`dadeb8ac8bebedbd00b6ff84b538dfe38d22fa9c`. Remote `main` was that commit.
+Documentation run
+[49043117464](https://github.com/vitala89/Intentloom/actions/runs/49043117464),
+CodeQL run
+[49043117429](https://github.com/vitala89/Intentloom/actions/runs/49043117429),
+and Compatibility run
+[49043117511](https://github.com/vitala89/Intentloom/actions/runs/49043117511)
+succeeded, including both CodeQL jobs and all six Compatibility jobs.
+
+Stage A characterized the unchanged barrel: 17 import declarations, zero
+local implementations, 488 effective and 511 physical lines, 258 explicit
+export names, 21 star specifiers, and 76 ordered runtime module requests.
+Explicit value exports matched their owning bindings. Both cycle graphs
+were the Neutron trio, with zero layer violations. The 12 package export
+entries were unchanged. The installed Graphify index did not resolve
+`packages/application/src/index.ts` import edges. Cycle evidence is
+`cyclesForRoot` and `collectDependencyReport`.
+
+Stage B applies section 31.3. `measureProductionSource` on the formatted
+file is 346 effective and 347 physical lines, inside 400 and 700. Import
+declarations and local implementations are zero. The explicit name set,
+star specifiers, runtime module order, value identities, Neutron-only
+cycle, and 12 package exports match Stage A. The application barrel
+baseline and its seven `existing-oversized-growth` entries are removed.
+The Neutron dependency exception is unchanged. P1 is not complete. Undo
+U4, Desktop Undo U5, and P2 through P6 stay unstarted. Owner merge of
+[PR #725](https://github.com/vitala89/Intentloom/pull/725) is separate
+from this record. There is no release and no P1 gate run.

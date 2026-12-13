@@ -8,11 +8,6 @@
   },
   "grandfatheredBaselines": [
     {
-      "path": "packages/application/src/index.ts",
-      "effectiveCodeLines": 488,
-      "physicalLines": 511
-    },
-    {
       "path": "packages/protocol/src/index.ts",
       "effectiveCodeLines": 4280,
       "physicalLines": 4578
@@ -49,17 +44,6 @@
     }
   ],
   "exceptions": [
-    {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 7148,
-      "headLines": 7151,
-      "reason": "Existing-project Apply must pass profileConfirmed into generated-file planning so approved adoption can update already-present .aif metadata and AIF-owned outputs instead of treating them as sync collisions.",
-      "owner": "Application maintainers",
-      "scope": "Existing-project adoption Apply collision on adopted trees",
-      "reviewTrigger": "Extract plan() / adoptProject item blocking from application index.ts before the next behavior change touching this file.",
-      "expires": "2026-10-20"
-    },
     {
       "path": "apps/desktop/src/App.tsx",
       "rule": "existing-oversized-growth",
@@ -127,28 +111,6 @@
       "expires": "2026-09-15"
     },
     {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 7424,
-      "headLines": 7434,
-      "reason": "Phase I10 Inception templates application re-export added to application barrel file.",
-      "owner": "Application maintainers",
-      "scope": "Project Inception Phase I10",
-      "reviewTrigger": "Decompose application index barrel into domain sub-barrels before next feature.",
-      "expires": "2026-09-15"
-    },
-    {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 7415,
-      "headLines": 7417,
-      "reason": "Phase E5 wires the extracted extension-health operation into the existing doctor operation and keeps the public application barrel export stable; the new evaluator logic is isolated in focused modules.",
-      "owner": "Application maintainers",
-      "scope": "Phase E5 Doctor Diagnostics & Health Verification",
-      "reviewTrigger": "Decompose the application barrel before the next application operation feature.",
-      "expires": "2026-09-15"
-    },
-    {
       "path": "packages/protocol/src/index.ts",
       "rule": "existing-oversized-growth",
       "baseLines": 4424,
@@ -171,28 +133,6 @@
       "expires": "2026-09-30"
     },
     {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 7417,
-      "headLines": 7419,
-      "reason": "Phase E7 knowledge-provider and Graphify adapter re-exports added to application barrel file.",
-      "owner": "Application maintainers",
-      "scope": "Phase E7 Knowledge-Provider Boundary",
-      "reviewTrigger": "Decompose application index barrel into domain sub-barrels before next feature.",
-      "expires": "2026-09-30"
-    },
-    {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 7419,
-      "headLines": 7432,
-      "reason": "Adopting oxlint fixed real no-shadow findings in this file (e.g. applyProjectAdoption's destructured plan option shadowed the module-level plan() function). Renaming the shadowed local and re-wrapping the now-longer call/expression lines it appears in adds a few lines; no behavior changed and no new abstraction was introduced.",
-      "owner": "Application maintainers",
-      "scope": "oxlint adoption - no-shadow fixes",
-      "reviewTrigger": "Decompose the application barrel before the next application operation feature.",
-      "expires": "2026-09-30"
-    },
-    {
       "path": "packages/validator/src/index.ts",
       "rule": "existing-oversized-growth",
       "baseLines": 871,
@@ -212,17 +152,6 @@
       "owner": "Desktop maintainers",
       "scope": "Approved Apply Desktop Modal Integration",
       "reviewTrigger": "Extract Desktop command modals before next feature.",
-      "expires": "2026-09-30"
-    },
-    {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 7432,
-      "headLines": 7434,
-      "reason": "Approved Apply gate and execution engine re-exports added to application barrel file.",
-      "owner": "Application maintainers",
-      "scope": "Approved Apply Transaction Engine",
-      "reviewTrigger": "Decompose application index barrel before next feature.",
       "expires": "2026-09-30"
     },
     {
@@ -257,17 +186,6 @@
       "scope": "Approved Apply Validator Schemas",
       "reviewTrigger": "Decompose validator index barrel into domain sub-barrels before next feature.",
       "expires": "2026-09-30"
-    },
-    {
-      "path": "packages/application/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 7434,
-      "headLines": 7436,
-      "reason": "Engineering Assessment and Quality Packs re-exports added to application barrel file.",
-      "owner": "Application maintainers",
-      "scope": "Engineering Assessment & Quality Packs Roadmap",
-      "reviewTrigger": "Decompose application index barrel before next feature.",
-      "expires": "2026-10-31"
     },
     {
       "path": "packages/protocol/src/index.ts",

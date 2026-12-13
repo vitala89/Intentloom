@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-13, Export-only application barrel implementation
+
+- **Status:** complete for implementation review. Owner merge is pending.
+- **Agent/tool:** Cursor (Grok 4.7).
+- **Branch / PR:** `refactor/export-only-application-barrel`,
+  [PR #725](https://github.com/vitala89/Intentloom/pull/725).
+- **Objective:** Replace import-backed application barrel exports with direct
+  re-exports.
+- **Completed:** Stage A locked 17 imports, 258 names, 21 stars, 76 runtime
+  requests, value identities, the Neutron-only cycle, and 12 package exports.
+  Stage B measured 346 effective and 347 physical lines, with zero imports
+  and zero local implementations. The name set, stars, runtime order,
+  identities, cycle, and package exports match. The barrel baseline and
+  seven growth exceptions are removed. The Neutron exception stays.
+  Continuing an approved roadmap after the design merge is recorded in
+  [Design First](docs/governance/DESIGN_FIRST_POLICY.md).
+- **Validation:** `pnpm verify` passed: 431 files, 3630 passed, 3 skipped.
+  `pnpm deps:check` reported one grandfathered cycle and zero layer
+  violations. `pnpm docs:build` completed. `git diff --check` was clean.
+  Node v22.23.2 and pnpm 10.12.4.
+- **Not completed / risks:** The owner has not merged. P1 is not complete.
+  Moved names appear earlier in the export list. Graphify did not resolve
+  the barrel import edges.
+- **Next first action:** The owner reviews and merges the pull request. Do
+  not release or run the P1 gate.
+
 ### 2026-12-13, Export-only application barrel design
 
 - **Status:** complete for design preparation. Implementation has not started.
@@ -240,23 +266,3 @@ month, newest first. They are history, not current authority.
   AFS-6 remains deferred.
 - **Next first action:** independently review the two commits, their
   verification evidence, and the dependency and public surface assertions.
-
-### 2026-12-11, Agent token tooling guide
-
-- **Status:** complete for documentation and local verification.
-- **Agent/tool:** Claude Code.
-- **Branch / PR:** `docs/land-agent-token-tooling-guide`.
-  [Pull request for this branch](https://github.com/vitala89/Intentloom/pulls?q=is%3Apr+head%3Adocs%2Fland-agent-token-tooling-guide).
-  [PR #715](https://github.com/vitala89/Intentloom/pull/715) merged into the
-  design branch instead of `main`; this branch lands the same commits.
-- **Objective:** publish setup and removal steps for the tools the Project
-  Owner approved in the [design](docs/designs/agent-token-tooling/SYSTEM_DESIGN.md).
-- **Completed:** added the [guide](docs/guides/AGENT_TOKEN_TOOLING.md) for
-  ccusage, Graphify, RTK, and the TokenEconomizer trial, with per-agent
-  support and telemetry settings. Ignored project-scoped Graphify skill
-  paths. Linked the guide from `AGENTS.md` and `docs/README.md`.
-- **Validation:** see the linked pull request for `pnpm verify` results.
-- **Not completed / risks:** no tool was installed or measured. Commands
-  follow upstream documentation read on 2026-12-11.
-- **Next first action:** after merge, record a ccusage baseline before
-  installing RTK or TokenEconomizer, then follow the guide one tool at a time.

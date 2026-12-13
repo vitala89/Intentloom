@@ -148,7 +148,10 @@ before a new release or implementation milestone is declared complete.
    Do not revert that implementation.
    The export-only design gate is
    [section 31](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
-   Its implementation has not started.
+   The Project Owner approved it against `dadeb8ac8bebedbd00b6ff84b538dfe38d22fa9c`.
+   Implementation is in review in
+   [PR #725](https://github.com/vitala89/Intentloom/pull/725)
+   and is not merged.
    P1K.13 merged in
    [PR #717](https://github.com/vitala89/Intentloom/pull/717).
 3. **Meridian local traceability:** design merged (PR #660). Independent review

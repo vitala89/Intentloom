@@ -167,7 +167,7 @@ describe("Approved Apply dispatcher structure", () => {
       yaml: "^2.9.0",
     });
     const measured = {
-      "index.ts": { effectiveCodeLines: 488, physicalLines: 511 },
+      "index.ts": { effectiveCodeLines: 346, physicalLines: 347 },
       [engine]: { effectiveCodeLines: 143, physicalLines: 157 },
       [sample]: { effectiveCodeLines: 199, physicalLines: 211 },
       [leaf]: { effectiveCodeLines: 25, physicalLines: 27 },
@@ -192,6 +192,6 @@ describe("Approved Apply dispatcher structure", () => {
       baselines.grandfatheredBaselines.find(
         (entry) => entry.path === "packages/application/src/index.ts",
       ),
-    ).toMatchObject({ effectiveCodeLines: 488, physicalLines: 511 });
+    ).toBeUndefined();
   });
 });

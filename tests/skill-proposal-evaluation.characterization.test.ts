@@ -514,8 +514,11 @@ describe("Skill proposal store and evaluation extraction", () => {
     expect(evaluationSpecs).toContain("./skill-proposal-store.js");
     expect(evaluationSpecs).not.toContain("../index.js");
     const indexImports = relativeSpecifiers("index.ts", false);
-    expect(indexImports).toContain("./memory/semantic-ranking.js");
+    expect(indexImports).not.toContain("./memory/semantic-ranking.js");
     expect(indexImports).not.toContain("./skills/skill-proposal-store.js");
     expect(indexImports).not.toContain("./skills/skill-evaluation.js");
+    expect(relativeSpecifiers("index.ts", true)).toContain(
+      "./memory/semantic-ranking.js",
+    );
   });
 });

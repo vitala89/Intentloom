@@ -161,10 +161,7 @@ describe("Bounded project context structure", () => {
       leafModule.getBoundedProjectContext,
     );
     expect(indexSource).toMatch(
-      /import \{ getBoundedProjectContext \} from "\.\/memory\/bounded-project-context\.js";/,
-    );
-    expect(indexSource).toMatch(
-      /export \{[\s\S]*getBoundedProjectContext,[\s\S]*\};/,
+      /export \{ getBoundedProjectContext \} from "\.\/memory\/bounded-project-context\.js";/,
     );
     expect(indexSource).not.toContain('from "./memory/index.js"');
 
@@ -253,8 +250,8 @@ describe("Bounded project context structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 488,
-      physicalLines: 511,
+      effectiveCodeLines: 346,
+      physicalLines: 347,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1064);
     expect(indexMetrics.physicalLines).toBeLessThan(1138);

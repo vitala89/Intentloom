@@ -1,89 +1,19 @@
 // Private project-operation layer. It must remain independent of CLI/process code.
-import type {
+export type {
   DetectedProfile,
   EngineeringProfile,
   ProfileCandidate,
   ProfileDetectionResult,
   WorkspaceTopology,
 } from "./project-profile-detection.js";
-import { planProjectAdoption } from "./project-adoption/governance-adoption-plan.js";
-import { doctorProject } from "./project-lifecycle/doctor-project.js";
-import { inspectProject } from "./project-lifecycle/project-inspection.js";
-import { initProject } from "./project-lifecycle/project-init.js";
-import { diffProject } from "./project-lifecycle/project-plan.js";
-import {
-  type RetentionState,
-  type SessionSummary,
-  type SkillCatalogMetadata,
-  type SkillDiscoveryDecision,
-  type SkillDiscoveryResult,
-  type SkillExecutionContract,
-  type SkillLoadingLevel,
-  type SkillProcedure,
-  type SkillProposal,
-  type SkillProposalState,
-  type EvaluationCase,
-  type EvaluationOutcome,
-  type SkillEvaluationResult,
-  type ProceduralMemorySummary,
-  type ProceduralMemoryInspection,
-  type SkillMutationPlan,
-  type TaskCheckpointState,
-  type TaskCheckpoint,
-  type TaskRedirectRequest,
-  type TaskResumeResult,
-  type SemanticRankingProvider,
-  type SemanticRankingConfig,
-  type SemanticRankItem,
-  type SemanticRankResult,
-  type DelegatedAgentRole,
-  type AgentRoleCapabilities,
-  type ProfileDefinition,
-  type DelegationRequest,
-  type DelegationResult,
-  type ContextSourceType,
-  type ContextSource,
-  type ContextRetrievalRequest,
-  type ContextRetrievalResult,
-  type MemoryClassification,
-  type PersistentMemoryItem,
-  type PersistentMemoryExport,
-  type MemoryRenderTarget,
-  type PersistentMemorySearchResult,
-  type TaskSummary,
-  type TrustClass,
-  type AgentSessionState,
-  type AgentSessionItem,
-  type AgentSessionExportResult,
-  type SecurityFindingSeverity,
-  type SecurityFindingState,
-  type SecurityEvidence,
-  type AcceptedSecurityRisk,
-  type SecurityFinding,
-  type SecurityCoverageReport,
-  type SarifImportResult,
-  type SecurityAdapterCategory,
-  type SecurityAdapterMetadata,
-  type SecurityAdapterResult,
-  type SecurityPolicyEnforcementLevel,
-  type SecurityPolicyRule,
-  type SecurityPolicy,
-  type SecurityBaseline,
-  type SecurityBaselineCheckResult,
-  type SandboxCapabilityMode,
-  type SandboxPathRule,
-  type SandboxCommandRule,
-  type SandboxCapabilityPolicy,
-  type SandboxEvaluationResult,
-  type SecurityInvariantStatus,
-  type SecurityInvariantCheck,
-  type ContinuousSecurityAuditReport,
-  type AgentWorkspaceMode,
-  type WorkspaceMessage,
-  type WorkspaceConversationRecord,
-  type NeutronSubagentRole,
-  type NeutronSubagentStatus,
-  type NeutronSubagentTaskRecord,
+export { planProjectAdoption } from "./project-adoption/governance-adoption-plan.js";
+export { doctorProject } from "./project-lifecycle/doctor-project.js";
+export { inspectProject } from "./project-lifecycle/project-inspection.js";
+export { initProject } from "./project-lifecycle/project-init.js";
+export { diffProject } from "./project-lifecycle/project-plan.js";
+export {
+  validateNeutronSubagentTaskRecord,
+  validateWorkspaceConversationRecord,
   validateSessionSummary,
   validateSkillCatalogMetadata,
   validateSkillDiscoveryResult,
@@ -103,23 +33,7 @@ import {
   validatePersistentMemoryExport,
   validatePersistentMemorySearchResult,
   validateTaskSummary,
-  validateWorkspaceConversationRecord,
-  validateNeutronSubagentTaskRecord,
 } from "@intentloom/protocol";
-export { INTENTLOOM_VERSION } from "@intentloom/core";
-export {
-  evaluateProjectEngineeringConformance,
-  summarizeProjectWorkflowVariants,
-  summarizeProjectWorkflowDurations,
-  summarizeProjectConformanceTrend,
-  summarizeProjectWorkflowRepetitions,
-  summarizeProjectWorkflowTransitionIntervals,
-} from "./project-conformance-summaries.js";
-export {
-  createMemoryFileSystem,
-  nodeFileSystem,
-  type FileSystem,
-} from "./host-file-system.js";
 export type {
   RetentionState,
   SessionSummary,
@@ -193,39 +107,29 @@ export type {
   NeutronSubagentRole,
   NeutronSubagentStatus,
   NeutronSubagentTaskRecord,
-};
+} from "@intentloom/protocol";
+export { INTENTLOOM_VERSION } from "@intentloom/core";
+export {
+  evaluateProjectEngineeringConformance,
+  summarizeProjectWorkflowVariants,
+  summarizeProjectWorkflowDurations,
+  summarizeProjectConformanceTrend,
+  summarizeProjectWorkflowRepetitions,
+  summarizeProjectWorkflowTransitionIntervals,
+} from "./project-conformance-summaries.js";
+export {
+  createMemoryFileSystem,
+  nodeFileSystem,
+  type FileSystem,
+} from "./host-file-system.js";
 export * from "./task-routing.js";
 export * from "./external-skill-import.js";
 export * from "./harness/harness-adoption-gate.js";
 export * from "./approved-apply-gate.js";
 export * from "./approved-apply-engine.js";
-export {
-  validateNeutronSubagentTaskRecord,
-  validateWorkspaceConversationRecord,
-  validateSessionSummary,
-  validateSkillCatalogMetadata,
-  validateSkillDiscoveryResult,
-  validateSkillEvaluationResult,
-  validateSkillMutationPlan,
-  validateSkillProposal,
-  validateTaskCheckpoint,
-  validateTaskRedirectRequest,
-  validateSemanticRankingConfig,
-  validateSemanticRankResult,
-  validateProfileDefinition,
-  validateDelegationRequest,
-  validateDelegationResult,
-  validateContextRetrievalRequest,
-  validateContextRetrievalResult,
-  validatePersistentMemoryItem,
-  validatePersistentMemoryExport,
-  validatePersistentMemorySearchResult,
-  validateTaskSummary,
-};
 export type { Change, ChangeKind, Plan } from "./project-change.js";
 export { ArtifactValidationFailure } from "./artifact-validation-failure.js";
 export { doctorExitCode } from "./project-lifecycle/project-lifecycle-contracts.js";
-export { diffProject, doctorProject, initProject, inspectProject };
 export type {
   DoctorCategory,
   DoctorError,
@@ -252,32 +156,20 @@ export type {
   TransactionStage,
   ValidPostWriteValidation,
 } from "./generated-file/transaction-contracts.js";
-import {
+export {
   assertCanonicalProjectRoot,
   ProjectRootError,
   timelineProject,
 } from "./project-lifecycle/project-root.js";
-import type {
+export type {
   ProjectTimeline,
   ProjectTimelineOptions,
 } from "./project-lifecycle/project-root.js";
-
-export { assertCanonicalProjectRoot, ProjectRootError, timelineProject };
-export type { ProjectTimeline, ProjectTimelineOptions };
-
-export type {
-  DetectedProfile,
-  EngineeringProfile,
-  ProfileCandidate,
-  ProfileDetectionResult,
-  WorkspaceTopology,
-};
 export {
   detectProjectProfiles,
   engineeringProfiles,
 } from "./project-profile-detection.js";
 export { ignoredScanPath } from "./project-scan-exclusions.js";
-
 export type {
   AdoptionAction,
   AdoptionProposal,
@@ -296,14 +188,10 @@ export {
   synchronizeDeclaredProjectPaths,
   type GeneratedFileSyncMode,
 } from "./generated-file-sync-declared.js";
-
 export { synchronizeGeneratedFiles } from "./generated-file/generated-file-synchronization.js";
 export { syncProject } from "./project-lifecycle/project-sync.js";
 export { adoptProject } from "./project-adoption/generated-file-adoption.js";
-
 export { planFeature } from "./feature-intent/plan-feature.js";
-
-export { planProjectAdoption };
 export type {
   AdoptionApplyResult,
   ApplyProjectAdoptionOptions,
@@ -314,10 +202,8 @@ export {
   planPackUpdate,
   type PlanPackUpdateOptions,
 } from "./project-adoption/plan-pack-update.js";
-
 export { parseSkillProgressive } from "./skills/skill-progressive-parse.js";
 export { discoverSkills, getSkillAtLevel } from "./skills/skill-discovery.js";
-
 export {
   createSkillProposal,
   getSkillProposal,
@@ -339,33 +225,25 @@ export {
   listProceduralMemorySummary,
   inspectProceduralMemory,
 } from "./skills/skill-procedural-memory.js";
-
-import {
-  getSemanticRankingConfig,
-  rankProceduralMemory,
-  updateSemanticRankingConfig,
-} from "./memory/semantic-ranking.js";
-
 export {
   getSemanticRankingConfig,
   rankProceduralMemory,
   updateSemanticRankingConfig,
-};
-
-import {
+} from "./memory/semantic-ranking.js";
+export {
   createProfile,
   getProfile,
   listProfiles,
 } from "./memory/profile-store.js";
-import { delegateTaskRole } from "./memory/role-delegation.js";
-import {
+export { delegateTaskRole } from "./memory/role-delegation.js";
+export {
   getTaskSummary,
   listSessionSummaries,
   listTaskSummaries,
   recordSessionSummary,
   recordTaskSummary,
 } from "./memory/task-session-summary-store.js";
-import {
+export {
   cancelTask,
   createTaskCheckpoint,
   deleteTaskCheckpoint,
@@ -375,35 +253,13 @@ import {
   redirectTask,
   resumeTask,
 } from "./memory/task-checkpoint-store.js";
-import { getBoundedProjectContext } from "./memory/bounded-project-context.js";
-import {
+export { getBoundedProjectContext } from "./memory/bounded-project-context.js";
+export {
   appendWorkspaceMessage,
   getWorkspaceConversation,
   listWorkspaceConversations,
   startWorkspaceConversation,
 } from "./workspace/workspace-conversation-store.js";
-
-export {
-  createProfile,
-  getProfile,
-  listProfiles,
-  delegateTaskRole,
-  getTaskSummary,
-  listSessionSummaries,
-  listTaskSummaries,
-  recordSessionSummary,
-  recordTaskSummary,
-  cancelTask,
-  createTaskCheckpoint,
-  deleteTaskCheckpoint,
-  getTaskCheckpoint,
-  listTaskCheckpoints,
-  pauseTask,
-  redirectTask,
-  resumeTask,
-  getBoundedProjectContext,
-};
-
 export {
   getPersistentMemoryItem,
   listPersistentMemoryItems,
@@ -422,7 +278,6 @@ export {
   renderPersistentMemoryContext,
   searchPersistentMemory,
 } from "./memory/persistent-memory-retrieval.js";
-
 export {
   closeAgentSession,
   deleteAgentSession,
@@ -431,7 +286,6 @@ export {
   listAgentSessions,
   startAgentSession,
 } from "./agent-session/agent-session.js";
-
 export {
   acceptSecurityRisk,
   dismissSecurityFinding,
@@ -456,42 +310,24 @@ export {
 export { evaluateProposalAgainstSandbox } from "./security/sandbox-proposal-evaluation.js";
 export { getSecurityAuditReport } from "./security/security-audit-report-store.js";
 export { runContinuousSecurityAudit } from "./security/continuous-security-audit.js";
-
 export { correlateSecurityFindings } from "./security/security-adapter-correlation.js";
 export { runLocalSecurityAdapters } from "./security/security-adapter-run.js";
-
-import {
+export {
   getNeutronSubagentTask,
   listNeutronSubagentTasks,
   spawnNeutronSubagentTask,
 } from "./workspace/legacy-subagent-task-record.js";
-
-export {
-  getNeutronSubagentTask,
-  listNeutronSubagentTasks,
-  spawnNeutronSubagentTask,
-};
 export type { LocalWorkspaceSyncState } from "./workspace/interactive-workspace-read-model.js";
-
 export {
   getInteractiveWorkspaceState,
   type InteractiveWorkspaceState,
 } from "./workspace/workspace-interactive-composition.js";
-
-export {
-  appendWorkspaceMessage,
-  getWorkspaceConversation,
-  listWorkspaceConversations,
-  startWorkspaceConversation,
-};
-
 export type { WorkspaceProposalReviewResult } from "./workspace/workspace-proposal-lifecycle.js";
 export {
   applyWorkspaceProposal,
   promoteWorkspaceConversationToProposal,
   reviewWorkspaceProposal,
 } from "./workspace/workspace-proposal-lifecycle.js";
-
 export { syncLocalWorkspaceState } from "./workspace/workspace-local-sync.js";
 export * from "./inception.js";
 export * from "./inception/inception-discovery.js";
