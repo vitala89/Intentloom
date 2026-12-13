@@ -42,6 +42,12 @@ import {
   stringArray,
   stringValue,
 } from "./protocol-value/protocol-value.js";
+import type {
+  RetentionState,
+  TrustClass,
+} from "./lifecycle/lifecycle-contracts.js";
+
+export type { RetentionState, TrustClass };
 
 import type {
   QualityCatalogRequest,
@@ -1456,14 +1462,6 @@ export function parseProjectTimelineResponse(
     diagnostics: stringArray(value.result.diagnostics, "diagnostics"),
   });
 }
-
-export type TrustClass =
-  | "canonical-policy"
-  | "verified-evidence"
-  | "user-supplied"
-  | "agent-generated";
-
-export type RetentionState = "active" | "archived" | "superseded" | "deleted";
 
 export interface TaskSummary {
   readonly schemaVersion: "1";

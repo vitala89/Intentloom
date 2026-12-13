@@ -30,7 +30,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 4243, physicalLines: 4535 };
+const barrelMetrics = { effectiveCodeLines: 4242, physicalLines: 4533 };
+const lifecycleMetrics = { effectiveCodeLines: 6, physicalLines: 7 };
 
 const trustClassDefinition = `export type TrustClass =
   | "canonical-policy"
@@ -104,13 +105,22 @@ function thrownProtocolError(run: () => unknown): {
 describe("protocol lifecycle contracts (P2.B1 Stage A)", () => {
   it("locks TrustClass and RetentionState unions, barrel metrics, and package exports", () => {
     const source = readFileSync(indexPath, "utf8");
+    const lifecycleSource = readFileSync(lifecycleContractsPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(source).toContain(trustClassDefinition);
-    expect(source).toContain(retentionStateDefinition);
-    expect(source).toMatch(/^export type TrustClass =/m);
-    expect(source).toMatch(/^export type RetentionState =/m);
+    expect(
+      measureProductionSource(lifecycleSource, lifecycleContractsPath),
+    ).toMatchObject(lifecycleMetrics);
+    expect(lifecycleSource).toContain(trustClassDefinition);
+    expect(lifecycleSource).toContain(retentionStateDefinition);
+    expect(source).not.toContain(trustClassDefinition);
+    expect(source).not.toContain(retentionStateDefinition);
+    expect(source).toContain('from "./lifecycle/lifecycle-contracts.js"');
+    expect(source).toContain("export type { RetentionState, TrustClass };");
+    expect(source).toMatch(
+      /import type \{\s*RetentionState,\s*TrustClass,\s*\} from "\.\/lifecycle\/lifecycle-contracts\.js";/s,
+    );
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
@@ -191,9 +201,5 @@ describe("protocol lifecycle contracts (P2.B1 Stage A)", () => {
     expect(applicationBarrel).toMatch(/\bTrustClass\b/);
     expect(applicationBarrel).toMatch(/\bRetentionState\b/);
     expect(applicationBarrel).toContain('from "@intentloom/protocol"');
-  });
-
-  it("does not expose a lifecycle module path before Stage B", () => {
-    expect(() => readFileSync(lifecycleContractsPath, "utf8")).toThrow();
   });
 });
