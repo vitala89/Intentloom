@@ -7,8 +7,9 @@ merged. The final implementation is
 [PR #725](https://github.com/vitala89/Intentloom/pull/725) at `843a063`.
 The gate audit is
 [SYSTEM_DESIGN.md §32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
-P2A design is in review at
-[protocol stabilization](../../designs/protocol-stabilization/SYSTEM_DESIGN.md).
+P2A design Revision 3 is in review at
+[protocol stabilization](../../designs/protocol-stabilization/SYSTEM_DESIGN.md)
+([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
 P2 implementation has not started. P3 through P6, Undo U4, Desktop Undo
 U5, and AFS-6 have not started. The narrative below is chronological
 history. Sentences such as “P1 is not
@@ -274,7 +275,8 @@ Implementation merged in
 [PR #725](https://github.com/vitala89/Intentloom/pull/725)
 as `843a0633d088ad16588a417fa84297c22535c1cc`. The P1 gate audit PASSed in
 [section 32](../../designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
-P1 is complete. Section 14 records that closure. P2A design is in review.
+P1 is complete. Section 14 records that closure. P2A design Revision 3
+is in review on PR #727.
 P2 implementation, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6
 have not started. Neutron's R4A topology stays frozen, and protocol R4B
 stays with it. Documented security limitations from earlier slices (including
