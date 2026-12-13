@@ -58,20 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
-### 2026-12-13, Protocol stabilization design Revision 3
+### 2026-12-13, Protocol stabilization design Revision 4
 
 - **Status:** complete for design revision. Owner merge is pending.
+- **Agent/tool:** Cursor (Grok).
+- **Branch / PR:** `docs/protocol-stabilization-design`,
+  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
+- **Objective:** Complete B18–B22 symbol graph and source-level SCC
+  checks; restore Rev 2 export map, layout, and Stage rules.
+- **Completed:** B20→B10/B11/B16 and B21→B3/B4/B5/B12; simulation
+  script for intermediate graphs; full section 6–8 canon; B0–B17
+  unchanged from Rev 3.
+- **Validation:** Local checks in the pull request. Documentation only.
+- **Not completed / risks:** Owner review and merge. No implementation.
+- **Next first action:** Owner reviews Revision 4 on PR #727. Do not
+  start B0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
+### 2026-12-13, Protocol stabilization design Revision 3
+
+- **Status:** complete for design revision. Superseded by Revision 4.
 - **Agent/tool:** Cursor (Composer).
 - **Branch / PR:** `docs/protocol-stabilization-design`,
   [PR #727](https://github.com/vitala89/Intentloom/pull/727).
 - **Objective:** Complete the B-slice dependency DAG on accepted Rev 2.
-- **Completed:** B1 lifecycle `TrustClass`/`RetentionState`; finding
-  before policy; symbol-level edges; empty SCC after each B0–B22
-  prefix; forecasts and barrel 121/130 updated.
+- **Completed:** B1 lifecycle; finding before policy; B0–B22 declared DAG.
 - **Validation:** Local checks in the pull request. Documentation only.
-- **Not completed / risks:** Owner review and merge. No implementation.
-- **Next first action:** Owner reviews Revision 3 on PR #727. Do not
-  start B0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+- **Not completed / risks:** Superseded by the Revision 4 entry above.
+- **Next first action:** Read the Revision 4 entry above.
 
 ### 2026-12-13, Protocol stabilization design Revision 2
 
@@ -87,24 +100,6 @@ month, newest first. They are history, not current authority.
 - **Validation:** Local checks in the pull request. Documentation only.
 - **Not completed / risks:** Superseded by Revision 3 on the same PR.
 - **Next first action:** Read the Revision 3 entry above.
-
-### 2026-12-13, Protocol stabilization design
-
-- **Status:** complete for design preparation. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/protocol-stabilization-design`,
-  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
-- **Objective:** Design First for P2A protocol barrel, subpaths, and
-  source layout. No production edit.
-- **Completed:** Remeasured `packages/protocol` on `fd16dbd`. Recorded
-  the empty SCC, the 47-file relative-import recount, and the slice
-  sequence in
-  [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
-- **Validation:** Remote main matches `fd16dbd`. Documentation, CodeQL,
-  and Compatibility succeeded on that commit. Local checks are in the
-  pull request.
-- **Not completed / risks:** Superseded by Revision 2 on the same PR.
-- **Next first action:** Read the Revision 2 entry above.
 
 ### 2026-12-13, P1 gate audit documentation correction
 
@@ -239,25 +234,3 @@ month, newest first. They are history, not current authority.
   should rename its port parameter and remove that suppression.
 - **Next first action:** Review the function-scoped suppressions in PR #721.
   Do not merge and do not start P1K.17.
-
-### 2026-12-12, Adoption import retarget implementation
-
-- **Status:** complete for implementation and local verification.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/adoption-import-retarget`,
-  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
-- **Objective:** Implement the approved P1K.16 adoption import retarget.
-- **Completed:** Recorded Owner approval of the five section 30.7 decisions
-  against `b90303cf`. Moved five wrappers verbatim and retargeted six
-  imports. Removed the application-root-barrel exception. Lowered the
-  `index.ts` baseline to 488 / 511. Both SCC graphs are the Neutron trio.
-- **Validation:** Stage A before the move: 10 files, 50 tests. `pnpm verify`
-  passed: 430 files, 3628 passed, 3 skipped. `pnpm deps:check` reported one
-  grandfathered cycle and zero layer violations. `pnpm docs:build` completed.
-  `git diff --check` was clean. Main CI at the design SHA is linked from
-  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
-- **Not completed / risks:** Independent review, hosted checks, and merge
-  are pending. `index.ts` remains above 400 effective lines. P1K.17 has
-  not started. Graphify had no local index at the start of this session.
-- **Next first action:** Review the failure paths and Neutron-only SCC
-  arrays in PR #721. Do not merge and do not start P1K.17.

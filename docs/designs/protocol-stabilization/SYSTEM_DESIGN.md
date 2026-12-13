@@ -1,15 +1,15 @@
 # Protocol package stabilization
 
-**Status.** Proposed for Project Owner review. **Revision 3**
-(2026-12-13) completes the B-slice dependency DAG on top of accepted
-Revision 2: shared `TrustClass` / `RetentionState` before consumers,
-Security Finding before Security Policy, a symbol-level dependency
-graph including type-only edges, intermediate extraction SCC proofs,
-and updated slice order, budgets, and barrel forecast. Revision 2
-decisions that stay: B0 in `protocol-value/`, frozen
-`NeutronSubagentTaskRecord` in `index.ts`, quality parsers in the
-daemon-read quality file, exact export map, exact public-API and
-rejection locks. The Owner authorized P2 discovery and Design First on
+**Status.** Proposed for Project Owner review. **Revision 4**
+(2026-12-13) completes the daemon-read slice graph (B18–B22) on accepted
+B0–B17 order from Revision 3, restores the full Revision 2 export map,
+layout mapping, and Stage A/B rules, and replaces declared-DAG SCC
+checks with a simulated source graph (including `index.ts`, existing
+root modules, imports, re-exports, and type-only edges). Revision 3
+decisions that stay: `lifecycle/` B1, Finding before Policy, B0–B22
+slice numbering, quality parsers in `daemon-read-quality.ts`, barrel
+forecast 121 / 130, frozen subagent in `index.ts`, B0 in
+`protocol-value/`, exact public-API and rejection locks. The Owner authorized P2 discovery and Design First on
 2026-12-13. Implementation requires this design to be merged and
 explicitly approved. This pull request does not approve itself.
 
@@ -424,6 +424,44 @@ Adoption, foundation, inception, harness, extension, workspace, and the
 other singleton layout directories from Revision 2 are unchanged. There
 is still no `subagent/` directory.
 
+### Layout mapping (unchanged from Revision 2)
+
+Directories stay at most three levels under `src/`. No new `index.ts`
+besides the two existing engineering context barrels.
+
+| Directory              | Files moved in layout slices                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `adoption/`            | The thirteen `adoption-*` root files                                                                                                 |
+| `foundation/`          | The eight `foundation-*` root files, including the grandfathered RPC module                                                          |
+| `inception/`           | `inception.ts`, `inception-common.ts`, `inception-daemon-rpc.ts`                                                                     |
+| `harness/`             | Root `harness*.ts` files, beside existing `harness-contracts.ts`                                                                     |
+| `extension-lifecycle/` | `extension-lifecycle.ts`, next to its contracts file                                                                                 |
+| `extension/`           | `extension-sandbox.ts`, `extension-update.ts`, `desktop-extension.ts`, `external-skill-import.ts`                                    |
+| `workspace/`           | Existing-project, feature-intent, bounded-execution, and continuous-loop modules, plus workspace daemon helper files listed in Rev 1 |
+| `approved-apply/`      | `approved-apply.ts` (L7; updates `./approved-apply` subpath target)                                                                  |
+| `daemon/`              | `daemon.ts`                                                                                                                          |
+| `diff/`                | `diff.ts`                                                                                                                            |
+| `task-routing/`        | `task-routing.ts`                                                                                                                    |
+| `knowledge-provider/`  | `knowledge-provider.ts`                                                                                                              |
+| `curated-catalog/`     | `curated-catalog-entry.ts`                                                                                                           |
+| `graph-provider/`      | `graph-provider-entry.ts`                                                                                                            |
+| `nx-graph/`            | `nx-graph-entry.ts`                                                                                                                  |
+| `project-health/`      | `project-health-params.ts`                                                                                                           |
+| `engineering-quality/` | `engineering-quality-entry.ts`, beside the existing context                                                                          |
+
+| Layout slice | Stage B move                                                                                                                                                         |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L1           | Move `adoption-*` into `adoption/`.                                                                                                                                  |
+| L2           | Move `foundation-*` into `foundation/`. Update the quality-exception path for `foundation-daemon-rpc.ts`. Do not grow that file.                                     |
+| L3           | Move `inception*` into `inception/`.                                                                                                                                 |
+| L4           | Move root `harness*.ts` into `harness/`.                                                                                                                             |
+| L5           | Move `extension-lifecycle.ts` into `extension-lifecycle/`. Move the other extension root files into `extension/`.                                                    |
+| L6           | Move the workspace family listed above into `workspace/`. Leave `workspace-daemon-request.ts` at the root.                                                           |
+| L7           | Move the remaining singleton root modules in the table above. Updates `./approved-apply` to `./src/approved-apply/approved-apply.ts` in the same commit as the move. |
+
+Layout order is L1 through L7, after S1 and R1–R4. Layout edits change
+subpath target paths only; keys in section 6 stay.
+
 ## 5. Current and proposed dependencies
 
 Package-level direction is unchanged from Revision 2: protocol is a
@@ -460,24 +498,28 @@ Edges are “consumer symbol references provider symbol,” including
 `readonly trustClass: TrustClass` and other type-only uses. Providers
 must be extracted before consumers. Measured from baseline `index.ts`.
 
-| Consumer symbol(s)                                            | Provider symbol(s)                                                                                          | Edge kind    | Slice consequence                        |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------- |
-| `TaskSummary`, `validateTaskSummary`                          | `TrustClass`, `RetentionState`                                                                              | type + cast  | B17 after B1                             |
-| `SkillCatalogMetadata`, `validateSkillCatalogMetadata`        | `TrustClass`                                                                                                | type + cast  | B17 after B1                             |
-| `SkillProposal`, `validateSkillProposal`                      | `TrustClass`                                                                                                | type + cast  | B16 after B1                             |
-| `ContextSource`, `validateContextRetrievalResult`             | `TrustClass`                                                                                                | type + cast  | B14 after B1                             |
-| `PersistentMemoryItem`, `validatePersistentMemoryItem`        | `TrustClass`, `RetentionState`                                                                              | type + cast  | B11 after B1                             |
-| `AgentSessionItem`, `validateAgentSessionItem`                | `TrustClass`, `RetentionState`                                                                              | type + cast  | B12 after B1                             |
-| `SecurityFinding`, `validateSecurityFinding`                  | `TrustClass`, `SecurityFindingSeverity`, `SecurityFindingState`, `AcceptedSecurityRisk`                     | type + value | B7 after B1; severity/state stay with B7 |
-| `SecurityPolicyRule`, `validateSecurityPolicy`                | `SecurityFindingSeverity`                                                                                   | type + cast  | B9 after B7                              |
-| `SecurityBaseline`, `SecurityBaselineCheckResult`, validators | `SecurityFinding`, `validateSecurityFinding`                                                                | type + call  | B9 after B7                              |
-| `SecurityAdapterResult`, `validateSecurityAdapterResult`      | `SecurityFinding`, `validateSecurityFinding`                                                                | type + call  | B8 after B7                              |
-| `WorkflowTransitionIntervalsReport` validator                 | `WorkflowElapsedMinutes`, `WorkflowTimestampCoverage`, `EngineeringWorkflowCaseType`, `engineeringCaseType` | type + call  | B3 after B2                              |
-| Workflow report validators                                    | same shared workflow contracts                                                                              | type + call  | B4 after B2                              |
-| Conformance validators                                        | `EngineeringWorkflowCaseType`, `engineeringCaseType`                                                        | type + call  | B5 after B2                              |
-| `engineeringCaseType`                                         | `stringValue` (via B0)                                                                                      | call         | B2 after B0                              |
-| Quality response parsers                                      | `parseQualityResponse`                                                                                      | call         | same slice (B19)                         |
-| Daemon dispatch                                               | method arms and unions                                                                                      | call / type  | B22 after B18–B21                        |
+| Consumer symbol(s)                                            | Provider symbol(s)                                                                                                                                                                                                                                                                                                       | Edge kind    | Slice consequence                                                |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ | ---------------------------------------------------------------- |
+| `TaskSummary`, `validateTaskSummary`                          | `TrustClass`, `RetentionState`                                                                                                                                                                                                                                                                                           | type + cast  | B17 after B1                                                     |
+| `SkillCatalogMetadata`, `validateSkillCatalogMetadata`        | `TrustClass`                                                                                                                                                                                                                                                                                                             | type + cast  | B17 after B1                                                     |
+| `SkillProposal`, `validateSkillProposal`                      | `TrustClass`                                                                                                                                                                                                                                                                                                             | type + cast  | B16 after B1                                                     |
+| `ContextSource`, `validateContextRetrievalResult`             | `TrustClass`                                                                                                                                                                                                                                                                                                             | type + cast  | B14 after B1                                                     |
+| `PersistentMemoryItem`, `validatePersistentMemoryItem`        | `TrustClass`, `RetentionState`                                                                                                                                                                                                                                                                                           | type + cast  | B11 after B1                                                     |
+| `AgentSessionItem`, `validateAgentSessionItem`                | `TrustClass`, `RetentionState`                                                                                                                                                                                                                                                                                           | type + cast  | B12 after B1                                                     |
+| `SecurityFinding`, `validateSecurityFinding`                  | `TrustClass`, `SecurityFindingSeverity`, `SecurityFindingState`, `AcceptedSecurityRisk`                                                                                                                                                                                                                                  | type + value | B7 after B1; severity/state stay with B7                         |
+| `SecurityPolicyRule`, `validateSecurityPolicy`                | `SecurityFindingSeverity`                                                                                                                                                                                                                                                                                                | type + cast  | B9 after B7                                                      |
+| `SecurityBaseline`, `SecurityBaselineCheckResult`, validators | `SecurityFinding`, `validateSecurityFinding`                                                                                                                                                                                                                                                                             | type + call  | B9 after B7                                                      |
+| `SecurityAdapterResult`, `validateSecurityAdapterResult`      | `SecurityFinding`, `validateSecurityFinding`                                                                                                                                                                                                                                                                             | type + call  | B8 after B7                                                      |
+| `WorkflowTransitionIntervalsReport` validator                 | `WorkflowElapsedMinutes`, `WorkflowTimestampCoverage`, `EngineeringWorkflowCaseType`, `engineeringCaseType`                                                                                                                                                                                                              | type + call  | B3 after B2                                                      |
+| Workflow report validators                                    | same shared workflow contracts                                                                                                                                                                                                                                                                                           | type + call  | B4 after B2                                                      |
+| Conformance validators                                        | `EngineeringWorkflowCaseType`, `engineeringCaseType`                                                                                                                                                                                                                                                                     | type + call  | B5 after B2                                                      |
+| `engineeringCaseType`                                         | `stringValue` (via B0)                                                                                                                                                                                                                                                                                                   | call         | B2 after B0                                                      |
+| Quality response parsers                                      | `parseQualityResponse`                                                                                                                                                                                                                                                                                                   | call         | B19 after B0                                                     |
+| `daemon-read-project` (B18) factories and parsers             | `JsonRpcRequest`, `JsonRpcSuccess`, `ProtocolValidationError`, B0 helpers                                                                                                                                                                                                                                                | type + call  | B18 after B0                                                     |
+| `SecurityAudit*`, `MemorySearch*`, `MemoryEvaluationsList*`   | `ContinuousSecurityAuditReport`, `validateContinuousSecurityAuditReport`, `PersistentMemoryItem`, `validatePersistentMemoryItem`, `SkillEvaluationResult`, `validateSkillEvaluationResult`, `EvaluationOutcome`                                                                                                          | type + call  | B20 after B10, B11, B16                                          |
+| Conformance and workflow-summary RPC factories and responses  | `validateGenericTimeline`, `validateEngineeringWorkflowPolicy`, `validateEngineeringConformanceReport`, `validateConformanceTrendSummaryReport`, `validateWorkflowVariantSummaryReport`, `validateWorkflowDurationSummaryReport`, `validateWorkflowRepetitionSummaryReport`, `validateWorkflowTransitionIntervalsReport` | type + call  | B21 after B3, B4, B5                                             |
+| `SessionGet*`, `ApprovedApplyRpc*`                            | `AgentSessionItem`, `validateAgentSessionItem`, `ApprovedApplyRequest` (root `approved-apply.ts` through L7)                                                                                                                                                                                                             | type + call  | B21 after B12; session file imports root approved-apply until L7 |
+| `DaemonRequest`, `DaemonResponse`, `parseDaemonRequest`       | Every moved daemon-read module plus `WorkspaceDaemonRequest`, `parseWorkspaceDaemonRequest`                                                                                                                                                                                                                              | type + call  | B22 after B18–B21                                                |
 
 Revision 2 ordered Security Policy (old B7) before Security Finding
 (old B8). That inverts the `SecurityPolicy*` → `SecurityFinding*` edges.
@@ -509,88 +551,229 @@ flowchart LR
   B2 --> B5["B5 conformance"]
   B7 --> B8["B8 security-adapter"]
   B7 --> B9["B9 security-policy"]
-  B18 --> B22
+  B10 --> B20["B20 daemon-read-memory"]
+  B11 --> B20
+  B16 --> B20
+  B3 --> B21["B21 conformance+session"]
+  B4 --> B21
+  B5 --> B21
+  B12 --> B21
+  B18 --> B22["B22 dispatch"]
   B19 --> B22
   B20 --> B22
   B21 --> B22
 ```
 
-| Slice                 | Depends on  | Why                                                                                                                    |
-| --------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------- |
-| B0                    | —           | Private helpers.                                                                                                       |
-| B1                    | —           | `TrustClass` and `RetentionState` are standalone type aliases.                                                         |
-| B2                    | B0          | `engineeringCaseType` calls `stringValue`.                                                                             |
-| B3–B5                 | B0, B2      | Shared workflow contracts.                                                                                             |
-| B6                    | B0          | Workspace conversation validators.                                                                                     |
-| B7                    | B0, B1      | Finding uses `TrustClass` and helpers.                                                                                 |
-| B8                    | B0, B7      | Adapter results embed `SecurityFinding`.                                                                               |
-| B9                    | B0, B7      | Policy/baseline reference finding severity and `validateSecurityFinding`.                                              |
-| B10                   | B0          | Sandbox and continuous audit.                                                                                          |
-| B11–B12, B14, B16–B17 | B0, B1      | Lifecycle types.                                                                                                       |
-| B13, B15              | B0          | No lifecycle field.                                                                                                    |
-| B18–B21               | B0          | Daemon-read parsers. Unions that mention domain types import the already extracted modules; they do not recreate them. |
-| B22                   | B0, B18–B21 | Dispatch after arms moved.                                                                                             |
-| S1                    | B0–B22      | Export map names existing files.                                                                                       |
-| R1–R4                 | S1          |                                                                                                                        |
-| L1–L7                 | R1–R4       |                                                                                                                        |
+| Slice                 | Depends on          | Why                                                                                                                          |
+| --------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| B0                    | —                   | Private helpers.                                                                                                             |
+| B1                    | —                   | `TrustClass` and `RetentionState` are standalone type aliases.                                                               |
+| B2                    | B0                  | `engineeringCaseType` calls `stringValue`.                                                                                   |
+| B3–B5                 | B0, B2              | Shared workflow contracts.                                                                                                   |
+| B6                    | B0                  | Workspace conversation validators.                                                                                           |
+| B7                    | B0, B1              | Finding uses `TrustClass` and helpers.                                                                                       |
+| B8                    | B0, B7              | Adapter results embed `SecurityFinding`.                                                                                     |
+| B9                    | B0, B7              | Policy/baseline reference finding severity and `validateSecurityFinding`.                                                    |
+| B10                   | B0                  | Sandbox and continuous audit (`ContinuousSecurityAuditReport` for B20).                                                      |
+| B11–B12, B14, B16–B17 | B0, B1              | Lifecycle types.                                                                                                             |
+| B13, B15              | B0                  | No lifecycle field.                                                                                                          |
+| B18                   | B0                  | Project timeline/doctor/inspect; no B10–B17 symbols.                                                                         |
+| B19                   | B0                  | Daemon info, project diff, quality parsers.                                                                                  |
+| B20                   | B0, B10, B11, B16   | Security audit report, memory search items, memory evaluation list.                                                          |
+| B21                   | B0, B3, B4, B5, B12 | Conformance and workflow-summary RPC; session get; approved-apply RPC imports B12 and root `approved-apply.ts`.              |
+| B22                   | B0, B18–B21         | Residual unions, `serializeRequest`, `parseDaemonRequest`; imports every daemon-read file and `workspace-daemon-request.ts`. |
+| S1                    | B0–B22              | Export map names existing files.                                                                                             |
+| R1–R4                 | S1                  |                                                                                                                              |
+| L1–L7                 | R1–R4               |                                                                                                                              |
 
-### Intermediate extraction SCC simulation
+### Intermediate extraction graph simulation (source-level)
 
-For each prefix `B0…Bk` in order, treat every destination file created
-by those slices as a node. Add an edge from a file to each file owned by
-a declared prerequisite slice. Run the same strongly connected component
-search used by `scripts/check-dependencies.mjs`.
+Revision 4 does **not** treat the declared prerequisite table above as
+sufficient for cycle proof. The design records a simulated import graph at
+each prefix `B0…Bk` that includes:
 
-Result on this baseline: **after every prefix B0 through B22, the
-component list is empty.** No extracted module imports `index.ts`. The
-barrel may import extracted modules; that edge is one-way and is not
-part of the extracted-module SCC check.
+- `index.ts` with one-way `export *` edges to every extracted public module
+  (not to `protocol-value/`).
+- Immovable root modules B18–B22 import today:
+  `jsonrpc.ts`, `protocol-validation-error.ts`, `workspace-daemon-request.ts`,
+  and `approved-apply.ts` (until L7 moves it).
+- For each completed slice, directed edges from consumer files to provider
+  files for value imports, validator calls, and type-only field types
+  (same ordering rule as the symbol table).
+- Explicit intra-slice edges (for example adapter → finding, B20 →
+  `security-continuous-audit.ts`, B21 → workflow and conformance files).
+
+Forbidden edge: any extracted module → `index.ts`.
+
+Runnable checker (design artifact, not production code):
+
+```bash
+node docs/designs/protocol-stabilization/extraction-graph-simulation.mjs
+```
+
+Measured on baseline `fd16dbd` while authoring Revision 4: **after every
+prefix B0 through B22, Tarjan reports zero strongly connected components
+with size greater than one** (34 nodes and 120 edges at B22; no module
+imports `index.ts`). Implementation must re-run this script after each
+daemon-read slice and attach the JSON output to the pull request when
+B18–B22 land.
 
 ## 6. Public subpaths
 
-Unchanged from Revision 2. The exact final `exports` map in Revision 2
-section 6 remains the acceptance map (PR-09). No new subpath for
-`lifecycle/` or other barrel extractions modules.
+### Exact final `exports` map
+
+This is the complete `package.json` `exports` object after S1 and after
+layout path updates for non-Neutron keys. Existing keys stay. New keys
+exist only for cross-package relative-import targets that are not
+already covered. Extracted barrel modules are **not** given subpaths;
+the root barrel re-exports their public names.
+
+```json
+{
+  ".": "./src/index.ts",
+  "./model-adapter": "./src/model-adapter.ts",
+  "./neutron-runtime": "./src/neutron/runtime/neutron-runtime.ts",
+  "./neutron-mutation": "./src/neutron/mutation/neutron-mutation.ts",
+  "./neutron-session": "./src/neutron/session/neutron-session-rpc.ts",
+  "./neutron-graph": "./src/neutron/graph/neutron-graph-rpc.ts",
+  "./engineering-assessment": "./src/engineering-assessment.ts",
+  "./engineering-quality": "./src/engineering-quality.ts",
+  "./neutron-graph-snapshot": "./src/neutron/graph/neutron-graph.ts",
+  "./neutron-session-activity": "./src/neutron/session/neutron-session-activity.ts",
+  "./neutron-graph-mutation": "./src/neutron/mutation/neutron-graph-mutation.ts",
+  "./neutron-mutation-apply": "./src/neutron/mutation/apply/neutron-mutation-apply.ts",
+  "./neutron-mutation-approval": "./src/neutron/mutation/approval/neutron-mutation-approval.ts",
+  "./neutron-mutation-approval-intent": "./src/neutron/mutation/approval/neutron-mutation-approval-intent.ts",
+  "./neutron-mutation-approve-apply-result": "./src/neutron/mutation/approval/neutron-mutation-approve-apply-result.ts",
+  "./neutron-mutation-approve-apply-rpc": "./src/neutron/mutation/approval/neutron-mutation-approve-apply-rpc.ts",
+  "./neutron-mutation-proposal-candidate": "./src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.ts",
+  "./neutron-mutation-review-artifact": "./src/neutron/mutation/review/neutron-mutation-review-artifact.ts",
+  "./neutron-mutation-review-view": "./src/neutron/mutation/review/neutron-mutation-review-view.ts",
+  "./neutron-mutation-status-result": "./src/neutron/mutation/status/neutron-mutation-status-result.ts",
+  "./neutron-mutation-status-rpc": "./src/neutron/mutation/status/neutron-mutation-status-rpc.ts",
+  "./neutron-mutation-undo": "./src/neutron/mutation/undo/neutron-mutation-undo.ts",
+  "./neutron-mutation-undo-execution": "./src/neutron/mutation/undo/neutron-mutation-undo-execution.ts",
+  "./neutron-mutation-undo-request": "./src/neutron/mutation/undo/neutron-mutation-undo-request.ts",
+  "./neutron-mutation-undo-result": "./src/neutron/mutation/undo/neutron-mutation-undo-result.ts",
+  "./neutron-mutation-undo-snapshot": "./src/neutron/mutation/undo/neutron-mutation-undo-snapshot.ts",
+  "./neutron-mutation-verification": "./src/neutron/mutation/verification/neutron-mutation-verification.ts",
+  "./neutron-mutation-verification-retry-result": "./src/neutron/mutation/verification/neutron-mutation-verification-retry-result.ts",
+  "./neutron-mutation-verification-retry-rpc": "./src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.ts",
+  "./approved-apply": "./src/approved-apply/approved-apply.ts",
+  "./jsonrpc": "./src/jsonrpc.ts",
+  "./protocol-validation-error": "./src/protocol-validation-error.ts"
+}
+```
+
+S1 may land the new keys while `./approved-apply` still points at
+`./src/approved-apply.ts`. L7 updates that target to
+`./src/approved-apply/approved-apply.ts` in the same commit as the move.
+Neutron targets never change path.
+
+### Justification for each new key
+
+| New key                                                       | Relative target covered          | Why public                                                         |
+| ------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
+| `./neutron-graph-snapshot`                                    | `neutron/graph/neutron-graph.ts` | `./neutron-graph` is already the RPC module.                       |
+| `./neutron-session-activity`                                  | session activity module          | Application and validator relative imports.                        |
+| `./neutron-graph-mutation`                                    | graph-mutation evidence module   | Application relative imports.                                      |
+| `./neutron-mutation-*` (apply through verification-retry-rpc) | The listed mutation stage files  | Application, validator, and/or tests import them relatively today. |
+| `./approved-apply`                                            | `approved-apply.ts`              | Application and tests; not the root barrel.                        |
+| `./jsonrpc`                                                   | `jsonrpc.ts`                     | Application, validator, and tests.                                 |
+| `./protocol-validation-error`                                 | `protocol-validation-error.ts`   | Application relative imports.                                      |
+
+No subpath for `protocol-value/`, `lifecycle/`, `daemon-read/*`,
+`workflow-summary/*`, `security/*`, or other barrel extractions. Those
+names stay available only through `@intentloom/protocol`. No subpath for
+the frozen subagent block.
+
+Keys follow the existing Neutron style. No milestone code. No key points
+at a directory or a new barrel. The topology test's expected
+`PACKAGE_EXPORTS` object is updated once to this exact map (with the
+pre-layout `./approved-apply` target during S1 if L7 has not landed).
 
 ## 7. Compatibility
 
-Unchanged from Revision 2: exact root export name set; ordered
-rejection code+message pairs; `serializeRequest` byte identity.
+- **Public API.** The root export **name set** equals the baseline set
+  exactly. Star re-exports may become named re-exports only when the
+  emitted names are identical. No aliasing rename.
+- **Wire format.** The 79 method strings and 108 schema URNs stay
+  literals. Field names and `protocolVersion: 1` stay.
+- **Errors and rejection precedence.** For every moved or split parser,
+  Stage A records the ordered sequence of thrown
+  `ProtocolValidationError` code+message pairs on the baseline fixtures.
+  Stage B must throw the same codes and messages in the same order for
+  those fixtures. A split function may not reorder checks.
+- **Serialization.** `serializeRequest` remains `JSON.stringify` of the
+  same request object. `parseSerializedRequest` round-trips the same
+  bytes. No new envelope and no version bump.
+- **Consumers.** CLI, daemon, Desktop, application, validator, tests,
+  and the two evidence packages typecheck against the root barrel after
+  every slice.
 
 ## 8. Slices
 
-Stage A / Stage B rules are unchanged from Revision 2, including
-rejection precedence locks and the ban on new root loose files.
+Each slice is its own pull request after this design is approved.
+Stage A lands characterization in that pull request before the
+production move, in an earlier commit on the same branch. Stage B is
+the move. A slice that fails its Stage A check does not proceed to the
+move.
 
-### Measured per-slice forecasts (Revision 3)
+Shared Stage A for a barrel slice: tests call the moved factories and
+parsers with the accepted fixture and with one rejected payload per
+baseline rejection (code, message, and precedence). Existing tests count
+when they already lock that message. Stage B: move the family into the
+named files, leave `export ... from` on the root, import helpers from
+`protocol-value/protocol-value.ts`, and lower the `index.ts` quality
+baseline in the same commit. The new file stays within 400 effective and
+700 physical lines. Forecasts below are measured from the baseline
+`index.ts` with `measureProductionSource`. Functions listed in the split
+column are divided by named checks so each resulting function is at most
+80 lines. The thrown code, message, and check order stay.
+
+Shared Stage A for a layout slice: record the relative import edges into
+the files being moved. Stage B: `git mv`, update those edges and the
+subpath target paths, and delete the `loose-file` exception rows for the
+moved paths. Do not edit function bodies. Do not add a new root file.
+
+Shared Stage A for a retarget slice: `pnpm typecheck` on the baseline.
+Stage B: replace relative `packages/protocol/src` imports with the
+subpath specifier. No other edit.
+
+Daemon-read slices B18–B22 also run
+`node docs/designs/protocol-stabilization/extraction-graph-simulation.mjs`
+after Stage B and attach the JSON stdout when the prefix includes that
+slice. Any SCC with size greater than one blocks the merge.
+
+### Measured per-slice forecasts (Revision 4)
 
 Measured with `measureProductionSource` on baseline line ranges.
 
-| Slice | Destination file(s)                                                            | Depends on  |                                       Forecast effective / physical | Split                                                                                    |
-| ----- | ------------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------: | ---------------------------------------------------------------------------------------- |
-| B0    | `protocol-value/protocol-value.ts`                                             | —           |                                                             45 / 50 | None                                                                                     |
-| B1    | `lifecycle/lifecycle-contracts.ts`                                             | —           |                                                               6 / 7 | None. Exports `TrustClass`, `RetentionState` only.                                       |
-| B2    | `workflow-summary/workflow-summary-contracts.ts`                               | B0          |                                                             43 / 45 | None                                                                                     |
-| B3    | `workflow-summary/workflow-summary-transition.ts`                              | B0, B2      |                                              127 / 129 before split | `validateWorkflowTransitionIntervalsReport`                                              |
-| B4    | `workflow-summary/workflow-summary-reports.ts`                                 | B0, B2      |                                                           311 / 324 | None over 80                                                                             |
-| B5    | `engineering-conformance/engineering-conformance-report.ts`                    | B0, B2      |                                                           311 / 317 | Two validators over 80                                                                   |
-| B6    | `workspace-conversation/workspace-conversation-record.ts`                      | B0          |                                                             72 / 80 | None. Subagent stays in `index.ts`.                                                      |
-| B7    | `security/security-finding.ts`                                                 | B0, B1      |                                                           199 / 218 | `validateSecurityFinding`                                                                |
-| B8    | `security/security-adapter.ts`                                                 | B0, B7      |                                                             88 / 97 | None                                                                                     |
-| B9    | `security/security-policy.ts`                                                  | B0, B7      |                                                           157 / 172 | None over 80                                                                             |
-| B10   | `security/security-sandbox.ts`, `security/security-continuous-audit.ts`        | B0          |                                                  195 / 217 combined | Split across the two files if needed                                                     |
-| B11   | `persistent-memory/persistent-memory-item.ts`                                  | B0, B1      |                                                           167 / 174 | None over 80                                                                             |
-| B12   | `agent-session/agent-session-item.ts`                                          | B0, B1      |                                                             90 / 97 | None                                                                                     |
-| B13   | `delegation/delegation-profile.ts`                                             | B0          |                                                           162 / 179 | None over 80                                                                             |
-| B14   | `context-retrieval/context-retrieval.ts`                                       | B0, B1      |                                                           117 / 130 | None over 80                                                                             |
-| B15   | `task-checkpoint/task-checkpoint.ts`, `semantic-ranking/semantic-ranking.ts`   | B0          |                                                  219 / 242 combined | None over 80                                                                             |
-| B16   | `skill/skill-proposal.ts`, `skill/skill-evaluation.ts`                         | B0, B1      |                                                  255 / 278 combined | `validateSkillProposal`                                                                  |
-| B17   | `task-summary/task-summary.ts`, `skill/skill-catalog.ts`                       | B0, B1      |                                                  264 / 289 combined | None over 80. Does not redefine B1 types.                                                |
-| B18   | `daemon-read/daemon-read-project.ts` (split into a second file if needed)      | B0          |    459 / 475 as one range; **must** ship as ≤400 effective per file | Timeline/doctor/inspect family                                                           |
-| B19   | `daemon-read/daemon-read-info.ts`, `daemon-read/daemon-read-quality.ts`        | B0          | quality alone 42 / 46; info from remaining daemon-info/diff parsers | `parseDaemonInfoResponse`; private `parseQualityResponse` + four exports in quality file |
-| B20   | `daemon-read/daemon-read-memory.ts`                                            | B0          |                     remaining security-audit/memory request surface | None over 80 beyond dispatcher arms                                                      |
-| B21   | `daemon-read/daemon-read-conformance.ts`, `daemon-read/daemon-read-session.ts` | B0          |                    remaining conformance/session/approved-apply RPC | None over 80 beyond dispatcher arms                                                      |
-| B22   | `daemon-read/daemon-read-dispatch.ts`                                          | B0, B18–B21 |        residual dispatcher; ≤400 / 700 and `parseDaemonRequest` ≤80 | Split by method group if needed                                                          |
+| Slice | Destination file(s)                                                            | Depends on          |                                                                                       Forecast effective / physical | Split                                                                                    |
+| ----- | ------------------------------------------------------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------- |
+| B0    | `protocol-value/protocol-value.ts`                                             | —                   |                                                                                                             45 / 50 | None                                                                                     |
+| B1    | `lifecycle/lifecycle-contracts.ts`                                             | —                   |                                                                                                               6 / 7 | None. Exports `TrustClass`, `RetentionState` only.                                       |
+| B2    | `workflow-summary/workflow-summary-contracts.ts`                               | B0                  |                                                                                                             43 / 45 | None                                                                                     |
+| B3    | `workflow-summary/workflow-summary-transition.ts`                              | B0, B2              |                                                                                              127 / 129 before split | `validateWorkflowTransitionIntervalsReport`                                              |
+| B4    | `workflow-summary/workflow-summary-reports.ts`                                 | B0, B2              |                                                                                                           311 / 324 | None over 80                                                                             |
+| B5    | `engineering-conformance/engineering-conformance-report.ts`                    | B0, B2              |                                                                                                           311 / 317 | Two validators over 80                                                                   |
+| B6    | `workspace-conversation/workspace-conversation-record.ts`                      | B0                  |                                                                                                             72 / 80 | None. Subagent stays in `index.ts`.                                                      |
+| B7    | `security/security-finding.ts`                                                 | B0, B1              |                                                                                                           199 / 218 | `validateSecurityFinding`                                                                |
+| B8    | `security/security-adapter.ts`                                                 | B0, B7              |                                                                                                             88 / 97 | None                                                                                     |
+| B9    | `security/security-policy.ts`                                                  | B0, B7              |                                                                                                           157 / 172 | None over 80                                                                             |
+| B10   | `security/security-sandbox.ts`, `security/security-continuous-audit.ts`        | B0                  |                                                                                                  195 / 217 combined | Split across the two files if needed                                                     |
+| B11   | `persistent-memory/persistent-memory-item.ts`                                  | B0, B1              |                                                                                                           167 / 174 | None over 80                                                                             |
+| B12   | `agent-session/agent-session-item.ts`                                          | B0, B1              |                                                                                                             90 / 97 | None                                                                                     |
+| B13   | `delegation/delegation-profile.ts`                                             | B0                  |                                                                                                           162 / 179 | None over 80                                                                             |
+| B14   | `context-retrieval/context-retrieval.ts`                                       | B0, B1              |                                                                                                           117 / 130 | None over 80                                                                             |
+| B15   | `task-checkpoint/task-checkpoint.ts`, `semantic-ranking/semantic-ranking.ts`   | B0                  |                                                                                                  219 / 242 combined | None over 80                                                                             |
+| B16   | `skill/skill-proposal.ts`, `skill/skill-evaluation.ts`                         | B0, B1              |                                                                                                  255 / 278 combined | `validateSkillProposal`                                                                  |
+| B17   | `task-summary/task-summary.ts`, `skill/skill-catalog.ts`                       | B0, B1              |                                                                                                  264 / 289 combined | None over 80. Does not redefine B1 types.                                                |
+| B18   | `daemon-read/daemon-read-project.ts` (split into a second file if needed)      | B0                  |                                                    459 / 475 as one range; **must** ship as ≤400 effective per file | Timeline/doctor/inspect family                                                           |
+| B19   | `daemon-read/daemon-read-info.ts`, `daemon-read/daemon-read-quality.ts`        | B0                  |                                                 quality alone 42 / 46; info from remaining daemon-info/diff parsers | `parseDaemonInfoResponse`; private `parseQualityResponse` + four exports in quality file |
+| B20   | `daemon-read/daemon-read-memory.ts`                                            | B0, B10, B11, B16   |         security-audit/memory request factories and arms; imports continuous audit, memory items, skill evaluations | None over 80 beyond dispatcher arms                                                      |
+| B21   | `daemon-read/daemon-read-conformance.ts`, `daemon-read/daemon-read-session.ts` | B0, B3, B4, B5, B12 | conformance/workflow RPC and session/approved-apply; imports workflow validators, conformance report, agent session | None over 80 beyond dispatcher arms                                                      |
+| B22   | `daemon-read/daemon-read-dispatch.ts`                                          | B0, B18–B21         |                                                        residual dispatcher; ≤400 / 700 and `parseDaemonRequest` ≤80 | Split by method group if needed                                                          |
 
 ### Final barrel forecast
 
@@ -608,36 +791,41 @@ barrel.
 
 ### Slice table (Stage B)
 
-| Slice | Stage B move                                                                     |
-| ----- | -------------------------------------------------------------------------------- |
-| B0    | Helpers 380–429 → `protocol-value/protocol-value.ts`.                            |
-| B1    | `TrustClass`, `RetentionState` (1503–1509) → `lifecycle/lifecycle-contracts.ts`. |
-| B2    | Shared workflow contracts → `workflow-summary-contracts.ts`.                     |
-| B3    | Transition report 4450–4578.                                                     |
-| B4    | Remaining workflow reports.                                                      |
-| B5    | Remaining engineering conformance report.                                        |
-| B6    | Workspace conversation 3603–3682 only.                                           |
-| B7    | Security finding, coverage, SARIF (2899–3116).                                   |
-| B8    | Security adapter (3117–3213).                                                    |
-| B9    | Security policy and baseline (3214–3385).                                        |
-| B10   | Sandbox and continuous audit (3386–3602).                                        |
-| B11   | Persistent memory (2628–2801).                                                   |
-| B12   | Agent session (2802–2898).                                                       |
-| B13   | Delegation (2319–2497).                                                          |
-| B14   | Context retrieval (2498–2627).                                                   |
-| B15   | Task checkpoint and semantic ranking (2077–2318).                                |
-| B16   | Skill proposal and evaluation (1799–2076).                                       |
-| B17   | Task summary and skill catalog (1510–1798).                                      |
-| B18   | Timeline/doctor/inspect daemon-read project family.                              |
-| B19   | Daemon info/diff parsers and **all quality response parsers**.                   |
-| B20   | Security audit and memory daemon-read methods.                                   |
-| B21   | Conformance/workflow request factories and session/approved-apply RPC.           |
-| B22   | Unions, serialize helpers, remaining `parseDaemonRequest`.                       |
-| S1    | Exact Revision 2 export map.                                                     |
-| R1–R4 | Retarget relative imports.                                                       |
-| L1–L7 | Layout moves from Revision 2.                                                    |
+| Slice | Stage B move                                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------- |
+| B0    | Helpers 380–429 → `protocol-value/protocol-value.ts`.                                                                        |
+| B1    | `TrustClass`, `RetentionState` (1503–1509) → `lifecycle/lifecycle-contracts.ts`.                                             |
+| B2    | Shared workflow contracts → `workflow-summary-contracts.ts`.                                                                 |
+| B3    | Transition report 4450–4578.                                                                                                 |
+| B4    | Remaining workflow reports.                                                                                                  |
+| B5    | Remaining engineering conformance report.                                                                                    |
+| B6    | Workspace conversation 3603–3682 only.                                                                                       |
+| B7    | Security finding, coverage, SARIF (2899–3116).                                                                               |
+| B8    | Security adapter (3117–3213).                                                                                                |
+| B9    | Security policy and baseline (3214–3385).                                                                                    |
+| B10   | Sandbox and continuous audit (3386–3602).                                                                                    |
+| B11   | Persistent memory (2628–2801).                                                                                               |
+| B12   | Agent session (2802–2898).                                                                                                   |
+| B13   | Delegation (2319–2497).                                                                                                      |
+| B14   | Context retrieval (2498–2627).                                                                                               |
+| B15   | Task checkpoint and semantic ranking (2077–2318).                                                                            |
+| B16   | Skill proposal and evaluation (1799–2076).                                                                                   |
+| B17   | Task summary and skill catalog (1510–1798).                                                                                  |
+| B18   | Timeline/doctor/inspect daemon-read project family.                                                                          |
+| B19   | Daemon info/diff parsers and **all quality response parsers**.                                                               |
+| B20   | Security audit and memory daemon-read methods.                                                                               |
+| B21   | Conformance/workflow request factories and session/approved-apply RPC.                                                       |
+| B22   | Unions, serialize helpers, remaining `parseDaemonRequest`.                                                                   |
+| S1    | Set `exports` to the section 6 map (pre-layout `./approved-apply` path allowed). Update topology `PACKAGE_EXPORTS` to match. |
+| R1–R4 | Retarget relative imports per section 6 keys.                                                                                |
+| L1–L7 | Layout moves in section 4; L7 updates `./approved-apply` target.                                                             |
 
 Order: B0→B22 (DAG), then S1, R1–R4, L1–L7.
+
+A slice may merge with the next one only when every new file stays at or
+below 300 effective lines and no function exceeds 80. The default is the
+table. B18–B22 do not merge: each must pass the extraction-graph
+simulation for its prefix before the pull request merges.
 
 ## 9. Alternatives
 
@@ -654,7 +842,7 @@ Order: B0→B22 (DAG), then S1, R1–R4, L1–L7.
 | Move Neutron files into new directories                       | Breaks the R4B allowlists. Rejected.                                                                                                     |
 | Drop root names once a subpath exists                         | Breaks root barrel consumers. Rejected. Exact name set stays.                                                                            |
 | Publish `@intentloom/protocol`                                | Contradicts ADR-0008. Rejected.                                                                                                          |
-| This Revision 3 sequence                                      | Revision 2 decisions plus lifecycle first, finding before policy, B0–B22 DAG with empty intermediate SCCs. Accepted proposal.            |
+| This Revision 4 sequence                                      | Rev 3 B0–B17 plus completed B18–B22 symbol graph, source-level SCC simulation, and restored Rev 2 export map and Stage rules. Accepted.  |
 
 ## 10. Security, privacy, and accessibility
 
@@ -690,20 +878,20 @@ typecheck. A parser split that edits a message or reorders checks fails
 characterization. Widening the Neutron allowlist to move the subagent
 block would undo R4B.
 
-**Decision.** Proceed with Revision 3 sections 4–8. Deferring P2 leaves
+**Decision.** Proceed with Revision 4 sections 4–8. Deferring P2 leaves
 the 4,280-line barrel as the package entry for every consumer.
 
 ### Owner decision matrix
 
-| Decision           | When to choose it                                                                                                     | Effect                                                                                  |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Approve Revision 3 | PR-01–PR-09, the B0–B22 DAG, empty intermediate SCCs, the exact export map, and the frozen subagent rule are accepted | Authorizes separate implementation PRs starting at B0; this PR still does not implement |
-| Request changes    | A slice forecast, export key, or topology rule is wrong or incomplete                                                 | Design PR stays open; no implementation                                                 |
-| Reject             | Prefer leaving the god barrel, or require a topology-test change in the same program                                  | P2 stays unstarted; document the reason in Duty Watch                                   |
+| Decision           | When to choose it                                                                                                                                          | Effect                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Approve Revision 4 | PR-01–PR-09, B0–B22 graph (B20→B10/B11/B16, B21→B3/B4/B5/B12), source-level SCC simulation, section 6 export map, layout table, Stage A/B, frozen subagent | Authorizes separate implementation PRs starting at B0; this PR still does not implement |
+| Request changes    | A slice forecast, export key, or topology rule is wrong or incomplete                                                                                      | Design PR stays open; no implementation                                                 |
+| Reject             | Prefer leaving the god barrel, or require a topology-test change in the same program                                                                       | P2 stays unstarted; document the reason in Duty Watch                                   |
 
 | Deliverable               | Responsible     | Accountable   | Consulted            | Informed    |
 | ------------------------- | --------------- | ------------- | -------------------- | ----------- |
-| This design (Revision 3)  | AI coding agent | Project Owner | Independent reviewer | Maintainers |
+| This design (Revision 4)  | AI coding agent | Project Owner | Independent reviewer | Maintainers |
 | Each implementation slice | AI coding agent | Project Owner | Independent reviewer | Maintainers |
 
 One person may hold more than one role. The Owner merges. The
@@ -734,7 +922,7 @@ Status: open until B22 merges.
 Risk: B0 adds a root loose file or a new exception.
 Cause: Helpers land as src/protocol-value.ts while 63 loose files remain.
 Potential impact: file-name check fails, or the exception list grows.
-Likelihood: low under Revision 3 (helpers stay in `protocol-value/`).
+Likelihood: low under Revision 4 (helpers stay in `protocol-value/`).
 Severity: medium.
 Mitigation: B0 writes protocol-value/protocol-value.ts only.
 Contingency: Revert B0.
@@ -806,6 +994,6 @@ implementation has not started until the Owner asks for B0.
 
 ## 13. What this pull request does not do
 
-This pull request revises the design (Revision 3) and updates the
-handoff. It does not move source, add a subpath, add a test, add a
-dependency, start B0, or merge itself.
+This pull request revises the design (Revision 4) and updates the
+handoff. It does not move source, add a subpath, add production tests,
+add a runtime dependency, start B0, or merge itself.

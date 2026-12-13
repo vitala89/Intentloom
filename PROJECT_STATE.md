@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Packages stabilization P2A design is in review (Revision 3).** P1 is
+1. **Packages stabilization P2A design is in review (Revision 4).** P1 is
    complete ([PR #725](https://github.com/vitala89/Intentloom/pull/725),
    gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
