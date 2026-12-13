@@ -64,11 +64,13 @@ month, newest first. They are history, not current authority.
 - **Agent/tool:** Cursor (Grok).
 - **Branch / PR:** `docs/protocol-stabilization-design`,
   [PR #727](https://github.com/vitala89/Intentloom/pull/727).
-- **Objective:** Complete B18–B22 symbol graph and source-level SCC
-  checks; restore Rev 2 export map, layout, and Stage rules.
-- **Completed:** B20→B10/B11/B16 and B21→B3/B4/B5/B12; simulation
-  script for intermediate graphs; full section 6–8 canon; B0–B17
-  unchanged from Rev 3.
+- **Objective:** Keep accepted Revision 4 architecture; correct Stage B
+  verification to the repository checker.
+- **Completed:** `extraction-graph-simulation.mjs` is a planned model
+  only. Stage B uses `cyclesForRoot` (import-only and re-export
+  inclusive, type-only included) and `collectDependencyReport`. Any
+  protocol SCC or layer violation fails the slice. No second engine.
+  B0–B22 order and Rev 3/4 architecture unchanged.
 - **Validation:** Local checks in the pull request. Documentation only.
 - **Not completed / risks:** Owner review and merge. No implementation.
 - **Next first action:** Owner reviews Revision 4 on PR #727. Do not

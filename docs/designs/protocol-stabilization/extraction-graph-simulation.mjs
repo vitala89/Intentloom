@@ -1,7 +1,14 @@
 /**
- * Design-only verification for protocol P2A Revision 4.
- * Models post-extraction import edges including index.ts re-exports.
- * Run: node docs/designs/protocol-stabilization/extraction-graph-simulation.mjs
+ * Planned extraction graph for protocol P2A (Revision 4 architecture).
+ *
+ * This file is a design model of intended edges after each B-slice prefix.
+ * It is not source verification and must not be treated as a cycle checker.
+ * After every Stage B, the implementation pull request verifies the real
+ * tree with `cyclesForRoot` and `collectDependencyReport` from
+ * `scripts/check-dependencies.mjs` (import-only and re-export-inclusive).
+ *
+ * Run the model only while reviewing the design:
+ *   node docs/designs/protocol-stabilization/extraction-graph-simulation.mjs
  */
 /** @type {{ id: string, files: string[], sliceDeps: string[] }} */
 const SLICES = [

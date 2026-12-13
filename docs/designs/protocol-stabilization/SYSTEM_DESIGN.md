@@ -1,15 +1,18 @@
 # Protocol package stabilization
 
 **Status.** Proposed for Project Owner review. **Revision 4**
-(2026-12-13) completes the daemon-read slice graph (B18–B22) on accepted
-B0–B17 order from Revision 3, restores the full Revision 2 export map,
-layout mapping, and Stage A/B rules, and replaces declared-DAG SCC
-checks with a simulated source graph (including `index.ts`, existing
-root modules, imports, re-exports, and type-only edges). Revision 3
-decisions that stay: `lifecycle/` B1, Finding before Policy, B0–B22
-slice numbering, quality parsers in `daemon-read-quality.ts`, barrel
-forecast 121 / 130, frozen subagent in `index.ts`, B0 in
-`protocol-value/`, exact public-API and rejection locks. The Owner authorized P2 discovery and Design First on
+architecture and extraction sequence are accepted. This file’s remaining
+correction (2026-12-13) is verification only: the extraction-graph script
+is a **planned graph model**, not source proof. After every Stage B the
+implementation pull request verifies the real tree with
+`cyclesForRoot` and `collectDependencyReport` from
+[`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
+Revision 4 slice order, B18–B22 edges, export map, layout, Stage A/B
+move rules, and barrel forecast stay. Revision 3 decisions that stay:
+`lifecycle/` B1, Finding before Policy, B0–B22 numbering, quality
+parsers in `daemon-read-quality.ts`, barrel 121 / 130, frozen subagent
+in `index.ts`, B0 in `protocol-value/`, exact public-API and rejection
+locks. The Owner authorized P2 discovery and Design First on
 2026-12-13. Implementation requires this design to be merged and
 explicitly approved. This pull request does not approve itself.
 
@@ -586,37 +589,52 @@ flowchart LR
 | R1–R4                 | S1                  |                                                                                                                              |
 | L1–L7                 | R1–R4               |                                                                                                                              |
 
-### Intermediate extraction graph simulation (source-level)
+### Planned extraction graph (design model, not source verification)
 
-Revision 4 does **not** treat the declared prerequisite table above as
-sufficient for cycle proof. The design records a simulated import graph at
-each prefix `B0…Bk` that includes:
+[`extraction-graph-simulation.mjs`](extraction-graph-simulation.mjs)
+records the **intended** edges after each prefix `B0…Bk`. It includes
+`index.ts` one-way re-exports, immovable root modules
+(`jsonrpc.ts`, `protocol-validation-error.ts`,
+`workspace-daemon-request.ts`, `approved-apply.ts` until L7), type-only
+field edges, and B18–B22 domain edges. Forbidden planned edge: any
+extracted module → `index.ts`.
 
-- `index.ts` with one-way `export *` edges to every extracted public module
-  (not to `protocol-value/`).
-- Immovable root modules B18–B22 import today:
-  `jsonrpc.ts`, `protocol-validation-error.ts`, `workspace-daemon-request.ts`,
-  and `approved-apply.ts` (until L7 moves it).
-- For each completed slice, directed edges from consumer files to provider
-  files for value imports, validator calls, and type-only field types
-  (same ordering rule as the symbol table).
-- Explicit intra-slice edges (for example adapter → finding, B20 →
-  `security-continuous-audit.ts`, B21 → workflow and conformance files).
+That script is **not** a proof that the repository is cycle-free. It
+does not parse production source. Do not attach its JSON as Stage B
+evidence. Do not add a second Tarjan, a second specifier parser, or
+another dependency engine.
 
-Forbidden edge: any extracted module → `index.ts`.
+### Stage B source verification (existing checker)
 
-Runnable checker (design artifact, not production code):
+After every Stage B (barrel, retarget, and layout), run the repository
+checker against the **actual** tree. Use the exported functions in
+[`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
+`parseModuleSpecifiers` already records `import type` and
+`export type … from` as imports or re-exports, so type-only edges are
+in both graphs.
 
-```bash
-node docs/designs/protocol-stabilization/extraction-graph-simulation.mjs
-```
+Required calls, with `root` `"packages/protocol/src"`:
 
-Measured on baseline `fd16dbd` while authoring Revision 4: **after every
-prefix B0 through B22, Tarjan reports zero strongly connected components
-with size greater than one** (34 nodes and 120 edges at B22; no module
-imports `index.ts`). Implementation must re-run this script after each
-daemon-read slice and attach the JSON output to the pull request when
-B18–B22 land.
+1. `cyclesForRoot(sources, root, { includeReexports: false })` —
+   import-only graph, including type-only imports.
+2. `cyclesForRoot(sources, root, { includeReexports: true })` —
+   re-export-inclusive graph (the same mode `pnpm deps:check` uses
+   inside `collectDependencyReport`).
+3. `collectDependencyReport(sources)` — package cycles plus layer
+   violations.
+
+Fail the slice if any of the following is true:
+
+- either protocol `cyclesForRoot` result is non-empty;
+- `collectDependencyReport` lists a cycle whose `root` is
+  `packages/protocol/src` or whose files include a protocol path;
+- `layerViolations` is non-empty for a protocol specifier;
+- `docs/governance/dependency-exceptions.json` gains a protocol entry.
+
+`pnpm deps:check` remains the CI gate (PR-05). The two `cyclesForRoot`
+modes plus `collectDependencyReport` are the Stage B evidence attached
+to the implementation pull request. Baseline `fd16dbd` already reports
+no protocol component and no layer violation under that checker.
 
 ## 6. Public subpaths
 
@@ -740,10 +758,11 @@ Shared Stage A for a retarget slice: `pnpm typecheck` on the baseline.
 Stage B: replace relative `packages/protocol/src` imports with the
 subpath specifier. No other edit.
 
-Daemon-read slices B18–B22 also run
-`node docs/designs/protocol-stabilization/extraction-graph-simulation.mjs`
-after Stage B and attach the JSON stdout when the prefix includes that
-slice. Any SCC with size greater than one blocks the merge.
+Every barrel, retarget, and layout slice, including B18–B22, runs
+`cyclesForRoot` (import-only and re-export-inclusive) and
+`collectDependencyReport` from `scripts/check-dependencies.mjs` after
+Stage B. Any protocol SCC or layer violation blocks the merge. Do not
+run `extraction-graph-simulation.mjs` as a substitute.
 
 ### Measured per-slice forecasts (Revision 4)
 
@@ -824,25 +843,28 @@ Order: B0→B22 (DAG), then S1, R1–R4, L1–L7.
 
 A slice may merge with the next one only when every new file stays at or
 below 300 effective lines and no function exceeds 80. The default is the
-table. B18–B22 do not merge: each must pass the extraction-graph
-simulation for its prefix before the pull request merges.
+table. B18–B22 do not merge: each must pass `cyclesForRoot` (both
+graphs) and `collectDependencyReport` with an empty protocol cycle
+list and empty protocol layer violations.
 
 ## 9. Alternatives
 
-| Option                                                        | Result                                                                                                                                   |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Add subpaths and leave `index.ts` in place                    | Relative imports can move, and the barrel stays at 4,280 lines. Rejected. PR-01 fails.                                                   |
-| Thin the barrel and leave the 63 loose root files             | Meets the line budget and misses the source layout. Rejected. PR-02 fails.                                                               |
-| Place B0 helpers as a new root `protocol-value.ts`            | Adds a loose root file while 63 grandfathered loose files remain, which forces a new exception or a PR-02 failure mid-program. Rejected. |
-| Extract shared workflow types inside reports/transition first | Creates reverse imports or duplicate types. Rejected. B2 extracts workflow contracts first.                                              |
-| Extract `TrustClass` / `RetentionState` with task-summary     | Leaves finding, memory, skill, and context slices with reverse type edges. Rejected. B1 extracts them first.                             |
-| Keep Security Policy before Security Finding                  | Inverts `SecurityPolicy*` → `SecurityFinding*` edges. Rejected.                                                                          |
-| Move `NeutronSubagentTaskRecord` to `subagent/` and re-export | Fails the topology assertion that `index.ts` contain `export interface NeutronSubagentTaskRecord`. Rejected for P2.                      |
-| Give every extracted module a package subpath                 | Unnecessary public surface. Rejected. Only relative-import targets get keys.                                                             |
-| Move Neutron files into new directories                       | Breaks the R4B allowlists. Rejected.                                                                                                     |
-| Drop root names once a subpath exists                         | Breaks root barrel consumers. Rejected. Exact name set stays.                                                                            |
-| Publish `@intentloom/protocol`                                | Contradicts ADR-0008. Rejected.                                                                                                          |
-| This Revision 4 sequence                                      | Rev 3 B0–B17 plus completed B18–B22 symbol graph, source-level SCC simulation, and restored Rev 2 export map and Stage rules. Accepted.  |
+| Option                                                         | Result                                                                                                                                   |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Add subpaths and leave `index.ts` in place                     | Relative imports can move, and the barrel stays at 4,280 lines. Rejected. PR-01 fails.                                                   |
+| Thin the barrel and leave the 63 loose root files              | Meets the line budget and misses the source layout. Rejected. PR-02 fails.                                                               |
+| Place B0 helpers as a new root `protocol-value.ts`             | Adds a loose root file while 63 grandfathered loose files remain, which forces a new exception or a PR-02 failure mid-program. Rejected. |
+| Extract shared workflow types inside reports/transition first  | Creates reverse imports or duplicate types. Rejected. B2 extracts workflow contracts first.                                              |
+| Extract `TrustClass` / `RetentionState` with task-summary      | Leaves finding, memory, skill, and context slices with reverse type edges. Rejected. B1 extracts them first.                             |
+| Keep Security Policy before Security Finding                   | Inverts `SecurityPolicy*` → `SecurityFinding*` edges. Rejected.                                                                          |
+| Move `NeutronSubagentTaskRecord` to `subagent/` and re-export  | Fails the topology assertion that `index.ts` contain `export interface NeutronSubagentTaskRecord`. Rejected for P2.                      |
+| Give every extracted module a package subpath                  | Unnecessary public surface. Rejected. Only relative-import targets get keys.                                                             |
+| Move Neutron files into new directories                        | Breaks the R4B allowlists. Rejected.                                                                                                     |
+| Drop root names once a subpath exists                          | Breaks root barrel consumers. Rejected. Exact name set stays.                                                                            |
+| Publish `@intentloom/protocol`                                 | Contradicts ADR-0008. Rejected.                                                                                                          |
+| Treat `extraction-graph-simulation.mjs` as source verification | Planned edges are not the live import graph. Rejected. Stage B uses `cyclesForRoot` and `collectDependencyReport` only.                  |
+| Add a second dependency engine or Tarjan                       | Duplicates `scripts/check-dependencies.mjs`. Rejected.                                                                                   |
+| This Revision 4 sequence                                       | Rev 3 B0–B17 plus completed B18–B22 symbol graph, restored Rev 2 export map and Stage rules, checker-backed Stage B. Accepted.           |
 
 ## 10. Security, privacy, and accessibility
 
@@ -883,11 +905,11 @@ the 4,280-line barrel as the package entry for every consumer.
 
 ### Owner decision matrix
 
-| Decision           | When to choose it                                                                                                                                          | Effect                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Approve Revision 4 | PR-01–PR-09, B0–B22 graph (B20→B10/B11/B16, B21→B3/B4/B5/B12), source-level SCC simulation, section 6 export map, layout table, Stage A/B, frozen subagent | Authorizes separate implementation PRs starting at B0; this PR still does not implement |
-| Request changes    | A slice forecast, export key, or topology rule is wrong or incomplete                                                                                      | Design PR stays open; no implementation                                                 |
-| Reject             | Prefer leaving the god barrel, or require a topology-test change in the same program                                                                       | P2 stays unstarted; document the reason in Duty Watch                                   |
+| Decision           | When to choose it                                                                                                                                                                        | Effect                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Approve Revision 4 | PR-01–PR-09, B0–B22 graph (B20→B10/B11/B16, B21→B3/B4/B5/B12), Stage B via `cyclesForRoot` and `collectDependencyReport`, section 6 export map, layout table, Stage A/B, frozen subagent | Authorizes separate implementation PRs starting at B0; this PR still does not implement |
+| Request changes    | A slice forecast, export key, or topology rule is wrong or incomplete                                                                                                                    | Design PR stays open; no implementation                                                 |
+| Reject             | Prefer leaving the god barrel, or require a topology-test change in the same program                                                                                                     | P2 stays unstarted; document the reason in Duty Watch                                   |
 
 | Deliverable               | Responsible     | Accountable   | Consulted            | Informed    |
 | ------------------------- | --------------- | ------------- | -------------------- | ----------- |
@@ -935,10 +957,10 @@ Cause: A moved module imports index.ts.
 Potential impact: pnpm deps:check fails, or a new exception is proposed.
 Likelihood: low.
 Severity: medium.
-Mitigation: New modules import protocol-value/protocol-value.ts and protocol-validation-error.ts, never index.ts.
+Mitigation: New modules import protocol-value/protocol-value.ts and protocol-validation-error.ts, never index.ts. Stage B runs cyclesForRoot import-only and re-export-inclusive plus collectDependencyReport.
 Contingency: Revert the slice. Do not add a dependency exception.
 Responsible: AI coding agent for the slice.
-Trigger: deps:check reports a protocol component.
+Trigger: Either protocol cyclesForRoot result is non-empty, or collectDependencyReport reports a protocol cycle or layer violation.
 Status: open until L7 merges.
 
 Risk: The Neutron topology test is edited to allow moving NeutronSubagentTaskRecord or a new neutron file.
@@ -994,6 +1016,7 @@ implementation has not started until the Owner asks for B0.
 
 ## 13. What this pull request does not do
 
-This pull request revises the design (Revision 4) and updates the
-handoff. It does not move source, add a subpath, add production tests,
-add a runtime dependency, start B0, or merge itself.
+This pull request revises the design (Revision 4 architecture, then
+verification correction) and updates the handoff. It does not move
+source, add a subpath, add production tests, add a runtime dependency,
+start B0, or merge itself.
