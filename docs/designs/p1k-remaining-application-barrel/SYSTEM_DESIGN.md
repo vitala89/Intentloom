@@ -1,54 +1,66 @@
 # Remaining application barrel completion
 
-P1K.1 through P1K.16 have merged. P1K.15 is closed by the reconciliation in
+**Present state (2026-12-13):** P1 is complete. P1K.1 through P1K.17 have
+merged. The final implementation is
+[PR #725](https://github.com/vitala89/Intentloom/pull/725) at
+`843a0633d088ad16588a417fa84297c22535c1cc`. The gate evidence matrix is
+[section 32](#32-p1-gate--final-stabilization-audit). The export-only barrel
+measures **346 effective and 347 physical** lines. Both SCC graphs are the
+frozen Neutron trio. Undo U4, Desktop Undo U5, AFS-6, and P2 through P6 stay
+unstarted. Documented security limitations from earlier slices remain in force
+and are not closed by this gate.
+
+**How to read this document:** Sections 1–8 are the original planning
+baseline written after P1J. They are history, not the live barrel size or
+completion claim. P1K.15 closure and P1K.16 are in
 [section 30](#30-p1k15-closure-and-p1k16-adoption-import-retarget--design-first-gate).
-P1K.16's implementation and scoped suppression correction are closed in
+P1K.17 Design First is
 [section 31](#31-p1k17-export-only-application-barrel--design-first-gate).
-That section is the export-only Design First gate. Sections 1–8 record the
-original planning baseline. Sections 16 and 30 carry the adoption-retarget
-record. Section 31 carries the current graph.
+Section 31 and section 32 carry the current graph and gate result.
 
 ## 1. Executive summary
 
-P1J implementation is merged. `packages/application/src/index.ts` is still an
-implementation module: **1,804 effective lines and 1,953 physical lines**,
-measured with `measureProductionSource`. The P1 gate is 400 effective lines
-and 700 physical lines, with the Approved Apply re-export component no longer
-containing `index.ts`. Neither gate is met. This design does not weaken either
-gate and does not request an exception.
+Historical planning baseline after P1J (not the present barrel). At that
+time `packages/application/src/index.ts` was still an implementation module:
+**1,804 effective lines and 1,953 physical lines**, measured with
+`measureProductionSource`. The P1 gate was 400 effective lines and 700
+physical lines, with the Approved Apply re-export component no longer
+containing `index.ts`. Neither gate was met then. This design did not weaken
+either gate and did not request an exception.
 
-The file still owns forty-two functions and seven local types or classes.
-Most of them are persistence or composition, not the public barrel. The
-re-export hub is a separate problem: `index.ts` re-exports modules that import
-it back, so one 27-file re-export component still contains both `index.ts` and
-`approved-apply-engine.ts`.
+The file still owned forty-two functions and seven local types or classes.
+Most of them were persistence or composition, not the public barrel. The
+re-export hub was a separate problem: `index.ts` re-exported modules that
+imported it back, so one 27-file re-export component still contained both
+`index.ts` and `approved-apply-engine.ts`.
 
-The safe sequence is seventeen small pull requests. The first is the profile
-store. Security-adapter execution and bounded project context are decomposed
-inside their own slices before the large functions move. The Approved Apply edge is a later slice (P1K.14). It keeps the current
-dispatcher and execution order: gate evaluation, declared-path scope check,
-baseline capture or validation, then the unchanged dispatcher call with
-existing transaction stages, rollback, and diagnostics. Option C, an optional
-public dispatcher injection on `ApprovedApplyEngineOptions`, is explicitly
-rejected as unnecessary for SCC removal and as a new transaction-control
-surface.
+The safe sequence was seventeen small pull requests. The first was the
+profile store. Security-adapter execution and bounded project context were
+decomposed inside their own slices before the large functions moved. The
+Approved Apply edge was a later slice (P1K.14). It kept the dispatcher and
+execution order: gate evaluation, declared-path scope check, baseline capture
+or validation, then the unchanged dispatcher call with existing transaction
+stages, rollback, and diagnostics. Option C, an optional public dispatcher
+injection on `ApprovedApplyEngineOptions`, was explicitly rejected as
+unnecessary for SCC removal and as a new transaction-control surface.
 
-After the last slice, the central size forecast is about **381 effective
-lines and about 465 physical lines**. That meets both limits. The upper band
-can miss 400 effective lines if forwarding wrappers are left on the barrel.
-Completion is a later measurement, not a claim this document can make. Undo
-U4, Desktop Undo U5, Neutron topology, and P2 through P6 stay untouched.
+After the last slice, the central size forecast was about **381 effective
+lines and about 465 physical lines**. That forecast is obsolete; the live
+measurement is in section 31 and section 32. Undo U4, Desktop Undo U5,
+Neutron topology, and P2 through P6 stayed out of scope for this track.
 
 ## 2. Verified baseline
 
-Verified `origin/main` and local `HEAD` before this design:
+Historical snapshot only. Verified `origin/main` and local `HEAD` when this
+design was first written:
 
 `5efc30a0ae21525312425e69ef82ccd30e138c8a`
 
 That commit is the merge of P1J implementation PR #626,
 `refactor(application): extract legacy subagent task records (P1J)`, merged
 at 2026-11-14 19:32 Europe/Berlin. No later `main` commit was present when
-this design was written. The table below is that snapshot only.
+this design was written. The table below is that P1J-era snapshot. Present
+completion evidence is in [section 32](#32-p1-gate--final-stabilization-audit).
 
 | Fact                                                                   | Evidence                                                                                                                                                   |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1674,25 +1686,28 @@ formats do not migrate, so revert does not need a storage migration.
 
 P1 is complete only when all of the following are true on `main`:
 
-- [ ] This design is explicitly approved, or a successor design replaces it.
-- [ ] P1K.1 through P1K.17 are merged, or a maintainer-approved subset still
+- [x] This design is explicitly approved, or a successor design replaces it.
+- [x] P1K.1 through P1K.17 are merged, or a maintainer-approved subset still
       meets the measurements below.
-- [ ] `measureProductionSource` reports `index.ts` at or below 400 effective
+- [x] `measureProductionSource` reports `index.ts` at or below 400 effective
       lines and 700 physical lines, without an unapproved exception.
-- [ ] `applicationCycles(false)` and `applicationCycles(true)` are each only
+- [x] `applicationCycles(false)` and `applicationCycles(true)` are each only
       the Neutron trio in section 31. `index.ts` is in neither. The
       extension-quartet forecast is obsolete. `approved-apply-engine.ts`
       stays outside both graphs.
-- [ ] No new component exists.
-- [ ] `tests/application-neutron-topology.test.ts` passes without allowlist
+- [x] No new component exists.
+- [x] `tests/application-neutron.topology.test.ts` passes without allowlist
       edits.
-- [ ] CLI, daemon, and MCP still typecheck against the root barrel.
-- [ ] `pnpm verify` passes on the final implementation head.
-- [ ] No slice changed behavior, error strings, or persisted bytes.
-- [ ] Undo U4 and Desktop Undo U5 are still unstarted.
-- [ ] P2 through P6 are still unstarted.
+- [x] CLI, daemon, and MCP still typecheck against the root barrel.
+- [x] `pnpm verify` passes on the final implementation head.
+- [x] No slice changed behavior, error strings, or persisted bytes.
+- [x] Undo U4 and Desktop Undo U5 are still unstarted.
+- [x] P2 through P6 are still unstarted.
 
-This checklist is not satisfied by merging the design.
+The final implementation is
+[PR #725](https://github.com/vitala89/Intentloom/pull/725), merged to `main`
+as `843a0633d088ad16588a417fa84297c22535c1cc`. The P1 gate evidence matrix is
+[section 32](#32-p1-gate--final-stabilization-audit).
 
 ## 21. Unresolved maintainer decisions
 
@@ -7469,7 +7484,91 @@ declarations and local implementations are zero. The explicit name set,
 star specifiers, runtime module order, value identities, Neutron-only
 cycle, and 12 package exports match Stage A. The application barrel
 baseline and its seven `existing-oversized-growth` entries are removed.
-The Neutron dependency exception is unchanged. P1 is not complete. Undo
-U4, Desktop Undo U5, and P2 through P6 stay unstarted. Owner merge of
-[PR #725](https://github.com/vitala89/Intentloom/pull/725) is separate
-from this record. There is no release and no P1 gate run.
+The Neutron dependency exception is unchanged. Owner merge of
+[PR #725](https://github.com/vitala89/Intentloom/pull/725) landed on `main`
+as `843a0633d088ad16588a417fa84297c22535c1cc` on 2026-12-13. The P1 gate
+audit is [section 32](#32-p1-gate--final-stabilization-audit). Undo U4,
+Desktop Undo U5, AFS-6, and P2 through P6 stay unstarted. There is no
+release.
+
+## 32. P1 gate — final stabilization audit
+
+Status: **PASS**. Audited on 2026-12-13 against remote `main`
+`843a0633d088ad16588a417fa84297c22535c1cc` (merge of
+[PR #725](https://github.com/vitala89/Intentloom/pull/725)). Owner
+authorization for this gate is recorded in the audit request under
+[Design First](../../governance/DESIGN_FIRST_POLICY.md). This section is
+documentation only. It does not start P2 through P6, Undo U4, Desktop Undo
+U5, or AFS-6. There is no release.
+
+### 32.1 Preflight
+
+| Gate                         | Result                                                                                                                                                                                                                                                                                                                            |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Remote `main` SHA            | PASS — `843a0633d088ad16588a417fa84297c22535c1cc`                                                                                                                                                                                                                                                                                 |
+| Clean working tree           | PASS — empty `git status --porcelain` at audit start                                                                                                                                                                                                                                                                              |
+| Final implementation         | PASS — PR #725 merged 2026-12-13T14:57:27Z                                                                                                                                                                                                                                                                                        |
+| Hosted CI on merge commit    | PASS — Documentation [49124615739](https://github.com/vitala89/Intentloom/actions/runs/49124615739), CodeQL [49124615684](https://github.com/vitala89/Intentloom/actions/runs/49124615684), Compatibility [49124615782](https://github.com/vitala89/Intentloom/actions/runs/49124615782); nine check runs, zero failed or pending |
+| PR #725 pre-merge check roll | PASS — all listed jobs SUCCESS before merge                                                                                                                                                                                                                                                                                       |
+
+### 32.2 Section 20 and section 14 matrix
+
+| Criterion                                                            | Verdict | Evidence                                                                                                                                                                                    |
+| -------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design approved                                                      | PASS    | Section 31 approved 2026-12-13 against `dadeb8ac`; five section 31.7 decisions approved                                                                                                     |
+| P1A–P1K.17 completion evidence                                       | PASS    | Stabilization [README](../../architecture/packages-stabilization/README.md) rows through P1K.16; P1K.17 = PR #725 at `843a063`                                                              |
+| Export-only barrel ≤400 effective / ≤700 physical                    | PASS    | `measureProductionSource` → 346 effective, 347 physical                                                                                                                                     |
+| Zero imports and local implementations                               | PASS    | Characterization locks `importDeclarationCount = 0`; AST/surface scan reports zero local implementations                                                                                    |
+| 258 explicit exports, 21 stars, 76 ordered runtime requests          | PASS    | Locked by `tests/application-barrel-export-surface.characterization.test.ts` (2 tests passed)                                                                                               |
+| Unchanged public contracts and 12 package export entries             | PASS    | `packages/application/package.json` exports match the twelve keys in section 31.2; characterization asserts them                                                                            |
+| Both SCC graphs = frozen Neutron trio; `index.ts` in neither         | PASS    | `pnpm deps:check` → 1 grandfathered cycle; characterization and structure tests lock the trio; `approved-apply-engine.ts` outside                                                           |
+| Zero layer violations                                                | PASS    | `pnpm deps:check` → 0 layer violations                                                                                                                                                      |
+| No Application barrel quality baseline or obsolete growth exceptions | PASS    | No `packages/application/src/index.ts` entries in `quality-exceptions.json` baselines or growth exceptions; Neutron cycle exception remains                                                 |
+| Neutron topology and security boundaries unchanged                   | PASS    | `tests/application-neutron.topology.test.ts`, `tests/daemon-neutron.topology.test.ts`, and `tests/validator-neutron.topology.test.ts` passed without allowlist widening                     |
+| CLI, daemon, and MCP compatibility                                   | PASS    | `pnpm verify` build runs `build-cli.mjs`, `build-daemon.mjs`, and `build-mcp.mjs` after typecheck                                                                                           |
+| No unauthorized behavior, error-contract, or persistence changes     | PASS    | See [§32.2.1](#3221-behavior-preservation-evidence). Not inferred from PR #725 alone.                                                                                                       |
+| `pnpm verify` on final head                                          | PASS    | 431 files, 3630 passed, 3 skipped; typecheck, lint (warnings only), deps, format, test, build, `git diff --check`                                                                           |
+| `pnpm docs:build`                                                    | PASS    | VitePress build completed                                                                                                                                                                   |
+| Staged checks and `git diff --check`                                 | PASS    | `pnpm verify:staged` passed; `git diff --check` clean                                                                                                                                       |
+| Undo U4 and Desktop Undo U5 unstarted                                | PASS    | `PROJECT_STATE.md` and program status still record them unstarted                                                                                                                           |
+| P2–P6 unstarted                                                      | PASS    | Stabilization README rows remain Not started                                                                                                                                                |
+| AFS-6 deferred                                                       | PASS    | Still blocked on stable TypeScript 7.1; not started                                                                                                                                         |
+| Documented security limitations preserved                            | PASS    | Partial persistence on write failure, path-only secret scanning, empty stub categories, and symlink / task-id residuals stay as recorded in §22.6–22.8 and program status; not closed by P1 |
+
+#### 32.2.1 Behavior-preservation evidence
+
+P1 forbids mixing behavior, error-string, or persistence changes into a
+move ([§14](../../architecture/packages-stabilization/ratchets-and-completion.md#14-completion-criteria)
+and [§20](#20-p1-completion-checklist)). The gate does not rely on the
+export-only PR alone. Approved slice records already locked preservation:
+
+| Slice / record                                         | Behavior lock                                                                                                                                                                                                                        | Review / merge record                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Standing rule                                          | Every P1K slice: no behavior change, no Neutron file edit, and related surface locks ([§10](#10-per-slice-implementation-boundaries), [§14](#14-error-and-rollback-behavior), and per-slice Design First gates)                      | Parent roadmap PR #627                         |
+| P1K.7 security adapters                                | Stage characterization of scanner, persistence, and fail paths before the move; partial write-failure limitation kept explicit ([§22.6](#226-failure-propagation-and-error-boundaries), [§22.7](#227-security-and-trust-invariants)) | Design PR #637; implementation PR #638         |
+| P1K.10–P1K.13 project / workspace / pack / composition | Stage A characterization then Stage B move; public signatures and error contracts unchanged in each Design First acceptance matrix                                                                                                   | PRs #644/#646/#648, #649/#650, #651/#655, #717 |
+| P1K.14 Approved Apply dispatcher                       | Fourteen security and transaction characterization tests passed on the pre-extraction tree and again after Stage B; four-argument check and SCC arrays locked ([§29.6](#296-implementation-record))                                  | Design PR #718; implementation PR #719         |
+| P1K.16 adoption import retarget                        | Reviewed tree restored on the recovery branch; function-scoped `no-shadow` correction only; no revert of the retarget                                                                                                                | PRs #721, #723, #722                           |
+| P1K.17 export-only barrel                              | Stage A locked 258 names, 21 stars, 76 runtime requests, and value identities; Stage B kept those locks with zero imports and zero local implementations ([§31.5](#315-stage-a-and-stage-b), [§31.8](#318-implementation-record))    | Design PR #724; implementation PR #725         |
+
+Together these records show each extraction kept contracts, and the final
+barrel change preserved live bindings rather than rewriting behavior.
+
+### 32.3 Local validation environment
+
+Node v22.23.2, pnpm 10.12.4. Audit branch `docs/p1-stabilization-closure`
+records this matrix and reconciles present-state documents. Owner merges
+only.
+
+### 32.4 Preserved limitations and deferred work
+
+This gate does not close:
+
+- Undo U4 and Desktop Undo U5.
+- Packages stabilization P2 through P6.
+- AFS-6 (blocked on stable TypeScript 7.1).
+- Documented security residuals from earlier slices, including partial
+  persistence on write failure (§22.6), path-only secret scanning and empty
+  stub categories (§22.7), and symlink following / caller-supplied task-id
+  traversal inside the project root (program status after P1J).
+- Neutron R4A topology changes.

@@ -36,9 +36,8 @@ experimental project in active development. Its early code was written by AI
 coding agents on purpose without instructions, rules, or architecture
 guidance, to observe how agents behave on their own. The current phase tests
 the same agents under written rules, Design First, file and function budgets,
-and the Duty Watch handoff. The packages stabilization program (P1 to P6,
-currently P1K) fixes the mistakes from the first phase and is part of that
-experiment.
+and the Duty Watch handoff. The packages stabilization program (P1 to P6) fixes the mistakes from the
+first phase and is part of that experiment. P1 is complete.
 
 Desktop is in development. The current screens are first sketches that check
 how individual parts work. The final UI and UX design and the design system
@@ -90,8 +89,12 @@ history.
 - **Undo:** U1 to U3 merged. U4 and Desktop Undo U5 not started.
 - **Architecture stabilization:** Desktop R1 to R3 and Backend R4A to R4D
   complete. R4A Neutron topology is frozen.
-- **Packages stabilization P1:** P1A to P1K.14 merged. P1K.15 is closed
-  by reconciliation with AFS-4c. See
+- **Packages stabilization P1:** complete. P1A through P1K.17 merged.
+  The final implementation is
+  [PR #725](https://github.com/vitala89/Intentloom/pull/725) at `843a063`.
+  The gate audit is
+  [SYSTEM_DESIGN.md §32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
+  See the
   [`packages stabilization plan`](docs/architecture/packages-stabilization/README.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
@@ -117,43 +120,14 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Packages stabilization audit follow-up.** AFS-1 is complete (PR #700).
-   AFS-2 is complete (PR #702), and AFS-3 is complete (PR #703).
-   The approved AFS-4 design merged in PR #704. AFS-4a and AFS-4b merged in
-   PR #705 and [PR #706](https://github.com/vitala89/Intentloom/pull/706).
-   AFS-4c merged in [PR #709](https://github.com/vitala89/Intentloom/pull/709).
-   AFS-5 part 1 merged in [PR #710](https://github.com/vitala89/Intentloom/pull/710)
-   and removed eight protocol, validator, and evidence-provider cycles.
-   AFS-5 part 2 merged in [PR #711](https://github.com/vitala89/Intentloom/pull/711)
-   and removed four CLI cycles and the application extension-update cycle.
-   The application root-barrel and Neutron mutation exceptions still point to
-   their stabilization work.
-   The Project Owner approved the [AFS-7 CLI layout design](docs/designs/cli-source-layout/SYSTEM_DESIGN.md),
-   which merged in [PR #712](https://github.com/vitala89/Intentloom/pull/712).
-   The implementation merged in [PR #713](https://github.com/vitala89/Intentloom/pull/713).
-   AFS-6 is separately blocked on
-   stable TypeScript 7.1.
-   See the [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
-2. **Packages stabilization P1K.** P1K.14 merged in
-   [PR #719](https://github.com/vitala89/Intentloom/pull/719).
-   P1K.15 is closed from the AFS-4c evidence in
-   [PR #709](https://github.com/vitala89/Intentloom/pull/709).
-   P1K.16 is closed. The implementation merged in
-   [PR #721](https://github.com/vitala89/Intentloom/pull/721)
-   as squash `323f9d9`.
-   [PR #723](https://github.com/vitala89/Intentloom/pull/723)
-   merged the reviewed tree onto the recovery branch.
-   [PR #722](https://github.com/vitala89/Intentloom/pull/722)
-   merged the function-scoped `no-shadow` correction as `8c7522e`.
-   Do not revert that implementation.
-   The export-only design gate is
-   [section 31](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
-   The Project Owner approved it against `dadeb8ac8bebedbd00b6ff84b538dfe38d22fa9c`.
-   Implementation is in review in
-   [PR #725](https://github.com/vitala89/Intentloom/pull/725)
-   and is not merged.
-   P1K.13 merged in
-   [PR #717](https://github.com/vitala89/Intentloom/pull/717).
+1. **Packages stabilization P1 is complete.** Final implementation
+   [PR #725](https://github.com/vitala89/Intentloom/pull/725) merged as
+   `843a063`. Gate evidence is
+   [SYSTEM_DESIGN.md §32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
+   Do not start P2 through P6 from this file.
+2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
+   stays deferred on stable TypeScript 7.1. See the
+   [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
 4. **P4** may receive a separate maintainer brief. Do not start it from this
@@ -161,6 +135,7 @@ before a new release or implementation milestone is declared complete.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.
+6. Undo U4 and Desktop Undo U5 remain unstarted.
 
 ## Architectural invariants
 
