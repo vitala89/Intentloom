@@ -1,20 +1,17 @@
 # Protocol package stabilization
 
-**Status.** Proposed for Project Owner review. **Revision 4**
-architecture and extraction sequence are accepted. This file’s remaining
-correction (2026-12-13) is verification only: the extraction-graph script
-is a **planned graph model**, not source proof. After every Stage B the
-implementation pull request verifies the real tree with
-`cyclesForRoot` and `collectDependencyReport` from
+**Status.** Accepted. **Revision 4** merged as
+[PR #727](https://github.com/vitala89/Intentloom/pull/727) on
+`78f54b756cb1cacc6fc48e185844d155b5e3aca1`. The Owner authorized B0
+implementation under that design. B0 is in review as
+[PR #728](https://github.com/vitala89/Intentloom/pull/728). B1–B22 have
+not started.
+After every Stage B the implementation pull request verifies the real
+tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
-Revision 4 slice order, B18–B22 edges, export map, layout, Stage A/B
-move rules, and barrel forecast stay. Revision 3 decisions that stay:
-`lifecycle/` B1, Finding before Policy, B0–B22 numbering, quality
-parsers in `daemon-read-quality.ts`, barrel 121 / 130, frozen subagent
-in `index.ts`, B0 in `protocol-value/`, exact public-API and rejection
-locks. The Owner authorized P2 discovery and Design First on
-2026-12-13. Implementation requires this design to be merged and
-explicitly approved. This pull request does not approve itself.
+The extraction-graph script remains a planned model only. Revision 4
+slice order, B18–B22 edges, export map, layout, Stage A/B move rules,
+and barrel forecast stay.
 
 **Baseline.** `main` at `fd16dbd360bf403c15911c7deaf9677450781831`
 (2026-12-13, Europe/Berlin), the squash of
