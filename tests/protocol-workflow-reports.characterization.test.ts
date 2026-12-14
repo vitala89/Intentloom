@@ -23,7 +23,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 4109, physicalLines: 4394 };
+const barrelMetrics = { effectiveCodeLines: 3827, physicalLines: 4100 };
+const workflowReportsMetrics = {
+  effectiveCodeLines: 324,
+  physicalLines: 336,
+};
 
 const workflowVariantDefinition = `export interface WorkflowVariant {
   readonly variantId: string;
@@ -99,52 +103,107 @@ const workflowRepetitionSummaryReportDefinition = `export interface WorkflowRepe
 const validateWorkflowRepetitionSummaryReportSignature =
   "export function validateWorkflowRepetitionSummaryReport(\n  value: unknown,\n): WorkflowRepetitionSummaryReport {";
 
+const typeReexport =
+  "export type {\n  ConformanceSeverityCounts,\n  ConformanceStatusCounts,\n  ConformanceTrendSummaryReport,\n  WorkflowDurationSummaryReport,\n  WorkflowRepetitionPattern,\n  WorkflowRepetitionSummaryReport,\n  WorkflowVariant,\n  WorkflowVariantSummaryReport,\n};";
+
+const valueReexport =
+  "export {\n  validateConformanceTrendSummaryReport,\n  validateWorkflowDurationSummaryReport,\n  validateWorkflowRepetitionSummaryReport,\n  validateWorkflowVariantSummaryReport,\n};";
+
 describe("protocol workflow reports (P2.B4 Stage A)", () => {
-  it("locks report declarations in the barrel, baseline metrics, and package exports", () => {
+  it("locks report extraction structure, baseline metrics, and package exports", () => {
     const source = readFileSync(indexPath, "utf8");
+    const reportsSource = readFileSync(workflowReportsPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(workflowReportsPath)).toBe(false);
-    expect(source).toContain(workflowVariantDefinition);
-    expect(source).toContain(workflowVariantSummaryReportDefinition);
-    expect(source).toContain(validateWorkflowVariantSummaryReportSignature);
-    expect(source).toContain(workflowDurationSummaryReportDefinition);
-    expect(source).toContain(validateWorkflowDurationSummaryReportSignature);
-    expect(source).toContain(conformanceStatusCountsDefinition);
-    expect(source).toContain(conformanceSeverityCountsDefinition);
-    expect(source).toContain(conformanceTrendSummaryReportDefinition);
-    expect(source).toContain(validateConformanceTrendSummaryReportSignature);
-    expect(source).toContain(workflowRepetitionPatternDefinition);
-    expect(source).toContain(workflowRepetitionSummaryReportDefinition);
-    expect(source).toContain(validateWorkflowRepetitionSummaryReportSignature);
-    expect(source).toMatch(/^export interface WorkflowVariant \{/m);
-    expect(source).toMatch(
+    expect(
+      measureProductionSource(reportsSource, workflowReportsPath),
+    ).toMatchObject(workflowReportsMetrics);
+    expect(existsSync(workflowReportsPath)).toBe(true);
+    expect(reportsSource).toContain(workflowVariantDefinition);
+    expect(reportsSource).toContain(workflowVariantSummaryReportDefinition);
+    expect(reportsSource).toContain(
+      validateWorkflowVariantSummaryReportSignature,
+    );
+    expect(reportsSource).toContain(workflowDurationSummaryReportDefinition);
+    expect(reportsSource).toContain(
+      validateWorkflowDurationSummaryReportSignature,
+    );
+    expect(reportsSource).toContain(conformanceStatusCountsDefinition);
+    expect(reportsSource).toContain(conformanceSeverityCountsDefinition);
+    expect(reportsSource).toContain(conformanceTrendSummaryReportDefinition);
+    expect(reportsSource).toContain(
+      validateConformanceTrendSummaryReportSignature,
+    );
+    expect(reportsSource).toContain(workflowRepetitionPatternDefinition);
+    expect(reportsSource).toContain(workflowRepetitionSummaryReportDefinition);
+    expect(reportsSource).toContain(
+      validateWorkflowRepetitionSummaryReportSignature,
+    );
+    expect(reportsSource).toContain('from "./workflow-summary-contracts.js"');
+    expect(reportsSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(reportsSource).toContain('from "../protocol-validation-error.js"');
+    expect(reportsSource).toMatch(/^export interface WorkflowVariant \{/m);
+    expect(reportsSource).toMatch(
       /^export interface WorkflowVariantSummaryReport \{/m,
     );
-    expect(source).toMatch(
+    expect(reportsSource).toMatch(
       /^export function validateWorkflowVariantSummaryReport\(/m,
     );
-    expect(source).toMatch(
+    expect(reportsSource).toMatch(
       /^export interface WorkflowDurationSummaryReport \{/m,
     );
-    expect(source).toMatch(
+    expect(reportsSource).toMatch(
       /^export function validateWorkflowDurationSummaryReport\(/m,
     );
-    expect(source).toMatch(/^export interface ConformanceStatusCounts \{/m);
-    expect(source).toMatch(/^export interface ConformanceSeverityCounts \{/m);
-    expect(source).toMatch(
+    expect(reportsSource).toMatch(
+      /^export interface ConformanceStatusCounts \{/m,
+    );
+    expect(reportsSource).toMatch(
+      /^export interface ConformanceSeverityCounts \{/m,
+    );
+    expect(reportsSource).toMatch(
       /^export interface ConformanceTrendSummaryReport \{/m,
     );
-    expect(source).toMatch(
+    expect(reportsSource).toMatch(
       /^export function validateConformanceTrendSummaryReport\(/m,
     );
-    expect(source).toMatch(/^export interface WorkflowRepetitionPattern \{/m);
-    expect(source).toMatch(
+    expect(reportsSource).toMatch(
+      /^export interface WorkflowRepetitionPattern \{/m,
+    );
+    expect(reportsSource).toMatch(
       /^export interface WorkflowRepetitionSummaryReport \{/m,
     );
-    expect(source).toMatch(
+    expect(reportsSource).toMatch(
       /^export function validateWorkflowRepetitionSummaryReport\(/m,
+    );
+    expect(source).not.toContain(workflowVariantDefinition);
+    expect(source).not.toContain(workflowVariantSummaryReportDefinition);
+    expect(source).not.toContain(validateWorkflowVariantSummaryReportSignature);
+    expect(source).not.toContain(workflowDurationSummaryReportDefinition);
+    expect(source).not.toContain(
+      validateWorkflowDurationSummaryReportSignature,
+    );
+    expect(source).not.toContain(conformanceStatusCountsDefinition);
+    expect(source).not.toContain(conformanceSeverityCountsDefinition);
+    expect(source).not.toContain(conformanceTrendSummaryReportDefinition);
+    expect(source).not.toContain(
+      validateConformanceTrendSummaryReportSignature,
+    );
+    expect(source).not.toContain(workflowRepetitionPatternDefinition);
+    expect(source).not.toContain(workflowRepetitionSummaryReportDefinition);
+    expect(source).not.toContain(
+      validateWorkflowRepetitionSummaryReportSignature,
+    );
+    expect(source).toContain(
+      'from "./workflow-summary/workflow-summary-reports.js"',
+    );
+    expect(source).toContain(typeReexport);
+    expect(source).toContain(valueReexport);
+    expect(source).toContain(
+      'from "./workflow-summary/workflow-summary-transition.js"',
     );
 
     const packageJson = JSON.parse(
