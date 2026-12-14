@@ -58,9 +58,36 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-14, P2.B2 workflow contracts extraction
+
+- **Status:** complete for B2 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-workflow-contracts`,
+  [PR #730](https://github.com/vitala89/Intentloom/pull/730).
+- **Objective:** Extract shared workflow contracts under Owner-authorized
+  Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B1 as merged
+  ([PR #729](https://github.com/vitala89/Intentloom/pull/729) /
+  `a6e65b6`). Stage A locked three public types and
+  `engineeringCaseType` via public validators, barrel 4242/4533, zero
+  protocol SCCs. Stage B moved five declarations to
+  `workflow-summary/workflow-summary-contracts.ts` (26/31); `index.ts`
+  is 4229/4517 with explicit type re-exports; `engineeringCaseTypes`
+  stays module-private; `engineeringCaseType` is not root-exported;
+  quality baseline lowered; no subpath. Public API and Neutron topology
+  preserved.
+- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (434 files, 3643 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
+  pull request.
+- **Not completed / risks:** Owner merges only. B3–B22 not started.
+- **Next first action:** Owner reviews and merges the B2 PR. Do not
+  start B3, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-14, P2.B1 lifecycle contracts extraction
 
-- **Status:** complete for B1 delivery. Owner merge is pending.
+- **Status:** complete for B1 delivery. Merged on main as `a6e65b6`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `refactor/protocol-lifecycle-contracts`,
   [PR #729](https://github.com/vitala89/Intentloom/pull/729).
@@ -79,9 +106,8 @@ month, newest first. They are history, not current authority.
   `pnpm deps:check`; `pnpm verify` (433 files, 3640 passed);
   `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
   pull request.
-- **Not completed / risks:** Owner merges only. B2–B22 not started.
-- **Next first action:** Owner reviews and merges the B1 PR. Do not
-  start B2, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+- **Not completed / risks:** None for B1. B2 follows separately.
+- **Next first action:** Continue from the B2 watch entry.
 
 ### 2026-12-14, P2.B0 private protocol value helpers
 
@@ -240,24 +266,3 @@ month, newest first. They are history, not current authority.
   order stays.
 - **Next first action:** The owner reviews section 31. Do not edit production
   code, add tests, merge, release, or run the P1 gate.
-
-### 2026-12-13, Adoption import retarget recovery closure
-
-- **Status:** complete for the recovery record. Owner merge is pending.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `revert/adoption-import-retarget`,
-  [PR #722](https://github.com/vitala89/Intentloom/pull/722).
-- **Objective:** Describe the net diff of PR #722 as the scoped `no-shadow`
-  correction.
-- **Completed:** PR #721 merged as squash `323f9d9` with file-wide disables.
-  [PR #723](https://github.com/vitala89/Intentloom/pull/723) merged the
-  reviewed tree onto the recovery branch. The net diff against `main` is
-  the function-scoped suppressions. The 488 / 511 baseline, approved
-  hashes, and Neutron-only SCC stay in place. The implementation was not
-  reverted again.
-- **Validation:** Hosted checks for the final head are linked from PR #722.
-- **Not completed / risks:** The owner has not merged PR #722. P1K.17 has
-  not started.
-- **Next first action:** The owner reviews the scoped suppressions in
-  PR #722 and merges it. Do not revert the implementation and do not start
-  P1K.17.
