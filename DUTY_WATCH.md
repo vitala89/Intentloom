@@ -58,9 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-14, P2.B3 workflow transition report extraction
+
+- **Status:** complete for B3 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-workflow-transition`,
+  [PR #731](https://github.com/vitala89/Intentloom/pull/731).
+- **Objective:** Extract the workflow transition intervals report under
+  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B2 as merged
+  ([PR #730](https://github.com/vitala89/Intentloom/pull/730) /
+  `9e007d6`). Stage A locked
+  `validateWorkflowTransitionIntervalsReport` through the public API,
+  barrel 4229/4517, zero protocol SCCs. Stage B moved three declarations
+  to `workflow-summary/workflow-summary-transition.ts` (173/181), split
+  the validator under the 80-line hard limit, and lowered `index.ts` to
+  4109/4394 with explicit re-exports only; no subpath; helpers stay
+  private. Public API and Neutron topology preserved.
+- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (435 files, 3646 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
+  pull request.
+- **Not completed / risks:** Owner merges only. B4–B22 not started.
+- **Next first action:** Owner reviews and merges the B3 PR. Do not
+  start B4, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-14, P2.B2 workflow contracts extraction
 
-- **Status:** complete for B2 delivery. Owner merge is pending.
+- **Status:** complete for B2 delivery. Merged on main as `9e007d6`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `refactor/protocol-workflow-contracts`,
   [PR #730](https://github.com/vitala89/Intentloom/pull/730).
@@ -81,9 +107,8 @@ month, newest first. They are history, not current authority.
   `pnpm deps:check`; `pnpm verify` (434 files, 3643 passed);
   `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
   pull request.
-- **Not completed / risks:** Owner merges only. B3–B22 not started.
-- **Next first action:** Owner reviews and merges the B2 PR. Do not
-  start B3, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+- **Not completed / risks:** None for B2. B3 follows separately.
+- **Next first action:** Continue from the B3 watch entry.
 
 ### 2026-12-14, P2.B1 lifecycle contracts extraction
 
@@ -244,25 +269,3 @@ month, newest first. They are history, not current authority.
   the barrel import edges.
 - **Next first action:** The owner reviews and merges the pull request. Do
   not release or run the P1 gate.
-
-### 2026-12-13, Export-only application barrel design
-
-- **Status:** complete for design preparation. Implementation has not started.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `docs/export-only-application-barrel`,
-  [PR #724](https://github.com/vitala89/Intentloom/pull/724).
-- **Objective:** Close P1K.16 from merged evidence and publish the P1K.17
-  export-only barrel design.
-- **Completed:** Recorded PRs #721, #722, and #723. Measured the formatted
-  export-from model at 346 effective and 347 physical lines. Neutron-only
-  SCC membership and zero layer violations stay.
-  [Section 31](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
-- **Validation:** `pnpm verify` passed: 430 files, 3628 passed, 3 skipped.
-  `pnpm deps:check` reported one grandfathered cycle and zero layer
-  violations. `pnpm docs:build` completed. `git diff --check` was clean.
-  Main CI on `8c7522e` is linked from section 31.
-- **Not completed / risks:** Owner approval, Stage A, and Stage B have not
-  started. Moved names appear earlier in the export list. Initialization
-  order stays.
-- **Next first action:** The owner reviews section 31. Do not edit production
-  code, add tests, merge, release, or run the P1 gate.
