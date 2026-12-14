@@ -94,16 +94,16 @@ runner, scoring engine, or RAG authority is implied.
 
 ## Reuse and integration choices
 
-| Capability | Proposed approach |
-| --- | --- |
-| Models | Existing ModelAdapter; evaluate hosted and local adapters individually |
-| Retrieval | Extend existing context and memory operations; deterministic lexical baseline, optional vector and graph ranking |
-| Local storage | Evaluate SQLite/FTS5 and optional local vector indexes against current storage; no migration selected |
-| Graph context | Optional Graphify-derived evidence; never a source of policy or canonical memory |
-| LangChain | Optional interoperability adapter for model, retrieval or structured-tool capabilities; no core dependency |
-| LangGraph | Optional graph-executor adapter for orchestration and checkpoint interoperability; retain Neutron authority |
-| Evals | First-party harness and deterministic scorers; evaluate Promptfoo, Ragas and Inspect AI only where a real gap exists |
-| Observability | First-party redacted traces; evaluate OpenTelemetry or optional LangSmith export with explicit consent |
+| Capability    | Proposed approach                                                                                                    |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Models        | Existing ModelAdapter; evaluate hosted and local adapters individually                                               |
+| Retrieval     | Extend existing context and memory operations; deterministic lexical baseline, optional vector and graph ranking     |
+| Local storage | Evaluate SQLite/FTS5 and optional local vector indexes against current storage; no migration selected                |
+| Graph context | Optional Graphify-derived evidence; never a source of policy or canonical memory                                     |
+| LangChain     | Optional interoperability adapter for model, retrieval or structured-tool capabilities; no core dependency           |
+| LangGraph     | Optional graph-executor adapter for orchestration and checkpoint interoperability; retain Neutron authority          |
+| Evals         | First-party harness and deterministic scorers; evaluate Promptfoo, Ragas and Inspect AI only where a real gap exists |
+| Observability | First-party redacted traces; evaluate OpenTelemetry or optional LangSmith export with explicit consent               |
 
 External dependencies require compatibility, license, provenance, supply-chain,
 maintenance and privacy review. Frameworks may execute approved workflows but
@@ -132,21 +132,21 @@ AIA labels are coordination identifiers, not a second implementation roadmap.
 AIA-0 must map each item to existing H/N/M/S/AO milestones and identify overlaps,
 dependencies and actual gaps before scheduling. Priorities are provisional.
 
-| Candidate | Priority | Scope and exit evidence |
-| --- | --- | --- |
-| AIA-0 | P0 | Current-state audit, threat review and capability matrix; reconcile existing milestones |
-| AIA-1 | P0 | Validate and remediate security findings through private review and approved regression tests |
-| AIA-2 | P1 | Provider contracts, capability discovery, data policy and adapter conformance |
-| AIA-3 | P0 | Executor isolation, resource controls and OS-level negative tests |
-| AIA-4 | P1 | Secure hybrid retrieval, provenance, quality and permission-aware indexing |
-| AIA-5 | P1 | Memory lifecycle, poisoning defenses, retention and deletion evidence |
-| AIA-6 | P2 | LangChain interoperability feasibility and adapter conformance |
-| AIA-7 | P2 | LangGraph interoperability feasibility, checkpoint and cancellation conformance |
-| AIA-8 | P1 | Multi-agent delegation, isolation, conflict handling and independent evaluation |
-| AIA-9 | P0 | Versioned evaluation datasets, deterministic gates and AI regression tests |
-| AIA-10 | P1 | Local observability, performance, token and cost benchmarks |
-| AIA-11 | P1 | Shared SDK and application operations for authorized external consumers |
-| AIA-12 | P0 | Production-readiness evidence and independent security review |
+| Candidate | Priority | Scope and exit evidence                                                                       |
+| --------- | -------- | --------------------------------------------------------------------------------------------- |
+| AIA-0     | P0       | Current-state audit, threat review and capability matrix; reconcile existing milestones       |
+| AIA-1     | P0       | Validate and remediate security findings through private review and approved regression tests |
+| AIA-2     | P1       | Provider contracts, capability discovery, data policy and adapter conformance                 |
+| AIA-3     | P0       | Executor isolation, resource controls and OS-level negative tests                             |
+| AIA-4     | P1       | Secure hybrid retrieval, provenance, quality and permission-aware indexing                    |
+| AIA-5     | P1       | Memory lifecycle, poisoning defenses, retention and deletion evidence                         |
+| AIA-6     | P2       | LangChain interoperability feasibility and adapter conformance                                |
+| AIA-7     | P2       | LangGraph interoperability feasibility, checkpoint and cancellation conformance               |
+| AIA-8     | P1       | Multi-agent delegation, isolation, conflict handling and independent evaluation               |
+| AIA-9     | P0       | Versioned evaluation datasets, deterministic gates and AI regression tests                    |
+| AIA-10    | P1       | Local observability, performance, token and cost benchmarks                                   |
+| AIA-11    | P1       | Shared SDK and application operations for authorized external consumers                       |
+| AIA-12    | P0       | Production-readiness evidence and independent security review                                 |
 
 AIA-0 and AIA-1 may be considered independently of stabilization only after
 Owner authorization and impact assessment. No P2 slice is reordered here.
