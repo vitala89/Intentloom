@@ -84,6 +84,24 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Owner reviews and merges the B3 PR. Do not
   start B4, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
 
+### 2026-12-14, AI infrastructure assurance proposal
+
+- **Status:** partial; planning documentation prepared, validation pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/ai-infrastructure-assurance`.
+- **Objective:** Record the Owner-requested AI security, retrieval, orchestration
+  and evaluation planning direction without changing active sequencing.
+- **Completed:** Added the
+  [AI Infrastructure Assurance plan](docs/roadmap/AI_INFRASTRUCTURE_ASSURANCE_PLAN.md)
+  and roadmap/index links. Reused existing milestone and authority boundaries.
+- **Validation:** Targeted source/document inspection and documentation
+  boundary checks; local pnpm checks unavailable in this session.
+- **Not completed / risks:** Independent review, CI and AIA-0 reconciliation
+  pending. No new dependencies, runtime changes or implementation approval.
+  Security details require private reporting under SECURITY.md.
+- **Next first action:** Verify documentation and CI, review the proposal,
+  then obtain Owner authorization for AIA-0. Keep active P2 work unchanged.
+
 ### 2026-12-14, P2.B2 workflow contracts extraction
 
 - **Status:** complete for B2 delivery. Merged on main as `9e007d6`.
@@ -243,29 +261,3 @@ month, newest first. They are history, not current authority.
   remains. No release.
 - **Next first action:** Owner reviews and merges the documentation pull
   request. Do not start P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-13, Export-only application barrel implementation
-
-- **Status:** complete for implementation review. Owner merge is pending.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/export-only-application-barrel`,
-  [PR #725](https://github.com/vitala89/Intentloom/pull/725).
-- **Objective:** Replace import-backed application barrel exports with direct
-  re-exports.
-- **Completed:** Stage A locked 17 imports, 258 names, 21 stars, 76 runtime
-  requests, value identities, the Neutron-only cycle, and 12 package exports.
-  Stage B measured 346 effective and 347 physical lines, with zero imports
-  and zero local implementations. The name set, stars, runtime order,
-  identities, cycle, and package exports match. The barrel baseline and
-  seven growth exceptions are removed. The Neutron exception stays.
-  Continuing an approved roadmap after the design merge is recorded in
-  [Design First](docs/governance/DESIGN_FIRST_POLICY.md).
-- **Validation:** `pnpm verify` passed: 431 files, 3630 passed, 3 skipped.
-  `pnpm deps:check` reported one grandfathered cycle and zero layer
-  violations. `pnpm docs:build` completed. `git diff --check` was clean.
-  Node v22.23.2 and pnpm 10.12.4.
-- **Not completed / risks:** The owner has not merged. P1 is not complete.
-  Moved names appear earlier in the export list. Graphify did not resolve
-  the barrel import edges.
-- **Next first action:** The owner reviews and merges the pull request. Do
-  not release or run the P1 gate.
