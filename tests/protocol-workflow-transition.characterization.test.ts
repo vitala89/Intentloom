@@ -30,7 +30,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 4229, physicalLines: 4517 };
+const barrelMetrics = { effectiveCodeLines: 4109, physicalLines: 4394 };
+const workflowTransitionMetrics = {
+  effectiveCodeLines: 173,
+  physicalLines: 181,
+};
 
 const workflowTransitionIntervalDefinition = `export interface WorkflowTransitionInterval {
   readonly from: string;
@@ -96,24 +100,62 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol workflow transition report (P2.B3 Stage A)", () => {
-  it("locks transition declarations in the barrel, baseline metrics, and package exports", () => {
+  it("locks transition extraction structure, baseline metrics, and package exports", () => {
     const source = readFileSync(indexPath, "utf8");
+    const transitionSource = readFileSync(workflowTransitionPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(workflowTransitionPath)).toBe(false);
-    expect(source).toContain(workflowTransitionIntervalDefinition);
-    expect(source).toContain(workflowTransitionIntervalsReportDefinition);
-    expect(source).toContain(
+    expect(
+      measureProductionSource(transitionSource, workflowTransitionPath),
+    ).toMatchObject(workflowTransitionMetrics);
+    expect(existsSync(workflowTransitionPath)).toBe(true);
+    expect(transitionSource).toContain(workflowTransitionIntervalDefinition);
+    expect(transitionSource).toContain(
+      workflowTransitionIntervalsReportDefinition,
+    );
+    expect(transitionSource).toContain(
       validateWorkflowTransitionIntervalsReportSignature,
     );
-    expect(source).toContain(emptyTransitionsGuardMessage);
-    expect(source).toMatch(/^export interface WorkflowTransitionInterval \{/m);
-    expect(source).toMatch(
+    expect(transitionSource).toContain(emptyTransitionsGuardMessage);
+    expect(transitionSource).toContain(
+      'from "./workflow-summary-contracts.js"',
+    );
+    expect(transitionSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(transitionSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(transitionSource).toMatch(
+      /^export interface WorkflowTransitionInterval \{/m,
+    );
+    expect(transitionSource).toMatch(
       /^export interface WorkflowTransitionIntervalsReport \{/m,
     );
-    expect(source).toMatch(
+    expect(transitionSource).toMatch(
       /^export function validateWorkflowTransitionIntervalsReport\(/m,
+    );
+    expect(source).not.toContain(workflowTransitionIntervalDefinition);
+    expect(source).not.toContain(workflowTransitionIntervalsReportDefinition);
+    expect(source).not.toContain(
+      validateWorkflowTransitionIntervalsReportSignature,
+    );
+    expect(source).not.toContain(emptyTransitionsGuardMessage);
+    expect(source).toContain(
+      'from "./workflow-summary/workflow-summary-transition.js"',
+    );
+    expect(source).toContain(
+      "export type { WorkflowTransitionInterval, WorkflowTransitionIntervalsReport };",
+    );
+    expect(source).toContain(
+      "export { validateWorkflowTransitionIntervalsReport };",
+    );
+    expect(transitionSource).not.toMatch(
+      /^export (?:function|const|type|interface).*\breadTimestampCoverage\b/m,
+    );
+    expect(transitionSource).not.toMatch(
+      /^export (?:function|const|type|interface).*\breadTransition\b/m,
     );
 
     const packageJson = JSON.parse(
