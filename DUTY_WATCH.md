@@ -58,6 +58,24 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-14, AI infrastructure assurance proposal
+
+- **Status:** partial; planning documentation prepared, validation pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/ai-infrastructure-assurance`.
+- **Objective:** Record the Owner-requested AI security, retrieval, orchestration
+  and evaluation planning direction without changing active sequencing.
+- **Completed:** Added the
+  [AI Infrastructure Assurance plan](docs/roadmap/AI_INFRASTRUCTURE_ASSURANCE_PLAN.md)
+  and roadmap/index links. Reused existing milestone and authority boundaries.
+- **Validation:** Targeted source/document inspection and documentation
+  boundary checks; local pnpm checks unavailable in this session.
+- **Not completed / risks:** Independent review, CI and AIA-0 reconciliation
+  pending. No new dependencies, runtime changes or implementation approval.
+  Security details require private reporting under SECURITY.md.
+- **Next first action:** Verify documentation and CI, review the proposal,
+  then obtain Owner authorization for AIA-0. Keep active P2 work unchanged.
+
 ### 2026-12-14, P2.B2 workflow contracts extraction
 
 - **Status:** complete for B2 delivery. Owner merge is pending.
@@ -244,25 +262,3 @@ month, newest first. They are history, not current authority.
   the barrel import edges.
 - **Next first action:** The owner reviews and merges the pull request. Do
   not release or run the P1 gate.
-
-### 2026-12-13, Export-only application barrel design
-
-- **Status:** complete for design preparation. Implementation has not started.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `docs/export-only-application-barrel`,
-  [PR #724](https://github.com/vitala89/Intentloom/pull/724).
-- **Objective:** Close P1K.16 from merged evidence and publish the P1K.17
-  export-only barrel design.
-- **Completed:** Recorded PRs #721, #722, and #723. Measured the formatted
-  export-from model at 346 effective and 347 physical lines. Neutron-only
-  SCC membership and zero layer violations stay.
-  [Section 31](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#31-p1k17-export-only-application-barrel--design-first-gate).
-- **Validation:** `pnpm verify` passed: 430 files, 3628 passed, 3 skipped.
-  `pnpm deps:check` reported one grandfathered cycle and zero layer
-  violations. `pnpm docs:build` completed. `git diff --check` was clean.
-  Main CI on `8c7522e` is linked from section 31.
-- **Not completed / risks:** Owner approval, Stage A, and Stage B have not
-  started. Moved names appear earlier in the export list. Initialization
-  order stays.
-- **Next first action:** The owner reviews section 31. Do not edit production
-  code, add tests, merge, release, or run the P1 gate.

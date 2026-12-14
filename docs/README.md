@@ -111,6 +111,7 @@ It is history, not current authority.
 - [Controlled Agent Learning and Procedural Memory](concepts/CONTROLLED_AGENT_LEARNING_AND_PROCEDURAL_MEMORY.md)
 - [Security Analysis and Remediation](concepts/SECURITY_ANALYSIS_AND_REMEDIATION.md)
 - [Memory and Security Roadmap](roadmap/MEMORY_AND_SECURITY_ROADMAP.md)
+- [AI Infrastructure Assurance](roadmap/AI_INFRASTRUCTURE_ASSURANCE_PLAN.md)
 - [Controlled Agent Learning Roadmap](roadmap/CONTROLLED_AGENT_LEARNING_ROADMAP.md)
 - [Public Monorepo Evolution Plan](roadmap/PUBLIC_MONOREPO_EVOLUTION_PLAN.md)
 

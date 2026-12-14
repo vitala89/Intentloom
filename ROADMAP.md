@@ -8,6 +8,13 @@ review, knowledge, automation and [Desktop experience design](docs/desktop/PROJE
 It composes existing roadmap directions and does not change active milestones,
 implementation authorization, or Design First gates.
 
+## Proposed AI infrastructure assurance
+
+[AI Infrastructure Assurance](docs/roadmap/AI_INFRASTRUCTURE_ASSURANCE_PLAN.md)
+coordinates security, model and agent interoperability, retrieval, evals and
+production-readiness evidence across existing milestones. It is a proposal,
+not implementation authorization or a change to the stabilization sequence.
+
 ## Near-term release path
 
 The milestones below are compatibility and evidence gates, not promised dates.
