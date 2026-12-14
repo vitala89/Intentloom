@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-14, P2.B1 lifecycle contracts extraction
+
+- **Status:** complete for B1 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-lifecycle-contracts`,
+  [PR #729](https://github.com/vitala89/Intentloom/pull/729).
+- **Objective:** Extract `TrustClass` and `RetentionState` under
+  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B0 as merged
+  ([PR #728](https://github.com/vitala89/Intentloom/pull/728) /
+  `d128df1`). Stage A locked unions, public type imports, consumer
+  compatibility, barrel 4243/4535, zero protocol SCCs. Stage B moved
+  types to `lifecycle/lifecycle-contracts.ts` (6/7); `index.ts` is
+  4242/4533 with type-only import and explicit type re-exports; quality
+  baseline lowered; no subpath. Public API and Neutron topology
+  preserved.
+- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (433 files, 3640 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
+  pull request.
+- **Not completed / risks:** Owner merges only. B2–B22 not started.
+- **Next first action:** Owner reviews and merges the B1 PR. Do not
+  start B2, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-14, P2.B0 private protocol value helpers
 
 - **Status:** complete for B0 delivery. Owner merge is pending.
@@ -236,25 +261,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** The owner reviews the scoped suppressions in
   PR #722 and merges it. Do not revert the implementation and do not start
   P1K.17.
-
-### 2026-12-12, Adoption import retarget review correction
-
-- **Status:** complete for the review correction and local verification.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/adoption-import-retarget`,
-  [PR #721](https://github.com/vitala89/Intentloom/pull/721).
-- **Objective:** Replace the two file-wide `no-shadow` disables with
-  function-scoped suppressions.
-- **Completed:** Scoped the rule to `adoptGeneratedFiles`,
-  `applyPermittedAdoptionSync`, and the three workspace proposal operations.
-  Each comment names the rule, the one-parameter shadow, the owner, and the
-  review trigger. Approved function hashes are unchanged.
-- **Validation:** `pnpm verify` passed: 430 files, 3628 passed, 3 skipped.
-  `pnpm deps:check` reported one grandfathered cycle and zero layer
-  violations. `git diff --check` was clean. Section 30.8 records adoption
-  240 / 256 and workspace lifecycle 165 / 180.
-- **Not completed / risks:** Hosted checks on the correction are pending.
-  Merge and P1K.17 have not started. The next edit to a suppressed function
-  should rename its port parameter and remove that suppression.
-- **Next first action:** Review the function-scoped suppressions in PR #721.
-  Do not merge and do not start P1K.17.

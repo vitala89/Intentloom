@@ -120,15 +120,17 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Packages stabilization P2 B0 is in review.** P1 is complete
+1. **Packages stabilization P2 B1 is in review.** P1 is complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Revision 4 design is merged
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)). B0
-   extracts private protocol value helpers
-   ([PR #728](https://github.com/vitala89/Intentloom/pull/728)) per
+   private value helpers merged
+   ([PR #728](https://github.com/vitala89/Intentloom/pull/728) as
+   `d128df1`). B1 lifecycle contracts are in review
+   ([PR #729](https://github.com/vitala89/Intentloom/pull/729)) per
    [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
-   Do not start B1–B22, P3 through P6, Undo U4, Desktop Undo U5, or
+   Do not start B2–B22, P3 through P6, Undo U4, Desktop Undo U5, or
    AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
