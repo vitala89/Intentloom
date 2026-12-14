@@ -32,7 +32,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 4242, physicalLines: 4533 };
+const barrelMetrics = { effectiveCodeLines: 4229, physicalLines: 4517 };
+const workflowContractsMetrics = {
+  effectiveCodeLines: 26,
+  physicalLines: 31,
+};
 
 const engineeringWorkflowCaseTypeDefinition = `export type EngineeringWorkflowCaseType =
   "pull-request" | "release" | "incident" | "migration" | "agent-task";`;
@@ -54,7 +58,7 @@ const engineeringCaseTypesDefinition = `const engineeringCaseTypes: readonly Eng
   "agent-task",
 ];`;
 
-const engineeringCaseTypeDefinition = `function engineeringCaseType(
+const engineeringCaseTypeDefinition = `export function engineeringCaseType(
   value: unknown,
   field: string,
 ): EngineeringWorkflowCaseType {
@@ -102,17 +106,38 @@ function thrownProtocolError(run: () => unknown): {
 describe("protocol workflow contracts (P2.B2 Stage A)", () => {
   it("locks shared workflow type contracts, barrel metrics, and package exports", () => {
     const source = readFileSync(indexPath, "utf8");
+    const workflowSource = readFileSync(workflowContractsPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(source).toContain(engineeringWorkflowCaseTypeDefinition);
-    expect(source).toContain(workflowTimestampCoverageDefinition);
-    expect(source).toContain(workflowElapsedMinutesDefinition);
-    expect(source).toContain(engineeringCaseTypesDefinition);
-    expect(source).toContain(engineeringCaseTypeDefinition);
-    expect(source).toMatch(/^export type EngineeringWorkflowCaseType =/m);
-    expect(source).toMatch(/^export type WorkflowTimestampCoverage =/m);
-    expect(source).toMatch(/^export interface WorkflowElapsedMinutes \{/m);
+    expect(
+      measureProductionSource(workflowSource, workflowContractsPath),
+    ).toMatchObject(workflowContractsMetrics);
+    expect(workflowSource).toContain(engineeringWorkflowCaseTypeDefinition);
+    expect(workflowSource).toContain(workflowTimestampCoverageDefinition);
+    expect(workflowSource).toContain(workflowElapsedMinutesDefinition);
+    expect(workflowSource).toContain(engineeringCaseTypesDefinition);
+    expect(workflowSource).toContain(engineeringCaseTypeDefinition);
+    expect(workflowSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(workflowSource).toContain('from "../protocol-validation-error.js"');
+    expect(source).not.toContain(engineeringWorkflowCaseTypeDefinition);
+    expect(source).not.toContain(workflowTimestampCoverageDefinition);
+    expect(source).not.toContain(workflowElapsedMinutesDefinition);
+    expect(source).not.toContain(engineeringCaseTypesDefinition);
+    expect(source).not.toContain(engineeringCaseTypeDefinition);
+    expect(source).toContain(
+      'from "./workflow-summary/workflow-summary-contracts.js"',
+    );
+    expect(source).toContain(
+      "export type {\n  EngineeringWorkflowCaseType,\n  WorkflowElapsedMinutes,\n  WorkflowTimestampCoverage,\n};",
+    );
+    expect(source).not.toMatch(
+      /export\s+(?:type\s+)?\{[^}]*\bengineeringCaseType\b/,
+    );
+    expect(source).not.toMatch(/\bexport\s+.*\bengineeringCaseTypes\b/);
+    expect(workflowSource).not.toMatch(/\bexport\s+.*\bengineeringCaseTypes\b/);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),

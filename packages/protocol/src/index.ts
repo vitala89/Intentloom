@@ -46,8 +46,19 @@ import type {
   RetentionState,
   TrustClass,
 } from "./lifecycle/lifecycle-contracts.js";
+import {
+  engineeringCaseType,
+  type EngineeringWorkflowCaseType,
+  type WorkflowElapsedMinutes,
+  type WorkflowTimestampCoverage,
+} from "./workflow-summary/workflow-summary-contracts.js";
 
 export type { RetentionState, TrustClass };
+export type {
+  EngineeringWorkflowCaseType,
+  WorkflowElapsedMinutes,
+  WorkflowTimestampCoverage,
+};
 
 import type {
   QualityCatalogRequest,
@@ -3716,8 +3727,6 @@ export function validateNeutronSubagentTaskRecord(
   };
 }
 
-export type EngineeringWorkflowCaseType =
-  "pull-request" | "release" | "incident" | "migration" | "agent-task";
 export type EngineeringRuleSeverity = "error" | "warning" | "info";
 export type EngineeringRuleConditionType =
   | "required-activity"
@@ -3802,13 +3811,6 @@ export interface GenericTimeline {
   readonly events: readonly TimelineEventRef[];
 }
 
-const engineeringCaseTypes: readonly EngineeringWorkflowCaseType[] = [
-  "pull-request",
-  "release",
-  "incident",
-  "migration",
-  "agent-task",
-];
 const engineeringConditionTypes: readonly EngineeringRuleConditionType[] = [
   "required-activity",
   "forbidden-activity",
@@ -3828,16 +3830,6 @@ const engineeringStatuses: readonly EngineeringConformanceStatus[] = [
   "ambiguous-evidence",
   "unsupported",
 ];
-
-function engineeringCaseType(
-  value: unknown,
-  field: string,
-): EngineeringWorkflowCaseType {
-  const candidate = stringValue(value, field) as EngineeringWorkflowCaseType;
-  if (!engineeringCaseTypes.includes(candidate))
-    throw new ProtocolValidationError(-32602, `invalid ${field}`);
-  return candidate;
-}
 
 function engineeringRemediation(
   value: unknown,
@@ -4071,8 +4063,6 @@ export function validateEngineeringConformanceReport(
   };
 }
 
-export type WorkflowTimestampCoverage = "complete" | "partial" | "unavailable";
-
 export interface WorkflowVariant {
   readonly variantId: string;
   readonly activities: readonly string[];
@@ -4163,12 +4153,6 @@ export function validateWorkflowVariantSummaryReport(
       };
     }),
   };
-}
-
-export interface WorkflowElapsedMinutes {
-  readonly minimum: number;
-  readonly median: number;
-  readonly maximum: number;
 }
 
 export interface WorkflowDurationSummaryReport {
