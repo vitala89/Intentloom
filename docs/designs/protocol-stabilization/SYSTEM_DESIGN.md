@@ -6,9 +6,12 @@
 [PR #728](https://github.com/vitala89/Intentloom/pull/728) on
 `d128df1f9f932c3494cb6aa39c2b89c8ed4ae4f4`. B1 merged as
 [PR #729](https://github.com/vitala89/Intentloom/pull/729) on
-`a6e65b6643c624ba0a81506cc8f7c9f307b9a04c`. B2 workflow contracts are
-in review as [PR #730](https://github.com/vitala89/Intentloom/pull/730).
-B3–B22 have not started.
+`a6e65b6643c624ba0a81506cc8f7c9f307b9a04c`. B2 merged as
+[PR #730](https://github.com/vitala89/Intentloom/pull/730) on
+`9e007d6c8f59bcf5ff138d182b8a92676cc24231`. B3 workflow transition
+report is in review as
+[PR #731](https://github.com/vitala89/Intentloom/pull/731). B4–B22 have
+not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

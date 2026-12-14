@@ -52,6 +52,11 @@ import {
   type WorkflowElapsedMinutes,
   type WorkflowTimestampCoverage,
 } from "./workflow-summary/workflow-summary-contracts.js";
+import {
+  validateWorkflowTransitionIntervalsReport,
+  type WorkflowTransitionInterval,
+  type WorkflowTransitionIntervalsReport,
+} from "./workflow-summary/workflow-summary-transition.js";
 
 export type { RetentionState, TrustClass };
 export type {
@@ -59,6 +64,8 @@ export type {
   WorkflowElapsedMinutes,
   WorkflowTimestampCoverage,
 };
+export type { WorkflowTransitionInterval, WorkflowTransitionIntervalsReport };
+export { validateWorkflowTransitionIntervalsReport };
 
 import type {
   QualityCatalogRequest,
@@ -4383,135 +4390,5 @@ export function validateWorkflowRepetitionSummaryReport(
     caseType: engineeringCaseType(value.caseType, "caseType"),
     timelineCount,
     repeatedActivities,
-  };
-}
-
-export interface WorkflowTransitionInterval {
-  readonly from: string;
-  readonly to: string;
-  readonly intervalCount: number;
-  readonly observableCaseCount: number;
-  readonly elapsedMinutes: WorkflowElapsedMinutes;
-}
-
-export interface WorkflowTransitionIntervalsReport {
-  readonly operationVersion: 1;
-  readonly caseType: EngineeringWorkflowCaseType;
-  readonly timelineCount: number;
-  readonly timestampCoverage: WorkflowTimestampCoverage;
-  readonly observableIntervalCount: number;
-  readonly transitions: readonly WorkflowTransitionInterval[];
-}
-
-export function validateWorkflowTransitionIntervalsReport(
-  value: unknown,
-): WorkflowTransitionIntervalsReport {
-  if (
-    !isObject(value) ||
-    value.operationVersion !== 1 ||
-    !Array.isArray(value.transitions)
-  )
-    throw new ProtocolValidationError(
-      -32602,
-      "workflow transition intervals report is invalid",
-    );
-  const timestampCoverage = stringValue(
-    value.timestampCoverage,
-    "timestampCoverage",
-  ) as WorkflowTimestampCoverage;
-  if (
-    !(["complete", "partial", "unavailable"] as const).includes(
-      timestampCoverage,
-    )
-  )
-    throw new ProtocolValidationError(-32602, "invalid timestampCoverage");
-  const integer = (field: "timelineCount" | "observableIntervalCount") => {
-    const result = value[field];
-    if (typeof result !== "number" || !Number.isInteger(result) || result < 0)
-      throw new ProtocolValidationError(
-        -32602,
-        `${field} must be a non-negative integer`,
-      );
-    return result;
-  };
-  const timelineCount = integer("timelineCount");
-  const observableIntervalCount = integer("observableIntervalCount");
-  if (timelineCount < 2)
-    throw new ProtocolValidationError(
-      -32602,
-      "timelineCount must be at least two",
-    );
-  let countedIntervals = 0;
-  const transitions = value.transitions.map((transition, index) => {
-    if (!isObject(transition))
-      throw new ProtocolValidationError(
-        -32602,
-        `transitions[${index}] is invalid`,
-      );
-    const from = stringValue(transition.from, `transitions[${index}].from`);
-    const to = stringValue(transition.to, `transitions[${index}].to`);
-    const intervalCount = transition.intervalCount;
-    const observableCaseCount = transition.observableCaseCount;
-    if (
-      typeof intervalCount !== "number" ||
-      !Number.isInteger(intervalCount) ||
-      intervalCount < 1 ||
-      typeof observableCaseCount !== "number" ||
-      !Number.isInteger(observableCaseCount) ||
-      observableCaseCount < 1 ||
-      observableCaseCount > timelineCount
-    )
-      throw new ProtocolValidationError(
-        -32602,
-        `transitions[${index}] counts are invalid`,
-      );
-    if (!isObject(transition.elapsedMinutes))
-      throw new ProtocolValidationError(
-        -32602,
-        `transitions[${index}].elapsedMinutes is invalid`,
-      );
-    const elapsedObject = transition.elapsedMinutes;
-    const metric = (field: keyof WorkflowElapsedMinutes) => {
-      const result = elapsedObject[field];
-      if (typeof result !== "number" || !Number.isFinite(result) || result < 0)
-        throw new ProtocolValidationError(
-          -32602,
-          `transitions[${index}].elapsedMinutes.${field} is invalid`,
-        );
-      return result;
-    };
-    const elapsedMinutes = {
-      minimum: metric("minimum"),
-      median: metric("median"),
-      maximum: metric("maximum"),
-    };
-    if (
-      elapsedMinutes.minimum > elapsedMinutes.median ||
-      elapsedMinutes.median > elapsedMinutes.maximum
-    )
-      throw new ProtocolValidationError(
-        -32602,
-        `transitions[${index}].elapsedMinutes values are not ordered`,
-      );
-    countedIntervals += intervalCount;
-    return { from, to, intervalCount, observableCaseCount, elapsedMinutes };
-  });
-  if (countedIntervals !== observableIntervalCount)
-    throw new ProtocolValidationError(
-      -32602,
-      "transition interval counts do not match observableIntervalCount",
-    );
-  if (observableIntervalCount === 0 && transitions.length > 0)
-    throw new ProtocolValidationError(
-      -32602,
-      "transitions must be empty when no intervals are observable",
-    );
-  return {
-    operationVersion: 1,
-    caseType: engineeringCaseType(value.caseType, "caseType"),
-    timelineCount,
-    timestampCoverage,
-    observableIntervalCount,
-    transitions,
   };
 }

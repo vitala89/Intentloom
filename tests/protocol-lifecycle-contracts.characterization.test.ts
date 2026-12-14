@@ -30,7 +30,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 4229, physicalLines: 4517 };
+const barrelMetrics = { effectiveCodeLines: 4109, physicalLines: 4394 };
 const lifecycleMetrics = { effectiveCodeLines: 6, physicalLines: 7 };
 
 const trustClassDefinition = `export type TrustClass =

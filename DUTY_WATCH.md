@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-14, P2.B3 workflow transition report extraction
+
+- **Status:** complete for B3 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-workflow-transition`,
+  [PR #731](https://github.com/vitala89/Intentloom/pull/731).
+- **Objective:** Extract the workflow transition intervals report under
+  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B2 as merged
+  ([PR #730](https://github.com/vitala89/Intentloom/pull/730) /
+  `9e007d6`). Stage A locked
+  `validateWorkflowTransitionIntervalsReport` through the public API,
+  barrel 4229/4517, zero protocol SCCs. Stage B moved three declarations
+  to `workflow-summary/workflow-summary-transition.ts` (173/181), split
+  the validator under the 80-line hard limit, and lowered `index.ts` to
+  4109/4394 with explicit re-exports only; no subpath; helpers stay
+  private. Public API and Neutron topology preserved.
+- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (435 files, 3646 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
+  pull request.
+- **Not completed / risks:** Owner merges only. B4–B22 not started.
+- **Next first action:** Owner reviews and merges the B3 PR. Do not
+  start B4, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-14, AI infrastructure assurance proposal
 
 - **Status:** partial; planning documentation prepared, validation pending.
@@ -78,7 +104,7 @@ month, newest first. They are history, not current authority.
 
 ### 2026-12-14, P2.B2 workflow contracts extraction
 
-- **Status:** complete for B2 delivery. Owner merge is pending.
+- **Status:** complete for B2 delivery. Merged on main as `9e007d6`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `refactor/protocol-workflow-contracts`,
   [PR #730](https://github.com/vitala89/Intentloom/pull/730).
@@ -99,9 +125,8 @@ month, newest first. They are history, not current authority.
   `pnpm deps:check`; `pnpm verify` (434 files, 3643 passed);
   `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
   pull request.
-- **Not completed / risks:** Owner merges only. B3–B22 not started.
-- **Next first action:** Owner reviews and merges the B2 PR. Do not
-  start B3, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+- **Not completed / risks:** None for B2. B3 follows separately.
+- **Next first action:** Continue from the B3 watch entry.
 
 ### 2026-12-14, P2.B1 lifecycle contracts extraction
 
@@ -236,29 +261,3 @@ month, newest first. They are history, not current authority.
   remains. No release.
 - **Next first action:** Owner reviews and merges the documentation pull
   request. Do not start P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-13, Export-only application barrel implementation
-
-- **Status:** complete for implementation review. Owner merge is pending.
-- **Agent/tool:** Cursor (Grok 4.7).
-- **Branch / PR:** `refactor/export-only-application-barrel`,
-  [PR #725](https://github.com/vitala89/Intentloom/pull/725).
-- **Objective:** Replace import-backed application barrel exports with direct
-  re-exports.
-- **Completed:** Stage A locked 17 imports, 258 names, 21 stars, 76 runtime
-  requests, value identities, the Neutron-only cycle, and 12 package exports.
-  Stage B measured 346 effective and 347 physical lines, with zero imports
-  and zero local implementations. The name set, stars, runtime order,
-  identities, cycle, and package exports match. The barrel baseline and
-  seven growth exceptions are removed. The Neutron exception stays.
-  Continuing an approved roadmap after the design merge is recorded in
-  [Design First](docs/governance/DESIGN_FIRST_POLICY.md).
-- **Validation:** `pnpm verify` passed: 431 files, 3630 passed, 3 skipped.
-  `pnpm deps:check` reported one grandfathered cycle and zero layer
-  violations. `pnpm docs:build` completed. `git diff --check` was clean.
-  Node v22.23.2 and pnpm 10.12.4.
-- **Not completed / risks:** The owner has not merged. P1 is not complete.
-  Moved names appear earlier in the export list. Graphify did not resolve
-  the barrel import edges.
-- **Next first action:** The owner reviews and merges the pull request. Do
-  not release or run the P1 gate.
