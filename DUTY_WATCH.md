@@ -58,10 +58,38 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-15, P2.B6 workspace conversation extraction
+
+- **Status:** complete for B6 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-workspace-conversation`,
+  [PR #736](https://github.com/vitala89/Intentloom/pull/736).
+- **Objective:** Extract workspace conversation contracts under
+  Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B5 correction as merged
+  ([PR #735](https://github.com/vitala89/Intentloom/pull/735) /
+  `87771a63`). Stage A locked modes, roles, messages, errors,
+  precedence, permissive whitespace/timestamps, exports, and barrel
+  3534/3801. Stage B moved four declarations to
+  `workspace-conversation/workspace-conversation-record.ts` (74/82)
+  and lowered `index.ts` to 3474/3733 with explicit re-exports only;
+  no subpath; Neutron Subagent block untouched. Public API and Neutron
+  topology preserved. AI Infrastructure Assurance roadmap from
+  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
+- **Validation:** Characterization suites; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (444 files, 3665 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
+  pull request.
+- **Not completed / risks:** Owner merges only. B7–B22 not started.
+- **Next first action:** Owner reviews and merges the B6 PR. Do not
+  start B7, AIA-0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-15, P2.B5 independent review correction
 
-- **Status:** complete for the precedence correction. Owner merge is
-  pending.
+- **Status:** complete for the precedence correction. Merged on main as
+  `87771a63`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `fix/protocol-engineering-condition-precedence`,
   [PR #735](https://github.com/vitala89/Intentloom/pull/735).
@@ -76,12 +104,11 @@ month, newest first. They are history, not current authority.
   size 369/381; helpers remain private and under the 80-line limit.
 - **Validation:** Focused engineering tests; `pnpm deps:check`; graph
   checks via characterization; full gate evidence in the correction PR.
-  Post-merge Compatibility on `2b5ea351` was still incomplete at
-  preflight (macos Node 22 queued); prior B4 main Compatibility failed
-  from a cancelled macos job, not a package regression.
-- **Not completed / risks:** Owner merges only. B6–B22 not started.
-- **Next first action:** Owner reviews and merges the correction PR.
-  Do not start B6, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+  Post-merge Compatibility, Documentation, and CodeQL succeeded on
+  `87771a63`.
+- **Not completed / risks:** None for the correction. B6 follows
+  separately.
+- **Next first action:** Continue from the B6 watch entry.
 
 ### 2026-12-15, P2.B5 engineering conformance extraction
 
@@ -254,7 +281,8 @@ month, newest first. They are history, not current authority.
 
 ### 2026-12-13, Protocol stabilization design Revision 4
 
-- **Status:** complete for design revision. Owner merge is pending.
+- **Status:** complete for design revision. Merged on main with
+  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
 - **Agent/tool:** Cursor (Grok).
 - **Branch / PR:** `docs/protocol-stabilization-design`,
   [PR #727](https://github.com/vitala89/Intentloom/pull/727).
@@ -266,18 +294,6 @@ month, newest first. They are history, not current authority.
   protocol SCC or layer violation fails the slice. No second engine.
   B0–B22 order and Rev 3/4 architecture unchanged.
 - **Validation:** Local checks in the pull request. Documentation only.
-- **Not completed / risks:** Owner review and merge. No implementation.
-- **Next first action:** Owner reviews Revision 4 on PR #727. Do not
-  start B0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-13, Protocol stabilization design Revision 3
-
-- **Status:** complete for design revision. Superseded by Revision 4.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/protocol-stabilization-design`,
-  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
-- **Objective:** Complete the B-slice dependency DAG on accepted Rev 2.
-- **Completed:** B1 lifecycle; finding before policy; B0–B22 declared DAG.
-- **Validation:** Local checks in the pull request. Documentation only.
-- **Not completed / risks:** Superseded by the Revision 4 entry above.
-- **Next first action:** Read the Revision 4 entry above.
+- **Not completed / risks:** None for the design. Implementation
+  continues from the B6 watch entry.
+- **Next first action:** Continue from the B6 watch entry.
