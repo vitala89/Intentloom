@@ -30,7 +30,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3534, physicalLines: 3801 };
+const barrelMetrics = { effectiveCodeLines: 3474, physicalLines: 3733 };
+const workspaceConversationMetrics = {
+  effectiveCodeLines: 74,
+  physicalLines: 82,
+};
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -111,29 +115,54 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol workspace conversation (P2.B6 Stage A)", () => {
-  it("locks workspace conversation declarations in the barrel, baseline metrics, and package exports", async () => {
+  it("locks workspace conversation extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const conversationSource = readFileSync(workspaceConversationPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(workspaceConversationPath)).toBe(false);
-    expect(source).toContain(agentWorkspaceModeDefinition);
-    expect(source).toContain(workspaceMessageDefinition);
-    expect(source).toContain(workspaceConversationRecordDefinition);
-    expect(source).toContain(validateWorkspaceConversationRecordSignature);
-    expect(source).toContain(neutronSubagentRoleDefinition);
-    expect(source).toMatch(/^export type AgentWorkspaceMode =/m);
-    expect(source).toMatch(/^export interface WorkspaceMessage \{/m);
-    expect(source).toMatch(/^export interface WorkspaceConversationRecord \{/m);
-    expect(source).toMatch(
+    expect(
+      measureProductionSource(conversationSource, workspaceConversationPath),
+    ).toMatchObject(workspaceConversationMetrics);
+    expect(existsSync(workspaceConversationPath)).toBe(true);
+    expect(conversationSource).toContain(agentWorkspaceModeDefinition);
+    expect(conversationSource).toContain(workspaceMessageDefinition);
+    expect(conversationSource).toContain(workspaceConversationRecordDefinition);
+    expect(conversationSource).toContain(
+      validateWorkspaceConversationRecordSignature,
+    );
+    expect(conversationSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(conversationSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(conversationSource).toMatch(/^export type AgentWorkspaceMode =/m);
+    expect(conversationSource).toMatch(
+      /^export interface WorkspaceMessage \{/m,
+    );
+    expect(conversationSource).toMatch(
+      /^export interface WorkspaceConversationRecord \{/m,
+    );
+    expect(conversationSource).toMatch(
       /^export function validateWorkspaceConversationRecord\(/m,
     );
+    expect(conversationSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(agentWorkspaceModeDefinition);
+    expect(source).not.toContain(workspaceMessageDefinition);
+    expect(source).not.toContain(workspaceConversationRecordDefinition);
+    expect(source).not.toContain(validateWorkspaceConversationRecordSignature);
+    expect(source).toContain(
+      'from "./workspace-conversation/workspace-conversation-record.js"',
+    );
+    expect(source).toContain(
+      "export type {\n  AgentWorkspaceMode,\n  WorkspaceConversationRecord,\n  WorkspaceMessage,\n};",
+    );
+    expect(source).toContain("export { validateWorkspaceConversationRecord };");
+    expect(source).toContain(neutronSubagentRoleDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toMatch(
       /^export function validateNeutronSubagentTaskRecord\(/m,
-    );
-    expect(source.indexOf(agentWorkspaceModeDefinition)).toBeLessThan(
-      source.indexOf(neutronSubagentRoleDefinition),
     );
 
     const packageJson = JSON.parse(
