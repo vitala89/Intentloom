@@ -58,9 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-15, P2.B5 independent review correction
+
+- **Status:** complete for the precedence correction. Owner merge is
+  pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `fix/protocol-engineering-condition-precedence`,
+  correction PR pending link in follow-up if needed.
+- **Objective:** Restore baseline rejection precedence after B5
+  extraction ([PR #734](https://github.com/vitala89/Intentloom/pull/734)
+  merged as `2b5ea351`).
+- **Completed:** Separated condition-type validation from optional
+  condition-field parsing so `condition.sequence` runs at the original
+  condition property position after severity, remediation, ruleId,
+  caseType, and title. Added five precedence regression tests. Audited
+  timeline and report helpers: no equivalent precedence change. Module
+  size 369/381; helpers remain private and under the 80-line limit.
+- **Validation:** Focused engineering tests; `pnpm deps:check`; graph
+  checks via characterization; full gate evidence in the correction PR.
+  Post-merge Compatibility on `2b5ea351` was still incomplete at
+  preflight (macos Node 22 queued); prior B4 main Compatibility failed
+  from a cancelled macos job, not a package regression.
+- **Not completed / risks:** Owner merges only. B6–B22 not started.
+- **Next first action:** Owner reviews and merges the correction PR.
+  Do not start B6, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-15, P2.B5 engineering conformance extraction
 
-- **Status:** complete for B5 delivery. Owner merge is pending.
+- **Status:** complete. Merged on main as `2b5ea351`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `refactor/protocol-engineering-conformance`,
   [PR #734](https://github.com/vitala89/Intentloom/pull/734).
@@ -83,9 +108,9 @@ month, newest first. They are history, not current authority.
   `pnpm deps:check`; `pnpm verify` (442 files, 3657 passed);
   `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
   pull request.
-- **Not completed / risks:** Owner merges only. B6–B22 not started.
-- **Next first action:** Owner reviews and merges the B5 PR. Do not
-  start B6, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+- **Not completed / risks:** Independent review requested a precedence
+  correction after merge; see the newer correction entry.
+- **Next first action:** Continue from the correction watch entry.
 
 ### 2026-12-14, P2.B4 workflow reports extraction
 
@@ -256,18 +281,3 @@ month, newest first. They are history, not current authority.
 - **Validation:** Local checks in the pull request. Documentation only.
 - **Not completed / risks:** Superseded by the Revision 4 entry above.
 - **Next first action:** Read the Revision 4 entry above.
-
-### 2026-12-13, Protocol stabilization design Revision 2
-
-- **Status:** complete for design revision. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/protocol-stabilization-design`,
-  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
-- **Objective:** Resolve independent review findings on the P2A design.
-- **Completed:** B0 moved to `protocol-value/`; shared workflow
-  contracts before transition; subagent block kept in `index.ts`;
-  quality parsers assigned; measured forecasts and exact export map;
-  PR-01/PR-06/PR-09 tightened.
-- **Validation:** Local checks in the pull request. Documentation only.
-- **Not completed / risks:** Superseded by Revision 3 on the same PR.
-- **Next first action:** Read the Revision 3 entry above.
