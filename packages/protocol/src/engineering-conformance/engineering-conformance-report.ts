@@ -128,10 +128,10 @@ function engineeringRemediation(
   };
 }
 
-function readEngineeringRuleCondition(
+function readEngineeringRuleConditionType(
   condition: Record<string, unknown>,
   index: number,
-): EngineeringRuleCondition {
+): EngineeringRuleConditionType {
   const conditionType = stringValue(
     condition.type,
     `rules[${index}].condition.type`,
@@ -141,6 +141,14 @@ function readEngineeringRuleCondition(
       -32602,
       `invalid rules[${index}].condition.type`,
     );
+  return conditionType;
+}
+
+function readEngineeringRuleConditionFields(
+  condition: Record<string, unknown>,
+  index: number,
+  conditionType: EngineeringRuleConditionType,
+): EngineeringRuleCondition {
   return {
     type: conditionType,
     ...(typeof condition.activity === "string" && condition.activity.length > 0
@@ -171,7 +179,7 @@ function readEngineeringRule(rule: unknown, index: number): EngineeringRule {
       -32602,
       `rule ${index} must include a condition`,
     );
-  const condition = readEngineeringRuleCondition(rule.condition, index);
+  const conditionType = readEngineeringRuleConditionType(rule.condition, index);
   const severity = stringValue(
     rule.severity,
     `rules[${index}].severity`,
@@ -190,7 +198,11 @@ function readEngineeringRule(rule: unknown, index: number): EngineeringRule {
     ...(typeof rule.description === "string" && rule.description.length > 0
       ? { description: rule.description }
       : {}),
-    condition,
+    condition: readEngineeringRuleConditionFields(
+      rule.condition,
+      index,
+      conditionType,
+    ),
     ...(remediation ? { remediation } : {}),
   };
 }
