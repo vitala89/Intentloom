@@ -23,8 +23,10 @@ private protocol value helpers merged
 ([PR #734](https://github.com/vitala89/Intentloom/pull/734) as
 `2b5ea351`). B5 condition-precedence correction merged
 ([PR #735](https://github.com/vitala89/Intentloom/pull/735) as
-`87771a63`). B6 workspace conversation is in review as
-[PR #736](https://github.com/vitala89/Intentloom/pull/736). B7–B22,
+`87771a63`). B6 workspace conversation merged
+([PR #736](https://github.com/vitala89/Intentloom/pull/736) as
+`528216c9`). B7 security finding is in review as
+[PR #737](https://github.com/vitala89/Intentloom/pull/737). B8–B22,
 P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -298,9 +300,11 @@ merged on PR #727. B0 merged as
 [PR #734](https://github.com/vitala89/Intentloom/pull/734)
 (`2b5ea351`). B5 condition-precedence correction merged as
 [PR #735](https://github.com/vitala89/Intentloom/pull/735)
-(`87771a63`). B6 is in review as
-[PR #736](https://github.com/vitala89/Intentloom/pull/736).
-B7–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
+(`87771a63`). B6 merged as
+[PR #736](https://github.com/vitala89/Intentloom/pull/736)
+(`528216c9`). B7 is in review as
+[PR #737](https://github.com/vitala89/Intentloom/pull/737).
+B8–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
