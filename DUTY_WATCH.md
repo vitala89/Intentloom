@@ -109,6 +109,24 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** None for B3. B4 follows separately.
 - **Next first action:** Continue from the B4 watch entry.
 
+### 2026-12-14, AI infrastructure assurance proposal
+
+- **Status:** partial; planning documentation prepared, validation pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/ai-infrastructure-assurance`.
+- **Objective:** Record the Owner-requested AI security, retrieval, orchestration
+  and evaluation planning direction without changing active sequencing.
+- **Completed:** Added the
+  [AI Infrastructure Assurance plan](docs/roadmap/AI_INFRASTRUCTURE_ASSURANCE_PLAN.md)
+  and roadmap/index links. Reused existing milestone and authority boundaries.
+- **Validation:** Targeted source/document inspection and documentation
+  boundary checks; local pnpm checks unavailable in this session.
+- **Not completed / risks:** Independent review, CI and AIA-0 reconciliation
+  pending. No new dependencies, runtime changes or implementation approval.
+  Security details require private reporting under SECURITY.md.
+- **Next first action:** Verify documentation and CI, review the proposal,
+  then obtain Owner authorization for AIA-0. Keep active P2 work unchanged.
+
 ### 2026-12-14, P2.B2 workflow contracts extraction
 
 - **Status:** complete for B2 delivery. Merged on main as `9e007d6`.
@@ -244,27 +262,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merge remains. No release.
 - **Next first action:** Owner reviews and merges PR #726. Do not start
   P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-13, P1 gate final stabilization audit
-
-- **Status:** complete for documentation audit. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/p1-stabilization-closure`,
-  [PR #726](https://github.com/vitala89/Intentloom/pull/726).
-- **Objective:** Run the P1 gate against merged PR #725 and declare P1
-  complete only if every criterion PASSes.
-- **Completed:** Preflight matched `main` `843a063`, a clean tree, and green
-  hosted CI. The section 20 and section 14 matrix is all PASS in
-  [SYSTEM_DESIGN.md §32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
-  Reconciled `PROJECT_STATE.md`, program status, the stabilization README,
-  ratchets §14, and this handoff. AFS-6, P2–P6, Undo U4, and Desktop Undo
-  U5 stay deferred or unstarted.
-- **Validation:** `pnpm deps:check` → 1 grandfathered cycle, 0 layer
-  violations. `pnpm verify` → 431 files, 3630 passed, 3 skipped.
-  Topology and barrel surface tests passed. `pnpm docs:build` completed.
-  `pnpm verify:staged` and `git diff --check` were clean. Node v22.23.2,
-  pnpm 10.12.4.
-- **Not completed / risks:** Owner merge of this documentation pull request
-  remains. No release.
-- **Next first action:** Owner reviews and merges the documentation pull
-  request. Do not start P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
