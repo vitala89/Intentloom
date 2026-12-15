@@ -46,7 +46,6 @@ import type {
   TrustClass,
 } from "./lifecycle/lifecycle-contracts.js";
 import {
-  engineeringCaseType,
   type EngineeringWorkflowCaseType,
   type WorkflowElapsedMinutes,
   type WorkflowTimestampCoverage,
@@ -70,6 +69,24 @@ import {
   type WorkflowTransitionInterval,
   type WorkflowTransitionIntervalsReport,
 } from "./workflow-summary/workflow-summary-transition.js";
+import {
+  validateEngineeringConformanceReport,
+  validateEngineeringWorkflowPolicy,
+  validateGenericTimeline,
+  type EngineeringConformanceFinding,
+  type EngineeringConformanceReport,
+  type EngineeringConformanceStatus,
+  type EngineeringConformanceSummary,
+  type EngineeringEvidenceRef,
+  type EngineeringRule,
+  type EngineeringRuleCondition,
+  type EngineeringRuleConditionType,
+  type EngineeringRuleRemediation,
+  type EngineeringRuleSeverity,
+  type EngineeringWorkflowPolicy,
+  type GenericTimeline,
+  type TimelineEventRef,
+} from "./engineering-conformance/engineering-conformance-report.js";
 
 export type { RetentionState, TrustClass };
 export type {
@@ -95,6 +112,26 @@ export {
 };
 export type { WorkflowTransitionInterval, WorkflowTransitionIntervalsReport };
 export { validateWorkflowTransitionIntervalsReport };
+export type {
+  EngineeringConformanceFinding,
+  EngineeringConformanceReport,
+  EngineeringConformanceStatus,
+  EngineeringConformanceSummary,
+  EngineeringEvidenceRef,
+  EngineeringRule,
+  EngineeringRuleCondition,
+  EngineeringRuleConditionType,
+  EngineeringRuleRemediation,
+  EngineeringRuleSeverity,
+  EngineeringWorkflowPolicy,
+  GenericTimeline,
+  TimelineEventRef,
+};
+export {
+  validateEngineeringConformanceReport,
+  validateEngineeringWorkflowPolicy,
+  validateGenericTimeline,
+};
 
 import type {
   QualityCatalogRequest,
@@ -3760,341 +3797,5 @@ export function validateNeutronSubagentTaskRecord(
     createdAt: stringValue(value.createdAt, "createdAt"),
     completedAt:
       typeof value.completedAt === "string" ? value.completedAt : null,
-  };
-}
-
-export type EngineeringRuleSeverity = "error" | "warning" | "info";
-export type EngineeringRuleConditionType =
-  | "required-activity"
-  | "forbidden-activity"
-  | "ordered-sequence"
-  | "evidence-presence"
-  | "time-delta-threshold";
-export interface EngineeringRuleCondition {
-  readonly type: EngineeringRuleConditionType;
-  readonly activity?: string;
-  readonly sequence?: readonly string[];
-  readonly evidenceType?: string;
-  readonly maxMinutes?: number;
-}
-export interface EngineeringRuleRemediation {
-  readonly summary: string;
-  readonly actionableSteps: readonly string[];
-}
-export interface EngineeringRule {
-  readonly ruleId: string;
-  readonly caseType: EngineeringWorkflowCaseType;
-  readonly severity: EngineeringRuleSeverity;
-  readonly title: string;
-  readonly description?: string;
-  readonly condition: EngineeringRuleCondition;
-  readonly remediation?: EngineeringRuleRemediation;
-}
-export interface EngineeringWorkflowPolicy {
-  readonly schemaVersion: "1";
-  readonly policyId: string;
-  readonly description?: string;
-  readonly rules: readonly EngineeringRule[];
-}
-export type EngineeringConformanceStatus =
-  | "pass"
-  | "violation"
-  | "missing-evidence"
-  | "ambiguous-evidence"
-  | "unsupported";
-export interface EngineeringEvidenceRef {
-  readonly source: string;
-  readonly sourceId: string;
-  readonly timestamp?: string;
-}
-export interface EngineeringConformanceFinding {
-  readonly ruleId: string;
-  readonly caseType: EngineeringWorkflowCaseType;
-  readonly severity: EngineeringRuleSeverity;
-  readonly status: EngineeringConformanceStatus;
-  readonly title: string;
-  readonly evidence: readonly EngineeringEvidenceRef[];
-  readonly remediation?: EngineeringRuleRemediation;
-}
-export interface EngineeringConformanceSummary {
-  readonly totalRules: number;
-  readonly passed: number;
-  readonly violations: number;
-  readonly missingEvidence: number;
-  readonly ambiguousEvidence: number;
-  readonly unsupported: number;
-}
-export interface EngineeringConformanceReport {
-  readonly operationVersion: 1;
-  readonly policyId: string;
-  readonly evaluatedAt: string;
-  readonly caseType: EngineeringWorkflowCaseType;
-  readonly caseId: string;
-  readonly summary: EngineeringConformanceSummary;
-  readonly findings: readonly EngineeringConformanceFinding[];
-}
-export interface TimelineEventRef {
-  readonly activity: string;
-  readonly source: string;
-  readonly sourceId: string;
-  readonly timestamp?: string;
-  readonly commitIds?: readonly string[];
-  readonly evidenceType?: string;
-}
-export interface GenericTimeline {
-  readonly caseType: EngineeringWorkflowCaseType;
-  readonly caseId: string;
-  readonly events: readonly TimelineEventRef[];
-}
-
-const engineeringConditionTypes: readonly EngineeringRuleConditionType[] = [
-  "required-activity",
-  "forbidden-activity",
-  "ordered-sequence",
-  "evidence-presence",
-  "time-delta-threshold",
-];
-const engineeringSeverities: readonly EngineeringRuleSeverity[] = [
-  "error",
-  "warning",
-  "info",
-];
-const engineeringStatuses: readonly EngineeringConformanceStatus[] = [
-  "pass",
-  "violation",
-  "missing-evidence",
-  "ambiguous-evidence",
-  "unsupported",
-];
-
-function engineeringRemediation(
-  value: unknown,
-): EngineeringRuleRemediation | undefined {
-  if (value === undefined) return undefined;
-  if (!isObject(value))
-    throw new ProtocolValidationError(-32602, "remediation must be an object");
-  return {
-    summary: stringValue(value.summary, "remediation.summary"),
-    actionableSteps: stringArray(
-      value.actionableSteps,
-      "remediation.actionableSteps",
-    ),
-  };
-}
-
-export function validateEngineeringWorkflowPolicy(
-  value: unknown,
-): EngineeringWorkflowPolicy {
-  if (!isObject(value) || value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported engineering workflow policy schema version",
-    );
-  if (!Array.isArray(value.rules))
-    throw new ProtocolValidationError(-32602, "policy rules must be an array");
-  const rules = value.rules.map((rule, index): EngineeringRule => {
-    if (!isObject(rule) || !isObject(rule.condition))
-      throw new ProtocolValidationError(
-        -32602,
-        `rule ${index} must include a condition`,
-      );
-    const conditionType = stringValue(
-      rule.condition.type,
-      `rules[${index}].condition.type`,
-    ) as EngineeringRuleConditionType;
-    if (!engineeringConditionTypes.includes(conditionType))
-      throw new ProtocolValidationError(
-        -32602,
-        `invalid rules[${index}].condition.type`,
-      );
-    const severity = stringValue(
-      rule.severity,
-      `rules[${index}].severity`,
-    ) as EngineeringRuleSeverity;
-    if (!engineeringSeverities.includes(severity))
-      throw new ProtocolValidationError(
-        -32602,
-        `invalid rules[${index}].severity`,
-      );
-    const remediation = engineeringRemediation(rule.remediation);
-    return {
-      ruleId: stringValue(rule.ruleId, `rules[${index}].ruleId`),
-      caseType: engineeringCaseType(rule.caseType, `rules[${index}].caseType`),
-      severity,
-      title: stringValue(rule.title, `rules[${index}].title`),
-      ...(typeof rule.description === "string" && rule.description.length > 0
-        ? { description: rule.description }
-        : {}),
-      condition: {
-        type: conditionType,
-        ...(typeof rule.condition.activity === "string" &&
-        rule.condition.activity.length > 0
-          ? { activity: rule.condition.activity }
-          : {}),
-        ...(Array.isArray(rule.condition.sequence)
-          ? {
-              sequence: stringArray(
-                rule.condition.sequence,
-                `rules[${index}].condition.sequence`,
-              ),
-            }
-          : {}),
-        ...(typeof rule.condition.evidenceType === "string" &&
-        rule.condition.evidenceType.length > 0
-          ? { evidenceType: rule.condition.evidenceType }
-          : {}),
-        ...(typeof rule.condition.maxMinutes === "number" &&
-        Number.isFinite(rule.condition.maxMinutes)
-          ? { maxMinutes: rule.condition.maxMinutes }
-          : {}),
-      },
-      ...(remediation ? { remediation } : {}),
-    };
-  });
-  if (new Set(rules.map((rule) => rule.ruleId)).size !== rules.length)
-    throw new ProtocolValidationError(
-      -32602,
-      "engineering workflow policy rule IDs must be unique",
-    );
-  return {
-    schemaVersion: "1",
-    policyId: stringValue(value.policyId, "policyId"),
-    ...(typeof value.description === "string" && value.description.length > 0
-      ? { description: value.description }
-      : {}),
-    rules,
-  };
-}
-
-export function validateGenericTimeline(value: unknown): GenericTimeline {
-  if (!isObject(value) || !Array.isArray(value.events))
-    throw new ProtocolValidationError(
-      -32602,
-      "timeline events must be an array",
-    );
-  return {
-    caseType: engineeringCaseType(value.caseType, "caseType"),
-    caseId: stringValue(value.caseId, "caseId"),
-    events: value.events.map((event, index): TimelineEventRef => {
-      if (!isObject(event))
-        throw new ProtocolValidationError(
-          -32602,
-          `events[${index}] must be an object`,
-        );
-      return {
-        activity: stringValue(event.activity, `events[${index}].activity`),
-        source: stringValue(event.source, `events[${index}].source`),
-        sourceId: stringValue(event.sourceId, `events[${index}].sourceId`),
-        ...(typeof event.timestamp === "string" && event.timestamp.length > 0
-          ? { timestamp: event.timestamp }
-          : {}),
-        ...(Array.isArray(event.commitIds)
-          ? {
-              commitIds: stringArray(
-                event.commitIds,
-                `events[${index}].commitIds`,
-              ),
-            }
-          : {}),
-        ...(typeof event.evidenceType === "string" &&
-        event.evidenceType.length > 0
-          ? { evidenceType: event.evidenceType }
-          : {}),
-      };
-    }),
-  };
-}
-
-export function validateEngineeringConformanceReport(
-  value: unknown,
-): EngineeringConformanceReport {
-  if (
-    !isObject(value) ||
-    value.operationVersion !== 1 ||
-    !isObject(value.summary) ||
-    !Array.isArray(value.findings)
-  )
-    throw new ProtocolValidationError(
-      -32602,
-      "engineering conformance report is invalid",
-    );
-  const summary = value.summary;
-  const numberValue = (field: keyof EngineeringConformanceSummary) => {
-    const number = summary[field];
-    if (typeof number !== "number" || !Number.isFinite(number))
-      throw new ProtocolValidationError(
-        -32602,
-        `summary.${field} must be a number`,
-      );
-    return number;
-  };
-  return {
-    operationVersion: 1,
-    policyId: stringValue(value.policyId, "policyId"),
-    evaluatedAt: stringValue(value.evaluatedAt, "evaluatedAt"),
-    caseType: engineeringCaseType(value.caseType, "caseType"),
-    caseId: stringValue(value.caseId, "caseId"),
-    summary: {
-      totalRules: numberValue("totalRules"),
-      passed: numberValue("passed"),
-      violations: numberValue("violations"),
-      missingEvidence: numberValue("missingEvidence"),
-      ambiguousEvidence: numberValue("ambiguousEvidence"),
-      unsupported: numberValue("unsupported"),
-    },
-    findings: value.findings.map(
-      (finding, index): EngineeringConformanceFinding => {
-        if (!isObject(finding) || !Array.isArray(finding.evidence))
-          throw new ProtocolValidationError(
-            -32602,
-            `findings[${index}] is invalid`,
-          );
-        const severity = stringValue(
-          finding.severity,
-          `findings[${index}].severity`,
-        ) as EngineeringRuleSeverity;
-        const status = stringValue(
-          finding.status,
-          `findings[${index}].status`,
-        ) as EngineeringConformanceStatus;
-        if (
-          !engineeringSeverities.includes(severity) ||
-          !engineeringStatuses.includes(status)
-        )
-          throw new ProtocolValidationError(
-            -32602,
-            `findings[${index}] has an invalid status or severity`,
-          );
-        const remediation = engineeringRemediation(finding.remediation);
-        return {
-          ruleId: stringValue(finding.ruleId, `findings[${index}].ruleId`),
-          caseType: engineeringCaseType(
-            finding.caseType,
-            `findings[${index}].caseType`,
-          ),
-          severity,
-          status,
-          title: stringValue(finding.title, `findings[${index}].title`),
-          evidence: finding.evidence.map(
-            (evidence, evidenceIndex): EngineeringEvidenceRef => {
-              if (!isObject(evidence))
-                throw new ProtocolValidationError(
-                  -32602,
-                  `findings[${index}].evidence[${evidenceIndex}] is invalid`,
-                );
-              return {
-                source: stringValue(evidence.source, "evidence.source"),
-                sourceId: stringValue(evidence.sourceId, "evidence.sourceId"),
-                ...(typeof evidence.timestamp === "string" &&
-                evidence.timestamp.length > 0
-                  ? { timestamp: evidence.timestamp }
-                  : {}),
-              };
-            },
-          ),
-          ...(remediation ? { remediation } : {}),
-        };
-      },
-    ),
   };
 }

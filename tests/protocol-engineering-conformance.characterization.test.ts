@@ -23,7 +23,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3827, physicalLines: 4100 };
+const barrelMetrics = { effectiveCodeLines: 3534, physicalLines: 3801 };
+const engineeringConformanceMetrics = {
+  effectiveCodeLines: 358,
+  physicalLines: 369,
+};
 
 const engineeringRuleSeverityDefinition =
   'export type EngineeringRuleSeverity = "error" | "warning" | "info";';
@@ -131,55 +135,122 @@ const validateGenericTimelineSignature =
 const validateEngineeringConformanceReportSignature =
   "export function validateEngineeringConformanceReport(\n  value: unknown,\n): EngineeringConformanceReport {";
 
+const typeReexport =
+  "export type {\n  EngineeringConformanceFinding,\n  EngineeringConformanceReport,\n  EngineeringConformanceStatus,\n  EngineeringConformanceSummary,\n  EngineeringEvidenceRef,\n  EngineeringRule,\n  EngineeringRuleCondition,\n  EngineeringRuleConditionType,\n  EngineeringRuleRemediation,\n  EngineeringRuleSeverity,\n  EngineeringWorkflowPolicy,\n  GenericTimeline,\n  TimelineEventRef,\n};";
+
+const valueReexport =
+  "export {\n  validateEngineeringConformanceReport,\n  validateEngineeringWorkflowPolicy,\n  validateGenericTimeline,\n};";
+
 describe("protocol engineering conformance (P2.B5 Stage A)", () => {
-  it("locks conformance declarations in the barrel, baseline metrics, and package exports", () => {
+  it("locks conformance extraction structure, baseline metrics, and package exports", () => {
     const source = readFileSync(indexPath, "utf8");
+    const conformanceSource = readFileSync(engineeringConformancePath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(engineeringConformancePath)).toBe(false);
-    expect(source).toContain(engineeringRuleSeverityDefinition);
-    expect(source).toContain(engineeringRuleConditionTypeDefinition);
-    expect(source).toContain(engineeringRuleConditionDefinition);
-    expect(source).toContain(engineeringRuleRemediationDefinition);
-    expect(source).toContain(engineeringRuleDefinition);
-    expect(source).toContain(engineeringWorkflowPolicyDefinition);
-    expect(source).toContain(engineeringConformanceStatusDefinition);
-    expect(source).toContain(engineeringEvidenceRefDefinition);
-    expect(source).toContain(engineeringConformanceFindingDefinition);
-    expect(source).toContain(engineeringConformanceSummaryDefinition);
-    expect(source).toContain(engineeringConformanceReportDefinition);
-    expect(source).toContain(timelineEventRefDefinition);
-    expect(source).toContain(genericTimelineDefinition);
-    expect(source).toContain(validateEngineeringWorkflowPolicySignature);
-    expect(source).toContain(validateGenericTimelineSignature);
-    expect(source).toContain(validateEngineeringConformanceReportSignature);
-    expect(source).toMatch(/^export type EngineeringRuleSeverity =/m);
-    expect(source).toMatch(/^export type EngineeringRuleConditionType =/m);
-    expect(source).toMatch(/^export interface EngineeringRuleCondition \{/m);
-    expect(source).toMatch(/^export interface EngineeringRuleRemediation \{/m);
-    expect(source).toMatch(/^export interface EngineeringRule \{/m);
-    expect(source).toMatch(/^export interface EngineeringWorkflowPolicy \{/m);
-    expect(source).toMatch(/^export type EngineeringConformanceStatus =/m);
-    expect(source).toMatch(/^export interface EngineeringEvidenceRef \{/m);
-    expect(source).toMatch(
+    expect(
+      measureProductionSource(conformanceSource, engineeringConformancePath),
+    ).toMatchObject(engineeringConformanceMetrics);
+    expect(existsSync(engineeringConformancePath)).toBe(true);
+    expect(conformanceSource).toContain(engineeringRuleSeverityDefinition);
+    expect(conformanceSource).toContain(engineeringRuleConditionTypeDefinition);
+    expect(conformanceSource).toContain(engineeringRuleConditionDefinition);
+    expect(conformanceSource).toContain(engineeringRuleRemediationDefinition);
+    expect(conformanceSource).toContain(engineeringRuleDefinition);
+    expect(conformanceSource).toContain(engineeringWorkflowPolicyDefinition);
+    expect(conformanceSource).toContain(engineeringConformanceStatusDefinition);
+    expect(conformanceSource).toContain(engineeringEvidenceRefDefinition);
+    expect(conformanceSource).toContain(
+      engineeringConformanceFindingDefinition,
+    );
+    expect(conformanceSource).toContain(
+      engineeringConformanceSummaryDefinition,
+    );
+    expect(conformanceSource).toContain(engineeringConformanceReportDefinition);
+    expect(conformanceSource).toContain(timelineEventRefDefinition);
+    expect(conformanceSource).toContain(genericTimelineDefinition);
+    expect(conformanceSource).toContain(
+      validateEngineeringWorkflowPolicySignature,
+    );
+    expect(conformanceSource).toContain(validateGenericTimelineSignature);
+    expect(conformanceSource).toContain(
+      validateEngineeringConformanceReportSignature,
+    );
+    expect(conformanceSource).toContain(
+      'from "../workflow-summary/workflow-summary-contracts.js"',
+    );
+    expect(conformanceSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(conformanceSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(conformanceSource).toMatch(
+      /^export type EngineeringRuleSeverity =/m,
+    );
+    expect(conformanceSource).toMatch(
+      /^export type EngineeringRuleConditionType =/m,
+    );
+    expect(conformanceSource).toMatch(
+      /^export interface EngineeringRuleCondition \{/m,
+    );
+    expect(conformanceSource).toMatch(
+      /^export interface EngineeringRuleRemediation \{/m,
+    );
+    expect(conformanceSource).toMatch(/^export interface EngineeringRule \{/m);
+    expect(conformanceSource).toMatch(
+      /^export interface EngineeringWorkflowPolicy \{/m,
+    );
+    expect(conformanceSource).toMatch(
+      /^export type EngineeringConformanceStatus =/m,
+    );
+    expect(conformanceSource).toMatch(
+      /^export interface EngineeringEvidenceRef \{/m,
+    );
+    expect(conformanceSource).toMatch(
       /^export interface EngineeringConformanceFinding \{/m,
     );
-    expect(source).toMatch(
+    expect(conformanceSource).toMatch(
       /^export interface EngineeringConformanceSummary \{/m,
     );
-    expect(source).toMatch(
+    expect(conformanceSource).toMatch(
       /^export interface EngineeringConformanceReport \{/m,
     );
-    expect(source).toMatch(/^export interface TimelineEventRef \{/m);
-    expect(source).toMatch(/^export interface GenericTimeline \{/m);
-    expect(source).toMatch(
+    expect(conformanceSource).toMatch(/^export interface TimelineEventRef \{/m);
+    expect(conformanceSource).toMatch(/^export interface GenericTimeline \{/m);
+    expect(conformanceSource).toMatch(
       /^export function validateEngineeringWorkflowPolicy\(/m,
     );
-    expect(source).toMatch(/^export function validateGenericTimeline\(/m);
-    expect(source).toMatch(
+    expect(conformanceSource).toMatch(
+      /^export function validateGenericTimeline\(/m,
+    );
+    expect(conformanceSource).toMatch(
       /^export function validateEngineeringConformanceReport\(/m,
     );
+    expect(conformanceSource).not.toMatch(
+      /^export function (engineeringRemediation|readEngineeringRule|readEngineeringRuleCondition|readConformanceSummary|readEvidenceRef|readConformanceFinding)\(/m,
+    );
+    expect(source).not.toContain(engineeringRuleSeverityDefinition);
+    expect(source).not.toContain(engineeringRuleConditionTypeDefinition);
+    expect(source).not.toContain(engineeringRuleConditionDefinition);
+    expect(source).not.toContain(engineeringRuleRemediationDefinition);
+    expect(source).not.toContain(engineeringRuleDefinition);
+    expect(source).not.toContain(engineeringWorkflowPolicyDefinition);
+    expect(source).not.toContain(engineeringConformanceStatusDefinition);
+    expect(source).not.toContain(engineeringEvidenceRefDefinition);
+    expect(source).not.toContain(engineeringConformanceFindingDefinition);
+    expect(source).not.toContain(engineeringConformanceSummaryDefinition);
+    expect(source).not.toContain(engineeringConformanceReportDefinition);
+    expect(source).not.toContain(timelineEventRefDefinition);
+    expect(source).not.toContain(genericTimelineDefinition);
+    expect(source).not.toContain(validateEngineeringWorkflowPolicySignature);
+    expect(source).not.toContain(validateGenericTimelineSignature);
+    expect(source).not.toContain(validateEngineeringConformanceReportSignature);
+    expect(source).toContain(
+      'from "./engineering-conformance/engineering-conformance-report.js"',
+    );
+    expect(source).toContain(typeReexport);
+    expect(source).toContain(valueReexport);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
