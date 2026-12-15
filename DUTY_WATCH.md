@@ -58,9 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-14, P2.B4 workflow reports extraction
+
+- **Status:** complete for B4 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-workflow-reports`,
+  [PR #733](https://github.com/vitala89/Intentloom/pull/733).
+- **Objective:** Extract the remaining workflow report validators under
+  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B3 as merged
+  ([PR #731](https://github.com/vitala89/Intentloom/pull/731) /
+  `88951ba`). Stage A locked all four validators through the public API,
+  barrel 4109/4394, zero protocol SCCs. Stage B moved eight interfaces
+  and four validators to
+  `workflow-summary/workflow-summary-reports.ts` (324/336) and lowered
+  `index.ts` to 3827/4100 with explicit re-exports only; no subpath; B3
+  transition module untouched; no premature shared abstractions. Public
+  API and Neutron topology preserved. Parallel PR #732 left out of scope.
+- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (438 files, 3652 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
+  pull request.
+- **Not completed / risks:** Owner merges only. B5–B22 not started.
+- **Next first action:** Owner reviews and merges the B4 PR. Do not
+  start B5, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-14, P2.B3 workflow transition report extraction
 
-- **Status:** complete for B3 delivery. Owner merge is pending.
+- **Status:** complete for B3 delivery. Merged on main as `88951ba`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `refactor/protocol-workflow-transition`,
   [PR #731](https://github.com/vitala89/Intentloom/pull/731).
@@ -80,9 +106,8 @@ month, newest first. They are history, not current authority.
   `pnpm deps:check`; `pnpm verify` (435 files, 3646 passed);
   `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
   pull request.
-- **Not completed / risks:** Owner merges only. B4–B22 not started.
-- **Next first action:** Owner reviews and merges the B3 PR. Do not
-  start B4, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+- **Not completed / risks:** None for B3. B4 follows separately.
+- **Next first action:** Continue from the B4 watch entry.
 
 ### 2026-12-14, AI infrastructure assurance proposal
 
@@ -237,27 +262,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merge remains. No release.
 - **Next first action:** Owner reviews and merges PR #726. Do not start
   P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-13, P1 gate final stabilization audit
-
-- **Status:** complete for documentation audit. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/p1-stabilization-closure`,
-  [PR #726](https://github.com/vitala89/Intentloom/pull/726).
-- **Objective:** Run the P1 gate against merged PR #725 and declare P1
-  complete only if every criterion PASSes.
-- **Completed:** Preflight matched `main` `843a063`, a clean tree, and green
-  hosted CI. The section 20 and section 14 matrix is all PASS in
-  [SYSTEM_DESIGN.md §32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
-  Reconciled `PROJECT_STATE.md`, program status, the stabilization README,
-  ratchets §14, and this handoff. AFS-6, P2–P6, Undo U4, and Desktop Undo
-  U5 stay deferred or unstarted.
-- **Validation:** `pnpm deps:check` → 1 grandfathered cycle, 0 layer
-  violations. `pnpm verify` → 431 files, 3630 passed, 3 skipped.
-  Topology and barrel surface tests passed. `pnpm docs:build` completed.
-  `pnpm verify:staged` and `git diff --check` were clean. Node v22.23.2,
-  pnpm 10.12.4.
-- **Not completed / risks:** Owner merge of this documentation pull request
-  remains. No release.
-- **Next first action:** Owner reviews and merges the documentation pull
-  request. Do not start P2–P6, Undo U4, Desktop Undo U5, or AFS-6.

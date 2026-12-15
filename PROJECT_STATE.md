@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Packages stabilization P2 B3 is in review.** P1 is complete
+1. **Packages stabilization P2 B4 is in review.** P1 is complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Revision 4 design is merged
@@ -131,10 +131,12 @@ before a new release or implementation milestone is declared complete.
    ([PR #729](https://github.com/vitala89/Intentloom/pull/729) as
    `a6e65b6`). B2 workflow contracts merged
    ([PR #730](https://github.com/vitala89/Intentloom/pull/730) as
-   `9e007d6`). B3 workflow transition report is in review
-   ([PR #731](https://github.com/vitala89/Intentloom/pull/731)) per
+   `9e007d6`). B3 workflow transition report merged
+   ([PR #731](https://github.com/vitala89/Intentloom/pull/731) as
+   `88951ba`). B4 workflow reports are in review
+   ([PR #733](https://github.com/vitala89/Intentloom/pull/733)) per
    [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
-   Do not start B4–B22, P3 through P6, Undo U4, Desktop Undo U5, or
+   Do not start B5–B22, P3 through P6, Undo U4, Desktop Undo U5, or
    AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the

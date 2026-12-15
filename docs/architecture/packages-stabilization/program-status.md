@@ -15,8 +15,10 @@ private protocol value helpers merged
 ([PR #729](https://github.com/vitala89/Intentloom/pull/729) as
 `a6e65b6`). B2 workflow contracts merged
 ([PR #730](https://github.com/vitala89/Intentloom/pull/730) as
-`9e007d6`). B3 workflow transition report is in review
-([PR #731](https://github.com/vitala89/Intentloom/pull/731)). B4–B22,
+`9e007d6`). B3 workflow transition report merged
+([PR #731](https://github.com/vitala89/Intentloom/pull/731) as
+`88951ba`). B4 workflow reports are in review
+([PR #733](https://github.com/vitala89/Intentloom/pull/733)). B5–B22,
 P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -284,9 +286,10 @@ P1 is complete. Section 14 records that closure. P2A design Revision 4
 merged on PR #727. B0 merged as
 [PR #728](https://github.com/vitala89/Intentloom/pull/728). B1 merged as
 [PR #729](https://github.com/vitala89/Intentloom/pull/729). B2 merged as
-[PR #730](https://github.com/vitala89/Intentloom/pull/730). B3 is in
-review as [PR #731](https://github.com/vitala89/Intentloom/pull/731).
-B4–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
+[PR #730](https://github.com/vitala89/Intentloom/pull/730). B3 merged as
+[PR #731](https://github.com/vitala89/Intentloom/pull/731). B4 is in
+review as [PR #733](https://github.com/vitala89/Intentloom/pull/733).
+B5–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
