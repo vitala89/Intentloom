@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-14.
+Last verified: 2026-12-15.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Packages stabilization P2 B4 is in review.** P1 is complete
+1. **Packages stabilization P2 B5 is in review.** P1 is complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Revision 4 design is merged
@@ -133,11 +133,15 @@ before a new release or implementation milestone is declared complete.
    ([PR #730](https://github.com/vitala89/Intentloom/pull/730) as
    `9e007d6`). B3 workflow transition report merged
    ([PR #731](https://github.com/vitala89/Intentloom/pull/731) as
-   `88951ba`). B4 workflow reports are in review
-   ([PR #733](https://github.com/vitala89/Intentloom/pull/733)) per
+   `88951ba`). B4 workflow reports merged
+   ([PR #733](https://github.com/vitala89/Intentloom/pull/733) as
+   `981d902d`). B5 engineering conformance is in review
+   ([PR #734](https://github.com/vitala89/Intentloom/pull/734)) per
    [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
-   Do not start B5–B22, P3 through P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks.
+   The AI Infrastructure Assurance roadmap from
+   [PR #732](https://github.com/vitala89/Intentloom/pull/732) remains
+   merged documentation. Do not start B6–B22, P3 through P6, Undo U4,
+   Desktop Undo U5, or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

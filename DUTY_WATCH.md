@@ -58,9 +58,38 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-15, P2.B5 engineering conformance extraction
+
+- **Status:** complete for B5 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-engineering-conformance`,
+  [PR #734](https://github.com/vitala89/Intentloom/pull/734).
+- **Objective:** Extract remaining engineering conformance contracts
+  under Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B4 as merged
+  ([PR #733](https://github.com/vitala89/Intentloom/pull/733) /
+  `981d902d`). Stage A locked policy, timeline, and report validators
+  through the public API, barrel 3827/4100, zero protocol SCCs. Stage B
+  moved thirteen contracts and three validators to
+  `engineering-conformance/engineering-conformance-report.ts` (358/369),
+  decomposed the two oversized validators under the 80-line limit, and
+  lowered `index.ts` to 3534/3801 with explicit re-exports only; no
+  subpath; helpers stay private. Public API and Neutron topology
+  preserved. Merged AI Infrastructure Assurance roadmap from
+  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
+- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (442 files, 3657 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
+  pull request.
+- **Not completed / risks:** Owner merges only. B6–B22 not started.
+- **Next first action:** Owner reviews and merges the B5 PR. Do not
+  start B6, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-14, P2.B4 workflow reports extraction
 
-- **Status:** complete for B4 delivery. Owner merge is pending.
+- **Status:** complete for B4 delivery. Merged on main as `981d902d`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `refactor/protocol-workflow-reports`,
   [PR #733](https://github.com/vitala89/Intentloom/pull/733).
@@ -80,9 +109,8 @@ month, newest first. They are history, not current authority.
   `pnpm deps:check`; `pnpm verify` (438 files, 3652 passed);
   `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
   pull request.
-- **Not completed / risks:** Owner merges only. B5–B22 not started.
-- **Next first action:** Owner reviews and merges the B4 PR. Do not
-  start B5, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+- **Not completed / risks:** None for B4. Continue from the B5 entry.
+- **Next first action:** Continue from the B5 watch entry.
 
 ### 2026-12-14, P2.B3 workflow transition report extraction
 
@@ -243,22 +271,3 @@ month, newest first. They are history, not current authority.
 - **Validation:** Local checks in the pull request. Documentation only.
 - **Not completed / risks:** Superseded by Revision 3 on the same PR.
 - **Next first action:** Read the Revision 3 entry above.
-
-### 2026-12-13, P1 gate audit documentation correction
-
-- **Status:** complete for documentation correction. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `docs/p1-stabilization-closure`,
-  [PR #726](https://github.com/vitala89/Intentloom/pull/726).
-- **Objective:** Correct stale present-state wording and strengthen §32.2
-  behavior-preservation evidence without changing the PASS verdict.
-- **Completed:** Distinguished historical baselines from present state in
-  the SYSTEM_DESIGN opening and program-status. Expanded §32.2.1 with
-  approved slice characterization and review records. Recorded preserved
-  security limitations and deferred work in §32.4.
-- **Validation:** `pnpm docs:build`, `pnpm verify:staged`, documentation
-  boundaries, and `git diff --check` on this correction. Prior gate
-  `pnpm verify` evidence remains on the branch.
-- **Not completed / risks:** Owner merge remains. No release.
-- **Next first action:** Owner reviews and merges PR #726. Do not start
-  P2–P6, Undo U4, Desktop Undo U5, or AFS-6.
