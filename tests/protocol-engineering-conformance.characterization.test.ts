@@ -25,8 +25,8 @@ const packageExports = {
 
 const barrelMetrics = { effectiveCodeLines: 3534, physicalLines: 3801 };
 const engineeringConformanceMetrics = {
-  effectiveCodeLines: 358,
-  physicalLines: 369,
+  effectiveCodeLines: 369,
+  physicalLines: 381,
 };
 
 const engineeringRuleSeverityDefinition =
@@ -228,7 +228,7 @@ describe("protocol engineering conformance (P2.B5 Stage A)", () => {
       /^export function validateEngineeringConformanceReport\(/m,
     );
     expect(conformanceSource).not.toMatch(
-      /^export function (engineeringRemediation|readEngineeringRule|readEngineeringRuleCondition|readConformanceSummary|readEvidenceRef|readConformanceFinding)\(/m,
+      /^export function (engineeringRemediation|readEngineeringRule|readEngineeringRuleConditionType|readEngineeringRuleConditionFields|readConformanceSummary|readEvidenceRef|readConformanceFinding)\(/m,
     );
     expect(source).not.toContain(engineeringRuleSeverityDefinition);
     expect(source).not.toContain(engineeringRuleConditionTypeDefinition);

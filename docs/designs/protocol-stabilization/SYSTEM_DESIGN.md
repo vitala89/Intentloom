@@ -13,7 +13,10 @@
 `88951ba86753471e658ccae905a8e1a333e38f47`. B4 merged as
 [PR #733](https://github.com/vitala89/Intentloom/pull/733) on
 `981d902d82db54b0ef850425ae4c88866bbe7692`. B5 engineering conformance
-is in review as [PR #734](https://github.com/vitala89/Intentloom/pull/734).
+merged as [PR #734](https://github.com/vitala89/Intentloom/pull/734) on
+`2b5ea351cec9b7dedb4acea5d93b919d62149540`. Independent review
+correction for engineering-rule condition rejection precedence is in
+review as [PR #735](https://github.com/vitala89/Intentloom/pull/735).
 B6–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
