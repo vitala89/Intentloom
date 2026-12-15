@@ -140,7 +140,7 @@ before a new release or implementation milestone is declared complete.
    ([PR #734](https://github.com/vitala89/Intentloom/pull/734) as
    `2b5ea351`). Independent review correction for policy rejection
    precedence is on
-   `fix/protocol-engineering-condition-precedence` per
+   [PR #735](https://github.com/vitala89/Intentloom/pull/735) per
    [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
    The AI Infrastructure Assurance roadmap from
    [PR #732](https://github.com/vitala89/Intentloom/pull/732) remains

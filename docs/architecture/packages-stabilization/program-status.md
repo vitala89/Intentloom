@@ -22,8 +22,8 @@ private protocol value helpers merged
 `981d902d`). B5 engineering conformance merged
 ([PR #734](https://github.com/vitala89/Intentloom/pull/734) as
 `2b5ea351`). Independent review correction for policy rejection
-precedence is in review on
-`fix/protocol-engineering-condition-precedence`. B6–B22,
+precedence is in review as
+[PR #735](https://github.com/vitala89/Intentloom/pull/735). B6–B22,
 P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -296,7 +296,7 @@ merged on PR #727. B0 merged as
 [PR #733](https://github.com/vitala89/Intentloom/pull/733). B5 merged as
 [PR #734](https://github.com/vitala89/Intentloom/pull/734)
 (`2b5ea351`). Independent review correction is in review on
-`fix/protocol-engineering-condition-precedence`.
+[PR #735](https://github.com/vitala89/Intentloom/pull/735).
 B6–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.

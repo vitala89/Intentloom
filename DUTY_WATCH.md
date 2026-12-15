@@ -64,7 +64,7 @@ month, newest first. They are history, not current authority.
   pending.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `fix/protocol-engineering-condition-precedence`,
-  correction PR pending link in follow-up if needed.
+  [PR #735](https://github.com/vitala89/Intentloom/pull/735).
 - **Objective:** Restore baseline rejection precedence after B5
   extraction ([PR #734](https://github.com/vitala89/Intentloom/pull/734)
   merged as `2b5ea351`).

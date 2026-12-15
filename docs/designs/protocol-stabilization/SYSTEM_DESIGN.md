@@ -16,8 +16,8 @@
 merged as [PR #734](https://github.com/vitala89/Intentloom/pull/734) on
 `2b5ea351cec9b7dedb4acea5d93b919d62149540`. Independent review
 correction for engineering-rule condition rejection precedence is in
-review on `fix/protocol-engineering-condition-precedence`. B6–B22 have
-not started.
+review as [PR #735](https://github.com/vitala89/Intentloom/pull/735).
+B6–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
