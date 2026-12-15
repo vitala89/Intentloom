@@ -36,7 +36,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3474, physicalLines: 3733 };
+const barrelMetrics = { effectiveCodeLines: 3301, physicalLines: 3541 };
+const securityFindingMetrics = {
+  effectiveCodeLines: 215,
+  physicalLines: 234,
+};
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -220,39 +224,71 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol security finding (P2.B7 Stage A)", () => {
-  it("locks security finding declarations in the barrel, baseline metrics, and package exports", async () => {
+  it("locks security finding extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const findingSource = readFileSync(securityFindingPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(securityFindingPath)).toBe(false);
-    expect(source).toContain(securityFindingSeverityDefinition);
-    expect(source).toContain(securityFindingStateDefinition);
-    expect(source).toContain(securityEvidenceDefinition);
-    expect(source).toContain(acceptedSecurityRiskDefinition);
-    expect(source).toContain(securityFindingDefinition);
-    expect(source).toContain(securityCoverageReportDefinition);
-    expect(source).toContain(sarifImportResultDefinition);
-    expect(source).toContain(validateSecurityFindingSignature);
-    expect(source).toContain(validateSecurityCoverageReportSignature);
-    expect(source).toContain(validateSarifImportResultSignature);
-    expect(source).toContain(securityAdapterCategoryDefinition);
-    expect(source).toMatch(/^export type SecurityFindingSeverity =/m);
-    expect(source).toMatch(/^export type SecurityFindingState =/m);
-    expect(source).toMatch(/^export interface SecurityEvidence \{/m);
-    expect(source).toMatch(/^export interface AcceptedSecurityRisk \{/m);
-    expect(source).toMatch(/^export interface SecurityFinding \{/m);
-    expect(source).toMatch(/^export interface SecurityCoverageReport \{/m);
-    expect(source).toMatch(/^export interface SarifImportResult \{/m);
-    expect(source).toMatch(/^export function validateSecurityFinding\(/m);
-    expect(source).toMatch(
+    expect(
+      measureProductionSource(findingSource, securityFindingPath),
+    ).toMatchObject(securityFindingMetrics);
+    expect(existsSync(securityFindingPath)).toBe(true);
+    expect(findingSource).toContain(securityFindingSeverityDefinition);
+    expect(findingSource).toContain(securityFindingStateDefinition);
+    expect(findingSource).toContain(securityEvidenceDefinition);
+    expect(findingSource).toContain(acceptedSecurityRiskDefinition);
+    expect(findingSource).toContain(securityFindingDefinition);
+    expect(findingSource).toContain(securityCoverageReportDefinition);
+    expect(findingSource).toContain(sarifImportResultDefinition);
+    expect(findingSource).toContain(validateSecurityFindingSignature);
+    expect(findingSource).toContain(validateSecurityCoverageReportSignature);
+    expect(findingSource).toContain(validateSarifImportResultSignature);
+    expect(findingSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(findingSource).toContain('from "../protocol-validation-error.js"');
+    expect(findingSource).toContain(
+      'from "../lifecycle/lifecycle-contracts.js"',
+    );
+    expect(findingSource).toMatch(/^export type SecurityFindingSeverity =/m);
+    expect(findingSource).toMatch(/^export type SecurityFindingState =/m);
+    expect(findingSource).toMatch(/^export interface SecurityEvidence \{/m);
+    expect(findingSource).toMatch(/^export interface AcceptedSecurityRisk \{/m);
+    expect(findingSource).toMatch(/^export interface SecurityFinding \{/m);
+    expect(findingSource).toMatch(
+      /^export interface SecurityCoverageReport \{/m,
+    );
+    expect(findingSource).toMatch(/^export interface SarifImportResult \{/m);
+    expect(findingSource).toMatch(
+      /^export function validateSecurityFinding\(/m,
+    );
+    expect(findingSource).toMatch(
       /^export function validateSecurityCoverageReport\(/m,
     );
-    expect(source).toMatch(/^export function validateSarifImportResult\(/m);
-    expect(source).toMatch(/^export type SecurityAdapterCategory =/m);
-    expect(source.indexOf(securityFindingSeverityDefinition)).toBeLessThan(
-      source.indexOf(securityAdapterCategoryDefinition),
+    expect(findingSource).toMatch(
+      /^export function validateSarifImportResult\(/m,
     );
+    expect(findingSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(securityFindingSeverityDefinition);
+    expect(source).not.toContain(securityFindingStateDefinition);
+    expect(source).not.toContain(securityEvidenceDefinition);
+    expect(source).not.toContain(acceptedSecurityRiskDefinition);
+    expect(source).not.toContain(securityFindingDefinition);
+    expect(source).not.toContain(securityCoverageReportDefinition);
+    expect(source).not.toContain(sarifImportResultDefinition);
+    expect(source).not.toContain(validateSecurityFindingSignature);
+    expect(source).not.toContain(validateSecurityCoverageReportSignature);
+    expect(source).not.toContain(validateSarifImportResultSignature);
+    expect(source).toContain('from "./security/security-finding.js"');
+    expect(source).toContain(
+      "export type {\n  AcceptedSecurityRisk,\n  SarifImportResult,\n  SecurityCoverageReport,\n  SecurityEvidence,\n  SecurityFinding,\n  SecurityFindingSeverity,\n  SecurityFindingState,\n};",
+    );
+    expect(source).toContain(
+      "export {\n  validateSarifImportResult,\n  validateSecurityCoverageReport,\n  validateSecurityFinding,\n};",
+    );
+    expect(source).toContain(securityAdapterCategoryDefinition);
+    expect(source).toMatch(/^export type SecurityAdapterCategory =/m);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
