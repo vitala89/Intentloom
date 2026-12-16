@@ -58,9 +58,38 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-16, P2.B7 security finding extraction
+
+- **Status:** complete for B7 delivery. Owner merge is pending.
+- **Agent/tool:** Cursor (Composer / Grok Build).
+- **Branch / PR:** `refactor/protocol-security-finding`,
+  [PR #737](https://github.com/vitala89/Intentloom/pull/737).
+- **Objective:** Extract security finding, coverage, and SARIF
+  contracts under Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Reconciled B6 as merged
+  ([PR #736](https://github.com/vitala89/Intentloom/pull/736) /
+  `528216c9`). Stage A locked severity/state, evidence, accepted risk,
+  trust class, defaults, nested SARIF order, exports, and barrel
+  3474/3733. Stage B moved ten declarations to
+  `security/security-finding.ts` (215/234) with private helpers and
+  lowered `index.ts` to 3301/3541 with explicit re-exports only; no
+  subpath; Adapter/Policy/Baseline/audit untouched. Public API
+  preserved. AIA roadmap from
+  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
+- **Validation:** Characterization suites; `cyclesForRoot` both modes
+  empty; `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm deps:check`; `pnpm verify` (445 files, 3670 passed);
+  `pnpm docs:build`; staged checks; `git diff --check`. Security
+  review: behavior-preserving; permissive defaults locked. Evidence
+  in the pull request.
+- **Not completed / risks:** Owner merges only. B8–B22 not started.
+- **Next first action:** Owner reviews and merges the B7 PR. Do not
+  start B8, AIA-0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+
 ### 2026-12-15, P2.B6 workspace conversation extraction
 
-- **Status:** complete for B6 delivery. Owner merge is pending.
+- **Status:** complete for B6 delivery. Merged on main as `528216c9`.
 - **Agent/tool:** Cursor (Composer / Grok Build).
 - **Branch / PR:** `refactor/protocol-workspace-conversation`,
   [PR #736](https://github.com/vitala89/Intentloom/pull/736).
@@ -80,11 +109,10 @@ month, newest first. They are history, not current authority.
 - **Validation:** Characterization suites; `cyclesForRoot` both modes
   empty; `collectDependencyReport` zero protocol cycles/layers;
   `pnpm deps:check`; `pnpm verify` (444 files, 3665 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** Owner merges only. B7–B22 not started.
-- **Next first action:** Owner reviews and merges the B6 PR. Do not
-  start B7, AIA-0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
+  `pnpm docs:build`; staged checks; `git diff --check`. Post-merge
+  Compatibility, Documentation, and CodeQL succeeded on `528216c9`.
+- **Not completed / risks:** None for B6. B7 follows separately.
+- **Next first action:** Continue from the B7 watch entry.
 
 ### 2026-12-15, P2.B5 independent review correction
 
@@ -278,22 +306,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. B1–B22 not started.
 - **Next first action:** Owner reviews and merges the B0 PR. Do not
   start B1, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-13, Protocol stabilization design Revision 4
-
-- **Status:** complete for design revision. Merged on main with
-  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
-- **Agent/tool:** Cursor (Grok).
-- **Branch / PR:** `docs/protocol-stabilization-design`,
-  [PR #727](https://github.com/vitala89/Intentloom/pull/727).
-- **Objective:** Keep accepted Revision 4 architecture; correct Stage B
-  verification to the repository checker.
-- **Completed:** `extraction-graph-simulation.mjs` is a planned model
-  only. Stage B uses `cyclesForRoot` (import-only and re-export
-  inclusive, type-only included) and `collectDependencyReport`. Any
-  protocol SCC or layer violation fails the slice. No second engine.
-  B0–B22 order and Rev 3/4 architecture unchanged.
-- **Validation:** Local checks in the pull request. Documentation only.
-- **Not completed / risks:** None for the design. Implementation
-  continues from the B6 watch entry.
-- **Next first action:** Continue from the B6 watch entry.
