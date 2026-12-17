@@ -18,9 +18,10 @@ merged as [PR #734](https://github.com/vitala89/Intentloom/pull/734) on
 correction merged as [PR #735](https://github.com/vitala89/Intentloom/pull/735)
 on `87771a63f8d7a306e8faff528418faa32619e875`. B6 workspace conversation
 merged as [PR #736](https://github.com/vitala89/Intentloom/pull/736) on
-`528216c93c48ac77c423f1529c31bb382be26742`. B7 security finding is in
-review as [PR #737](https://github.com/vitala89/Intentloom/pull/737).
-B8–B22 have not started.
+`528216c93c48ac77c423f1529c31bb382be26742`. B7 security finding merged
+as [PR #737](https://github.com/vitala89/Intentloom/pull/737) on
+`34a8595372e5fb739bd365749c9130952a67f567`. B8–B22 have not started.
+B8 is paused for [CI/CD optimization](../ci-cd-optimization/SYSTEM_DESIGN.md).
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

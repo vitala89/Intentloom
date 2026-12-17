@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-15.
+Last verified: 2026-12-16.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -120,7 +120,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Packages stabilization P2 B7 is in review.** P1 is complete
+1. **CI/CD optimization design is in review; P2 is paused after B7.**
+   The proposed [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
+   must be independently reviewed and merged before implementation. P1 is complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Revision 4 design is merged
@@ -141,13 +143,15 @@ before a new release or implementation milestone is declared complete.
    ([PR #735](https://github.com/vitala89/Intentloom/pull/735) as
    `87771a63`). B6 workspace conversation merged
    ([PR #736](https://github.com/vitala89/Intentloom/pull/736) as
-   `528216c9`). B7 security finding is in review as
-   [PR #737](https://github.com/vitala89/Intentloom/pull/737) per
+   `528216c9`). B7 security finding merged and verified
+   ([PR #737](https://github.com/vitala89/Intentloom/pull/737) as
+   `34a8595`) per
    [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
    The AI Infrastructure Assurance roadmap from
    [PR #732](https://github.com/vitala89/Intentloom/pull/732) remains
-   merged documentation. Do not start B8–B22, P3 through P6, Undo U4,
-   Desktop Undo U5, or AFS-6 until the Owner asks.
+   merged documentation. Resume B8 after CI optimization closure or explicit
+   Owner deferral; do not start B9–B22, P3 through P6, Undo U4, Desktop Undo
+   U5, or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

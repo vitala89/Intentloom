@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-16, CI/CD optimization design
+
+- **Status:** partial. Design prepared; independent review and CI pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `docs/ci-cd-optimization`.
+- **Objective:** Reduce CI duplication and delays before P2.B8.
+- **Completed:** Verified B7 merged on main as `34a8595` (PR #737),
+  with Compatibility, CodeQL and Documentation successful. Reviewed
+  workflow definitions, Ruleset and baseline job timings. Proposed
+  [CI/CD optimization](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
+  in separate implementation slices. No workflows or settings changed.
+- **Validation:** Baseline hosted CI confirmed; source and documentation
+  checks reviewed. Local pnpm gates unavailable in this environment;
+  design PR CI must pass before merge.
+- **Not completed / risks:** Required-check migration and reduced mode
+  are not approved or implemented. macOS cancellation cause unconfirmed.
+- **Next first action:** Independently review and Owner merge the design,
+  verify main, then implement CI-O1 within the accepted scope. Keep B8
+  paused until optimization closure or explicit Owner deferral.
+
 ### 2026-12-16, P2.B7 security finding extraction
 
 - **Status:** complete for B7 delivery. Owner merge is pending.
@@ -284,25 +304,3 @@ month, newest first. They are history, not current authority.
   pull request.
 - **Not completed / risks:** None for B1. B2 follows separately.
 - **Next first action:** Continue from the B2 watch entry.
-
-### 2026-12-14, P2.B0 private protocol value helpers
-
-- **Status:** complete for B0 delivery. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-private-value-helpers`,
-  [PR #728](https://github.com/vitala89/Intentloom/pull/728).
-- **Objective:** Extract the six private protocol value helpers under
-  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Stage A characterization locked success, rejection,
-  codes, messages, and precedence via public parsers; baseline exports
-  (514 names), package exports, barrel 4280/4578, zero protocol SCCs.
-  Stage B moved helpers to `protocol-value/protocol-value.ts` (47/53);
-  `index.ts` is 4243/4535; quality baseline lowered; no subpath or root
-  re-export. Public API and Neutron topology preserved.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify`; `pnpm docs:build`; staged checks;
-  `git diff --check`. Evidence in the pull request.
-- **Not completed / risks:** Owner merges only. B1–B22 not started.
-- **Next first action:** Owner reviews and merges the B0 PR. Do not
-  start B1, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.

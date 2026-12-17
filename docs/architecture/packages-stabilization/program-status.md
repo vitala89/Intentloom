@@ -2,7 +2,7 @@
 
 [Packages stabilization index](README.md)
 
-**Present state (2026-12-15):** P1 is complete. P1A through P1K.17 have
+**Present state (2026-12-16):** P1 is complete. P1A through P1K.17 have
 merged. The final implementation is
 [PR #725](https://github.com/vitala89/Intentloom/pull/725) at `843a063`.
 The gate audit is
@@ -25,8 +25,11 @@ private protocol value helpers merged
 ([PR #735](https://github.com/vitala89/Intentloom/pull/735) as
 `87771a63`). B6 workspace conversation merged
 ([PR #736](https://github.com/vitala89/Intentloom/pull/736) as
-`528216c9`). B7 security finding is in review as
-[PR #737](https://github.com/vitala89/Intentloom/pull/737). B8–B22,
+`528216c9`). B7 security finding merged
+([PR #737](https://github.com/vitala89/Intentloom/pull/737) as
+`34a8595`). B8 is paused for
+[CI/CD optimization](../../designs/ci-cd-optimization/SYSTEM_DESIGN.md).
+B8–B22,
 P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -302,8 +305,9 @@ merged on PR #727. B0 merged as
 [PR #735](https://github.com/vitala89/Intentloom/pull/735)
 (`87771a63`). B6 merged as
 [PR #736](https://github.com/vitala89/Intentloom/pull/736)
-(`528216c9`). B7 is in review as
-[PR #737](https://github.com/vitala89/Intentloom/pull/737).
+(`528216c9`). B7 merged as
+[PR #737](https://github.com/vitala89/Intentloom/pull/737)
+(`34a8595`).
 B8–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
