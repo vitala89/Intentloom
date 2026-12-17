@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation PR open; independent review and
   Owner merge pending.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/deduplicate-static-checks`.
+- **Branch / PR:** `ci/deduplicate-static-checks`,
+  [PR #739](https://github.com/vitala89/Intentloom/pull/739).
 - **Objective:** Run Compatibility lint, format, and no-base
   `deps:check` only on Ubuntu Node 22 (CI-O1).
 - **Completed:** Confirmed main `e544696` (PR #738) with Compatibility,
@@ -74,11 +75,12 @@ month, newest first. They are history, not current authority.
   job names, typecheck, build, frozen install, coverage artifact, and
   macOS sequencing.
 - **Validation:** Workflow YAML parse; before/after step inventory;
-  `pnpm verify`; `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`. Hosted CI timings recorded after the PR runs.
+  `pnpm verify` (445/3670); `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`. Baseline main Compatibility timings in PR #739;
+  candidate hosted timings after CI completes.
 - **Not completed / risks:** Do not merge without independent review.
   Do not start CI-O2 or P2.B8. Unmeasured savings not claimed.
-- **Next first action:** Independent review of the CI-O1 PR, then Owner
+- **Next first action:** Independent review of PR #739, then Owner
   merge and Verify Main.
 
 ### 2026-12-16, CI/CD optimization design
