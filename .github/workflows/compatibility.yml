@@ -32,9 +32,16 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm deps:check
-      - run: pnpm format:check
+      # CI-O1: lint, format, and no-base deps run once on Ubuntu Node 22.
+      - name: Lint
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: pnpm lint
+      - name: Dependency graph
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: pnpm deps:check
+      - name: Format
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: pnpm format:check
       - run: pnpm build
       - name: Test
         if: matrix.os != 'ubuntu-latest' || matrix.node != 22
@@ -65,9 +72,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm deps:check
-      - run: pnpm format:check
       - run: pnpm build
       - run: pnpm test
 
@@ -87,8 +91,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm deps:check
-      - run: pnpm format:check
       - run: pnpm build
       - run: pnpm test

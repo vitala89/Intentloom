@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-18, CI-O1 deduplicate Compatibility static checks
+
+- **Status:** partial. Implementation PR open; independent review and
+  Owner merge pending.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/deduplicate-static-checks`.
+- **Objective:** Run Compatibility lint, format, and no-base
+  `deps:check` only on Ubuntu Node 22 (CI-O1).
+- **Completed:** Confirmed main `e544696` (PR #738) with Compatibility,
+  CodeQL, and Documentation success. Owner authorized CI-O1 after
+  missing GitHub review record on #738. Updated
+  `.github/workflows/compatibility.yml`, lifecycle verification text,
+  design status, `PROJECT_STATE.md`, and this handoff. Preserved six
+  job names, typecheck, build, frozen install, coverage artifact, and
+  macOS sequencing.
+- **Validation:** Workflow YAML parse; before/after step inventory;
+  `pnpm verify`; `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`. Hosted CI timings recorded after the PR runs.
+- **Not completed / risks:** Do not merge without independent review.
+  Do not start CI-O2 or P2.B8. Unmeasured savings not claimed.
+- **Next first action:** Independent review of the CI-O1 PR, then Owner
+  merge and Verify Main.
+
 ### 2026-12-16, CI/CD optimization design
 
 - **Status:** partial. Design prepared; independent review and CI pending.
@@ -280,27 +303,3 @@ month, newest first. They are history, not current authority.
   pull request.
 - **Not completed / risks:** None for B2. B3 follows separately.
 - **Next first action:** Continue from the B3 watch entry.
-
-### 2026-12-14, P2.B1 lifecycle contracts extraction
-
-- **Status:** complete for B1 delivery. Merged on main as `a6e65b6`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-lifecycle-contracts`,
-  [PR #729](https://github.com/vitala89/Intentloom/pull/729).
-- **Objective:** Extract `TrustClass` and `RetentionState` under
-  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B0 as merged
-  ([PR #728](https://github.com/vitala89/Intentloom/pull/728) /
-  `d128df1`). Stage A locked unions, public type imports, consumer
-  compatibility, barrel 4243/4535, zero protocol SCCs. Stage B moved
-  types to `lifecycle/lifecycle-contracts.ts` (6/7); `index.ts` is
-  4242/4533 with type-only import and explicit type re-exports; quality
-  baseline lowered; no subpath. Public API and Neutron topology
-  preserved.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (433 files, 3640 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** None for B1. B2 follows separately.
-- **Next first action:** Continue from the B2 watch entry.

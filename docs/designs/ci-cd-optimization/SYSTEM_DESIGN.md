@@ -1,8 +1,9 @@
 # CI/CD optimization and risk-based verification
 
-**Status:** Proposed. Revision 1, 2026-12-16. Owner requested a temporary
-CI optimization phase before P2.B8. Design approval and implementation
-are separate. No workflow or Ruleset changes in this design PR.
+**Status:** Accepted for CI-O1. Revision 1 design merged in PR #738
+(`e544696`). Owner authorized CI-O1 implementation on 2026-12-18.
+Later slices (CI-O2 through CI-O6) remain proposed until separately
+authorized. No Ruleset changes in CI-O1.
 
 ## 1. Scope and requirements
 
