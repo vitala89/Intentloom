@@ -73,7 +73,10 @@ month, newest first. They are history, not current authority.
   Narrowed reduced-candidate allowlist. Added false-positive PASS
   regression tests. Documented trusted-policy boundary. Corrected
   CI-O2 docs: run 50197657808 cancelled macOS Node 24.
-- **Validation:** Local gates in the pull request after push.
+- **Validation:** `pnpm verify` (447 files, 3710 passed, 3 skipped);
+  hardening unit tests 40/40; `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`. Head `b0aebd6e`. Agent cannot rerun Actions
+  (403 on `50197657808`).
 - **Not completed / risks:** Owner must `gh run rerun 50197657808
 --failed` and confirm Node 24 success. No Ruleset/reduced mode.
 - **Next first action:** Owner reruns CI-O2 failed jobs; independent
