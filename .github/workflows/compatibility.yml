@@ -46,6 +46,7 @@ jobs:
             --head "$HEAD_SHA" \
             --event "${GITHUB_EVENT_NAME}" \
             --run-id "${GITHUB_RUN_ID}" \
+            --run-attempt "${GITHUB_RUN_ATTEMPT}" \
             --repository "${GITHUB_REPOSITORY}" \
             --output change-impact.json
           node --input-type=commonjs -e \
@@ -191,6 +192,8 @@ jobs:
           node scripts/compatibility-aggregate-gate.mjs \
             --head "$HEAD_SHA" \
             --run-id "${GITHUB_RUN_ID}" \
+            --run-attempt "${GITHUB_RUN_ATTEMPT}" \
+            --repository "${GITHUB_REPOSITORY}" \
             --jobs jobs.json \
             --change-impact evidence/change-impact.json \
             --output aggregate-gate.json

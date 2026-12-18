@@ -1,9 +1,10 @@
 # CI/CD optimization and risk-based verification
 
 **Status:** CI-O1 merged and verified on main (`75c04a2`, PR #739).
-CI-O2 merged and verified on main (`77e41355`, PR #741): retain
-sequential macOS jobs. CI-O3 shadow implementation in progress on
-`ci/risk-based-compatibility-shadow` (classifier + aggregate gate;
+CI-O2 merged on main (`77e41355`, PR #741): retain sequential macOS
+jobs; Verify Main Compatibility incomplete until Owner reruns cancelled
+`macos-latest / Node 24` on run 50197657808. CI-O3 shadow hardening on
+`ci/risk-based-compatibility-shadow` / PR #742 (policy `ci-o3-shadow-2`;
 all six jobs still run; reduced mode not active). Revision 1 design
 merged in PR #738 (`e544696`). Later slices (CI-O4 through CI-O6)
 remain proposed until separately authorized. No Ruleset changes in
@@ -201,8 +202,8 @@ Serializing macOS reduced concurrent hosted macOS demand.
 times Europe/Berlin: macOS Node 22 wall 154 s (01:13–01:16), then a
 603 s wait before macOS Node 24, then Node 24 wall 183 s
 (01:26–01:29). First-to-last macOS span 940 s. Queue to first step
-was ~0 s once a runner was assigned. All nine main checks succeeded;
-no cancelled job was treated as success.
+was ~0 s once a runner was assigned. That CI-O1 main run succeeded
+with no cancelled Compatibility job treated as success.
 
 **Broader sample (40 recent Compatibility runs).** Among 27 runs
 where both macOS jobs succeeded: median Node 22 wall ~282 s, median
@@ -232,6 +233,18 @@ queue waits, restore `needs: test-macos-node22` on
 `test-macos-node24` (the current workflow shape). Keep six required
 job names, full tests/build/typecheck, CI-O1 static dedup,
 Governance, and CodeQL unchanged. Never count cancelled as passed.
+
+#### CI-O2 Verify Main correction (2026-12-18)
+
+Compatibility on merge SHA `77e41355`
+([run 50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808))
+did **not** fully succeed. `macos-latest / Node 24` concluded
+`cancelled` with `runner_id` 0 and empty steps after Node 22
+succeeded. The workflow conclusion is `failure`. Cancellation is not
+success. Owner must rerun failed jobs for that run
+(`gh run rerun 50197657808 --failed`) and confirm Node 24 success
+before treating CI-O2 Verify Main as complete. Agent tokens lack
+Actions write permission to perform that rerun.
 
 ### CI-O3 — Risk-based compatibility and gate migration
 
@@ -266,23 +279,40 @@ only. Scripts:
 `scripts/compatibility-change-impact.mjs`, and
 `scripts/compatibility-aggregate-gate.mjs`. Workflow jobs:
 `Change impact (shadow)` and `Compatibility aggregate (shadow)`.
-Policy version `ci-o3-shadow-1`.
+Policy version `ci-o3-shadow-2`.
 
 **Classifier.** Diffs exact base/head SHAs with argv-safe `git` calls.
 Null or missing base, unknown paths, sensitive paths, mixed changes,
 renames out of the allowlist, deletions of non-docs paths, and policy
-or workflow changes classify as `full`. Only paths under `docs/` may
-be `reduced_candidate`. PR body, labels, and agent claims are ignored.
-Shadow execution policy remains `full` for every class;
+or workflow changes classify as `full`. Reduced candidates are limited
+to reviewed docs text/image assets under `docs/`. Governance exception
+JSON, VitePress build configuration, executable scripts under `docs/`,
+and unknown extensions require full. PR body, labels, and agent claims
+are ignored. Shadow execution policy remains `full` for every class;
 `reducedModeActive` stays false.
 
 **Aggregate gate.** After the six Compatibility jobs finish
-(`if: always()`), the gate loads SHA-bound change-impact evidence and
-the run's Actions jobs list (`actions: read`). It requires the six
-exact Compatibility job names to complete with `success`, and rejects
-missing, failed, cancelled, or unexpectedly skipped jobs. SEA or other
-workflow names cannot substitute. Evidence artifacts bind
-`headSha` and `runId`.
+(`if: always()`), the gate loads SHA/run/repository-bound change-impact
+evidence and the run's Actions jobs list (`actions: read`). It always
+enforces the canonical six Compatibility job names independently of
+classifier `expectedCompatibilityJobs`, and rejects empty, partial,
+duplicated, or unknown expected sets. It rejects missing, failed,
+cancelled, or unexpectedly skipped jobs, stale or mismatched evidence,
+ambiguous duplicate job identities, and jobs whose `head_sha` /
+`run_id` / `run_attempt` do not match the checked run. SEA or other
+workflow names cannot substitute.
+
+**Trusted-policy boundary (required before gate activation).** The
+checked-out policy scripts are the only authority for classification
+and aggregate validation. Untrusted PR content cannot authorize
+reduced verification. Before any Owner Ruleset change that makes the
+aggregate context required: (1) confirm the gate still ignores
+classifier-supplied expected job lists that are empty, partial,
+duplicated, or unknown; (2) confirm evidence schema and
+SHA/repository/run/attempt binding reject stale artifacts; (3) confirm
+cancelled and skipped cells fail the gate; (4) keep all six Compatibility
+jobs running and required until a separate Owner decision enables
+reduced mode. Shadow jobs remain non-Ruleset until that decision.
 
 **Out of scope.** Ruleset edits, reduced-mode activation, CI-O4, and
 P2.B8. Rollback: remove the two shadow jobs and the three scripts;

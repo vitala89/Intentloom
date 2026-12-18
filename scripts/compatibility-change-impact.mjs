@@ -70,14 +70,7 @@ export function listChangedPaths({
   }
 
   const output = gitExec(
-    [
-      "diff",
-      "--name-status",
-      "--find-renames",
-      "-z",
-      base.sha,
-      head.sha,
-    ],
+    ["diff", "--name-status", "--find-renames", "-z", base.sha, head.sha],
     { cwd },
   );
   const paths = parseNameStatusNullSeparated(output);
@@ -87,7 +80,7 @@ export function listChangedPaths({
 export function parseNameStatusNullSeparated(output) {
   const parts = output.split("\0").filter((part) => part.length > 0);
   const paths = [];
-  for (let index = 0; index < parts.length; ) {
+  for (let index = 0; index < parts.length;) {
     const status = parts[index];
     if (!status) break;
     const code = status[0];
@@ -178,6 +171,7 @@ export function buildChangeImpactDecision(input) {
     baseSha,
     headSha,
     runId,
+    runAttempt,
     repository,
     paths,
     pathListOk = true,
@@ -235,6 +229,15 @@ export function buildChangeImpactDecision(input) {
   const expectedCompatibilityJobs = [...REQUIRED_COMPATIBILITY_JOBS];
   const executionPolicy = "full";
 
+  if (
+    repository === undefined ||
+    repository === null ||
+    String(repository).length === 0
+  ) {
+    reasons.push("repository binding is missing; defaulting to full");
+    riskClass = RISK_FULL;
+  }
+
   return {
     policyVersion: POLICY_VERSION,
     mode,
@@ -251,6 +254,10 @@ export function buildChangeImpactDecision(input) {
     executionPolicy,
     reducedModeActive: false,
     runId: runId ?? null,
+    runAttempt:
+      runAttempt === undefined || runAttempt === null
+        ? null
+        : String(runAttempt),
     repository: repository ?? null,
   };
 }
@@ -262,6 +269,7 @@ export function classifyRepositoryChange(options) {
     cwd,
     event,
     runId,
+    runAttempt,
     repository,
     gitExec,
   } = options;
@@ -272,6 +280,7 @@ export function classifyRepositoryChange(options) {
       baseSha,
       headSha,
       runId,
+      runAttempt,
       repository,
       paths: [],
       pathListOk: false,
@@ -284,6 +293,7 @@ export function classifyRepositoryChange(options) {
       baseSha,
       headSha,
       runId,
+      runAttempt,
       repository,
       paths: [],
       pathListOk: false,
@@ -297,6 +307,7 @@ export function classifyRepositoryChange(options) {
     baseSha: listed.baseSha ?? baseSha,
     headSha: listed.headSha ?? headSha,
     runId,
+    runAttempt,
     repository,
     paths: listed.paths,
     pathListOk: listed.ok,
@@ -309,13 +320,14 @@ function main(argv = process.argv) {
   const headSha = valueFor("--head", argv);
   const event = valueFor("--event", argv) ?? "unknown";
   const runId = valueFor("--run-id", argv);
+  const runAttempt = valueFor("--run-attempt", argv);
   const repository = valueFor("--repository", argv);
   const outputPath = valueFor("--output", argv);
   const cwd = valueFor("--cwd", argv) ?? process.cwd();
 
-  if (!baseSha || !headSha) {
+  if (!baseSha || !headSha || !repository || !runId) {
     console.error(
-      "Usage: node scripts/compatibility-change-impact.mjs --base <sha> --head <sha> [--event <name>] [--run-id <id>] [--repository <owner/repo>] [--output <file>] [--cwd <dir>]",
+      "Usage: node scripts/compatibility-change-impact.mjs --base <sha> --head <sha> --run-id <id> --repository <owner/repo> [--run-attempt <n>] [--event <name>] [--output <file>] [--cwd <dir>]",
     );
     process.exit(2);
   }
@@ -326,6 +338,7 @@ function main(argv = process.argv) {
     cwd,
     event,
     runId,
+    runAttempt,
     repository,
   });
   const json = `${JSON.stringify(decision, null, 2)}\n`;

@@ -58,31 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
-### 2026-12-18, CI-O3 Compatibility shadow mode
+### 2026-12-18, CI-O3 Compatibility shadow hardening
 
-- **Status:** partial. Implementation PR open; independent review and
+- **Status:** partial. Hardening on PR #742; independent review and
   Owner merge pending.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
 - **Branch / PR:** `ci/risk-based-compatibility-shadow`,
   [PR #742](https://github.com/vitala89/Intentloom/pull/742).
-- **Objective:** CI-O3 — deterministic change-impact classifier and
-  aggregate Compatibility gate in shadow mode.
-- **Completed:** Verified PR #741 / main `77e41355` with successful
-  Verify Main CI. Reconciled stale CI-O2 handoff and project state.
-  Added policy, classifier, and aggregate-gate scripts; shadow
-  workflow jobs; tests for full/reduced, mixed, rename, delete,
-  unknown, missing base, policy paths, failures, cancellations, and
-  unexpected skips. Preserved CI-O1 dedup and CI-O2 macOS sequencing.
-  No Ruleset changes; reduced mode not activated.
-- **Validation:** Local gates and hosted evidence in the pull request.
-- **Not completed / risks:** Owner merges only after independent
-  review. Do not start CI-O4 or P2.B8.
-- **Next first action:** Independent review, Owner merge, Verify Main.
+- **Objective:** Harden CI-O3 shadow gate and allowlist; correct
+  CI-O2 Verify Main cancellation record.
+- **Completed:** Aggregate gate now enforces the canonical six-job
+  set independently of classifier artifacts; rejects empty/partial/
+  duplicated/unknown expected sets and stale evidence bindings.
+  Narrowed reduced-candidate allowlist. Added false-positive PASS
+  regression tests. Documented trusted-policy boundary. Corrected
+  CI-O2 docs: run 50197657808 cancelled macOS Node 24.
+- **Validation:** Local gates in the pull request after push.
+- **Not completed / risks:** Owner must `gh run rerun 50197657808
+--failed` and confirm Node 24 success. No Ruleset/reduced mode.
+- **Next first action:** Owner reruns CI-O2 failed jobs; independent
+  review of PR #742; Owner merge.
 
 ### 2026-12-18, CI-O2 macOS scheduling decision
 
-- **Status:** complete. Merged on main as `77e41355` (PR #741); Verify
-  Main succeeded for that SHA (nine checks green).
+- **Status:** partial. Merged on main as `77e41355` (PR #741);
+  Verify Main Compatibility incomplete.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
 - **Branch / PR:** `ci/optimize-macos-scheduling`,
   [PR #741](https://github.com/vitala89/Intentloom/pull/741).
@@ -91,10 +91,13 @@ month, newest first. They are history, not current authority.
 - **Completed:** Retained sequential macOS Node 22 then Node 24;
   documented decision and rollback; preserved six job names and
   CI-O1 static dedup.
-- **Validation:** Hosted Compatibility, CodeQL, and Documentation on
-  `77e41355`; details in PR #741.
-- **Not completed / risks:** None for CI-O2. Parallel trial deferred.
-- **Next first action:** Continue from the CI-O3 watch entry.
+- **Validation:** Compatibility run
+  [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
+  failed: `macos-latest / Node 24` cancelled (`runner_id` 0). Not
+  success.
+- **Not completed / risks:** Owner rerun of failed jobs required.
+- **Next first action:** `gh run rerun 50197657808 --failed`, then
+  confirm Node 24 success.
 
 ### 2026-12-18, CI-O1 deduplicate Compatibility static checks
 

@@ -50,7 +50,7 @@ function commitAll(dir: string, message: string): string {
 }
 
 describe("compatibility verification policy paths", () => {
-  it("allows only docs-tree paths as reduced candidates", () => {
+  it("allows only reviewed docs text assets as reduced candidates", () => {
     expect(isReducedCandidatePath("docs/README.md")).toBe(true);
     expect(isReducedCandidatePath("docs/governance/x.md")).toBe(true);
     expect(isReducedCandidatePath("README.md")).toBe(false);
@@ -63,6 +63,26 @@ describe("compatibility verification policy paths", () => {
     ).toBe(false);
     expect(isReducedCandidatePath("../docs/escape.md")).toBe(false);
     expect(isReducedCandidatePath("docs/../../etc/passwd")).toBe(false);
+  });
+
+  it("requires full verification for governance exceptions, build config, executables, and unknown paths", () => {
+    expect(
+      isReducedCandidatePath("docs/governance/quality-exceptions.json"),
+    ).toBe(false);
+    expect(
+      isReducedCandidatePath("docs/governance/dependency-exceptions.json"),
+    ).toBe(false);
+    expect(
+      isReducedCandidatePath("docs/governance/file-name-exceptions.json"),
+    ).toBe(false);
+    expect(isReducedCandidatePath("docs/.vitepress/config.mts")).toBe(false);
+    expect(
+      isReducedCandidatePath(
+        "docs/designs/protocol-stabilization/extraction-graph-simulation.mjs",
+      ),
+    ).toBe(false);
+    expect(isReducedCandidatePath("docs/unknown-extension.bin")).toBe(false);
+    expect(isReducedCandidatePath("docs/no-extension")).toBe(false);
   });
 });
 
@@ -103,6 +123,18 @@ describe("classifyChangedPaths", () => {
         .riskClass,
     ).toBe("full");
   });
+
+  it("defaults governance exception and docs executable changes to full", () => {
+    expect(
+      classifyChangedPaths(["docs/governance/quality-exceptions.json"])
+        .riskClass,
+    ).toBe("full");
+    expect(
+      classifyChangedPaths([
+        "docs/designs/protocol-stabilization/extraction-graph-simulation.mjs",
+      ]).riskClass,
+    ).toBe("full");
+  });
 });
 
 describe("parseNameStatusNullSeparated", () => {
@@ -133,6 +165,7 @@ describe("buildChangeImpactDecision", () => {
       baseSha: SAMPLE_BASE,
       headSha: SAMPLE_HEAD,
       runId: "123",
+      runAttempt: "1",
       repository: "vitala89/Intentloom",
       paths: ["docs/a.md"],
     });
@@ -144,12 +177,16 @@ describe("buildChangeImpactDecision", () => {
       ...REQUIRED_COMPATIBILITY_JOBS,
     ]);
     expect(decision.runId).toBe("123");
+    expect(decision.runAttempt).toBe("1");
+    expect(decision.repository).toBe("vitala89/Intentloom");
     expect(decision.headSha).toBe(SAMPLE_HEAD);
   });
 
   it("defaults to full when the base SHA is missing", () => {
     const decision = buildChangeImpactDecision({
       headSha: SAMPLE_HEAD,
+      runId: "1",
+      repository: "vitala89/Intentloom",
       paths: ["docs/a.md"],
     });
     expect(decision.riskClass).toBe("full");
@@ -160,6 +197,8 @@ describe("buildChangeImpactDecision", () => {
     const decision = buildChangeImpactDecision({
       baseSha: ZERO_SHA,
       headSha: SAMPLE_HEAD,
+      runId: "1",
+      repository: "vitala89/Intentloom",
       paths: ["docs/a.md"],
     });
     expect(decision.riskClass).toBe("full");
@@ -182,6 +221,8 @@ describe("classifyRepositoryChange with git", () => {
         cwd: dir,
         event: "push",
         runId: "9",
+        runAttempt: "1",
+        repository: "vitala89/Intentloom",
       });
       expect(decision.riskClass).toBe("reduced_candidate");
       expect(decision.changedPaths).toEqual(["docs/one.md"]);
@@ -216,6 +257,8 @@ describe("classifyRepositoryChange with git", () => {
         headSha: head,
         cwd: dir,
         event: "pull_request",
+        runId: "1",
+        repository: "vitala89/Intentloom",
       });
       expect(decision.riskClass).toBe("full");
     } finally {
@@ -242,6 +285,8 @@ describe("classifyRepositoryChange with git", () => {
         baseSha: base,
         headSha: head,
         cwd: dir,
+        runId: "1",
+        repository: "vitala89/Intentloom",
       });
       expect(decision.riskClass).toBe("full");
       expect(decision.changedPaths).toEqual(["packages/core/x.ts"]);
@@ -259,6 +304,8 @@ describe("classifyRepositoryChange with git", () => {
         baseSha: SAMPLE_BASE,
         headSha: head,
         cwd: dir,
+        runId: "1",
+        repository: "vitala89/Intentloom",
       });
       expect(decision.riskClass).toBe("full");
       expect(decision.baseReliable).toBe(false);
@@ -275,7 +322,17 @@ describe("compatibility-change-impact.mjs CLI", () => {
     try {
       execFileSync(
         process.execPath,
-        [scriptPath, "--base", "not-a-sha; rm -rf /", "--head", SAMPLE_HEAD],
+        [
+          scriptPath,
+          "--base",
+          "not-a-sha; rm -rf /",
+          "--head",
+          SAMPLE_HEAD,
+          "--run-id",
+          "1",
+          "--repository",
+          "vitala89/Intentloom",
+        ],
         { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
       );
     } catch (error) {
