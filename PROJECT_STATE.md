@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-16.
+Last verified: 2026-12-18.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -120,33 +120,16 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI/CD optimization design is in review; P2 is paused after B7.**
-   The proposed [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-   must be independently reviewed and merged before implementation. P1 is complete
+1. **CI-O1 implementation is in progress; P2 remains paused after B7.**
+   The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
+   is merged ([PR #738](https://github.com/vitala89/Intentloom/pull/738) as
+   `e544696`). CI-O1 deduplicates Compatibility lint, format, and no-base
+   `deps:check` onto Ubuntu Node 22 only. Do not start CI-O2 or later slices
+   until authorized. P1 is complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
-   Revision 4 design is merged
-   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)). B0
-   private value helpers merged
-   ([PR #728](https://github.com/vitala89/Intentloom/pull/728) as
-   `d128df1`). B1 lifecycle contracts merged
-   ([PR #729](https://github.com/vitala89/Intentloom/pull/729) as
-   `a6e65b6`). B2 workflow contracts merged
-   ([PR #730](https://github.com/vitala89/Intentloom/pull/730) as
-   `9e007d6`). B3 workflow transition report merged
-   ([PR #731](https://github.com/vitala89/Intentloom/pull/731) as
-   `88951ba`). B4 workflow reports merged
-   ([PR #733](https://github.com/vitala89/Intentloom/pull/733) as
-   `981d902d`). B5 engineering conformance merged
-   ([PR #734](https://github.com/vitala89/Intentloom/pull/734) as
-   `2b5ea351`). B5 condition-precedence correction merged
-   ([PR #735](https://github.com/vitala89/Intentloom/pull/735) as
-   `87771a63`). B6 workspace conversation merged
-   ([PR #736](https://github.com/vitala89/Intentloom/pull/736) as
-   `528216c9`). B7 security finding merged and verified
-   ([PR #737](https://github.com/vitala89/Intentloom/pull/737) as
-   `34a8595`) per
-   [protocol stabilization](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
+   Protocol Revision 4 and P2.B0–B7 remain merged through
+   [PR #737](https://github.com/vitala89/Intentloom/pull/737) (`34a8595`).
    The AI Infrastructure Assurance roadmap from
    [PR #732](https://github.com/vitala89/Intentloom/pull/732) remains
    merged documentation. Resume B8 after CI optimization closure or explicit
