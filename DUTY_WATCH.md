@@ -58,30 +58,42 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-18, CI-O3 Compatibility shadow mode
+
+- **Status:** partial. Implementation PR open; independent review and
+  Owner merge pending.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/risk-based-compatibility-shadow`.
+- **Objective:** CI-O3 — deterministic change-impact classifier and
+  aggregate Compatibility gate in shadow mode.
+- **Completed:** Verified PR #741 / main `77e41355` with successful
+  Verify Main CI. Reconciled stale CI-O2 handoff and project state.
+  Added policy, classifier, and aggregate-gate scripts; shadow
+  workflow jobs; tests for full/reduced, mixed, rename, delete,
+  unknown, missing base, policy paths, failures, cancellations, and
+  unexpected skips. Preserved CI-O1 dedup and CI-O2 macOS sequencing.
+  No Ruleset changes; reduced mode not activated.
+- **Validation:** Local gates and hosted evidence in the pull request.
+- **Not completed / risks:** Owner merges only after independent
+  review. Do not start CI-O4 or P2.B8.
+- **Next first action:** Independent review, Owner merge, Verify Main.
+
 ### 2026-12-18, CI-O2 macOS scheduling decision
 
-- **Status:** partial. Decision PR open; independent review and Owner
-  merge pending.
+- **Status:** complete. Merged on main as `77e41355` (PR #741); Verify
+  Main succeeded for that SHA (nine checks green).
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
 - **Branch / PR:** `ci/optimize-macos-scheduling`,
   [PR #741](https://github.com/vitala89/Intentloom/pull/741).
 - **Objective:** CI-O2 — decide whether macOS Node 24 may run without
   depending on macOS Node 22.
-- **Completed:** Reconciled CI-O1 as merged and verified on main
-  (`75c04a2`, [PR #739](https://github.com/vitala89/Intentloom/pull/739);
-  Compatibility run
-  [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
-  success). Traced sequential `needs` to
-  [PR #651](https://github.com/vitala89/Intentloom/pull/651). Measured
-  recent queue/wall/cancel evidence; retained sequential scheduling;
-  documented decision and rollback in the CI design; noted workflow
-  and lifecycle. Did not start CI-O3 or P2.B8.
-- **Validation:** History and Actions API sample (40 Compatibility
-  runs); local gates on this branch in the pull request.
-- **Not completed / risks:** Owner merges only after independent
-  review. Parallel trial deferred; cancelled jobs stay non-passing.
-- **Next first action:** Independent review of this PR, Owner merge,
-  Verify Main. Do not start CI-O3 or P2.B8.
+- **Completed:** Retained sequential macOS Node 22 then Node 24;
+  documented decision and rollback; preserved six job names and
+  CI-O1 static dedup.
+- **Validation:** Hosted Compatibility, CodeQL, and Documentation on
+  `77e41355`; details in PR #741.
+- **Not completed / risks:** None for CI-O2. Parallel trial deferred.
+- **Next first action:** Continue from the CI-O3 watch entry.
 
 ### 2026-12-18, CI-O1 deduplicate Compatibility static checks
 
@@ -280,21 +292,3 @@ month, newest first. They are history, not current authority.
   pull request.
 - **Not completed / risks:** None for B3. B4 follows separately.
 - **Next first action:** Continue from the B4 watch entry.
-
-### 2026-12-14, AI infrastructure assurance proposal
-
-- **Status:** partial; planning documentation prepared, validation pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `docs/ai-infrastructure-assurance`.
-- **Objective:** Record the Owner-requested AI security, retrieval, orchestration
-  and evaluation planning direction without changing active sequencing.
-- **Completed:** Added the
-  [AI Infrastructure Assurance plan](docs/roadmap/AI_INFRASTRUCTURE_ASSURANCE_PLAN.md)
-  and roadmap/index links. Reused existing milestone and authority boundaries.
-- **Validation:** Targeted source/document inspection and documentation
-  boundary checks; local pnpm checks unavailable in this session.
-- **Not completed / risks:** Independent review, CI and AIA-0 reconciliation
-  pending. No new dependencies, runtime changes or implementation approval.
-  Security details require private reporting under SECURITY.md.
-- **Next first action:** Verify documentation and CI, review the proposal,
-  then obtain Owner authorization for AIA-0. Keep active P2 work unchanged.

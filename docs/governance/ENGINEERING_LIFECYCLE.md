@@ -309,8 +309,12 @@ policy. It is not the local pre-push command.
   uploads the `coverage` directory. Every other cell runs `pnpm test`.
   macOS Node 22 and macOS Node 24 remain separate required jobs and stay
   sequential (`needs`) after CI-O2 measurement; cancelled jobs are never
-  treated as successful. Base-relative dependency validation stays in
-  Governance. The workflow does not run `git diff --check`.
+  treated as successful. CI-O3 shadow mode adds a change-impact classifier and
+  an aggregate gate that bind evidence to the checked commit and workflow run,
+  still expect all six Compatibility jobs, and reject missing, failed,
+  cancelled, or unexpectedly skipped results. Reduced verification is not
+  active. Base-relative dependency validation stays in Governance. The
+  workflow does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and
   on pushes to `main` when `apps/desktop/**` or that workflow file changes.
   On Ubuntu it installs the current Tauri 2 Linux prerequisites, then runs

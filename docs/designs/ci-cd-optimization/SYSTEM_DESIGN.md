@@ -1,10 +1,13 @@
 # CI/CD optimization and risk-based verification
 
 **Status:** CI-O1 merged and verified on main (`75c04a2`, PR #739).
-CI-O2 complete for scheduling decision: retain sequential macOS jobs
-(evidence below). Revision 1 design merged in PR #738 (`e544696`).
-Later slices (CI-O3 through CI-O6) remain proposed until separately
-authorized. No Ruleset changes in CI-O1 or CI-O2.
+CI-O2 merged and verified on main (`77e41355`, PR #741): retain
+sequential macOS jobs. CI-O3 shadow implementation in progress on
+`ci/risk-based-compatibility-shadow` (classifier + aggregate gate;
+all six jobs still run; reduced mode not active). Revision 1 design
+merged in PR #738 (`e544696`). Later slices (CI-O4 through CI-O6)
+remain proposed until separately authorized. No Ruleset changes in
+CI-O1, CI-O2, or CI-O3 shadow.
 
 ## 1. Scope and requirements
 
@@ -254,6 +257,36 @@ mode in a separately reviewed PR. Until then all six remain required
 and run. Keep Governance and both CodeQL contexts required. Document
 the before/after Ruleset and rollback sequence. No agent edits
 repository administration settings or lowers required approvals.
+
+#### CI-O3 shadow implementation (2026-12-18)
+
+**Scope of this slice.** Shadow classification and aggregate validation
+only. Scripts:
+`scripts/compatibility-verification-policy.mjs`,
+`scripts/compatibility-change-impact.mjs`, and
+`scripts/compatibility-aggregate-gate.mjs`. Workflow jobs:
+`Change impact (shadow)` and `Compatibility aggregate (shadow)`.
+Policy version `ci-o3-shadow-1`.
+
+**Classifier.** Diffs exact base/head SHAs with argv-safe `git` calls.
+Null or missing base, unknown paths, sensitive paths, mixed changes,
+renames out of the allowlist, deletions of non-docs paths, and policy
+or workflow changes classify as `full`. Only paths under `docs/` may
+be `reduced_candidate`. PR body, labels, and agent claims are ignored.
+Shadow execution policy remains `full` for every class;
+`reducedModeActive` stays false.
+
+**Aggregate gate.** After the six Compatibility jobs finish
+(`if: always()`), the gate loads SHA-bound change-impact evidence and
+the run's Actions jobs list (`actions: read`). It requires the six
+exact Compatibility job names to complete with `success`, and rejects
+missing, failed, cancelled, or unexpectedly skipped jobs. SEA or other
+workflow names cannot substitute. Evidence artifacts bind
+`headSha` and `runId`.
+
+**Out of scope.** Ruleset edits, reduced-mode activation, CI-O4, and
+P2.B8. Rollback: remove the two shadow jobs and the three scripts;
+restore the prior Compatibility workflow shape.
 
 ### CI-O4 — Dependency-aware Desktop verification
 

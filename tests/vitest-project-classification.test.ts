@@ -85,6 +85,8 @@ describe("Vitest project classification", () => {
       "tests/architecture/desktop/desktop-renderer-node-types.test.ts",
       "tests/check-file-names.test.ts",
       "tests/commit-policy.test.ts",
+      "tests/compatibility-aggregate-gate.test.ts",
+      "tests/compatibility-change-impact.test.ts",
     ]);
     expect(projects.unit).toContain("tests/stored-path.test.ts");
     expect(projects.unit).toContain("tests/cli-sync.test.ts");

@@ -13,6 +13,49 @@ permissions:
   contents: read
 
 jobs:
+  # CI-O3 shadow: classify the exact base/head diff. Does not authorize
+  # reduced execution. Untrusted PR text is never consulted.
+  change-impact:
+    name: Change impact (shadow)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Resolve base and head SHAs
+        id: refs
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            BASE_SHA="${{ github.event.pull_request.base.sha }}"
+            HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          else
+            BASE_SHA="${{ github.event.before }}"
+            HEAD_SHA="${{ github.sha }}"
+          fi
+          printf 'base=%s\n' "$BASE_SHA" >> "$GITHUB_OUTPUT"
+          printf 'head=%s\n' "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+      - name: Classify change impact
+        env:
+          BASE_SHA: ${{ steps.refs.outputs.base }}
+          HEAD_SHA: ${{ steps.refs.outputs.head }}
+        run: |
+          set -euo pipefail
+          node scripts/compatibility-change-impact.mjs \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --event "${GITHUB_EVENT_NAME}" \
+            --run-id "${GITHUB_RUN_ID}" \
+            --repository "${GITHUB_REPOSITORY}" \
+            --output change-impact.json
+          node --input-type=commonjs -e \
+            'const fs=require("node:fs"); const d=JSON.parse(fs.readFileSync("change-impact.json","utf8")); console.log("riskClass="+d.riskClass); console.log("executionPolicy="+d.executionPolicy); console.log("reducedModeActive="+d.reducedModeActive); console.log("reasons="+d.reasons.join("; "));'
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: change-impact-${{ github.run_id }}-${{ github.sha }}
+          path: change-impact.json
+          if-no-files-found: error
+
   test:
     name: ${{ matrix.os }} / Node ${{ matrix.node }}
     strategy:
@@ -97,3 +140,66 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm test
+
+  # CI-O3 shadow aggregate gate: verify the six required job results for this
+  # run and SHA. Not added to the Protect main Ruleset in this slice.
+  compatibility-aggregate:
+    name: Compatibility aggregate (shadow)
+    if: always()
+    needs:
+      - change-impact
+      - test
+      - test-macos-node22
+      - test-macos-node24
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Resolve checked head SHA
+        id: refs
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          else
+            HEAD_SHA="${{ github.sha }}"
+          fi
+          printf 'head=%s\n' "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+      - name: Download change-impact evidence
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: change-impact-${{ github.run_id }}-${{ github.sha }}
+          path: evidence
+      - name: Fetch workflow jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
+            > jobs.json
+      - name: Evaluate aggregate Compatibility gate
+        env:
+          HEAD_SHA: ${{ steps.refs.outputs.head }}
+        run: |
+          set -euo pipefail
+          node scripts/compatibility-aggregate-gate.mjs \
+            --head "$HEAD_SHA" \
+            --run-id "${GITHUB_RUN_ID}" \
+            --jobs jobs.json \
+            --change-impact evidence/change-impact.json \
+            --output aggregate-gate.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: compatibility-aggregate-${{ github.run_id }}-${{ github.sha }}
+          path: |
+            evidence/change-impact.json
+            jobs.json
+            aggregate-gate.json
+          if-no-files-found: warn
