@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Decision PR open; independent review and Owner
   merge pending.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/optimize-macos-scheduling`.
+- **Branch / PR:** `ci/optimize-macos-scheduling`,
+  [PR #741](https://github.com/vitala89/Intentloom/pull/741).
 - **Objective:** CI-O2 — decide whether macOS Node 24 may run without
   depending on macOS Node 22.
 - **Completed:** Reconciled CI-O1 as merged and verified on main
