@@ -131,7 +131,7 @@ before a new release or implementation milestone is declared complete.
    [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
    cancelled `macos-latest / Node 24` (`runner_id` 0); Owner must rerun
    failed jobs before Verify Main is complete. CI-O3 shadow
-   classifier/aggregate gate hardening is in
+   classifier/aggregate gate hardening (`ci-o3-shadow-3`) is in
    [PR #742](https://github.com/vitala89/Intentloom/pull/742); all six
    Compatibility jobs still run; reduced mode and Ruleset migration are
    not authorized. Do not start CI-O4 or later until authorized. P1 is

@@ -4,7 +4,7 @@
 CI-O2 merged on main (`77e41355`, PR #741): retain sequential macOS
 jobs; Verify Main Compatibility incomplete until Owner reruns cancelled
 `macos-latest / Node 24` on run 50197657808. CI-O3 shadow hardening on
-`ci/risk-based-compatibility-shadow` / PR #742 (policy `ci-o3-shadow-2`;
+`ci/risk-based-compatibility-shadow` / PR #742 (policy `ci-o3-shadow-3`;
 all six jobs still run; reduced mode not active). Revision 1 design
 merged in PR #738 (`e544696`). Later slices (CI-O4 through CI-O6)
 remain proposed until separately authorized. No Ruleset changes in
@@ -276,24 +276,37 @@ repository administration settings or lowers required approvals.
 **Scope of this slice.** Shadow classification and aggregate validation
 only. Scripts:
 `scripts/compatibility-verification-policy.mjs`,
+`scripts/compatibility-change-diff.mjs`,
 `scripts/compatibility-change-impact.mjs`, and
 `scripts/compatibility-aggregate-gate.mjs`. Workflow jobs:
 `Change impact (shadow)` and `Compatibility aggregate (shadow)`.
-Policy version `ci-o3-shadow-2`.
+Policy version `ci-o3-shadow-3`.
 
-**Classifier.** Diffs exact base/head SHAs with argv-safe `git` calls.
-Null or missing base, unknown paths, sensitive paths, mixed changes,
-renames out of the allowlist, deletions of non-docs paths, and policy
-or workflow changes classify as `full`. Reduced candidates are limited
-to reviewed docs text/image assets under `docs/`. Governance exception
-JSON, VitePress build configuration, executable scripts under `docs/`,
-and unknown extensions require full. PR body, labels, and agent claims
-are ignored. Shadow execution policy remains `full` for every class;
-`reducedModeActive` stays false.
+**Classifier.** Diffs exact base/head SHAs with argv-safe `git` calls
+(`git diff --raw`) so executable (`100755`), symlink (`120000`), and
+gitlink modes force `full`. Null or missing base, unknown paths,
+sensitive paths, mixed changes, renames out of the allowlist, deletions
+of non-docs paths, governance policy tree changes under
+`docs/governance/`, VitePress build configuration, executable scripts
+under `docs/`, and unknown extensions classify as `full`. Reduced
+candidates are limited to reviewed docs text/image assets under
+`docs/` outside the governance policy tree. PR body, labels, and agent
+claims are ignored. Shadow execution policy remains `full` for every
+class; `reducedModeActive` stays false. Evidence always includes
+`event`, `baseSha`, `changedPaths`, `reasons`, and required
+`runAttempt`.
+
+**Artifacts and safe rerun.** Change-impact and aggregate artifacts are
+named with `run_id`, `run_attempt`, and `sha`. A workflow rerun uploads
+and downloads only the current attempt's evidence. The gate requires
+matching `runAttempt` in workflow context, classifier evidence, and
+each job identity; missing values fail closed. Prior-attempt jobs from
+the same run id are ignored and never accepted as substitutes.
 
 **Aggregate gate.** After the six Compatibility jobs finish
-(`if: always()`), the gate loads SHA/run/repository-bound change-impact
-evidence and the run's Actions jobs list (`actions: read`). It always
+(`if: always()`), the gate loads SHA/run/attempt/repository-bound
+change-impact evidence and the run's Actions jobs list
+(`actions: read`). It validates the complete evidence schema, always
 enforces the canonical six Compatibility job names independently of
 classifier `expectedCompatibilityJobs`, and rejects empty, partial,
 duplicated, or unknown expected sets. It rejects missing, failed,

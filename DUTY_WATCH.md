@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-18, CI-O3 shadow evidence and attempt binding
+
+- **Status:** partial. Hardening on PR #742; independent review and
+  Owner merge pending.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/risk-based-compatibility-shadow`,
+  [PR #742](https://github.com/vitala89/Intentloom/pull/742).
+- **Objective:** Close remaining CI-O3 findings: required runAttempt,
+  full evidence schema, attempt-scoped artifacts, force-full for
+  executable/symlink modes and governance policy paths.
+- **Completed:** Policy `ci-o3-shadow-3`. Gate and classifier require
+  runAttempt; missing values fail closed. Evidence schema validates
+  event, baseSha, changedPaths, and reasons. Artifacts include
+  run_attempt. Executable/symlink/gitlink modes and
+  `docs/governance/` force full. Regression tests added.
+- **Validation:** Hardening unit tests 54 passed; `pnpm verify` (447
+  files, 3724 passed, 3 skipped); `pnpm docs:build` and staged checks
+  before push.
+- **Not completed / risks:** No Ruleset/reduced mode. Owner CI-O2
+  rerun of `50197657808` still required.
+- **Next first action:** Independent review of PR #742 after CI;
+  Owner merges only after review.
+
 ### 2026-12-18, CI-O3 Compatibility shadow hardening
 
 - **Status:** partial. Hardening on PR #742; independent review and
@@ -274,28 +297,3 @@ month, newest first. They are history, not current authority.
   pull request.
 - **Not completed / risks:** None for B4. Continue from the B5 entry.
 - **Next first action:** Continue from the B5 watch entry.
-
-### 2026-12-14, P2.B3 workflow transition report extraction
-
-- **Status:** complete for B3 delivery. Merged on main as `88951ba`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-workflow-transition`,
-  [PR #731](https://github.com/vitala89/Intentloom/pull/731).
-- **Objective:** Extract the workflow transition intervals report under
-  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B2 as merged
-  ([PR #730](https://github.com/vitala89/Intentloom/pull/730) /
-  `9e007d6`). Stage A locked
-  `validateWorkflowTransitionIntervalsReport` through the public API,
-  barrel 4229/4517, zero protocol SCCs. Stage B moved three declarations
-  to `workflow-summary/workflow-summary-transition.ts` (173/181), split
-  the validator under the 80-line hard limit, and lowered `index.ts` to
-  4109/4394 with explicit re-exports only; no subpath; helpers stay
-  private. Public API and Neutron topology preserved.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (435 files, 3646 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** None for B3. B4 follows separately.
-- **Next first action:** Continue from the B4 watch entry.

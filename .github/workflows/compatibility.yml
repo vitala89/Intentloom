@@ -51,9 +51,11 @@ jobs:
             --output change-impact.json
           node --input-type=commonjs -e \
             'const fs=require("node:fs"); const d=JSON.parse(fs.readFileSync("change-impact.json","utf8")); console.log("riskClass="+d.riskClass); console.log("executionPolicy="+d.executionPolicy); console.log("reducedModeActive="+d.reducedModeActive); console.log("reasons="+d.reasons.join("; "));'
+      # Attempt is part of artifact identity so a workflow rerun cannot
+      # download stale evidence from a prior attempt of the same run.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: change-impact-${{ github.run_id }}-${{ github.sha }}
+          name: change-impact-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: change-impact.json
           if-no-files-found: error
 
@@ -171,7 +173,7 @@ jobs:
       - name: Download change-impact evidence
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: change-impact-${{ github.run_id }}-${{ github.sha }}
+          name: change-impact-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: evidence
       - name: Fetch workflow jobs
         env:
@@ -200,7 +202,7 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: compatibility-aggregate-${{ github.run_id }}-${{ github.sha }}
+          name: compatibility-aggregate-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: |
             evidence/change-impact.json
             jobs.json

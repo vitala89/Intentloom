@@ -15,6 +15,7 @@ import {
   POLICY_VERSION,
   REQUIRED_COMPATIBILITY_JOBS,
   validateCanonicalExpectedJobs,
+  validateChangeImpactSchema,
 } from "../scripts/compatibility-verification-policy.mjs";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -24,14 +25,15 @@ const scriptPath = join(
   "compatibility-aggregate-gate.mjs",
 );
 const SAMPLE_HEAD = "cccccccccccccccccccccccccccccccccccccccc";
+const SAMPLE_BASE = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 const SAMPLE_REPO = "vitala89/Intentloom";
 
-function successfulJobs() {
+function successfulJobs(runAttempt: number | string = 1) {
   return REQUIRED_COMPATIBILITY_JOBS.map((name) => ({
     name,
     status: "completed",
     conclusion: "success",
-    run_attempt: 1,
+    run_attempt: runAttempt,
     head_sha: SAMPLE_HEAD,
     run_id: 42,
   }));
@@ -40,7 +42,7 @@ function successfulJobs() {
 function shadowImpact(overrides: Record<string, unknown> = {}) {
   return buildChangeImpactDecision({
     event: "pull_request",
-    baseSha: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    baseSha: SAMPLE_BASE,
     headSha: SAMPLE_HEAD,
     runId: "42",
     runAttempt: "1",
@@ -90,17 +92,23 @@ describe("validateCanonicalExpectedJobs", () => {
 });
 
 describe("extractCompatibilityJobs", () => {
-  it("keeps only the six required Compatibility job names", () => {
+  it("keeps only the six required Compatibility job names for the attempt", () => {
     const jobs = [
       ...successfulJobs(),
       {
         name: "Change impact (shadow)",
         status: "completed",
         conclusion: "success",
+        run_attempt: 1,
       },
-      { name: "Analyze (actions)", status: "completed", conclusion: "success" },
+      {
+        name: "Analyze (actions)",
+        status: "completed",
+        conclusion: "success",
+        run_attempt: 1,
+      },
     ];
-    const extracted = extractCompatibilityJobs(jobs);
+    const extracted = extractCompatibilityJobs(jobs, { runAttempt: "1" });
     expect([...extracted.byName.keys()].toSorted()).toEqual(
       [...REQUIRED_COMPATIBILITY_JOBS].toSorted(),
     );
@@ -115,36 +123,69 @@ describe("extractCompatibilityJobs", () => {
         conclusion: "success",
         head_sha: SAMPLE_HEAD,
         run_id: 42,
+        run_attempt: 1,
       },
       {
         name: "Desktop SEA / ubuntu-latest",
         status: "completed",
         conclusion: "success",
+        run_attempt: 1,
       },
     ];
-    const extracted = extractCompatibilityJobs(jobs);
+    const extracted = extractCompatibilityJobs(jobs, { runAttempt: "1" });
     expect(extracted.byName.has("ubuntu-latest / Node 22")).toBe(true);
     expect(extracted.byName.size).toBe(1);
   });
 
-  it("rejects ambiguous duplicate Compatibility job identities", () => {
-    const jobs = [
-      ...successfulJobs(),
-      {
-        name: "ubuntu-latest / Node 22",
-        status: "completed",
-        conclusion: "failure",
-        run_attempt: 1,
-        head_sha: SAMPLE_HEAD,
-        run_id: 42,
-      },
-    ];
-    const extracted = extractCompatibilityJobs(jobs, { runAttempt: "1" });
-    expect(extracted.errors.join("\n")).toMatch(/ambiguous duplicate/i);
+  it("rejects missing runAttempt context and missing job run_attempt", () => {
+    const missingContext = extractCompatibilityJobs(successfulJobs());
+    expect(missingContext.errors.join("\n")).toMatch(/runAttempt is required/i);
+
+    const jobs = successfulJobs().map((job) => {
+      const { run_attempt: _ignored, ...rest } = job;
+      return rest;
+    });
+    const missingJobAttempt = extractCompatibilityJobs(jobs, {
+      runAttempt: "1",
+    });
+    expect(missingJobAttempt.errors.join("\n")).toMatch(/missing run_attempt/i);
+  });
+
+  it("ignores prior-attempt jobs and rejects ambiguous duplicates", () => {
+    const priorAttempt = successfulJobs(1).map((job) => ({
+      ...job,
+      conclusion: "failure",
+    }));
+    const currentAttempt = successfulJobs(2);
+    const extracted = extractCompatibilityJobs(
+      [...priorAttempt, ...currentAttempt],
+      { runAttempt: "2" },
+    );
+    expect(extracted.byName.size).toBe(6);
+    expect(extracted.errors).toEqual([]);
+
+    const duplicates = extractCompatibilityJobs(
+      [...successfulJobs(1), ...successfulJobs(1)],
+      { runAttempt: "1" },
+    );
+    expect(duplicates.errors.join("\n")).toMatch(/ambiguous duplicate/i);
   });
 });
 
 describe("validateChangeImpactEvidence", () => {
+  it("rejects incomplete evidence schema fields", () => {
+    const incomplete = shadowImpact();
+    delete (incomplete as { reasons?: string[] }).reasons;
+    delete (incomplete as { changedPaths?: string[] }).changedPaths;
+    delete (incomplete as { event?: string }).event;
+    delete (incomplete as { baseSha?: string | null }).baseSha;
+    const result = validateChangeImpactSchema(incomplete);
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toMatch(
+      /reasons|changedPaths|event|baseSha/i,
+    );
+  });
+
   it("rejects stale or mismatched evidence bindings", () => {
     const mismatchedRun = validateChangeImpactEvidence(
       shadowImpact({ runId: "99" }),
@@ -169,6 +210,39 @@ describe("validateChangeImpactEvidence", () => {
     );
     expect(mismatchedRepo.ok).toBe(false);
     expect(mismatchedRepo.errors.join("\n")).toMatch(/repository/i);
+
+    const mismatchedAttempt = validateChangeImpactEvidence(
+      shadowImpact({ runAttempt: "1" }),
+      {
+        headSha: SAMPLE_HEAD,
+        runId: "42",
+        repository: SAMPLE_REPO,
+        runAttempt: "2",
+      },
+    );
+    expect(mismatchedAttempt.ok).toBe(false);
+    expect(mismatchedAttempt.errors.join("\n")).toMatch(/runAttempt/i);
+  });
+
+  it("rejects missing runAttempt in workflow context or evidence", () => {
+    const missingContext = validateChangeImpactEvidence(shadowImpact(), {
+      headSha: SAMPLE_HEAD,
+      runId: "42",
+      repository: SAMPLE_REPO,
+    });
+    expect(missingContext.ok).toBe(false);
+    expect(missingContext.errors.join("\n")).toMatch(/runAttempt is required/i);
+
+    const evidence = shadowImpact();
+    delete (evidence as { runAttempt?: string }).runAttempt;
+    const missingEvidence = validateChangeImpactEvidence(evidence, {
+      headSha: SAMPLE_HEAD,
+      runId: "42",
+      repository: SAMPLE_REPO,
+      runAttempt: "1",
+    });
+    expect(missingEvidence.ok).toBe(false);
+    expect(missingEvidence.errors.join("\n")).toMatch(/runAttempt/i);
   });
 });
 
@@ -179,6 +253,7 @@ describe("evaluateAggregateGate", () => {
     expect(result.errors).toEqual([]);
     expect(result.jobResults).toHaveLength(6);
     expect(result.policyVersion).toBe(POLICY_VERSION);
+    expect(result.runAttempt).toBe("1");
   });
 
   it("rejects a missing required job", () => {
@@ -321,6 +396,31 @@ describe("evaluateAggregateGate", () => {
     expect(result.errors.join("\n")).toMatch(/head_sha mismatch/i);
   });
 
+  it("rejects stale prior-attempt evidence on a safe rerun", () => {
+    const result = evaluate({
+      runAttempt: "2",
+      changeImpact: shadowImpact({ runAttempt: "1" }),
+      jobs: successfulJobs(2),
+    });
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toMatch(/runAttempt/i);
+  });
+
+  it("rejects missing workflow runAttempt", () => {
+    const result = evaluate({ runAttempt: undefined });
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toMatch(/runAttempt is required/i);
+  });
+
+  it("rejects empty reasons or missing baseSha schema fields", () => {
+    const changeImpact = shadowImpact();
+    changeImpact.reasons = [];
+    changeImpact.baseSha = undefined;
+    const result = evaluate({ changeImpact });
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toMatch(/reasons|baseSha/i);
+  });
+
   it("rejects inapplicable overrides that would false-pass a cancelled cell", () => {
     const jobs = successfulJobs().map((job) =>
       job.name === "macos-latest / Node 24"
@@ -395,6 +495,46 @@ describe("compatibility-aggregate-gate.mjs CLI", () => {
       }
       expect(status).toBe(1);
       expect(stderr).toMatch(/did not succeed/i);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("exits usage when --run-attempt is omitted", () => {
+    const dir = mkdtempSync(join(tmpdir(), "intentloom-aggregate-gate-"));
+    try {
+      const jobsPath = join(dir, "jobs.json");
+      const impactPath = join(dir, "impact.json");
+      writeFileSync(
+        jobsPath,
+        JSON.stringify({ jobs: successfulJobs() }),
+        "utf8",
+      );
+      writeFileSync(impactPath, JSON.stringify(shadowImpact()), "utf8");
+      let status: number | null = 0;
+      try {
+        execFileSync(
+          process.execPath,
+          [
+            scriptPath,
+            "--head",
+            SAMPLE_HEAD,
+            "--run-id",
+            "42",
+            "--repository",
+            SAMPLE_REPO,
+            "--jobs",
+            jobsPath,
+            "--change-impact",
+            impactPath,
+          ],
+          { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+        );
+      } catch (error) {
+        const err = error as { status?: number };
+        status = err.status ?? null;
+      }
+      expect(status).toBe(2);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

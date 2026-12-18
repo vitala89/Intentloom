@@ -3,19 +3,19 @@
  * Aggregate Compatibility gate (CI-O3 shadow).
  * Enforces the canonical six-job set independently of classifier artifacts.
  * Rejects missing, failed, cancelled, unexpectedly skipped, stale, or
- * mismatched evidence and job identities.
+ * mismatched evidence and job identities. Run attempts are required so
+ * reruns cannot accept attempt-scoped stale artifacts.
  */
 
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
-  EXECUTION_POLICIES,
-  POLICY_MODES,
   POLICY_VERSION,
   REQUIRED_COMPATIBILITY_JOBS,
-  RISK_CLASSES,
   normalizeGitSha,
+  normalizeRunAttempt,
   validateCanonicalExpectedJobs,
+  validateChangeImpactSchema,
 } from "./compatibility-verification-policy.mjs";
 
 const PASSING_CONCLUSION = "success";
@@ -34,12 +34,18 @@ function valueFor(name, argv = process.argv) {
 }
 
 /**
- * Index required Compatibility jobs. Rejects ambiguous duplicates.
+ * Index required Compatibility jobs for the current run attempt.
+ * Missing attempt context, missing job attempts, and duplicates fail closed.
  */
 export function extractCompatibilityJobs(jobs, { runAttempt } = {}) {
   if (!Array.isArray(jobs)) {
     throw new Error("jobs payload must be an array");
   }
+  const attempt = normalizeRunAttempt(runAttempt, "runAttempt");
+  if (!attempt.ok) {
+    return { byName: new Map(), errors: [attempt.reason] };
+  }
+
   const byName = new Map();
   const errors = [];
   for (const job of jobs) {
@@ -47,13 +53,13 @@ export function extractCompatibilityJobs(jobs, { runAttempt } = {}) {
     const name = job.name;
     if (typeof name !== "string") continue;
     if (!REQUIRED_COMPATIBILITY_JOBS.includes(name)) continue;
-    if (
-      runAttempt !== undefined &&
-      runAttempt !== null &&
-      job.run_attempt !== undefined &&
-      job.run_attempt !== null &&
-      String(job.run_attempt) !== String(runAttempt)
-    ) {
+
+    if (job.run_attempt === undefined || job.run_attempt === null) {
+      errors.push(`required job missing run_attempt: ${name}`);
+      continue;
+    }
+    if (String(job.run_attempt) !== attempt.runAttempt) {
+      // Prior-attempt jobs from the same run id are ignored for this evaluation.
       continue;
     }
     if (byName.has(name)) {
@@ -69,57 +75,18 @@ export function extractCompatibilityJobs(jobs, { runAttempt } = {}) {
  * Strict schema and binding checks for change-impact evidence.
  */
 export function validateChangeImpactEvidence(changeImpact, context) {
+  const schema = validateChangeImpactSchema(changeImpact);
+  if (!schema.ok) {
+    return schema;
+  }
+
   const errors = [];
-  if (
-    changeImpact === null ||
-    typeof changeImpact !== "object" ||
-    Array.isArray(changeImpact)
-  ) {
-    return {
-      ok: false,
-      errors: ["change-impact evidence must be a JSON object"],
-    };
-  }
-
-  const requiredFields = [
-    "policyVersion",
-    "mode",
-    "headSha",
-    "riskClass",
-    "executionPolicy",
-    "reducedModeActive",
-    "expectedCompatibilityJobs",
-    "runId",
-    "repository",
-  ];
-  for (const field of requiredFields) {
-    if (!(field in changeImpact) || changeImpact[field] === undefined) {
-      errors.push(`change-impact evidence missing required field: ${field}`);
-    }
-  }
-
-  if (changeImpact.policyVersion !== POLICY_VERSION) {
-    errors.push(
-      `change-impact policyVersion mismatch: expected ${POLICY_VERSION}`,
-    );
-  }
-  if (!POLICY_MODES.includes(changeImpact.mode)) {
-    errors.push(
-      `change-impact mode must be one of: ${POLICY_MODES.join(", ")}`,
-    );
-  }
-  if (!RISK_CLASSES.includes(changeImpact.riskClass)) {
-    errors.push(
-      `change-impact riskClass must be one of: ${RISK_CLASSES.join(", ")}`,
-    );
-  }
-  if (!EXECUTION_POLICIES.includes(changeImpact.executionPolicy)) {
-    errors.push(
-      `change-impact executionPolicy must be one of: ${EXECUTION_POLICIES.join(", ")}`,
-    );
-  }
-  if (changeImpact.reducedModeActive !== false) {
-    errors.push("reduced mode must not be active during shadow validation");
+  const contextAttempt = normalizeRunAttempt(
+    context.runAttempt,
+    "workflow runAttempt",
+  );
+  if (!contextAttempt.ok) {
+    errors.push(contextAttempt.reason);
   }
 
   try {
@@ -157,23 +124,12 @@ export function validateChangeImpactEvidence(changeImpact, context) {
     );
   }
 
-  if (
-    context.runAttempt !== undefined &&
-    context.runAttempt !== null &&
-    changeImpact.runAttempt !== undefined &&
-    changeImpact.runAttempt !== null &&
-    String(changeImpact.runAttempt) !== String(context.runAttempt)
-  ) {
-    errors.push(
-      "change-impact runAttempt does not match the workflow run attempt",
-    );
-  }
-
-  const expectedCheck = validateCanonicalExpectedJobs(
-    changeImpact.expectedCompatibilityJobs,
-  );
-  if (!expectedCheck.ok) {
-    errors.push(...expectedCheck.errors);
+  if (contextAttempt.ok) {
+    if (String(changeImpact.runAttempt) !== contextAttempt.runAttempt) {
+      errors.push(
+        "change-impact runAttempt does not match the workflow run attempt",
+      );
+    }
   }
 
   return { ok: errors.length === 0, errors };
@@ -215,6 +171,12 @@ export function evaluateAggregateGate({
   ) {
     errors.push("repository is required");
   }
+
+  const attempt = normalizeRunAttempt(runAttempt, "workflow runAttempt");
+  if (!attempt.ok) {
+    errors.push(attempt.reason);
+  }
+
   if (Array.isArray(allowInapplicable) && allowInapplicable.length > 0) {
     errors.push(
       "inapplicable Compatibility jobs are not permitted in shadow mode",
@@ -232,14 +194,14 @@ export function evaluateAggregateGate({
     headSha: head.sha,
     runId,
     repository,
-    runAttempt,
+    runAttempt: attempt.ok ? attempt.runAttempt : runAttempt,
   });
   if (!evidence.ok) {
     errors.push(...evidence.errors);
   }
 
   const { byName, errors: extractErrors } = extractCompatibilityJobs(jobs, {
-    runAttempt,
+    runAttempt: attempt.ok ? attempt.runAttempt : runAttempt,
   });
   errors.push(...extractErrors);
 
@@ -269,13 +231,9 @@ export function evaluateAggregateGate({
     } else if (String(job.run_id) !== String(runId)) {
       errors.push(`required job run_id mismatch: ${expected} (${job.run_id})`);
     }
-    if (
-      runAttempt !== undefined &&
-      runAttempt !== null &&
-      job.run_attempt !== undefined &&
-      job.run_attempt !== null &&
-      String(job.run_attempt) !== String(runAttempt)
-    ) {
+    if (job.run_attempt === undefined || job.run_attempt === null) {
+      errors.push(`required job missing run_attempt: ${expected}`);
+    } else if (attempt.ok && String(job.run_attempt) !== attempt.runAttempt) {
       errors.push(
         `required job run_attempt mismatch: ${expected} (${job.run_attempt})`,
       );
@@ -318,10 +276,7 @@ export function evaluateAggregateGate({
     policyVersion: POLICY_VERSION,
     headSha: head.sha,
     runId: runId === undefined || runId === null ? null : String(runId),
-    runAttempt:
-      runAttempt === undefined || runAttempt === null
-        ? null
-        : String(runAttempt),
+    runAttempt: attempt.ok ? attempt.runAttempt : null,
     repository: repository ?? null,
     expectedJobs: [...REQUIRED_COMPATIBILITY_JOBS],
     jobResults,
@@ -346,9 +301,16 @@ function main(argv = process.argv) {
   const changeImpactPath = valueFor("--change-impact", argv);
   const outputPath = valueFor("--output", argv);
 
-  if (!headSha || !runId || !repository || !jobsPath || !changeImpactPath) {
+  if (
+    !headSha ||
+    !runId ||
+    !runAttempt ||
+    !repository ||
+    !jobsPath ||
+    !changeImpactPath
+  ) {
     console.error(
-      "Usage: node scripts/compatibility-aggregate-gate.mjs --head <sha> --run-id <id> --repository <owner/repo> --jobs <file> --change-impact <file> [--run-attempt <n>] [--output <file>]",
+      "Usage: node scripts/compatibility-aggregate-gate.mjs --head <sha> --run-id <id> --run-attempt <n> --repository <owner/repo> --jobs <file> --change-impact <file> [--output <file>]",
     );
     process.exit(2);
   }
