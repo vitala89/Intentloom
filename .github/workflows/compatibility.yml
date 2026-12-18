@@ -57,6 +57,10 @@ jobs:
           path: coverage
           if-no-files-found: error
 
+  # CI-O2: keep macOS Node 22 and Node 24 sequential (needs below). Parallel
+  # would request two hosted macOS runners at once; recent runs still show
+  # multi-minute waits for a second macOS slot and runner_id 0 cancellations.
+  # Evidence and rollback criteria: docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md.
   test-macos-node22:
     name: macos-latest / Node 22
     runs-on: macos-latest

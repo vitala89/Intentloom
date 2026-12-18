@@ -1,9 +1,10 @@
 # CI/CD optimization and risk-based verification
 
-**Status:** Accepted for CI-O1. Revision 1 design merged in PR #738
-(`e544696`). Owner authorized CI-O1 implementation on 2026-12-18.
-Later slices (CI-O2 through CI-O6) remain proposed until separately
-authorized. No Ruleset changes in CI-O1.
+**Status:** CI-O1 merged and verified on main (`75c04a2`, PR #739).
+CI-O2 complete for scheduling decision: retain sequential macOS jobs
+(evidence below). Revision 1 design merged in PR #738 (`e544696`).
+Later slices (CI-O3 through CI-O6) remain proposed until separately
+authorized. No Ruleset changes in CI-O1 or CI-O2.
 
 ## 1. Scope and requirements
 
@@ -175,6 +176,59 @@ job identities and complete checks. If parallel scheduling increases
 cancellation or queue contention, restore the sequence and document
 a safer runner strategy. Never ignore cancelled jobs. Limit retries
 to infrastructure failures with evidence; do not hide test failures.
+
+#### CI-O2 decision (2026-12-18)
+
+**Decision: retain sequential scheduling.** Do not remove
+`needs: test-macos-node22` from `test-macos-node24`. Do not trial
+parallel macOS Node 22/24 on Compatibility until capacity evidence
+improves.
+
+**Historical reason.** Sequential macOS jobs were introduced in
+[PR #651](https://github.com/vitala89/Intentloom/pull/651)
+(`a787faf`, 2026-12-02 Europe/Berlin) together with
+`concurrency.cancel-in-progress` and push-on-`main` only. The PR
+recorded that red checks were cancelled macOS queue timeouts or
+duplicate `push`+`pull_request` runs, not product test failures.
+Serializing macOS reduced concurrent hosted macOS demand.
+
+**Baseline after CI-O1 (Verify Main).** Compatibility on main
+`75c04a2`
+([run 50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)),
+times Europe/Berlin: macOS Node 22 wall 154 s (01:13–01:16), then a
+603 s wait before macOS Node 24, then Node 24 wall 183 s
+(01:26–01:29). First-to-last macOS span 940 s. Queue to first step
+was ~0 s once a runner was assigned. All nine main checks succeeded;
+no cancelled job was treated as success.
+
+**Broader sample (40 recent Compatibility runs).** Among 27 runs
+where both macOS jobs succeeded: median Node 22 wall ~282 s, median
+Node 24 wall ~280 s, median Node-22-complete to Node-24-start gap
+~3 s, median macOS span ~582 s. Still, 8 of 27 pairs waited ≥600 s
+for the second macOS slot after Node 22 finished (including the
+CI-O1 main run). Cancelled macOS jobs remain common; many are
+expected `cancel-in-progress` supersedes. Separate infrastructure
+failures still appear as `runner_id` 0 with no steps (and Node 24
+skipped via `needs`). Sequential scheduling did not eliminate those
+failures, but it avoids requesting two Compatibility macOS runners
+at once while Desktop SEA may also need macOS.
+
+**Why not trial parallel now.** Parallel would cut wall-clock by
+roughly one macOS job when two runners are immediately available
+(~median 282 s). Capacity evidence does not support that assumption
+repeatably: long second-slot waits and empty-step cancellations
+persist under the lighter sequential load. Doubling Compatibility
+macOS concurrency would raise contention risk. Candidate schedule
+therefore equals baseline (sequential retained). Revisit under CI-O6
+or a later Owner-authorized trial if hosted macOS acquisition shows
+sustained near-zero waits for two concurrent slots without
+`runner_id` 0 cancellations.
+
+**Rollback.** If a future parallel trial increases cancellations or
+queue waits, restore `needs: test-macos-node22` on
+`test-macos-node24` (the current workflow shape). Keep six required
+job names, full tests/build/typecheck, CI-O1 static dedup,
+Governance, and CodeQL unchanged. Never count cancelled as passed.
 
 ### CI-O3 — Risk-based compatibility and gate migration
 
