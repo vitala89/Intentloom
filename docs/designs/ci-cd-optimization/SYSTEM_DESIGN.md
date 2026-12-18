@@ -1,9 +1,9 @@
 # CI/CD optimization and risk-based verification
 
-**Status:** Accepted for CI-O1. Revision 1 design merged in PR #738
-(`e544696`). Owner authorized CI-O1 implementation on 2026-12-18.
-Later slices (CI-O2 through CI-O6) remain proposed until separately
-authorized. No Ruleset changes in CI-O1.
+**Status:** CI-O1 merged and verified on main as `75c04a2c` (PR #739).
+Revision 1 design merged in PR #738 (`e544696`). Later slices
+(CI-O2 through CI-O6) remain proposed until separately authorized.
+No Ruleset changes in CI-O1.
 
 ## 1. Scope and requirements
 

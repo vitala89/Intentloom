@@ -60,28 +60,26 @@ month, newest first. They are history, not current authority.
 
 ### 2026-12-18, CI-O1 deduplicate Compatibility static checks
 
-- **Status:** partial. Implementation PR open; independent review and
-  Owner merge pending.
+- **Status:** complete for CI-O1. Merged on main as `75c04a2c`.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
 - **Branch / PR:** `ci/deduplicate-static-checks`,
   [PR #739](https://github.com/vitala89/Intentloom/pull/739).
 - **Objective:** Run Compatibility lint, format, and no-base
   `deps:check` only on Ubuntu Node 22 (CI-O1).
-- **Completed:** Confirmed main `e544696` (PR #738) with Compatibility,
-  CodeQL, and Documentation success. Owner authorized CI-O1 after
-  missing GitHub review record on #738. Updated
-  `.github/workflows/compatibility.yml`, lifecycle verification text,
-  design status, `PROJECT_STATE.md`, and this handoff. Preserved six
-  job names, typecheck, build, frozen install, coverage artifact, and
-  macOS sequencing.
-- **Validation:** Workflow YAML parse; before/after step inventory;
-  `pnpm verify` (445/3670); `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`. Baseline main Compatibility timings in PR #739;
-  candidate hosted timings after CI completes.
-- **Not completed / risks:** Do not merge without independent review.
-  Do not start CI-O2 or P2.B8. Unmeasured savings not claimed.
-- **Next first action:** Independent review of PR #739, then Owner
-  merge and Verify Main.
+- **Completed:** Owner authorized and merged CI-O1. Workflow keeps six
+  required job names; static checks only on Ubuntu Node 22; typecheck,
+  build, frozen install, full tests, coverage artifact, and macOS
+  sequencing preserved. Lifecycle text and design status updated.
+- **Validation:** Local `pnpm verify` (445/3670), `pnpm docs:build`,
+  staged checks, `git diff --check`. PR Compatibility
+  [50188276438](https://github.com/vitala89/Intentloom/actions/runs/50188276438)
+  and Verify Main Compatibility
+  [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465),
+  CodeQL, and Documentation succeeded on `75c04a2c`.
+- **Not completed / risks:** CI-O2–O6 and P2.B8 not started. One-run
+  timing deltas are not claimed durable savings.
+- **Next first action:** Owner decides the next authorized CI slice
+  (CI-O2) or explicit deferral; keep P2.B8 paused until then.
 
 ### 2026-12-16, CI/CD optimization design
 
