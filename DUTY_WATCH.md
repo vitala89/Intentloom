@@ -58,30 +58,48 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-18, CI-O2 macOS scheduling decision
+
+- **Status:** partial. Decision PR open; independent review and Owner
+  merge pending.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/optimize-macos-scheduling`.
+- **Objective:** CI-O2 — decide whether macOS Node 24 may run without
+  depending on macOS Node 22.
+- **Completed:** Reconciled CI-O1 as merged and verified on main
+  (`75c04a2`, [PR #739](https://github.com/vitala89/Intentloom/pull/739);
+  Compatibility run
+  [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
+  success). Traced sequential `needs` to
+  [PR #651](https://github.com/vitala89/Intentloom/pull/651). Measured
+  recent queue/wall/cancel evidence; retained sequential scheduling;
+  documented decision and rollback in the CI design; noted workflow
+  and lifecycle. Did not start CI-O3 or P2.B8.
+- **Validation:** History and Actions API sample (40 Compatibility
+  runs); local gates on this branch in the pull request.
+- **Not completed / risks:** Owner merges only after independent
+  review. Parallel trial deferred; cancelled jobs stay non-passing.
+- **Next first action:** Independent review of this PR, Owner merge,
+  Verify Main. Do not start CI-O3 or P2.B8.
+
 ### 2026-12-18, CI-O1 deduplicate Compatibility static checks
 
-- **Status:** partial. Implementation PR open; independent review and
-  Owner merge pending.
+- **Status:** complete. Merged on main as `75c04a2` (PR #739); Verify
+  Main Compatibility
+  [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
+  succeeded with CodeQL and Documentation.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
 - **Branch / PR:** `ci/deduplicate-static-checks`,
   [PR #739](https://github.com/vitala89/Intentloom/pull/739).
 - **Objective:** Run Compatibility lint, format, and no-base
   `deps:check` only on Ubuntu Node 22 (CI-O1).
-- **Completed:** Confirmed main `e544696` (PR #738) with Compatibility,
-  CodeQL, and Documentation success. Owner authorized CI-O1 after
-  missing GitHub review record on #738. Updated
-  `.github/workflows/compatibility.yml`, lifecycle verification text,
-  design status, `PROJECT_STATE.md`, and this handoff. Preserved six
-  job names, typecheck, build, frozen install, coverage artifact, and
-  macOS sequencing.
-- **Validation:** Workflow YAML parse; before/after step inventory;
-  `pnpm verify` (445/3670); `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`. Baseline main Compatibility timings in PR #739;
-  candidate hosted timings after CI completes.
-- **Not completed / risks:** Do not merge without independent review.
-  Do not start CI-O2 or P2.B8. Unmeasured savings not claimed.
-- **Next first action:** Independent review of PR #739, then Owner
-  merge and Verify Main.
+- **Completed:** Six job names, typecheck, build, frozen install,
+  coverage artifact, and macOS sequencing preserved. Static steps run
+  only on Ubuntu Node 22.
+- **Validation:** Hosted Compatibility, Governance, and CodeQL on the
+  merge SHA; details in PR #739.
+- **Not completed / risks:** None for CI-O1. CI-O2 follows separately.
+- **Next first action:** Continue from the CI-O2 watch entry.
 
 ### 2026-12-16, CI/CD optimization design
 
@@ -279,29 +297,3 @@ month, newest first. They are history, not current authority.
   Security details require private reporting under SECURITY.md.
 - **Next first action:** Verify documentation and CI, review the proposal,
   then obtain Owner authorization for AIA-0. Keep active P2 work unchanged.
-
-### 2026-12-14, P2.B2 workflow contracts extraction
-
-- **Status:** complete for B2 delivery. Merged on main as `9e007d6`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-workflow-contracts`,
-  [PR #730](https://github.com/vitala89/Intentloom/pull/730).
-- **Objective:** Extract shared workflow contracts under Owner-authorized
-  Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B1 as merged
-  ([PR #729](https://github.com/vitala89/Intentloom/pull/729) /
-  `a6e65b6`). Stage A locked three public types and
-  `engineeringCaseType` via public validators, barrel 4242/4533, zero
-  protocol SCCs. Stage B moved five declarations to
-  `workflow-summary/workflow-summary-contracts.ts` (26/31); `index.ts`
-  is 4229/4517 with explicit type re-exports; `engineeringCaseTypes`
-  stays module-private; `engineeringCaseType` is not root-exported;
-  quality baseline lowered; no subpath. Public API and Neutron topology
-  preserved.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (434 files, 3643 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** None for B2. B3 follows separately.
-- **Next first action:** Continue from the B3 watch entry.

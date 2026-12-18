@@ -303,12 +303,14 @@ policy. It is not the local pre-push command.
   cycles against the pull-request base. It does not run the test suite or the
   build.
 - Compatibility matrix. `.github/workflows/compatibility.yml` runs on pull
-  requests and on pushes. Every cell runs a frozen install, typecheck, build,
-  and the full test suite. Ubuntu Node 22 alone also runs lint, no-base
-  `deps:check`, and format check, then `pnpm test:coverage` and uploads the
-  `coverage` directory. Every other cell runs `pnpm test`. Base-relative
-  dependency validation stays in Governance. The workflow does not run
-  `git diff --check`.
+  requests and on pushes to `main`. Every cell runs a frozen install,
+  typecheck, build, and the full test suite. Ubuntu Node 22 alone also runs
+  lint, no-base `deps:check`, and format check, then `pnpm test:coverage` and
+  uploads the `coverage` directory. Every other cell runs `pnpm test`.
+  macOS Node 22 and macOS Node 24 remain separate required jobs and stay
+  sequential (`needs`) after CI-O2 measurement; cancelled jobs are never
+  treated as successful. Base-relative dependency validation stays in
+  Governance. The workflow does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and
   on pushes to `main` when `apps/desktop/**` or that workflow file changes.
   On Ubuntu it installs the current Tauri 2 Linux prerequisites, then runs
