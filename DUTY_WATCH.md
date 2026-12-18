@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation PR open; independent review and
   Owner merge pending.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/risk-based-compatibility-shadow`.
+- **Branch / PR:** `ci/risk-based-compatibility-shadow`,
+  [PR #742](https://github.com/vitala89/Intentloom/pull/742).
 - **Objective:** CI-O3 — deterministic change-impact classifier and
   aggregate Compatibility gate in shadow mode.
 - **Completed:** Verified PR #741 / main `77e41355` with successful
