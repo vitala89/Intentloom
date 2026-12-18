@@ -406,13 +406,21 @@ describe("classifyRepositoryChange with git", () => {
       );
       const base = commitAll(dir, "chore(init): seed script");
       // Portable across Windows runners: filesystem chmod does not flip Git
-      // mode bits there, but update-index records 100755 in the index.
+      // mode bits there. update-index records 100755; avoid `git add -A`,
+      // which would re-read the non-executable filesystem mode on Unix.
       execFileSync(
         "git",
         ["update-index", "--chmod=+x", "docs/guides/tool.sh"],
         { cwd: dir, stdio: "ignore" },
       );
-      const head = commitAll(dir, "chore: mark script executable");
+      execFileSync("git", ["commit", "-m", "chore: mark script executable"], {
+        cwd: dir,
+        stdio: "ignore",
+      });
+      const head = execFileSync("git", ["rev-parse", "HEAD"], {
+        cwd: dir,
+        encoding: "utf8",
+      }).trim();
       const listed = listChangedPaths({
         baseSha: base,
         headSha: head,
