@@ -405,14 +405,13 @@ describe("classifyRepositoryChange with git", () => {
         "utf8",
       );
       const base = commitAll(dir, "chore(init): seed script");
-      execFileSync("chmod", ["+x", "docs/guides/tool.sh"], {
-        cwd: dir,
-        stdio: "ignore",
-      });
-      execFileSync("git", ["add", "docs/guides/tool.sh"], {
-        cwd: dir,
-        stdio: "ignore",
-      });
+      // Portable across Windows runners: filesystem chmod does not flip Git
+      // mode bits there, but update-index records 100755 in the index.
+      execFileSync(
+        "git",
+        ["update-index", "--chmod=+x", "docs/guides/tool.sh"],
+        { cwd: dir, stdio: "ignore" },
+      );
       const head = commitAll(dir, "chore: mark script executable");
       const listed = listChangedPaths({
         baseSha: base,
