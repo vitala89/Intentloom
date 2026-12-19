@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B trusted gate design
+
+- **Status:** partial. Design PR prepared; independent review and
+  Owner approval pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-trusted-gate-design`.
+- **Objective:** CI-O3B — design a trusted Compatibility gate and
+  staged Ruleset migration without implementation.
+- **Completed:** Verified main `2cb71030`. CI-O3 PR and Verify Main
+  Compatibility succeeded, including both shadow jobs. Reconciled
+  CI-O2 Verify Main: attempt 1 cancelled; attempt 2 of run
+  50197657808 succeeded. Updated the existing CI optimization
+  design with trusted execution, SHA/run/attempt binding,
+  fail-closed reruns, adversarial tests, staged Ruleset migration,
+  reduced-mode criteria, metrics, and rollback. No workflow,
+  Ruleset, or reduced-mode change.
+- **Validation:** Hosted CI on `2cb71030` and `ca09d370`; Ruleset
+  API required contexts; local gates recorded in the pull request.
+- **Not completed / risks:** Design is unapproved. Shadow jobs still
+  execute pull-request scripts. Six Compatibility names remain
+  required.
+- **Next first action:** Independent design review, then explicit
+  Owner approval. Do not implement, migrate the Ruleset, activate
+  reduced mode, or merge.
+
 ### 2026-12-18, CI-O3 shadow evidence and attempt binding
 
 - **Status:** partial. Hardening on PR #742; independent review and
@@ -272,28 +297,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review requested a precedence
   correction after merge; see the newer correction entry.
 - **Next first action:** Continue from the correction watch entry.
-
-### 2026-12-14, P2.B4 workflow reports extraction
-
-- **Status:** complete for B4 delivery. Merged on main as `981d902d`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-workflow-reports`,
-  [PR #733](https://github.com/vitala89/Intentloom/pull/733).
-- **Objective:** Extract the remaining workflow report validators under
-  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B3 as merged
-  ([PR #731](https://github.com/vitala89/Intentloom/pull/731) /
-  `88951ba`). Stage A locked all four validators through the public API,
-  barrel 4109/4394, zero protocol SCCs. Stage B moved eight interfaces
-  and four validators to
-  `workflow-summary/workflow-summary-reports.ts` (324/336) and lowered
-  `index.ts` to 3827/4100 with explicit re-exports only; no subpath; B3
-  transition module untouched; no premature shared abstractions. Public
-  API and Neutron topology preserved. Parallel PR #732 left out of scope.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (438 files, 3652 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** None for B4. Continue from the B5 entry.
-- **Next first action:** Continue from the B5 watch entry.
