@@ -1,9 +1,7 @@
 import { resolveWithin } from "@intentloom/core";
 import { runHarnessBenchmark, type FileSystem } from "@intentloom/application";
-import type {
-  HarnessBenchmarkExecutionProfile,
-  HarnessBenchmarkResult,
-} from "@intentloom/protocol";
+import type { HarnessBenchmarkExecutionProfile } from "@intentloom/protocol";
+import { formatHarnessBenchmarkResult } from "./harness-benchmark-format.js";
 import type { HarnessCliExitCode, HarnessCliIo } from "./harness-contracts.js";
 
 export interface HarnessBenchmarkCliOptions {
@@ -17,25 +15,6 @@ export interface HarnessBenchmarkCliArguments {
   readonly warmupSampleCount: number;
   readonly measuredSampleCount: number;
   readonly output?: string;
-}
-
-function formatBenchmark(result: HarnessBenchmarkResult): string {
-  const stageLines = result.stageSummaries.map(
-    (summary) =>
-      `  ${summary.stage}: median=${summary.medianMs.toFixed(2)}ms p90=${summary.p90Ms.toFixed(2)}ms min=${summary.minMs.toFixed(2)}ms max=${summary.maxMs.toFixed(2)}ms`,
-  );
-  return [
-    "Intentloom harness benchmark",
-    `Status: ${result.status}`,
-    `Profile: ${result.executionProfile}`,
-    `Fixture: ${result.fixtureVersion}`,
-    `Warmup samples: ${result.warmupSampleCount}`,
-    `Measured samples: ${result.measuredSampleCount}`,
-    "Stages:",
-    ...(stageLines.length > 0 ? stageLines : ["  (none)"]),
-    `Total duration median: ${result.totalDurationSummary.medianMs.toFixed(2)}ms`,
-    `Diagnostics: ${result.diagnostics.join("; ") || "none"}`,
-  ].join("\n");
 }
 
 export async function runHarnessBenchmarkCommand(
@@ -56,7 +35,9 @@ export async function runHarnessBenchmarkCommand(
   }
 
   io.stdout(
-    parsed.json ? JSON.stringify(result, null, 2) : formatBenchmark(result),
+    parsed.json
+      ? JSON.stringify(result, null, 2)
+      : formatHarnessBenchmarkResult(result),
   );
   return result.status === "invalid" ? 2 : 0;
 }
