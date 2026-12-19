@@ -20,8 +20,13 @@ on `87771a63f8d7a306e8faff528418faa32619e875`. B6 workspace conversation
 merged as [PR #736](https://github.com/vitala89/Intentloom/pull/736) on
 `528216c93c48ac77c423f1529c31bb382be26742`. B7 security finding merged
 as [PR #737](https://github.com/vitala89/Intentloom/pull/737) on
-`34a8595372e5fb739bd365749c9130952a67f567`. B8–B22 have not started.
-B8 is paused for [CI/CD optimization](../ci-cd-optimization/SYSTEM_DESIGN.md).
+`34a8595372e5fb739bd365749c9130952a67f567`. CI-O6 evaluation and
+closure recommendation merged as
+[PR #752](https://github.com/vitala89/Intentloom/pull/752) on
+`1717b9038d726e61f4e79f726a03c6ac8b1b256b`. The Owner authorized
+P2.B8 after that closure. B8 security adapter extraction is
+implemented on the review branch and awaits independent review.
+B9–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

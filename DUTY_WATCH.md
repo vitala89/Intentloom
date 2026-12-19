@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, P2.B8 security adapter extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `refactor/protocol-security-adapter`.
+- **Objective:** Extract Security Adapter contracts under
+  Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `1717b903` (PR #752), including
+  Compatibility, CodeQL, Documentation, and the trusted
+  evaluator. Reconciled CI-O6 closure and B7 merge
+  ([PR #737](https://github.com/vitala89/Intentloom/pull/737) /
+  `34a8595`). Stage A locked categories, boolean and numeric
+  defaults, nested findings, error precedence, serialization,
+  exports, and barrel 3301/3541. Stage B moved five declarations
+  to `security/security-adapter.ts` (94/103) with direct helper
+  and Security Finding imports, named re-exports, and barrel
+  3226/3457. Policy, Baseline, and audit stay in the barrel.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers. Full local gates belong in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive defaults remain by design.
+- **Next first action:** Independent review of the B8 pull
+  request. Do not merge or start B9.
+
 ### 2026-12-20, CI-O6 measurement matrix corrections
 
 - **Status:** partial. Matrix corrections recorded; independent
@@ -266,24 +293,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of the CI-O4A design.
   Do not change workflow triggers, activate reduced mode, migrate
   the Ruleset, or merge.
-
-### 2026-12-19, CI-O3B conservative provenance close
-
-- **Status:** partial. Conservative close on PR #744; independent
-  review pending. Do not merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
-  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
-- **Objective:** Close CI-O3B without treating artifact data as
-  independent pull-request merge provenance.
-- **Completed:** Reject contradictory artifact metadata. Remove
-  artifact download and zip processing. Keep pull-request
-  evaluation diagnostic-only unless independent merge evidence
-  exists. Never publish success for unverified provenance.
-  Record reduced mode and Ruleset migration as deferred.
-- **Validation:** Targeted evaluator tests; full repository
-  validation recorded on the pull request.
-- **Not completed / risks:** Evaluator still runs only after merge
-  to the default branch. Trusted status remains non-required.
-- **Next first action:** Independent review of PR #744 after CI.
-  Do not migrate the Ruleset or activate reduced mode.
