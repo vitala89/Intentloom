@@ -32,7 +32,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3301, physicalLines: 3541 };
+const barrelMetrics = { effectiveCodeLines: 3226, physicalLines: 3457 };
+const securityAdapterMetrics = {
+  effectiveCodeLines: 94,
+  physicalLines: 103,
+};
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -143,29 +147,54 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol security adapter (P2.B8 Stage A)", () => {
-  it("locks security adapter declarations in the barrel, baseline metrics, and package exports", async () => {
+  it("locks security adapter extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const adapterSource = readFileSync(securityAdapterPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(securityAdapterPath)).toBe(false);
-    expect(source).toContain(securityAdapterCategoryDefinition);
-    expect(source).toContain(securityAdapterMetadataDefinition);
-    expect(source).toContain(securityAdapterResultDefinition);
-    expect(source).toContain(validateSecurityAdapterMetadataSignature);
-    expect(source).toContain(validateSecurityAdapterResultSignature);
-    expect(source).toMatch(/^export type SecurityAdapterCategory =/m);
-    expect(source).toMatch(/^export interface SecurityAdapterMetadata \{/m);
-    expect(source).toMatch(/^export interface SecurityAdapterResult \{/m);
-    expect(source).toMatch(
+    expect(
+      measureProductionSource(adapterSource, securityAdapterPath),
+    ).toMatchObject(securityAdapterMetrics);
+    expect(existsSync(securityAdapterPath)).toBe(true);
+    expect(adapterSource).toContain(securityAdapterCategoryDefinition);
+    expect(adapterSource).toContain(securityAdapterMetadataDefinition);
+    expect(adapterSource).toContain(securityAdapterResultDefinition);
+    expect(adapterSource).toContain(validateSecurityAdapterMetadataSignature);
+    expect(adapterSource).toContain(validateSecurityAdapterResultSignature);
+    expect(adapterSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(adapterSource).toContain('from "../protocol-validation-error.js"');
+    expect(adapterSource).toContain('from "./security-finding.js"');
+    expect(adapterSource).toMatch(/^export type SecurityAdapterCategory =/m);
+    expect(adapterSource).toMatch(
+      /^export interface SecurityAdapterMetadata \{/m,
+    );
+    expect(adapterSource).toMatch(
+      /^export interface SecurityAdapterResult \{/m,
+    );
+    expect(adapterSource).toMatch(
       /^export function validateSecurityAdapterMetadata\(/m,
     );
-    expect(source).toMatch(/^export function validateSecurityAdapterResult\(/m);
+    expect(adapterSource).toMatch(
+      /^export function validateSecurityAdapterResult\(/m,
+    );
+    expect(adapterSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(securityAdapterCategoryDefinition);
+    expect(source).not.toContain(securityAdapterMetadataDefinition);
+    expect(source).not.toContain(securityAdapterResultDefinition);
+    expect(source).not.toContain(validateSecurityAdapterMetadataSignature);
+    expect(source).not.toContain(validateSecurityAdapterResultSignature);
+    expect(source).toContain('from "./security/security-adapter.js"');
+    expect(source).toContain(
+      "export type {\n  SecurityAdapterCategory,\n  SecurityAdapterMetadata,\n  SecurityAdapterResult,\n};",
+    );
+    expect(source).toContain(
+      "export { validateSecurityAdapterMetadata, validateSecurityAdapterResult };",
+    );
     expect(source).toContain(securityPolicyDefinition);
     expect(source).toMatch(/^export type SecurityPolicyEnforcementLevel =/m);
-    expect(source.indexOf(securityAdapterCategoryDefinition)).toBeLessThan(
-      source.indexOf(securityPolicyDefinition),
-    );
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
