@@ -135,10 +135,11 @@ before a new release or implementation milestone is declared complete.
    ([PR #742](https://github.com/vitala89/Intentloom/pull/742) as
    `2cb71030`); all six Compatibility jobs still run and remain
    required. CI-O3B trusted-gate and Ruleset-migration design is
-   proposed and corrected in that document; independent review and
-   Owner approval are pending. If trustworthy enforcement cannot be
-   established, full verification is retained. Reduced mode and
-   Ruleset migration are not
+   proposed and corrected in that document, including command and
+   configuration provenance; independent review and Owner approval
+   are pending. If trustworthy enforcement cannot be established,
+   full verification is retained. Reduced mode and Ruleset
+   migration are not
    authorized. Do not start CI-O3B implementation, CI-O4, or later
    until authorized. P1 is
    complete

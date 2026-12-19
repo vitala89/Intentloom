@@ -7,7 +7,8 @@ jobs; Verify Main Compatibility succeeded on rerun attempt 2 of
 CI-O3 shadow merged on main (`2cb71030`, PR #742; policy
 `ci-o3-shadow-3`; all six jobs still run; reduced mode not active).
 CI-O3B trusted-gate and Ruleset-migration design is proposed in this
-document, corrected after review of PR #743, and is not approved.
+document, corrected after review of PR #743 including command and
+configuration provenance, and is not approved.
 Revision 1 design merged in PR #738 (`e544696`). Later slices
 (CI-O4 through CI-O6) remain proposed until separately authorized.
 No Ruleset changes in CI-O1, CI-O2, CI-O3 shadow, or this CI-O3B
@@ -475,12 +476,12 @@ Trusted execution requirements:
    commit cannot be resolved, fail closed.
 4. Recompute the base/head diff with default-branch policy scripts.
 5. Evaluate the latest Compatibility jobs for that run. Page the
-   jobs API to completion. For each expected cell, require the
-   trusted step contract: expected step names ran with `success`,
-   and CI-O1 skipped static steps remain skipped only on the cells
-   where the default-branch workflow skips them. A job that kept
-   the required name but skipped `pnpm test` or coverage is a
-   failure.
+   jobs API to completion. Step names and `success` conclusions are
+   not evidence that verification ran. For each expected cell the
+   evaluator must verify the actual commands and executable
+   configuration, as specified below. A job that kept the required
+   name and step names but replaced `pnpm test` or coverage with a
+   no-op is a failure.
 6. Produce the required verdict through a check whose producer can
    be proven. Prefer a dedicated job on a default-branch
    `pull_request_target` workflow, because that event is eligible
@@ -499,7 +500,51 @@ Trusted execution requirements:
 If any of these provenance or publication properties cannot be
 demonstrated on this repository, retain full verification: all six
 Compatibility jobs continue to run, remain required, and no cell is
-skipped.
+skipped. The same fallback applies if command or configuration
+provenance cannot be demonstrated.
+
+#### Command and configuration provenance
+
+A preserved job name, step name, and `success` conclusion can hide a
+no-op. On current `main`, Compatibility test steps are named `Test`
+or `Test with coverage`, or unnamed `run: pnpm test` on macOS, and
+the executable scripts are `package.json` `"test": "vitest run"` and
+`"test:coverage": "vitest run --coverage"`. A pull request can keep
+those names and replace the `run:` line or the script body with
+`true`, `exit 0`, or another no-op.
+
+The trusted evaluator therefore verifies, from data only:
+
+1. Fetch the workflow file GitHub executed for the bound run and
+   tested merge commit. Compare each required job's `run` and
+   `uses` values, `if` conditions, and pinned action SHAs with the
+   default-branch command contract. Display names are ignored for
+   this comparison.
+2. Fetch the executable verification configuration from the tested
+   merge commit: `package.json` scripts used by Compatibility
+   (`install` is frozen-lockfile; `typecheck`, `lint`, `deps:check`,
+   `format:check`, `build`, `test`, `test:coverage`), the lockfile,
+   and Vitest or coverage configuration those scripts load.
+3. Require those script bodies and configuration values to match
+   the default-branch contract, unless a later Owner-approved
+   policy version explicitly allows a reviewed change. A
+   `package.json` `"test": "true"` fails even if the workflow still
+   says `pnpm test`.
+4. Where the Actions API or job logs expose the command that ran,
+   require that command to match the contract. If the executed
+   command cannot be observed and the workflow or configuration
+   blobs cannot be read, fail closed.
+5. Treat any change to Compatibility workflow commands, action
+   pins, `package.json` verification scripts, lockfile, or test
+   configuration as full verification. That classification does not
+   by itself prove the commands ran; the command and configuration
+   comparison still applies.
+
+The evaluator never executes those PR files. It reads them as data
+from the bound merge commit or `main` SHA. If this repository cannot
+read the executed workflow, the verification configuration, or the
+commands that ran, retain full verification and do not treat the
+aggregate as a replacement for the six required jobs.
 
 `push` to `main` is evaluated the same way. The checked commit is
 the `main` SHA. Main verification does not reuse a PR status.
@@ -513,7 +558,7 @@ flowchart TD
     T --> B[Bind head, base, and tested merge commit]
     T --> P[Verify workflow path, id, event, run, attempt]
     T --> D[Recompute diff with base-side policy]
-    T --> R[Read latest jobs and step contract]
+    T --> R[Verify commands and verification config]
     B --> G[Fail-closed aggregate decision]
     P --> G
     D --> G
@@ -547,6 +592,9 @@ Rejected or deferred alternatives:
   control: this repository is a user repository.
 - Rely on job name and `success` conclusion alone. Rejected: a PR
   can keep the name and skip the real steps.
+- Rely on step names and step conclusions alone. Rejected: a PR
+  can keep those names and replace `run:` commands or
+  `package.json` test scripts with no-ops.
 
 The trusted workflow file exists on the default branch only after
 its implementation PR merges. Until then the six Compatibility jobs
@@ -568,7 +616,9 @@ Every trusted verdict records and checks:
 | Run attempt         | Triggering Compatibility `run_attempt`                             | Missing attempt rejects; stale artifacts reject                   |
 | Check producer      | Trusted evaluator workflow path, id, event, and GitHub Actions app | Same check name from another producer rejects                     |
 | Policy version      | Default-branch policy                                              | Unknown version rejects                                           |
-| Required jobs       | Canonical names plus step contract in default-branch policy        | Name or conclusion alone is insufficient                          |
+| Required jobs       | Canonical names plus command and configuration contract            | Name, step name, or conclusion alone is insufficient              |
+| Workflow commands   | Executed workflow `run`/`uses`/`if` values on the tested commit    | Mismatch, unread blob, or no-op command rejects                   |
+| Verification config | `package.json` scripts, lockfile, and test/coverage configuration  | Weakened or unreadable verification config rejects                |
 
 While reduced mode is inactive, the canonical set remains the six
 current OS/Node names, including the Ubuntu Node 22 static-check
@@ -671,6 +721,10 @@ automated tests and hosted negative evidence for at least:
 - Fork pull requests: evaluator still must not execute head code.
 - Required job that keeps its name and `success` conclusion after
   the PR rewrites the step to skip tests or coverage.
+- Required job and steps keep their names and `success`
+  conclusions while the workflow `run:` line or `package.json`
+  `test` / `test:coverage` script is replaced with `true`,
+  `exit 0`, or another no-op. The evaluator must fail closed.
 - Compatibility job produced by a different workflow path or id.
 - Spoofed `Compatibility aggregate` job, commit status, or check
   run from the pull-request workflow or another app.
@@ -834,8 +888,13 @@ Keep privileged CodeQL and Pages permissions scoped as today. Never
 execute untrusted code under a privileged `pull_request_target` or
 `workflow_run` context. The CI-O3B trusted evaluator may use those
 events only to load default-branch policy, read Git objects and Actions
-metadata, and publish a check on the bound head SHA. No publishing,
-secrets exposure, new service, or external telemetry.
+metadata, and publish a producer-bound result for the bound head, base,
+and tested merge commit. Publish on the commit GitHub evaluates for the
+pull request: the test merge commit when that commit has a status, and
+the head commit when GitHub evaluates the head. A result that exists
+only on the head SHA, only on the default-branch SHA, or on a stale
+merge commit is not a passing publication. No publishing, secrets
+exposure, new service, or external telemetry.
 
 Current verified behavior keeps the six Compatibility jobs required
 and runs CI-O3 policy from the pull-request checkout. The proposed
@@ -850,9 +909,9 @@ sequenceDiagram
     H->>C: Run required cells without skipping still-required jobs
     C-->>T: Completed Compatibility run
     T->>T: Bind head, base, merge commit, and producer
-    T->>C: Verify job names and step contract
-    alt Binding, provenance, and required jobs succeed
-        T->>G: Publish success for the bound commits
+    T->>C: Verify workflow commands and verification config
+    alt Binding, provenance, commands, and required jobs succeed
+        T->>G: Publish success on the evaluated head and merge commit
     else Skip, spoof, missing result, or mismatch
         T->>G: Publish failure; do not pass
     end
@@ -883,7 +942,8 @@ installation without approval.
   missing result; prove that required context names cannot collide.
 - After CI-O3B approval, execute the adversarial cases in that
   section, including PR-side policy rewrites, skipped required
-  jobs, producer spoofing, and head/base/merge-commit binding.
+  jobs, no-op commands behind preserved step names, producer
+  spoofing, and head/base/merge-commit publication.
 - Verify static failure, dependency cycle, coverage failure, build
   failure and platform test failure still block the applicable gate.
 - Verify Desktop and dependency-review trigger coverage with
@@ -942,8 +1002,13 @@ RAID:
 - Risk: `workflow_run` or `pull_request_target` executes PR code
   (high severity). Checkout default branch only; treat head trees
   and artifacts as data.
-- Risk: job name and success conclusion accepted without step
-  provenance (high severity). Require the trusted step contract.
+- Risk: job name, step name, and success conclusion accepted
+  without command provenance (high severity). Verify executed
+  workflow commands and verification configuration.
+- Risk: preserved job and step names hide no-op test commands or
+  scripts (high severity). Verify executed workflow commands and
+  verification configuration. If that cannot be demonstrated,
+  retain full verification.
 - Risk: lost cross-platform regression detection (high severity).
   Preserve full verification for sensitive/unknown changes and
   scheduled/manual full runs; compare actual evidence.

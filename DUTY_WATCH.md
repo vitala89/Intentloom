@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B command provenance correction
+
+- **Status:** partial. Design correction on PR #743; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-trusted-gate-design`,
+  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
+- **Objective:** Close the remaining CI-O3B trust-boundary gap:
+  step names are not proof that tests ran.
+- **Completed:** Required the trusted evaluator to verify executed
+  workflow `run`/`uses` commands and executable verification
+  configuration, not only step names and conclusions. Added a
+  no-op adversarial case that preserves job and step names.
+  Reconciled Section 5 publication with head, base, and tested
+  merge-commit binding. If that enforcement cannot be
+  demonstrated, retain full verification. No workflow, Ruleset, or
+  reduced-mode change.
+- **Validation:** Current Compatibility commands and
+  `package.json` test scripts; local gates in the pull request.
+- **Not completed / risks:** Design remains unapproved. Command
+  and configuration provenance are unproven on this repository.
+- **Next first action:** Independent review of the corrected
+  design. Do not implement, migrate the Ruleset, activate reduced
+  mode, or merge.
+
 ### 2026-12-19, CI-O3B design review corrections
 
 - **Status:** partial. Design corrections on PR #743; independent
@@ -269,27 +294,3 @@ month, newest first. They are history, not current authority.
   Compatibility, Documentation, and CodeQL succeeded on `528216c9`.
 - **Not completed / risks:** None for B6. B7 follows separately.
 - **Next first action:** Continue from the B7 watch entry.
-
-### 2026-12-15, P2.B5 independent review correction
-
-- **Status:** complete for the precedence correction. Merged on main as
-  `87771a63`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `fix/protocol-engineering-condition-precedence`,
-  [PR #735](https://github.com/vitala89/Intentloom/pull/735).
-- **Objective:** Restore baseline rejection precedence after B5
-  extraction ([PR #734](https://github.com/vitala89/Intentloom/pull/734)
-  merged as `2b5ea351`).
-- **Completed:** Separated condition-type validation from optional
-  condition-field parsing so `condition.sequence` runs at the original
-  condition property position after severity, remediation, ruleId,
-  caseType, and title. Added five precedence regression tests. Audited
-  timeline and report helpers: no equivalent precedence change. Module
-  size 369/381; helpers remain private and under the 80-line limit.
-- **Validation:** Focused engineering tests; `pnpm deps:check`; graph
-  checks via characterization; full gate evidence in the correction PR.
-  Post-merge Compatibility, Documentation, and CodeQL succeeded on
-  `87771a63`.
-- **Not completed / risks:** None for the correction. B6 follows
-  separately.
-- **Next first action:** Continue from the B6 watch entry.
