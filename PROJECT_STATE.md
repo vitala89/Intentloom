@@ -150,8 +150,12 @@ before a new release or implementation milestone is declared complete.
    ([PR #745](https://github.com/vitala89/Intentloom/pull/745) as
    `efa5f0b4`). CI-O4B widens Desktop SEA, Desktop Rust, and
    Dependency Review path filters. Native widening is coverage
-   repair, not universal fail-closed startup. Do not add a Desktop
-   SEA main-push trigger, start CI-O5, or later until authorized. P1 is
+   repair, not universal fail-closed startup. Simulated fixtures
+   are not hosted execution evidence. Isolated protocol, catalog,
+   lockfile, and docs-only hosted runs on the repaired filters
+   still need Owner-approved validation pull requests. Do not add a
+   Desktop SEA main-push trigger, start CI-O5, or later until
+   authorized. P1 is
    complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).

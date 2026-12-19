@@ -1,6 +1,7 @@
 /**
  * Desktop CI trigger coverage helpers for CI-O4B.
  * Native GitHub path filters decide whether a workflow starts.
+ * Simulated fixtures are not hosted workflow execution evidence.
  * A workflow that did not start is never a passed check.
  */
 
@@ -113,6 +114,35 @@ export function nativeWorkflowStarts(changedPaths, filters) {
   return anyPathMatchesFilters(changedPaths, filters);
 }
 
+/**
+ * Documented GitHub native trigger behavior for path-filtered workflows.
+ * A diff-generation timeout starts the workflow. A truncated returned
+ * file list is matched only against the files GitHub actually returned.
+ */
+export function nativeGithubTriggerDecision(observation) {
+  const filters = observation?.filters;
+  if (!Array.isArray(filters) || filters.length === 0) {
+    return { starts: true, reason: "unfiltered" };
+  }
+  if (
+    observation?.event === "push" &&
+    Number(observation?.commitCount) > 1000
+  ) {
+    return { starts: true, reason: "push-over-1000-commits" };
+  }
+  if (observation?.diffTimedOut === true) {
+    return { starts: true, reason: "diff-generation-timeout" };
+  }
+  const returnedPaths = observation?.returnedPaths;
+  if (!Array.isArray(returnedPaths) || returnedPaths.length === 0) {
+    return { starts: false, reason: "empty-or-missing-base" };
+  }
+  if (anyPathMatchesFilters(returnedPaths, filters)) {
+    return { starts: true, reason: "path-match" };
+  }
+  return { starts: false, reason: "no-path-match" };
+}
+
 export function classifyApplicableJobResult(observation) {
   const started = observation?.started === true;
   const conclusion = observation?.conclusion ?? null;
@@ -153,8 +183,13 @@ export function classifyApplicableJobResult(observation) {
   };
 }
 
-export function incompleteDetectionRequiresFullCoverage(detection) {
+/** Desired fail-closed policy. This is not native GitHub behavior. */
+export function desiredFailClosedRequiresStart(detection) {
   return detection !== "complete";
+}
+
+export function incompleteDetectionRequiresFullCoverage(detection) {
+  return desiredFailClosedRequiresStart(detection);
 }
 
 export function truncatedListOmitsMatch(exactPaths, returnedPaths, filters) {

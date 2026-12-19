@@ -1,9 +1,12 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  DEPENDENCY_REVIEW_WORKFLOW,
+  DESKTOP_RUST_WORKFLOW,
   DESKTOP_SEA_WORKFLOW,
   classifyApplicableJobResult,
-  incompleteDetectionRequiresFullCoverage,
+  desiredFailClosedRequiresStart,
+  nativeGithubTriggerDecision,
   nativeWorkflowStarts,
   readEventPaths,
   readWorkflowDocument,
@@ -11,11 +14,28 @@ import {
 } from "../scripts/desktop-ci-trigger-coverage.mjs";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const seaPaths =
-  readEventPaths(
-    readWorkflowDocument(repoRoot, DESKTOP_SEA_WORKFLOW),
-    "pull_request",
-  ) ?? [];
+
+type WorkflowName = "sea" | "rust" | "dependencyReview";
+
+const workflowFilters: Record<WorkflowName, string[]> = {
+  sea:
+    readEventPaths(
+      readWorkflowDocument(repoRoot, DESKTOP_SEA_WORKFLOW),
+      "pull_request",
+    ) ?? [],
+  rust:
+    readEventPaths(
+      readWorkflowDocument(repoRoot, DESKTOP_RUST_WORKFLOW),
+      "pull_request",
+    ) ?? [],
+  dependencyReview:
+    readEventPaths(
+      readWorkflowDocument(repoRoot, DEPENDENCY_REVIEW_WORKFLOW),
+      "pull_request",
+    ) ?? [],
+};
+
+const workflowNames = Object.keys(workflowFilters) as WorkflowName[];
 
 const nonPassingObservations = [
   { name: "absent", started: false, conclusion: null },
@@ -25,9 +45,27 @@ const nonPassingObservations = [
   { name: "timed-out", started: true, conclusion: "timed_out" },
 ];
 
-describe("desktop workflow trigger evidence", () => {
-  it.each(nonPassingObservations)(
-    "does not report an applicable $name job as passed",
+function firstReturnedFiles(count: number): string[] {
+  return Array.from(
+    { length: count },
+    (_, index) => `docs/generated/${index}.md`,
+  );
+}
+
+describe("desktop workflow trigger evidence simulation", () => {
+  it("records simulated fixtures as local matching, not hosted execution", () => {
+    expect(workflowNames).toEqual(["sea", "rust", "dependencyReview"]);
+  });
+
+  it.each(
+    workflowNames.flatMap((workflow) =>
+      nonPassingObservations.map((observation) => ({
+        workflow,
+        ...observation,
+      })),
+    ),
+  )(
+    "does not report an applicable $workflow $name job as passed",
     (observation) => {
       const result = classifyApplicableJobResult(observation);
       expect(result.passed).toBe(false);
@@ -41,80 +79,210 @@ describe("desktop workflow trigger evidence", () => {
     ).toMatchObject({ passed: true, status: "passed" });
   });
 
-  it("treats a missing base as incomplete detection", () => {
-    expect(incompleteDetectionRequiresFullCoverage("missing-base")).toBe(true);
-    expect(nativeWorkflowStarts([], seaPaths)).toBe(false);
-    expect(
-      classifyApplicableJobResult({ started: false, conclusion: null }).passed,
-    ).toBe(false);
-  });
+  it.each(workflowNames)(
+    "treats a missing base on $workflow as native skip and unproven",
+    (workflow) => {
+      const native = nativeGithubTriggerDecision({
+        event: "pull_request",
+        returnedPaths: [],
+        filters: workflowFilters[workflow],
+      });
+      expect(native).toEqual({
+        starts: false,
+        reason: "empty-or-missing-base",
+      });
+      expect(desiredFailClosedRequiresStart("missing-base")).toBe(true);
+      expect(
+        classifyApplicableJobResult({ started: false, conclusion: null }),
+      ).toMatchObject({
+        passed: false,
+        status: "unproven",
+        reason: "workflow-did-not-start",
+      });
+    },
+  );
 
-  it("treats a truncated GitHub file list as unproven when a matching path is omitted", () => {
-    const exactPaths = [
-      ...Array.from(
-        { length: 3000 },
-        (_, index) => `docs/generated/${index}.md`,
-      ),
-      "catalog/skills/aif-verify/SKILL.md",
-    ];
-    const returnedPaths = exactPaths.slice(0, 3000);
-    expect(truncatedListOmitsMatch(exactPaths, returnedPaths, seaPaths)).toBe(
-      true,
-    );
-    expect(nativeWorkflowStarts(returnedPaths, seaPaths)).toBe(false);
-    expect(
-      classifyApplicableJobResult({ started: false, conclusion: null }),
-    ).toMatchObject({
-      passed: false,
-      status: "unproven",
-      reason: "workflow-did-not-start",
-    });
-  });
+  it.each(workflowNames)(
+    "treats an unknown unmatched path on $workflow as native skip",
+    (workflow) => {
+      const unknownPaths = ["unclassified/mystery.bin"];
+      expect(
+        nativeWorkflowStarts(unknownPaths, workflowFilters[workflow]),
+      ).toBe(false);
+      expect(desiredFailClosedRequiresStart("unknown")).toBe(true);
+      expect(
+        classifyApplicableJobResult({ started: false, conclusion: null })
+          .passed,
+      ).toBe(false);
+    },
+  );
 
-  it("treats three-dot and two-dot disagreement as incomplete detection", () => {
-    const pullRequestPaths = ["docs/guides/example.md"];
-    const pushPaths = [
-      "docs/guides/example.md",
-      "packages/protocol/src/index.ts",
-    ];
-    expect(nativeWorkflowStarts(pullRequestPaths, seaPaths)).toBe(false);
-    expect(nativeWorkflowStarts(pushPaths, seaPaths)).toBe(true);
-    expect(incompleteDetectionRequiresFullCoverage("diff-disagreement")).toBe(
-      true,
-    );
-    expect(
-      classifyApplicableJobResult({ started: false, conclusion: null }).passed,
-    ).toBe(false);
-  });
+  it.each([
+    {
+      workflow: "sea" as const,
+      omittedPath: "catalog/skills/aif-verify/SKILL.md",
+    },
+    {
+      workflow: "rust" as const,
+      omittedPath: "catalog/skills/aif-verify/SKILL.md",
+    },
+    { workflow: "dependencyReview" as const, omittedPath: "pnpm-lock.yaml" },
+  ])(
+    "treats a truncated $workflow file list as native skip when a match is omitted",
+    ({ workflow, omittedPath }) => {
+      const exactPaths = [...firstReturnedFiles(3000), omittedPath];
+      const returnedPaths = exactPaths.slice(0, 3000);
+      const filters = workflowFilters[workflow];
+      expect(truncatedListOmitsMatch(exactPaths, returnedPaths, filters)).toBe(
+        true,
+      );
+      expect(
+        nativeGithubTriggerDecision({
+          event: "pull_request",
+          returnedPaths,
+          filters,
+        }),
+      ).toEqual({ starts: false, reason: "no-path-match" });
+      expect(desiredFailClosedRequiresStart("truncated")).toBe(true);
+      expect(
+        classifyApplicableJobResult({ started: false, conclusion: null }),
+      ).toMatchObject({
+        passed: false,
+        status: "unproven",
+        reason: "workflow-did-not-start",
+      });
+    },
+  );
 
-  it("treats a push of more than 1,000 commits and a diff timeout as incomplete", () => {
-    expect(incompleteDetectionRequiresFullCoverage("over-1000-commits")).toBe(
-      true,
-    );
-    expect(incompleteDetectionRequiresFullCoverage("diff-timeout")).toBe(true);
-  });
+  it.each(workflowNames)(
+    "starts $workflow natively when a truncated list still contains a match",
+    (workflow) => {
+      const matchingPath =
+        workflow === "dependencyReview"
+          ? "pnpm-lock.yaml"
+          : "packages/protocol/src/index.ts";
+      const returnedPaths = [...firstReturnedFiles(2999), matchingPath];
+      expect(
+        nativeGithubTriggerDecision({
+          event: "pull_request",
+          returnedPaths,
+          filters: workflowFilters[workflow],
+        }),
+      ).toEqual({ starts: true, reason: "path-match" });
+    },
+  );
 
-  it("does not treat a docs-only native skip as passed verification", () => {
-    expect(nativeWorkflowStarts(["docs/guides/example.md"], seaPaths)).toBe(
-      false,
-    );
-    expect(
-      classifyApplicableJobResult({ started: false, conclusion: null }).passed,
-    ).toBe(false);
-  });
+  it.each(workflowNames)(
+    "treats three-dot and two-dot disagreement on $workflow as incomplete",
+    (workflow) => {
+      const pullRequestPaths = ["docs/guides/example.md"];
+      const pushPaths = [
+        "docs/guides/example.md",
+        workflow === "dependencyReview"
+          ? "pnpm-lock.yaml"
+          : "packages/protocol/src/index.ts",
+      ];
+      const filters = workflowFilters[workflow];
+      expect(nativeWorkflowStarts(pullRequestPaths, filters)).toBe(false);
+      expect(nativeWorkflowStarts(pushPaths, filters)).toBe(true);
+      expect(desiredFailClosedRequiresStart("diff-disagreement")).toBe(true);
+      expect(
+        classifyApplicableJobResult({ started: false, conclusion: null })
+          .passed,
+      ).toBe(false);
+    },
+  );
 
-  it("requires full fallback for mixed docs plus a truncated unknown remainder", () => {
-    const returnedPaths = ["docs/guides/example.md"];
-    const exactPaths = [
-      "docs/guides/example.md",
-      "catalog/packs/specialized-engineering/src/index.ts",
-    ];
-    expect(incompleteDetectionRequiresFullCoverage("truncated")).toBe(true);
-    expect(truncatedListOmitsMatch(exactPaths, returnedPaths, seaPaths)).toBe(
-      true,
-    );
-    expect(
-      classifyApplicableJobResult({ started: false, conclusion: null }).passed,
-    ).toBe(false);
-  });
+  it.each(workflowNames)(
+    "starts $workflow natively when diff generation times out",
+    (workflow) => {
+      const native = nativeGithubTriggerDecision({
+        event: "pull_request",
+        diffTimedOut: true,
+        returnedPaths: ["docs/guides/example.md"],
+        filters: workflowFilters[workflow],
+      });
+      expect(native).toEqual({
+        starts: true,
+        reason: "diff-generation-timeout",
+      });
+      expect(desiredFailClosedRequiresStart("diff-timeout")).toBe(true);
+    },
+  );
+
+  it.each(workflowNames)(
+    "starts $workflow natively when a push contains more than 1,000 commits",
+    (workflow) => {
+      const native = nativeGithubTriggerDecision({
+        event: "push",
+        commitCount: 1001,
+        returnedPaths: ["docs/guides/example.md"],
+        filters: workflowFilters[workflow],
+      });
+      expect(native).toEqual({
+        starts: true,
+        reason: "push-over-1000-commits",
+      });
+      expect(desiredFailClosedRequiresStart("over-1000-commits")).toBe(true);
+    },
+  );
+
+  it.each(workflowNames)(
+    "does not treat a docs-only native skip of $workflow as passed",
+    (workflow) => {
+      expect(
+        nativeGithubTriggerDecision({
+          event: "pull_request",
+          returnedPaths: ["docs/guides/example.md"],
+          filters: workflowFilters[workflow],
+        }),
+      ).toEqual({ starts: false, reason: "no-path-match" });
+      expect(
+        classifyApplicableJobResult({ started: false, conclusion: null })
+          .passed,
+      ).toBe(false);
+    },
+  );
+
+  it.each(workflowNames)(
+    "requires fail-closed fallback for mixed docs plus a truncated $workflow remainder",
+    (workflow) => {
+      const omittedPath =
+        workflow === "dependencyReview"
+          ? "pnpm-workspace.yaml"
+          : "catalog/packs/specialized-engineering/src/index.ts";
+      const returnedPaths = ["docs/guides/example.md"];
+      const exactPaths = ["docs/guides/example.md", omittedPath];
+      const filters = workflowFilters[workflow];
+      expect(desiredFailClosedRequiresStart("truncated")).toBe(true);
+      expect(truncatedListOmitsMatch(exactPaths, returnedPaths, filters)).toBe(
+        true,
+      );
+      expect(
+        nativeGithubTriggerDecision({
+          event: "pull_request",
+          returnedPaths,
+          filters,
+        }).starts,
+      ).toBe(false);
+      expect(
+        classifyApplicableJobResult({ started: false, conclusion: null })
+          .passed,
+      ).toBe(false);
+    },
+  );
+
+  it.each(workflowNames)(
+    "does not treat an absent $workflow run as hosted evidence of success",
+    (workflow) => {
+      expect(workflowFilters[workflow].length).toBeGreaterThan(0);
+      expect(
+        classifyApplicableJobResult({ started: false, conclusion: null }),
+      ).toMatchObject({
+        passed: false,
+        status: "unproven",
+        reason: "workflow-did-not-start",
+      });
+    },
+  );
 });

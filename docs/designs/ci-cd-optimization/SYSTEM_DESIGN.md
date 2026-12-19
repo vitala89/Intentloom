@@ -1120,22 +1120,35 @@ GitHub documents these change-detection limits for filtered
   the base branch. Pushes to an existing branch use a two-dot
   diff of head and base. Those comparisons can disagree with an
   exact `git diff` of the tested SHAs.
-- If a push contains more than 1,000 commits, or diff generation
-  times out, GitHub starts the workflow even when path filters
-  are present.
+- If a push contains more than 1,000 commits, GitHub starts the
+  workflow even when path filters are present.
+- If generating the diff times out, GitHub starts the workflow
+  even when path filters are present. That native start is not
+  evidence that the jobs succeeded.
 - If the generated diff contains more than 3,000 files and the
   matching paths are not in the first 3,000 returned files, the
-  workflow does not run.
+  workflow does not run. Truncated file lists may omit matching
+  paths.
 - Tag pushes do not evaluate path filters.
 - An empty changed-file list does not start a path-filtered
   workflow.
 
 Observed community reports also describe silent skips when a
 matching path falls outside an earlier truncated file list,
-including lists shorter than 3,000 files. CI-O4 treats any
-truncated, timed-out, unordered, or otherwise incomplete GitHub
-file list as unproven detection. Unproven detection retains full
-verification coverage.
+including lists shorter than 3,000 files. Native GitHub behavior
+and the desired fail-closed policy are different:
+
+- Native: a diff-generation timeout starts the workflow; a
+  truncated returned file list is matched only against the files
+  GitHub actually returned, so a matching path may be omitted
+  and the workflow may skip.
+- Desired policy: truncated, timed-out, unordered, or otherwise
+  incomplete detection retains full verification coverage. A
+  timeout start still needs the jobs to run and succeed. A
+  truncated skip is unproven, not passed.
+
+Simulated fixtures record native matching and policy assertions.
+They do not prove hosted workflow execution.
 
 Because native path filtering can prevent the workflow from
 starting, conservative fallback cannot live only inside that
@@ -1284,7 +1297,10 @@ Implementation acceptance, later:
   inputs are untouched.
 - Unknown or mixed fixtures run full applicable verification.
 - Truncated, timed-out, or otherwise incomplete diffs start the
-  applicable workflows and run full jobs.
+  applicable workflows and run full jobs. That is the desired
+  fail-closed policy. Native GitHub already starts a workflow
+  when diff generation times out. Native GitHub may skip a
+  workflow when a truncated file list omits a matching path.
 - A path-filtered workflow that did not start is not accepted as
   passed verification.
 - SEA still runs three platforms and the existing smoke and
@@ -1339,22 +1355,34 @@ Ruleset migration stay deferred.
 
 Regression fixtures live in
 `tests/desktop-workflow-trigger-coverage.test.ts` and
-`tests/desktop-workflow-trigger-evidence.test.ts`. They assert
-that missing-input, mixed, rename, deletion, and workflow-file
-changes start the applicable workflow when GitHub's changed-file
-list is complete. Docs-only and `tests/**`-only native skips
-remain unproven exclusions. Absent, cancelled, or skipped
-applicable jobs are not passed.
+`tests/desktop-workflow-trigger-evidence.test.ts`. They simulate
+native matching for Desktop SEA, Desktop Rust, and Dependency
+Review, including incomplete diffs, missing base, unknown paths,
+and absent runs. They assert that missing-input, mixed, rename,
+deletion, and workflow-file changes start the applicable workflow
+when the simulated changed-file list is complete. Docs-only and
+`tests/**`-only native skips remain unproven exclusions. Absent,
+cancelled, or skipped applicable jobs are not passed. Simulated
+fixtures are not hosted workflow execution evidence.
 
 Unresolved limitations:
 
 - GitHub evaluates `paths` before any job starts. A workflow that
   does not start cannot fall back.
-- A truncated, timed-out, or otherwise incomplete GitHub file list
-  can still omit a matching path, including lists shorter than
-  3,000 files. Widening filters does not close that detection gap.
+- If generating the diff times out, GitHub starts the workflow.
+  Native start is not a passed check until the jobs succeed.
+- If a truncated file list omits a matching path, including lists
+  shorter than 3,000 files in community reports, the workflow
+  does not run. Widening filters does not close that detection
+  gap. A truncated skip is unproven, not passed.
 - Pull-request three-dot diffs and push two-dot diffs can disagree.
 - Desktop SEA still does not re-run on Verify Main.
+- Isolated hosted evidence for protocol-only, catalog-only,
+  lockfile-only, and docs-only changes on the repaired filters
+  still requires Owner-approved validation pull requests. This
+  implementation pull request changes the workflow files, so its
+  hosted runs are workflow-file evidence, not isolated trigger
+  evidence.
 
 Those cases remain coverage failures or unproven results, not
 passed checks. Universal fail-closed startup needs a later

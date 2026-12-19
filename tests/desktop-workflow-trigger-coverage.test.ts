@@ -228,6 +228,18 @@ const coverageFixtures: CoverageFixture[] = [
     native: { sea: true, rust: true, dependencyReview: false },
   },
   {
+    name: "unknown-unmatched-path",
+    paths: ["unclassified/mystery.bin"],
+    native: { sea: false, rust: false, dependencyReview: false },
+    unprovenSkip: true,
+  },
+  {
+    name: "missing-base-empty-file-list",
+    paths: [],
+    native: { sea: false, rust: false, dependencyReview: false },
+    unprovenSkip: true,
+  },
+  {
     name: "sea-workflow-edit",
     paths: [DESKTOP_SEA_WORKFLOW],
     native: { sea: true, rust: false, dependencyReview: false },
@@ -275,7 +287,7 @@ describe("desktop workflow trigger coverage", () => {
     },
   );
 
-  it("records docs-only and tests-only native skips as unproven exclusions", () => {
+  it("records native skips as unproven, not as hosted workflow evidence", () => {
     for (const fixture of coverageFixtures.filter(
       (item) => item.unprovenSkip,
     )) {

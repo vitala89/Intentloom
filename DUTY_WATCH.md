@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O4B review corrections
+
+- **Status:** partial. Corrections on PR #746; independent review
+  pending. Isolated hosted trigger evidence awaits Owner approval.
+  No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/desktop-trigger-coverage`,
+  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
+- **Objective:** Complete the CI-O4 regression matrix, distinguish
+  native GitHub triggers from fail-closed policy, and record
+  hosted evidence without claiming simulated fixtures prove
+  workflow execution.
+- **Completed:** Matrix covers SEA, Rust, and Dependency Review
+  for incomplete diffs, missing base, unknown paths, and absent
+  runs. Diff timeout starts a workflow; truncated lists may omit
+  matching paths. Jobs, pins, and event boundaries stay.
+- **Validation:** Local gates in the pull request. Exact-head
+  hosted CI is recorded there after the correction commit.
+- **Not completed / risks:** Isolated protocol, catalog, lockfile,
+  and docs-only hosted runs on the repaired filters are missing.
+  Additional validation PRs need Owner approval. Truncated native
+  skips remain unproven.
+- **Next first action:** Independent review of PR #746. Approve or
+  decline isolated validation PRs. Do not merge or start CI-O5.
+
 ### 2026-12-19, CI-O4B Desktop CI trigger coverage repair
 
 - **Status:** partial. Implementation on PR #746; independent
@@ -262,29 +287,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of the corrected
   design. Do not implement, migrate the Ruleset, activate reduced
   mode, or merge.
-
-### 2026-12-19, CI-O3B trusted gate design
-
-- **Status:** partial. Design PR prepared; independent review and
-  Owner approval pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-trusted-gate-design`,
-  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
-- **Objective:** CI-O3B — design a trusted Compatibility gate and
-  staged Ruleset migration without implementation.
-- **Completed:** Verified main `2cb71030`. CI-O3 PR and Verify Main
-  Compatibility succeeded, including both shadow jobs. Reconciled
-  CI-O2 Verify Main: attempt 1 cancelled; attempt 2 of run
-  50197657808 succeeded. Updated the existing CI optimization
-  design with trusted execution, SHA/run/attempt binding,
-  fail-closed reruns, adversarial tests, staged Ruleset migration,
-  reduced-mode criteria, metrics, and rollback. No workflow,
-  Ruleset, or reduced-mode change.
-- **Validation:** Hosted CI on `2cb71030` and `ca09d370`; Ruleset
-  API required contexts; local gates recorded in the pull request.
-- **Not completed / risks:** Design is unapproved. Shadow jobs still
-  execute pull-request scripts. Six Compatibility names remain
-  required.
-- **Next first action:** Independent design review, then explicit
-  Owner approval. Do not implement, migrate the Ruleset, activate
-  reduced mode, or merge.
