@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B trusted evaluator implementation
+
+- **Status:** partial. Implementation on branch; independent review
+  and Owner merge pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`.
+- **Objective:** Implement the approved CI-O3B trusted Compatibility
+  evaluator without Ruleset or reduced-mode changes.
+- **Completed:** Verified main `aef0040c` and PR #743. Added a
+  default-branch `workflow_run` evaluator, command/config contract,
+  pagination, SHA/run/attempt binding, and adversarial tests. Six
+  Compatibility jobs and shadow checks preserved. Trusted status
+  stays non-required.
+- **Validation:** Evaluator tests 28 passed; `pnpm verify` (450
+  files, 3752 passed, 3 skipped); `pnpm docs:build`.
+- **Not completed / risks:** Evaluator workflow runs only after
+  merge to default branch. Ruleset producer proof is incomplete;
+  full verification remains the merge gate.
+- **Next first action:** Independent review of the implementation
+  PR after CI. Do not migrate the Ruleset or activate reduced mode.
+
 ### 2026-12-19, CI-O3B command provenance correction
 
 - **Status:** partial. Design correction on PR #743; independent
@@ -267,30 +288,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. B8–B22 not started.
 - **Next first action:** Owner reviews and merges the B7 PR. Do not
   start B8, AIA-0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-15, P2.B6 workspace conversation extraction
-
-- **Status:** complete for B6 delivery. Merged on main as `528216c9`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-workspace-conversation`,
-  [PR #736](https://github.com/vitala89/Intentloom/pull/736).
-- **Objective:** Extract workspace conversation contracts under
-  Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B5 correction as merged
-  ([PR #735](https://github.com/vitala89/Intentloom/pull/735) /
-  `87771a63`). Stage A locked modes, roles, messages, errors,
-  precedence, permissive whitespace/timestamps, exports, and barrel
-  3534/3801. Stage B moved four declarations to
-  `workspace-conversation/workspace-conversation-record.ts` (74/82)
-  and lowered `index.ts` to 3474/3733 with explicit re-exports only;
-  no subpath; Neutron Subagent block untouched. Public API and Neutron
-  topology preserved. AI Infrastructure Assurance roadmap from
-  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
-- **Validation:** Characterization suites; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (444 files, 3665 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Post-merge
-  Compatibility, Documentation, and CodeQL succeeded on `528216c9`.
-- **Not completed / risks:** None for B6. B7 follows separately.
-- **Next first action:** Continue from the B7 watch entry.

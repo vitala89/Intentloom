@@ -1,0 +1,156 @@
+/**
+ * Trusted Compatibility evaluator (CI-O3B).
+ * Executes default-branch policy only. Never runs pull-request scripts.
+ * The published check stays non-required.
+ */
+
+import { gitExecFile } from "./compatibility-change-diff.mjs";
+import {
+  VERIFICATION_CONFIG_PATHS,
+  compareCommandAndConfigurationContract,
+  extractWorkflowCommandContract,
+} from "./compatibility-command-contract.mjs";
+import {
+  TRUSTED_CHECK_NAME,
+  TRUSTED_POLICY_VERSION,
+  verifyAttempt,
+  verifyShaBinding,
+  verifyWorkflowIdentity,
+} from "./compatibility-trusted-binding.mjs";
+import { evaluateLatestRequiredJobs } from "./compatibility-trusted-jobs.mjs";
+import { REQUIRED_COMPATIBILITY_JOBS } from "./compatibility-verification-policy.mjs";
+
+export function readGitBlob({ sha, path, cwd, gitExec = gitExecFile }) {
+  try {
+    return gitExec(["show", `${sha}:${path}`], { cwd });
+  } catch {
+    return null;
+  }
+}
+
+export function readMergeParents({ mergeSha, cwd, gitExec = gitExecFile }) {
+  const output = gitExec(["rev-list", "--parents", "-n", "1", mergeSha], {
+    cwd,
+  }).trim();
+  return output.split(/\s+/u).slice(1);
+}
+
+export function loadConfigFiles({ sha, cwd, gitExec = gitExecFile }) {
+  const files = {};
+  for (const path of VERIFICATION_CONFIG_PATHS) {
+    files[path] = readGitBlob({ sha, path, cwd, gitExec });
+  }
+  return files;
+}
+
+export function detectSpoofedAggregate({ checkRuns = [], statuses = [] }) {
+  const errors = [];
+  const namedChecks = checkRuns.filter(
+    (check) => check?.name === TRUSTED_CHECK_NAME,
+  );
+  const namedStatuses = statuses.filter(
+    (status) => status?.context === TRUSTED_CHECK_NAME,
+  );
+  if (namedChecks.length > 0) {
+    errors.push(
+      "Compatibility aggregate check run on the evaluation commit is not the trusted status producer",
+    );
+  }
+  if (namedStatuses.length > 1) {
+    errors.push("duplicate Compatibility aggregate commit statuses");
+  }
+  for (const status of namedStatuses) {
+    const login = status.creator?.login;
+    if (login && login !== "github-actions[bot]") {
+      errors.push("Compatibility aggregate status creator is not GitHub Actions");
+    }
+  }
+  return { ok: errors.length === 0, errors };
+}
+
+/**
+ * Pure evaluation over already-fetched evidence. Fail closed.
+ */
+export function evaluateTrustedCompatibility(input) {
+  const errors = [];
+  const attempt = verifyAttempt(input.runAttempt);
+  if (!attempt.ok) errors.push(attempt.reason);
+
+  const identity = verifyWorkflowIdentity(input.workflowRun, {
+    workflowId: input.workflowId,
+    runId: input.runId,
+    runAttempt: attempt.ok ? attempt.runAttempt : input.runAttempt,
+    repository: input.repository,
+    headRepository: input.headRepository,
+  });
+  if (!identity.ok) errors.push(...identity.errors);
+
+  if (input.workflowRun?.conclusion !== "success") {
+    errors.push(
+      `Compatibility conclusion is not success: ${input.workflowRun?.conclusion ?? "missing"}`,
+    );
+  }
+
+  const binding = verifyShaBinding({
+    event: input.event,
+    headSha: input.headSha,
+    baseSha: input.baseSha,
+    mergeSha: input.mergeSha,
+    mergeParents: input.mergeParents,
+    currentPullHeadSha: input.currentPullHeadSha,
+  });
+  if (!binding.ok) errors.push(...binding.errors);
+
+  if (!input.classification || input.classification.executionPolicy !== "full") {
+    errors.push("trusted classification must retain full verification");
+  }
+  if (input.classification?.reducedModeActive !== false) {
+    errors.push("reduced mode must remain inactive");
+  }
+
+  const trustedContract = extractWorkflowCommandContract(
+    input.trustedWorkflowYaml,
+  );
+  const jobs = evaluateLatestRequiredJobs({
+    jobs: input.jobs,
+    headSha: binding.headSha ?? input.headSha,
+    runId: input.runId,
+    runAttempt: attempt.ok ? attempt.runAttempt : input.runAttempt,
+    commandContracts: trustedContract.ok ? trustedContract.byName : undefined,
+  });
+  if (!jobs.ok) errors.push(...jobs.errors);
+
+  const commands = compareCommandAndConfigurationContract({
+    trustedWorkflowYaml: input.trustedWorkflowYaml,
+    testedWorkflowYaml: input.testedWorkflowYaml,
+    trustedPackageJson: input.trustedPackageJson,
+    testedPackageJson: input.testedPackageJson,
+    trustedConfigFiles: input.trustedConfigFiles,
+    testedConfigFiles: input.testedConfigFiles,
+  });
+  if (!commands.ok) errors.push(...commands.errors);
+
+  const spoof = detectSpoofedAggregate({
+    checkRuns: input.checkRuns,
+    statuses: input.statuses,
+  });
+  if (!spoof.ok) errors.push(...spoof.errors);
+
+  return {
+    ok: errors.length === 0,
+    policyVersion: TRUSTED_POLICY_VERSION,
+    checkName: TRUSTED_CHECK_NAME,
+    required: false,
+    reducedModeActive: false,
+    expectedJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    event: input.event ?? null,
+    repository: input.repository ?? null,
+    headSha: binding.headSha,
+    baseSha: binding.baseSha,
+    mergeSha: input.mergeSha ?? null,
+    runId: input.runId === undefined ? null : String(input.runId),
+    runAttempt: attempt.ok ? attempt.runAttempt : null,
+    jobResults: jobs.jobResults,
+    errors,
+  };
+}
