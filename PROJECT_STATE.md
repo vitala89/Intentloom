@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-19.
+Last verified: 2026-12-20.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -120,56 +120,26 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O4B merged and verified; CI-O5 reporting efficiency awaits review; P2 paused after B7.**
+1. **CI-O6 evaluation recorded; P2 paused after B7 pending Owner closure.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-   is merged ([PR #738](https://github.com/vitala89/Intentloom/pull/738) as
-   `e544696`). CI-O1 is merged and verified on main
-   ([PR #739](https://github.com/vitala89/Intentloom/pull/739) as
-   `75c04a2`). CI-O2 is merged on main
-   ([PR #741](https://github.com/vitala89/Intentloom/pull/741) as
-   `77e41355`) retaining sequential macOS jobs; Verify Main
-   Compatibility succeeded on rerun of
-   [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808).
-   CI-O3 shadow classifier/aggregate gate (`ci-o3-shadow-3`) is merged
-   and Verify Main succeeded
-   ([PR #742](https://github.com/vitala89/Intentloom/pull/742) as
-   `2cb71030`); all six Compatibility jobs still run and remain
-   required. CI-O3B design merged
-   ([PR #743](https://github.com/vitala89/Intentloom/pull/743) as
-   `aef0040c`). The trusted evaluator implementation merged
-   ([PR #744](https://github.com/vitala89/Intentloom/pull/744) as
-   `2724406a`). CI-O3B remains diagnostic-only: default-branch
-   policy, exact workflow content, non-required
-   `Compatibility aggregate` status, six jobs and shadow checks
-   preserved. Pull-request merge provenance is not verified
-   without independent authoritative evidence. `workflow_run` job
-   checks are not pull-request Ruleset evidence, so the trusted
-   result stays non-required and full verification remains the
-   merge gate. Reduced mode and Ruleset migration are deferred.
-   CI-O4A Desktop dependency audit and design merged
-   ([PR #745](https://github.com/vitala89/Intentloom/pull/745) as
-   `efa5f0b4`). CI-O4B widens Desktop SEA, Desktop Rust, and
-   Dependency Review path filters and merged
-   ([PR #746](https://github.com/vitala89/Intentloom/pull/746) as
-   `5561454e`). Verify Main Compatibility succeeded on
-   [run 50510724053](https://github.com/vitala89/Intentloom/actions/runs/50510724053).
-   Native widening is coverage repair, not universal fail-closed
-   startup. Simulated fixtures are not hosted execution evidence.
-   Isolated protocol, catalog, lockfile, and docs-only hosted runs
-   on the repaired filters are recorded on PR #746. CI-O5 executes
-   each reporting benchmark sample set once and renders the summary
-   from that JSON. Do not add a Desktop SEA main-push trigger or
-   start CI-O6 until authorized. P1 is
-   complete
+   records CI-O1 through CI-O5 as merged and the corrected CI-O6
+   measurement matrix.
+   CI-O5 merged ([PR #751](https://github.com/vitala89/Intentloom/pull/751)
+   as `bd522355`). Verify Main on that SHA succeeded, including the
+   trusted evaluator. All six Compatibility jobs remain required.
+   CI-O3B stays diagnostic-only. Reduced mode, the 20% reduced-mode
+   target, and Ruleset migration stay deferred. CI-O4B remains
+   coverage repair, not universal fail-closed startup. Do not add a
+   Desktop SEA main-push trigger. P1 is complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Protocol Revision 4 and P2.B0–B7 remain merged through
    [PR #737](https://github.com/vitala89/Intentloom/pull/737) (`34a8595`).
    The AI Infrastructure Assurance roadmap from
    [PR #732](https://github.com/vitala89/Intentloom/pull/732) remains
-   merged documentation. Resume B8 after CI optimization closure or explicit
-   Owner deferral; do not start B9–B22, P3 through P6, Undo U4, Desktop Undo
-   U5, or AFS-6 until the Owner asks.
+   merged documentation. Resume B8 only after Owner acceptance of
+   CI-O6 closure or explicit Owner deferral; do not start B9–B22, P3
+   through P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
