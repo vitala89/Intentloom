@@ -62,10 +62,48 @@ export function detectSpoofedAggregate({ checkRuns = [], statuses = [] }) {
   for (const status of namedStatuses) {
     const login = status.creator?.login;
     if (login && login !== "github-actions[bot]") {
-      errors.push("Compatibility aggregate status creator is not GitHub Actions");
+      errors.push(
+        "Compatibility aggregate status creator is not GitHub Actions",
+      );
     }
   }
   return { ok: errors.length === 0, errors };
+}
+
+function workflowContentMissing(input) {
+  return (
+    typeof input.trustedWorkflowYaml !== "string" ||
+    input.trustedWorkflowYaml.trim().length === 0 ||
+    typeof input.testedWorkflowYaml !== "string" ||
+    input.testedWorkflowYaml.trim().length === 0
+  );
+}
+
+function evaluateArtifactAndCommands(input, errors) {
+  let verified = true;
+  if (!input.artifactEvidence || input.artifactEvidence.ok !== true) {
+    verified = false;
+    errors.push(
+      ...(input.artifactEvidence?.errors ?? [
+        "artifact evidence is unverified",
+      ]),
+    );
+  } else if (input.artifactEvidence.verified === false) {
+    verified = false;
+    errors.push("artifact evidence is unverified");
+  }
+
+  const commands = compareCommandAndConfigurationContract({
+    trustedWorkflowYaml: input.trustedWorkflowYaml,
+    testedWorkflowYaml: input.testedWorkflowYaml,
+    trustedPackageJson: input.trustedPackageJson,
+    testedPackageJson: input.testedPackageJson,
+    trustedConfigFiles: input.trustedConfigFiles,
+    testedConfigFiles: input.testedConfigFiles,
+  });
+  if (!commands.ok) errors.push(...commands.errors);
+  if (workflowContentMissing(input)) verified = false;
+  return verified;
 }
 
 /**
@@ -103,7 +141,10 @@ export function evaluateTrustedCompatibility(input) {
   });
   if (!binding.ok) errors.push(...binding.errors);
 
-  if (!input.classification || input.classification.executionPolicy !== "full") {
+  if (
+    !input.classification ||
+    input.classification.executionPolicy !== "full"
+  ) {
     errors.push("trusted classification must retain full verification");
   }
   if (input.classification?.reducedModeActive !== false) {
@@ -122,15 +163,7 @@ export function evaluateTrustedCompatibility(input) {
   });
   if (!jobs.ok) errors.push(...jobs.errors);
 
-  const commands = compareCommandAndConfigurationContract({
-    trustedWorkflowYaml: input.trustedWorkflowYaml,
-    testedWorkflowYaml: input.testedWorkflowYaml,
-    trustedPackageJson: input.trustedPackageJson,
-    testedPackageJson: input.testedPackageJson,
-    trustedConfigFiles: input.trustedConfigFiles,
-    testedConfigFiles: input.testedConfigFiles,
-  });
-  if (!commands.ok) errors.push(...commands.errors);
+  const verified = evaluateArtifactAndCommands(input, errors);
 
   const spoof = detectSpoofedAggregate({
     checkRuns: input.checkRuns,
@@ -139,7 +172,8 @@ export function evaluateTrustedCompatibility(input) {
   if (!spoof.ok) errors.push(...spoof.errors);
 
   return {
-    ok: errors.length === 0,
+    ok: errors.length === 0 && verified,
+    verified,
     policyVersion: TRUSTED_POLICY_VERSION,
     checkName: TRUSTED_CHECK_NAME,
     required: false,

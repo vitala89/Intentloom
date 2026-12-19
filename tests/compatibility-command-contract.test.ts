@@ -89,8 +89,25 @@ describe("compareCommandAndConfigurationContract", () => {
     const result = compare({ testedWorkflowYaml: weakened });
     expect(result.ok).toBe(false);
     expect(
-      result.errors.some((error) => error.includes("command mismatch")),
+      result.errors.some((error) => error.includes("workflow content")),
     ).toBe(true);
+  });
+
+  it("rejects a workflow comment that selective field comparison would ignore", () => {
+    const altered = `${workflowYaml}\n# shadow-only comment\n`;
+    const result = compare({ testedWorkflowYaml: altered });
+    expect(result.ok).toBe(false);
+    expect(
+      result.errors.some((error) => error.includes("workflow content")),
+    ).toBe(true);
+  });
+
+  it("rejects a workflow-level permissions change outside required job fields", () => {
+    const altered = workflowYaml.replace(
+      "permissions:\n  contents: read\n",
+      "permissions:\n  contents: write\n",
+    );
+    expect(compare({ testedWorkflowYaml: altered }).ok).toBe(false);
   });
 
   it("rejects a package.json test script replaced with a no-op", () => {

@@ -13,10 +13,7 @@ import {
   parseJobMatrix,
   stepApplies,
 } from "../scripts/compatibility-trusted-steps.mjs";
-import {
-  resolveTestedMergeSha,
-  verifyShaBinding,
-} from "../scripts/compatibility-trusted-binding.mjs";
+import { verifyShaBinding } from "../scripts/compatibility-trusted-binding.mjs";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const workflowYaml = readFileSync(
@@ -120,6 +117,7 @@ function evaluate(overrides: Record<string, unknown> = {}) {
     testedConfigFiles: files,
     checkRuns: [],
     statuses: [],
+    artifactEvidence: { ok: true, verified: true, errors: [] },
     ...overrides,
   });
 }
@@ -279,6 +277,13 @@ describe("evaluateTrustedCompatibility", () => {
     );
     expect(evaluate({ testedWorkflowYaml: weakened }).ok).toBe(false);
   });
+
+  it("reports unverified when artifact evidence is missing", () => {
+    const result = evaluate({ artifactEvidence: undefined });
+    expect(result.ok).toBe(false);
+    expect(result.verified).toBe(false);
+    expect(result.errors).toContain("artifact evidence is unverified");
+  });
 });
 
 describe("evaluateLatestRequiredJobs", () => {
@@ -301,30 +306,6 @@ describe("evaluateLatestRequiredJobs", () => {
       ]),
     });
     expect(result.ok).toBe(false);
-  });
-});
-
-describe("resolveTestedMergeSha", () => {
-  it("binds the merge commit from the run and attempt artifacts", () => {
-    const resolved = resolveTestedMergeSha({
-      artifacts: [
-        { name: `change-impact-42-1-${SAMPLE_MERGE}` },
-        { name: `compatibility-aggregate-42-1-${SAMPLE_MERGE}` },
-      ],
-      runId: "42",
-      runAttempt: "1",
-    });
-    expect(resolved.ok).toBe(true);
-    expect(resolved.sha).toBe(SAMPLE_MERGE);
-  });
-
-  it("does not use a later current merge SHA when the run artifacts name another commit", () => {
-    const resolved = resolveTestedMergeSha({
-      artifacts: [{ name: `change-impact-42-1-${SAMPLE_MERGE}` }],
-      runId: "42",
-      runAttempt: "1",
-    });
-    expect(resolved.sha).not.toBe("ffffffffffffffffffffffffffffffffffffffff");
   });
 });
 

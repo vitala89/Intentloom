@@ -33,12 +33,7 @@ export function verifyWorkflowIdentity(run, expected) {
     return { ok: false, errors: ["triggering workflow run is missing"] };
   }
   requireEqual(errors, run.path, COMPATIBILITY_WORKFLOW_PATH, "workflow path");
-  requireEqual(
-    errors,
-    run.name,
-    COMPATIBILITY_WORKFLOW_NAME,
-    "workflow name",
-  );
+  requireEqual(errors, run.name, COMPATIBILITY_WORKFLOW_NAME, "workflow name");
   if (
     expected.workflowId !== undefined &&
     expected.workflowId !== null &&
@@ -66,51 +61,121 @@ export function verifyWorkflowIdentity(run, expected) {
 }
 
 const TESTED_MERGE_ARTIFACT =
-  /^(?:change-impact|compatibility-aggregate)-(\d+)-(\d+)-([0-9a-f]{40})$/iu;
+  /^(change-impact|compatibility-aggregate)-(\d+)-(\d+)-([0-9a-f]{40})$/iu;
+
+function artifactExpired(artifact, now) {
+  if (artifact.expired === true) return "expired";
+  if (artifact.expired !== false) return "unverified";
+  if (
+    typeof artifact.expires_at === "string" &&
+    artifact.expires_at.length > 0
+  ) {
+    const expiresAt = Date.parse(artifact.expires_at);
+    if (!Number.isFinite(expiresAt) || expiresAt <= now) return "expired";
+  }
+  return null;
+}
+
+function inspectMergeArtifact(artifact, context) {
+  const name = typeof artifact?.name === "string" ? artifact.name : "";
+  const parsed = TESTED_MERGE_ARTIFACT.exec(name);
+  if (!parsed) return { skip: true };
+  if (parsed[2] !== String(context.runId)) {
+    return { error: `artifact run id mismatch: ${name}` };
+  }
+  const attempt = Number(parsed[3]);
+  if (!Number.isInteger(attempt) || attempt < 1) {
+    return { error: `artifact attempt is invalid: ${name}` };
+  }
+  if (attempt > Number(context.runAttempt)) {
+    return { error: `future-attempt artifact rejected: ${name}` };
+  }
+  if (attempt < Number(context.runAttempt)) return { skip: true };
+  const expiry = artifactExpired(artifact, context.now);
+  if (expiry === "expired") {
+    return { error: `expired artifact rejected: ${name}` };
+  }
+  if (expiry === "unverified") {
+    return { error: `artifact expiry is unverified: ${name}` };
+  }
+  if (String(artifact.workflow_run?.id ?? "") !== String(context.runId)) {
+    return { error: `artifact workflow run metadata mismatch: ${name}` };
+  }
+  if (
+    context.headSha &&
+    String(artifact.workflow_run?.head_sha ?? "").toLowerCase() !==
+      String(context.headSha).toLowerCase()
+  ) {
+    return { error: `artifact head SHA metadata mismatch: ${name}` };
+  }
+  if (!artifact.id) {
+    return { error: `artifact id is missing: ${name}` };
+  }
+  return {
+    accepted: {
+      id: artifact.id,
+      name,
+      kind: parsed[1],
+      sha: parsed[4].toLowerCase(),
+      digest: artifact.digest ?? null,
+    },
+  };
+}
 
 /**
- * Resolve the merge commit GitHub actually checked out for this run.
- * Compatibility artifacts are named with github.sha, which is the tested
- * merge commit on pull_request. The current pull.merge_commit_sha is not
- * evidence for an earlier run.
+ * Select current-attempt Compatibility artifacts. Names supply a candidate
+ * SHA only. Callers must corroborate that candidate with artifact metadata,
+ * downloaded content, and git parents before treating it as provenance.
  */
-export function resolveTestedMergeSha({ artifacts, runId, runAttempt }) {
+export function resolveTestedMergeSha({
+  artifacts,
+  runId,
+  runAttempt,
+  headSha,
+  now = Date.now(),
+}) {
   const errors = [];
   if (!Array.isArray(artifacts)) {
     return {
       ok: false,
       sha: null,
+      artifacts: [],
       errors: ["run artifacts payload is missing"],
     };
   }
-  const matches = [];
+  const current = [];
   for (const artifact of artifacts) {
-    const name = typeof artifact?.name === "string" ? artifact.name : "";
-    const parsed = TESTED_MERGE_ARTIFACT.exec(name);
-    if (!parsed) continue;
-    if (parsed[1] !== String(runId)) {
-      errors.push(`artifact run id mismatch: ${name}`);
+    const inspected = inspectMergeArtifact(artifact, {
+      runId,
+      runAttempt,
+      headSha,
+      now,
+    });
+    if (inspected.skip) continue;
+    if (inspected.error) {
+      errors.push(inspected.error);
       continue;
     }
-    matches.push({
-      attempt: parsed[2],
-      sha: parsed[3].toLowerCase(),
-    });
+    current.push(inspected.accepted);
   }
-  const attemptMatches = matches.filter(
-    (item) => item.attempt === String(runAttempt),
-  );
-  const pool = attemptMatches.length > 0 ? attemptMatches : matches;
-  if (pool.length === 0) {
-    errors.push("tested merge commit cannot be resolved from run artifacts");
-    return { ok: false, sha: null, errors };
+  const kinds = new Set(current.map((item) => item.kind));
+  if (!kinds.has("change-impact") || !kinds.has("compatibility-aggregate")) {
+    errors.push(
+      "tested merge commit cannot be resolved from current-attempt artifacts",
+    );
+    return { ok: false, sha: null, artifacts: current, errors };
   }
-  const shas = [...new Set(pool.map((item) => item.sha))];
+  const shas = [...new Set(current.map((item) => item.sha))];
   if (shas.length !== 1) {
     errors.push("run artifacts disagree on the tested merge commit");
-    return { ok: false, sha: null, errors };
+    return { ok: false, sha: null, artifacts: current, errors };
   }
-  return { ok: errors.length === 0, sha: shas[0], errors };
+  return {
+    ok: errors.length === 0,
+    sha: shas[0],
+    artifacts: current,
+    errors,
+  };
 }
 
 export function boundBaseFromMergeParents({ mergeParents, headSha }) {
@@ -135,6 +200,45 @@ export function boundBaseFromMergeParents({ mergeParents, headSha }) {
     };
   }
   return { ok: true, baseSha: bases[0], errors: [] };
+}
+
+function currentPullMovementErrors({
+  headSha,
+  baseSha,
+  mergeSha,
+  currentPullHeadSha,
+  currentPullBaseSha,
+  currentPullMergeSha,
+}) {
+  const errors = [];
+  if (currentPullHeadSha) {
+    const current = normalizeGitSha(currentPullHeadSha, "current PR head");
+    if (!current.ok) errors.push(current.reason);
+    else if (headSha && current.sha !== headSha) {
+      errors.push("pull request head moved after the Compatibility run");
+    }
+  }
+  if (currentPullBaseSha) {
+    const current = normalizeGitSha(currentPullBaseSha, "current PR base");
+    if (!current.ok) errors.push(current.reason);
+    else if (baseSha && current.sha !== baseSha) {
+      errors.push("pull request base moved after the Compatibility run");
+    }
+  }
+  if (currentPullMergeSha) {
+    const current = normalizeGitSha(
+      currentPullMergeSha,
+      "current PR merge commit",
+    );
+    const tested = normalizeGitSha(mergeSha, "tested merge commit");
+    if (!current.ok) errors.push(current.reason);
+    else if (tested.ok && current.sha !== tested.sha) {
+      errors.push(
+        "current pull request merge commit is not the tested merge commit for this run",
+      );
+    }
+  }
+  return errors;
 }
 
 export function verifyShaBinding({
@@ -175,33 +279,16 @@ export function verifyShaBinding({
         }
       }
     }
-    if (currentPullHeadSha) {
-      const current = normalizeGitSha(currentPullHeadSha, "current PR head");
-      if (!current.ok) errors.push(current.reason);
-      else if (head.ok && current.sha !== head.sha) {
-        errors.push("pull request head moved after the Compatibility run");
-      }
-    }
-    if (currentPullBaseSha) {
-      const current = normalizeGitSha(currentPullBaseSha, "current PR base");
-      if (!current.ok) errors.push(current.reason);
-      else if (base.ok && current.sha !== base.sha) {
-        errors.push("pull request base moved after the Compatibility run");
-      }
-    }
-    if (currentPullMergeSha) {
-      const current = normalizeGitSha(
+    errors.push(
+      ...currentPullMovementErrors({
+        headSha: head.ok ? head.sha : null,
+        baseSha: base.ok ? base.sha : null,
+        mergeSha,
+        currentPullHeadSha,
+        currentPullBaseSha,
         currentPullMergeSha,
-        "current PR merge commit",
-      );
-      const tested = normalizeGitSha(mergeSha, "tested merge commit");
-      if (!current.ok) errors.push(current.reason);
-      else if (tested.ok && current.sha !== tested.sha) {
-        errors.push(
-          "current pull request merge commit is not the tested merge commit for this run",
-        );
-      }
-    }
+      }),
+    );
   } else if (event === "push") {
     if (mergeSha && head.ok) {
       const merge = normalizeGitSha(mergeSha, "tested commit");
@@ -227,9 +314,29 @@ export function verifyAttempt(runAttempt) {
 }
 
 export function publicationTargets({ event, headSha, mergeSha }) {
-  if (event === "push") return [headSha];
+  if (event === "push") return headSha ? [headSha] : [];
   const targets = [];
   if (mergeSha) targets.push(mergeSha);
   if (headSha && headSha !== mergeSha) targets.push(headSha);
   return targets;
+}
+
+export function trustedPublication(result, { runId, runAttempt } = {}) {
+  if (result?.ok === true && result?.verified === true) {
+    return {
+      state: "success",
+      description: `bound run ${runId} attempt ${runAttempt}`,
+    };
+  }
+  const reason = result?.errors?.[0] ?? "evaluation failed";
+  if (result?.verified === false) {
+    return {
+      state: "failure",
+      description: `unverified: ${reason}`,
+    };
+  }
+  return {
+    state: "failure",
+    description: `fail-closed: ${reason}`,
+  };
 }

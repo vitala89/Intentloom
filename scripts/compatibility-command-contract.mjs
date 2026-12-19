@@ -201,42 +201,18 @@ export function extractVerificationScripts(packageJsonText) {
   return { ok: errors.length === 0, errors, scripts: selected };
 }
 
-function compareSteps(expected, actual, jobName) {
-  const errors = [];
-  if (expected.length !== actual.length) {
-    errors.push(
-      `workflow step count mismatch for ${jobName}: expected ${expected.length}, got ${actual.length}`,
-    );
-  }
-  const limit = Math.max(expected.length, actual.length);
-  for (let index = 0; index < limit; index += 1) {
-    const left = expected[index];
-    const right = actual[index];
-    if (!left || !right) continue;
-    if (
-      left.uses !== right.uses ||
-      left.run !== right.run ||
-      left.if !== right.if ||
-      left.with !== right.with ||
-      left.env !== right.env ||
-      left.continueOnError !== right.continueOnError ||
-      left.timeoutMinutes !== right.timeoutMinutes ||
-      left.workingDirectory !== right.workingDirectory ||
-      left.shell !== right.shell
-    ) {
-      errors.push(`workflow command mismatch for ${jobName} step ${index + 1}`);
-    }
-  }
-  return errors;
-}
-
 function hasFrozenInstall(steps) {
   return steps.some((step) => step.run === REQUIRED_INSTALL_RUN);
 }
 
+function normalizeWorkflowContent(value) {
+  return typeof value === "string" ? value.replace(/\r\n/gu, "\n") : "";
+}
+
 /**
  * Compare the tested-commit workflow and verification config with the
- * default-branch contract. Unreadable blobs fail closed.
+ * default-branch contract. Workflow identity is exact file content.
+ * Unreadable blobs fail closed.
  */
 export function compareCommandAndConfigurationContract({
   trustedWorkflowYaml,
@@ -247,41 +223,38 @@ export function compareCommandAndConfigurationContract({
   testedConfigFiles,
 }) {
   const errors = [];
+  if (
+    typeof trustedWorkflowYaml !== "string" ||
+    trustedWorkflowYaml.trim().length === 0
+  ) {
+    errors.push("trusted Compatibility workflow content is missing");
+  }
+  if (
+    typeof testedWorkflowYaml !== "string" ||
+    testedWorkflowYaml.trim().length === 0
+  ) {
+    errors.push("tested Compatibility workflow content is missing");
+  } else if (
+    typeof trustedWorkflowYaml === "string" &&
+    normalizeWorkflowContent(trustedWorkflowYaml) !==
+      normalizeWorkflowContent(testedWorkflowYaml)
+  ) {
+    errors.push(
+      "Compatibility workflow content does not match the trusted default-branch workflow",
+    );
+  }
   const trustedJobs = extractWorkflowCommandContract(trustedWorkflowYaml);
   const testedJobs = extractWorkflowCommandContract(testedWorkflowYaml);
-  if (!trustedJobs.ok) errors.push(...trustedJobs.errors.map((e) => `trusted ${e}`));
+  if (!trustedJobs.ok)
+    errors.push(...trustedJobs.errors.map((e) => `trusted ${e}`));
   if (!testedJobs.ok) errors.push(...testedJobs.errors);
 
-  if (trustedJobs.ok && testedJobs.ok) {
+  if (testedJobs.ok) {
     for (const name of REQUIRED_COMPATIBILITY_JOBS) {
-      const expected = trustedJobs.byName.get(name);
       const actual = testedJobs.byName.get(name);
-      if (!expected || !actual) continue;
-      if (!hasFrozenInstall(actual.steps)) {
+      if (actual && !hasFrozenInstall(actual.steps)) {
         errors.push(`required job is missing frozen-lockfile install: ${name}`);
       }
-      if (expected.runsOn !== actual.runsOn) {
-        errors.push(`runner configuration mismatch: ${name}`);
-      }
-      if (expected.timeoutMinutes !== actual.timeoutMinutes) {
-        errors.push(`job timeout mismatch: ${name}`);
-      }
-      if (expected.continueOnError !== actual.continueOnError) {
-        errors.push(`job continue-on-error mismatch: ${name}`);
-      }
-      if (expected.needs !== actual.needs) {
-        errors.push(`job needs mismatch: ${name}`);
-      }
-      if (expected.env !== actual.env) {
-        errors.push(`job environment mismatch: ${name}`);
-      }
-      if (expected.permissions !== actual.permissions) {
-        errors.push(`job permissions mismatch: ${name}`);
-      }
-      if (expected.strategy !== actual.strategy) {
-        errors.push(`job strategy mismatch: ${name}`);
-      }
-      errors.push(...compareSteps(expected.steps, actual.steps, name));
     }
   }
 

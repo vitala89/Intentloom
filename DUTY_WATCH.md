@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B remaining provenance corrections
+
+- **Status:** partial. Remaining review corrections on PR #744;
+  independent review pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
+- **Objective:** Close remaining artifact-provenance and workflow-
+  verification gaps in the trusted Compatibility evaluator.
+- **Completed:** Reject stale, future-attempt, and expired
+  artifacts. Treat names as a candidate only; corroborate with
+  metadata, downloaded JSON, digests, and git parents. Require
+  exact trusted Compatibility workflow content. Report missing
+  evidence as unverified and never publish an unproven success.
+  Added regression tests.
+- **Validation:** Targeted evaluator tests 48 passed; `pnpm verify`
+  (451 files, 3772 passed, 3 skipped). See the pull request.
+- **Not completed / risks:** Evaluator still runs only after merge
+  to the default branch. Trusted status remains non-required.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
+
 ### 2026-12-19, CI-O3B evaluator review corrections
 
 - **Status:** partial. Review corrections on PR #744; independent
@@ -261,23 +283,3 @@ month, newest first. They are history, not current authority.
   merge SHA; details in PR #739.
 - **Not completed / risks:** None for CI-O1. CI-O2 follows separately.
 - **Next first action:** Continue from the CI-O2 watch entry.
-
-### 2026-12-16, CI/CD optimization design
-
-- **Status:** partial. Design prepared; independent review and CI pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `docs/ci-cd-optimization`.
-- **Objective:** Reduce CI duplication and delays before P2.B8.
-- **Completed:** Verified B7 merged on main as `34a8595` (PR #737),
-  with Compatibility, CodeQL and Documentation successful. Reviewed
-  workflow definitions, Ruleset and baseline job timings. Proposed
-  [CI/CD optimization](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-  in separate implementation slices. No workflows or settings changed.
-- **Validation:** Baseline hosted CI confirmed; source and documentation
-  checks reviewed. Local pnpm gates unavailable in this environment;
-  design PR CI must pass before merge.
-- **Not completed / risks:** Required-check migration and reduced mode
-  are not approved or implemented. macOS cancellation cause unconfirmed.
-- **Next first action:** Independently review and Owner merge the design,
-  verify main, then implement CI-O1 within the accepted scope. Keep B8
-  paused until optimization closure or explicit Owner deferral.

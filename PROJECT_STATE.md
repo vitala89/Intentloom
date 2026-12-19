@@ -138,6 +138,7 @@ before a new release or implementation milestone is declared complete.
    ([PR #743](https://github.com/vitala89/Intentloom/pull/743) as
    `aef0040c`); Verify Main on that SHA succeeded. The trusted
    evaluator implementation is in review: default-branch policy,
+   corroborated artifact provenance, exact workflow content,
    non-required `Compatibility aggregate` status, six jobs and
    shadow checks preserved. `workflow_run` job checks are not
    pull-request Ruleset evidence, so the trusted result stays

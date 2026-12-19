@@ -6,74 +6,16 @@
 
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { gitExecFile } from "./compatibility-change-diff.mjs";
-import { classifyRepositoryChange } from "./compatibility-change-impact.mjs";
-import {
-  fetchAllWorkflowJobs,
-  fetchPagedCollection,
-} from "./compatibility-github-pagination.mjs";
 import {
   TRUSTED_CHECK_NAME,
-  boundBaseFromMergeParents,
   publicationTargets,
-  resolveTestedMergeSha,
+  trustedPublication,
 } from "./compatibility-trusted-binding.mjs";
-import {
-  evaluateTrustedCompatibility,
-  loadConfigFiles,
-  readGitBlob,
-  readMergeParents,
-} from "./compatibility-trusted-evaluator.mjs";
+import { evaluateCompatibilityRun } from "./compatibility-trusted-run.mjs";
 
 function valueFor(name, argv = process.argv) {
   const index = argv.indexOf(name);
   return index >= 0 ? argv[index + 1] : undefined;
-}
-
-async function githubJson({ fetchImpl, url, token }) {
-  const response = await fetchImpl(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`GitHub API ${url} failed with status ${response.status}`);
-  }
-  return response.json();
-}
-
-export async function resolvePullRequest({
-  fetchImpl = fetch,
-  apiUrl,
-  repository,
-  workflowRun,
-  token,
-}) {
-  const listed = Array.isArray(workflowRun.pull_requests)
-    ? workflowRun.pull_requests
-    : [];
-  let number = listed[0]?.number;
-  if (!number) {
-    const associated = await githubJson({
-      fetchImpl,
-      url: `${apiUrl}/repos/${repository}/commits/${workflowRun.head_sha}/pulls`,
-      token,
-    });
-    const matches = (Array.isArray(associated) ? associated : []).filter(
-      (pull) => pull?.head?.sha === workflowRun.head_sha,
-    );
-    if (matches.length !== 1) {
-      throw new Error("pull request number cannot be resolved for this run");
-    }
-    number = matches[0].number;
-  }
-  return githubJson({
-    fetchImpl,
-    url: `${apiUrl}/repos/${repository}/pulls/${number}`,
-    token,
-  });
 }
 
 export async function publishCommitStatus({
@@ -112,9 +54,37 @@ export async function publishCommitStatus({
   }
 }
 
-function fetchSha(sha, cwd) {
-  if (!sha) return;
-  gitExecFile(["fetch", "--no-tags", "origin", sha], { cwd });
+async function publishEvaluation({
+  publish,
+  result,
+  repository,
+  token,
+  apiUrl,
+  event,
+  headSha,
+  mergeSha,
+  runId,
+  runAttempt,
+}) {
+  if (!publish) return;
+  const targets = publicationTargets({ event, headSha, mergeSha });
+  const fallback = targets.length > 0 ? targets : headSha ? [headSha] : [];
+  if (fallback.length === 0) {
+    throw new Error("publication targets cannot be resolved");
+  }
+  const publication = trustedPublication(result, { runId, runAttempt });
+  const targetUrl = `${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${repository}/actions/runs/${process.env.GITHUB_RUN_ID ?? runId}`;
+  for (const sha of fallback) {
+    await publishCommitStatus({
+      apiUrl,
+      repository,
+      sha,
+      state: publication.state,
+      description: publication.description,
+      token,
+      targetUrl,
+    });
+  }
 }
 
 async function main(argv = process.argv) {
@@ -138,172 +108,49 @@ async function main(argv = process.argv) {
   const workflowRun = event.workflow_run;
   if (!workflowRun) throw new Error("workflow_run payload is required");
 
-  const runId = String(workflowRun.id);
-  const runAttempt = String(workflowRun.run_attempt);
-  const trustedWorkflow = await githubJson({
-    fetchImpl: fetch,
-    url: `${apiUrl}/repos/${repository}/actions/workflows/compatibility.yml`,
-    token,
-  });
-  const jobsPage = await fetchAllWorkflowJobs({
-    apiUrl,
-    repository,
-    runId,
-    token,
-  });
-
-  const pull =
-    workflowRun.event === "pull_request"
-      ? await resolvePullRequest({
-          apiUrl,
-          repository,
-          workflowRun,
-          token,
-        })
-      : null;
-
-  const artifacts = await fetchPagedCollection({
-    urlForPage: (page) =>
-      `${apiUrl}/repos/${repository}/actions/runs/${runId}/artifacts?per_page=100&page=${page}`,
-    token,
-    itemsKey: "artifacts",
-  });
-  const headSha = workflowRun.head_sha;
-  let mergeSha = workflowRun.head_sha;
-  let baseSha = gitExecFile(["rev-parse", `${workflowRun.head_sha}^1`], {
-    cwd,
-  });
-  if (workflowRun.event === "pull_request") {
-    const tested = resolveTestedMergeSha({
-      artifacts,
-      runId,
-      runAttempt,
+  let outcome;
+  try {
+    outcome = await evaluateCompatibilityRun({
+      workflowRun,
+      repository,
+      token,
+      apiUrl,
+      cwd,
     });
-    if (!tested.ok) {
-      throw new Error(tested.errors[0] ?? "tested merge commit cannot be resolved");
-    }
-    mergeSha = tested.sha;
+  } catch (error) {
+    outcome = {
+      result: {
+        ok: false,
+        verified: false,
+        errors: [error instanceof Error ? error.message : String(error)],
+      },
+      headSha: workflowRun.head_sha,
+      mergeSha: null,
+      runId: String(workflowRun.id),
+      runAttempt: String(workflowRun.run_attempt),
+    };
   }
 
-  if (pull?.number) {
-    gitExecFile(
-      ["fetch", "--no-tags", "origin", `pull/${pull.number}/head`],
-      { cwd },
-    );
-  }
-  for (const sha of [headSha, mergeSha]) fetchSha(sha, cwd);
-
-  const mergeParents =
-    workflowRun.event === "pull_request" && mergeSha
-      ? readMergeParents({ mergeSha, cwd })
-      : [];
-  if (workflowRun.event === "pull_request") {
-    const boundBase = boundBaseFromMergeParents({ mergeParents, headSha });
-    if (!boundBase.ok) {
-      throw new Error(boundBase.errors[0] ?? "tested merge parents are unbound");
-    }
-    baseSha = boundBase.baseSha;
-    fetchSha(baseSha, cwd);
-  }
-  const testedSha = mergeSha ?? headSha;
-  const classification = classifyRepositoryChange({
-    baseSha,
-    headSha,
-    cwd,
-    event: workflowRun.event,
-    runId,
-    runAttempt,
-    repository,
-  });
-
-  const evaluationSha = mergeSha ?? headSha;
-  const checkRuns = evaluationSha
-    ? await fetchPagedCollection({
-        urlForPage: (page) =>
-          `${apiUrl}/repos/${repository}/commits/${evaluationSha}/check-runs?per_page=100&page=${page}`,
-        token,
-        itemsKey: "check_runs",
-      })
-    : [];
-  const statusPayload = evaluationSha
-    ? await githubJson({
-        fetchImpl: fetch,
-        url: `${apiUrl}/repos/${repository}/commits/${evaluationSha}/status`,
-        token,
-      })
-    : { statuses: [] };
-
-  const result = evaluateTrustedCompatibility({
-    event: workflowRun.event,
-    repository,
-    headRepository: workflowRun.head_repository?.full_name ?? repository,
-    runId,
-    runAttempt,
-    workflowId: trustedWorkflow.id,
-    workflowRun,
-    headSha,
-    baseSha,
-    mergeSha,
-    mergeParents,
-    currentPullHeadSha: pull?.head?.sha,
-    currentPullBaseSha: pull?.base?.sha,
-    currentPullMergeSha: pull?.merge_commit_sha,
-    jobs: jobsPage.jobs,
-    classification,
-    trustedWorkflowYaml: readFileSync(
-      ".github/workflows/compatibility.yml",
-      "utf8",
-    ),
-    testedWorkflowYaml: readGitBlob({
-      sha: testedSha,
-      path: ".github/workflows/compatibility.yml",
-      cwd,
-    }),
-    trustedPackageJson: readFileSync("package.json", "utf8"),
-    testedPackageJson: readGitBlob({
-      sha: testedSha,
-      path: "package.json",
-      cwd,
-    }),
-    trustedConfigFiles: loadConfigFiles({ sha: "HEAD", cwd }),
-    testedConfigFiles: loadConfigFiles({ sha: testedSha, cwd }),
-    checkRuns,
-    statuses: statusPayload.statuses ?? [],
-  });
-
-  const json = `${JSON.stringify(result, null, 2)}\n`;
+  const json = `${JSON.stringify(outcome.result, null, 2)}\n`;
   if (outputPath) writeFileSync(outputPath, json, "utf8");
   else process.stdout.write(json);
 
-  if (publish) {
-    const targets = publicationTargets({
-      event: workflowRun.event,
-      headSha,
-      mergeSha,
-    });
-    if (targets.length === 0) {
-      throw new Error("publication targets cannot be resolved");
-    }
-    const state = result.ok ? "success" : "failure";
-    const description = result.ok
-      ? `bound run ${runId} attempt ${runAttempt}`
-      : `fail-closed: ${result.errors[0] ?? "evaluation failed"}`;
-    const targetUrl = `${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${repository}/actions/runs/${process.env.GITHUB_RUN_ID ?? runId}`;
-    for (const sha of targets) {
-      await publishCommitStatus({
-        apiUrl,
-        repository,
-        sha,
-        state,
-        description,
-        token,
-        targetUrl,
-      });
-    }
-  }
+  await publishEvaluation({
+    publish,
+    result: outcome.result,
+    repository,
+    token,
+    apiUrl,
+    event: workflowRun.event,
+    headSha: outcome.headSha,
+    mergeSha: outcome.mergeSha,
+    runId: outcome.runId,
+    runAttempt: outcome.runAttempt,
+  });
 
-  if (!result.ok) {
-    for (const error of result.errors) console.error(`✗ ${error}`);
+  if (!outcome.result.ok) {
+    for (const error of outcome.result.errors ?? [])
+      console.error(`✗ ${error}`);
     process.exit(1);
   }
   console.error("Trusted Compatibility evaluator passed.");

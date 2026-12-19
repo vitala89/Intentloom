@@ -8,8 +8,8 @@ CI-O3 shadow merged on main (`2cb71030`, PR #742; policy
 `ci-o3-shadow-3`; all six jobs still run; reduced mode not active).
 CI-O3B design merged in PR #743 (`aef0040c`). Trusted evaluator
 implementation is in review: default-branch `workflow_run` policy,
-command and configuration provenance, and a non-required
-`Compatibility aggregate` commit status. The six Compatibility
+corroborated artifact provenance, exact workflow content, and a
+non-required `Compatibility aggregate` commit status. The six Compatibility
 jobs and both shadow checks remain. Ruleset migration and reduced
 mode are not active. Revision 1 design merged in PR #738
 (`e544696`). Later slices (CI-O4 through CI-O6) remain proposed
@@ -380,15 +380,17 @@ execute pull-request trees. The evaluator binds repository,
 workflow path, workflow id, event, run id, attempt, PR head, base,
 and tested merge commit; pages the jobs API to completion; accepts
 a latest-job snapshot after partial reruns; recomputes
-classification with default-branch scripts; resolves the tested
-merge commit from the run and attempt artifact names rather than
-the current pull-request merge SHA; rejects stale evidence after
-base movement; compares the complete required-job execution
-contract, including checkout ref, action inputs, environment,
-runner configuration, and continue-on-error; requires every
-mandatory step to succeed; and compares verification scripts,
-lockfile, and Vitest configuration with the default-branch
-contract.
+classification with default-branch scripts; treats artifact names
+only as a candidate merge SHA and corroborates that candidate with
+current-attempt, non-expired artifact metadata, downloaded
+change-impact and aggregate JSON, artifact digests, and git
+parents; rejects stale, future-attempt, and expired artifacts;
+rejects stale evidence after base movement; requires the tested
+Compatibility workflow file to match the trusted default-branch
+workflow exactly; requires every mandatory step to succeed; and
+compares verification scripts, lockfile, and Vitest configuration
+with the default-branch contract. Missing provenance is reported
+as unverified and never published as success.
 
 Publication uses a commit status named `Compatibility aggregate`
 on the tested merge commit and the PR head, or on the `main` SHA
