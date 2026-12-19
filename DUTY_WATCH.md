@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Design PR prepared; independent review and
   Owner approval pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-trusted-gate-design`.
+- **Branch / PR:** `docs/ci-trusted-gate-design`,
+  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
 - **Objective:** CI-O3B — design a trusted Compatibility gate and
   staged Ruleset migration without implementation.
 - **Completed:** Verified main `2cb71030`. CI-O3 PR and Verify Main
