@@ -7,7 +7,7 @@ import type { HarnessBenchmarkResult } from "@intentloom/protocol";
 import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 import { formatHarnessBenchmarkResult } from "../packages/cli/src/commands/harness/harness-benchmark-format.js";
 import {
-  formatHarnessBenchmarkSummary,
+  benchmarkReportExitCode,
   renderHarnessBenchmarkReport,
 } from "../scripts/harness-benchmark-report.mjs";
 
@@ -111,6 +111,7 @@ describe("harness benchmark reporting workflow", () => {
       "docs/specs/AGENTIC_HARNESS_PERFORMANCE_BENCHMARK_SPEC.md",
     );
     expect(workflow).toContain(".github/workflows/harness-benchmark.yml");
+    expect(workflow).toContain('- "scripts/harness-benchmark-report.mjs"');
     expect(workflow).toContain("fail-fast: false");
   });
 });
@@ -122,7 +123,6 @@ describe("harness benchmark JSON-to-summary report", () => {
     const summary = await renderHarnessBenchmarkReport(filePath);
 
     expect(summary).toBe(formatHarnessBenchmarkResult(result));
-    expect(summary).toBe(formatHarnessBenchmarkSummary(result));
     expect(summary).toContain("Status: observed");
     expect(summary).toContain("Profile: matrix-observation");
     expect(summary).toContain("Warmup samples: 1");
@@ -177,21 +177,46 @@ describe("harness benchmark JSON-to-summary report", () => {
     );
   });
 
-  it("rejects an invalid benchmark status", async () => {
-    const filePath = writeTempJson(
-      `${JSON.stringify(validResult({ status: "invalid" }), null, 2)}\n`,
-    );
-    await expect(renderHarnessBenchmarkReport(filePath)).rejects.toThrow(
-      /invalid/,
-    );
+  it("keeps an invalid benchmark status visible without calling it observed", async () => {
+    const result = validResult({ status: "invalid" });
+    const filePath = writeTempJson(`${JSON.stringify(result, null, 2)}\n`);
+    const summary = await renderHarnessBenchmarkReport(filePath);
+
+    expect(summary).toBe(formatHarnessBenchmarkResult(result));
+    expect(summary).toContain("Status: invalid");
+    expect(summary).not.toContain("Status: observed");
+    expect(benchmarkReportExitCode("invalid")).toBe(2);
   });
 
-  it("rejects an unsupported benchmark status", async () => {
-    const filePath = writeTempJson(
-      `${JSON.stringify(validResult({ status: "unsupported" }), null, 2)}\n`,
+  it("keeps an unsupported benchmark status visible without calling it observed", async () => {
+    const result = validResult({ status: "unsupported" });
+    const filePath = writeTempJson(`${JSON.stringify(result, null, 2)}\n`);
+    const summary = await renderHarnessBenchmarkReport(filePath);
+
+    expect(summary).toBe(formatHarnessBenchmarkResult(result));
+    expect(summary).toContain("Status: unsupported");
+    expect(summary).not.toContain("Status: observed");
+    expect(benchmarkReportExitCode("unsupported")).toBe(0);
+  });
+
+  it("keeps an inconclusive benchmark status visible without calling it observed", async () => {
+    const result = validResult({ status: "inconclusive" });
+    const filePath = writeTempJson(`${JSON.stringify(result, null, 2)}\n`);
+    const summary = await renderHarnessBenchmarkReport(filePath);
+
+    expect(summary).toBe(formatHarnessBenchmarkResult(result));
+    expect(summary).toContain("Status: inconclusive");
+    expect(summary).not.toContain("Status: observed");
+    expect(benchmarkReportExitCode("inconclusive")).toBe(0);
+  });
+
+  it("uses the CLI formatter as the only summary implementation", () => {
+    const script = readFileSync(
+      join(repoRoot, "scripts/harness-benchmark-report.mjs"),
+      "utf8",
     );
-    await expect(renderHarnessBenchmarkReport(filePath)).rejects.toThrow(
-      /unsupported/,
-    );
+    expect(script).toContain("harness-benchmark-format");
+    expect(script).not.toContain("Intentloom harness benchmark");
+    expect(script).not.toContain("Total duration median:");
   });
 });

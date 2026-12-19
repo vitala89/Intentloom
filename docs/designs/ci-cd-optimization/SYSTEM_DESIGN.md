@@ -1435,16 +1435,20 @@ triggers, `continue-on-error: true`, and reporting-only job names.
 Each cell runs `matrix-observation` once with `--json`, writes the
 existing artifact file, then renders the human-readable summary from
 that same file through `scripts/harness-benchmark-report.mjs`. The
-report script reuses `validateHarnessBenchmarkResult` and the existing
-CLI summary layout. It rejects malformed JSON, contract failures,
-`invalid` status, and `unsupported` status. No threshold, required
-gate, reduced matrix, new dependency, or public CLI flag is added.
-Reduced PR observation remains deferred.
+report script reuses `validateHarnessBenchmarkResult` and the single
+CLI formatter `formatHarnessBenchmarkResult`. It rejects malformed
+JSON and contract failures. `invalid` keeps exit code 2 after the
+summary is printed. `unsupported` and `inconclusive` keep their
+status text and exit 0, matching the CLI. The workflow path filter
+adds the report script and keeps every previous path. No threshold,
+required gate, reduced matrix, new dependency, or public CLI flag is
+added. Reduced PR observation remains deferred.
 
 Regression coverage lives in
 `tests/harness-benchmark-report.test.ts`. The tests require a single
-`harness benchmark` invocation, JSON-to-summary consistency with the
-CLI formatter, and rejection of malformed or invalid results.
+`harness benchmark` invocation, one formatter implementation,
+JSON-to-summary consistency, visible `unsupported` and
+`inconclusive` statuses, and rejection of malformed results.
 `continue-on-error` is not treated as successful execution. Savings
 are not claimed from this slice; CI-O6 remains the measurement gate.
 

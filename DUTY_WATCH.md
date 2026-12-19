@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O5 review corrections
+
+- **Status:** partial. Corrections on PR #751; independent review
+  pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/benchmark-reporting-efficiency`,
+  [PR #751](https://github.com/vitala89/Intentloom/pull/751).
+- **Objective:** Close review gaps: one formatter, preserved
+  status semantics, and path-filter coverage for the report script.
+- **Completed:** CLI and CI reporting share
+  `formatHarnessBenchmarkResult`. `unsupported` and
+  `inconclusive` stay visible and are not rewritten as observed.
+  The report script is on the existing path filter. Regression
+  tests cover these corrections.
+- **Validation:** `tests/harness-benchmark-report.test.ts`,
+  `pnpm verify` (454 files, 3878 passed, 3 skipped),
+  `pnpm deps:check`, `pnpm docs:build`, and `git diff --check`.
+  Hosted six-cell evidence belongs in the pull request.
+- **Not completed / risks:** Hosted six-cell evidence on the new
+  head is still required. `continue-on-error` is not success.
+- **Next first action:** Independent review of PR #751. Do not
+  merge or start CI-O6.
+
 ### 2026-12-19, CI-O5 reporting benchmark efficiency
 
 - **Status:** partial. Implementation on branch; independent
@@ -262,27 +285,5 @@ month, newest first. They are history, not current authority.
   files, 3758 passed, 3 skipped); `pnpm docs:build`.
 - **Not completed / risks:** Evaluator still runs only after merge
   to the default branch. Trusted status remains non-required.
-- **Next first action:** Independent review of PR #744 after CI.
-  Do not migrate the Ruleset or activate reduced mode.
-
-### 2026-12-19, CI-O3B trusted evaluator implementation
-
-- **Status:** partial. Implementation on branch; independent review
-  and Owner merge pending. Do not merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
-  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
-- **Objective:** Implement the approved CI-O3B trusted Compatibility
-  evaluator without Ruleset or reduced-mode changes.
-- **Completed:** Verified main `aef0040c` and PR #743. Added a
-  default-branch `workflow_run` evaluator, command/config contract,
-  pagination, SHA/run/attempt binding, and adversarial tests. Six
-  Compatibility jobs and shadow checks preserved. Trusted status
-  stays non-required.
-- **Validation:** Evaluator tests 28 passed; `pnpm verify` (450
-  files, 3752 passed, 3 skipped); `pnpm docs:build`.
-- **Not completed / risks:** Evaluator workflow runs only after
-  merge to default branch. Ruleset producer proof is incomplete;
-  full verification remains the merge gate.
 - **Next first action:** Independent review of PR #744 after CI.
   Do not migrate the Ruleset or activate reduced mode.

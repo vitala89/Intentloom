@@ -18,34 +18,37 @@ const validatorSource = join(
   repoRoot,
   "packages/validator/src/harness-benchmark.ts",
 );
+const formatterDist = join(
+  repoRoot,
+  "packages/cli/dist/commands/harness/harness-benchmark-format.js",
+);
+const formatterSource = join(
+  repoRoot,
+  "packages/cli/src/commands/harness/harness-benchmark-format.ts",
+);
 
-export function formatHarnessBenchmarkSummary(result) {
-  const stageLines = result.stageSummaries.map(
-    (summary) =>
-      `  ${summary.stage}: median=${summary.medianMs.toFixed(2)}ms p90=${summary.p90Ms.toFixed(2)}ms min=${summary.minMs.toFixed(2)}ms max=${summary.maxMs.toFixed(2)}ms`,
-  );
-  return [
-    "Intentloom harness benchmark",
-    `Status: ${result.status}`,
-    `Profile: ${result.executionProfile}`,
-    `Fixture: ${result.fixtureVersion}`,
-    `Warmup samples: ${result.warmupSampleCount}`,
-    `Measured samples: ${result.measuredSampleCount}`,
-    "Stages:",
-    ...(stageLines.length > 0 ? stageLines : ["  (none)"]),
-    `Total duration median: ${result.totalDurationSummary.medianMs.toFixed(2)}ms`,
-    `Diagnostics: ${result.diagnostics.join("; ") || "none"}`,
-  ].join("\n");
+async function loadModule(distPath, sourcePath, missingMessage) {
+  const modulePath = existsSync(distPath) ? distPath : sourcePath;
+  if (!existsSync(modulePath)) {
+    throw new Error(missingMessage);
+  }
+  return import(pathToFileURL(modulePath).href);
 }
 
 async function loadValidator() {
-  const modulePath = existsSync(validatorDist)
-    ? validatorDist
-    : validatorSource;
-  if (!existsSync(modulePath)) {
-    throw new Error("harness benchmark validator is missing");
-  }
-  return import(pathToFileURL(modulePath).href);
+  return loadModule(
+    validatorDist,
+    validatorSource,
+    "harness benchmark validator is missing",
+  );
+}
+
+async function loadFormatter() {
+  return loadModule(
+    formatterDist,
+    formatterSource,
+    "harness benchmark formatter is missing",
+  );
 }
 
 export async function readValidatedBenchmarkResult(filePath) {
@@ -64,18 +67,17 @@ export async function readValidatedBenchmarkResult(filePath) {
   }
 
   const { validateHarnessBenchmarkResult } = await loadValidator();
-  const result = validateHarnessBenchmarkResult(parsed);
-  if (result.status === "invalid" || result.status === "unsupported") {
-    const error = new Error(`benchmark result status is ${result.status}`);
-    error.exitCode = result.status === "invalid" ? 2 : 1;
-    throw error;
-  }
-  return result;
+  return validateHarnessBenchmarkResult(parsed);
 }
 
 export async function renderHarnessBenchmarkReport(filePath) {
   const result = await readValidatedBenchmarkResult(filePath);
-  return formatHarnessBenchmarkSummary(result);
+  const { formatHarnessBenchmarkResult } = await loadFormatter();
+  return formatHarnessBenchmarkResult(result);
+}
+
+export function benchmarkReportExitCode(status) {
+  return status === "invalid" ? 2 : 0;
 }
 
 function isDirectRun() {
@@ -93,15 +95,13 @@ if (isDirectRun()) {
     process.exit(1);
   }
   try {
-    const summary = await renderHarnessBenchmarkReport(filePath);
-    console.log(summary);
+    const result = await readValidatedBenchmarkResult(filePath);
+    const { formatHarnessBenchmarkResult } = await loadFormatter();
+    console.log(formatHarnessBenchmarkResult(result));
+    process.exit(benchmarkReportExitCode(result.status));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(message);
-    process.exit(
-      error && typeof error === "object" && "exitCode" in error
-        ? Number(error.exitCode) || 1
-        : 1,
-    );
+    process.exit(1);
   }
 }

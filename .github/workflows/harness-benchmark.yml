@@ -9,6 +9,7 @@ on:
       - "packages/cli/**"
       - "docs/specs/AGENTIC_HARNESS_PERFORMANCE_BENCHMARK_SPEC.md"
       - ".github/workflows/harness-benchmark.yml"
+      - "scripts/harness-benchmark-report.mjs"
 
 permissions:
   contents: read
