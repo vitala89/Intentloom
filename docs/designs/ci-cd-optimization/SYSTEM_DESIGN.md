@@ -1479,7 +1479,7 @@ should also benefit full-mode runs. If reduced eligibility is too
 narrow or savings are not proven, retain full mode and close only
 the safely validated improvements.
 
-#### CI-O6 measurement record (2026-12-19)
+#### CI-O6 measurement record (2026-12-19, corrected 2026-12-20)
 
 Preflight: `main` `bd5223556ec7fa7f41c0edd6a4bdf39ed9e59e9c`
 (PR #751). Compatibility
@@ -1498,25 +1498,61 @@ succeeded and published `Compatibility aggregate` as
 pull-request only. Harness Performance Benchmark does not run on
 `main` push. Desktop SEA still has no `main` push trigger.
 
-Method. Wall-clock is latest-attempt first job `created_at` to last
-job `completed_at`. Queue is job `started_at` minus `created_at`.
-Runner execution seconds sum successful job `started_at` to
-`completed_at`. Six-cell seconds exclude shadow jobs. Mixed-attempt
-reruns are recorded as outliers and excluded from wall-clock
-medians. Sampled Ubuntu Node 22 logs for Compatibility and
-benchmarks show a warm pnpm cache hit on
-`node-cache-Linux-x64-pnpm-dc00f3318e35da478a1c17c384d7fece8de1624ede38a38c8bca6e396d903f95`.
-No cold-cache Compatibility sample was observed. Hosted runners
-were GitHub-hosted; sampled Ubuntu images were `ubuntu-26.04`.
-Cancelled jobs are not counted as passes. Execution seconds are
-not billing and are not a cost saving.
+Method. Source data are the GitHub Actions run and job records
+for the listed run IDs, plus the retained job logs. Wall-clock is
+the measured attempt's earliest job `created_at` to latest job
+`completed_at`. Queue for one job is `started_at` minus
+`created_at`. A run's queue median and queue max use the six
+matrix jobs. Six-cell seconds sum successful matrix job
+`started_at` to `completed_at`. Shadow seconds sum the two shadow
+jobs when those jobs exist. A median of an odd count is the middle
+sorted value. A median of an even count is the arithmetic mean of
+the two central values. Each median below lists the source values
+in table order. Mixed-attempt reruns are excluded from wall and
+queue medians because the latest-attempt job timestamps are not a
+single attempt. Cancelled jobs are not passes. Execution seconds
+are not billing and are not a cost saving.
+
+Comparable commands. Before CI-O1, every Compatibility cell ran
+`pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint`,
+`pnpm deps:check`, `pnpm format:check`, `pnpm build`, and
+`pnpm test`, with Ubuntu Node 22 running `pnpm test:coverage`.
+After CI-O1, Ubuntu Node 22 still runs lint, `deps:check` and
+format. The other cells keep install, typecheck, build and test.
+Windows and Ubuntu cells skip the named Lint, Dependency graph
+and Format steps. The sampled macOS Node 24 candidate logs omit
+those static steps. Harness Performance Benchmark baseline cells
+ran `harness benchmark --profile matrix-observation --warmup 1
+--samples 3 --json` and then ran the same profile again without
+`--json`. Candidate cells ran the JSON command once and rendered
+`scripts/harness-benchmark-report.mjs`.
+
+Cache and runners. Every sampled matrix job log was retained.
+Baseline Compatibility and baseline benchmark cells restored a
+warm pnpm cache. Candidate Compatibility and candidate benchmark
+cells also restored a warm pnpm cache, except the lockfile-only
+validation run recorded below. No cold-cache Compatibility sample
+was observed in the timing classes. All sampled jobs used
+GitHub-hosted runners. Image names stayed `ubuntu-26.04`,
+`windows-2025-vs2026` and `macos-26-arm64`. Image versions changed
+between the baseline window and most candidate runs, and some
+candidate runs mixed two macOS image versions. Runner labels are
+comparable. Image versions are not identical, so cross-era
+wall-clock differences are not treated as proven timing savings.
+
+Unavailable evidence. No protocol product pull request landed
+after CI-O1, so a same-class protocol candidate median is
+unavailable. Isolated protocol-only validation is coverage
+evidence, not a protocol product candidate. Billing amounts,
+reduced-mode execution, and native truncated-diff skips were not
+measured. Mixed-attempt wall-clock and queue values are
+unavailable from the latest-attempt job timestamps.
 
 Change classes kept separate: protocol Compatibility PRs, docs
-Compatibility PRs, `main` Compatibility pushes, Harness
-Performance Benchmark PRs, and Desktop trigger coverage. Later
-Compatibility PRs after CI-O1 are CI or docs slices. No protocol
-product PR landed between CI-O1 and this evaluation, so later
-six-cell totals are not a same-class product comparison.
+Compatibility PRs, workflow-change Compatibility PRs, `main`
+Compatibility pushes, Harness Performance Benchmark PRs, and
+Desktop trigger coverage. Later six-cell totals are not a
+same-class protocol product comparison.
 
 Required checks remain the six Compatibility OS/Node names,
 Commit and change policy, and both CodeQL names. Shadow jobs and
@@ -1525,117 +1561,248 @@ runs on every sampled PR and `main` push.
 
 ##### Comparable Compatibility samples
 
-Protocol PR baseline, all successful attempt 1, six Compatibility
-jobs, static checks on every cell:
+Protocol PR baseline, all successful attempt 1. Primary median
+set is PR #735, #736 and #737. PR #734 is listed and also shown
+in the four-run median.
 
-| Run                                                                                    | SHA        | Wall s | Queue median / max s | Six-cell s | macOS gap s |
-| -------------------------------------------------------------------------------------- | ---------- | ------ | -------------------- | ---------- | ----------- |
-| [49672527073](https://github.com/vitala89/Intentloom/actions/runs/49672527073) PR #737 | `a40d73e2` | 442    | 2 / 3                | 1,645      | 2           |
-| [49605937438](https://github.com/vitala89/Intentloom/actions/runs/49605937438) PR #736 | `af739f7a` | 1,220  | 2.5 / 602            | 1,589      | 4           |
-| [49568962763](https://github.com/vitala89/Intentloom/actions/runs/49568962763) PR #735 | `00b87e0a` | 436    | 2 / 3                | 1,766      | 3           |
-| [49557112959](https://github.com/vitala89/Intentloom/actions/runs/49557112959) PR #734 | `f374f029` | 529    | 2.5 / 3              | 1,714      | 3           |
+| Run                                                                                    | SHA                                        | Attempt | Wall s | Queue median / max s | Six-cell queue s U22/U24/W22/W24/M22/M24 | Six-cell s | Shadow s |
+| -------------------------------------------------------------------------------------- | ------------------------------------------ | ------- | ------ | -------------------- | ---------------------------------------- | ---------- | -------- |
+| [49672527073](https://github.com/vitala89/Intentloom/actions/runs/49672527073) PR #737 | `a40d73e2e3d9248d0cfe639d5fc10d3ad6df5a2f` | 1       | 442    | 2 / 3                | 2/1/2/3/3/2                              | 1,645      | 0        |
+| [49605937438](https://github.com/vitala89/Intentloom/actions/runs/49605937438) PR #736 | `af739f7a2391e12303dfd3fa0c459d6b69f52a00` | 1       | 1,220  | 2.5 / 602            | 2/2/5/1/602/3                            | 1,589      | 0        |
+| [49568962763](https://github.com/vitala89/Intentloom/actions/runs/49568962763) PR #735 | `00b87e0ac7364d7ff7024b9687a7a8f3106f4928` | 1       | 436    | 2 / 3                | 2/2/2/2/2/3                              | 1,766      | 0        |
+| [49557112959](https://github.com/vitala89/Intentloom/actions/runs/49557112959) PR #734 | `f374f029399980c2480823f665a2ddbe8e08f968` | 1       | 529    | 2.5 / 3              | 2/3/2/2/3/3                              | 1,714      | 0        |
 
-Median of the three primary protocol PRs #735–#737: wall 442 s,
-six-cell 1,645 s, queue median 2 s. Including #734: wall median
-485.5 s, six-cell median 1,679.5 s. PR #736 is the wall-clock
-outlier from a 602 s macOS queue.
+Primary protocol median, source values 442, 1,220 and 436:
+wall 442 s. Six-cell source 1,645, 1,589 and 1,766: median
+1,645 s. Queue-median source 2, 2.5 and 2: median 2 s.
+Queue-max source 3, 602 and 3: median 3 s. Including #734,
+wall source 442, 1,220, 436 and 529: median 485.5 s. Six-cell
+source 1,645, 1,589, 1,766 and 1,714: median 1,679.5 s.
+PR #736 is the wall-clock outlier from a 602 s macOS Node 22
+queue. Protocol candidate median: unavailable.
 
-Docs PR baseline:
+Docs PR baseline, all successful attempt 1:
 
-| Run                                                                                    | SHA        | Wall s | Queue max s | Six-cell s |
-| -------------------------------------------------------------------------------------- | ---------- | ------ | ----------- | ---------- |
-| [49687120868](https://github.com/vitala89/Intentloom/actions/runs/49687120868) PR #738 | `c24fb041` | 1,237  | 604         | 1,788      |
-| [49417334364](https://github.com/vitala89/Intentloom/actions/runs/49417334364) PR #732 | `54a9311a` | 1,524  | 603         | 1,793      |
-| [49141300294](https://github.com/vitala89/Intentloom/actions/runs/49141300294) PR #727 | `f5aa77d6` | 569    | 3           | 1,541      |
+| Run                                                                                    | SHA                                        | Attempt | Wall s | Queue median / max s | Six-cell queue s U22/U24/W22/W24/M22/M24 | Six-cell s | Shadow s |
+| -------------------------------------------------------------------------------------- | ------------------------------------------ | ------- | ------ | -------------------- | ---------------------------------------- | ---------- | -------- |
+| [49687120868](https://github.com/vitala89/Intentloom/actions/runs/49687120868) PR #738 | `c24fb041066083815ec4779ea7984019ea9df12b` | 1       | 1,237  | 3 / 604              | 3/2/2/3/3/604                            | 1,788      | 0        |
+| [49417334364](https://github.com/vitala89/Intentloom/actions/runs/49417334364) PR #732 | `54a9311a649a7d772de2fef48223fb7e95780cb0` | 1       | 1,524  | 2.5 / 603            | 1/2/3/2/603/303                          | 1,793      | 0        |
+| [49141300294](https://github.com/vitala89/Intentloom/actions/runs/49141300294) PR #727 | `f5aa77d64d13d97e675439c2f92372a6049a9076` | 1       | 569    | 2 / 3                | 2/2/3/2/2/3                              | 1,541      | 0        |
 
-Median: wall 1,237 s, six-cell 1,788 s. Two of three docs
-baselines waited about 10 min for a macOS runner.
+Docs baseline median, wall source 1,237, 1,524 and 569:
+median 1,237 s. Six-cell source 1,788, 1,793 and 1,541:
+median 1,788 s. Queue-median source 3, 2.5 and 2: median
+2.5 s. Queue-max source 604, 603 and 3: median 603 s.
 
 `main` baseline, attempt 1 successes:
 
-| Run                                                                                 | SHA        | Wall s | Queue max s | Six-cell s | macOS gap s |
-| ----------------------------------------------------------------------------------- | ---------- | ------ | ----------- | ---------- | ----------- |
-| [49682391028](https://github.com/vitala89/Intentloom/actions/runs/49682391028) #737 | `34a85953` | 695    | 7           | 1,798      | 2           |
-| [49423933375](https://github.com/vitala89/Intentloom/actions/runs/49423933375) #732 | `f7e8484d` | 1,421  | 604         | 1,689      | 604         |
-| [49342611668](https://github.com/vitala89/Intentloom/actions/runs/49342611668) #730 | `9e007d6c` | 1,124  | 602         | 1,666      | 3           |
+| Run                                                                                 | SHA                                        | Attempt | Wall s | Queue median / max s | Six-cell queue s U22/U24/W22/W24/M22/M24 | Six-cell s | Shadow s |
+| ----------------------------------------------------------------------------------- | ------------------------------------------ | ------- | ------ | -------------------- | ---------------------------------------- | ---------- | -------- |
+| [49682391028](https://github.com/vitala89/Intentloom/actions/runs/49682391028) #737 | `34a8595372e5fb739bd365749c9130952a67f567` | 1       | 695    | 2.5 / 7              | 2/7/3/2/4/2                              | 1,798      | 0        |
+| [49423933375](https://github.com/vitala89/Intentloom/actions/runs/49423933375) #732 | `f7e8484dafb6041c047bb570c0aa9217944c4b78` | 1       | 1,421  | 2 / 604              | 1/2/2/1/303/604                          | 1,689      | 0        |
+| [49342611668](https://github.com/vitala89/Intentloom/actions/runs/49342611668) #730 | `9e007d6c8f59bcf5ff138d182b8a92676cc24231` | 1       | 1,124  | 1.5 / 602            | 1/1/2/1/602/3                            | 1,666      | 0        |
 
-Median: wall 1,124 s, six-cell 1,689 s. `#736` main
-[49648654975](https://github.com/vitala89/Intentloom/actions/runs/49648654975)
-needed attempt 3 after macOS `runner_id` 0 cancellations and is
-excluded from the wall median.
+`main` baseline median, wall source 695, 1,421 and 1,124:
+median 1,124 s. Six-cell source 1,798, 1,689 and 1,666:
+median 1,689 s. Queue-median source 2.5, 2 and 1.5: median
+2 s. Queue-max source 7, 604 and 602: median 602 s.
 
-Later full-mode Compatibility candidates, still six required
-cells, after CI-O1 through CI-O5:
+Docs PR candidates after CI-O1, all successful attempt 1.
+This set replaces the earlier docs-candidate median that mixed
+in a docs-only validation branch.
 
-| Class                   | Runs                                                                                                                   | Median wall s | Median six-cell s | Median queue s | Median shadow s |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------- | ----------------- | -------------- | --------------- |
-| CI/docs PRs after CI-O3 | #742 `50401802466`, #744 `50477767685`, #746 `50509343689`, #751 `50523725006`                                         | 503.5         | 1,600             | 2.5            | 15.5            |
-| Docs PRs after CI-O3    | #743 `50456875622`, #745 `50484228001`, docs-only validate `50507534984`                                               | 621           | 1,604             | 3              | 16              |
-| `main` after CI-O3      | #742 `50451489962`, #743 `50458391327`, #744 `50478883369`, #745 `50487012142`, #746 `50510724053`, #751 `50547627938` | 486.5         | 1,627             | 2.5            | 16.5            |
+| Run                                                                                          | SHA                                        | Attempt | Wall s | Queue median / max s | Six-cell queue s U22/U24/W22/W24/M22/M24 | Six-cell s | Shadow s |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------ | ------- | ------ | -------------------- | ---------------------------------------- | ---------- | -------- |
+| [50193334887](https://github.com/vitala89/Intentloom/actions/runs/50193334887) CI-O1 handoff | `46165c5a02e77945a89161d4602c45e07d32f8ad` | 1       | 837    | 2 / 302              | 2/2/2/2/302/3                            | 1,400      | 0        |
+| [50456875622](https://github.com/vitala89/Intentloom/actions/runs/50456875622) PR #743       | `65f10476808e550eebda05c86e2df89c9924aca8` | 1       | 515    | 3 / 5                | 5/5/2/1/2/4                              | 1,604      | 16       |
+| [50484228001](https://github.com/vitala89/Intentloom/actions/runs/50484228001) PR #745       | `46cb6a70233c82de87fc10ee1648d1cc4a1300d1` | 1       | 621    | 2 / 17               | 6/17/2/2/2/2                             | 1,656      | 16       |
 
-`main` six-cell median uses the six post-CI-O3 values 1,601,
-1,695, 1,561, 1,592, 1,653 and 1,653. Docs-only validate wall
-765 s is a queue outlier (queue median 233 s), not a Compatibility
-command change.
+Docs candidate median, wall source 837, 515 and 621:
+median 621 s. Six-cell source 1,400, 1,604 and 1,656:
+median 1,604 s. Queue-median source 2, 3 and 2: median 2 s.
+Queue-max source 302, 5 and 17: median 17 s. The CI-O1
+handoff run is the queue outlier at 302 s and predates the
+shadow jobs.
 
-Recent Compatibility cancellation, from the 800 most recent
-Compatibility runs: pull requests created 2026-12-13 through
-CI-O1, 11 cancelled of 34 (32.4%); pull requests after CI-O1
-through this evaluation, 8 cancelled of 33 (24.2%). `main` pushes
-in those windows had 0 cancelled conclusions. Most PR
-cancellations match superseded `cancel-in-progress` runs. This
-sample does not prove a scheduling improvement.
+`main` candidates after CI-O3, attempt 1 successes:
+
+| Run                                                                                 | SHA                                        | Attempt | Wall s | Queue median / max s | Six-cell queue s U22/U24/W22/W24/M22/M24 | Six-cell s | Shadow s |
+| ----------------------------------------------------------------------------------- | ------------------------------------------ | ------- | ------ | -------------------- | ---------------------------------------- | ---------- | -------- |
+| [50451489962](https://github.com/vitala89/Intentloom/actions/runs/50451489962) #742 | `2cb710309af8d9e71d58c2edc12e9c589cc30973` | 1       | 487    | 2 / 6                | 6/6/2/2/2/2                              | 1,601      | 17       |
+| [50458391327](https://github.com/vitala89/Intentloom/actions/runs/50458391327) #743 | `aef0040c1b56077d98fc1acb06e164cc3a6fae6e` | 1       | 541    | 2 / 21               | 21/6/1/2/2/2                             | 1,695      | 19       |
+| [50478883369](https://github.com/vitala89/Intentloom/actions/runs/50478883369) #744 | `2724406a875e22ec5033ae6adea2236e6bc919d7` | 1       | 498    | 2.5 / 7              | 7/5/2/3/2/2                              | 1,561      | 14       |
+| [50487012142](https://github.com/vitala89/Intentloom/actions/runs/50487012142) #745 | `efa5f0b424ae70d8cf15cbd108661955a7f0f8f1` | 1       | 473    | 2.5 / 6              | 6/6/3/2/2/2                              | 1,592      | 22       |
+| [50510724053](https://github.com/vitala89/Intentloom/actions/runs/50510724053) #746 | `5561454e6c25bc4faf5ae7ffa87c900d9d3855af` | 1       | 483    | 3 / 7                | 6/7/3/2/3/3                              | 1,653      | 16       |
+| [50547627938](https://github.com/vitala89/Intentloom/actions/runs/50547627938) #751 | `bd5223556ec7fa7f41c0edd6a4bdf39ed9e59e9c` | 1       | 486    | 2.5 / 7              | 6/7/2/2/2/3                              | 1,653      | 16       |
+
+`main` candidate median, wall source 487, 541, 498, 473, 483
+and 486: median 486.5 s. Six-cell source 1,601, 1,695, 1,561,
+1,592, 1,653 and 1,653: median 1,627 s. Queue-median source
+2, 2, 2.5, 2.5, 3 and 2.5: median 2.5 s. Queue-max source 6,
+21, 7, 6, 7 and 7: median 7 s. Shadow source 17, 19, 14, 22,
+16 and 16: median 16.5 s.
+
+Workflow-change PR candidates after CI-O1, all successful
+attempt 1. These runs changed CI. They are not protocol
+product candidates.
+
+| Run                                                                                    | SHA                                        | Attempt | Wall s | Queue median / max s | Six-cell queue s U22/U24/W22/W24/M22/M24 | Six-cell s | Shadow s |
+| -------------------------------------------------------------------------------------- | ------------------------------------------ | ------- | ------ | -------------------- | ---------------------------------------- | ---------- | -------- |
+| [50188276438](https://github.com/vitala89/Intentloom/actions/runs/50188276438) PR #739 | `b953df2f2e364c7ccce8b4ad3cd9db0a4fa5985c` | 1       | 459    | 3 / 10               | 10/6/2/2/3/3                             | 1,398      | 0        |
+| [50194676038](https://github.com/vitala89/Intentloom/actions/runs/50194676038) PR #741 | `450e4dace4db5ce88f075dc72b9500237628ec5e` | 1       | 629    | 4.5 / 13             | 13/6/3/3/2/6                             | 1,674      | 0        |
+| [50401802466](https://github.com/vitala89/Intentloom/actions/runs/50401802466) PR #742 | `ca09d370e42000f260afeaeb72aedf8f09646d85` | 1       | 478    | 3.5 / 7              | 7/6/2/2/4/3                              | 1,524      | 11       |
+| [50477767685](https://github.com/vitala89/Intentloom/actions/runs/50477767685) PR #744 | `d88db4216dd3c67e362bfbf0dbc394862f031082` | 1       | 529    | 2.5 / 6              | 6/6/1/3/2/2                              | 1,747      | 17       |
+| [50509343689](https://github.com/vitala89/Intentloom/actions/runs/50509343689) PR #746 | `3f3fe1066b099d2ab06f5b79912c8e121fc08c75` | 1       | 440    | 2.5 / 7              | 6/7/2/2/3/2                              | 1,639      | 17       |
+| [50523725006](https://github.com/vitala89/Intentloom/actions/runs/50523725006) PR #751 | `90db77ffcac00d292aa890dc158778c47a762aba` | 1       | 566    | 2.5 / 6              | 5/6/2/2/2/3                              | 1,561      | 14       |
+
+Workflow-change candidate median, wall source 459, 629, 478,
+529, 440 and 566: median 503.5 s. Six-cell source 1,398,
+1,674, 1,524, 1,747, 1,639 and 1,561: median 1,600 s.
+Queue-median source 3, 4.5, 3.5, 2.5, 2.5 and 2.5: median
+2.75 s. Queue-max source 10, 13, 7, 6, 7 and 6: median 7 s.
+
+Additional successful attempt 1 rows, excluded from the class
+medians above:
+
+| Run                                                                                                     | SHA                                        | Attempt | Wall s | Queue median / max s | Six-cell queue s U22/U24/W22/W24/M22/M24 | Six-cell s | Shadow s |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------- | ------ | -------------------- | ---------------------------------------- | ---------- | -------- |
+| [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465) CI-O1 `main`             | `75c04a2cf69c323c1d656f49ea6f764bcd37e2dc` | 1       | 942    | 4 / 603              | 6/6/2/2/2/603                            | 1,400      | 0        |
+| [50550156567](https://github.com/vitala89/Intentloom/actions/runs/50550156567) PR #752                  | `25f4c53bd5bb00af4dc18122b83cff3ab7ff958e` | 1       | 412    | 2.5 / 11             | 11/5/3/2/2/1                             | 1,413      | 12       |
+| [50507529576](https://github.com/vitala89/Intentloom/actions/runs/50507529576) protocol-only validation | `cb92cd0ed962588cd5b3d86da8e74a2f5e54c5bf` | 1       | 468    | 4.5 / 17             | 6/6/2/2/3/17                             | 1,391      | 15       |
+| [50507530873](https://github.com/vitala89/Intentloom/actions/runs/50507530873) catalog-only validation  | `5d0912130975900f6a82c086f80aa875ec0c3876` | 1       | 525    | 13.5 / 124           | 22/5/124/2/2/28                          | 1,351      | 14       |
+| [50507534243](https://github.com/vitala89/Intentloom/actions/runs/50507534243) lockfile-only validation | `3275ec1a65697c3574cd46cd475521d02a5f5e18` | 1       | 623    | 137 / 220            | 220/154/191/120/24/2                     | 1,786      | 15       |
+| [50507534984](https://github.com/vitala89/Intentloom/actions/runs/50507534984) docs-only validation     | `b79edbb92d6d45a25464e20d281faaf63b191d6d` | 1       | 765    | 233 / 240            | 240/234/200/232/240/2                    | 1,459      | 14       |
+
+CI-O1 `main` waited 603 s for macOS Node 24. The validation
+runs are coverage evidence. Their queue outliers are not a
+Compatibility command change. PR #752 is later docs evidence
+on the evaluation branch and is not part of the three-run docs
+candidate median.
+
+##### Cache and runner image versions
+
+Image versions below are the Runner Image `Version` line in
+each matrix job log. U, W and M are Ubuntu, Windows and macOS.
+A slash means the two macOS jobs used different image versions.
+
+| Run                                                                                                                                                                                               | Cache                                                                                                                   | Image versions                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 49672527073, 49605937438, 49568962763, 49557112959, 49687120868, 49417334364, 49141300294, 49682391028, 49423933375, 49342611668, 49120260825, 49120104083, 49038004292                           | warm-hit on all six matrix cells                                                                                        | U 20261129.15.1; W 20261207.335.1; M 20261207.0551.1                 |
+| 50193334887                                                                                                                                                                                       | warm-hit on all six cells                                                                                               | U 20261129.15.1; W 20261213.340.1; M 20261215.0569.1                 |
+| 50456875622, 50484228001, 50510724053, 50194676038, 50401802466, 50507530873                                                                                                                      | warm-hit on all six cells                                                                                               | U 20261214.36.1; W 20261213.340.1; M 20261207.0551.1/20261215.0569.1 |
+| 50451489962, 50478883369, 50487012142, 50547627938, 50188276438, 50477767685, 50509343689, 50523725006, 50190363465, 50550156567, 50507529576, 50507534984, 50523725005, 50513413072, 50513121860 | warm-hit on all six cells                                                                                               | U 20261214.36.1; W 20261213.340.1; M 20261215.0569.1                 |
+| 50458391327                                                                                                                                                                                       | warm-hit on all six cells                                                                                               | U 20261214.36.1; W 20261213.340.1; M 20261207.0551.1                 |
+| 50507534243                                                                                                                                                                                       | warm-hit Ubuntu Node 22 and macOS Node 24; cold-miss Ubuntu Node 24, Windows Node 22, Windows Node 24 and macOS Node 22 | U 20261214.36.1; W 20261213.340.1; M 20261215.0569.1                 |
+
+Baseline Ubuntu cache key on the sampled timing runs:
+`node-cache-Linux-x64-pnpm-dc00f3318e35da478a1c17c384d7fece8de1624ede38a38c8bca6e396d903f95`.
+The lockfile-only validation Ubuntu Node 22 job restored
+`node-cache-Linux-x64-pnpm-c90d50f61c481c7db1384d334511f00adb1feb9b5ae85b63d0a33181c7872c05`.
+Cold-miss cells logged `pnpm cache is not found`.
+
+##### Retry and cancellation rates
+
+Window source: Compatibility workflow runs created from
+2026-12-13T00:00:00Z up to, but not including, the CI-O1
+`main` push at 2026-12-18T00:13:41Z, then candidate runs from
+that push up to, but not including, the CI-O6 pull request at
+2026-12-19T22:48:09Z. The latest listed attempt is the run
+record used here. A retry is a listed run whose latest
+`run_attempt` is greater than 1.
+
+| Window                                | Runs | Success | Failure | Cancelled | Latest attempt > 1 | Cancellation rate | Retry rate   |
+| ------------------------------------- | ---- | ------- | ------- | --------- | ------------------ | ----------------- | ------------ |
+| PR before CI-O1                       | 34   | 21      | 2       | 11        | 4                  | 11/34 = 32.4%     | 4/34 = 11.8% |
+| PR after CI-O1                        | 33   | 24      | 1       | 8         | 0                  | 8/33 = 24.2%      | 0/33 = 0%    |
+| `main` before CI-O1                   | 14   | 12      | 2       | 0         | 3                  | 0/14 = 0%         | 3/14 = 21.4% |
+| `main` after CI-O1 through `bd522355` | 8    | 8       | 0       | 0         | 1                  | 0/8 = 0%          | 1/8 = 12.5%  |
+
+Baseline PR cancelled runs: 50187867710, 49672152412,
+49605528887, 49565750095, 49556701953, 49351596909,
+49327763196, 49182358120, 49178811887, 49137395204, 49120104192. Candidate PR cancelled runs: 50513121844,
+50480452600, 50460560636, 50456307550, 50453029772,
+50401773304, 50202339960, 50194231421. Baseline PR retries:
+49415472359 attempt 2 success, 49409725560 attempt 2 failure,
+49352512191 attempt 2 success, 49328587185 attempt 2 success.
+Baseline `main` retries: 49648654975 attempt 3 success,
+49595355401 attempt 2 success, 49563095422 attempt 2 failure.
+Candidate `main` retry: 50197657808 attempt 2 success.
+Most PR cancellations match superseded `cancel-in-progress`
+runs. The lower candidate PR cancellation rate is observed.
+It does not prove a scheduling improvement.
+
+Mixed-attempt outliers, excluded from wall and queue medians:
+
+- `#736` `main`
+  [49648654975](https://github.com/vitala89/Intentloom/actions/runs/49648654975)
+  latest attempt 3. Attempt 1 cancelled macOS Node 22 with
+  `runner_id` 0 and skipped macOS Node 24. Latest-attempt job
+  timestamps mix earlier successful jobs with later macOS jobs,
+  so wall-clock and queue are unavailable for the median set.
+- CI-O2 `main`
+  [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
+  latest attempt 2. Attempt 1 cancelled macOS Node 24 with
+  `runner_id` 0. Attempt 2 succeeded. Latest-attempt job
+  timestamps again mix attempts, so wall-clock and queue are
+  unavailable for the median set.
 
 ##### CI-O1 — Deduplicate static checks
 
-Measured. Before CI-O1, lint, `deps:check` and format ran on all
-six cells: 18 successful static steps, protocol PR static seconds
-156–171 (median 169 on #734–#737). After CI-O1, Ubuntu Node 22
-runs Lint, Dependency graph and Format; the other five cells skip
-those named steps. Observed static seconds after CI-O1 are 18–32
-on sampled runs, including CI-O1 PR
+Measured structural change. Before CI-O1, lint, `deps:check`
+and format ran on all six cells: 18 successful static steps.
+Protocol PR static seconds were 168 on #737, 156 on #736, 170
+on #735 and 171 on #734. The #735–#737 median is 168 s.
+Including #734, the median is 169 s. After CI-O1, Ubuntu
+Node 22 runs Lint, Dependency graph and Format. Observed
+static seconds after CI-O1 are 18–32 on the sampled runs,
+including CI-O1 PR
 [50188276438](https://github.com/vitala89/Intentloom/actions/runs/50188276438)
-at 21 s and `main` `bd522355` at 28 s. That is a measured drop of
-about 140 static-step seconds on a full six-cell run. Six-cell
-totals remain dominated by tests and vary by several minutes, so
-this evaluation does not convert the static-step drop into a
+at 21 s and `main` `bd522355` at 28 s. That is a measured drop
+of about 140 static-step seconds on a full six-cell run.
+Six-cell totals remain dominated by tests and vary by several
+minutes. Image versions also differ across the two windows.
+This evaluation does not convert the static-step drop into a
 claimed overall Compatibility percentage or a cost saving.
 
 ##### CI-O2 — macOS scheduling
 
 Sequential macOS jobs remain. Candidate schedule equals the
-baseline decision. Recent successful runs often show a 2–7 s gap
-from macOS Node 22 completion to Node 24 start, but long
+baseline decision. Recent successful runs often show a short
+gap from macOS Node 22 completion to Node 24 start, but long
 second-slot waits remain: CI-O1 `main`
 [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
-gap 603 s; `#732` main gap 604 s. CI-O2 `main`
+macOS Node 24 queue 603 s; `#732` `main` macOS Node 24 queue
+604 s. Attempt 1 of CI-O2 `main`
 [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
-attempt 1 cancelled macOS Node 24 with `runner_id` 0; attempt 2
-succeeded. Parallel scheduling is still not justified. Retry and
-cancellation remain non-passing.
+cancelled macOS Node 24 with `runner_id` 0; attempt 2
+succeeded. Parallel scheduling is still not justified. Retry
+and cancellation remain non-passing.
 
 ##### CI-O3 — Shadow overhead
 
 CI-O3 added `Change impact (shadow)` and
 `Compatibility aggregate (shadow)` without skipping any of the
-six cells. Across the sampled post-CI-O3 runs, those two jobs add
-a median of about 16 runner seconds. They do not change the
-required six-cell command set. The aggregate job starts after the
-six cells finish, so it adds a short tail to Compatibility
-wall-clock. Reduced mode stayed inactive on every sampled run.
-The 20% reduced-mode execution target is therefore not evaluated
-and is not achieved.
+six cells. On the six `main` candidate runs, shadow seconds
+were 17, 19, 14, 22, 16 and 16, median 16.5 s. Those jobs do
+not change the required six-cell command set. The aggregate
+job starts after the six cells finish, so it adds a short tail
+to Compatibility wall-clock. Reduced mode stayed inactive on
+every sampled run. The 20% reduced-mode execution target is
+therefore not evaluated and is not achieved.
 
 ##### CI-O3B — Trusted evaluator overhead
 
-The trusted evaluator runs after Compatibility completes. Sampled
-successful `main` evaluator jobs took 16 s on `2724406a`
+The trusted evaluator runs after Compatibility completes.
+Successful `main` evaluator jobs took 16 s on `2724406a`
 ([50479662450](https://github.com/vitala89/Intentloom/actions/runs/50479662450)),
 16 s on `5561454e`
 ([50511557621](https://github.com/vitala89/Intentloom/actions/runs/50511557621)),
-and 22 s on `bd522355`. Pull-request evaluator failures remain
-diagnostic: missing independent merge provenance is unverified,
-not a Compatibility pass. The trusted status stays non-required.
+and 22 s on `bd522355`
+([50548443337](https://github.com/vitala89/Intentloom/actions/runs/50548443337)).
+The job interval is `started_at` to `completed_at`.
+Pull-request evaluator failures remain diagnostic: missing
+independent merge provenance is unverified, not a
+Compatibility pass. The trusted status stays non-required.
 
 ##### CI-O4B — Coverage repair, not a timing optimization
 
@@ -1669,34 +1836,45 @@ SEA still does not run on Verify Main.
 
 ##### CI-O5 — Single benchmark execution
 
-Harness Performance Benchmark is pull-request only. Baseline
-double execution, three successful runs:
+Harness Performance Benchmark is pull-request only. The earlier
+record used run `created_at` to `updated_at` for benchmark wall
+time. This correction uses the same job-span formula as
+Compatibility. Run durations for the same six runs were 58, 58
+and 64 s baseline and 55, 57 and 64 s candidate.
 
-| Run                                                                            | SHA        | Wall s | Sum of six job s |
-| ------------------------------------------------------------------------------ | ---------- | ------ | ---------------- |
-| [49120260825](https://github.com/vitala89/Intentloom/actions/runs/49120260825) | `d067efae` | 58     | 210              |
-| [49120104083](https://github.com/vitala89/Intentloom/actions/runs/49120104083) | `1270d377` | 58     | 205              |
-| [49038004292](https://github.com/vitala89/Intentloom/actions/runs/49038004292) | `77f7698d` | 64     | 233              |
+Baseline double execution, three successful attempt 1 runs:
+
+| Run                                                                            | SHA                                        | Attempt | Job-span wall s | Queue median / max s | Six-job queue s U22/U24/W22/W24/M22/M24 | Sum of six job s |
+| ------------------------------------------------------------------------------ | ------------------------------------------ | ------- | --------------- | -------------------- | --------------------------------------- | ---------------- |
+| [49120260825](https://github.com/vitala89/Intentloom/actions/runs/49120260825) | `d067efaec531e1f0137114c781bf8a53e6499406` | 1       | 56              | 1.5 / 2              | 2/1/2/1/1/2                             | 210              |
+| [49120104083](https://github.com/vitala89/Intentloom/actions/runs/49120104083) | `1270d3778f016b98351be0a6c2ef97943b9652b9` | 1       | 56              | 2 / 3                | 2/2/2/2/2/3                             | 205              |
+| [49038004292](https://github.com/vitala89/Intentloom/actions/runs/49038004292) | `77f7698d1a4ffeaf54061fb469ef792b99b66cab` | 1       | 63              | 3 / 3                | 3/2/3/3/2/3                             | 233              |
 
 Candidate single execution, the three successful CI-O5 heads:
 
-| Run                                                                            | SHA        | Wall s | Sum of six job s |
-| ------------------------------------------------------------------------------ | ---------- | ------ | ---------------- |
-| [50523725005](https://github.com/vitala89/Intentloom/actions/runs/50523725005) | `90db77ff` | 55     | 208              |
-| [50513413072](https://github.com/vitala89/Intentloom/actions/runs/50513413072) | `c8f7a355` | 57     | 185              |
-| [50513121860](https://github.com/vitala89/Intentloom/actions/runs/50513121860) | `909bd73a` | 64     | 214              |
+| Run                                                                            | SHA                                        | Attempt | Job-span wall s | Queue median / max s | Six-job queue s U22/U24/W22/W24/M22/M24 | Sum of six job s |
+| ------------------------------------------------------------------------------ | ------------------------------------------ | ------- | --------------- | -------------------- | --------------------------------------- | ---------------- |
+| [50523725005](https://github.com/vitala89/Intentloom/actions/runs/50523725005) | `90db77ffcac00d292aa890dc158778c47a762aba` | 1       | 55              | 3 / 7                | 7/5/3/2/2/3                             | 208              |
+| [50513413072](https://github.com/vitala89/Intentloom/actions/runs/50513413072) | `c8f7a3559fabed58fe890387558990c70ac671d8` | 1       | 55              | 2.5 / 5              | 5/4/1/2/2/3                             | 185              |
+| [50513121860](https://github.com/vitala89/Intentloom/actions/runs/50513121860) | `909bd73aa32003516bb89ee0de67701ebd3e3833` | 1       | 63              | 2.5 / 7              | 5/7/2/2/2/3                             | 214              |
 
-Median wall 58 s baseline and 57 s candidate. Median summed job
-seconds 210 baseline and 208 candidate. Ubuntu Node 22 logs show
-the structural change: baseline job 151099713090 ran
-`harness benchmark --json` and then ran `harness benchmark` again
-for the summary; candidate job 155894555024 ran the JSON command
-once and rendered `scripts/harness-benchmark-report.mjs`. Both
-sampled jobs restored the same warm pnpm cache key. Benchmark
-steps are about 0–1 s at GitHub job-step resolution, and install
-plus build dominate the job. The single-execution contract is
-observed. A measured runner-second or wall-clock saving is not
-demonstrated.
+Baseline job-span source 56, 56 and 63: median 56 s.
+Candidate job-span source 55, 55 and 63: median 55 s.
+Baseline summed-job source 210, 205 and 233: median 210 s.
+Candidate summed-job source 208, 185 and 214: median 208 s.
+Baseline queue-median source 1.5, 2 and 3: median 2 s.
+Candidate queue-median source 3, 2.5 and 2.5: median 2.5 s.
+Ubuntu Node 22 logs show the structural change: baseline job
+151099713090 ran `harness benchmark --json` and then ran
+`harness benchmark` again for the summary; candidate job
+155894555024 ran the JSON command once and rendered
+`scripts/harness-benchmark-report.mjs`. Sampled benchmark
+cells restored a warm pnpm cache. Image versions differ
+between the baseline and candidate benchmark windows.
+Benchmark steps are about 0–1 s at GitHub job-step
+resolution, and install plus build dominate the job. The
+single-execution contract is observed. A measured
+runner-second or wall-clock saving is not demonstrated.
 
 ##### Closure recommendation
 

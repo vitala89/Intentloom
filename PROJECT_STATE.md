@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-19.
+Last verified: 2026-12-20.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -122,7 +122,8 @@ before a new release or implementation milestone is declared complete.
 
 1. **CI-O6 evaluation recorded; P2 paused after B7 pending Owner closure.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-   records CI-O1 through CI-O5 as merged and the CI-O6 measurement.
+   records CI-O1 through CI-O5 as merged and the corrected CI-O6
+   measurement matrix.
    CI-O5 merged ([PR #751](https://github.com/vitala89/Intentloom/pull/751)
    as `bd522355`). Verify Main on that SHA succeeded, including the
    trusted evaluator. All six Compatibility jobs remain required.

@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, CI-O6 measurement matrix corrections
+
+- **Status:** partial. Matrix corrections recorded; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-optimization-closure`,
+  [PR #752](https://github.com/vitala89/Intentloom/pull/752).
+- **Objective:** Complete the CI-O6 measurement matrix with
+  per-run queue times, reproducible medians, attempts, cache,
+  runner images, commands, and retry/cancellation rates.
+- **Completed:** Re-fetched hosted Compatibility and benchmark
+  evidence. Recorded source rows, unavailable protocol
+  candidates, mixed-attempt exclusions, and the retain-full-mode
+  recommendation in the CI optimization design.
+- **Validation:** Local gates and exact-head CI belong in the
+  pull request and the design measurement record.
+- **Not completed / risks:** Reduced mode was never activated.
+  Cross-era timing savings stay unproven. Native Desktop skips
+  remain unproven.
+- **Next first action:** Independent review of PR #752. Do not
+  merge or start P2.B8.
+
 ### 2026-12-19, CI-O6 evaluation and closure
 
 - **Status:** partial. Evaluation recorded; independent review
@@ -261,28 +283,6 @@ month, newest first. They are history, not current authority.
   Record reduced mode and Ruleset migration as deferred.
 - **Validation:** Targeted evaluator tests; full repository
   validation recorded on the pull request.
-- **Not completed / risks:** Evaluator still runs only after merge
-  to the default branch. Trusted status remains non-required.
-- **Next first action:** Independent review of PR #744 after CI.
-  Do not migrate the Ruleset or activate reduced mode.
-
-### 2026-12-19, CI-O3B remaining provenance corrections
-
-- **Status:** partial. Remaining review corrections on PR #744;
-  independent review pending. Do not merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
-  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
-- **Objective:** Close remaining artifact-provenance and workflow-
-  verification gaps in the trusted Compatibility evaluator.
-- **Completed:** Reject stale, future-attempt, and expired
-  artifacts. Treat names as a candidate only; corroborate with
-  metadata, downloaded JSON, digests, and git parents. Require
-  exact trusted Compatibility workflow content. Report missing
-  evidence as unverified and never publish an unproven success.
-  Added regression tests.
-- **Validation:** Targeted evaluator tests 48 passed; `pnpm verify`
-  (451 files, 3772 passed, 3 skipped). See the pull request.
 - **Not completed / risks:** Evaluator still runs only after merge
   to the default branch. Trusted status remains non-required.
 - **Next first action:** Independent review of PR #744 after CI.
