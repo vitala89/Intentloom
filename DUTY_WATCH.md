@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/benchmark-reporting-efficiency`.
+- **Branch / PR:** `ci/benchmark-reporting-efficiency`,
+  [PR #751](https://github.com/vitala89/Intentloom/pull/751).
 - **Objective:** Execute each harness benchmark sample set once
   and render the summary from that JSON result.
 - **Completed:** Regression tests, then a single
