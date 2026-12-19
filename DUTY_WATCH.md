@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O4A Desktop CI dependency audit and design
+
+- **Status:** partial. Design PR prepared; independent review and
+  Owner approval pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `cursor/ci-o4a-desktop-audit-e850`.
+- **Objective:** CI-O4A — audit Desktop SEA, Desktop Rust, and
+  Dependency Review and design a conservative impact policy.
+- **Completed:** Verified main `2724406a` (PR #744). Compatibility,
+  CodeQL, Documentation, and the first trusted evaluator run
+  succeeded. Recorded CI-O3B as diagnostic-only. Mapped Desktop
+  packaging, daemon, catalog, Rust, and lockfile inputs. Documented
+  missing triggers, candidate exclusions, fixtures, acceptance, and
+  rollback. No workflow trigger change.
+- **Validation:** Preflight CI on `2724406a`; local gates in the
+  pull request.
+- **Not completed / risks:** Design remains unapproved. Current
+  path filters still omit catalog and transitive daemon inputs.
+- **Next first action:** Independent review of the CI-O4A design.
+  Do not change workflow triggers, activate reduced mode, migrate
+  the Ruleset, or merge.
+
 ### 2026-12-19, CI-O3B conservative provenance close
 
 - **Status:** partial. Conservative close on PR #744; independent
@@ -265,23 +287,3 @@ month, newest first. They are history, not current authority.
 --failed` and confirm Node 24 success. No Ruleset/reduced mode.
 - **Next first action:** Owner reruns CI-O2 failed jobs; independent
   review of PR #742; Owner merge.
-
-### 2026-12-18, CI-O2 macOS scheduling decision
-
-- **Status:** partial. Merged on main as `77e41355` (PR #741);
-  Verify Main Compatibility incomplete.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/optimize-macos-scheduling`,
-  [PR #741](https://github.com/vitala89/Intentloom/pull/741).
-- **Objective:** CI-O2 — decide whether macOS Node 24 may run without
-  depending on macOS Node 22.
-- **Completed:** Retained sequential macOS Node 22 then Node 24;
-  documented decision and rollback; preserved six job names and
-  CI-O1 static dedup.
-- **Validation:** Compatibility run
-  [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
-  failed: `macos-latest / Node 24` cancelled (`runner_id` 0). Not
-  success.
-- **Not completed / risks:** Owner rerun of failed jobs required.
-- **Next first action:** `gh run rerun 50197657808 --failed`, then
-  confirm Node 24 success.

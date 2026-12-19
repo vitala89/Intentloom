@@ -7,17 +7,19 @@ jobs; Verify Main Compatibility succeeded on rerun attempt 2 of
 CI-O3 shadow merged on main (`2cb71030`, PR #742; policy
 `ci-o3-shadow-3`; all six jobs still run; reduced mode not active).
 CI-O3B design merged in PR #743 (`aef0040c`). Trusted evaluator
-implementation is in review: default-branch `workflow_run` policy,
-exact workflow content, and a non-required diagnostic
-`Compatibility aggregate` commit status. Pull-request merge
-provenance stays unverified without independent authoritative
-evidence. The six Compatibility jobs and both shadow checks remain.
-Ruleset migration and reduced mode are deferred. Revision 1 design merged in PR #738
-(`e544696`). Later slices (CI-O4 through CI-O6) remain proposed
-until separately authorized. No Ruleset changes in CI-O1, CI-O2,
-CI-O3 shadow, CI-O3B design, or this implementation. If
-trustworthy enforcement cannot be established, retain full
-verification.
+implementation merged in PR #744 (`2724406a`). CI-O3B remains
+diagnostic-only: default-branch `workflow_run` policy, exact
+workflow content, and a non-required `Compatibility aggregate`
+commit status. Pull-request merge provenance stays unverified
+without independent authoritative evidence. The six Compatibility
+jobs and both shadow checks remain. Ruleset migration and reduced
+mode are deferred. CI-O4A Desktop dependency audit and design is
+proposed in this document and is not approved. Revision 1 design
+merged in PR #738 (`e544696`). Later slices (CI-O4 implementation
+through CI-O6) remain proposed until separately authorized. No
+Ruleset changes in CI-O1, CI-O2, CI-O3 shadow, CI-O3B, or this
+CI-O4A design. If trustworthy enforcement cannot be established,
+retain full verification.
 
 ## 1. Scope and requirements
 
@@ -893,6 +895,308 @@ integrity, Linux bundle and macOS sidecar probes when applicable.
 Review Desktop Rust and Dependency Review trigger completeness,
 including shared inputs. No scope reduction without Owner approval.
 
+#### CI-O4A — Audit and design (this slice)
+
+This slice is design only. It does not change workflow triggers,
+path filters, required checks, packaging steps, security scans, or
+smoke probes. Implementation requires independent review and Owner
+approval of this design, then a separate pull request.
+
+Preflight on main `2724406a` (PR #744): Compatibility
+[run 50478883369](https://github.com/vitala89/Intentloom/actions/runs/50478883369)
+succeeded, including all six cells and both shadow jobs. CodeQL
+[run 50478883429](https://github.com/vitala89/Intentloom/actions/runs/50478883429)
+and Documentation
+[run 50478883383](https://github.com/vitala89/Intentloom/actions/runs/50478883383)
+succeeded. The first trusted evaluator
+[run 50479662450](https://github.com/vitala89/Intentloom/actions/runs/50479662450)
+succeeded and published non-required `Compatibility aggregate`
+success bound to run `50478883369` attempt 1. Desktop SEA, Desktop
+Rust, and Dependency Review did not run on that main push, which
+matches their current triggers. No unexpected failure was observed.
+
+CI-O3B remains diagnostic-only. The trusted evaluator stays
+non-required. Reduced Compatibility mode and Ruleset migration stay
+deferred and are out of scope for CI-O4.
+
+##### Current workflow audit
+
+Verified against the workflow files on main `2724406a`.
+
+| Workflow                | Events                              | Current path filter                                                                                                                                                                                | Jobs and checks that must stay                                                                                                                                                                                                                                                              |
+| ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop SEA Feasibility | `pull_request`, `workflow_dispatch` | workflow file, `packages/application/**`, `packages/daemon/**`, `packages/protocol/**`, `scripts/desktop/**`, `scripts/build-daemon.mjs`, `apps/desktop/**`, `pnpm-lock.yaml`, root `package.json` | Three OS jobs. Frozen install, `pnpm build`, postject integrity, `pnpm desktop:package --skip-build`, doctor protocol `1`, graceful shutdown, endpoint removal, sidecar stamp. Linux `.deb`. macOS `.app` sidecar hash match and packaged catalog. Windows packages without a Tauri bundle. |
+| Desktop Rust            | `pull_request` and `push` to `main` | `apps/desktop/**`, `packages/daemon/**`, `scripts/build-daemon.mjs`, workflow file                                                                                                                 | Ubuntu `Tauri crate`: Tauri Linux deps, `tsc -b`, `scripts/build-daemon.mjs`, `cargo fmt --check`, Clippy `-D warnings`, `cargo test`. Debug launch expects `packages/daemon/dist/intentloomd.cjs`.                                                                                         |
+| Dependency Review       | `pull_request`                      | root `package.json`, `pnpm-lock.yaml`, `packages/**/package.json`, `apps/**/package.json`, `Cargo.toml`, `Cargo.lock`, workflow file                                                               | `fail-on-severity: high`. Documented GHSA allow remains until vitepress ships a patched vite major.                                                                                                                                                                                         |
+
+Desktop SEA has no `push` to `main` trigger. A merge that changes
+SEA inputs is therefore not re-packaged on Verify Main unless a
+later Owner decision adds that trigger. CI-O4A records the gap and
+does not add the trigger.
+
+##### Direct and transitive inputs
+
+```mermaid
+flowchart TD
+    Lock[pnpm-lock.yaml / workspace manifests / tsconfig] --> Install[pnpm install --frozen-lockfile]
+    Protocol[packages/protocol] --> DesktopUI[apps/desktop frontend]
+    Protocol --> Application[packages/application]
+    Core[packages/core] --> Application
+    Adapters[packages/adapters] --> Application
+    Validator[packages/validator] --> Application
+    Evidence[evidence-analysis / checker / git] --> Application
+    CatalogPack[catalog/packs/specialized-engineering] --> Application
+    Application --> Daemon[packages/daemon]
+    Protocol --> Daemon
+    Daemon --> Bundle[scripts/build-daemon.mjs]
+    Build[pnpm build: sync-version, tsc -b, CLI, daemon, MCP] --> Bundle
+    CliMcp[packages/cli / mcp-server / evidence-provider] --> Build
+    Bundle --> Sea[SEA executable + postject integrity]
+    Catalog[catalog/**] --> Probe[doctor / packaged catalog]
+    Sea --> Probe
+    DesktopUI --> Tauri[Tauri crate + Cargo.lock]
+    Rust[apps/desktop/src-tauri] --> Tauri
+    Sea --> Package[desktop:package three platforms]
+    Catalog --> Package
+    Tauri --> Package
+    Package --> Smoke[doctor, shutdown, integrity, Linux deb, macOS sidecar]
+    Manifests[package.json / Cargo.toml / lockfiles] --> DepReview[Dependency Review]
+```
+
+Daemon compile graph, from `packages/daemon/package.json`,
+`packages/daemon/tsconfig.json`, `packages/application/package.json`,
+and `packages/application/tsconfig.json`:
+
+- Direct daemon dependencies: `@intentloom/application`,
+  `@intentloom/protocol`.
+- Application dependencies: adapters, core, evidence-analysis,
+  evidence-checker, evidence-git, protocol, validator, `yaml`.
+- Application TypeScript project also references
+  `catalog/packs/specialized-engineering`.
+- `packages/daemon/src/bin.ts` imports application outputs, so a
+  daemon bundle rebuild consumes the application graph.
+- Desktop UI depends on `@intentloom/protocol` only among workspace
+  packages. Vite aliases come from `scripts/workspace-source-aliases.mjs`.
+- Packaging resources in `tauri.packaging.conf.json`:
+  `resources/intentloomd*` and `../../../catalog`.
+- SEA probe and Rust `catalog_root` both require `catalog/`.
+- `pnpm build` also runs `scripts/sync-version.mjs`,
+  `scripts/build-cli.mjs`, and `scripts/build-mcp.mjs`. CLI and MCP
+  consume evidence-provider. Those packages are workspace-build
+  inputs for Desktop SEA even though they are outside the daemon
+  TypeScript graph.
+- Rust crate inputs: `apps/desktop/src-tauri/**`, `Cargo.toml`,
+  `Cargo.lock`, Tauri Linux packages, and the debug daemon bundle.
+- Third-party packaging input: `postject@1.0.0-alpha.6` with a
+  pinned SHA-512 check. That tarball is not in `pnpm-lock.yaml`.
+
+##### Missing trigger coverage
+
+These inputs can change Desktop packaging, the daemon bundle, Rust
+launch, or dependency review without matching the current filters.
+
+Desktop SEA currently misses:
+
+- `packages/core/**`, `packages/adapters/**`, `packages/validator/**`
+- `packages/evidence-analysis/**`, `packages/evidence-checker/**`,
+  `packages/evidence-git/**`
+- `catalog/**`
+- `scripts/sync-version.mjs`, `scripts/build-cli.mjs`,
+  `scripts/build-mcp.mjs`, `scripts/workspace-source-aliases.mjs`
+- `packages/cli/**`, `packages/mcp-server/**`,
+  `packages/evidence-provider/**` as `pnpm build` inputs
+- `pnpm-workspace.yaml`, `tsconfig.json`, `tsconfig.base.json`,
+  package `tsconfig.json` files
+- nested `packages/*/package.json` and `apps/desktop/package.json`
+  except insofar as the lockfile or root manifest also changes
+- `push` to `main`
+
+Desktop Rust currently misses:
+
+- protocol, application, and the rest of the daemon compile graph
+- `catalog/**`
+- lockfile, root and nested manifests, workspace file, tsconfig
+- `scripts/sync-version.mjs`
+
+Dependency Review currently misses:
+
+- `pnpm-workspace.yaml`
+- source-only changes, which is correct: review is for manifest and
+  lockfile edits
+
+The lifecycle table in `docs/governance/ENGINEERING_LIFECYCLE.md`
+understates Desktop Rust triggers (`apps/desktop/**` only) relative
+to the workflow file. Correct that table in the implementation PR
+if triggers change.
+
+##### Safe exclusions
+
+An exclusion is safe only when every current job input is proven
+untouched. Until fixtures prove that, keep the current filters and
+add missing inputs. Do not drop a path that is already covered.
+
+Candidate later exclusions, after fixtures and Owner approval:
+
+- `docs/**` other than files consumed by packaging or catalog
+- repository `tests/**` Vitest files that are not Tauri or SEA
+  scripts
+- `PROJECT_STATE.md`, `DUTY_WATCH.md`, and journal archives
+- unrelated workflows other than the three audited files
+
+Not safe to exclude by path alone:
+
+- `packages/protocol/**`
+- `catalog/**`
+- lockfiles, manifests, workspace file, TypeScript project files
+- packaging scripts, postject pin, Tauri config, Cargo files
+- unknown paths, renames, deletions, mode changes, missing base
+
+CLI, MCP, and evidence-provider stay SEA-relevant while the job
+runs `pnpm build`. A later slice may isolate daemon-only build
+only after proving `--skip-build` packaging does not hide a
+workspace build break that Compatibility would still catch. Even
+then, do not skip SEA solely because Compatibility built.
+
+##### Duplicated verification
+
+Observed overlap, not a license to remove a check:
+
+- Compatibility already typechecks, builds, and tests the workspace
+  on six cells. That does not replace SEA packaging smoke, Rust
+  fmt/Clippy/test, or Dependency Review.
+- Desktop SEA and Desktop Rust both install Node, pnpm, Rust, and
+  Linux Tauri libraries, and both produce a daemon artifact.
+- Desktop SEA runs full `pnpm build`. Desktop Rust runs `tsc -b`
+  and `scripts/build-daemon.mjs` only.
+- Root `package.json` and `pnpm-lock.yaml` trigger SEA today, but
+  not Desktop Rust, so a lockfile change can skip `cargo test`.
+
+CI-O4 implementation may add missing triggers. It must not merge
+the three workflows, drop an OS from SEA, or treat Compatibility
+success as a substitute for packaging, Rust, or dependency review.
+
+##### Conservative impact policy
+
+Policy version proposed: `ci-o4a-1`. Not active.
+
+For each pull request or `main` push, classify the exact base/head
+path set. Ignore PR body, labels, and agent claims.
+
+Run the applicable workflow in full when any of these hold:
+
+- a path is in that workflow's current filter or in the missing
+  input sets above
+- a lockfile, manifest, workspace, tsconfig, catalog, packaging,
+  Rust, protocol, daemon, application, or reverse-dependency path
+  changed
+- the path is unknown, the base is missing, or the diff includes a
+  rename, deletion, executable, symlink, or gitlink
+- the workflow file or this policy changed
+- classification cannot be proven
+
+Skip a path-filtered workflow only when every changed path is in
+the reviewed exclusion allowlist and no fail-closed condition
+holds. Mixed changes run the workflow. `workflow_dispatch` always
+runs SEA. Unknown classification is full execution of the affected
+workflow, not a skip.
+
+Full-verification fallback: if impact cannot be computed, run
+Desktop SEA on all three platforms, Desktop Rust, and Dependency
+Review whenever the event would have run them under a complete
+filter. Never convert a cancelled or skipped applicable job into
+success.
+
+##### Trigger matrix
+
+| Change class                                                                | Desktop SEA                              | Desktop Rust                                       | Dependency Review                                              |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------- |
+| Current SEA paths                                                           | Run three platforms                      | Run if daemon, Desktop, or build-daemon also match | Run if manifests or lockfile match                             |
+| Transitive daemon graph, catalog, tsconfig, workspace, CLI/MCP build inputs | Run (coverage gap today)                 | Run (coverage gap today except daemon)             | No, unless a manifest changed                                  |
+| `apps/desktop/**` including Rust and frontend                               | Run                                      | Run                                                | Run if `apps/**/package.json` or Cargo files match             |
+| Lockfile or root `package.json`                                             | Run                                      | Run (gap today)                                    | Run                                                            |
+| Nested package or app manifest, Cargo manifest or lock                      | Run if packaging install can change      | Run if Cargo or daemon install can change          | Run                                                            |
+| Docs-only, journal-only, or Vitest-only after proven fixtures               | Skip only after Owner-approved exclusion | Skip only after Owner-approved exclusion           | Skip                                                           |
+| Unknown path, missing base, policy or workflow edit                         | Full fallback                            | Full fallback                                      | Full fallback                                                  |
+| `workflow_dispatch`                                                         | Run                                      | Not applicable                                     | Not applicable                                                 |
+| `push` to `main`                                                            | Not triggered today; record gap          | Run on current filter; expand with missing inputs  | Not triggered; PR-only by design unless Owner adds main review |
+
+When SEA runs, keep all of: Ubuntu, macOS, Windows; postject
+integrity; doctor protocol `1`; graceful shutdown; endpoint
+removal; sidecar files and stamp; Linux `.deb`; macOS `.app`
+sidecar hash and packaged catalog probe.
+
+##### Implementation constraints
+
+A later CI-O4 implementation PR may widen path filters to close
+coverage gaps. It may not narrow a current filter until the
+fixtures below pass and the Owner approves the exclusion. It must
+not change Rulesets, activate reduced Compatibility mode, or treat
+CI-O3B as a merge gate.
+
+##### Regression fixtures
+
+Add table-driven fixtures before any trigger edit:
+
+- protocol-only, application-only, daemon-only, Desktop UI-only,
+  Rust-only, catalog-only
+- core, adapters, validator, each evidence package used by
+  application
+- CLI-only, MCP-only, evidence-provider-only
+- `catalog/packs/specialized-engineering` TypeScript
+- lockfile-only, nested `package.json`-only, `pnpm-workspace.yaml`
+- `Cargo.toml`-only, `Cargo.lock`-only
+- `scripts/desktop/**`, `scripts/build-daemon.mjs`,
+  `scripts/sync-version.mjs`, workspace aliases
+- docs-only, `tests/**`-only, mixed docs plus protocol
+- rename out of an allowlist, deletion, unknown extension, missing
+  base
+- workflow-file edit for each of the three workflows
+
+Each fixture records expected SEA, Desktop Rust, and Dependency
+Review execution. A fixture that expects skip must also show that
+no packaging, catalog, Rust, or manifest input changed.
+
+##### Measurable acceptance criteria
+
+Design acceptance for CI-O4A:
+
+- This document contains the audit, dependency diagram, trigger
+  matrix, conservative policy, fixtures, rollback, and the
+  diagnostic-only CI-O3B record.
+- No workflow trigger, required check, packaging step, or security
+  threshold changes in the design PR.
+
+Implementation acceptance, later:
+
+- Every missing-input fixture starts the previously omitted
+  workflow.
+- Every proven exclusion fixture skips only the workflows whose
+  inputs are untouched.
+- Unknown or mixed fixtures run full applicable verification.
+- SEA still runs three platforms and the existing smoke and
+  integrity assertions.
+- Desktop Rust still runs fmt, Clippy, and `cargo test`.
+- Dependency Review still fails on high severity except the
+  documented GHSA allow.
+- Cancelled applicable jobs are not treated as passed.
+- Hosted evidence exists for at least one protocol change, one
+  catalog change, one lockfile change, and one docs-only change.
+
+##### Rollback
+
+Revert the CI-O4 implementation commit or restore the previous
+workflow files. Keep current packaging, Rust, and Dependency
+Review steps. Do not revert product code unless a product
+regression is independently proven. If a widened trigger causes
+runner contention, restore the previous filter only after Owner
+review; do not drop a newly covered security or packaging input
+without a replacement check.
+
+##### Out of scope
+
+Workflow edits, Ruleset edits, reduced Compatibility mode, CI-O3B
+activation as a required check, CI-O5, CI-O6, and P2.B8.
+
 ### CI-O5 — Reporting benchmark efficiency
 
 Execute each requested benchmark sample set once, retain structured
@@ -990,6 +1294,12 @@ installation without approval.
   failure and platform test failure still block the applicable gate.
 - Verify Desktop and dependency-review trigger coverage with
   representative transitive changes.
+- After CI-O4A approval, execute the CI-O4 fixtures in that
+  section before editing any Desktop SEA, Desktop Rust, or
+  Dependency Review trigger. Keep three-platform packaging,
+  doctor, shutdown, integrity, Linux bundle, and macOS sidecar
+  probes. Do not treat CI-O3B diagnostic results as a substitute
+  for those checks.
 - Verify benchmark summaries use the same samples as the artifact.
 - Validate YAML, repository tests, `pnpm verify`, `pnpm deps:check`,
   `pnpm docs:build`, staged checks, diff whitespace and actual hosted CI.
@@ -1009,15 +1319,15 @@ The coding agent is responsible for one scoped slice at a time.
 The Independent Reviewer is responsible for review evidence; security
 and CI expertise are consulted. The Owner receives the gate status.
 
-Work breakdown: CI-O1, CI-O2, and CI-O3 shadow are merged. CI-O3B
-is the trusted-gate and Ruleset-migration design. Its implementation
-depends on independent review and Owner approval of this design,
-working required contexts, and later explicit Owner administrative
-action. O4 and O5 are independent conditional-workflow optimizations
-after their own reviewed scope. O6 measures the resulting policy and
-closes the phase. Estimate CI-O3B implementation medium to large,
-O4 medium to large, O5 small, O6 medium; confidence low until the
-trusted check publication path is proven on this repository.
+Work breakdown: CI-O1, CI-O2, CI-O3 shadow, CI-O3B design, and
+CI-O3B trusted-evaluator implementation are merged. CI-O3B remains
+diagnostic-only. CI-O4A is the Desktop dependency audit and design.
+CI-O4 implementation depends on independent review and Owner
+approval of CI-O4A. O5 is an independent reporting optimization
+after its own reviewed scope. O6 measures the resulting policy and
+closes the phase. Estimate CI-O4 implementation medium to large,
+O5 small, O6 medium. Reduced mode and Ruleset migration stay
+deferred.
 Calendar time depends on queues and independent review. No deadline or
 billable savings is inferred.
 
@@ -1025,6 +1335,12 @@ RAID:
 
 - Risk: false low-risk classification or incomplete dependency graph
   (high severity). Full fallback; test negative cases; revert routing.
+- Risk: Desktop path filters omit catalog, transitive daemon
+  packages, or lockfile inputs for Rust (high severity). Widen
+  coverage before any exclusion; keep three-platform SEA smoke.
+- Risk: treating CI-O3B diagnostic evaluator output as a merge
+  gate (high severity). Keep the trusted status non-required;
+  keep reduced mode and Ruleset migration deferred.
 - Issue: intermittent cancelled macOS jobs with absent logs.
   Cause unknown. Measure scheduling; keep cancellation non-passing.
 - Risk: required check migration lockout or accidental weakening
@@ -1070,9 +1386,11 @@ proved and approved.
 
 Review the safe deduplication/scheduling scope and the proposed reduced
 matrix separately. CI-O1, CI-O2, CI-O3 shadow, and the CI-O3B design
-are merged. The CI-O3B implementation pull request does not authorize
-changing branch protection, weakening required checks, or reduced-mode
-activation. Independent review and Owner merge remain required.
+are merged. The CI-O3B implementation is merged and remains
+diagnostic-only. This CI-O4A design pull request does not authorize
+workflow trigger changes, branch protection changes, weakening
+required checks, or reduced-mode activation. Independent review
+and Owner merge remain required.
 
 After each implementation PR: independent review, Owner merge, Verify
 Main. Resume P2.B8 only after CI-O6 closure or an explicit Owner
