@@ -147,7 +147,8 @@ before a new release or implementation milestone is declared complete.
    result stays non-required and full verification remains the
    merge gate. Reduced mode and Ruleset migration are deferred.
    CI-O4A Desktop dependency audit and design is proposed in that
-   document; independent review and Owner approval are pending.
+   document, including native path-filter fallback; independent
+   review and Owner approval are pending.
    Do not implement CI-O4 trigger changes, CI-O5, or later until
    authorized. P1 is
    complete

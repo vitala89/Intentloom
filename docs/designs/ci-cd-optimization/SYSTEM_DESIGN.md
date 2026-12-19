@@ -1100,11 +1100,92 @@ holds. Mixed changes run the workflow. `workflow_dispatch` always
 runs SEA. Unknown classification is full execution of the affected
 workflow, not a skip.
 
-Full-verification fallback: if impact cannot be computed, run
-Desktop SEA on all three platforms, Desktop Rust, and Dependency
-Review whenever the event would have run them under a complete
-filter. Never convert a cancelled or skipped applicable job into
+##### Native path-filter limits and conservative fallback
+
+GitHub evaluates workflow `paths` and `paths-ignore` before any job
+starts. A workflow that does not start cannot run jobs, upload
+evidence, or execute an in-workflow fallback. Absence of a run is
+not a passed check. If those checks later become required, GitHub
+leaves a path-skipped required check Pending and blocks merge.
+
+GitHub documents these change-detection limits for filtered
+`push` and `pull_request` events
+([workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)):
+
+- Pull requests use a three-dot diff against the last sync with
+  the base branch. Pushes to an existing branch use a two-dot
+  diff of head and base. Those comparisons can disagree with an
+  exact `git diff` of the tested SHAs.
+- If a push contains more than 1,000 commits, or diff generation
+  times out, GitHub starts the workflow even when path filters
+  are present.
+- If the generated diff contains more than 3,000 files and the
+  matching paths are not in the first 3,000 returned files, the
+  workflow does not run.
+- Tag pushes do not evaluate path filters.
+- An empty changed-file list does not start a path-filtered
+  workflow.
+
+Observed community reports also describe silent skips when a
+matching path falls outside an earlier truncated file list,
+including lists shorter than 3,000 files. CI-O4 treats any
+truncated, timed-out, unordered, or otherwise incomplete GitHub
+file list as unproven detection. Unproven detection retains full
+verification coverage.
+
+Because native path filtering can prevent the workflow from
+starting, conservative fallback cannot live only inside that
+workflow. The fail-closed rule is:
+
+1. If change detection is incomplete, unknown, or disagrees with
+   an exact base/head `git diff`, the applicable Desktop SEA,
+   Desktop Rust, and Dependency Review workflows must start and
+   run their full current jobs.
+2. A path-filtered workflow that did not start is not evidence
+   that packaging, Rust, or dependency review passed.
+3. CI-O4 implementation may widen native path filters so missing
+   inputs start the workflow. Widening is coverage repair. It is
+   not an exclusion and not a skip.
+4. Future conditional execution is a separate optimization. It
+   may skip jobs only after the workflow has started, after a
+   complete exact-SHA diff is available, and after Owner approval
+   of proven exclusions. It must not use native path filters as
+   the skip mechanism, because a non-started workflow cannot fall
+   back.
+5. Until exclusions and complete detection are proven, retain the
+   current verification jobs whenever the workflow starts, and do
+   not treat a GitHub path skip as success.
+
+Full-verification fallback therefore has two layers. If the
+workflow starts and impact cannot be computed, run Desktop SEA on
+all three platforms, Desktop Rust, and Dependency Review in full.
+If native path filtering prevented the workflow from starting
+while detection was incomplete or a relevant input may have
+changed, that skip is a coverage failure: the later implementation
+must start the workflow, not invent a passing result. Never
+convert a cancelled, skipped, or absent applicable job into
 success.
+
+##### Trigger widening versus later conditional execution
+
+These are different changes and stay in different pull requests.
+
+- **Safe trigger widening** adds missing input paths to the
+  existing native filters, or otherwise makes the workflow start
+  for changes that can affect its jobs. It preserves every
+  current job, platform, smoke probe, and security threshold.
+  CI-O4 implementation may do this after this design is approved.
+- **Conditional execution optimization** would start a workflow
+  and then skip jobs after classification. It is out of scope for
+  CI-O4. It requires a started workflow, complete change
+  detection, proven exclusions, fixtures, and a later Owner
+  decision. It must keep CI-O3B diagnostic-only and must not
+  weaken Compatibility, CodeQL, packaging, Rust, or Dependency
+  Review.
+
+CI-O4 does not add `paths-ignore` exclusions and does not narrow
+a current filter. If a safe exclusion cannot be proven, retain
+full verification coverage.
 
 ##### Trigger matrix
 
@@ -1117,6 +1198,8 @@ success.
 | Nested package or app manifest, Cargo manifest or lock                      | Run if packaging install can change      | Run if Cargo or daemon install can change          | Run                                                            |
 | Docs-only, journal-only, or Vitest-only after proven fixtures               | Skip only after Owner-approved exclusion | Skip only after Owner-approved exclusion           | Skip                                                           |
 | Unknown path, missing base, policy or workflow edit                         | Full fallback                            | Full fallback                                      | Full fallback                                                  |
+| Incomplete, truncated, or timed-out GitHub diff                             | Start and run full jobs                  | Start and run full jobs                            | Start and run full jobs                                        |
+| Path filter prevented start while detection was incomplete                  | Coverage failure; must start, not pass   | Coverage failure; must start, not pass             | Coverage failure; must start, not pass                         |
 | `workflow_dispatch`                                                         | Run                                      | Not applicable                                     | Not applicable                                                 |
 | `push` to `main`                                                            | Not triggered today; record gap          | Run on current filter; expand with missing inputs  | Not triggered; PR-only by design unless Owner adds main review |
 
@@ -1128,10 +1211,13 @@ sidecar hash and packaged catalog probe.
 ##### Implementation constraints
 
 A later CI-O4 implementation PR may widen path filters to close
-coverage gaps. It may not narrow a current filter until the
+coverage gaps. Widening is not conditional execution and is not
+an exclusion. It may not narrow a current filter until the
 fixtures below pass and the Owner approves the exclusion. It must
-not change Rulesets, activate reduced Compatibility mode, or treat
-CI-O3B as a merge gate.
+not use native path filters as a fail-closed skip, change
+Rulesets, activate reduced Compatibility mode, or treat CI-O3B as
+a merge gate. If complete change detection or a safe exclusion
+cannot be proven, retain full verification coverage.
 
 ##### Regression fixtures
 
@@ -1151,10 +1237,26 @@ Add table-driven fixtures before any trigger edit:
 - rename out of an allowlist, deletion, unknown extension, missing
   base
 - workflow-file edit for each of the three workflows
+- more than 3,000 changed files, with a matching Desktop or
+  manifest path outside the first returned files
+- truncated or incomplete GitHub file list while an exact
+  `git diff` still shows a catalog, lockfile, or daemon-graph
+  change
+- three-dot pull-request diff versus two-dot push diff for the
+  same head, when those comparisons disagree
+- push of more than 1,000 commits, and diff-generation timeout
+- path-filtered workflow that did not start; assert that absence
+  is not recorded as passed
+- docs-only change that current filters skip; assert this remains
+  an unproven exclusion until Owner-approved fixtures exist
+- mixed docs plus truncated unknown remainder; full fallback
 
 Each fixture records expected SEA, Desktop Rust, and Dependency
 Review execution. A fixture that expects skip must also show that
-no packaging, catalog, Rust, or manifest input changed.
+no packaging, catalog, Rust, or manifest input changed, and that
+change detection was complete. A fixture for a non-started
+path-filtered workflow must fail closed rather than treat the
+missing run as success.
 
 ##### Measurable acceptance criteria
 
@@ -1163,6 +1265,10 @@ Design acceptance for CI-O4A:
 - This document contains the audit, dependency diagram, trigger
   matrix, conservative policy, fixtures, rollback, and the
   diagnostic-only CI-O3B record.
+- The design states that native path filtering can prevent a
+  workflow from starting, that a non-started workflow cannot fall
+  back, and that incomplete GitHub diffs retain full coverage.
+- Trigger widening and later conditional execution are separate.
 - No workflow trigger, required check, packaging step, or security
   threshold changes in the design PR.
 
@@ -1173,6 +1279,10 @@ Implementation acceptance, later:
 - Every proven exclusion fixture skips only the workflows whose
   inputs are untouched.
 - Unknown or mixed fixtures run full applicable verification.
+- Truncated, timed-out, or otherwise incomplete diffs start the
+  applicable workflows and run full jobs.
+- A path-filtered workflow that did not start is not accepted as
+  passed verification.
 - SEA still runs three platforms and the existing smoke and
   integrity assertions.
 - Desktop Rust still runs fmt, Clippy, and `cargo test`.
@@ -1296,10 +1406,11 @@ installation without approval.
   representative transitive changes.
 - After CI-O4A approval, execute the CI-O4 fixtures in that
   section before editing any Desktop SEA, Desktop Rust, or
-  Dependency Review trigger. Keep three-platform packaging,
-  doctor, shutdown, integrity, Linux bundle, and macOS sidecar
-  probes. Do not treat CI-O3B diagnostic results as a substitute
-  for those checks.
+  Dependency Review trigger. Include truncated-diff, non-started
+  workflow, and three-dot versus two-dot disagreement cases.
+  Keep three-platform packaging, doctor, shutdown, integrity,
+  Linux bundle, and macOS sidecar probes. Do not treat CI-O3B
+  diagnostic results as a substitute for those checks.
 - Verify benchmark summaries use the same samples as the artifact.
 - Validate YAML, repository tests, `pnpm verify`, `pnpm deps:check`,
   `pnpm docs:build`, staged checks, diff whitespace and actual hosted CI.
@@ -1338,6 +1449,12 @@ RAID:
 - Risk: Desktop path filters omit catalog, transitive daemon
   packages, or lockfile inputs for Rust (high severity). Widen
   coverage before any exclusion; keep three-platform SEA smoke.
+- Risk: native path filtering skips a workflow before any job
+  can fall back, including truncated GitHub diffs (high
+  severity). Treat a non-started workflow as unproven, not
+  passed. Widen triggers separately from later conditional
+  execution. If detection or exclusion cannot be proven, retain
+  full verification coverage.
 - Risk: treating CI-O3B diagnostic evaluator output as a merge
   gate (high severity). Keep the trusted status non-required;
   keep reduced mode and Ruleset migration deferred.

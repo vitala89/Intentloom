@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O4A path-filter fallback correction
+
+- **Status:** partial. Design correction on PR #745; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `cursor/ci-o4a-desktop-audit-e850`,
+  [PR #745](https://github.com/vitala89/Intentloom/pull/745).
+- **Objective:** Close the CI-O4A gap that native GitHub path
+  filters can skip a workflow before any fallback job runs.
+- **Completed:** Recorded that a non-started workflow cannot fall
+  back and is not a passed check. Documented GitHub diff limits,
+  incomplete detection, and fail-closed full coverage. Separated
+  trigger widening from later conditional execution. Added matching
+  regression scenarios. No workflow change.
+- **Validation:** GitHub Actions path-filter documentation; local
+  gates in the pull request.
+- **Not completed / risks:** Design remains unapproved. Current
+  filters still omit catalog and transitive daemon inputs.
+- **Next first action:** Independent review of the corrected
+  CI-O4A design. Do not change workflow triggers or merge.
+
 ### 2026-12-19, CI-O4A Desktop CI dependency audit and design
 
 - **Status:** partial. Design PR prepared; independent review and
@@ -264,27 +285,3 @@ month, newest first. They are history, not current authority.
   rerun of `50197657808` still required.
 - **Next first action:** Independent review of PR #742 after CI;
   Owner merges only after review.
-
-### 2026-12-18, CI-O3 Compatibility shadow hardening
-
-- **Status:** partial. Hardening on PR #742; independent review and
-  Owner merge pending.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/risk-based-compatibility-shadow`,
-  [PR #742](https://github.com/vitala89/Intentloom/pull/742).
-- **Objective:** Harden CI-O3 shadow gate and allowlist; correct
-  CI-O2 Verify Main cancellation record.
-- **Completed:** Aggregate gate now enforces the canonical six-job
-  set independently of classifier artifacts; rejects empty/partial/
-  duplicated/unknown expected sets and stale evidence bindings.
-  Narrowed reduced-candidate allowlist. Added false-positive PASS
-  regression tests. Documented trusted-policy boundary. Corrected
-  CI-O2 docs: run 50197657808 cancelled macOS Node 24.
-- **Validation:** `pnpm verify` (447 files, 3710 passed, 3 skipped);
-  hardening unit tests 40/40; `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`. Head `b0aebd6e`. Agent cannot rerun Actions
-  (403 on `50197657808`).
-- **Not completed / risks:** Owner must `gh run rerun 50197657808
---failed` and confirm Node 24 success. No Ruleset/reduced mode.
-- **Next first action:** Owner reruns CI-O2 failed jobs; independent
-  review of PR #742; Owner merge.
