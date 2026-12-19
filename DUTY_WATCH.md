@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O4B isolated trigger validation
+
+- **Status:** partial. Isolated hosted evidence recorded on PR
+  #746; independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/desktop-trigger-coverage`,
+  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
+  Temporary validation PRs #747–#750 targeted that branch.
+- **Objective:** Collect isolated hosted trigger evidence and
+  apply push fallbacks only to subscribed workflows.
+- **Completed:** Protocol-only and catalog-only started SEA and
+  Rust; Dependency Review did not start. Lockfile-only started
+  SEA, Rust, and Dependency Review. Docs-only started none of
+  those three. SEA and Dependency Review stay off push. Jobs,
+  pins, and event boundaries stay.
+- **Validation:** Local gates and exact SHAs, paths, run IDs, and
+  job conclusions are in the pull request.
+- **Not completed / risks:** Native skips remain unproven.
+  Harness branch names used the required `cursor/` prefix.
+- **Next first action:** Independent review of PR #746. Do not
+  merge or start CI-O5.
+
 ### 2026-12-19, CI-O4B review corrections
 
 - **Status:** partial. Corrections on PR #746; independent review
@@ -262,30 +284,6 @@ month, newest first. They are history, not current authority.
   `package.json` test scripts; local gates in the pull request.
 - **Not completed / risks:** Design remains unapproved. Command
   and configuration provenance are unproven on this repository.
-- **Next first action:** Independent review of the corrected
-  design. Do not implement, migrate the Ruleset, activate reduced
-  mode, or merge.
-
-### 2026-12-19, CI-O3B design review corrections
-
-- **Status:** partial. Design corrections on PR #743; independent
-  review and Owner approval pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-trusted-gate-design`,
-  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
-- **Objective:** Correct CI-O3B after review: skipped required
-  checks, producer provenance, spoofing, and commit binding.
-- **Completed:** Recorded that a skipped required job reports
-  Success and cannot be used as a merge barrier. Required trusted
-  execution to prove workflow path, id, event, run, attempt, and
-  step contract. Added anti-spoof rules for the aggregate check.
-  Bound PR head, base, and tested merge commit. Added matching
-  adversarial cases. If provenance cannot be proven, retain full
-  verification. No workflow, Ruleset, or reduced-mode change.
-- **Validation:** GitHub required-check and skip documentation;
-  PR #743 head/base/merge SHAs; local gates in the pull request.
-- **Not completed / risks:** Design remains unapproved. Trusted
-  producer and publication path are unproven on this repository.
 - **Next first action:** Independent review of the corrected
   design. Do not implement, migrate the Ruleset, activate reduced
   mode, or merge.

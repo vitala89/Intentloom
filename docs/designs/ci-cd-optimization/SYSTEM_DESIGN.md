@@ -1379,10 +1379,13 @@ Unresolved limitations:
 - Desktop SEA still does not re-run on Verify Main.
 - Isolated hosted evidence for protocol-only, catalog-only,
   lockfile-only, and docs-only changes on the repaired filters
-  still requires Owner-approved validation pull requests. This
-  implementation pull request changes the workflow files, so its
-  hosted runs are workflow-file evidence, not isolated trigger
-  evidence.
+  was collected on Owner-approved temporary validation pull
+  requests against `ci/desktop-trigger-coverage`. Exact SHAs,
+  changed paths, run IDs, and job conclusions are recorded on
+  PR #746. Those native skips remain unproven, not passed. This
+  implementation pull request also changes the workflow files, so
+  its own hosted runs are workflow-file evidence in addition to
+  the isolated validation runs.
 
 Those cases remain coverage failures or unproven results, not
 passed checks. Universal fail-closed startup needs a later
