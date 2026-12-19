@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Design PR prepared; independent review and
   Owner approval pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `cursor/ci-o4a-desktop-audit-e850`.
+- **Branch / PR:** `cursor/ci-o4a-desktop-audit-e850`,
+  [PR #745](https://github.com/vitala89/Intentloom/pull/745).
 - **Objective:** CI-O4A — audit Desktop SEA, Desktop Rust, and
   Dependency Review and design a conservative impact policy.
 - **Completed:** Verified main `2724406a` (PR #744). Compatibility,
