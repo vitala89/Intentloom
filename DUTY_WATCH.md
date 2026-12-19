@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Evaluation recorded; independent review
   pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-optimization-closure`.
+- **Branch / PR:** `docs/ci-optimization-closure`,
+  [PR #752](https://github.com/vitala89/Intentloom/pull/752).
 - **Objective:** Measure CI-O1 through CI-O5 from hosted Actions
   evidence and recommend closure without activating reduced mode.
 - **Completed:** Verified `main` `bd522355` and Verify Main,
