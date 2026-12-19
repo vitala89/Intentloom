@@ -29,11 +29,16 @@ Desktop Rust
 [run 50510724104](https://github.com/vitala89/Intentloom/actions/runs/50510724104),
 and the trusted evaluator
 [run 50511557621](https://github.com/vitala89/Intentloom/actions/runs/50511557621).
-Revision 1 design merged in PR #738 (`e544696`). CI-O5 is the
-authorized reporting-benchmark efficiency slice. CI-O6 remains
-proposed until separately authorized. No Ruleset changes in
-CI-O1, CI-O2, CI-O3 shadow, CI-O3B, CI-O4A, CI-O4B, or CI-O5. If
-trustworthy enforcement cannot be established, retain full
+Revision 1 design merged in PR #738 (`e544696`). CI-O5 merged in
+PR #751 (`bd522355`). Verify Main on `bd522355` succeeded for
+Compatibility
+[run 50547627938](https://github.com/vitala89/Intentloom/actions/runs/50547627938),
+CodeQL, Documentation, Desktop Rust, and the trusted evaluator
+[run 50548443337](https://github.com/vitala89/Intentloom/actions/runs/50548443337).
+CI-O6 evaluation is recorded below. Reduced mode and Ruleset
+migration remain deferred. No Ruleset changes in CI-O1, CI-O2,
+CI-O3 shadow, CI-O3B, CI-O4A, CI-O4B, CI-O5, or this evaluation.
+If trustworthy enforcement cannot be established, retain full
 verification.
 
 ## 1. Scope and requirements
@@ -1450,7 +1455,7 @@ Regression coverage lives in
 JSON-to-summary consistency, visible `unsupported` and
 `inconclusive` statuses, and rejection of malformed results.
 `continue-on-error` is not treated as successful execution. Savings
-are not claimed from this slice; CI-O6 remains the measurement gate.
+are not claimed from this slice; CI-O6 records the measurement.
 
 Rollback: restore the previous two-step benchmark commands in
 `.github/workflows/harness-benchmark.yml` and remove the report
@@ -1473,6 +1478,251 @@ candidate or a promised wall-clock improvement. Safe deduplication
 should also benefit full-mode runs. If reduced eligibility is too
 narrow or savings are not proven, retain full mode and close only
 the safely validated improvements.
+
+#### CI-O6 measurement record (2026-12-19)
+
+Preflight: `main` `bd5223556ec7fa7f41c0edd6a4bdf39ed9e59e9c`
+(PR #751). Compatibility
+[run 50547627938](https://github.com/vitala89/Intentloom/actions/runs/50547627938)
+attempt 1 succeeded, including all six cells and both shadow jobs.
+CodeQL
+[run 50547627963](https://github.com/vitala89/Intentloom/actions/runs/50547627963),
+Documentation
+[run 50547627945](https://github.com/vitala89/Intentloom/actions/runs/50547627945),
+and Desktop Rust
+[run 50547627955](https://github.com/vitala89/Intentloom/actions/runs/50547627955)
+succeeded. Trusted evaluator
+[run 50548443337](https://github.com/vitala89/Intentloom/actions/runs/50548443337)
+succeeded and published `Compatibility aggregate` as
+`bound run 50547627938 attempt 1`. Governance remains
+pull-request only. Harness Performance Benchmark does not run on
+`main` push. Desktop SEA still has no `main` push trigger.
+
+Method. Wall-clock is latest-attempt first job `created_at` to last
+job `completed_at`. Queue is job `started_at` minus `created_at`.
+Runner execution seconds sum successful job `started_at` to
+`completed_at`. Six-cell seconds exclude shadow jobs. Mixed-attempt
+reruns are recorded as outliers and excluded from wall-clock
+medians. Sampled Ubuntu Node 22 logs for Compatibility and
+benchmarks show a warm pnpm cache hit on
+`node-cache-Linux-x64-pnpm-dc00f3318e35da478a1c17c384d7fece8de1624ede38a38c8bca6e396d903f95`.
+No cold-cache Compatibility sample was observed. Hosted runners
+were GitHub-hosted; sampled Ubuntu images were `ubuntu-26.04`.
+Cancelled jobs are not counted as passes. Execution seconds are
+not billing and are not a cost saving.
+
+Change classes kept separate: protocol Compatibility PRs, docs
+Compatibility PRs, `main` Compatibility pushes, Harness
+Performance Benchmark PRs, and Desktop trigger coverage. Later
+Compatibility PRs after CI-O1 are CI or docs slices. No protocol
+product PR landed between CI-O1 and this evaluation, so later
+six-cell totals are not a same-class product comparison.
+
+Required checks remain the six Compatibility OS/Node names,
+Commit and change policy, and both CodeQL names. Shadow jobs and
+the trusted aggregate stay non-required. Full Compatibility still
+runs on every sampled PR and `main` push.
+
+##### Comparable Compatibility samples
+
+Protocol PR baseline, all successful attempt 1, six Compatibility
+jobs, static checks on every cell:
+
+| Run                                                                                    | SHA        | Wall s | Queue median / max s | Six-cell s | macOS gap s |
+| -------------------------------------------------------------------------------------- | ---------- | ------ | -------------------- | ---------- | ----------- |
+| [49672527073](https://github.com/vitala89/Intentloom/actions/runs/49672527073) PR #737 | `a40d73e2` | 442    | 2 / 3                | 1,645      | 2           |
+| [49605937438](https://github.com/vitala89/Intentloom/actions/runs/49605937438) PR #736 | `af739f7a` | 1,220  | 2.5 / 602            | 1,589      | 4           |
+| [49568962763](https://github.com/vitala89/Intentloom/actions/runs/49568962763) PR #735 | `00b87e0a` | 436    | 2 / 3                | 1,766      | 3           |
+| [49557112959](https://github.com/vitala89/Intentloom/actions/runs/49557112959) PR #734 | `f374f029` | 529    | 2.5 / 3              | 1,714      | 3           |
+
+Median of the three primary protocol PRs #735–#737: wall 442 s,
+six-cell 1,645 s, queue median 2 s. Including #734: wall median
+485.5 s, six-cell median 1,679.5 s. PR #736 is the wall-clock
+outlier from a 602 s macOS queue.
+
+Docs PR baseline:
+
+| Run                                                                                    | SHA        | Wall s | Queue max s | Six-cell s |
+| -------------------------------------------------------------------------------------- | ---------- | ------ | ----------- | ---------- |
+| [49687120868](https://github.com/vitala89/Intentloom/actions/runs/49687120868) PR #738 | `c24fb041` | 1,237  | 604         | 1,788      |
+| [49417334364](https://github.com/vitala89/Intentloom/actions/runs/49417334364) PR #732 | `54a9311a` | 1,524  | 603         | 1,793      |
+| [49141300294](https://github.com/vitala89/Intentloom/actions/runs/49141300294) PR #727 | `f5aa77d6` | 569    | 3           | 1,541      |
+
+Median: wall 1,237 s, six-cell 1,788 s. Two of three docs
+baselines waited about 10 min for a macOS runner.
+
+`main` baseline, attempt 1 successes:
+
+| Run                                                                                 | SHA        | Wall s | Queue max s | Six-cell s | macOS gap s |
+| ----------------------------------------------------------------------------------- | ---------- | ------ | ----------- | ---------- | ----------- |
+| [49682391028](https://github.com/vitala89/Intentloom/actions/runs/49682391028) #737 | `34a85953` | 695    | 7           | 1,798      | 2           |
+| [49423933375](https://github.com/vitala89/Intentloom/actions/runs/49423933375) #732 | `f7e8484d` | 1,421  | 604         | 1,689      | 604         |
+| [49342611668](https://github.com/vitala89/Intentloom/actions/runs/49342611668) #730 | `9e007d6c` | 1,124  | 602         | 1,666      | 3           |
+
+Median: wall 1,124 s, six-cell 1,689 s. `#736` main
+[49648654975](https://github.com/vitala89/Intentloom/actions/runs/49648654975)
+needed attempt 3 after macOS `runner_id` 0 cancellations and is
+excluded from the wall median.
+
+Later full-mode Compatibility candidates, still six required
+cells, after CI-O1 through CI-O5:
+
+| Class                   | Runs                                                                                                                   | Median wall s | Median six-cell s | Median queue s | Median shadow s |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------- | ----------------- | -------------- | --------------- |
+| CI/docs PRs after CI-O3 | #742 `50401802466`, #744 `50477767685`, #746 `50509343689`, #751 `50523725006`                                         | 503.5         | 1,600             | 2.5            | 15.5            |
+| Docs PRs after CI-O3    | #743 `50456875622`, #745 `50484228001`, docs-only validate `50507534984`                                               | 621           | 1,604             | 3              | 16              |
+| `main` after CI-O3      | #742 `50451489962`, #743 `50458391327`, #744 `50478883369`, #745 `50487012142`, #746 `50510724053`, #751 `50547627938` | 486.5         | 1,627             | 2.5            | 16.5            |
+
+`main` six-cell median uses the six post-CI-O3 values 1,601,
+1,695, 1,561, 1,592, 1,653 and 1,653. Docs-only validate wall
+765 s is a queue outlier (queue median 233 s), not a Compatibility
+command change.
+
+Recent Compatibility cancellation, from the 800 most recent
+Compatibility runs: pull requests created 2026-12-13 through
+CI-O1, 11 cancelled of 34 (32.4%); pull requests after CI-O1
+through this evaluation, 8 cancelled of 33 (24.2%). `main` pushes
+in those windows had 0 cancelled conclusions. Most PR
+cancellations match superseded `cancel-in-progress` runs. This
+sample does not prove a scheduling improvement.
+
+##### CI-O1 — Deduplicate static checks
+
+Measured. Before CI-O1, lint, `deps:check` and format ran on all
+six cells: 18 successful static steps, protocol PR static seconds
+156–171 (median 169 on #734–#737). After CI-O1, Ubuntu Node 22
+runs Lint, Dependency graph and Format; the other five cells skip
+those named steps. Observed static seconds after CI-O1 are 18–32
+on sampled runs, including CI-O1 PR
+[50188276438](https://github.com/vitala89/Intentloom/actions/runs/50188276438)
+at 21 s and `main` `bd522355` at 28 s. That is a measured drop of
+about 140 static-step seconds on a full six-cell run. Six-cell
+totals remain dominated by tests and vary by several minutes, so
+this evaluation does not convert the static-step drop into a
+claimed overall Compatibility percentage or a cost saving.
+
+##### CI-O2 — macOS scheduling
+
+Sequential macOS jobs remain. Candidate schedule equals the
+baseline decision. Recent successful runs often show a 2–7 s gap
+from macOS Node 22 completion to Node 24 start, but long
+second-slot waits remain: CI-O1 `main`
+[50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
+gap 603 s; `#732` main gap 604 s. CI-O2 `main`
+[50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
+attempt 1 cancelled macOS Node 24 with `runner_id` 0; attempt 2
+succeeded. Parallel scheduling is still not justified. Retry and
+cancellation remain non-passing.
+
+##### CI-O3 — Shadow overhead
+
+CI-O3 added `Change impact (shadow)` and
+`Compatibility aggregate (shadow)` without skipping any of the
+six cells. Across the sampled post-CI-O3 runs, those two jobs add
+a median of about 16 runner seconds. They do not change the
+required six-cell command set. The aggregate job starts after the
+six cells finish, so it adds a short tail to Compatibility
+wall-clock. Reduced mode stayed inactive on every sampled run.
+The 20% reduced-mode execution target is therefore not evaluated
+and is not achieved.
+
+##### CI-O3B — Trusted evaluator overhead
+
+The trusted evaluator runs after Compatibility completes. Sampled
+successful `main` evaluator jobs took 16 s on `2724406a`
+([50479662450](https://github.com/vitala89/Intentloom/actions/runs/50479662450)),
+16 s on `5561454e`
+([50511557621](https://github.com/vitala89/Intentloom/actions/runs/50511557621)),
+and 22 s on `bd522355`. Pull-request evaluator failures remain
+diagnostic: missing independent merge provenance is unverified,
+not a Compatibility pass. The trusted status stays non-required.
+
+##### CI-O4B — Coverage repair, not a timing optimization
+
+This class is changed workflow coverage. It is not compared as a
+wall-clock saving.
+
+Before the repair, protocol PR #737 head `a40d73e2` started
+Desktop SEA
+[49672527057](https://github.com/vitala89/Intentloom/actions/runs/49672527057)
+and did not start Desktop Rust or Dependency Review. Docs PR
+heads `c24fb041` (#738), `65f10476` (#743) and `46cb6a70` (#745)
+started none of SEA, Rust, or Dependency Review.
+
+After the repair, isolated validation on the CI-O4B branch
+started SEA and Rust for protocol-only `cb92cd0e` (SEA
+[50507529518](https://github.com/vitala89/Intentloom/actions/runs/50507529518),
+Rust
+[50507529549](https://github.com/vitala89/Intentloom/actions/runs/50507529549))
+and catalog-only `5d091213` (SEA
+[50507530848](https://github.com/vitala89/Intentloom/actions/runs/50507530848),
+Rust
+[50507530872](https://github.com/vitala89/Intentloom/actions/runs/50507530872)).
+Lockfile-only `3275ec1a` started SEA, Rust, and Dependency Review
+[50507534240](https://github.com/vitala89/Intentloom/actions/runs/50507534240).
+Docs-only `b79edbb9` started none of those three. CI-O5 head
+`90db77ff` started SEA and Rust because the change included
+application and CLI paths; Dependency Review did not start.
+
+Native truncated-diff skips remain unproven, not passed. Desktop
+SEA still does not run on Verify Main.
+
+##### CI-O5 — Single benchmark execution
+
+Harness Performance Benchmark is pull-request only. Baseline
+double execution, three successful runs:
+
+| Run                                                                            | SHA        | Wall s | Sum of six job s |
+| ------------------------------------------------------------------------------ | ---------- | ------ | ---------------- |
+| [49120260825](https://github.com/vitala89/Intentloom/actions/runs/49120260825) | `d067efae` | 58     | 210              |
+| [49120104083](https://github.com/vitala89/Intentloom/actions/runs/49120104083) | `1270d377` | 58     | 205              |
+| [49038004292](https://github.com/vitala89/Intentloom/actions/runs/49038004292) | `77f7698d` | 64     | 233              |
+
+Candidate single execution, the three successful CI-O5 heads:
+
+| Run                                                                            | SHA        | Wall s | Sum of six job s |
+| ------------------------------------------------------------------------------ | ---------- | ------ | ---------------- |
+| [50523725005](https://github.com/vitala89/Intentloom/actions/runs/50523725005) | `90db77ff` | 55     | 208              |
+| [50513413072](https://github.com/vitala89/Intentloom/actions/runs/50513413072) | `c8f7a355` | 57     | 185              |
+| [50513121860](https://github.com/vitala89/Intentloom/actions/runs/50513121860) | `909bd73a` | 64     | 214              |
+
+Median wall 58 s baseline and 57 s candidate. Median summed job
+seconds 210 baseline and 208 candidate. Ubuntu Node 22 logs show
+the structural change: baseline job 151099713090 ran
+`harness benchmark --json` and then ran `harness benchmark` again
+for the summary; candidate job 155894555024 ran the JSON command
+once and rendered `scripts/harness-benchmark-report.mjs`. Both
+sampled jobs restored the same warm pnpm cache key. Benchmark
+steps are about 0–1 s at GitHub job-step resolution, and install
+plus build dominate the job. The single-execution contract is
+observed. A measured runner-second or wall-clock saving is not
+demonstrated.
+
+##### Closure recommendation
+
+Close CI-O1 through CI-O5 as implemented and measured, with these
+limits:
+
+- CI-O1 static deduplication is measured and remains in force.
+- CI-O2 retains sequential macOS jobs; parallel scheduling stays
+  unjustified.
+- CI-O3 and CI-O3B remain diagnostic. Shadow and evaluator
+  overhead is measured and small relative to the six cells.
+  Reduced mode was never activated, so the 20% reduced-mode
+  target is not achieved.
+- CI-O4B repaired Desktop trigger coverage for the sampled
+  protocol, catalog and lockfile inputs. Native skip gaps remain.
+- CI-O5 executes each sample set once. Timing savings are not
+  demonstrated at hosted timestamp resolution.
+- Keep all six Compatibility jobs required. Keep reduced
+  Compatibility mode and Ruleset migration deferred.
+- Do not claim financial savings.
+- Resume P2.B8 only after Owner acceptance of this closure or an
+  explicit Owner deferral. This evaluation does not start P2.B8.
+
+Hypothetical savings, not measured candidates: skipping Windows
+and macOS Node 24 on eligible reduced PRs, or a future parallel
+macOS trial. Neither is authorized by this record.
 
 ## 5. Trust boundaries and failure handling
 
@@ -1573,13 +1823,10 @@ and CI expertise are consulted. The Owner receives the gate status.
 
 Work breakdown: CI-O1, CI-O2, CI-O3 shadow, CI-O3B design, and
 CI-O3B trusted-evaluator implementation are merged. CI-O3B remains
-diagnostic-only. CI-O4A is the Desktop dependency audit and design,
-merged in PR #745. CI-O4B is the trigger coverage repair, merged
-in PR #746 and verified on main `5561454e`. CI-O5 is the
-authorized reporting optimization. O6 measures the resulting
-policy and closes the phase. Estimate
-CI-O4 implementation medium to large, O5 small, O6 medium. Reduced
-mode and Ruleset migration stay deferred.
+diagnostic-only. CI-O4A merged in PR #745. CI-O4B merged in PR
+#746. CI-O5 merged in PR #751. CI-O6 records the measurement and
+closure recommendation. Reduced mode and Ruleset migration stay
+deferred.
 Calendar time depends on queues and independent review. No deadline or
 billable savings is inferred.
 
@@ -1643,16 +1890,15 @@ proved and approved.
 ## 8. Owner decisions and stop gate
 
 Review the safe deduplication/scheduling scope and the proposed reduced
-matrix separately. CI-O1, CI-O2, CI-O3 shadow, and the CI-O3B design
-are merged. The CI-O3B implementation is merged and remains
-diagnostic-only. CI-O4A merged in PR #745. CI-O4B merged in PR
-#746 and Verify Main succeeded on `5561454e`. CI-O5 may execute
-each reporting sample set once and render the summary from that
-JSON. It does not authorize branch protection changes, weakening
-required checks, reduced-mode activation, a Desktop SEA main-push
-trigger, or CI-O6. Independent review and Owner merge remain
-required.
+matrix separately. CI-O1 through CI-O5 are merged. CI-O3B remains
+diagnostic-only. CI-O6 records hosted measurement and recommends
+closing the safely validated improvements while retaining full
+Compatibility mode. This evaluation does not authorize branch
+protection changes, weakening required checks, reduced-mode
+activation, a Desktop SEA main-push trigger, or P2.B8.
+Independent review and Owner merge remain required.
 
 After each implementation PR: independent review, Owner merge, Verify
-Main. Resume P2.B8 only after CI-O6 closure or an explicit Owner
-decision to defer remaining optimizations with existing full gates.
+Main. Resume P2.B8 only after Owner acceptance of CI-O6 closure or
+an explicit Owner decision to defer remaining optimizations with
+existing full gates.

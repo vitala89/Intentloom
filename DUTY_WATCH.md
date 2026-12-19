@@ -58,6 +58,26 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O6 evaluation and closure
+
+- **Status:** partial. Evaluation recorded; independent review
+  pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-optimization-closure`.
+- **Objective:** Measure CI-O1 through CI-O5 from hosted Actions
+  evidence and recommend closure without activating reduced mode.
+- **Completed:** Verified `main` `bd522355` and Verify Main,
+  including the trusted evaluator. Recorded baseline and candidate
+  runs, medians, limitations, and a retain-full-mode recommendation
+  in the CI optimization design.
+- **Validation:** Hosted run IDs and local gates belong in the
+  pull request and the design measurement record.
+- **Not completed / risks:** Reduced mode was never activated, so
+  the 20% target is not achieved. CI-O5 timing savings are not
+  demonstrated. Native Desktop skips remain unproven.
+- **Next first action:** Independent review of the CI-O6 pull
+  request. Do not merge or start P2.B8.
+
 ### 2026-12-19, CI-O5 review corrections
 
 - **Status:** partial. Corrections on PR #751; independent review
@@ -262,27 +282,6 @@ month, newest first. They are history, not current authority.
   Added regression tests.
 - **Validation:** Targeted evaluator tests 48 passed; `pnpm verify`
   (451 files, 3772 passed, 3 skipped). See the pull request.
-- **Not completed / risks:** Evaluator still runs only after merge
-  to the default branch. Trusted status remains non-required.
-- **Next first action:** Independent review of PR #744 after CI.
-  Do not migrate the Ruleset or activate reduced mode.
-
-### 2026-12-19, CI-O3B evaluator review corrections
-
-- **Status:** partial. Review corrections on PR #744; independent
-  review pending. Do not merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
-  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
-- **Objective:** Close three false-pass paths in the trusted
-  Compatibility evaluator.
-- **Completed:** Bind the tested merge commit from run and attempt
-  artifacts, not the current PR merge SHA. Reject stale evidence
-  after base movement. Compare checkout ref, action inputs,
-  environment, runner, and continue-on-error. Require every
-  mandatory step to succeed. Added regression tests.
-- **Validation:** Evaluator tests 34 passed; `pnpm verify` (450
-  files, 3758 passed, 3 skipped); `pnpm docs:build`.
 - **Not completed / risks:** Evaluator still runs only after merge
   to the default branch. Trusted status remains non-required.
 - **Next first action:** Independent review of PR #744 after CI.
