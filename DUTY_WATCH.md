@@ -58,30 +58,72 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-18, CI-O3 shadow evidence and attempt binding
+
+- **Status:** partial. Hardening on PR #742; independent review and
+  Owner merge pending.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/risk-based-compatibility-shadow`,
+  [PR #742](https://github.com/vitala89/Intentloom/pull/742).
+- **Objective:** Close remaining CI-O3 findings: required runAttempt,
+  full evidence schema, attempt-scoped artifacts, force-full for
+  executable/symlink modes and governance policy paths.
+- **Completed:** Policy `ci-o3-shadow-3`. Gate and classifier require
+  runAttempt; missing values fail closed. Evidence schema validates
+  event, baseSha, changedPaths, and reasons. Artifacts include
+  run_attempt. Executable/symlink/gitlink modes and
+  `docs/governance/` force full. Regression tests added.
+- **Validation:** Hardening unit tests 54 passed; `pnpm verify` (447
+  files, 3724 passed, 3 skipped); `pnpm docs:build` and staged checks
+  before push.
+- **Not completed / risks:** No Ruleset/reduced mode. Owner CI-O2
+  rerun of `50197657808` still required.
+- **Next first action:** Independent review of PR #742 after CI;
+  Owner merges only after review.
+
+### 2026-12-18, CI-O3 Compatibility shadow hardening
+
+- **Status:** partial. Hardening on PR #742; independent review and
+  Owner merge pending.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/risk-based-compatibility-shadow`,
+  [PR #742](https://github.com/vitala89/Intentloom/pull/742).
+- **Objective:** Harden CI-O3 shadow gate and allowlist; correct
+  CI-O2 Verify Main cancellation record.
+- **Completed:** Aggregate gate now enforces the canonical six-job
+  set independently of classifier artifacts; rejects empty/partial/
+  duplicated/unknown expected sets and stale evidence bindings.
+  Narrowed reduced-candidate allowlist. Added false-positive PASS
+  regression tests. Documented trusted-policy boundary. Corrected
+  CI-O2 docs: run 50197657808 cancelled macOS Node 24.
+- **Validation:** `pnpm verify` (447 files, 3710 passed, 3 skipped);
+  hardening unit tests 40/40; `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`. Head `b0aebd6e`. Agent cannot rerun Actions
+  (403 on `50197657808`).
+- **Not completed / risks:** Owner must `gh run rerun 50197657808
+--failed` and confirm Node 24 success. No Ruleset/reduced mode.
+- **Next first action:** Owner reruns CI-O2 failed jobs; independent
+  review of PR #742; Owner merge.
+
 ### 2026-12-18, CI-O2 macOS scheduling decision
 
-- **Status:** partial. Decision PR open; independent review and Owner
-  merge pending.
+- **Status:** partial. Merged on main as `77e41355` (PR #741);
+  Verify Main Compatibility incomplete.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
 - **Branch / PR:** `ci/optimize-macos-scheduling`,
   [PR #741](https://github.com/vitala89/Intentloom/pull/741).
 - **Objective:** CI-O2 — decide whether macOS Node 24 may run without
   depending on macOS Node 22.
-- **Completed:** Reconciled CI-O1 as merged and verified on main
-  (`75c04a2`, [PR #739](https://github.com/vitala89/Intentloom/pull/739);
-  Compatibility run
-  [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
-  success). Traced sequential `needs` to
-  [PR #651](https://github.com/vitala89/Intentloom/pull/651). Measured
-  recent queue/wall/cancel evidence; retained sequential scheduling;
-  documented decision and rollback in the CI design; noted workflow
-  and lifecycle. Did not start CI-O3 or P2.B8.
-- **Validation:** History and Actions API sample (40 Compatibility
-  runs); local gates on this branch in the pull request.
-- **Not completed / risks:** Owner merges only after independent
-  review. Parallel trial deferred; cancelled jobs stay non-passing.
-- **Next first action:** Independent review of this PR, Owner merge,
-  Verify Main. Do not start CI-O3 or P2.B8.
+- **Completed:** Retained sequential macOS Node 22 then Node 24;
+  documented decision and rollback; preserved six job names and
+  CI-O1 static dedup.
+- **Validation:** Compatibility run
+  [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
+  failed: `macos-latest / Node 24` cancelled (`runner_id` 0). Not
+  success.
+- **Not completed / risks:** Owner rerun of failed jobs required.
+- **Next first action:** `gh run rerun 50197657808 --failed`, then
+  confirm Node 24 success.
 
 ### 2026-12-18, CI-O1 deduplicate Compatibility static checks
 
@@ -255,46 +297,3 @@ month, newest first. They are history, not current authority.
   pull request.
 - **Not completed / risks:** None for B4. Continue from the B5 entry.
 - **Next first action:** Continue from the B5 watch entry.
-
-### 2026-12-14, P2.B3 workflow transition report extraction
-
-- **Status:** complete for B3 delivery. Merged on main as `88951ba`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-workflow-transition`,
-  [PR #731](https://github.com/vitala89/Intentloom/pull/731).
-- **Objective:** Extract the workflow transition intervals report under
-  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B2 as merged
-  ([PR #730](https://github.com/vitala89/Intentloom/pull/730) /
-  `9e007d6`). Stage A locked
-  `validateWorkflowTransitionIntervalsReport` through the public API,
-  barrel 4229/4517, zero protocol SCCs. Stage B moved three declarations
-  to `workflow-summary/workflow-summary-transition.ts` (173/181), split
-  the validator under the 80-line hard limit, and lowered `index.ts` to
-  4109/4394 with explicit re-exports only; no subpath; helpers stay
-  private. Public API and Neutron topology preserved.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (435 files, 3646 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** None for B3. B4 follows separately.
-- **Next first action:** Continue from the B4 watch entry.
-
-### 2026-12-14, AI infrastructure assurance proposal
-
-- **Status:** partial; planning documentation prepared, validation pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `docs/ai-infrastructure-assurance`.
-- **Objective:** Record the Owner-requested AI security, retrieval, orchestration
-  and evaluation planning direction without changing active sequencing.
-- **Completed:** Added the
-  [AI Infrastructure Assurance plan](docs/roadmap/AI_INFRASTRUCTURE_ASSURANCE_PLAN.md)
-  and roadmap/index links. Reused existing milestone and authority boundaries.
-- **Validation:** Targeted source/document inspection and documentation
-  boundary checks; local pnpm checks unavailable in this session.
-- **Not completed / risks:** Independent review, CI and AIA-0 reconciliation
-  pending. No new dependencies, runtime changes or implementation approval.
-  Security details require private reporting under SECURITY.md.
-- **Next first action:** Verify documentation and CI, review the proposal,
-  then obtain Owner authorization for AIA-0. Keep active P2 work unchanged.
