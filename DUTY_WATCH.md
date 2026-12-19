@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `cursor/protocol-security-adapter-d715`.
+- **Branch / PR:** `cursor/protocol-security-adapter-d715`,
+  [PR #753](https://github.com/vitala89/Intentloom/pull/753).
 - **Objective:** Extract Security Adapter contracts under
   Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
