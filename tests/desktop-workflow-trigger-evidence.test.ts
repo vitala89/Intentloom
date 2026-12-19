@@ -10,6 +10,7 @@ import {
   nativeWorkflowStarts,
   readEventPaths,
   readWorkflowDocument,
+  readWorkflowEvents,
   truncatedListOmitsMatch,
 } from "../scripts/desktop-ci-trigger-coverage.mjs";
 
@@ -17,25 +18,35 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 type WorkflowName = "sea" | "rust" | "dependencyReview";
 
+const seaDoc = readWorkflowDocument(repoRoot, DESKTOP_SEA_WORKFLOW);
+const rustDoc = readWorkflowDocument(repoRoot, DESKTOP_RUST_WORKFLOW);
+const reviewDoc = readWorkflowDocument(repoRoot, DEPENDENCY_REVIEW_WORKFLOW);
+
+const workflowDocuments = {
+  sea: seaDoc,
+  rust: rustDoc,
+  dependencyReview: reviewDoc,
+} as const;
+
 const workflowFilters: Record<WorkflowName, string[]> = {
-  sea:
-    readEventPaths(
-      readWorkflowDocument(repoRoot, DESKTOP_SEA_WORKFLOW),
-      "pull_request",
-    ) ?? [],
-  rust:
-    readEventPaths(
-      readWorkflowDocument(repoRoot, DESKTOP_RUST_WORKFLOW),
-      "pull_request",
-    ) ?? [],
-  dependencyReview:
-    readEventPaths(
-      readWorkflowDocument(repoRoot, DEPENDENCY_REVIEW_WORKFLOW),
-      "pull_request",
-    ) ?? [],
+  sea: readEventPaths(seaDoc, "pull_request") ?? [],
+  rust: readEventPaths(rustDoc, "pull_request") ?? [],
+  dependencyReview: readEventPaths(reviewDoc, "pull_request") ?? [],
+};
+
+const workflowSubscriptions: Record<WorkflowName, string[]> = {
+  sea: readWorkflowEvents(seaDoc),
+  rust: readWorkflowEvents(rustDoc),
+  dependencyReview: readWorkflowEvents(reviewDoc),
 };
 
 const workflowNames = Object.keys(workflowFilters) as WorkflowName[];
+const pushSubscribedWorkflows = workflowNames.filter((workflow) =>
+  workflowSubscriptions[workflow].includes("push"),
+);
+const pushUnsubscribedWorkflows = workflowNames.filter(
+  (workflow) => !workflowSubscriptions[workflow].includes("push"),
+);
 
 const nonPassingObservations = [
   { name: "absent", started: false, conclusion: null },
@@ -84,6 +95,7 @@ describe("desktop workflow trigger evidence simulation", () => {
     (workflow) => {
       const native = nativeGithubTriggerDecision({
         event: "pull_request",
+        subscribedEvents: workflowSubscriptions[workflow],
         returnedPaths: [],
         filters: workflowFilters[workflow],
       });
@@ -139,6 +151,7 @@ describe("desktop workflow trigger evidence simulation", () => {
       expect(
         nativeGithubTriggerDecision({
           event: "pull_request",
+          subscribedEvents: workflowSubscriptions[workflow],
           returnedPaths,
           filters,
         }),
@@ -165,6 +178,7 @@ describe("desktop workflow trigger evidence simulation", () => {
       expect(
         nativeGithubTriggerDecision({
           event: "pull_request",
+          subscribedEvents: workflowSubscriptions[workflow],
           returnedPaths,
           filters: workflowFilters[workflow],
         }),
@@ -185,6 +199,16 @@ describe("desktop workflow trigger evidence simulation", () => {
       const filters = workflowFilters[workflow];
       expect(nativeWorkflowStarts(pullRequestPaths, filters)).toBe(false);
       expect(nativeWorkflowStarts(pushPaths, filters)).toBe(true);
+      if (!workflowSubscriptions[workflow].includes("push")) {
+        expect(
+          nativeGithubTriggerDecision({
+            event: "push",
+            subscribedEvents: workflowSubscriptions[workflow],
+            returnedPaths: pushPaths,
+            filters,
+          }),
+        ).toEqual({ starts: false, reason: "event-not-subscribed" });
+      }
       expect(desiredFailClosedRequiresStart("diff-disagreement")).toBe(true);
       expect(
         classifyApplicableJobResult({ started: false, conclusion: null })
@@ -198,6 +222,7 @@ describe("desktop workflow trigger evidence simulation", () => {
     (workflow) => {
       const native = nativeGithubTriggerDecision({
         event: "pull_request",
+        subscribedEvents: workflowSubscriptions[workflow],
         diffTimedOut: true,
         returnedPaths: ["docs/guides/example.md"],
         filters: workflowFilters[workflow],
@@ -210,11 +235,34 @@ describe("desktop workflow trigger evidence simulation", () => {
     },
   );
 
-  it.each(workflowNames)(
-    "starts $workflow natively when a push contains more than 1,000 commits",
+  it("subscribes Desktop Rust to push and keeps SEA and Dependency Review off push", () => {
+    expect(pushSubscribedWorkflows).toEqual(["rust"]);
+    expect(pushUnsubscribedWorkflows).toEqual(["sea", "dependencyReview"]);
+    expect(workflowDocuments.sea.on.push).toBeUndefined();
+    expect(workflowDocuments.dependencyReview.on.push).toBeUndefined();
+  });
+
+  it.each(pushUnsubscribedWorkflows)(
+    "does not start $workflow on push, including a push with more than 1,000 commits",
+    (workflow) => {
+      expect(
+        nativeGithubTriggerDecision({
+          event: "push",
+          subscribedEvents: workflowSubscriptions[workflow],
+          commitCount: 1001,
+          returnedPaths: ["packages/protocol/src/index.ts"],
+          filters: workflowFilters[workflow],
+        }),
+      ).toEqual({ starts: false, reason: "event-not-subscribed" });
+    },
+  );
+
+  it.each(pushSubscribedWorkflows)(
+    "starts $workflow natively when a subscribed push contains more than 1,000 commits",
     (workflow) => {
       const native = nativeGithubTriggerDecision({
         event: "push",
+        subscribedEvents: workflowSubscriptions[workflow],
         commitCount: 1001,
         returnedPaths: ["docs/guides/example.md"],
         filters: workflowFilters[workflow],
@@ -233,6 +281,7 @@ describe("desktop workflow trigger evidence simulation", () => {
       expect(
         nativeGithubTriggerDecision({
           event: "pull_request",
+          subscribedEvents: workflowSubscriptions[workflow],
           returnedPaths: ["docs/guides/example.md"],
           filters: workflowFilters[workflow],
         }),
@@ -261,6 +310,7 @@ describe("desktop workflow trigger evidence simulation", () => {
       expect(
         nativeGithubTriggerDecision({
           event: "pull_request",
+          subscribedEvents: workflowSubscriptions[workflow],
           returnedPaths,
           filters,
         }).starts,

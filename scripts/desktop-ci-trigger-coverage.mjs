@@ -108,6 +108,15 @@ export function readEventPaths(document, eventName) {
   return Array.isArray(event.paths) ? event.paths : null;
 }
 
+export function readWorkflowEvents(document) {
+  const on = document?.on;
+  if (on == null) return [];
+  if (typeof on === "string") return [on];
+  if (Array.isArray(on)) return on.filter((event) => typeof event === "string");
+  if (typeof on === "object") return Object.keys(on);
+  return [];
+}
+
 export function nativeWorkflowStarts(changedPaths, filters) {
   if (!Array.isArray(filters) || filters.length === 0) return true;
   if (!Array.isArray(changedPaths) || changedPaths.length === 0) return false;
@@ -120,14 +129,20 @@ export function nativeWorkflowStarts(changedPaths, filters) {
  * file list is matched only against the files GitHub actually returned.
  */
 export function nativeGithubTriggerDecision(observation) {
+  const event = observation?.event;
+  const subscribedEvents = observation?.subscribedEvents;
+  if (
+    typeof event === "string" &&
+    Array.isArray(subscribedEvents) &&
+    !subscribedEvents.includes(event)
+  ) {
+    return { starts: false, reason: "event-not-subscribed" };
+  }
   const filters = observation?.filters;
   if (!Array.isArray(filters) || filters.length === 0) {
     return { starts: true, reason: "unfiltered" };
   }
-  if (
-    observation?.event === "push" &&
-    Number(observation?.commitCount) > 1000
-  ) {
+  if (event === "push" && Number(observation?.commitCount) > 1000) {
     return { starts: true, reason: "push-over-1000-commits" };
   }
   if (observation?.diffTimedOut === true) {

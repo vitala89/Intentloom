@@ -275,6 +275,11 @@ describe("desktop workflow trigger coverage", () => {
     expect(seaDoc.on.workflow_dispatch).toBeNull();
   });
 
+  it("keeps Dependency Review on pull requests only", () => {
+    expect(reviewDoc.on.push).toBeUndefined();
+    expect(Object.keys(reviewDoc.on)).toEqual(["pull_request"]);
+  });
+
   it("keeps Desktop Rust pull-request and main-push path lists aligned", () => {
     expect(rustPushPaths).toEqual(rustPrPaths);
     expect(rustDoc.on.push.branches).toEqual(["main"]);
