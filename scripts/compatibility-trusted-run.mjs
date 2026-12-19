@@ -4,10 +4,6 @@
  */
 
 import { readFileSync } from "node:fs";
-import {
-  establishTestedMergeProvenance,
-  loadCorroboratedArtifacts,
-} from "./compatibility-artifact-evidence.mjs";
 import { gitExecFile } from "./compatibility-change-diff.mjs";
 import { classifyRepositoryChange } from "./compatibility-change-impact.mjs";
 import {
@@ -100,6 +96,21 @@ function resolveRunBinding({
     headSha,
   });
   if (workflowRun.event !== "pull_request") {
+    if (!selected.ok || selected.sha !== String(headSha ?? "").toLowerCase()) {
+      return {
+        selected: {
+          ...selected,
+          ok: false,
+          errors: [
+            ...(selected.errors ?? []),
+            "push artifact evidence does not match the evaluated commit",
+          ],
+        },
+        mergeSha: headSha,
+        baseSha: null,
+        mergeParents: [],
+      };
+    }
     return {
       selected,
       mergeSha: headSha,
@@ -108,7 +119,12 @@ function resolveRunBinding({
     };
   }
   if (!selected.ok) {
-    return { selected, mergeSha: null, baseSha: null, mergeParents: [] };
+    return {
+      selected,
+      mergeSha: selected.sha,
+      baseSha: null,
+      mergeParents: [],
+    };
   }
   fetchSha(selected.sha, cwd);
   const mergeParents = readMergeParents({ mergeSha: selected.sha, cwd });
@@ -174,37 +190,11 @@ async function fetchRunEvidence({ workflowRun, repository, token, apiUrl }) {
   return { trustedWorkflow, jobsPage, pull, artifacts, runId };
 }
 
-async function corroborateBinding({
-  workflowRun,
-  repository,
-  token,
-  apiUrl,
-  binding,
-  headSha,
-  runId,
-  runAttempt,
-}) {
-  const loaded = await loadCorroboratedArtifacts({
-    apiUrl,
-    repository,
-    token,
-    selected: binding.selected.artifacts,
-    runId,
-    runAttempt,
-    headSha,
-    baseSha: binding.baseSha,
-  });
-  const provenance = establishTestedMergeProvenance({
-    event: workflowRun.event,
-    candidateSha: binding.mergeSha,
-    changeImpact: loaded.changeImpact,
-    mergeParents: binding.mergeParents,
-    headSha,
-  });
+function artifactMetadataEvidence(selected) {
   return {
-    ok: loaded.ok && provenance.ok,
-    verified: loaded.verified && provenance.verified,
-    errors: [...(loaded.errors ?? []), ...(provenance.errors ?? [])],
+    ok: selected.ok === true,
+    verified: selected.ok === true,
+    errors: selected.errors ?? [],
   };
 }
 
@@ -303,7 +293,7 @@ export async function evaluateCompatibilityRun({
     headSha,
     cwd,
   });
-  if (!binding.selected.ok || !binding.mergeSha || !binding.baseSha) {
+  if (!binding.baseSha || !binding.mergeSha) {
     return {
       result: unverifiedResult(
         binding.selected.errors ?? ["artifact evidence is unverified"],
@@ -314,16 +304,7 @@ export async function evaluateCompatibilityRun({
       runAttempt,
     };
   }
-  const artifactEvidence = await corroborateBinding({
-    workflowRun,
-    repository,
-    token,
-    apiUrl,
-    binding,
-    headSha,
-    runId: evidence.runId,
-    runAttempt,
-  });
+  const artifactEvidence = artifactMetadataEvidence(binding.selected);
   const published = await fetchPublishedChecks({
     apiUrl,
     repository,

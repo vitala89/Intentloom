@@ -13,6 +13,7 @@ import {
 import {
   TRUSTED_CHECK_NAME,
   TRUSTED_POLICY_VERSION,
+  independentMergeProvenance,
   verifyAttempt,
   verifyShaBinding,
   verifyWorkflowIdentity,
@@ -106,6 +107,28 @@ function evaluateArtifactAndCommands(input, errors) {
   return verified;
 }
 
+function finishTrustedEvaluation(input, errors) {
+  let verified = evaluateArtifactAndCommands(input, errors);
+  const provenance = independentMergeProvenance({
+    event: input.event,
+    headSha: input.headSha,
+    candidateSha: input.mergeSha,
+  });
+  if (!provenance.verified) {
+    verified = false;
+    errors.push(...provenance.errors);
+  }
+  const spoof = detectSpoofedAggregate({
+    checkRuns: input.checkRuns,
+    statuses: input.statuses,
+  });
+  if (!spoof.ok) errors.push(...spoof.errors);
+  return {
+    verified,
+    diagnosticOnly: provenance.diagnosticOnly === true || verified === false,
+  };
+}
+
 /**
  * Pure evaluation over already-fetched evidence. Fail closed.
  */
@@ -163,17 +186,11 @@ export function evaluateTrustedCompatibility(input) {
   });
   if (!jobs.ok) errors.push(...jobs.errors);
 
-  const verified = evaluateArtifactAndCommands(input, errors);
-
-  const spoof = detectSpoofedAggregate({
-    checkRuns: input.checkRuns,
-    statuses: input.statuses,
-  });
-  if (!spoof.ok) errors.push(...spoof.errors);
-
+  const finished = finishTrustedEvaluation(input, errors);
   return {
-    ok: errors.length === 0 && verified,
-    verified,
+    ok: errors.length === 0 && finished.verified,
+    verified: finished.verified,
+    diagnosticOnly: finished.diagnosticOnly,
     policyVersion: TRUSTED_POLICY_VERSION,
     checkName: TRUSTED_CHECK_NAME,
     required: false,

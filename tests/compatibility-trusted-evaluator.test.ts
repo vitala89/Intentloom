@@ -123,11 +123,31 @@ function evaluate(overrides: Record<string, unknown> = {}) {
 }
 
 describe("evaluateTrustedCompatibility", () => {
-  it("accepts a bound successful Compatibility run with matching commands", () => {
+  it("keeps a pull-request run diagnostic-only without independent merge provenance", () => {
     const result = evaluate();
-    expect(result.ok).toBe(true);
+    expect(result.ok).toBe(false);
+    expect(result.verified).toBe(false);
+    expect(result.diagnosticOnly).toBe(true);
     expect(result.required).toBe(false);
     expect(result.reducedModeActive).toBe(false);
+    expect(result.errors).toContain(
+      "pull request merge provenance lacks independent authoritative evidence",
+    );
+  });
+
+  it("accepts a bound successful push evaluation with matching commands", () => {
+    const result = evaluate({
+      event: "push",
+      workflowRun: workflowRun({ event: "push" }),
+      mergeSha: SAMPLE_HEAD,
+      mergeParents: [],
+      currentPullHeadSha: undefined,
+      currentPullBaseSha: undefined,
+      currentPullMergeSha: undefined,
+    });
+    expect(result.ok).toBe(true);
+    expect(result.verified).toBe(true);
+    expect(result.diagnosticOnly).toBe(false);
   });
 
   it("rejects a Compatibility run from another workflow path", () => {
@@ -165,7 +185,14 @@ describe("evaluateTrustedCompatibility", () => {
       workflowRun: workflowRun({ run_attempt: 2 }),
       jobs,
     });
-    expect(result.ok).toBe(true);
+    expect(result.errors.some((error) => error.includes("stale"))).toBe(false);
+    expect(
+      result.errors.filter(
+        (error) =>
+          error !==
+          "pull request merge provenance lacks independent authoritative evidence",
+      ),
+    ).toEqual([]);
   });
 
   it("rejects cancelled Compatibility conclusions and runner_id 0 jobs", () => {

@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B conservative provenance close
+
+- **Status:** partial. Conservative close on PR #744; independent
+  review pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
+- **Objective:** Close CI-O3B without treating artifact data as
+  independent pull-request merge provenance.
+- **Completed:** Reject contradictory artifact metadata. Remove
+  artifact download and zip processing. Keep pull-request
+  evaluation diagnostic-only unless independent merge evidence
+  exists. Never publish success for unverified provenance.
+  Record reduced mode and Ruleset migration as deferred.
+- **Validation:** Targeted evaluator tests; full repository
+  validation recorded on the pull request.
+- **Not completed / risks:** Evaluator still runs only after merge
+  to the default branch. Trusted status remains non-required.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
+
 ### 2026-12-19, CI-O3B remaining provenance corrections
 
 - **Status:** partial. Remaining review corrections on PR #744;
@@ -264,22 +285,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner rerun of failed jobs required.
 - **Next first action:** `gh run rerun 50197657808 --failed`, then
   confirm Node 24 success.
-
-### 2026-12-18, CI-O1 deduplicate Compatibility static checks
-
-- **Status:** complete. Merged on main as `75c04a2` (PR #739); Verify
-  Main Compatibility
-  [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
-  succeeded with CodeQL and Documentation.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/deduplicate-static-checks`,
-  [PR #739](https://github.com/vitala89/Intentloom/pull/739).
-- **Objective:** Run Compatibility lint, format, and no-base
-  `deps:check` only on Ubuntu Node 22 (CI-O1).
-- **Completed:** Six job names, typecheck, build, frozen install,
-  coverage artifact, and macOS sequencing preserved. Static steps run
-  only on Ubuntu Node 22.
-- **Validation:** Hosted Compatibility, Governance, and CodeQL on the
-  merge SHA; details in PR #739.
-- **Not completed / risks:** None for CI-O1. CI-O2 follows separately.
-- **Next first action:** Continue from the CI-O2 watch entry.

@@ -60,123 +60,10 @@ export function verifyWorkflowIdentity(run, expected) {
   return { ok: errors.length === 0, errors };
 }
 
-const TESTED_MERGE_ARTIFACT =
-  /^(change-impact|compatibility-aggregate)-(\d+)-(\d+)-([0-9a-f]{40})$/iu;
-
-function artifactExpired(artifact, now) {
-  if (artifact.expired === true) return "expired";
-  if (artifact.expired !== false) return "unverified";
-  if (
-    typeof artifact.expires_at === "string" &&
-    artifact.expires_at.length > 0
-  ) {
-    const expiresAt = Date.parse(artifact.expires_at);
-    if (!Number.isFinite(expiresAt) || expiresAt <= now) return "expired";
-  }
-  return null;
-}
-
-function inspectMergeArtifact(artifact, context) {
-  const name = typeof artifact?.name === "string" ? artifact.name : "";
-  const parsed = TESTED_MERGE_ARTIFACT.exec(name);
-  if (!parsed) return { skip: true };
-  if (parsed[2] !== String(context.runId)) {
-    return { error: `artifact run id mismatch: ${name}` };
-  }
-  const attempt = Number(parsed[3]);
-  if (!Number.isInteger(attempt) || attempt < 1) {
-    return { error: `artifact attempt is invalid: ${name}` };
-  }
-  if (attempt > Number(context.runAttempt)) {
-    return { error: `future-attempt artifact rejected: ${name}` };
-  }
-  if (attempt < Number(context.runAttempt)) return { skip: true };
-  const expiry = artifactExpired(artifact, context.now);
-  if (expiry === "expired") {
-    return { error: `expired artifact rejected: ${name}` };
-  }
-  if (expiry === "unverified") {
-    return { error: `artifact expiry is unverified: ${name}` };
-  }
-  if (String(artifact.workflow_run?.id ?? "") !== String(context.runId)) {
-    return { error: `artifact workflow run metadata mismatch: ${name}` };
-  }
-  if (
-    context.headSha &&
-    String(artifact.workflow_run?.head_sha ?? "").toLowerCase() !==
-      String(context.headSha).toLowerCase()
-  ) {
-    return { error: `artifact head SHA metadata mismatch: ${name}` };
-  }
-  if (!artifact.id) {
-    return { error: `artifact id is missing: ${name}` };
-  }
-  return {
-    accepted: {
-      id: artifact.id,
-      name,
-      kind: parsed[1],
-      sha: parsed[4].toLowerCase(),
-      digest: artifact.digest ?? null,
-    },
-  };
-}
-
-/**
- * Select current-attempt Compatibility artifacts. Names supply a candidate
- * SHA only. Callers must corroborate that candidate with artifact metadata,
- * downloaded content, and git parents before treating it as provenance.
- */
-export function resolveTestedMergeSha({
-  artifacts,
-  runId,
-  runAttempt,
-  headSha,
-  now = Date.now(),
-}) {
-  const errors = [];
-  if (!Array.isArray(artifacts)) {
-    return {
-      ok: false,
-      sha: null,
-      artifacts: [],
-      errors: ["run artifacts payload is missing"],
-    };
-  }
-  const current = [];
-  for (const artifact of artifacts) {
-    const inspected = inspectMergeArtifact(artifact, {
-      runId,
-      runAttempt,
-      headSha,
-      now,
-    });
-    if (inspected.skip) continue;
-    if (inspected.error) {
-      errors.push(inspected.error);
-      continue;
-    }
-    current.push(inspected.accepted);
-  }
-  const kinds = new Set(current.map((item) => item.kind));
-  if (!kinds.has("change-impact") || !kinds.has("compatibility-aggregate")) {
-    errors.push(
-      "tested merge commit cannot be resolved from current-attempt artifacts",
-    );
-    return { ok: false, sha: null, artifacts: current, errors };
-  }
-  const shas = [...new Set(current.map((item) => item.sha))];
-  if (shas.length !== 1) {
-    errors.push("run artifacts disagree on the tested merge commit");
-    return { ok: false, sha: null, artifacts: current, errors };
-  }
-  return {
-    ok: errors.length === 0,
-    sha: shas[0],
-    artifacts: current,
-    errors,
-  };
-}
+export {
+  independentMergeProvenance,
+  resolveTestedMergeSha,
+} from "./compatibility-artifact-evidence.mjs";
 
 export function boundBaseFromMergeParents({ mergeParents, headSha }) {
   const head = normalizeGitSha(headSha, "head");
@@ -322,7 +209,11 @@ export function publicationTargets({ event, headSha, mergeSha }) {
 }
 
 export function trustedPublication(result, { runId, runAttempt } = {}) {
-  if (result?.ok === true && result?.verified === true) {
+  if (
+    result?.ok === true &&
+    result?.verified === true &&
+    result?.diagnosticOnly !== true
+  ) {
     return {
       state: "success",
       description: `bound run ${runId} attempt ${runAttempt}`,

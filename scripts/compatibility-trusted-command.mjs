@@ -148,9 +148,12 @@ async function main(argv = process.argv) {
     runAttempt: outcome.runAttempt,
   });
 
-  if (!outcome.result.ok) {
+  if (!outcome.result.ok || outcome.result.verified !== true) {
     for (const error of outcome.result.errors ?? [])
       console.error(`✗ ${error}`);
+    if (outcome.result.diagnosticOnly) {
+      console.error("Trusted Compatibility evaluator remains diagnostic-only.");
+    }
     process.exit(1);
   }
   console.error("Trusted Compatibility evaluator passed.");
