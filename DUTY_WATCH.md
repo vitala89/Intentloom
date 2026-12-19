@@ -75,7 +75,9 @@ month, newest first. They are history, not current authority.
   runs. Diff timeout starts a workflow; truncated lists may omit
   matching paths. Jobs, pins, and event boundaries stay.
 - **Validation:** Local gates in the pull request. Exact-head
-  hosted CI is recorded there after the correction commit.
+  hosted CI on `0775cd06` succeeded for SEA three platforms,
+  Desktop Rust, Dependency Review, Compatibility, Governance,
+  and CodeQL.
 - **Not completed / risks:** Isolated protocol, catalog, lockfile,
   and docs-only hosted runs on the repaired filters are missing.
   Additional validation PRs need Owner approval. Truncated native
