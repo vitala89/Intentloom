@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B design review corrections
+
+- **Status:** partial. Design corrections on PR #743; independent
+  review and Owner approval pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-trusted-gate-design`,
+  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
+- **Objective:** Correct CI-O3B after review: skipped required
+  checks, producer provenance, spoofing, and commit binding.
+- **Completed:** Recorded that a skipped required job reports
+  Success and cannot be used as a merge barrier. Required trusted
+  execution to prove workflow path, id, event, run, attempt, and
+  step contract. Added anti-spoof rules for the aggregate check.
+  Bound PR head, base, and tested merge commit. Added matching
+  adversarial cases. If provenance cannot be proven, retain full
+  verification. No workflow, Ruleset, or reduced-mode change.
+- **Validation:** GitHub required-check and skip documentation;
+  PR #743 head/base/merge SHAs; local gates in the pull request.
+- **Not completed / risks:** Design remains unapproved. Trusted
+  producer and publication path are unproven on this repository.
+- **Next first action:** Independent review of the corrected
+  design. Do not implement, migrate the Ruleset, activate reduced
+  mode, or merge.
+
 ### 2026-12-19, CI-O3B trusted gate design
 
 - **Status:** partial. Design PR prepared; independent review and
@@ -269,32 +293,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** None for the correction. B6 follows
   separately.
 - **Next first action:** Continue from the B6 watch entry.
-
-### 2026-12-15, P2.B5 engineering conformance extraction
-
-- **Status:** complete. Merged on main as `2b5ea351`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-engineering-conformance`,
-  [PR #734](https://github.com/vitala89/Intentloom/pull/734).
-- **Objective:** Extract remaining engineering conformance contracts
-  under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B4 as merged
-  ([PR #733](https://github.com/vitala89/Intentloom/pull/733) /
-  `981d902d`). Stage A locked policy, timeline, and report validators
-  through the public API, barrel 3827/4100, zero protocol SCCs. Stage B
-  moved thirteen contracts and three validators to
-  `engineering-conformance/engineering-conformance-report.ts` (358/369),
-  decomposed the two oversized validators under the 80-line limit, and
-  lowered `index.ts` to 3534/3801 with explicit re-exports only; no
-  subpath; helpers stay private. Public API and Neutron topology
-  preserved. Merged AI Infrastructure Assurance roadmap from
-  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (442 files, 3657 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** Independent review requested a precedence
-  correction after merge; see the newer correction entry.
-- **Next first action:** Continue from the correction watch entry.

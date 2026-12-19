@@ -7,10 +7,12 @@ jobs; Verify Main Compatibility succeeded on rerun attempt 2 of
 CI-O3 shadow merged on main (`2cb71030`, PR #742; policy
 `ci-o3-shadow-3`; all six jobs still run; reduced mode not active).
 CI-O3B trusted-gate and Ruleset-migration design is proposed in this
-document and is not approved. Revision 1 design merged in PR #738
-(`e544696`). Later slices (CI-O4 through CI-O6) remain proposed until
-separately authorized. No Ruleset changes in CI-O1, CI-O2, CI-O3
-shadow, or this CI-O3B design.
+document, corrected after review of PR #743, and is not approved.
+Revision 1 design merged in PR #738 (`e544696`). Later slices
+(CI-O4 through CI-O6) remain proposed until separately authorized.
+No Ruleset changes in CI-O1, CI-O2, CI-O3 shadow, or this CI-O3B
+design. If trustworthy enforcement cannot be established, retain
+full verification.
 
 ## 1. Scope and requirements
 
@@ -394,25 +396,52 @@ Compatibility jobs; path-filtering required workflows; executing
 untrusted code under `pull_request_target` or `workflow_run`;
 changing product behavior, coverage thresholds, or publication.
 
-#### Observed GitHub binding facts
+#### Observed GitHub binding and enforcement facts
 
 GitHub documents that `pull_request` uses the workflow from the merge
 ref and sets `GITHUB_SHA` to the merge commit, while the pull-request
-head SHA is `github.event.pull_request.head.sha`. Intentloom's CI-O3
-PR run [50401802466](https://github.com/vitala89/Intentloom/actions/runs/50401802466)
-recorded job `head_sha` equal to PR head `ca09d370`. Artifact names
-in the current workflow use `github.sha`. The trusted evaluator must
-name one checked commit explicitly: the pull-request head SHA for PR
-events, and `github.sha` for `main` pushes. Mixing merge-commit SHA
-and head SHA fails closed.
+head SHA is `github.event.pull_request.head.sha`. Compatibility jobs
+on PR #743 recorded `head_sha` equal to PR head `6000c216`. The
+tested merge commit for that run is `0e64c92f`, whose parents are
+base `2cb71030` and head `6000c216`. Artifact names in the current
+workflow use `github.sha`. Binding only the head SHA is insufficient:
+a later base movement creates a new merge commit that the previous
+run did not test.
+
+GitHub documents that required checks must pass on the commit the
+pull-request status box evaluates. If the test merge commit has a
+status, that merge commit must pass. If it has no status, the head
+commit must pass. The trusted evaluator must record and bind PR
+head, PR base, and the actual tested merge commit. A verdict for
+another head, base, or merge commit is not evidence.
 
 GitHub documents that `pull_request_target` and `workflow_run` run in
 the default-branch context. Their `GITHUB_SHA` is the last commit on
-the default branch, not the pull-request head. A required status
-check for a pull request must appear on the pull-request head SHA.
-The native Actions check from those events therefore cannot be the
-required PR context unless a Checks API (or equivalent commit-status)
-publication targets the checked head SHA.
+the default branch. GitHub also documents that checks created by
+workflow jobs satisfy a pull-request Ruleset only when the workflow
+was triggered by `push`, `pull_request`, `pull_request_review`,
+`pull_request_target`, `deployment`, or `deployment_status`.
+`workflow_run` is not in that list. A native `workflow_run` job check
+therefore cannot be assumed to satisfy a required pull-request
+context.
+
+GitHub documents that `GITHUB_TOKEN` Checks API publication can leave
+a required check `Expected` even after the check run succeeded,
+because the run may attach to the wrong check suite. GitHub
+recommends reporting through a workflow job check, a commit status,
+or a GitHub App token. Job-name uniqueness alone does not identify
+the producer.
+
+GitHub documents that a skipped job reports Success and does not
+block merge, even when that job name is a required check. Keeping
+the six Compatibility names required does **not** prevent a skipped
+cell from merging. The earlier CI-O3B text that treated remaining
+required names as a skip barrier was incorrect.
+
+Anyone with write permission can set a status. A Ruleset can pin a
+required check to one GitHub App, but GitHub Actions is one app for
+every workflow in the repository. App pinning is necessary and not
+sufficient.
 
 `workflow_run` `requested` does not fire on re-run. Evaluation must
 use `completed` and bind the triggering run's attempt.
@@ -427,49 +456,71 @@ required gate must page until complete or fail closed.
 Keep Compatibility as the untrusted execution workflow: it may run
 PR code, including tests. Add a separate **trusted Compatibility
 evaluator** whose workflow file is loaded only from the default
-branch.
+branch. Untrusted PR workflow YAML can keep the six job names and
+still skip the real commands. Job names and `success` conclusions
+are therefore insufficient.
 
-Recommended trigger: `workflow_run` of Compatibility, type
-`completed`. The evaluator:
+Trusted execution requirements:
 
-1. Checks out only the default-branch commit (`github.sha` of the
-   `workflow_run` event). It never checks out the triggering head
-   for execution.
-2. Fetches Git objects for the bound base and head SHAs and diffs
-   them as data. It does not run package scripts, tests, or
-   lockfile installs from the head tree.
-3. Recomputes classification with default-branch policy scripts.
-   Shadow artifacts may be compared as advisory evidence; a mismatch
-   fails closed once the trusted check is required. Artifacts are
-   never executed.
-4. Loads the triggering run's latest jobs, pages the jobs API, and
-   evaluates the canonical required set for that run and attempt.
-5. Publishes a check named `Compatibility aggregate` on the checked
-   head SHA. The native `workflow_run` job check, which lands on the
-   default-branch SHA, is not the required context.
-6. Uses least privilege: `contents: read`, `actions: read`,
-   `checks: write`. No secrets other than `GITHUB_TOKEN`. No cache
-   restore from the untrusted run. No `pnpm install` of the head.
+1. Load the evaluator workflow from the default branch only. Never
+   execute head-tree scripts, lockfiles, or artifacts.
+2. Identify the triggering Compatibility run by workflow `path`
+   `.github/workflows/compatibility.yml`, workflow id, event
+   (`pull_request` or `push`), repository, head repository, run id,
+   and run attempt. A same-named job from another workflow is not
+   evidence.
+3. Bind PR head SHA, PR base SHA, and the tested merge commit. For
+   `pull_request`, resolve the merge commit GitHub actually checked
+   out. Its parents must be the bound base and head. If the merge
+   commit cannot be resolved, fail closed.
+4. Recompute the base/head diff with default-branch policy scripts.
+5. Evaluate the latest Compatibility jobs for that run. Page the
+   jobs API to completion. For each expected cell, require the
+   trusted step contract: expected step names ran with `success`,
+   and CI-O1 skipped static steps remain skipped only on the cells
+   where the default-branch workflow skips them. A job that kept
+   the required name but skipped `pnpm test` or coverage is a
+   failure.
+6. Produce the required verdict through a check whose producer can
+   be proven. Prefer a dedicated job on a default-branch
+   `pull_request_target` workflow, because that event is eligible
+   for pull-request required checks and the job check is created in
+   the correct suite. `workflow_run` may collect evidence, but its
+   native job check must not be treated as a required pull-request
+   context unless hosted proof shows GitHub evaluates it for the
+   PR. Do not publish the required result with a `GITHUB_TOKEN`
+   Checks API call unless hosted proof shows the required check
+   does not remain `Expected`.
+7. Least privilege: `contents: read`, `actions: read`, and
+   `statuses: write` only if a commit status is the proven
+   publication path. No secrets other than `GITHUB_TOKEN`. No cache
+   restore from the untrusted run.
 
-`push` to `main` is evaluated the same way, with the checked SHA
-equal to the `main` commit. Main verification never reuses a PR
-status.
+If any of these provenance or publication properties cannot be
+demonstrated on this repository, retain full verification: all six
+Compatibility jobs continue to run, remain required, and no cell is
+skipped.
+
+`push` to `main` is evaluated the same way. The checked commit is
+the `main` SHA. Main verification does not reuse a PR status.
 
 ```mermaid
 flowchart TD
     PR[Pull request or main push] --> C[Compatibility workflow from event ref]
-    C --> J[Six OS/Node jobs always run until reduced mode]
+    C --> J[Six OS/Node jobs run; none skipped while names stay required]
     C --> S[Shadow classifier and aggregate: non-required]
-    C --> W[workflow_run completed]
-    W --> T[Trusted evaluator from default branch]
+    C --> T[Default-branch trusted evaluator]
+    T --> B[Bind head, base, and tested merge commit]
+    T --> P[Verify workflow path, id, event, run, attempt]
     T --> D[Recompute diff with base-side policy]
-    T --> E[Bind repo, head SHA, run id, attempt]
-    T --> R[Read latest Compatibility jobs]
-    D --> G[Fail-closed aggregate decision]
-    E --> G
+    T --> R[Read latest jobs and step contract]
+    B --> G[Fail-closed aggregate decision]
+    P --> G
+    D --> G
     R --> G
-    G --> K[Checks API: Compatibility aggregate on checked SHA]
-    K --> M[Ruleset: existing required checks remain until staged removal]
+    G --> K[Producer-bound required check]
+    K --> M[Keep six required names until skip-safe migration]
+    G --> F[If provenance cannot be proven: retain full verification]
 ```
 
 Rejected or deferred alternatives:
@@ -480,15 +531,22 @@ Rejected or deferred alternatives:
   Insufficient: the PR can still change that workflow YAML.
 - `pull_request_target` that checks out or runs PR code. Rejected:
   GitHub documents this as a pwn-request class vulnerability.
-- `pull_request_target` without executing PR code, polling until
-  Compatibility finishes. Deferred: polling races and timeouts are
-  harder to bound than `workflow_run` `completed`. Revisit only if
-  Checks API publication from `workflow_run` cannot appear on the
-  PR head SHA in this repository.
+- `workflow_run` as the required-check producer. Deferred: GitHub
+  documents that `workflow_run` job checks are not evaluated for
+  pull-request Rulesets. Revisit only with hosted proof that the
+  published result is evaluated for the PR and bound to head, base,
+  and merge commit.
+- `GITHUB_TOKEN` Checks API as the required-check publisher.
+  Deferred: GitHub documents that such check runs can remain
+  `Expected`.
 - Make the existing shadow check required. Rejected: it is
   PR-controlled and named as shadow.
+- Treat remaining required job names as a barrier against skipped
+  cells. Rejected: GitHub treats a skipped required job as Success.
 - Organization required workflows. Unavailable as the primary
   control: this repository is a user repository.
+- Rely on job name and `success` conclusion alone. Rejected: a PR
+  can keep the name and skip the real steps.
 
 The trusted workflow file exists on the default branch only after
 its implementation PR merges. Until then the six Compatibility jobs
@@ -499,15 +557,18 @@ itself is still gated by those six names.
 
 Every trusted verdict records and checks:
 
-| Field           | Source                                     | Fail-closed rule                                          |
-| --------------- | ------------------------------------------ | --------------------------------------------------------- |
-| Repository      | `GITHUB_REPOSITORY` and the triggering run | Missing or unequal values reject                          |
-| Checked commit  | PR head SHA, or `main` push SHA            | Job `head_sha` and evidence `headSha` must match          |
-| Base commit     | PR base SHA, or push `before` SHA          | Missing, null, or unreliable base selects full or rejects |
-| Workflow run id | Triggering Compatibility `run_id`          | Jobs and evidence from another run reject                 |
-| Run attempt     | Triggering Compatibility `run_attempt`     | Missing attempt rejects; stale artifacts reject           |
-| Policy version  | Default-branch policy                      | Unknown version rejects                                   |
-| Required jobs   | Canonical names in default-branch policy   | Classifier lists cannot shrink or rename the set          |
+| Field               | Source                                                             | Fail-closed rule                                                  |
+| ------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Repository          | `GITHUB_REPOSITORY` and the triggering run                         | Missing or unequal values reject                                  |
+| Head commit         | PR head SHA, or `main` push SHA                                    | Job `head_sha` and evidence `headSha` must match                  |
+| Base commit         | PR base SHA, or push `before` SHA                                  | Missing, null, stale, or unreliable base rejects                  |
+| Tested merge commit | `pull_request` merge commit GitHub checked out                     | Parents must be the bound base and head; unresolved merge rejects |
+| Workflow identity   | Path, workflow id, and event of the triggering run                 | Another workflow or event rejects                                 |
+| Workflow run id     | Triggering Compatibility `run_id`                                  | Jobs and evidence from another run reject                         |
+| Run attempt         | Triggering Compatibility `run_attempt`                             | Missing attempt rejects; stale artifacts reject                   |
+| Check producer      | Trusted evaluator workflow path, id, event, and GitHub Actions app | Same check name from another producer rejects                     |
+| Policy version      | Default-branch policy                                              | Unknown version rejects                                           |
+| Required jobs       | Canonical names plus step contract in default-branch policy        | Name or conclusion alone is insufficient                          |
 
 While reduced mode is inactive, the canonical set remains the six
 current OS/Node names, including the Ubuntu Node 22 static-check
@@ -520,13 +581,38 @@ Shadow job names must not become required names. The required
 trusted name is `Compatibility aggregate`, distinct from
 `Compatibility aggregate (shadow)`.
 
+#### Check-producer provenance and anti-spoofing
+
+A required check is trusted only when all of the following hold:
+
+- The check name is `Compatibility aggregate`.
+- The producer is the default-branch trusted evaluator workflow,
+  identified by path, workflow id, and eligible event.
+- The GitHub App is GitHub Actions, and the Ruleset pins that app
+  as the expected source. App pinning alone is not enough, because
+  every repository workflow uses the same app.
+- Exactly one latest check or status with that name exists on the
+  evaluation commit. A second producer with the same name fails
+  closed.
+- The check records the bound head, base, merge commit, run id,
+  and attempt.
+
+A pull-request workflow that adds a job named
+`Compatibility aggregate`, a commit status with that context, or a
+replayed check from another run is spoofing. The evaluator and the
+Ruleset must reject it. If this repository cannot distinguish the
+trusted producer from a same-named untrusted producer, do not make
+the aggregate the sole Compatibility gate and retain full
+verification.
+
 #### Fail-closed behavior and safe reruns
 
 The trusted evaluator fails closed when any of the following holds:
 Compatibility `conclusion` is not `success`; a required latest job
 is missing, incomplete, failed, cancelled, timed out, or
 unexpectedly skipped; job identities are duplicated; evidence schema
-is incomplete; repository, SHA, run, or attempt binding fails;
+is incomplete; repository, head, base, merge-commit, run, attempt,
+or producer binding fails;
 jobs API pagination is incomplete; policy scripts are missing from
 the default-branch checkout; classification cannot be recomputed;
 or the published check cannot be attached to the checked SHA.
@@ -576,11 +662,28 @@ automated tests and hosted negative evidence for at least:
 - Missing, failed, cancelled, skipped, and `runner_id` 0 jobs.
 - Path, mode, and rename attacks already covered by CI-O3, plus
   executable content disguised as docs.
-- Check publication on the default-branch SHA instead of the PR
-  head SHA.
+- Check publication on the default-branch SHA, the head SHA only,
+  or a stale merge commit after the base moved.
+- Binding that accepts head SHA while ignoring base or merge
+  commit, or a merge commit whose parents are not the bound pair.
 - Pagination or truncated jobs payloads.
 - `workflow_run` from a cancelled Compatibility run.
 - Fork pull requests: evaluator still must not execute head code.
+- Required job that keeps its name and `success` conclusion after
+  the PR rewrites the step to skip tests or coverage.
+- Compatibility job produced by a different workflow path or id.
+- Spoofed `Compatibility aggregate` job, commit status, or check
+  run from the pull-request workflow or another app.
+- Two producers publishing `Compatibility aggregate` on the same
+  commit.
+- Ruleset source left as any source, or pinned only to GitHub
+  Actions, while an untrusted workflow emits the same name.
+- Skipped required Compatibility job treated by GitHub as Success
+  while the design still expected the required name to block merge.
+- `workflow_run` native check assumed to satisfy a pull-request
+  required context.
+- `GITHUB_TOKEN` Checks API publication that leaves the required
+  check `Expected`.
 
 Hosted proof on a representative PR must show that a deliberately
 weakened PR-side shadow gate cannot make `Compatibility aggregate`
@@ -609,16 +712,25 @@ explicit Owner administrative action where settings change:
    `Compatibility aggregate` while keeping the six OS/Node names
    and the existing Governance and CodeQL names. Verify on a
    representative PR and on `main`.
-4. **Reduced-mode implementation.** Separate reviewed PR, still
-   with the six names required, so skipped cells cannot merge.
+4. **Reduced-mode implementation.** Separate reviewed PR. While
+   any of the six Compatibility names remain required, those jobs
+   must still run and conclude `success`. A skipped required job
+   reports Success on GitHub and would not block merge. Reduced
+   mode therefore cannot skip a cell until the Owner, in the same
+   coordinated settings change, removes that cell's required name
+   and leaves `Compatibility aggregate` required. If that
+   coordination or the trusted producer proof is unavailable,
+   retain full verification.
 5. **Remove obsolete individual Compatibility contexts.** Only
-   after reduced-mode evidence, trusted-gate evidence, and a
-   separate explicit Owner decision. Governance and both CodeQL
-   contexts stay required.
+   after reduced-mode evidence, trusted-gate evidence, producer
+   proof, and a separate explicit Owner decision. Governance and
+   both CodeQL contexts stay required.
 
 Never remove a required check before its replacement has been
-demonstrated on the same class of event. No agent edits Ruleset or
-branch-protection settings.
+demonstrated on the same class of event. Never skip a still-required
+Compatibility job. No agent edits Ruleset or branch-protection
+settings. If trustworthy enforcement cannot be established, retain
+full verification and keep the six names required.
 
 #### Reduced-mode activation, metrics, and rollback
 
@@ -630,10 +742,13 @@ Reduced mode stays inactive until all of the following are true:
 - Adversarial suite green, including the hosted weakened-shadow
   negative case.
 - Trusted check added to the Ruleset while the six Compatibility
-  names remain required.
+  names remain required, with the expected GitHub App pinned and
+  the trusted producer proven.
 - Full-mode trusted verdicts agree with the six required jobs on
   representative docs-only, mixed, workflow, and product PRs, and
-  on `main`.
+  on `main`, including head, base, and merge-commit binding.
+- Implementation proved that skipped required jobs are not used as
+  a merge barrier.
 - False `reduced_candidate` count on sensitive or unknown fixtures
   is zero.
 - Explicit Owner decision in a later PR to enable reduced
@@ -731,14 +846,14 @@ sequenceDiagram
     participant H as GitHub event
     participant C as Compatibility jobs
     participant T as Default-branch evaluator
-    participant G as Bound aggregate check
-    H->>C: Run current required cells
-    C-->>T: workflow_run completed
-    T->>T: Recompute policy from default branch
-    T->>C: Read latest jobs for run and attempt
-    alt Binding and required jobs succeed
-        T->>G: Publish success on checked SHA
-    else Failure, missing result, cancellation, or mismatch
+    participant G as Producer-bound aggregate check
+    H->>C: Run required cells without skipping still-required jobs
+    C-->>T: Completed Compatibility run
+    T->>T: Bind head, base, merge commit, and producer
+    T->>C: Verify job names and step contract
+    alt Binding, provenance, and required jobs succeed
+        T->>G: Publish success for the bound commits
+    else Skip, spoof, missing result, or mismatch
         T->>G: Publish failure; do not pass
     end
 ```
@@ -767,8 +882,8 @@ installation without approval.
 - Check every aggregate failure, unexpected skip, cancellation and
   missing result; prove that required context names cannot collide.
 - After CI-O3B approval, execute the adversarial cases in that
-  section, including PR-side policy rewrites and Checks API
-  publication on the bound head SHA.
+  section, including PR-side policy rewrites, skipped required
+  jobs, producer spoofing, and head/base/merge-commit binding.
 - Verify static failure, dependency cycle, coverage failure, build
   failure and platform test failure still block the applicable gate.
 - Verify Desktop and dependency-review trigger coverage with
@@ -814,11 +929,21 @@ RAID:
   (high severity). Shadow gate; trusted evaluator; Owner verifies
   settings; staged migration and rollback.
 - Risk: trusted event publishes its native check on the default-branch
-  SHA (high severity). Bind the required context to the checked head
-  SHA through the Checks API; fail closed if publication misses.
+  SHA (high severity). Bind head, base, and tested merge commit;
+  fail closed if publication misses the evaluated commit.
+- Risk: skipped required jobs report Success (high severity). Do
+  not skip a still-required Compatibility cell. Remove the
+  individual name only in the same Owner change that leaves the
+  trusted aggregate required.
+- Risk: spoofed aggregate check or same-named untrusted producer
+  (high severity). Bind producer path, workflow id, event, and
+  app; reject duplicates. If provenance cannot be proven, retain
+  full verification.
 - Risk: `workflow_run` or `pull_request_target` executes PR code
   (high severity). Checkout default branch only; treat head trees
   and artifacts as data.
+- Risk: job name and success conclusion accepted without step
+  provenance (high severity). Require the trusted step contract.
 - Risk: lost cross-platform regression detection (high severity).
   Preserve full verification for sensitive/unknown changes and
   scheduled/manual full runs; compare actual evidence.

@@ -318,8 +318,10 @@ policy. It is not the local pre-push command.
   evidence. It rejects missing, failed, cancelled, unexpectedly skipped,
   stale, or mismatched results. Those shadow jobs execute pull-request
   checkout scripts and are not Ruleset-required. Reduced verification is
-  not active. CI-O3B proposes a default-branch trusted evaluator; that
-  design is not approved or implemented.
+  not active. CI-O3B proposes a default-branch trusted evaluator with
+  producer provenance and head/base/merge-commit binding; that design
+  is not approved or implemented. If that enforcement cannot be
+  established, full Compatibility verification remains required.
   Base-relative dependency validation stays in Governance. The workflow
   does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and
