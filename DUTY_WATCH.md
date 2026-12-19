@@ -58,6 +58,81 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B command provenance correction
+
+- **Status:** partial. Design correction on PR #743; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-trusted-gate-design`,
+  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
+- **Objective:** Close the remaining CI-O3B trust-boundary gap:
+  step names are not proof that tests ran.
+- **Completed:** Required the trusted evaluator to verify executed
+  workflow `run`/`uses` commands and executable verification
+  configuration, not only step names and conclusions. Added a
+  no-op adversarial case that preserves job and step names.
+  Reconciled Section 5 publication with head, base, and tested
+  merge-commit binding. If that enforcement cannot be
+  demonstrated, retain full verification. No workflow, Ruleset, or
+  reduced-mode change.
+- **Validation:** Current Compatibility commands and
+  `package.json` test scripts; local gates in the pull request.
+- **Not completed / risks:** Design remains unapproved. Command
+  and configuration provenance are unproven on this repository.
+- **Next first action:** Independent review of the corrected
+  design. Do not implement, migrate the Ruleset, activate reduced
+  mode, or merge.
+
+### 2026-12-19, CI-O3B design review corrections
+
+- **Status:** partial. Design corrections on PR #743; independent
+  review and Owner approval pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-trusted-gate-design`,
+  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
+- **Objective:** Correct CI-O3B after review: skipped required
+  checks, producer provenance, spoofing, and commit binding.
+- **Completed:** Recorded that a skipped required job reports
+  Success and cannot be used as a merge barrier. Required trusted
+  execution to prove workflow path, id, event, run, attempt, and
+  step contract. Added anti-spoof rules for the aggregate check.
+  Bound PR head, base, and tested merge commit. Added matching
+  adversarial cases. If provenance cannot be proven, retain full
+  verification. No workflow, Ruleset, or reduced-mode change.
+- **Validation:** GitHub required-check and skip documentation;
+  PR #743 head/base/merge SHAs; local gates in the pull request.
+- **Not completed / risks:** Design remains unapproved. Trusted
+  producer and publication path are unproven on this repository.
+- **Next first action:** Independent review of the corrected
+  design. Do not implement, migrate the Ruleset, activate reduced
+  mode, or merge.
+
+### 2026-12-19, CI-O3B trusted gate design
+
+- **Status:** partial. Design PR prepared; independent review and
+  Owner approval pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `docs/ci-trusted-gate-design`,
+  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
+- **Objective:** CI-O3B — design a trusted Compatibility gate and
+  staged Ruleset migration without implementation.
+- **Completed:** Verified main `2cb71030`. CI-O3 PR and Verify Main
+  Compatibility succeeded, including both shadow jobs. Reconciled
+  CI-O2 Verify Main: attempt 1 cancelled; attempt 2 of run
+  50197657808 succeeded. Updated the existing CI optimization
+  design with trusted execution, SHA/run/attempt binding,
+  fail-closed reruns, adversarial tests, staged Ruleset migration,
+  reduced-mode criteria, metrics, and rollback. No workflow,
+  Ruleset, or reduced-mode change.
+- **Validation:** Hosted CI on `2cb71030` and `ca09d370`; Ruleset
+  API required contexts; local gates recorded in the pull request.
+- **Not completed / risks:** Design is unapproved. Shadow jobs still
+  execute pull-request scripts. Six Compatibility names remain
+  required.
+- **Next first action:** Independent design review, then explicit
+  Owner approval. Do not implement, migrate the Ruleset, activate
+  reduced mode, or merge.
+
 ### 2026-12-18, CI-O3 shadow evidence and attempt binding
 
 - **Status:** partial. Hardening on PR #742; independent review and
@@ -219,81 +294,3 @@ month, newest first. They are history, not current authority.
   Compatibility, Documentation, and CodeQL succeeded on `528216c9`.
 - **Not completed / risks:** None for B6. B7 follows separately.
 - **Next first action:** Continue from the B7 watch entry.
-
-### 2026-12-15, P2.B5 independent review correction
-
-- **Status:** complete for the precedence correction. Merged on main as
-  `87771a63`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `fix/protocol-engineering-condition-precedence`,
-  [PR #735](https://github.com/vitala89/Intentloom/pull/735).
-- **Objective:** Restore baseline rejection precedence after B5
-  extraction ([PR #734](https://github.com/vitala89/Intentloom/pull/734)
-  merged as `2b5ea351`).
-- **Completed:** Separated condition-type validation from optional
-  condition-field parsing so `condition.sequence` runs at the original
-  condition property position after severity, remediation, ruleId,
-  caseType, and title. Added five precedence regression tests. Audited
-  timeline and report helpers: no equivalent precedence change. Module
-  size 369/381; helpers remain private and under the 80-line limit.
-- **Validation:** Focused engineering tests; `pnpm deps:check`; graph
-  checks via characterization; full gate evidence in the correction PR.
-  Post-merge Compatibility, Documentation, and CodeQL succeeded on
-  `87771a63`.
-- **Not completed / risks:** None for the correction. B6 follows
-  separately.
-- **Next first action:** Continue from the B6 watch entry.
-
-### 2026-12-15, P2.B5 engineering conformance extraction
-
-- **Status:** complete. Merged on main as `2b5ea351`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-engineering-conformance`,
-  [PR #734](https://github.com/vitala89/Intentloom/pull/734).
-- **Objective:** Extract remaining engineering conformance contracts
-  under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B4 as merged
-  ([PR #733](https://github.com/vitala89/Intentloom/pull/733) /
-  `981d902d`). Stage A locked policy, timeline, and report validators
-  through the public API, barrel 3827/4100, zero protocol SCCs. Stage B
-  moved thirteen contracts and three validators to
-  `engineering-conformance/engineering-conformance-report.ts` (358/369),
-  decomposed the two oversized validators under the 80-line limit, and
-  lowered `index.ts` to 3534/3801 with explicit re-exports only; no
-  subpath; helpers stay private. Public API and Neutron topology
-  preserved. Merged AI Infrastructure Assurance roadmap from
-  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (442 files, 3657 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** Independent review requested a precedence
-  correction after merge; see the newer correction entry.
-- **Next first action:** Continue from the correction watch entry.
-
-### 2026-12-14, P2.B4 workflow reports extraction
-
-- **Status:** complete for B4 delivery. Merged on main as `981d902d`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-workflow-reports`,
-  [PR #733](https://github.com/vitala89/Intentloom/pull/733).
-- **Objective:** Extract the remaining workflow report validators under
-  Owner-authorized Revision 4 ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B3 as merged
-  ([PR #731](https://github.com/vitala89/Intentloom/pull/731) /
-  `88951ba`). Stage A locked all four validators through the public API,
-  barrel 4109/4394, zero protocol SCCs. Stage B moved eight interfaces
-  and four validators to
-  `workflow-summary/workflow-summary-reports.ts` (324/336) and lowered
-  `index.ts` to 3827/4100 with explicit re-exports only; no subpath; B3
-  transition module untouched; no premature shared abstractions. Public
-  API and Neutron topology preserved. Parallel PR #732 left out of scope.
-- **Validation:** Stage A contracts re-run; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (438 files, 3652 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Evidence in the
-  pull request.
-- **Not completed / risks:** None for B4. Continue from the B5 entry.
-- **Next first action:** Continue from the B5 watch entry.

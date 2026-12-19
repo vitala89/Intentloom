@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-18.
+Last verified: 2026-12-19.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -120,21 +120,28 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O2 merged; Verify Main incomplete; CI-O3 shadow hardening; P2 paused after B7.**
+1. **CI-O3 shadow merged; CI-O3B design awaits review; P2 paused after B7.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    is merged ([PR #738](https://github.com/vitala89/Intentloom/pull/738) as
    `e544696`). CI-O1 is merged and verified on main
    ([PR #739](https://github.com/vitala89/Intentloom/pull/739) as
    `75c04a2`). CI-O2 is merged on main
    ([PR #741](https://github.com/vitala89/Intentloom/pull/741) as
-   `77e41355`) retaining sequential macOS jobs, but Compatibility run
-   [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808)
-   cancelled `macos-latest / Node 24` (`runner_id` 0); Owner must rerun
-   failed jobs before Verify Main is complete. CI-O3 shadow
-   classifier/aggregate gate hardening (`ci-o3-shadow-3`) is in
-   [PR #742](https://github.com/vitala89/Intentloom/pull/742); all six
-   Compatibility jobs still run; reduced mode and Ruleset migration are
-   not authorized. Do not start CI-O4 or later until authorized. P1 is
+   `77e41355`) retaining sequential macOS jobs; Verify Main
+   Compatibility succeeded on rerun of
+   [50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808).
+   CI-O3 shadow classifier/aggregate gate (`ci-o3-shadow-3`) is merged
+   and Verify Main succeeded
+   ([PR #742](https://github.com/vitala89/Intentloom/pull/742) as
+   `2cb71030`); all six Compatibility jobs still run and remain
+   required. CI-O3B trusted-gate and Ruleset-migration design is
+   proposed and corrected in that document, including command and
+   configuration provenance; independent review and Owner approval
+   are pending. If trustworthy enforcement cannot be established,
+   full verification is retained. Reduced mode and Ruleset
+   migration are not
+   authorized. Do not start CI-O3B implementation, CI-O4, or later
+   until authorized. P1 is
    complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
