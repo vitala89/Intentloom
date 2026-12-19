@@ -60,10 +60,11 @@ month, newest first. They are history, not current authority.
 
 ### 2026-12-19, CI-O4B Desktop CI trigger coverage repair
 
-- **Status:** partial. Implementation on
-  `ci/desktop-trigger-coverage`; independent review pending.
+- **Status:** partial. Implementation on PR #746; independent
+  review pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/desktop-trigger-coverage`.
+- **Branch / PR:** `ci/desktop-trigger-coverage`,
+  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
 - **Objective:** Widen Desktop SEA, Desktop Rust, and Dependency
   Review path filters to the missing CI-O4A inputs without
   reducing verification.
@@ -71,16 +72,17 @@ month, newest first. They are history, not current authority.
   Existing jobs, platforms, smoke probes, integrity assertions,
   security thresholds, and action pins stay. No SEA main-push
   trigger. CI-O3B remains diagnostic-only.
-- **Validation:** YAML parse; fixture tests; `pnpm verify` (453
-  files, 3828 passed, 3 skipped); `pnpm deps:check`;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Hosted CI and representative
-  protocol, catalog, lockfile, and docs-only evidence still
-  pending. Native filters can still skip a workflow on a
-  truncated GitHub diff. A non-started run is not passed.
-- **Next first action:** Open the pull request, collect exact-head
-  hosted CI, then independent review. Do not merge or start
-  CI-O5.
+- **Validation:** Local gates in the pull request. Exact-head
+  hosted CI on `a21a64c1` succeeded for SEA three platforms,
+  Desktop Rust, Dependency Review, Compatibility, Governance,
+  and CodeQL.
+- **Not completed / risks:** Isolated catalog-only hosted
+  evidence after the repair is missing. Native filters can still
+  skip a workflow on a truncated GitHub diff. Diagnostic
+  `Compatibility aggregate` remains non-required and unverified
+  for pull-request merge provenance.
+- **Next first action:** Independent review of PR #746. Do not
+  merge or start CI-O5.
 
 ### 2026-12-19, CI-O4A path-filter fallback correction
 
