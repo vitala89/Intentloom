@@ -199,16 +199,17 @@ describe("desktop workflow trigger evidence simulation", () => {
       const filters = workflowFilters[workflow];
       expect(nativeWorkflowStarts(pullRequestPaths, filters)).toBe(false);
       expect(nativeWorkflowStarts(pushPaths, filters)).toBe(true);
-      if (!workflowSubscriptions[workflow].includes("push")) {
-        expect(
-          nativeGithubTriggerDecision({
-            event: "push",
-            subscribedEvents: workflowSubscriptions[workflow],
-            returnedPaths: pushPaths,
-            filters,
-          }),
-        ).toEqual({ starts: false, reason: "event-not-subscribed" });
-      }
+      const pushDecision = nativeGithubTriggerDecision({
+        event: "push",
+        subscribedEvents: workflowSubscriptions[workflow],
+        returnedPaths: pushPaths,
+        filters,
+      });
+      expect(pushDecision).toEqual(
+        workflowSubscriptions[workflow].includes("push")
+          ? { starts: true, reason: "path-match" }
+          : { starts: false, reason: "event-not-subscribed" },
+      );
       expect(desiredFailClosedRequiresStart("diff-disagreement")).toBe(true);
       expect(
         classifyApplicableJobResult({ started: false, conclusion: null })
