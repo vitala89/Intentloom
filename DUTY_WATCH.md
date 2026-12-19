@@ -58,6 +58,81 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O4B isolated trigger validation
+
+- **Status:** partial. Isolated hosted evidence recorded on PR
+  #746; independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/desktop-trigger-coverage`,
+  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
+  Temporary validation PRs #747–#750 targeted that branch.
+- **Objective:** Collect isolated hosted trigger evidence and
+  apply push fallbacks only to subscribed workflows.
+- **Completed:** Protocol-only and catalog-only started SEA and
+  Rust; Dependency Review did not start. Lockfile-only started
+  SEA, Rust, and Dependency Review. Docs-only started none of
+  those three. SEA and Dependency Review stay off push. Jobs,
+  pins, and event boundaries stay.
+- **Validation:** Local gates and exact SHAs, paths, run IDs, and
+  job conclusions are in the pull request.
+- **Not completed / risks:** Native skips remain unproven.
+  Harness branch names used the required `cursor/` prefix.
+- **Next first action:** Independent review of PR #746. Do not
+  merge or start CI-O5.
+
+### 2026-12-19, CI-O4B review corrections
+
+- **Status:** partial. Corrections on PR #746; independent review
+  pending. Isolated hosted trigger evidence awaits Owner approval.
+  No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/desktop-trigger-coverage`,
+  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
+- **Objective:** Complete the CI-O4 regression matrix, distinguish
+  native GitHub triggers from fail-closed policy, and record
+  hosted evidence without claiming simulated fixtures prove
+  workflow execution.
+- **Completed:** Matrix covers SEA, Rust, and Dependency Review
+  for incomplete diffs, missing base, unknown paths, and absent
+  runs. Diff timeout starts a workflow; truncated lists may omit
+  matching paths. Jobs, pins, and event boundaries stay.
+- **Validation:** Local gates in the pull request. Exact-head
+  hosted CI on `0775cd06` succeeded for SEA three platforms,
+  Desktop Rust, Dependency Review, Compatibility, Governance,
+  and CodeQL.
+- **Not completed / risks:** Isolated protocol, catalog, lockfile,
+  and docs-only hosted runs on the repaired filters are missing.
+  Additional validation PRs need Owner approval. Truncated native
+  skips remain unproven.
+- **Next first action:** Independent review of PR #746. Approve or
+  decline isolated validation PRs. Do not merge or start CI-O5.
+
+### 2026-12-19, CI-O4B Desktop CI trigger coverage repair
+
+- **Status:** partial. Implementation on PR #746; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/desktop-trigger-coverage`,
+  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
+- **Objective:** Widen Desktop SEA, Desktop Rust, and Dependency
+  Review path filters to the missing CI-O4A inputs without
+  reducing verification.
+- **Completed:** Table-driven fixtures, then path-filter widening.
+  Existing jobs, platforms, smoke probes, integrity assertions,
+  security thresholds, and action pins stay. No SEA main-push
+  trigger. CI-O3B remains diagnostic-only.
+- **Validation:** Local gates in the pull request. Exact-head
+  hosted CI on `a21a64c1` succeeded for SEA three platforms,
+  Desktop Rust, Dependency Review, Compatibility, Governance,
+  and CodeQL.
+- **Not completed / risks:** Isolated catalog-only hosted
+  evidence after the repair is missing. Native filters can still
+  skip a workflow on a truncated GitHub diff. Diagnostic
+  `Compatibility aggregate` remains non-required and unverified
+  for pull-request merge provenance.
+- **Next first action:** Independent review of PR #746. Do not
+  merge or start CI-O5.
+
 ### 2026-12-19, CI-O4A path-filter fallback correction
 
 - **Status:** partial. Design correction on PR #745; independent
@@ -212,76 +287,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of the corrected
   design. Do not implement, migrate the Ruleset, activate reduced
   mode, or merge.
-
-### 2026-12-19, CI-O3B design review corrections
-
-- **Status:** partial. Design corrections on PR #743; independent
-  review and Owner approval pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-trusted-gate-design`,
-  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
-- **Objective:** Correct CI-O3B after review: skipped required
-  checks, producer provenance, spoofing, and commit binding.
-- **Completed:** Recorded that a skipped required job reports
-  Success and cannot be used as a merge barrier. Required trusted
-  execution to prove workflow path, id, event, run, attempt, and
-  step contract. Added anti-spoof rules for the aggregate check.
-  Bound PR head, base, and tested merge commit. Added matching
-  adversarial cases. If provenance cannot be proven, retain full
-  verification. No workflow, Ruleset, or reduced-mode change.
-- **Validation:** GitHub required-check and skip documentation;
-  PR #743 head/base/merge SHAs; local gates in the pull request.
-- **Not completed / risks:** Design remains unapproved. Trusted
-  producer and publication path are unproven on this repository.
-- **Next first action:** Independent review of the corrected
-  design. Do not implement, migrate the Ruleset, activate reduced
-  mode, or merge.
-
-### 2026-12-19, CI-O3B trusted gate design
-
-- **Status:** partial. Design PR prepared; independent review and
-  Owner approval pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-trusted-gate-design`,
-  [PR #743](https://github.com/vitala89/Intentloom/pull/743).
-- **Objective:** CI-O3B — design a trusted Compatibility gate and
-  staged Ruleset migration without implementation.
-- **Completed:** Verified main `2cb71030`. CI-O3 PR and Verify Main
-  Compatibility succeeded, including both shadow jobs. Reconciled
-  CI-O2 Verify Main: attempt 1 cancelled; attempt 2 of run
-  50197657808 succeeded. Updated the existing CI optimization
-  design with trusted execution, SHA/run/attempt binding,
-  fail-closed reruns, adversarial tests, staged Ruleset migration,
-  reduced-mode criteria, metrics, and rollback. No workflow,
-  Ruleset, or reduced-mode change.
-- **Validation:** Hosted CI on `2cb71030` and `ca09d370`; Ruleset
-  API required contexts; local gates recorded in the pull request.
-- **Not completed / risks:** Design is unapproved. Shadow jobs still
-  execute pull-request scripts. Six Compatibility names remain
-  required.
-- **Next first action:** Independent design review, then explicit
-  Owner approval. Do not implement, migrate the Ruleset, activate
-  reduced mode, or merge.
-
-### 2026-12-18, CI-O3 shadow evidence and attempt binding
-
-- **Status:** partial. Hardening on PR #742; independent review and
-  Owner merge pending.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/risk-based-compatibility-shadow`,
-  [PR #742](https://github.com/vitala89/Intentloom/pull/742).
-- **Objective:** Close remaining CI-O3 findings: required runAttempt,
-  full evidence schema, attempt-scoped artifacts, force-full for
-  executable/symlink modes and governance policy paths.
-- **Completed:** Policy `ci-o3-shadow-3`. Gate and classifier require
-  runAttempt; missing values fail closed. Evidence schema validates
-  event, baseSha, changedPaths, and reasons. Artifacts include
-  run_attempt. Executable/symlink/gitlink modes and
-  `docs/governance/` force full. Regression tests added.
-- **Validation:** Hardening unit tests 54 passed; `pnpm verify` (447
-  files, 3724 passed, 3 skipped); `pnpm docs:build` and staged checks
-  before push.
-- **Not completed / risks:** No Ruleset/reduced mode. Owner CI-O2
-  rerun of `50197657808` still required.
-- **Next first action:** Independent review of PR #742 after CI;
-  Owner merges only after review.

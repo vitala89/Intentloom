@@ -13,13 +13,17 @@ workflow content, and a non-required `Compatibility aggregate`
 commit status. Pull-request merge provenance stays unverified
 without independent authoritative evidence. The six Compatibility
 jobs and both shadow checks remain. Ruleset migration and reduced
-mode are deferred. CI-O4A Desktop dependency audit and design is
-proposed in this document and is not approved. Revision 1 design
-merged in PR #738 (`e544696`). Later slices (CI-O4 implementation
-through CI-O6) remain proposed until separately authorized. No
-Ruleset changes in CI-O1, CI-O2, CI-O3 shadow, CI-O3B, or this
-CI-O4A design. If trustworthy enforcement cannot be established,
-retain full verification.
+mode are deferred. CI-O4A Desktop dependency audit and design
+merged in PR #745 (`efa5f0b4`). CI-O4B widens Desktop SEA, Desktop
+Rust, and Dependency Review path filters to the missing inputs
+recorded in CI-O4A. Native filter widening is coverage repair. It
+is not proof of universal fail-closed execution. Desktop SEA still
+has no `push` to `main` trigger. Revision 1 design merged in PR
+#738 (`e544696`). Later slices (CI-O5 through CI-O6) remain
+proposed until separately authorized. No Ruleset changes in
+CI-O1, CI-O2, CI-O3 shadow, CI-O3B, CI-O4A, or CI-O4B. If
+trustworthy enforcement cannot be established, retain full
+verification.
 
 ## 1. Scope and requirements
 
@@ -1116,22 +1120,35 @@ GitHub documents these change-detection limits for filtered
   the base branch. Pushes to an existing branch use a two-dot
   diff of head and base. Those comparisons can disagree with an
   exact `git diff` of the tested SHAs.
-- If a push contains more than 1,000 commits, or diff generation
-  times out, GitHub starts the workflow even when path filters
-  are present.
+- If a push contains more than 1,000 commits, GitHub starts the
+  workflow even when path filters are present.
+- If generating the diff times out, GitHub starts the workflow
+  even when path filters are present. That native start is not
+  evidence that the jobs succeeded.
 - If the generated diff contains more than 3,000 files and the
   matching paths are not in the first 3,000 returned files, the
-  workflow does not run.
+  workflow does not run. Truncated file lists may omit matching
+  paths.
 - Tag pushes do not evaluate path filters.
 - An empty changed-file list does not start a path-filtered
   workflow.
 
 Observed community reports also describe silent skips when a
 matching path falls outside an earlier truncated file list,
-including lists shorter than 3,000 files. CI-O4 treats any
-truncated, timed-out, unordered, or otherwise incomplete GitHub
-file list as unproven detection. Unproven detection retains full
-verification coverage.
+including lists shorter than 3,000 files. Native GitHub behavior
+and the desired fail-closed policy are different:
+
+- Native: a diff-generation timeout starts the workflow; a
+  truncated returned file list is matched only against the files
+  GitHub actually returned, so a matching path may be omitted
+  and the workflow may skip.
+- Desired policy: truncated, timed-out, unordered, or otherwise
+  incomplete detection retains full verification coverage. A
+  timeout start still needs the jobs to run and succeed. A
+  truncated skip is unproven, not passed.
+
+Simulated fixtures record native matching and policy assertions.
+They do not prove hosted workflow execution.
 
 Because native path filtering can prevent the workflow from
 starting, conservative fallback cannot live only inside that
@@ -1280,7 +1297,10 @@ Implementation acceptance, later:
   inputs are untouched.
 - Unknown or mixed fixtures run full applicable verification.
 - Truncated, timed-out, or otherwise incomplete diffs start the
-  applicable workflows and run full jobs.
+  applicable workflows and run full jobs. That is the desired
+  fail-closed policy. Native GitHub already starts a workflow
+  when diff generation times out. Native GitHub may skip a
+  workflow when a truncated file list omits a matching path.
 - A path-filtered workflow that did not start is not accepted as
   passed verification.
 - SEA still runs three platforms and the existing smoke and
@@ -1306,6 +1326,71 @@ without a replacement check.
 
 Workflow edits, Ruleset edits, reduced Compatibility mode, CI-O3B
 activation as a required check, CI-O5, CI-O6, and P2.B8.
+
+#### CI-O4B — Trigger coverage repair
+
+This slice widens native path filters. It does not add
+`paths-ignore`, does not narrow a current filter, does not skip
+jobs after a workflow starts, and does not add a Desktop SEA
+`push` to `main` trigger.
+
+Covered additions:
+
+- Desktop SEA: transitive daemon packages, `catalog/**`, CLI/MCP
+  and evidence-provider workspace-build inputs, nested manifests,
+  `pnpm-workspace.yaml`, TypeScript project files, and the
+  `sync-version`, `build-cli`, `build-mcp`, and workspace-alias
+  scripts.
+- Desktop Rust, on pull requests and `main` pushes: the daemon
+  compile graph, `tsc -b` project references, catalog, lockfile,
+  manifests, workspace file, TypeScript project files,
+  `scripts/sync-version.mjs`, and
+  `scripts/workspace-source-aliases.mjs`.
+- Dependency Review: `pnpm-workspace.yaml`.
+
+Every previous path, platform, job, smoke probe, integrity
+assertion, security threshold, and action pin stays in place.
+CI-O3B remains diagnostic-only. Reduced Compatibility mode and
+Ruleset migration stay deferred.
+
+Regression fixtures live in
+`tests/desktop-workflow-trigger-coverage.test.ts` and
+`tests/desktop-workflow-trigger-evidence.test.ts`. They simulate
+native matching for Desktop SEA, Desktop Rust, and Dependency
+Review, including incomplete diffs, missing base, unknown paths,
+and absent runs. They assert that missing-input, mixed, rename,
+deletion, and workflow-file changes start the applicable workflow
+when the simulated changed-file list is complete. Docs-only and
+`tests/**`-only native skips remain unproven exclusions. Absent,
+cancelled, or skipped applicable jobs are not passed. Simulated
+fixtures are not hosted workflow execution evidence.
+
+Unresolved limitations:
+
+- GitHub evaluates `paths` before any job starts. A workflow that
+  does not start cannot fall back.
+- If generating the diff times out, GitHub starts the workflow.
+  Native start is not a passed check until the jobs succeed.
+- If a truncated file list omits a matching path, including lists
+  shorter than 3,000 files in community reports, the workflow
+  does not run. Widening filters does not close that detection
+  gap. A truncated skip is unproven, not passed.
+- Pull-request three-dot diffs and push two-dot diffs can disagree.
+- Desktop SEA still does not re-run on Verify Main.
+- Isolated hosted evidence for protocol-only, catalog-only,
+  lockfile-only, and docs-only changes on the repaired filters
+  was collected on Owner-approved temporary validation pull
+  requests against `ci/desktop-trigger-coverage`. Exact SHAs,
+  changed paths, run IDs, and job conclusions are recorded on
+  PR #746. Those native skips remain unproven, not passed. This
+  implementation pull request also changes the workflow files, so
+  its own hosted runs are workflow-file evidence in addition to
+  the isolated validation runs.
+
+Those cases remain coverage failures or unproven results, not
+passed checks. Universal fail-closed startup needs a later
+Owner-approved mechanism that does not rely on native path
+filters as the skip decision.
 
 ### CI-O5 — Reporting benchmark efficiency
 
@@ -1432,13 +1517,12 @@ and CI expertise are consulted. The Owner receives the gate status.
 
 Work breakdown: CI-O1, CI-O2, CI-O3 shadow, CI-O3B design, and
 CI-O3B trusted-evaluator implementation are merged. CI-O3B remains
-diagnostic-only. CI-O4A is the Desktop dependency audit and design.
-CI-O4 implementation depends on independent review and Owner
-approval of CI-O4A. O5 is an independent reporting optimization
-after its own reviewed scope. O6 measures the resulting policy and
-closes the phase. Estimate CI-O4 implementation medium to large,
-O5 small, O6 medium. Reduced mode and Ruleset migration stay
-deferred.
+diagnostic-only. CI-O4A is the Desktop dependency audit and design,
+merged in PR #745. CI-O4B is the trigger coverage repair. O5 is an
+independent reporting optimization after its own reviewed scope.
+O6 measures the resulting policy and closes the phase. Estimate
+CI-O4 implementation medium to large, O5 small, O6 medium. Reduced
+mode and Ruleset migration stay deferred.
 Calendar time depends on queues and independent review. No deadline or
 billable savings is inferred.
 
@@ -1504,9 +1588,10 @@ proved and approved.
 Review the safe deduplication/scheduling scope and the proposed reduced
 matrix separately. CI-O1, CI-O2, CI-O3 shadow, and the CI-O3B design
 are merged. The CI-O3B implementation is merged and remains
-diagnostic-only. This CI-O4A design pull request does not authorize
-workflow trigger changes, branch protection changes, weakening
-required checks, or reduced-mode activation. Independent review
+diagnostic-only. CI-O4A merged in PR #745. CI-O4B may widen path
+filters inside that approved design. It does not authorize branch
+protection changes, weakening required checks, reduced-mode
+activation, or a Desktop SEA main-push trigger. Independent review
 and Owner merge remain required.
 
 After each implementation PR: independent review, Owner merge, Verify
