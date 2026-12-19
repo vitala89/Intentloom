@@ -6,14 +6,18 @@ jobs; Verify Main Compatibility succeeded on rerun attempt 2 of
 [run 50197657808](https://github.com/vitala89/Intentloom/actions/runs/50197657808).
 CI-O3 shadow merged on main (`2cb71030`, PR #742; policy
 `ci-o3-shadow-3`; all six jobs still run; reduced mode not active).
-CI-O3B trusted-gate and Ruleset-migration design is proposed in this
-document, corrected after review of PR #743 including command and
-configuration provenance, and is not approved.
-Revision 1 design merged in PR #738 (`e544696`). Later slices
-(CI-O4 through CI-O6) remain proposed until separately authorized.
-No Ruleset changes in CI-O1, CI-O2, CI-O3 shadow, or this CI-O3B
-design. If trustworthy enforcement cannot be established, retain
-full verification.
+CI-O3B design merged in PR #743 (`aef0040c`). Trusted evaluator
+implementation is in review: default-branch `workflow_run` policy,
+exact workflow content, and a non-required diagnostic
+`Compatibility aggregate` commit status. Pull-request merge
+provenance stays unverified without independent authoritative
+evidence. The six Compatibility jobs and both shadow checks remain.
+Ruleset migration and reduced mode are deferred. Revision 1 design merged in PR #738
+(`e544696`). Later slices (CI-O4 through CI-O6) remain proposed
+until separately authorized. No Ruleset changes in CI-O1, CI-O2,
+CI-O3 shadow, CI-O3B design, or this implementation. If
+trustworthy enforcement cannot be established, retain full
+verification.
 
 ## 1. Scope and requirements
 
@@ -362,9 +366,47 @@ scripts; restore the prior Compatibility workflow shape.
 
 ### CI-O3B — Trusted gate and Ruleset migration design
 
-This slice is design only. It does not implement a trusted evaluator,
-edit the Ruleset, or activate reduced mode. Independent review and
-explicit Owner approval are required before any implementation PR.
+The design merged in [PR #743](https://github.com/vitala89/Intentloom/pull/743)
+as `aef0040c`. Implementation is a separate pull request. It does
+not edit the Ruleset or activate reduced mode.
+
+#### Implementation record
+
+The trusted evaluator workflow is
+`.github/workflows/compatibility-evaluator.yml`. It triggers on
+`workflow_run` completion of Compatibility, checks out the default
+branch only, installs the trusted lockfile, and runs
+`scripts/compatibility-trusted-command.mjs`. Policy scripts never
+execute pull-request trees. The evaluator binds repository,
+workflow path, workflow id, event, run id, attempt, PR head, base,
+and tested merge commit; pages the jobs API to completion; accepts
+a latest-job snapshot after partial reruns; recomputes
+classification with default-branch scripts; inspects artifact
+metadata only and rejects stale, future-attempt, expired, and
+contradictory artifacts; never treats artifact names, downloads,
+or the current pull-request merge SHA as independent merge
+provenance; requires the tested Compatibility workflow file to
+match the trusted default-branch workflow exactly; requires every
+mandatory step to succeed; and compares verification scripts,
+lockfile, and Vitest configuration with the default-branch
+contract. Pull-request evaluation remains diagnostic-only.
+Missing provenance is reported as unverified and never published
+as success. Reduced mode and Ruleset migration stay deferred.
+
+Publication uses a commit status named `Compatibility aggregate`
+on the tested merge commit and the PR head, or on the `main` SHA
+for push. The native `workflow_run` job check is named
+`Evaluate Compatibility` and attaches to the default-branch SHA,
+so it is not treated as pull-request Ruleset evidence. GitHub
+documents that `workflow_run` job checks are not evaluated for
+pull-request Rulesets, and that `GITHUB_TOKEN` Checks API runs can
+remain Expected. Commit statuses can be written by any token with
+`statuses: write`. Producer provenance for a required Ruleset
+context is therefore not demonstrated. The trusted result stays
+non-required. All six Compatibility jobs remain required and still
+run. Shadow checks remain. Hosted observation of the evaluator
+itself requires post-merge Verify Main, because `workflow_run`
+loads only a workflow that already exists on the default branch.
 
 #### Problem and requirements
 
@@ -1027,11 +1069,10 @@ proved and approved.
 ## 8. Owner decisions and stop gate
 
 Review the safe deduplication/scheduling scope and the proposed reduced
-matrix separately. CI-O1, CI-O2, and CI-O3 shadow are merged. This
-CI-O3B design PR does not authorize implementation, changing branch
-protection, weakening required checks, or reduced-mode activation.
-Do not start CI-O3B implementation until this design is independently
-reviewed, explicitly approved by the Owner, and merged.
+matrix separately. CI-O1, CI-O2, CI-O3 shadow, and the CI-O3B design
+are merged. The CI-O3B implementation pull request does not authorize
+changing branch protection, weakening required checks, or reduced-mode
+activation. Independent review and Owner merge remain required.
 
 After each implementation PR: independent review, Owner merge, Verify
 Main. Resume P2.B8 only after CI-O6 closure or an explicit Owner

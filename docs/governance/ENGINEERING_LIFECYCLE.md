@@ -318,11 +318,14 @@ policy. It is not the local pre-push command.
   evidence. It rejects missing, failed, cancelled, unexpectedly skipped,
   stale, or mismatched results. Those shadow jobs execute pull-request
   checkout scripts and are not Ruleset-required. Reduced verification is
-  not active. CI-O3B proposes a default-branch trusted evaluator with
-  producer provenance, command and configuration verification, and
-  head/base/merge-commit binding; that design is not approved or
-  implemented. If that enforcement cannot be established, full
-  Compatibility verification remains required.
+  not active. CI-O3B adds a default-branch trusted evaluator with
+  command and configuration verification and head/base/merge-commit
+  binding. The trusted `Compatibility aggregate` status stays
+  non-required because `workflow_run` job checks are not pull-request
+  Ruleset evidence and commit-status producer provenance is not a
+  Ruleset pin. The evaluator binds the run artifact merge commit,
+  the complete execution contract, and mandatory step results.
+  Full Compatibility verification remains required.
   Base-relative dependency validation stays in Governance. The workflow
   does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and

@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O3 shadow merged; CI-O3B design awaits review; P2 paused after B7.**
+1. **CI-O3B design merged; trusted evaluator implementation; P2 paused after B7.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    is merged ([PR #738](https://github.com/vitala89/Intentloom/pull/738) as
    `e544696`). CI-O1 is merged and verified on main
@@ -134,14 +134,19 @@ before a new release or implementation milestone is declared complete.
    and Verify Main succeeded
    ([PR #742](https://github.com/vitala89/Intentloom/pull/742) as
    `2cb71030`); all six Compatibility jobs still run and remain
-   required. CI-O3B trusted-gate and Ruleset-migration design is
-   proposed and corrected in that document, including command and
-   configuration provenance; independent review and Owner approval
-   are pending. If trustworthy enforcement cannot be established,
-   full verification is retained. Reduced mode and Ruleset
-   migration are not
-   authorized. Do not start CI-O3B implementation, CI-O4, or later
-   until authorized. P1 is
+   required. CI-O3B design merged
+   ([PR #743](https://github.com/vitala89/Intentloom/pull/743) as
+   `aef0040c`); Verify Main on that SHA succeeded. The trusted
+   evaluator implementation is in review: default-branch policy,
+   exact workflow content, diagnostic-only pull-request results,
+   non-required `Compatibility aggregate` status, six jobs and
+   shadow checks preserved. Pull-request merge provenance is not
+   verified without independent authoritative evidence.
+   `workflow_run` job checks are not pull-request Ruleset
+   evidence, so the trusted result stays non-required and full
+   verification remains the merge gate. Reduced mode and Ruleset
+   migration are deferred. Do not
+   start CI-O4 or later until authorized. P1 is
    complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).

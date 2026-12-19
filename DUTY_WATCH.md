@@ -58,6 +58,92 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B conservative provenance close
+
+- **Status:** partial. Conservative close on PR #744; independent
+  review pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
+- **Objective:** Close CI-O3B without treating artifact data as
+  independent pull-request merge provenance.
+- **Completed:** Reject contradictory artifact metadata. Remove
+  artifact download and zip processing. Keep pull-request
+  evaluation diagnostic-only unless independent merge evidence
+  exists. Never publish success for unverified provenance.
+  Record reduced mode and Ruleset migration as deferred.
+- **Validation:** Targeted evaluator tests; full repository
+  validation recorded on the pull request.
+- **Not completed / risks:** Evaluator still runs only after merge
+  to the default branch. Trusted status remains non-required.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
+
+### 2026-12-19, CI-O3B remaining provenance corrections
+
+- **Status:** partial. Remaining review corrections on PR #744;
+  independent review pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
+- **Objective:** Close remaining artifact-provenance and workflow-
+  verification gaps in the trusted Compatibility evaluator.
+- **Completed:** Reject stale, future-attempt, and expired
+  artifacts. Treat names as a candidate only; corroborate with
+  metadata, downloaded JSON, digests, and git parents. Require
+  exact trusted Compatibility workflow content. Report missing
+  evidence as unverified and never publish an unproven success.
+  Added regression tests.
+- **Validation:** Targeted evaluator tests 48 passed; `pnpm verify`
+  (451 files, 3772 passed, 3 skipped). See the pull request.
+- **Not completed / risks:** Evaluator still runs only after merge
+  to the default branch. Trusted status remains non-required.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
+
+### 2026-12-19, CI-O3B evaluator review corrections
+
+- **Status:** partial. Review corrections on PR #744; independent
+  review pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
+- **Objective:** Close three false-pass paths in the trusted
+  Compatibility evaluator.
+- **Completed:** Bind the tested merge commit from run and attempt
+  artifacts, not the current PR merge SHA. Reject stale evidence
+  after base movement. Compare checkout ref, action inputs,
+  environment, runner, and continue-on-error. Require every
+  mandatory step to succeed. Added regression tests.
+- **Validation:** Evaluator tests 34 passed; `pnpm verify` (450
+  files, 3758 passed, 3 skipped); `pnpm docs:build`.
+- **Not completed / risks:** Evaluator still runs only after merge
+  to the default branch. Trusted status remains non-required.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
+
+### 2026-12-19, CI-O3B trusted evaluator implementation
+
+- **Status:** partial. Implementation on branch; independent review
+  and Owner merge pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
+- **Objective:** Implement the approved CI-O3B trusted Compatibility
+  evaluator without Ruleset or reduced-mode changes.
+- **Completed:** Verified main `aef0040c` and PR #743. Added a
+  default-branch `workflow_run` evaluator, command/config contract,
+  pagination, SHA/run/attempt binding, and adversarial tests. Six
+  Compatibility jobs and shadow checks preserved. Trusted status
+  stays non-required.
+- **Validation:** Evaluator tests 28 passed; `pnpm verify` (450
+  files, 3752 passed, 3 skipped); `pnpm docs:build`.
+- **Not completed / risks:** Evaluator workflow runs only after
+  merge to default branch. Ruleset producer proof is incomplete;
+  full verification remains the merge gate.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
+
 ### 2026-12-19, CI-O3B command provenance correction
 
 - **Status:** partial. Design correction on PR #743; independent
@@ -199,98 +285,3 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner rerun of failed jobs required.
 - **Next first action:** `gh run rerun 50197657808 --failed`, then
   confirm Node 24 success.
-
-### 2026-12-18, CI-O1 deduplicate Compatibility static checks
-
-- **Status:** complete. Merged on main as `75c04a2` (PR #739); Verify
-  Main Compatibility
-  [50190363465](https://github.com/vitala89/Intentloom/actions/runs/50190363465)
-  succeeded with CodeQL and Documentation.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/deduplicate-static-checks`,
-  [PR #739](https://github.com/vitala89/Intentloom/pull/739).
-- **Objective:** Run Compatibility lint, format, and no-base
-  `deps:check` only on Ubuntu Node 22 (CI-O1).
-- **Completed:** Six job names, typecheck, build, frozen install,
-  coverage artifact, and macOS sequencing preserved. Static steps run
-  only on Ubuntu Node 22.
-- **Validation:** Hosted Compatibility, Governance, and CodeQL on the
-  merge SHA; details in PR #739.
-- **Not completed / risks:** None for CI-O1. CI-O2 follows separately.
-- **Next first action:** Continue from the CI-O2 watch entry.
-
-### 2026-12-16, CI/CD optimization design
-
-- **Status:** partial. Design prepared; independent review and CI pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `docs/ci-cd-optimization`.
-- **Objective:** Reduce CI duplication and delays before P2.B8.
-- **Completed:** Verified B7 merged on main as `34a8595` (PR #737),
-  with Compatibility, CodeQL and Documentation successful. Reviewed
-  workflow definitions, Ruleset and baseline job timings. Proposed
-  [CI/CD optimization](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-  in separate implementation slices. No workflows or settings changed.
-- **Validation:** Baseline hosted CI confirmed; source and documentation
-  checks reviewed. Local pnpm gates unavailable in this environment;
-  design PR CI must pass before merge.
-- **Not completed / risks:** Required-check migration and reduced mode
-  are not approved or implemented. macOS cancellation cause unconfirmed.
-- **Next first action:** Independently review and Owner merge the design,
-  verify main, then implement CI-O1 within the accepted scope. Keep B8
-  paused until optimization closure or explicit Owner deferral.
-
-### 2026-12-16, P2.B7 security finding extraction
-
-- **Status:** complete for B7 delivery. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-security-finding`,
-  [PR #737](https://github.com/vitala89/Intentloom/pull/737).
-- **Objective:** Extract security finding, coverage, and SARIF
-  contracts under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B6 as merged
-  ([PR #736](https://github.com/vitala89/Intentloom/pull/736) /
-  `528216c9`). Stage A locked severity/state, evidence, accepted risk,
-  trust class, defaults, nested SARIF order, exports, and barrel
-  3474/3733. Stage B moved ten declarations to
-  `security/security-finding.ts` (215/234) with private helpers and
-  lowered `index.ts` to 3301/3541 with explicit re-exports only; no
-  subpath; Adapter/Policy/Baseline/audit untouched. Public API
-  preserved. AIA roadmap from
-  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
-- **Validation:** Characterization suites; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (445 files, 3670 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Security
-  review: behavior-preserving; permissive defaults locked. Evidence
-  in the pull request.
-- **Not completed / risks:** Owner merges only. B8–B22 not started.
-- **Next first action:** Owner reviews and merges the B7 PR. Do not
-  start B8, AIA-0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
-
-### 2026-12-15, P2.B6 workspace conversation extraction
-
-- **Status:** complete for B6 delivery. Merged on main as `528216c9`.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-workspace-conversation`,
-  [PR #736](https://github.com/vitala89/Intentloom/pull/736).
-- **Objective:** Extract workspace conversation contracts under
-  Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B5 correction as merged
-  ([PR #735](https://github.com/vitala89/Intentloom/pull/735) /
-  `87771a63`). Stage A locked modes, roles, messages, errors,
-  precedence, permissive whitespace/timestamps, exports, and barrel
-  3534/3801. Stage B moved four declarations to
-  `workspace-conversation/workspace-conversation-record.ts` (74/82)
-  and lowered `index.ts` to 3474/3733 with explicit re-exports only;
-  no subpath; Neutron Subagent block untouched. Public API and Neutron
-  topology preserved. AI Infrastructure Assurance roadmap from
-  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
-- **Validation:** Characterization suites; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (444 files, 3665 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Post-merge
-  Compatibility, Documentation, and CodeQL succeeded on `528216c9`.
-- **Not completed / risks:** None for B6. B7 follows separately.
-- **Next first action:** Continue from the B7 watch entry.
