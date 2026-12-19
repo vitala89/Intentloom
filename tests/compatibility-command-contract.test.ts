@@ -73,6 +73,14 @@ describe("compareCommandAndConfigurationContract", () => {
     expect(compare().ok).toBe(true);
   });
 
+  it("rejects continue-on-error on a preserved test step", () => {
+    const weakened = workflowYaml.replace(
+      "      - name: Test\n        if: matrix.os != 'ubuntu-latest' || matrix.node != 22\n        run: pnpm test",
+      "      - name: Test\n        if: matrix.os != 'ubuntu-latest' || matrix.node != 22\n        continue-on-error: true\n        run: pnpm test",
+    );
+    expect(compare({ testedWorkflowYaml: weakened }).ok).toBe(false);
+  });
+
   it("rejects a no-op test command that preserves job and step names", () => {
     const weakened = workflowYaml.replace(
       "        run: pnpm test\n",

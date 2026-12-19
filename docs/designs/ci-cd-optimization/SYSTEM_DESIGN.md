@@ -380,9 +380,15 @@ execute pull-request trees. The evaluator binds repository,
 workflow path, workflow id, event, run id, attempt, PR head, base,
 and tested merge commit; pages the jobs API to completion; accepts
 a latest-job snapshot after partial reruns; recomputes
-classification with default-branch scripts; and compares required
-job `run`/`uses`/`if` values plus verification scripts, lockfile,
-and Vitest configuration with the default-branch contract.
+classification with default-branch scripts; resolves the tested
+merge commit from the run and attempt artifact names rather than
+the current pull-request merge SHA; rejects stale evidence after
+base movement; compares the complete required-job execution
+contract, including checkout ref, action inputs, environment,
+runner configuration, and continue-on-error; requires every
+mandatory step to succeed; and compares verification scripts,
+lockfile, and Vitest configuration with the default-branch
+contract.
 
 Publication uses a commit status named `Compatibility aggregate`
 on the tested merge commit and the PR head, or on the `main` SHA

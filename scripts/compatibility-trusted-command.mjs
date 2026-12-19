@@ -14,7 +14,9 @@ import {
 } from "./compatibility-github-pagination.mjs";
 import {
   TRUSTED_CHECK_NAME,
+  boundBaseFromMergeParents,
   publicationTargets,
+  resolveTestedMergeSha,
 } from "./compatibility-trusted-binding.mjs";
 import {
   evaluateTrustedCompatibility,
@@ -160,34 +162,49 @@ async function main(argv = process.argv) {
         })
       : null;
 
+  const artifacts = await fetchPagedCollection({
+    urlForPage: (page) =>
+      `${apiUrl}/repos/${repository}/actions/runs/${runId}/artifacts?per_page=100&page=${page}`,
+    token,
+    itemsKey: "artifacts",
+  });
   const headSha = workflowRun.head_sha;
-  const baseSha =
-    workflowRun.event === "pull_request"
-      ? pull?.base?.sha
-      : gitExecFile(["rev-parse", `${workflowRun.head_sha}^1`], { cwd });
-  const mergeSha =
-    workflowRun.event === "pull_request"
-      ? pull?.merge_commit_sha
-      : workflowRun.head_sha;
+  let mergeSha = workflowRun.head_sha;
+  let baseSha = gitExecFile(["rev-parse", `${workflowRun.head_sha}^1`], {
+    cwd,
+  });
+  if (workflowRun.event === "pull_request") {
+    const tested = resolveTestedMergeSha({
+      artifacts,
+      runId,
+      runAttempt,
+    });
+    if (!tested.ok) {
+      throw new Error(tested.errors[0] ?? "tested merge commit cannot be resolved");
+    }
+    mergeSha = tested.sha;
+  }
 
   if (pull?.number) {
     gitExecFile(
-      [
-        "fetch",
-        "--no-tags",
-        "origin",
-        `pull/${pull.number}/head`,
-        `pull/${pull.number}/merge`,
-      ],
+      ["fetch", "--no-tags", "origin", `pull/${pull.number}/head`],
       { cwd },
     );
   }
-  for (const sha of [baseSha, headSha, mergeSha]) fetchSha(sha, cwd);
+  for (const sha of [headSha, mergeSha]) fetchSha(sha, cwd);
 
   const mergeParents =
     workflowRun.event === "pull_request" && mergeSha
       ? readMergeParents({ mergeSha, cwd })
       : [];
+  if (workflowRun.event === "pull_request") {
+    const boundBase = boundBaseFromMergeParents({ mergeParents, headSha });
+    if (!boundBase.ok) {
+      throw new Error(boundBase.errors[0] ?? "tested merge parents are unbound");
+    }
+    baseSha = boundBase.baseSha;
+    fetchSha(baseSha, cwd);
+  }
   const testedSha = mergeSha ?? headSha;
   const classification = classifyRepositoryChange({
     baseSha,
@@ -229,6 +246,8 @@ async function main(argv = process.argv) {
     mergeSha,
     mergeParents,
     currentPullHeadSha: pull?.head?.sha,
+    currentPullBaseSha: pull?.base?.sha,
+    currentPullMergeSha: pull?.merge_commit_sha,
     jobs: jobsPage.jobs,
     classification,
     trustedWorkflowYaml: readFileSync(

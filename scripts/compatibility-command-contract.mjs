@@ -40,13 +40,54 @@ function normalizeText(value) {
   return typeof value === "string" ? value.replace(/\s+/gu, " ").trim() : "";
 }
 
+function canonicalValue(value) {
+  if (value === undefined || value === null) return "";
+  if (typeof value === "string") return normalizeText(value);
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+  if (Array.isArray(value)) {
+    return JSON.stringify(value.map((item) => canonicalValue(item)));
+  }
+  if (typeof value === "object") {
+    const sorted = {};
+    for (const key of Object.keys(value).sort()) {
+      sorted[key] = canonicalValue(value[key]);
+    }
+    return JSON.stringify(sorted);
+  }
+  return String(value);
+}
+
 function stepContract(step) {
   const object = asObject(step) ?? {};
   return {
+    name: normalizeText(object.name),
     uses: normalizeText(object.uses),
     run: normalizeText(object.run),
     if: normalizeText(object.if),
+    with: canonicalValue(object.with),
+    env: canonicalValue(object.env),
+    continueOnError: object["continue-on-error"] === true,
+    timeoutMinutes:
+      object["timeout-minutes"] === undefined
+        ? ""
+        : String(object["timeout-minutes"]),
+    workingDirectory: normalizeText(object["working-directory"]),
+    shell: normalizeText(object.shell),
   };
+}
+
+function matrixForExpandedName(name) {
+  const match = /^(.*) \/ Node (22|24)$/u.exec(name);
+  if (!match) return null;
+  return { os: match[1], node: match[2] };
+}
+
+function resolveRunsOn(runsOn, matrix) {
+  const value = normalizeText(runsOn);
+  if (value === "${{ matrix.os }}" && matrix?.os) return matrix.os;
+  return value;
 }
 
 function expandJobNames(jobId, job) {
@@ -107,10 +148,22 @@ export function extractWorkflowCommandContract(workflowYaml) {
         errors.push(`duplicate required Compatibility job contract: ${name}`);
         continue;
       }
+      const matrix = matrixForExpandedName(name);
       byName.set(name, {
         name,
-        needs: job?.needs ?? null,
-        runsOn: job?.["runs-on"] ?? null,
+        needs: canonicalValue(job?.needs),
+        runsOn: resolveRunsOn(job?.["runs-on"], matrix),
+        timeoutMinutes:
+          job?.["timeout-minutes"] === undefined
+            ? ""
+            : String(job["timeout-minutes"]),
+        continueOnError: job?.["continue-on-error"] === true,
+        env: canonicalValue(job?.env),
+        permissions: canonicalValue(job?.permissions),
+        strategy: canonicalValue({
+          failFast: job?.strategy?.["fail-fast"] ?? null,
+          matrix: job?.strategy?.matrix ?? null,
+        }),
         steps,
       });
     }
@@ -160,10 +213,18 @@ function compareSteps(expected, actual, jobName) {
     const left = expected[index];
     const right = actual[index];
     if (!left || !right) continue;
-    if (left.uses !== right.uses || left.run !== right.run || left.if !== right.if) {
-      errors.push(
-        `workflow command mismatch for ${jobName} step ${index + 1}`,
-      );
+    if (
+      left.uses !== right.uses ||
+      left.run !== right.run ||
+      left.if !== right.if ||
+      left.with !== right.with ||
+      left.env !== right.env ||
+      left.continueOnError !== right.continueOnError ||
+      left.timeoutMinutes !== right.timeoutMinutes ||
+      left.workingDirectory !== right.workingDirectory ||
+      left.shell !== right.shell
+    ) {
+      errors.push(`workflow command mismatch for ${jobName} step ${index + 1}`);
     }
   }
   return errors;
@@ -198,6 +259,27 @@ export function compareCommandAndConfigurationContract({
       if (!expected || !actual) continue;
       if (!hasFrozenInstall(actual.steps)) {
         errors.push(`required job is missing frozen-lockfile install: ${name}`);
+      }
+      if (expected.runsOn !== actual.runsOn) {
+        errors.push(`runner configuration mismatch: ${name}`);
+      }
+      if (expected.timeoutMinutes !== actual.timeoutMinutes) {
+        errors.push(`job timeout mismatch: ${name}`);
+      }
+      if (expected.continueOnError !== actual.continueOnError) {
+        errors.push(`job continue-on-error mismatch: ${name}`);
+      }
+      if (expected.needs !== actual.needs) {
+        errors.push(`job needs mismatch: ${name}`);
+      }
+      if (expected.env !== actual.env) {
+        errors.push(`job environment mismatch: ${name}`);
+      }
+      if (expected.permissions !== actual.permissions) {
+        errors.push(`job permissions mismatch: ${name}`);
+      }
+      if (expected.strategy !== actual.strategy) {
+        errors.push(`job strategy mismatch: ${name}`);
       }
       errors.push(...compareSteps(expected.steps, actual.steps, name));
     }

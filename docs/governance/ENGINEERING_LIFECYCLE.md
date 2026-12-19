@@ -323,7 +323,9 @@ policy. It is not the local pre-push command.
   binding. The trusted `Compatibility aggregate` status stays
   non-required because `workflow_run` job checks are not pull-request
   Ruleset evidence and commit-status producer provenance is not a
-  Ruleset pin. Full Compatibility verification remains required.
+  Ruleset pin. The evaluator binds the run artifact merge commit,
+  the complete execution contract, and mandatory step results.
+  Full Compatibility verification remains required.
   Base-relative dependency validation stays in Governance. The workflow
   does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and

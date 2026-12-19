@@ -3,12 +3,20 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { REQUIRED_COMPATIBILITY_JOBS } from "../scripts/compatibility-verification-policy.mjs";
 import { fetchAllWorkflowJobs } from "../scripts/compatibility-github-pagination.mjs";
+import { extractWorkflowCommandContract } from "../scripts/compatibility-command-contract.mjs";
 import {
   detectSpoofedAggregate,
   evaluateTrustedCompatibility,
 } from "../scripts/compatibility-trusted-evaluator.mjs";
 import { evaluateLatestRequiredJobs } from "../scripts/compatibility-trusted-jobs.mjs";
-import { verifyShaBinding } from "../scripts/compatibility-trusted-binding.mjs";
+import {
+  parseJobMatrix,
+  stepApplies,
+} from "../scripts/compatibility-trusted-steps.mjs";
+import {
+  resolveTestedMergeSha,
+  verifyShaBinding,
+} from "../scripts/compatibility-trusted-binding.mjs";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const workflowYaml = readFileSync(
@@ -40,6 +48,19 @@ function configFiles() {
   };
 }
 
+function successfulSteps(jobName: string) {
+  const contract =
+    extractWorkflowCommandContract(workflowYaml).byName.get(jobName);
+  const matrix = parseJobMatrix(jobName);
+  return (contract?.steps ?? []).map(
+    (step: { name: string; uses: string; run: string; if: string }) => ({
+      name: step.name || (step.uses ? `Run ${step.uses}` : `Run ${step.run}`),
+      status: "completed",
+      conclusion: stepApplies(step.if, matrix) ? "success" : "skipped",
+    }),
+  );
+}
+
 function successfulJobs(runAttempt: number | string = 1) {
   return REQUIRED_COMPATIBILITY_JOBS.map((name) => ({
     name,
@@ -49,7 +70,8 @@ function successfulJobs(runAttempt: number | string = 1) {
     head_sha: SAMPLE_HEAD,
     run_id: 42,
     runner_id: 7,
-    steps: [],
+    labels: [parseJobMatrix(name)?.os],
+    steps: successfulSteps(name),
   }));
 }
 
@@ -83,6 +105,8 @@ function evaluate(overrides: Record<string, unknown> = {}) {
     mergeSha: SAMPLE_MERGE,
     mergeParents: [SAMPLE_BASE, SAMPLE_HEAD],
     currentPullHeadSha: SAMPLE_HEAD,
+    currentPullBaseSha: SAMPLE_BASE,
+    currentPullMergeSha: SAMPLE_MERGE,
     jobs: successfulJobs(),
     classification: {
       executionPolicy: "full",
@@ -170,6 +194,80 @@ describe("evaluateTrustedCompatibility", () => {
     ).toBe(false);
   });
 
+  it("rejects stale evidence after the base or current merge commit moved", () => {
+    expect(
+      evaluate({
+        currentPullBaseSha: "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      }).ok,
+    ).toBe(false);
+    expect(
+      evaluate({
+        currentPullMergeSha: "ffffffffffffffffffffffffffffffffffffffff",
+      }).ok,
+    ).toBe(false);
+  });
+
+  it("rejects continue-on-error, checkout ref, action input, env, or runner changes", () => {
+    expect(
+      evaluate({
+        testedWorkflowYaml: workflowYaml.replace(
+          "      - name: Test\n        if: matrix.os != 'ubuntu-latest' || matrix.node != 22\n        run: pnpm test",
+          "      - name: Test\n        if: matrix.os != 'ubuntu-latest' || matrix.node != 22\n        continue-on-error: true\n        run: pnpm test",
+        ),
+      }).ok,
+    ).toBe(false);
+    expect(
+      evaluate({
+        testedWorkflowYaml: workflowYaml.replace(
+          "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0\n        with:\n          version: 10.12.4\n      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0\n        with:\n          node-version: ${{ matrix.node }}",
+          "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0\n        with:\n          version: 10.12.4\n      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0\n        with:\n          node-version: ${{ matrix.node }}",
+        ),
+      }).ok,
+    ).toBe(false);
+    expect(
+      evaluate({
+        testedWorkflowYaml: workflowYaml.replace(
+          "          cache: pnpm\n      - run: pnpm install --frozen-lockfile\n      - run: pnpm typecheck\n      # CI-O1",
+          "          cache: pnpm\n      - run: pnpm install --frozen-lockfile\n        env:\n          npm_config_ignore_scripts: true\n      - run: pnpm typecheck\n      # CI-O1",
+        ),
+      }).ok,
+    ).toBe(false);
+    expect(
+      evaluate({
+        testedWorkflowYaml: workflowYaml.replace(
+          "        os: [ubuntu-latest, windows-latest]",
+          "        os: [ubuntu-latest, ubuntu-latest]",
+        ),
+      }).ok,
+    ).toBe(false);
+  });
+
+  it("rejects a successful job whose mandatory step is missing, failed, or skipped", () => {
+    const missing = successfulJobs();
+    missing[0] = { ...missing[0], steps: missing[0].steps.slice(1) };
+    expect(evaluate({ jobs: missing }).ok).toBe(false);
+
+    const failed = successfulJobs();
+    const failedSteps = [...failed[2].steps];
+    const testIndex = failedSteps.findIndex((step) => step.name === "Test");
+    failedSteps[testIndex] = {
+      ...failedSteps[testIndex],
+      conclusion: "failure",
+    };
+    failed[2] = { ...failed[2], steps: failedSteps };
+    expect(evaluate({ jobs: failed }).ok).toBe(false);
+
+    const skipped = successfulJobs();
+    const skippedSteps = [...skipped[2].steps];
+    const skippedIndex = skippedSteps.findIndex((step) => step.name === "Test");
+    skippedSteps[skippedIndex] = {
+      ...skippedSteps[skippedIndex],
+      conclusion: "skipped",
+    };
+    skipped[2] = { ...skipped[2], steps: skippedSteps };
+    expect(evaluate({ jobs: skipped }).ok).toBe(false);
+  });
+
   it("rejects a missing required Compatibility job", () => {
     expect(evaluate({ jobs: successfulJobs().slice(1) }).ok).toBe(false);
   });
@@ -203,6 +301,30 @@ describe("evaluateLatestRequiredJobs", () => {
       ]),
     });
     expect(result.ok).toBe(false);
+  });
+});
+
+describe("resolveTestedMergeSha", () => {
+  it("binds the merge commit from the run and attempt artifacts", () => {
+    const resolved = resolveTestedMergeSha({
+      artifacts: [
+        { name: `change-impact-42-1-${SAMPLE_MERGE}` },
+        { name: `compatibility-aggregate-42-1-${SAMPLE_MERGE}` },
+      ],
+      runId: "42",
+      runAttempt: "1",
+    });
+    expect(resolved.ok).toBe(true);
+    expect(resolved.sha).toBe(SAMPLE_MERGE);
+  });
+
+  it("does not use a later current merge SHA when the run artifacts name another commit", () => {
+    const resolved = resolveTestedMergeSha({
+      artifacts: [{ name: `change-impact-42-1-${SAMPLE_MERGE}` }],
+      runId: "42",
+      runAttempt: "1",
+    });
+    expect(resolved.sha).not.toBe("ffffffffffffffffffffffffffffffffffffffff");
   });
 });
 

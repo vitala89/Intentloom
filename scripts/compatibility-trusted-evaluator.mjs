@@ -98,6 +98,8 @@ export function evaluateTrustedCompatibility(input) {
     mergeSha: input.mergeSha,
     mergeParents: input.mergeParents,
     currentPullHeadSha: input.currentPullHeadSha,
+    currentPullBaseSha: input.currentPullBaseSha,
+    currentPullMergeSha: input.currentPullMergeSha,
   });
   if (!binding.ok) errors.push(...binding.errors);
 

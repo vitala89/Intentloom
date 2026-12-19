@@ -4,6 +4,7 @@
  * are not sufficient; callers still verify command provenance.
  */
 
+import { evaluateMandatorySteps } from "./compatibility-trusted-steps.mjs";
 import { REQUIRED_COMPATIBILITY_JOBS } from "./compatibility-verification-policy.mjs";
 
 const PASSING_CONCLUSION = "success";
@@ -136,6 +137,20 @@ export function evaluateLatestRequiredJobs({
       errors.push(
         `required job has unacceptable conclusion: ${expected} (${conclusion})`,
       );
+    }
+
+    if (commandContracts) {
+      const stepErrors = evaluateMandatorySteps({
+        job,
+        contract: commandContracts.get(expected),
+      });
+      if (stepErrors.length > 0) {
+        ok = false;
+        errors.push(...stepErrors);
+      }
+    } else {
+      ok = false;
+      errors.push(`missing step contract for ${expected}`);
     }
 
     jobResults.push({ name: expected, status, conclusion, ok });

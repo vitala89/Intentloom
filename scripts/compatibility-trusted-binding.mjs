@@ -65,6 +65,78 @@ export function verifyWorkflowIdentity(run, expected) {
   return { ok: errors.length === 0, errors };
 }
 
+const TESTED_MERGE_ARTIFACT =
+  /^(?:change-impact|compatibility-aggregate)-(\d+)-(\d+)-([0-9a-f]{40})$/iu;
+
+/**
+ * Resolve the merge commit GitHub actually checked out for this run.
+ * Compatibility artifacts are named with github.sha, which is the tested
+ * merge commit on pull_request. The current pull.merge_commit_sha is not
+ * evidence for an earlier run.
+ */
+export function resolveTestedMergeSha({ artifacts, runId, runAttempt }) {
+  const errors = [];
+  if (!Array.isArray(artifacts)) {
+    return {
+      ok: false,
+      sha: null,
+      errors: ["run artifacts payload is missing"],
+    };
+  }
+  const matches = [];
+  for (const artifact of artifacts) {
+    const name = typeof artifact?.name === "string" ? artifact.name : "";
+    const parsed = TESTED_MERGE_ARTIFACT.exec(name);
+    if (!parsed) continue;
+    if (parsed[1] !== String(runId)) {
+      errors.push(`artifact run id mismatch: ${name}`);
+      continue;
+    }
+    matches.push({
+      attempt: parsed[2],
+      sha: parsed[3].toLowerCase(),
+    });
+  }
+  const attemptMatches = matches.filter(
+    (item) => item.attempt === String(runAttempt),
+  );
+  const pool = attemptMatches.length > 0 ? attemptMatches : matches;
+  if (pool.length === 0) {
+    errors.push("tested merge commit cannot be resolved from run artifacts");
+    return { ok: false, sha: null, errors };
+  }
+  const shas = [...new Set(pool.map((item) => item.sha))];
+  if (shas.length !== 1) {
+    errors.push("run artifacts disagree on the tested merge commit");
+    return { ok: false, sha: null, errors };
+  }
+  return { ok: errors.length === 0, sha: shas[0], errors };
+}
+
+export function boundBaseFromMergeParents({ mergeParents, headSha }) {
+  const head = normalizeGitSha(headSha, "head");
+  if (!head.ok) return { ok: false, baseSha: null, errors: [head.reason] };
+  const parents = Array.isArray(mergeParents)
+    ? mergeParents.map((sha) => String(sha).toLowerCase())
+    : [];
+  if (parents.length !== 2) {
+    return {
+      ok: false,
+      baseSha: null,
+      errors: ["tested merge commit must have exactly two parents"],
+    };
+  }
+  const bases = parents.filter((sha) => sha !== head.sha);
+  if (bases.length !== 1) {
+    return {
+      ok: false,
+      baseSha: null,
+      errors: ["tested merge commit parents are not the bound base and head"],
+    };
+  }
+  return { ok: true, baseSha: bases[0], errors: [] };
+}
+
 export function verifyShaBinding({
   event,
   headSha,
@@ -72,6 +144,8 @@ export function verifyShaBinding({
   mergeSha,
   mergeParents,
   currentPullHeadSha,
+  currentPullBaseSha,
+  currentPullMergeSha,
 }) {
   const errors = [];
   const head = normalizeGitSha(headSha, "head");
@@ -106,6 +180,26 @@ export function verifyShaBinding({
       if (!current.ok) errors.push(current.reason);
       else if (head.ok && current.sha !== head.sha) {
         errors.push("pull request head moved after the Compatibility run");
+      }
+    }
+    if (currentPullBaseSha) {
+      const current = normalizeGitSha(currentPullBaseSha, "current PR base");
+      if (!current.ok) errors.push(current.reason);
+      else if (base.ok && current.sha !== base.sha) {
+        errors.push("pull request base moved after the Compatibility run");
+      }
+    }
+    if (currentPullMergeSha) {
+      const current = normalizeGitSha(
+        currentPullMergeSha,
+        "current PR merge commit",
+      );
+      const tested = normalizeGitSha(mergeSha, "tested merge commit");
+      if (!current.ok) errors.push(current.reason);
+      else if (tested.ok && current.sha !== tested.sha) {
+        errors.push(
+          "current pull request merge commit is not the tested merge commit for this run",
+        );
       }
     }
   } else if (event === "push") {

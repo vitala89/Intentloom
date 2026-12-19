@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O3B evaluator review corrections
+
+- **Status:** partial. Review corrections on PR #744; independent
+  review pending. Do not merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
+- **Objective:** Close three false-pass paths in the trusted
+  Compatibility evaluator.
+- **Completed:** Bind the tested merge commit from run and attempt
+  artifacts, not the current PR merge SHA. Reject stale evidence
+  after base movement. Compare checkout ref, action inputs,
+  environment, runner, and continue-on-error. Require every
+  mandatory step to succeed. Added regression tests.
+- **Validation:** Evaluator tests 34 passed; `pnpm verify` (450
+  files, 3758 passed, 3 skipped); `pnpm docs:build`.
+- **Not completed / risks:** Evaluator still runs only after merge
+  to the default branch. Trusted status remains non-required.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
+
 ### 2026-12-19, CI-O3B trusted evaluator implementation
 
 - **Status:** partial. Implementation on branch; independent review
@@ -260,32 +281,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independently review and Owner merge the design,
   verify main, then implement CI-O1 within the accepted scope. Keep B8
   paused until optimization closure or explicit Owner deferral.
-
-### 2026-12-16, P2.B7 security finding extraction
-
-- **Status:** complete for B7 delivery. Owner merge is pending.
-- **Agent/tool:** Cursor (Composer / Grok Build).
-- **Branch / PR:** `refactor/protocol-security-finding`,
-  [PR #737](https://github.com/vitala89/Intentloom/pull/737).
-- **Objective:** Extract security finding, coverage, and SARIF
-  contracts under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Reconciled B6 as merged
-  ([PR #736](https://github.com/vitala89/Intentloom/pull/736) /
-  `528216c9`). Stage A locked severity/state, evidence, accepted risk,
-  trust class, defaults, nested SARIF order, exports, and barrel
-  3474/3733. Stage B moved ten declarations to
-  `security/security-finding.ts` (215/234) with private helpers and
-  lowered `index.ts` to 3301/3541 with explicit re-exports only; no
-  subpath; Adapter/Policy/Baseline/audit untouched. Public API
-  preserved. AIA roadmap from
-  [PR #732](https://github.com/vitala89/Intentloom/pull/732) preserved.
-- **Validation:** Characterization suites; `cyclesForRoot` both modes
-  empty; `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm deps:check`; `pnpm verify` (445 files, 3670 passed);
-  `pnpm docs:build`; staged checks; `git diff --check`. Security
-  review: behavior-preserving; permissive defaults locked. Evidence
-  in the pull request.
-- **Not completed / risks:** Owner merges only. B8–B22 not started.
-- **Next first action:** Owner reviews and merges the B7 PR. Do not
-  start B8, AIA-0, P3–P6, Undo U4, Desktop Undo U5, or AFS-6.
