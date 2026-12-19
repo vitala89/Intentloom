@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent review
   and Owner merge pending. Do not merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/trusted-compatibility-evaluator`.
+- **Branch / PR:** `ci/trusted-compatibility-evaluator`,
+  [PR #744](https://github.com/vitala89/Intentloom/pull/744).
 - **Objective:** Implement the approved CI-O3B trusted Compatibility
   evaluator without Ruleset or reduced-mode changes.
 - **Completed:** Verified main `aef0040c` and PR #743. Added a
@@ -76,8 +77,8 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Evaluator workflow runs only after
   merge to default branch. Ruleset producer proof is incomplete;
   full verification remains the merge gate.
-- **Next first action:** Independent review of the implementation
-  PR after CI. Do not migrate the Ruleset or activate reduced mode.
+- **Next first action:** Independent review of PR #744 after CI.
+  Do not migrate the Ruleset or activate reduced mode.
 
 ### 2026-12-19, CI-O3B command provenance correction
 
