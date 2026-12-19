@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-19, CI-O4B Desktop CI trigger coverage repair
+
+- **Status:** partial. Implementation on
+  `ci/desktop-trigger-coverage`; independent review pending.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `ci/desktop-trigger-coverage`.
+- **Objective:** Widen Desktop SEA, Desktop Rust, and Dependency
+  Review path filters to the missing CI-O4A inputs without
+  reducing verification.
+- **Completed:** Table-driven fixtures, then path-filter widening.
+  Existing jobs, platforms, smoke probes, integrity assertions,
+  security thresholds, and action pins stay. No SEA main-push
+  trigger. CI-O3B remains diagnostic-only.
+- **Validation:** YAML parse; fixture tests; `pnpm verify` (453
+  files, 3828 passed, 3 skipped); `pnpm deps:check`;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Hosted CI and representative
+  protocol, catalog, lockfile, and docs-only evidence still
+  pending. Native filters can still skip a workflow on a
+  truncated GitHub diff. A non-started run is not passed.
+- **Next first action:** Open the pull request, collect exact-head
+  hosted CI, then independent review. Do not merge or start
+  CI-O5.
+
 ### 2026-12-19, CI-O4A path-filter fallback correction
 
 - **Status:** partial. Design correction on PR #745; independent
@@ -262,26 +286,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent design review, then explicit
   Owner approval. Do not implement, migrate the Ruleset, activate
   reduced mode, or merge.
-
-### 2026-12-18, CI-O3 shadow evidence and attempt binding
-
-- **Status:** partial. Hardening on PR #742; independent review and
-  Owner merge pending.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/risk-based-compatibility-shadow`,
-  [PR #742](https://github.com/vitala89/Intentloom/pull/742).
-- **Objective:** Close remaining CI-O3 findings: required runAttempt,
-  full evidence schema, attempt-scoped artifacts, force-full for
-  executable/symlink modes and governance policy paths.
-- **Completed:** Policy `ci-o3-shadow-3`. Gate and classifier require
-  runAttempt; missing values fail closed. Evidence schema validates
-  event, baseSha, changedPaths, and reasons. Artifacts include
-  run_attempt. Executable/symlink/gitlink modes and
-  `docs/governance/` force full. Regression tests added.
-- **Validation:** Hardening unit tests 54 passed; `pnpm verify` (447
-  files, 3724 passed, 3 skipped); `pnpm docs:build` and staged checks
-  before push.
-- **Not completed / risks:** No Ruleset/reduced mode. Owner CI-O2
-  rerun of `50197657808` still required.
-- **Next first action:** Independent review of PR #742 after CI;
-  Owner merges only after review.

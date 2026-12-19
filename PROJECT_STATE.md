@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O3B evaluator merged; CI-O4A design awaits review; P2 paused after B7.**
+1. **CI-O4A merged; CI-O4B trigger repair awaits review; P2 paused after B7.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    is merged ([PR #738](https://github.com/vitala89/Intentloom/pull/738) as
    `e544696`). CI-O1 is merged and verified on main
@@ -146,11 +146,12 @@ before a new release or implementation milestone is declared complete.
    checks are not pull-request Ruleset evidence, so the trusted
    result stays non-required and full verification remains the
    merge gate. Reduced mode and Ruleset migration are deferred.
-   CI-O4A Desktop dependency audit and design is proposed in that
-   document, including native path-filter fallback; independent
-   review and Owner approval are pending.
-   Do not implement CI-O4 trigger changes, CI-O5, or later until
-   authorized. P1 is
+   CI-O4A Desktop dependency audit and design merged
+   ([PR #745](https://github.com/vitala89/Intentloom/pull/745) as
+   `efa5f0b4`). CI-O4B widens Desktop SEA, Desktop Rust, and
+   Dependency Review path filters. Native widening is coverage
+   repair, not universal fail-closed startup. Do not add a Desktop
+   SEA main-push trigger, start CI-O5, or later until authorized. P1 is
    complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).

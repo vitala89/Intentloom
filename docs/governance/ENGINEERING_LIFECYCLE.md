@@ -329,13 +329,16 @@ policy. It is not the local pre-push command.
   Base-relative dependency validation stays in Governance. The workflow
   does not run `git diff --check`.
 - Desktop Rust. `.github/workflows/desktop-rust.yml` runs on pull requests and
-  on pushes to `main` when `apps/desktop/**` or that workflow file changes.
-  On Ubuntu it installs the current Tauri 2 Linux prerequisites, then runs
-  `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and
-  `cargo test` in `apps/desktop/src-tauri`. The debug launch test expects
+  on pushes to `main` when Desktop, the daemon compile graph, catalog,
+  workspace manifests, lockfile, TypeScript project files, or that workflow
+  file changes. On Ubuntu it installs the current Tauri 2 Linux
+  prerequisites, then runs `cargo fmt --check`,
+  `cargo clippy --all-targets -- -D warnings`, and `cargo test` in
+  `apps/desktop/src-tauri`. The debug launch test expects
   `packages/daemon/dist/intentloomd.cjs`, so the job typechecks the workspace
   and runs `scripts/build-daemon.mjs` before the Rust commands. It does not
-  run `pnpm verify`.
+  run `pnpm verify`. Native path filters can still skip the workflow before
+  any job starts; a non-started run is not a passed check.
 - Manual quality checks. Accessibility evidence, assistive-technology passes,
   and other checks that have no workflow remain manual.
 - Release validation. The release checklist and the manual `release.yml`
@@ -349,17 +352,17 @@ are unchanged. Do not weaken a mandatory check to save work. Duplicated jobs
 are duplicated compute. This repository does not contain account invoices, so
 no billable charge is stated.
 
-| Workflow                      | When it runs                                                                 | Role today                                                                             | Compute note                                                                                            |
-| ----------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `governance.yml`              | Every pull request                                                           | Commit text, file budgets, file names, and deps                                        | One Ubuntu job. It does not run `pnpm verify`.                                                          |
-| `compatibility.yml`           | Every pull request and every push                                            | Typecheck, build, and test on six cells; lint, deps, and format on Ubuntu Node 22 only | Three operating systems and two Node versions (six jobs). Static checks are not repeated on every cell. |
-| `codeql.yml`                  | Pull requests to `main`, pushes to `main`, Mondays 02:30 UTC, manual         | JavaScript/TypeScript and Actions analysis                                             | Two language jobs. The schedule runs even when nothing changed. It stays; it is the security scan.      |
-| `dependency-review.yml`       | Pull requests that touch dependency manifests                                | Dependency review                                                                      | Path-filtered. Automated.                                                                               |
-| `desktop-rust.yml`            | Pull requests and pushes to `main` that touch Desktop or this workflow       | Tauri fmt, Clippy, and cargo test                                                      | One Ubuntu job. Path-filtered. Builds the debug daemon bundle before the Rust commands.                 |
-| `desktop-sea-feasibility.yml` | Manual, and pull requests touching Desktop, daemon, protocol, or application | Ubuntu, macOS, and Windows packaging feasibility                                       | Path filter is broad. Three hosted runners.                                                             |
-| `docs.yml`                    | Pushes to `main` that touch docs, plus manual                                | GitHub Pages                                                                           | Not a pull-request gate.                                                                                |
-| `harness-benchmark.yml`       | Manual, and pull requests touching harness paths                             | Benchmark matrix, `continue-on-error: true`                                            | Six jobs that do not fail the pull request. Reporting only.                                             |
-| `release.yml`                 | Manual dispatch only                                                         | npm publish via trusted publishing                                                     | Dry run defaults to true. Protected `npm-publish` environment.                                          |
+| Workflow                      | When it runs                                                                                                                                                   | Role today                                                                             | Compute note                                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `governance.yml`              | Every pull request                                                                                                                                             | Commit text, file budgets, file names, and deps                                        | One Ubuntu job. It does not run `pnpm verify`.                                                          |
+| `compatibility.yml`           | Every pull request and every push                                                                                                                              | Typecheck, build, and test on six cells; lint, deps, and format on Ubuntu Node 22 only | Three operating systems and two Node versions (six jobs). Static checks are not repeated on every cell. |
+| `codeql.yml`                  | Pull requests to `main`, pushes to `main`, Mondays 02:30 UTC, manual                                                                                           | JavaScript/TypeScript and Actions analysis                                             | Two language jobs. The schedule runs even when nothing changed. It stays; it is the security scan.      |
+| `dependency-review.yml`       | Pull requests that touch manifests, lockfiles, Cargo files, or `pnpm-workspace.yaml`                                                                           | Dependency review                                                                      | Path-filtered. Automated. A skipped run is not a passed check.                                          |
+| `desktop-rust.yml`            | Pull requests and pushes to `main` that touch Desktop, daemon-graph, catalog, manifests, lockfile, workspace, TypeScript project files, or this workflow       | Tauri fmt, Clippy, and cargo test                                                      | One Ubuntu job. Path-filtered. Builds the debug daemon bundle before the Rust commands.                 |
+| `desktop-sea-feasibility.yml` | Manual, and pull requests touching Desktop, daemon graph, catalog, workspace build inputs, manifests, lockfile, TypeScript project files, or packaging scripts | Ubuntu, macOS, and Windows packaging feasibility                                       | Path filter is broad. Three hosted runners. No `push` to `main`. A skipped run is not a passed check.   |
+| `docs.yml`                    | Pushes to `main` that touch docs, plus manual                                                                                                                  | GitHub Pages                                                                           | Not a pull-request gate.                                                                                |
+| `harness-benchmark.yml`       | Manual, and pull requests touching harness paths                                                                                                               | Benchmark matrix, `continue-on-error: true`                                            | Six jobs that do not fail the pull request. Reporting only.                                             |
+| `release.yml`                 | Manual dispatch only                                                                                                                                           | npm publish via trusted publishing                                                     | Dry run defaults to true. Protected `npm-publish` environment.                                          |
 
 `compatibility.yml` uses `actions/setup-node` with `cache: pnpm`. The suite is
 not limited to affected projects. A future owner-approved saving is to avoid
