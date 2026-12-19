@@ -5,7 +5,9 @@
 A bounded implementation exists. The `calibration`, `local-repeat`, and
 `matrix-observation` execution profiles are implemented as `intentloom harness benchmark`.
 A non-release-gating, reporting-only CI workflow `.github/workflows/harness-benchmark.yml`
-collects matrix observations across Linux, macOS, and Windows under Node 22/24. The runner
+collects matrix observations across Linux, macOS, and Windows under Node 22/24. Each cell
+executes the requested sample set once, uploads the structured JSON artifact, and prints the
+human-readable summary from that same result. The runner
 is fully offline, is never a release or Compatibility gate, and applies no thresholds. This
 document remains the normative measurement contract; implementation details that diverge from it
 should be treated as a bug, not a silent reinterpretation.

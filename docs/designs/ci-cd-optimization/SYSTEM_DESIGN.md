@@ -16,12 +16,23 @@ jobs and both shadow checks remain. Ruleset migration and reduced
 mode are deferred. CI-O4A Desktop dependency audit and design
 merged in PR #745 (`efa5f0b4`). CI-O4B widens Desktop SEA, Desktop
 Rust, and Dependency Review path filters to the missing inputs
-recorded in CI-O4A. Native filter widening is coverage repair. It
-is not proof of universal fail-closed execution. Desktop SEA still
-has no `push` to `main` trigger. Revision 1 design merged in PR
-#738 (`e544696`). Later slices (CI-O5 through CI-O6) remain
+recorded in CI-O4A and merged in PR #746 (`5561454e`). Native
+filter widening is coverage repair. It is not proof of universal
+fail-closed execution. Desktop SEA still has no `push` to `main`
+trigger. Verify Main on `5561454e` succeeded for Compatibility
+[run 50510724053](https://github.com/vitala89/Intentloom/actions/runs/50510724053),
+including all six cells and both shadow jobs, plus CodeQL
+[run 50510724171](https://github.com/vitala89/Intentloom/actions/runs/50510724171),
+Documentation
+[run 50510724096](https://github.com/vitala89/Intentloom/actions/runs/50510724096),
+Desktop Rust
+[run 50510724104](https://github.com/vitala89/Intentloom/actions/runs/50510724104),
+and the trusted evaluator
+[run 50511557621](https://github.com/vitala89/Intentloom/actions/runs/50511557621).
+Revision 1 design merged in PR #738 (`e544696`). CI-O5 is the
+authorized reporting-benchmark efficiency slice. CI-O6 remains
 proposed until separately authorized. No Ruleset changes in
-CI-O1, CI-O2, CI-O3 shadow, CI-O3B, CI-O4A, or CI-O4B. If
+CI-O1, CI-O2, CI-O3 shadow, CI-O3B, CI-O4A, CI-O4B, or CI-O5. If
 trustworthy enforcement cannot be established, retain full
 verification.
 
@@ -59,8 +70,10 @@ CodeQL scans JavaScript/TypeScript and Actions on PR, main, schedule and
 manual dispatch. Desktop SEA runs three platform jobs on protocol,
 application, daemon and other relevant changes. Desktop Rust and
 Dependency Review are already path-filtered. Documentation publishes on
-relevant main changes. Harness Benchmark has six reporting-only jobs and
-executes each benchmark twice. Release is protected and dispatch-only.
+relevant main changes. Harness Benchmark has six reporting-only jobs.
+Before CI-O5 each cell executed the requested sample set twice: once
+for the JSON artifact and once for the human-readable summary. Release
+is protected and dispatch-only.
 
 ```mermaid
 flowchart TD
@@ -1329,6 +1342,20 @@ activation as a required check, CI-O5, CI-O6, and P2.B8.
 
 #### CI-O4B — Trigger coverage repair
 
+Merged in [PR #746](https://github.com/vitala89/Intentloom/pull/746)
+as `5561454e`. Verify Main on that SHA succeeded: Compatibility
+[run 50510724053](https://github.com/vitala89/Intentloom/actions/runs/50510724053)
+with all six cells and both shadow jobs, CodeQL
+[run 50510724171](https://github.com/vitala89/Intentloom/actions/runs/50510724171),
+Documentation
+[run 50510724096](https://github.com/vitala89/Intentloom/actions/runs/50510724096),
+Desktop Rust
+[run 50510724104](https://github.com/vitala89/Intentloom/actions/runs/50510724104),
+and trusted evaluator
+[run 50511557621](https://github.com/vitala89/Intentloom/actions/runs/50511557621).
+Desktop SEA did not run on that main push, matching its current
+triggers.
+
 This slice widens native path filters. It does not add
 `paths-ignore`, does not narrow a current filter, does not skip
 jobs after a workflow starts, and does not add a Desktop SEA
@@ -1399,6 +1426,31 @@ JSON and render the human-readable summary from that exact result.
 Preserve warmup, sample count, artifacts and reporting-only status.
 Consider reduced PR observation plus scheduled/manual full matrix
 only after reviewing benchmark comparability and consumer contracts.
+
+#### CI-O5 implementation
+
+This slice keeps the six OS/Node cells, one warm-up, three measured
+samples, artifact names, JSON schema, environment metadata, existing
+triggers, `continue-on-error: true`, and reporting-only job names.
+Each cell runs `matrix-observation` once with `--json`, writes the
+existing artifact file, then renders the human-readable summary from
+that same file through `scripts/harness-benchmark-report.mjs`. The
+report script reuses `validateHarnessBenchmarkResult` and the existing
+CLI summary layout. It rejects malformed JSON, contract failures,
+`invalid` status, and `unsupported` status. No threshold, required
+gate, reduced matrix, new dependency, or public CLI flag is added.
+Reduced PR observation remains deferred.
+
+Regression coverage lives in
+`tests/harness-benchmark-report.test.ts`. The tests require a single
+`harness benchmark` invocation, JSON-to-summary consistency with the
+CLI formatter, and rejection of malformed or invalid results.
+`continue-on-error` is not treated as successful execution. Savings
+are not claimed from this slice; CI-O6 remains the measurement gate.
+
+Rollback: restore the previous two-step benchmark commands in
+`.github/workflows/harness-benchmark.yml` and remove the report
+script. Do not change Compatibility, Rulesets, or product packages.
 
 ### CI-O6 — Evaluation and closure
 
@@ -1518,9 +1570,10 @@ and CI expertise are consulted. The Owner receives the gate status.
 Work breakdown: CI-O1, CI-O2, CI-O3 shadow, CI-O3B design, and
 CI-O3B trusted-evaluator implementation are merged. CI-O3B remains
 diagnostic-only. CI-O4A is the Desktop dependency audit and design,
-merged in PR #745. CI-O4B is the trigger coverage repair. O5 is an
-independent reporting optimization after its own reviewed scope.
-O6 measures the resulting policy and closes the phase. Estimate
+merged in PR #745. CI-O4B is the trigger coverage repair, merged
+in PR #746 and verified on main `5561454e`. CI-O5 is the
+authorized reporting optimization. O6 measures the resulting
+policy and closes the phase. Estimate
 CI-O4 implementation medium to large, O5 small, O6 medium. Reduced
 mode and Ruleset migration stay deferred.
 Calendar time depends on queues and independent review. No deadline or
@@ -1588,11 +1641,13 @@ proved and approved.
 Review the safe deduplication/scheduling scope and the proposed reduced
 matrix separately. CI-O1, CI-O2, CI-O3 shadow, and the CI-O3B design
 are merged. The CI-O3B implementation is merged and remains
-diagnostic-only. CI-O4A merged in PR #745. CI-O4B may widen path
-filters inside that approved design. It does not authorize branch
-protection changes, weakening required checks, reduced-mode
-activation, or a Desktop SEA main-push trigger. Independent review
-and Owner merge remain required.
+diagnostic-only. CI-O4A merged in PR #745. CI-O4B merged in PR
+#746 and Verify Main succeeded on `5561454e`. CI-O5 may execute
+each reporting sample set once and render the summary from that
+JSON. It does not authorize branch protection changes, weakening
+required checks, reduced-mode activation, a Desktop SEA main-push
+trigger, or CI-O6. Independent review and Owner merge remain
+required.
 
 After each implementation PR: independent review, Owner merge, Verify
 Main. Resume P2.B8 only after CI-O6 closure or an explicit Owner

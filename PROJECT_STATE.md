@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O4A merged; CI-O4B trigger repair awaits review; P2 paused after B7.**
+1. **CI-O4B merged and verified; CI-O5 reporting efficiency awaits review; P2 paused after B7.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    is merged ([PR #738](https://github.com/vitala89/Intentloom/pull/738) as
    `e544696`). CI-O1 is merged and verified on main
@@ -149,13 +149,17 @@ before a new release or implementation milestone is declared complete.
    CI-O4A Desktop dependency audit and design merged
    ([PR #745](https://github.com/vitala89/Intentloom/pull/745) as
    `efa5f0b4`). CI-O4B widens Desktop SEA, Desktop Rust, and
-   Dependency Review path filters. Native widening is coverage
-   repair, not universal fail-closed startup. Simulated fixtures
-   are not hosted execution evidence. Isolated protocol, catalog,
-   lockfile, and docs-only hosted runs on the repaired filters are
-   recorded on [PR #746](https://github.com/vitala89/Intentloom/pull/746).
-   Do not add a Desktop SEA main-push trigger, start CI-O5, or
-   later until authorized. P1 is
+   Dependency Review path filters and merged
+   ([PR #746](https://github.com/vitala89/Intentloom/pull/746) as
+   `5561454e`). Verify Main Compatibility succeeded on
+   [run 50510724053](https://github.com/vitala89/Intentloom/actions/runs/50510724053).
+   Native widening is coverage repair, not universal fail-closed
+   startup. Simulated fixtures are not hosted execution evidence.
+   Isolated protocol, catalog, lockfile, and docs-only hosted runs
+   on the repaired filters are recorded on PR #746. CI-O5 executes
+   each reporting benchmark sample set once and renders the summary
+   from that JSON. Do not add a Desktop SEA main-push trigger or
+   start CI-O6 until authorized. P1 is
    complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
