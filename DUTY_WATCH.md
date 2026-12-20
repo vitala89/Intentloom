@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `refactor/protocol-security-policy`.
+- **Branch / PR:** `refactor/protocol-security-policy`,
+  [PR #754](https://github.com/vitala89/Intentloom/pull/754).
 - **Objective:** Extract Security Policy and Security Baseline
   contracts under Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
