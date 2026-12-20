@@ -29,7 +29,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2703, physicalLines: 2883 };
+const barrelMetrics = { effectiveCodeLines: 2563, physicalLines: 2726 };
+const delegationMetrics = { effectiveCodeLines: 168, physicalLines: 185 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -133,28 +134,63 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol delegation profile (P2.B13 Stage A)", () => {
-  it("locks delegation declarations on the current barrel", async () => {
+  it("locks delegation extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const delegationSource = readFileSync(delegationPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(delegationPath)).toBe(false);
-    expect(source).toContain(roleDefinition);
-    expect(source).toContain(capabilitiesDefinition);
-    expect(source).toContain(profileDefinition);
-    expect(source).toContain(requestDefinition);
-    expect(source).toContain(resultDefinition);
-    expect(source).toContain(validateProfileSignature);
-    expect(source).toContain(validateRequestSignature);
-    expect(source).toContain(validateResultSignature);
-    expect(source).toMatch(/^export type DelegatedAgentRole =/m);
-    expect(source).toMatch(/^export interface AgentRoleCapabilities \{/m);
-    expect(source).toMatch(/^export interface ProfileDefinition \{/m);
-    expect(source).toMatch(/^export interface DelegationRequest \{/m);
-    expect(source).toMatch(/^export interface DelegationResult \{/m);
-    expect(source).toMatch(/^export function validateProfileDefinition\(/m);
-    expect(source).toMatch(/^export function validateDelegationRequest\(/m);
-    expect(source).toMatch(/^export function validateDelegationResult\(/m);
+    expect(
+      measureProductionSource(delegationSource, delegationPath),
+    ).toMatchObject(delegationMetrics);
+    expect(existsSync(delegationPath)).toBe(true);
+    expect(delegationSource).toContain(roleDefinition);
+    expect(delegationSource).toContain(capabilitiesDefinition);
+    expect(delegationSource).toContain(profileDefinition);
+    expect(delegationSource).toContain(requestDefinition);
+    expect(delegationSource).toContain(resultDefinition);
+    expect(delegationSource).toContain(validateProfileSignature);
+    expect(delegationSource).toContain(validateRequestSignature);
+    expect(delegationSource).toContain(validateResultSignature);
+    expect(delegationSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(delegationSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(delegationSource).toMatch(/^export type DelegatedAgentRole =/m);
+    expect(delegationSource).toMatch(
+      /^export interface AgentRoleCapabilities \{/m,
+    );
+    expect(delegationSource).toMatch(/^export interface ProfileDefinition \{/m);
+    expect(delegationSource).toMatch(/^export interface DelegationRequest \{/m);
+    expect(delegationSource).toMatch(/^export interface DelegationResult \{/m);
+    expect(delegationSource).toMatch(
+      /^export function validateProfileDefinition\(/m,
+    );
+    expect(delegationSource).toMatch(
+      /^export function validateDelegationRequest\(/m,
+    );
+    expect(delegationSource).toMatch(
+      /^export function validateDelegationResult\(/m,
+    );
+    expect(delegationSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(roleDefinition);
+    expect(source).not.toContain(capabilitiesDefinition);
+    expect(source).not.toContain(profileDefinition);
+    expect(source).not.toContain(requestDefinition);
+    expect(source).not.toContain(resultDefinition);
+    expect(source).not.toContain(validateProfileSignature);
+    expect(source).not.toContain(validateRequestSignature);
+    expect(source).not.toContain(validateResultSignature);
+    expect(source).toContain('from "./delegation/delegation-profile.js"');
+    expect(source).toContain(
+      "export type {\n  AgentRoleCapabilities,\n  DelegatedAgentRole,\n  DelegationRequest,\n  DelegationResult,\n  ProfileDefinition,\n};",
+    );
+    expect(source).toContain(
+      "export {\n  validateDelegationRequest,\n  validateDelegationResult,\n  validateProfileDefinition,\n};",
+    );
+    expect(source).not.toMatch(/^export type DelegatedAgentRole =/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toContain(contextRetrievalDefinition);
