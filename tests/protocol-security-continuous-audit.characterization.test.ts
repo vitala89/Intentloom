@@ -11,7 +11,7 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 
 const indexPath = "packages/protocol/src/index.ts";
 const auditPath = "packages/protocol/src/security/security-continuous-audit.ts";
-const barrelMetrics = { effectiveCodeLines: 2784, physicalLines: 2971 };
+const barrelMetrics = { effectiveCodeLines: 2703, physicalLines: 2883 };
 const auditMetrics = {
   effectiveCodeLines: 74,
   physicalLines: 83,

@@ -31,12 +31,15 @@ and baseline extraction merged as
 `2da599bc3f1d1160f81343e5b9774c15c0cb0bec`. B10 sandbox and
 continuous audit extraction merged as
 [PR #756](https://github.com/vitala89/Intentloom/pull/756) on
-`a4698717eef636d3de6c82b66eaaacdd90c8be93`. Verify Main on that
+`a4698717eef636d3de6c82b66eaaacdd90c8be93`. B11 persistent memory
+extraction merged as
+[PR #757](https://github.com/vitala89/Intentloom/pull/757) on
+`f70b8103ae424c403bfc705612bc8955a0feda30`. Verify Main on that
 SHA succeeded, including Compatibility, CodeQL, Documentation,
 Desktop Rust, and the trusted evaluator. The Owner authorized
-P2.B11 after that verification. B11 persistent memory extraction
-is implemented on the review branch and awaits independent
-review. B12–B22 have not started.
+P2.B12 after that verification. B12 agent session extraction is
+implemented on the review branch and awaits independent review.
+B13–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
