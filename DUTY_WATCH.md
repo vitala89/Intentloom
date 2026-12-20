@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, P2.B12 agent session extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-agent-session`.
+- **Objective:** Extract Agent Session contracts under
+  Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `f70b8103` (PR #757), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B11 merge. Stage A locked
+  session states, required fields, string arrays, trust and
+  retention values, optional closedAt and metadata, nested
+  export results, identity, serialization, errors, and barrel
+  2784/2971. Stage B moved session contracts to
+  `agent-session/agent-session-item.ts` (100/107) with named
+  re-exports and barrel 2703/2883. Neutron stays.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 468/3911; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive trust and retention casts remain by design. Do
+  not start B13.
+- **Next first action:** Independent review of the B12 pull
+  request. Do not merge or start B13.
+
 ### 2026-12-20, P2.B11 characterization coverage correction
 
 - **Status:** partial. Coverage on PR #757; independent review
@@ -281,27 +309,3 @@ month, newest first. They are history, not current authority.
   head is still required. `continue-on-error` is not success.
 - **Next first action:** Independent review of PR #751. Do not
   merge or start CI-O6.
-
-### 2026-12-19, CI-O5 reporting benchmark efficiency
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/benchmark-reporting-efficiency`,
-  [PR #751](https://github.com/vitala89/Intentloom/pull/751).
-- **Objective:** Execute each harness benchmark sample set once
-  and render the summary from that JSON result.
-- **Completed:** Regression tests, then a single
-  `matrix-observation` run per cell. Summary comes from the
-  uploaded JSON. Six cells, warmup 1, samples 3, artifacts,
-  triggers, and reporting-only status stay. CI-O4B Verify Main
-  on `5561454e` is recorded in the design.
-- **Validation:** `tests/harness-benchmark-report.test.ts`,
-  `pnpm verify` (454 files, 3876 passed, 3 skipped),
-  `pnpm deps:check`, `pnpm docs:build`, and `git diff --check`.
-  Hosted six-cell evidence belongs in the pull request.
-- **Not completed / risks:** Hosted job logs and artifacts are
-  required before claiming the cells executed. `continue-on-error`
-  is not success. No savings claimed.
-- **Next first action:** Independent review of the CI-O5 pull
-  request. Do not merge or start CI-O6.
