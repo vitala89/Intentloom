@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `refactor/protocol-sandbox-audit`.
+- **Branch / PR:** `refactor/protocol-sandbox-audit`,
+  [PR #756](https://github.com/vitala89/Intentloom/pull/756).
 - **Objective:** Extract Sandbox and Continuous Security Audit
   contracts under Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
