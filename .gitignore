@@ -37,3 +37,5 @@ docs/.vitepress/cache/
 /.agents/skills/graphify/
 /.githooks/post-checkout
 /.githooks/post-commit
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
