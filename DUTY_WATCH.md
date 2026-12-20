@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, P2.B9 security policy and baseline extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `refactor/protocol-security-policy`.
+- **Objective:** Extract Security Policy and Security Baseline
+  contracts under Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `3e4b74c0` (PR #753), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B8 merge. Stage A locked
+  enforcement levels, rules, severity overrides, scanners,
+  findings, exit codes, defaults, serialization, error
+  precedence, exports, and barrel 3226/3457. Stage B moved eight
+  declarations to `security/security-policy.ts` (168/183) with
+  direct helper and Security Finding imports, named re-exports,
+  and barrel 3091/3307. Adapter, Sandbox, and audit stay.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers. Full local gates belong in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive defaults remain by design.
+- **Next first action:** Independent review of the B9 pull
+  request. Do not merge or start B10.
+
 ### 2026-12-20, P2.B8 security adapter extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -271,26 +297,3 @@ month, newest first. They are history, not current authority.
   filters still omit catalog and transitive daemon inputs.
 - **Next first action:** Independent review of the corrected
   CI-O4A design. Do not change workflow triggers or merge.
-
-### 2026-12-19, CI-O4A Desktop CI dependency audit and design
-
-- **Status:** partial. Design PR prepared; independent review and
-  Owner approval pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `cursor/ci-o4a-desktop-audit-e850`,
-  [PR #745](https://github.com/vitala89/Intentloom/pull/745).
-- **Objective:** CI-O4A — audit Desktop SEA, Desktop Rust, and
-  Dependency Review and design a conservative impact policy.
-- **Completed:** Verified main `2724406a` (PR #744). Compatibility,
-  CodeQL, Documentation, and the first trusted evaluator run
-  succeeded. Recorded CI-O3B as diagnostic-only. Mapped Desktop
-  packaging, daemon, catalog, Rust, and lockfile inputs. Documented
-  missing triggers, candidate exclusions, fixtures, acceptance, and
-  rollback. No workflow trigger change.
-- **Validation:** Preflight CI on `2724406a`; local gates in the
-  pull request.
-- **Not completed / risks:** Design remains unapproved. Current
-  path filters still omit catalog and transitive daemon inputs.
-- **Next first action:** Independent review of the CI-O4A design.
-  Do not change workflow triggers, activate reduced mode, migrate
-  the Ruleset, or merge.
