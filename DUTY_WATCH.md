@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, P2.B9 security policy and baseline extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `refactor/protocol-security-policy`,
+  [PR #754](https://github.com/vitala89/Intentloom/pull/754).
+- **Objective:** Extract Security Policy and Security Baseline
+  contracts under Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `3e4b74c0` (PR #753), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B8 merge. Stage A locked
+  enforcement levels, rules, severity overrides, scanners,
+  findings, exit codes, defaults, serialization, error
+  precedence, exports, and barrel 3226/3457. Stage B moved eight
+  declarations to `security/security-policy.ts` (168/183) with
+  direct helper and Security Finding imports, named re-exports,
+  and barrel 3091/3307. Adapter, Sandbox, and audit stay.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers. Full local gates belong in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive defaults remain by design.
+- **Next first action:** Independent review of the B9 pull
+  request. Do not merge or start B10.
+
 ### 2026-12-20, add playwright-cli and ponytail agent skills
 
 - **Status:** complete
@@ -273,24 +300,3 @@ month, newest first. They are history, not current authority.
   for pull-request merge provenance.
 - **Next first action:** Independent review of PR #746. Do not
   merge or start CI-O5.
-
-### 2026-12-19, CI-O4A path-filter fallback correction
-
-- **Status:** partial. Design correction on PR #745; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `cursor/ci-o4a-desktop-audit-e850`,
-  [PR #745](https://github.com/vitala89/Intentloom/pull/745).
-- **Objective:** Close the CI-O4A gap that native GitHub path
-  filters can skip a workflow before any fallback job runs.
-- **Completed:** Recorded that a non-started workflow cannot fall
-  back and is not a passed check. Documented GitHub diff limits,
-  incomplete detection, and fail-closed full coverage. Separated
-  trigger widening from later conditional execution. Added matching
-  regression scenarios. No workflow change.
-- **Validation:** GitHub Actions path-filter documentation; local
-  gates in the pull request.
-- **Not completed / risks:** Design remains unapproved. Current
-  filters still omit catalog and transitive daemon inputs.
-- **Next first action:** Independent review of the corrected
-  CI-O4A design. Do not change workflow triggers or merge.

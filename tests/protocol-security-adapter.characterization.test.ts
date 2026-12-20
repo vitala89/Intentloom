@@ -32,7 +32,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3226, physicalLines: 3457 };
+const barrelMetrics = { effectiveCodeLines: 3091, physicalLines: 3307 };
 const securityAdapterMetrics = {
   effectiveCodeLines: 94,
   physicalLines: 103,
@@ -193,8 +193,10 @@ describe("protocol security adapter (P2.B8 Stage A)", () => {
     expect(source).toContain(
       "export { validateSecurityAdapterMetadata, validateSecurityAdapterResult };",
     );
-    expect(source).toContain(securityPolicyDefinition);
-    expect(source).toMatch(/^export type SecurityPolicyEnforcementLevel =/m);
+    expect(source).not.toContain(securityPolicyDefinition);
+    expect(source).not.toMatch(
+      /^export type SecurityPolicyEnforcementLevel =/m,
+    );
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
