@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-persistent-memory`.
+- **Branch / PR:** `refactor/protocol-persistent-memory`,
+  [PR #757](https://github.com/vitala89/Intentloom/pull/757).
 - **Objective:** Extract Persistent Memory contracts under
   Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
