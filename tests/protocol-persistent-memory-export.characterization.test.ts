@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ProtocolValidationError,
-  type MemoryRenderTarget,
   type PersistentMemoryExport,
   type PersistentMemoryItem,
   type PersistentMemorySearchResult,
@@ -11,6 +10,8 @@ import {
 } from "../packages/protocol/src/index.js";
 
 const indexPath = "packages/protocol/src/index.ts";
+const memoryPath =
+  "packages/protocol/src/persistent-memory/persistent-memory-item.ts";
 
 const exportDefinition = `export interface PersistentMemoryExport {
   readonly schemaVersion: "1";
@@ -41,17 +42,6 @@ const validateExportSignature =
 
 const validateSearchSignature =
   "export function validatePersistentMemorySearchResult(\n  value: unknown,\n): PersistentMemorySearchResult {";
-
-const renderTargets = [
-  "claude",
-  "codex",
-  "gemini",
-  "cursor",
-  "copilot",
-  "mcp",
-  "desktop",
-  "neutron",
-] as const satisfies readonly MemoryRenderTarget[];
 
 const validItem = {
   schemaVersion: "1",
@@ -105,25 +95,34 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol persistent memory export and search (P2.B11 Stage A)", () => {
-  it("locks export and search declarations on the current barrel", () => {
+  it("locks export and search declarations on the extracted module", () => {
     const source = readFileSync(indexPath, "utf8");
-    expect(source).toContain(exportDefinition);
-    expect(source).toContain(renderTargetDefinition);
-    expect(source).toContain(searchDefinition);
-    expect(source).toContain(validateExportSignature);
-    expect(source).toContain(validateSearchSignature);
-    expect(source).toMatch(/^export interface PersistentMemoryExport \{/m);
-    expect(source).toMatch(/^export type MemoryRenderTarget =/m);
-    expect(source).toMatch(
+    const memorySource = readFileSync(memoryPath, "utf8");
+    expect(memorySource).toContain(exportDefinition);
+    expect(memorySource).toContain(renderTargetDefinition);
+    expect(memorySource).toContain(searchDefinition);
+    expect(memorySource).toContain(validateExportSignature);
+    expect(memorySource).toContain(validateSearchSignature);
+    expect(memorySource).toMatch(
+      /^export interface PersistentMemoryExport \{/m,
+    );
+    expect(memorySource).toMatch(/^export type MemoryRenderTarget =/m);
+    expect(memorySource).toMatch(
       /^export interface PersistentMemorySearchResult \{/m,
     );
-    expect(source).toMatch(
+    expect(memorySource).toMatch(
       /^export function validatePersistentMemoryExport\(/m,
     );
-    expect(source).toMatch(
+    expect(memorySource).toMatch(
       /^export function validatePersistentMemorySearchResult\(/m,
     );
-    expect(renderTargets).toHaveLength(8);
+    expect(memorySource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(exportDefinition);
+    expect(source).not.toContain(renderTargetDefinition);
+    expect(source).not.toContain(searchDefinition);
+    expect(source).not.toContain(validateExportSignature);
+    expect(source).not.toContain(validateSearchSignature);
+    expect(source).not.toMatch(/^export interface PersistentMemoryExport \{/m);
   });
 
   it("locks validatePersistentMemoryExport through the public API", () => {

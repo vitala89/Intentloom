@@ -17,6 +17,8 @@ import {
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
+const memoryPath =
+  "packages/protocol/src/persistent-memory/persistent-memory-item.ts";
 const protocolRoot = "packages/protocol/src";
 
 const packageExports = {
@@ -30,7 +32,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2925, physicalLines: 3119 };
+const barrelMetrics = { effectiveCodeLines: 2784, physicalLines: 2971 };
+const memoryMetrics = { effectiveCodeLines: 177, physicalLines: 184 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -138,26 +141,51 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol persistent memory item (P2.B11 Stage A)", () => {
-  it("locks persistent memory declarations on the current barrel", async () => {
+  it("locks persistent memory extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const memorySource = readFileSync(memoryPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(
-      existsSync(
-        "packages/protocol/src/persistent-memory/persistent-memory-item.ts",
-      ),
-    ).toBe(false);
-    expect(source).toContain(classificationDefinition);
-    expect(source).toContain(lifecycleStateDefinition);
-    expect(source).toContain(approvalDefinition);
-    expect(source).toContain(itemDefinition);
-    expect(source).toContain(validateItemSignature);
-    expect(source).toMatch(/^export type MemoryClassification =/m);
-    expect(source).toMatch(/^export type MemoryLifecycleState =/m);
-    expect(source).toMatch(/^export interface MemoryApproval \{/m);
-    expect(source).toMatch(/^export interface PersistentMemoryItem \{/m);
-    expect(source).toMatch(/^export function validatePersistentMemoryItem\(/m);
+    expect(measureProductionSource(memorySource, memoryPath)).toMatchObject(
+      memoryMetrics,
+    );
+    expect(existsSync(memoryPath)).toBe(true);
+    expect(memorySource).toContain(classificationDefinition);
+    expect(memorySource).toContain(lifecycleStateDefinition);
+    expect(memorySource).toContain(approvalDefinition);
+    expect(memorySource).toContain(itemDefinition);
+    expect(memorySource).toContain(validateItemSignature);
+    expect(memorySource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(memorySource).toContain('from "../protocol-validation-error.js"');
+    expect(memorySource).toContain(
+      'from "../lifecycle/lifecycle-contracts.js"',
+    );
+    expect(memorySource).toMatch(/^export type MemoryClassification =/m);
+    expect(memorySource).toMatch(/^export type MemoryLifecycleState =/m);
+    expect(memorySource).toMatch(/^export interface MemoryApproval \{/m);
+    expect(memorySource).toMatch(/^export interface PersistentMemoryItem \{/m);
+    expect(memorySource).toMatch(
+      /^export function validatePersistentMemoryItem\(/m,
+    );
+    expect(memorySource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(classificationDefinition);
+    expect(source).not.toContain(lifecycleStateDefinition);
+    expect(source).not.toContain(approvalDefinition);
+    expect(source).not.toContain(itemDefinition);
+    expect(source).not.toContain(validateItemSignature);
+    expect(source).toContain(
+      'from "./persistent-memory/persistent-memory-item.js"',
+    );
+    expect(source).toContain(
+      "export type {\n  MemoryApproval,\n  MemoryClassification,\n  MemoryLifecycleState,\n  MemoryRenderTarget,\n  PersistentMemoryExport,\n  PersistentMemoryItem,\n  PersistentMemorySearchResult,\n};",
+    );
+    expect(source).toContain(
+      "export {\n  validatePersistentMemoryExport,\n  validatePersistentMemoryItem,\n  validatePersistentMemorySearchResult,\n};",
+    );
+    expect(source).not.toMatch(/^export type MemoryClassification =/m);
     expect(source).toContain(agentSessionDefinition);
     expect(source).toMatch(/^export interface AgentSessionItem \{/m);
 
