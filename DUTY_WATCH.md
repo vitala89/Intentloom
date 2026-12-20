@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, P2.B13 delegation extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-delegation`.
+- **Objective:** Extract Delegation contracts under
+  Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `75239a48` (PR #758), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B12 merge. Stage A locked
+  agent roles, capability flags, allowed paths and tools,
+  budget defaults, profile definitions, requests and results,
+  role filtering, Boolean coercion, optional capabilities,
+  exact errors, precedence, serialization, and barrel
+  2703/2883. Stage B moved delegation contracts to
+  `delegation/delegation-profile.ts` (168/185) with named
+  re-exports and barrel 2563/2726. Neutron stays.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 472/3919; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive Boolean coercion, budget defaults, role filtering,
+  and granted-role casts remain by design. Do not start B14.
+- **Next first action:** Independent review of the P2.B13 pull
+  request. Do not merge or start B14.
+
 ### 2026-12-20, P2.B12 agent session extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -288,26 +317,3 @@ month, newest first. They are history, not current authority.
   demonstrated. Native Desktop skips remain unproven.
 - **Next first action:** Independent review of the CI-O6 pull
   request. Do not merge or start P2.B8.
-
-### 2026-12-19, CI-O5 review corrections
-
-- **Status:** partial. Corrections on PR #751; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/benchmark-reporting-efficiency`,
-  [PR #751](https://github.com/vitala89/Intentloom/pull/751).
-- **Objective:** Close review gaps: one formatter, preserved
-  status semantics, and path-filter coverage for the report script.
-- **Completed:** CLI and CI reporting share
-  `formatHarnessBenchmarkResult`. `unsupported` and
-  `inconclusive` stay visible and are not rewritten as observed.
-  The report script is on the existing path filter. Regression
-  tests cover these corrections.
-- **Validation:** `tests/harness-benchmark-report.test.ts`,
-  `pnpm verify` (454 files, 3878 passed, 3 skipped),
-  `pnpm deps:check`, `pnpm docs:build`, and `git diff --check`.
-  Hosted six-cell evidence belongs in the pull request.
-- **Not completed / risks:** Hosted six-cell evidence on the new
-  head is still required. `continue-on-error` is not success.
-- **Next first action:** Independent review of PR #751. Do not
-  merge or start CI-O6.
