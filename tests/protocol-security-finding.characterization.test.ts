@@ -36,7 +36,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3301, physicalLines: 3541 };
+const barrelMetrics = { effectiveCodeLines: 3226, physicalLines: 3457 };
 const securityFindingMetrics = {
   effectiveCodeLines: 215,
   physicalLines: 234,
@@ -287,8 +287,8 @@ describe("protocol security finding (P2.B7 Stage A)", () => {
     expect(source).toContain(
       "export {\n  validateSarifImportResult,\n  validateSecurityCoverageReport,\n  validateSecurityFinding,\n};",
     );
-    expect(source).toContain(securityAdapterCategoryDefinition);
-    expect(source).toMatch(/^export type SecurityAdapterCategory =/m);
+    expect(source).not.toContain(securityAdapterCategoryDefinition);
+    expect(source).not.toMatch(/^export type SecurityAdapterCategory =/m);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
