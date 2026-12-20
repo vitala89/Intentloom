@@ -10,7 +10,12 @@ import {
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
-const barrelMetrics = { effectiveCodeLines: 3091, physicalLines: 3307 };
+const auditPath = "packages/protocol/src/security/security-continuous-audit.ts";
+const barrelMetrics = { effectiveCodeLines: 2925, physicalLines: 3119 };
+const auditMetrics = {
+  effectiveCodeLines: 74,
+  physicalLines: 83,
+};
 
 const invariantStatusDefinition = `export type SecurityInvariantStatus = "passed" | "warning" | "failed";`;
 
@@ -75,26 +80,43 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol continuous security audit (P2.B10 Stage A)", () => {
-  it("locks continuous audit declarations on the current barrel", () => {
+  it("locks continuous audit declarations on the extracted module", () => {
     const source = readFileSync(indexPath, "utf8");
+    const auditSource = readFileSync(auditPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(
-      existsSync("packages/protocol/src/security/security-continuous-audit.ts"),
-    ).toBe(false);
-    expect(source).toContain(invariantStatusDefinition);
-    expect(source).toContain(invariantCheckDefinition);
-    expect(source).toContain(auditReportDefinition);
-    expect(source).toContain(validateAuditSignature);
-    expect(source).toMatch(/^export type SecurityInvariantStatus =/m);
-    expect(source).toMatch(/^export interface SecurityInvariantCheck \{/m);
-    expect(source).toMatch(
+    expect(measureProductionSource(auditSource, auditPath)).toMatchObject(
+      auditMetrics,
+    );
+    expect(existsSync(auditPath)).toBe(true);
+    expect(auditSource).toContain(invariantStatusDefinition);
+    expect(auditSource).toContain(invariantCheckDefinition);
+    expect(auditSource).toContain(auditReportDefinition);
+    expect(auditSource).toContain(validateAuditSignature);
+    expect(auditSource).toContain('from "../protocol-value/protocol-value.js"');
+    expect(auditSource).toContain('from "../protocol-validation-error.js"');
+    expect(auditSource).toMatch(/^export type SecurityInvariantStatus =/m);
+    expect(auditSource).toMatch(/^export interface SecurityInvariantCheck \{/m);
+    expect(auditSource).toMatch(
       /^export interface ContinuousSecurityAuditReport \{/m,
     );
-    expect(source).toMatch(
+    expect(auditSource).toMatch(
       /^export function validateContinuousSecurityAuditReport\(/m,
     );
+    expect(auditSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(invariantStatusDefinition);
+    expect(source).not.toContain(invariantCheckDefinition);
+    expect(source).not.toContain(auditReportDefinition);
+    expect(source).not.toContain(validateAuditSignature);
+    expect(source).toContain('from "./security/security-continuous-audit.js"');
+    expect(source).toContain(
+      "export type {\n  ContinuousSecurityAuditReport,\n  SecurityInvariantCheck,\n  SecurityInvariantStatus,\n};",
+    );
+    expect(source).toContain(
+      "export { validateContinuousSecurityAuditReport };",
+    );
+    expect(source).not.toMatch(/^export type SecurityInvariantStatus =/m);
   });
 
   it("locks validateContinuousSecurityAuditReport through the public API", () => {

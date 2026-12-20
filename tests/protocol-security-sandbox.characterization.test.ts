@@ -31,7 +31,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3091, physicalLines: 3307 };
+const barrelMetrics = { effectiveCodeLines: 2925, physicalLines: 3119 };
+const sandboxMetrics = {
+  effectiveCodeLines: 129,
+  physicalLines: 142,
+};
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -135,29 +139,57 @@ function thrownProtocolError(run: () => unknown): {
 describe("protocol security sandbox (P2.B10 Stage A)", () => {
   it("locks sandbox extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const sandboxSource = readFileSync(sandboxPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(sandboxPath)).toBe(false);
-    expect(existsSync(auditPath)).toBe(false);
-    expect(source).toContain(sandboxModeDefinition);
-    expect(source).toContain(sandboxPathRuleDefinition);
-    expect(source).toContain(sandboxCommandRuleDefinition);
-    expect(source).toContain(sandboxPolicyDefinition);
-    expect(source).toContain(sandboxEvaluationDefinition);
-    expect(source).toContain(validateSandboxPolicySignature);
-    expect(source).toContain(validateSandboxEvaluationSignature);
-    expect(source).toMatch(/^export type SandboxCapabilityMode =/m);
-    expect(source).toMatch(/^export interface SandboxPathRule \{/m);
-    expect(source).toMatch(/^export interface SandboxCommandRule \{/m);
-    expect(source).toMatch(/^export interface SandboxCapabilityPolicy \{/m);
-    expect(source).toMatch(/^export interface SandboxEvaluationResult \{/m);
-    expect(source).toMatch(
+    expect(measureProductionSource(sandboxSource, sandboxPath)).toMatchObject(
+      sandboxMetrics,
+    );
+    expect(existsSync(sandboxPath)).toBe(true);
+    expect(existsSync(auditPath)).toBe(true);
+    expect(sandboxSource).toContain(sandboxModeDefinition);
+    expect(sandboxSource).toContain(sandboxPathRuleDefinition);
+    expect(sandboxSource).toContain(sandboxCommandRuleDefinition);
+    expect(sandboxSource).toContain(sandboxPolicyDefinition);
+    expect(sandboxSource).toContain(sandboxEvaluationDefinition);
+    expect(sandboxSource).toContain(validateSandboxPolicySignature);
+    expect(sandboxSource).toContain(validateSandboxEvaluationSignature);
+    expect(sandboxSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(sandboxSource).toContain('from "../protocol-validation-error.js"');
+    expect(sandboxSource).toMatch(/^export type SandboxCapabilityMode =/m);
+    expect(sandboxSource).toMatch(/^export interface SandboxPathRule \{/m);
+    expect(sandboxSource).toMatch(/^export interface SandboxCommandRule \{/m);
+    expect(sandboxSource).toMatch(
+      /^export interface SandboxCapabilityPolicy \{/m,
+    );
+    expect(sandboxSource).toMatch(
+      /^export interface SandboxEvaluationResult \{/m,
+    );
+    expect(sandboxSource).toMatch(
       /^export function validateSandboxCapabilityPolicy\(/m,
     );
-    expect(source).toMatch(
+    expect(sandboxSource).toMatch(
       /^export function validateSandboxEvaluationResult\(/m,
     );
+    expect(sandboxSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(sandboxModeDefinition);
+    expect(source).not.toContain(sandboxPathRuleDefinition);
+    expect(source).not.toContain(sandboxCommandRuleDefinition);
+    expect(source).not.toContain(sandboxPolicyDefinition);
+    expect(source).not.toContain(sandboxEvaluationDefinition);
+    expect(source).not.toContain(validateSandboxPolicySignature);
+    expect(source).not.toContain(validateSandboxEvaluationSignature);
+    expect(source).toContain('from "./security/security-sandbox.js"');
+    expect(source).toContain(
+      "export type {\n  SandboxCapabilityMode,\n  SandboxCapabilityPolicy,\n  SandboxCommandRule,\n  SandboxEvaluationResult,\n  SandboxPathRule,\n};",
+    );
+    expect(source).toContain(
+      "export { validateSandboxCapabilityPolicy, validateSandboxEvaluationResult };",
+    );
+    expect(source).not.toMatch(/^export type SandboxCapabilityMode =/m);
     expect(source).toContain(persistentMemoryDefinition);
     expect(source).toMatch(/^export interface PersistentMemoryItem \{/m);
 
