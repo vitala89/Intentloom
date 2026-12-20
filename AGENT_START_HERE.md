@@ -30,6 +30,12 @@ Read these before planning or editing any task:
 
 Read the rows that match the task. Skip the rest.
 
+- Writing, fixing, or refactoring code: `.agents/skills/ponytail/SKILL.md` at
+  its default `full` level. Make the smallest complete change: reuse what the
+  repository already has, add no abstraction, option, or dependency nobody
+  asked for, and still finish every caller, test, and fixture the change
+  touches. It never relaxes `AGENTS.md`, the quality budgets, the test
+  requirements, or Design First.
 - Packages, architecture, or domain behavior:
   `docs/architecture/ARCHITECTURE.md` and
   `docs/governance/DOMAIN_MODELING.md`.
