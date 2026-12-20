@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-21, P2.B14 context retrieval extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-context-retrieval`.
+- **Objective:** Extract Context Retrieval contracts under
+  Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `eca3790f` (PR #759), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B13 merge. Stage A locked
+  source-type filtering, optional fields, numeric limits and
+  defaults, trust-class casts, serialization, exact errors,
+  precedence, and barrel 2563/2726. Stage B moved context
+  retrieval to `context-retrieval/context-retrieval.ts`
+  (124/137) with named re-exports and barrel 2461/2611.
+  Neutron stays.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 475/3925; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  source-type filtering, tokenCount default 0, permissive
+  numeric values, and type/trust-class casts remain by design.
+  Do not start B15.
+- **Next first action:** Independent review of the P2.B14 pull
+  request. Do not merge or start B15.
+
 ### 2026-12-20, P2.B13 delegation extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -298,24 +327,3 @@ month, newest first. They are history, not current authority.
   remain unproven.
 - **Next first action:** Independent review of PR #752. Do not
   merge or start P2.B8.
-
-### 2026-12-19, CI-O6 evaluation and closure
-
-- **Status:** partial. Evaluation recorded; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-optimization-closure`,
-  [PR #752](https://github.com/vitala89/Intentloom/pull/752).
-- **Objective:** Measure CI-O1 through CI-O5 from hosted Actions
-  evidence and recommend closure without activating reduced mode.
-- **Completed:** Verified `main` `bd522355` and Verify Main,
-  including the trusted evaluator. Recorded baseline and candidate
-  runs, medians, limitations, and a retain-full-mode recommendation
-  in the CI optimization design.
-- **Validation:** Hosted run IDs and local gates belong in the
-  pull request and the design measurement record.
-- **Not completed / risks:** Reduced mode was never activated, so
-  the 20% target is not achieved. CI-O5 timing savings are not
-  demonstrated. Native Desktop skips remain unproven.
-- **Next first action:** Independent review of the CI-O6 pull
-  request. Do not merge or start P2.B8.
