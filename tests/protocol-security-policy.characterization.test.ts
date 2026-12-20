@@ -29,7 +29,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 3226, physicalLines: 3457 };
+const barrelMetrics = { effectiveCodeLines: 3091, physicalLines: 3307 };
+const securityPolicyMetrics = {
+  effectiveCodeLines: 168,
+  physicalLines: 183,
+};
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -134,27 +138,60 @@ function thrownProtocolError(run: () => unknown): {
 describe("protocol security policy (P2.B9 Stage A)", () => {
   it("locks security policy extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const policySource = readFileSync(securityPolicyPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(securityPolicyPath)).toBe(false);
-    expect(source).toContain(securityPolicyEnforcementDefinition);
-    expect(source).toContain(securityPolicyRuleDefinition);
-    expect(source).toContain(securityPolicyDefinition);
-    expect(source).toContain(securityBaselineDefinition);
-    expect(source).toContain(securityBaselineCheckResultDefinition);
-    expect(source).toContain(validateSecurityPolicySignature);
-    expect(source).toContain(validateSecurityBaselineSignature);
-    expect(source).toContain(validateSecurityBaselineCheckResultSignature);
-    expect(source).toMatch(/^export type SecurityPolicyEnforcementLevel =/m);
-    expect(source).toMatch(/^export interface SecurityPolicyRule \{/m);
-    expect(source).toMatch(/^export interface SecurityPolicy \{/m);
-    expect(source).toMatch(/^export interface SecurityBaseline \{/m);
-    expect(source).toMatch(/^export interface SecurityBaselineCheckResult \{/m);
-    expect(source).toMatch(/^export function validateSecurityPolicy\(/m);
-    expect(source).toMatch(/^export function validateSecurityBaseline\(/m);
-    expect(source).toMatch(
+    expect(
+      measureProductionSource(policySource, securityPolicyPath),
+    ).toMatchObject(securityPolicyMetrics);
+    expect(existsSync(securityPolicyPath)).toBe(true);
+    expect(policySource).toContain(securityPolicyEnforcementDefinition);
+    expect(policySource).toContain(securityPolicyRuleDefinition);
+    expect(policySource).toContain(securityPolicyDefinition);
+    expect(policySource).toContain(securityBaselineDefinition);
+    expect(policySource).toContain(securityBaselineCheckResultDefinition);
+    expect(policySource).toContain(validateSecurityPolicySignature);
+    expect(policySource).toContain(validateSecurityBaselineSignature);
+    expect(policySource).toContain(
+      validateSecurityBaselineCheckResultSignature,
+    );
+    expect(policySource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(policySource).toContain('from "../protocol-validation-error.js"');
+    expect(policySource).toContain('from "./security-finding.js"');
+    expect(policySource).toMatch(
+      /^export type SecurityPolicyEnforcementLevel =/m,
+    );
+    expect(policySource).toMatch(/^export interface SecurityPolicyRule \{/m);
+    expect(policySource).toMatch(/^export interface SecurityPolicy \{/m);
+    expect(policySource).toMatch(/^export interface SecurityBaseline \{/m);
+    expect(policySource).toMatch(
+      /^export interface SecurityBaselineCheckResult \{/m,
+    );
+    expect(policySource).toMatch(/^export function validateSecurityPolicy\(/m);
+    expect(policySource).toMatch(
+      /^export function validateSecurityBaseline\(/m,
+    );
+    expect(policySource).toMatch(
       /^export function validateSecurityBaselineCheckResult\(/m,
+    );
+    expect(policySource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(securityPolicyEnforcementDefinition);
+    expect(source).not.toContain(securityPolicyRuleDefinition);
+    expect(source).not.toContain(securityPolicyDefinition);
+    expect(source).not.toContain(securityBaselineDefinition);
+    expect(source).not.toContain(securityBaselineCheckResultDefinition);
+    expect(source).not.toContain(validateSecurityPolicySignature);
+    expect(source).not.toContain(validateSecurityBaselineSignature);
+    expect(source).not.toContain(validateSecurityBaselineCheckResultSignature);
+    expect(source).toContain('from "./security/security-policy.js"');
+    expect(source).toContain(
+      "export type {\n  SecurityBaseline,\n  SecurityBaselineCheckResult,\n  SecurityPolicy,\n  SecurityPolicyEnforcementLevel,\n  SecurityPolicyRule,\n};",
+    );
+    expect(source).toContain(
+      "export {\n  validateSecurityBaseline,\n  validateSecurityBaselineCheckResult,\n  validateSecurityPolicy,\n};",
     );
     expect(source).toContain(sandboxDefinition);
     expect(source).toMatch(/^export type SandboxCapabilityMode =/m);
