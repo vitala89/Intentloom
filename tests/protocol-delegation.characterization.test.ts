@@ -29,7 +29,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2563, physicalLines: 2726 };
+const barrelMetrics = { effectiveCodeLines: 2461, physicalLines: 2611 };
 const delegationMetrics = { effectiveCodeLines: 168, physicalLines: 185 };
 
 const baselineExportNames = JSON.parse(
@@ -193,8 +193,8 @@ describe("protocol delegation profile (P2.B13 Stage A)", () => {
     expect(source).not.toMatch(/^export type DelegatedAgentRole =/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
-    expect(source).toContain(contextRetrievalDefinition);
-    expect(source).toMatch(/^export type ContextSourceType =/m);
+    expect(source).not.toContain(contextRetrievalDefinition);
+    expect(source).not.toMatch(/^export type ContextSourceType =/m);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),

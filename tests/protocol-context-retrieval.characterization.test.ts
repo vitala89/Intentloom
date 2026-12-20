@@ -29,7 +29,11 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2563, physicalLines: 2726 };
+const barrelMetrics = { effectiveCodeLines: 2461, physicalLines: 2611 };
+const contextRetrievalMetrics = {
+  effectiveCodeLines: 124,
+  physicalLines: 137,
+};
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -110,28 +114,64 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol context retrieval (P2.B14 Stage A)", () => {
-  it("locks context retrieval declarations on the current barrel", async () => {
+  it("locks context retrieval extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const contextRetrievalSource = readFileSync(contextRetrievalPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(contextRetrievalPath)).toBe(false);
-    expect(source).toContain(sourceTypeDefinition);
-    expect(source).toContain(sourceDefinition);
-    expect(source).toContain(requestDefinition);
-    expect(source).toContain(resultDefinition);
-    expect(source).toContain(validateRequestSignature);
-    expect(source).toContain(validateResultSignature);
-    expect(source).toMatch(/^export type ContextSourceType =/m);
-    expect(source).toMatch(/^export interface ContextSource \{/m);
-    expect(source).toMatch(/^export interface ContextRetrievalRequest \{/m);
-    expect(source).toMatch(/^export interface ContextRetrievalResult \{/m);
-    expect(source).toMatch(
+    expect(
+      measureProductionSource(contextRetrievalSource, contextRetrievalPath),
+    ).toMatchObject(contextRetrievalMetrics);
+    expect(existsSync(contextRetrievalPath)).toBe(true);
+    expect(contextRetrievalSource).toContain(sourceTypeDefinition);
+    expect(contextRetrievalSource).toContain(sourceDefinition);
+    expect(contextRetrievalSource).toContain(requestDefinition);
+    expect(contextRetrievalSource).toContain(resultDefinition);
+    expect(contextRetrievalSource).toContain(validateRequestSignature);
+    expect(contextRetrievalSource).toContain(validateResultSignature);
+    expect(contextRetrievalSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(contextRetrievalSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(contextRetrievalSource).toContain(
+      'from "../lifecycle/lifecycle-contracts.js"',
+    );
+    expect(contextRetrievalSource).toMatch(/^export type ContextSourceType =/m);
+    expect(contextRetrievalSource).toMatch(
+      /^export interface ContextSource \{/m,
+    );
+    expect(contextRetrievalSource).toMatch(
+      /^export interface ContextRetrievalRequest \{/m,
+    );
+    expect(contextRetrievalSource).toMatch(
+      /^export interface ContextRetrievalResult \{/m,
+    );
+    expect(contextRetrievalSource).toMatch(
       /^export function validateContextRetrievalRequest\(/m,
     );
-    expect(source).toMatch(
+    expect(contextRetrievalSource).toMatch(
       /^export function validateContextRetrievalResult\(/m,
     );
+    expect(contextRetrievalSource).not.toMatch(
+      /from ["']\.\.\/index(?:\.js)?["']/,
+    );
+    expect(source).not.toContain(sourceTypeDefinition);
+    expect(source).not.toContain(sourceDefinition);
+    expect(source).not.toContain(requestDefinition);
+    expect(source).not.toContain(resultDefinition);
+    expect(source).not.toContain(validateRequestSignature);
+    expect(source).not.toContain(validateResultSignature);
+    expect(source).toContain('from "./context-retrieval/context-retrieval.js"');
+    expect(source).toContain(
+      "export type {\n  ContextRetrievalRequest,\n  ContextRetrievalResult,\n  ContextSource,\n  ContextSourceType,\n};",
+    );
+    expect(source).toContain(
+      "export { validateContextRetrievalRequest, validateContextRetrievalResult };",
+    );
+    expect(source).not.toMatch(/^export type ContextSourceType =/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toContain('from "./delegation/delegation-profile.js"');
@@ -141,6 +181,7 @@ describe("protocol context retrieval (P2.B14 Stage A)", () => {
     ) as { exports: Record<string, string> };
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./context-retrieval");
+    expect(packageJson.exports).not.toHaveProperty("./context-retrieval.ts");
 
     const protocol = await import("../packages/protocol/src/index.js");
     const names = Object.keys(protocol).toSorted();
