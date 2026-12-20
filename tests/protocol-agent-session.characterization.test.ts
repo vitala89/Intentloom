@@ -16,6 +16,7 @@ import {
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
+const sessionPath = "packages/protocol/src/agent-session/agent-session-item.ts";
 const protocolRoot = "packages/protocol/src";
 
 const packageExports = {
@@ -29,7 +30,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2784, physicalLines: 2971 };
+const barrelMetrics = { effectiveCodeLines: 2703, physicalLines: 2883 };
+const sessionMetrics = { effectiveCodeLines: 100, physicalLines: 107 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -116,20 +118,43 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol agent session item (P2.B12 Stage A)", () => {
-  it("locks agent session declarations on the current barrel", async () => {
+  it("locks agent session extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const sessionSource = readFileSync(sessionPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(
-      existsSync("packages/protocol/src/agent-session/agent-session-item.ts"),
-    ).toBe(false);
-    expect(source).toContain(stateDefinition);
-    expect(source).toContain(itemDefinition);
-    expect(source).toContain(validateItemSignature);
-    expect(source).toMatch(/^export type AgentSessionState =/m);
-    expect(source).toMatch(/^export interface AgentSessionItem \{/m);
-    expect(source).toMatch(/^export function validateAgentSessionItem\(/m);
+    expect(measureProductionSource(sessionSource, sessionPath)).toMatchObject(
+      sessionMetrics,
+    );
+    expect(existsSync(sessionPath)).toBe(true);
+    expect(sessionSource).toContain(stateDefinition);
+    expect(sessionSource).toContain(itemDefinition);
+    expect(sessionSource).toContain(validateItemSignature);
+    expect(sessionSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(sessionSource).toContain('from "../protocol-validation-error.js"');
+    expect(sessionSource).toContain(
+      'from "../lifecycle/lifecycle-contracts.js"',
+    );
+    expect(sessionSource).toMatch(/^export type AgentSessionState =/m);
+    expect(sessionSource).toMatch(/^export interface AgentSessionItem \{/m);
+    expect(sessionSource).toMatch(
+      /^export function validateAgentSessionItem\(/m,
+    );
+    expect(sessionSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(stateDefinition);
+    expect(source).not.toContain(itemDefinition);
+    expect(source).not.toContain(validateItemSignature);
+    expect(source).toContain('from "./agent-session/agent-session-item.js"');
+    expect(source).toContain(
+      "export type { AgentSessionExportResult, AgentSessionItem, AgentSessionState };",
+    );
+    expect(source).toContain(
+      "export { validateAgentSessionExportResult, validateAgentSessionItem };",
+    );
+    expect(source).not.toMatch(/^export type AgentSessionState =/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 

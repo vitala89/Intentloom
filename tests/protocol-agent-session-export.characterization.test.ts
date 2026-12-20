@@ -8,6 +8,7 @@ import {
 } from "../packages/protocol/src/index.js";
 
 const indexPath = "packages/protocol/src/index.ts";
+const sessionPath = "packages/protocol/src/agent-session/agent-session-item.ts";
 
 const exportDefinition = `export interface AgentSessionExportResult {
   readonly schemaVersion: "1";
@@ -61,13 +62,22 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol agent session export (P2.B12 Stage A)", () => {
-  it("locks export declarations on the current barrel", () => {
+  it("locks export declarations on the extracted module", () => {
     const source = readFileSync(indexPath, "utf8");
-    expect(source).toContain(exportDefinition);
-    expect(source).toContain(validateExportSignature);
-    expect(source).toMatch(/^export interface AgentSessionExportResult \{/m);
-    expect(source).toMatch(
+    const sessionSource = readFileSync(sessionPath, "utf8");
+    expect(sessionSource).toContain(exportDefinition);
+    expect(sessionSource).toContain(validateExportSignature);
+    expect(sessionSource).toMatch(
+      /^export interface AgentSessionExportResult \{/m,
+    );
+    expect(sessionSource).toMatch(
       /^export function validateAgentSessionExportResult\(/m,
+    );
+    expect(sessionSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(exportDefinition);
+    expect(source).not.toContain(validateExportSignature);
+    expect(source).not.toMatch(
+      /^export interface AgentSessionExportResult \{/m,
     );
   });
 

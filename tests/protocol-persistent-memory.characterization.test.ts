@@ -32,7 +32,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2784, physicalLines: 2971 };
+const barrelMetrics = { effectiveCodeLines: 2703, physicalLines: 2883 };
 const memoryMetrics = { effectiveCodeLines: 177, physicalLines: 184 };
 
 const baselineExportNames = JSON.parse(
@@ -78,7 +78,7 @@ const itemDefinition = `export interface PersistentMemoryItem {
 const validateItemSignature =
   "export function validatePersistentMemoryItem(\n  value: unknown,\n): PersistentMemoryItem {";
 
-const agentSessionDefinition = `export interface AgentSessionItem {`;
+const neutronSubagentDefinition = `export type NeutronSubagentRole =`;
 
 const classifications = [
   "canonical-intent",
@@ -186,8 +186,8 @@ describe("protocol persistent memory item (P2.B11 Stage A)", () => {
       "export {\n  validatePersistentMemoryExport,\n  validatePersistentMemoryItem,\n  validatePersistentMemorySearchResult,\n};",
     );
     expect(source).not.toMatch(/^export type MemoryClassification =/m);
-    expect(source).toContain(agentSessionDefinition);
-    expect(source).toMatch(/^export interface AgentSessionItem \{/m);
+    expect(source).toContain(neutronSubagentDefinition);
+    expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),

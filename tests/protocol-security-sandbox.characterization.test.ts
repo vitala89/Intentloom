@@ -31,7 +31,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2784, physicalLines: 2971 };
+const barrelMetrics = { effectiveCodeLines: 2703, physicalLines: 2883 };
 const sandboxMetrics = {
   effectiveCodeLines: 129,
   physicalLines: 142,
@@ -81,7 +81,7 @@ const validateSandboxPolicySignature =
 const validateSandboxEvaluationSignature =
   "export function validateSandboxEvaluationResult(\n  value: unknown,\n): SandboxEvaluationResult {";
 
-const agentSessionDefinition = `export interface AgentSessionItem {`;
+const neutronSubagentDefinition = `export type NeutronSubagentRole =`;
 
 const modes = [
   "read-only",
@@ -190,8 +190,8 @@ describe("protocol security sandbox (P2.B10 Stage A)", () => {
       "export { validateSandboxCapabilityPolicy, validateSandboxEvaluationResult };",
     );
     expect(source).not.toMatch(/^export type SandboxCapabilityMode =/m);
-    expect(source).toContain(agentSessionDefinition);
-    expect(source).toMatch(/^export interface AgentSessionItem \{/m);
+    expect(source).toContain(neutronSubagentDefinition);
+    expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
