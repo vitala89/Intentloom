@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-agent-session`.
+- **Branch / PR:** `refactor/protocol-agent-session`,
+  [PR #758](https://github.com/vitala89/Intentloom/pull/758).
 - **Objective:** Extract Agent Session contracts under
   Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
@@ -83,8 +84,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Existing
   permissive trust and retention casts remain by design. Do
   not start B13.
-- **Next first action:** Independent review of the B12 pull
-  request. Do not merge or start B13.
+- **Next first action:** Independent review of
+  [PR #758](https://github.com/vitala89/Intentloom/pull/758). Do
+  not merge or start B13.
 
 ### 2026-12-20, P2.B11 characterization coverage correction
 
