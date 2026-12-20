@@ -58,6 +58,58 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, P2.B11 characterization coverage correction
+
+- **Status:** partial. Coverage on PR #757; independent review
+  pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-persistent-memory`,
+  [PR #757](https://github.com/vitala89/Intentloom/pull/757).
+- **Objective:** Lock missing required-field rejections for
+  Persistent Memory items without changing production behavior.
+- **Completed:** Added empty, missing, non-string, and null
+  fixtures for `projectId`, `provenance`, `createdAt`, and
+  `updatedAt`, plus exact `-32602` messages and field
+  precedence. The same fixtures passed against pre-extraction
+  `a4698717` and the extracted module.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 464/3902; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Production
+  validators unchanged. Do not start B12.
+- **Next first action:** Independent review of PR #757. Do
+  not merge or start B12.
+
+### 2026-12-20, P2.B11 persistent memory extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-persistent-memory`,
+  [PR #757](https://github.com/vitala89/Intentloom/pull/757).
+- **Objective:** Extract Persistent Memory contracts under
+  Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `a4698717` (PR #756), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B10 merge. Stage A locked
+  classifications, lifecycle states, approval evidence, trust
+  and retention values, optional fields, export and search
+  results, Boolean coercion, serialization, errors, and barrel
+  2925/3119. Stage B moved memory to
+  `persistent-memory/persistent-memory-item.ts` (177/184) with
+  named re-exports and barrel 2784/2971. Agent Session stays.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 463/3900; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive trust, retention, and Boolean defaults remain by
+  design. Do not start B12.
+- **Next first action:** Independent review of the B11 pull
+  request. Do not merge or start B12.
+
 ### 2026-12-20, P2.B10 sandbox and continuous audit extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -253,52 +305,3 @@ month, newest first. They are history, not current authority.
   is not success. No savings claimed.
 - **Next first action:** Independent review of the CI-O5 pull
   request. Do not merge or start CI-O6.
-
-### 2026-12-19, CI-O4B isolated trigger validation
-
-- **Status:** partial. Isolated hosted evidence recorded on PR
-  #746; independent review pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/desktop-trigger-coverage`,
-  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
-  Temporary validation PRs #747–#750 targeted that branch.
-- **Objective:** Collect isolated hosted trigger evidence and
-  apply push fallbacks only to subscribed workflows.
-- **Completed:** Protocol-only and catalog-only started SEA and
-  Rust; Dependency Review did not start. Lockfile-only started
-  SEA, Rust, and Dependency Review. Docs-only started none of
-  those three. SEA and Dependency Review stay off push. Jobs,
-  pins, and event boundaries stay.
-- **Validation:** Local gates and exact SHAs, paths, run IDs, and
-  job conclusions are in the pull request.
-- **Not completed / risks:** Native skips remain unproven.
-  Harness branch names used the required `cursor/` prefix.
-- **Next first action:** Independent review of PR #746. Do not
-  merge or start CI-O5.
-
-### 2026-12-19, CI-O4B review corrections
-
-- **Status:** partial. Corrections on PR #746; independent review
-  pending. Isolated hosted trigger evidence awaits Owner approval.
-  No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/desktop-trigger-coverage`,
-  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
-- **Objective:** Complete the CI-O4 regression matrix, distinguish
-  native GitHub triggers from fail-closed policy, and record
-  hosted evidence without claiming simulated fixtures prove
-  workflow execution.
-- **Completed:** Matrix covers SEA, Rust, and Dependency Review
-  for incomplete diffs, missing base, unknown paths, and absent
-  runs. Diff timeout starts a workflow; truncated lists may omit
-  matching paths. Jobs, pins, and event boundaries stay.
-- **Validation:** Local gates in the pull request. Exact-head
-  hosted CI on `0775cd06` succeeded for SEA three platforms,
-  Desktop Rust, Dependency Review, Compatibility, Governance,
-  and CodeQL.
-- **Not completed / risks:** Isolated protocol, catalog, lockfile,
-  and docs-only hosted runs on the repaired filters are missing.
-  Additional validation PRs need Owner approval. Truncated native
-  skips remain unproven.
-- **Next first action:** Independent review of PR #746. Approve or
-  decline isolated validation PRs. Do not merge or start CI-O5.
