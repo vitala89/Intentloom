@@ -37,12 +37,15 @@ extraction merged as
 `f70b8103ae424c403bfc705612bc8955a0feda30`. B12 agent session
 extraction merged as
 [PR #758](https://github.com/vitala89/Intentloom/pull/758) on
-`75239a48b2316732b7c99be22d4e4759dd26703d`. Verify Main on that
+`75239a48b2316732b7c99be22d4e4759dd26703d`. B13 delegation
+extraction merged as
+[PR #759](https://github.com/vitala89/Intentloom/pull/759) on
+`eca3790f53523000e7a196e5113dea2130e8bd2a`. Verify Main on that
 SHA succeeded, including Compatibility, CodeQL, Documentation,
 Desktop Rust, and the trusted evaluator. The Owner authorized
-P2.B13 after that verification. B13 delegation extraction is
+P2.B14 after that verification. B14 context retrieval extraction is
 implemented on the review branch and awaits independent review.
-B14–B22 have not started.
+B15–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
