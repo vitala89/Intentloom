@@ -25,12 +25,15 @@ closure recommendation merged as
 [PR #752](https://github.com/vitala89/Intentloom/pull/752) on
 `1717b9038d726e61f4e79f726a03c6ac8b1b256b`. B8 security adapter
 extraction merged as [PR #753](https://github.com/vitala89/Intentloom/pull/753)
-on `3e4b74c02d8f6ad5d86a21aff7bffbf42793a677`. Verify Main on that
-SHA succeeded, including Compatibility, CodeQL, Documentation, and
-the trusted evaluator. The Owner authorized P2.B9 after that
-verification. B9 security policy and baseline extraction is
-implemented on the review branch and awaits independent review.
-B10–B22 have not started.
+on `3e4b74c02d8f6ad5d86a21aff7bffbf42793a677`. B9 security policy
+and baseline extraction merged as
+[PR #754](https://github.com/vitala89/Intentloom/pull/754) on
+`2da599bc3f1d1160f81343e5b9774c15c0cb0bec`. Verify Main on that
+SHA succeeded, including Compatibility, CodeQL, Documentation,
+Desktop Rust, and the trusted evaluator. The Owner authorized
+P2.B10 after that verification. B10 sandbox and continuous audit
+extraction is implemented on the review branch and awaits
+independent review. B11–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
