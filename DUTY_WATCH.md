@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-context-retrieval`.
+- **Branch / PR:** `refactor/protocol-context-retrieval`,
+  [PR #760](https://github.com/vitala89/Intentloom/pull/760).
 - **Objective:** Extract Context Retrieval contracts under
   Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
   source-type filtering, tokenCount default 0, permissive
   numeric values, and type/trust-class casts remain by design.
   Do not start B15.
-- **Next first action:** Independent review of the P2.B14 pull
-  request. Do not merge or start B15.
+- **Next first action:** Independent review of
+  [PR #760](https://github.com/vitala89/Intentloom/pull/760). Do
+  not merge or start B15.
 
 ### 2026-12-20, P2.B13 delegation extraction
 
