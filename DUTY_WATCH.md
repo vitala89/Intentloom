@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-delegation`.
+- **Branch / PR:** `refactor/protocol-delegation`,
+  [PR #759](https://github.com/vitala89/Intentloom/pull/759).
 - **Objective:** Extract Delegation contracts under
   Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Existing
   permissive Boolean coercion, budget defaults, role filtering,
   and granted-role casts remain by design. Do not start B14.
-- **Next first action:** Independent review of the P2.B13 pull
-  request. Do not merge or start B14.
+- **Next first action:** Independent review of
+  [PR #759](https://github.com/vitala89/Intentloom/pull/759). Do
+  not merge or start B14.
 
 ### 2026-12-20, P2.B12 agent session extraction
 
