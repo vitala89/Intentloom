@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-20, P2.B10 sandbox and continuous audit extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor Cloud Agent (Grok Build).
+- **Branch / PR:** `refactor/protocol-sandbox-audit`,
+  [PR #756](https://github.com/vitala89/Intentloom/pull/756).
+- **Objective:** Extract Sandbox and Continuous Security Audit
+  contracts under Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `2da599bc` (PR #754), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B9 merge. Stage A locked
+  sandbox modes, path and command rules, permission flags,
+  network defaults, evaluation results, invariant statuses,
+  audit scores, optional fields, serialization, errors, and
+  barrel 3091/3307. Stage B moved sandbox to
+  `security/security-sandbox.ts` (129/142) and audit to
+  `security/security-continuous-audit.ts` (74/83) with named
+  re-exports and barrel 2925/3119. Persistent memory stays.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers. Full local gates belong in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive defaults remain by design. Do not start B11.
+- **Next first action:** Independent review of the B10 pull
+  request. Do not merge or start B11.
+
 ### 2026-12-20, P2.B9 security policy and baseline extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -274,29 +302,3 @@ month, newest first. They are history, not current authority.
   skips remain unproven.
 - **Next first action:** Independent review of PR #746. Approve or
   decline isolated validation PRs. Do not merge or start CI-O5.
-
-### 2026-12-19, CI-O4B Desktop CI trigger coverage repair
-
-- **Status:** partial. Implementation on PR #746; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `ci/desktop-trigger-coverage`,
-  [PR #746](https://github.com/vitala89/Intentloom/pull/746).
-- **Objective:** Widen Desktop SEA, Desktop Rust, and Dependency
-  Review path filters to the missing CI-O4A inputs without
-  reducing verification.
-- **Completed:** Table-driven fixtures, then path-filter widening.
-  Existing jobs, platforms, smoke probes, integrity assertions,
-  security thresholds, and action pins stay. No SEA main-push
-  trigger. CI-O3B remains diagnostic-only.
-- **Validation:** Local gates in the pull request. Exact-head
-  hosted CI on `a21a64c1` succeeded for SEA three platforms,
-  Desktop Rust, Dependency Review, Compatibility, Governance,
-  and CodeQL.
-- **Not completed / risks:** Isolated catalog-only hosted
-  evidence after the repair is missing. Native filters can still
-  skip a workflow on a truncated GitHub diff. Diagnostic
-  `Compatibility aggregate` remains non-required and unverified
-  for pull-request merge provenance.
-- **Next first action:** Independent review of PR #746. Do not
-  merge or start CI-O5.

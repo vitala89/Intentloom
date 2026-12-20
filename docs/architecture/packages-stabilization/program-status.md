@@ -31,9 +31,11 @@ private protocol value helpers merged
 ([PR #752](https://github.com/vitala89/Intentloom/pull/752) as
 `1717b903`). B8 security adapter extraction merged
 ([PR #753](https://github.com/vitala89/Intentloom/pull/753) as
-`3e4b74c0`). B9 security policy and baseline extraction is
+`3e4b74c0`). B9 security policy and baseline extraction merged
+([PR #754](https://github.com/vitala89/Intentloom/pull/754) as
+`2da599bc`). B10 sandbox and continuous audit extraction is
 implemented on the review branch and awaits independent review.
-B10–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
+B11–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
 not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -315,8 +317,10 @@ merged on PR #727. B0 merged as
 [PR #752](https://github.com/vitala89/Intentloom/pull/752)
 (`1717b903`). B8 merged as
 [PR #753](https://github.com/vitala89/Intentloom/pull/753)
-(`3e4b74c0`). B9 is on the review branch.
-B10–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
+(`3e4b74c0`). B9 merged as
+[PR #754](https://github.com/vitala89/Intentloom/pull/754)
+(`2da599bc`). B10 is on the review branch.
+B11–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink

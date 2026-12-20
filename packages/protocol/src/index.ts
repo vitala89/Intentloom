@@ -122,6 +122,21 @@ import {
   type SecurityPolicyEnforcementLevel,
   type SecurityPolicyRule,
 } from "./security/security-policy.js";
+import {
+  validateSandboxCapabilityPolicy,
+  validateSandboxEvaluationResult,
+  type SandboxCapabilityMode,
+  type SandboxCapabilityPolicy,
+  type SandboxCommandRule,
+  type SandboxEvaluationResult,
+  type SandboxPathRule,
+} from "./security/security-sandbox.js";
+import {
+  validateContinuousSecurityAuditReport,
+  type ContinuousSecurityAuditReport,
+  type SecurityInvariantCheck,
+  type SecurityInvariantStatus,
+} from "./security/security-continuous-audit.js";
 
 export type { RetentionState, TrustClass };
 export type {
@@ -205,6 +220,20 @@ export {
   validateSecurityBaselineCheckResult,
   validateSecurityPolicy,
 };
+export type {
+  SandboxCapabilityMode,
+  SandboxCapabilityPolicy,
+  SandboxCommandRule,
+  SandboxEvaluationResult,
+  SandboxPathRule,
+};
+export { validateSandboxCapabilityPolicy, validateSandboxEvaluationResult };
+export type {
+  ContinuousSecurityAuditReport,
+  SecurityInvariantCheck,
+  SecurityInvariantStatus,
+};
+export { validateContinuousSecurityAuditReport };
 
 import type {
   QualityCatalogRequest,
@@ -3005,223 +3034,6 @@ export function validateAgentSessionExportResult(
     projectId: stringValue(value.projectId, "projectId"),
     exportedAt: stringValue(value.exportedAt, "exportedAt"),
     session: validateAgentSessionItem(value.session),
-  };
-}
-
-export type SandboxCapabilityMode = "read-only" | "proposal-only" | "mutating";
-
-export interface SandboxPathRule {
-  readonly pathPrefix: string;
-  readonly allowWrite: boolean;
-  readonly allowDelete: boolean;
-}
-
-export interface SandboxCommandRule {
-  readonly commandPrefix: string;
-  readonly allowArgs?: readonly string[];
-}
-
-export interface SandboxCapabilityPolicy {
-  readonly schemaVersion: "1";
-  readonly projectId: string;
-  readonly mode: SandboxCapabilityMode;
-  readonly pathRules: readonly SandboxPathRule[];
-  readonly commandRules: readonly SandboxCommandRule[];
-  readonly allowNetwork: boolean;
-  readonly updatedAt: string;
-}
-
-export interface SandboxEvaluationResult {
-  readonly schemaVersion: "1";
-  readonly projectId: string;
-  readonly allowed: boolean;
-  readonly violations: readonly string[];
-  readonly evaluatedAt: string;
-}
-
-export function validateSandboxCapabilityPolicy(
-  value: unknown,
-): SandboxCapabilityPolicy {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "sandbox capability policy must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported sandbox capability policy schema version",
-    );
-
-  const modes: readonly SandboxCapabilityMode[] = [
-    "read-only",
-    "proposal-only",
-    "mutating",
-  ];
-  const mode = stringValue(value.mode, "mode") as SandboxCapabilityMode;
-  if (!modes.includes(mode))
-    throw new ProtocolValidationError(
-      -32602,
-      "invalid sandbox capability policy mode",
-    );
-
-  const rawPathRules = Array.isArray(value.pathRules) ? value.pathRules : [];
-  const pathRules: SandboxPathRule[] = rawPathRules.map((r, idx) => {
-    if (!isObject(r))
-      throw new ProtocolValidationError(
-        -32602,
-        `pathRules at index ${idx} must be an object`,
-      );
-    return {
-      pathPrefix: stringValue(r.pathPrefix, `pathRules[${idx}].pathPrefix`),
-      allowWrite: r.allowWrite === true,
-      allowDelete: r.allowDelete === true,
-    };
-  });
-
-  const rawCommandRules = Array.isArray(value.commandRules)
-    ? value.commandRules
-    : [];
-  const commandRules: SandboxCommandRule[] = rawCommandRules.map((c, idx) => {
-    if (!isObject(c))
-      throw new ProtocolValidationError(
-        -32602,
-        `commandRules at index ${idx} must be an object`,
-      );
-    return {
-      commandPrefix: stringValue(
-        c.commandPrefix,
-        `commandRules[${idx}].commandPrefix`,
-      ),
-      ...(Array.isArray(c.allowArgs)
-        ? {
-            allowArgs: stringArray(
-              c.allowArgs,
-              `commandRules[${idx}].allowArgs`,
-            ),
-          }
-        : {}),
-    };
-  });
-
-  return {
-    schemaVersion: "1",
-    projectId: stringValue(value.projectId, "projectId"),
-    mode,
-    pathRules,
-    commandRules,
-    allowNetwork: value.allowNetwork === true,
-    updatedAt: stringValue(value.updatedAt, "updatedAt"),
-  };
-}
-
-export function validateSandboxEvaluationResult(
-  value: unknown,
-): SandboxEvaluationResult {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "sandbox evaluation result must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported sandbox evaluation result schema version",
-    );
-
-  if (!Array.isArray(value.violations))
-    throw new ProtocolValidationError(
-      -32602,
-      "violations must be an array of strings",
-    );
-
-  return {
-    schemaVersion: "1",
-    projectId: stringValue(value.projectId, "projectId"),
-    allowed: value.allowed === true,
-    violations: stringArray(value.violations, "violations"),
-    evaluatedAt: stringValue(value.evaluatedAt, "evaluatedAt"),
-  };
-}
-
-export type SecurityInvariantStatus = "passed" | "warning" | "failed";
-
-export interface SecurityInvariantCheck {
-  readonly invariantId: number;
-  readonly title: string;
-  readonly status: SecurityInvariantStatus;
-  readonly details: string;
-}
-
-export interface ContinuousSecurityAuditReport {
-  readonly schemaVersion: "1";
-  readonly projectId: string;
-  readonly healthScore: number;
-  readonly invariantChecks: readonly SecurityInvariantCheck[];
-  readonly auditHash: string;
-  readonly auditedAt: string;
-}
-
-export function validateContinuousSecurityAuditReport(
-  value: unknown,
-): ContinuousSecurityAuditReport {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "continuous security audit report must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported continuous security audit report schema version",
-    );
-
-  if (!Array.isArray(value.invariantChecks))
-    throw new ProtocolValidationError(
-      -32602,
-      "invariantChecks must be an array",
-    );
-
-  const statuses: readonly SecurityInvariantStatus[] = [
-    "passed",
-    "warning",
-    "failed",
-  ];
-
-  const invariantChecks: SecurityInvariantCheck[] = value.invariantChecks.map(
-    (item, idx) => {
-      if (!isObject(item))
-        throw new ProtocolValidationError(
-          -32602,
-          `invariantChecks at index ${idx} must be an object`,
-        );
-      const status = stringValue(
-        item.status,
-        `invariantChecks[${idx}].status`,
-      ) as SecurityInvariantStatus;
-      if (!statuses.includes(status))
-        throw new ProtocolValidationError(
-          -32602,
-          `invalid invariant check status at index ${idx}`,
-        );
-
-      return {
-        invariantId:
-          typeof item.invariantId === "number" ? item.invariantId : 0,
-        title: stringValue(item.title, `invariantChecks[${idx}].title`),
-        status,
-        details: stringValue(item.details, `invariantChecks[${idx}].details`),
-      };
-    },
-  );
-
-  return {
-    schemaVersion: "1",
-    projectId: stringValue(value.projectId, "projectId"),
-    healthScore: typeof value.healthScore === "number" ? value.healthScore : 0,
-    invariantChecks,
-    auditHash: stringValue(value.auditHash, "auditHash"),
-    auditedAt: stringValue(value.auditedAt, "auditedAt"),
   };
 }
 
