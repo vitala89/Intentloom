@@ -33,7 +33,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2461, physicalLines: 2611 };
+const barrelMetrics = { effectiveCodeLines: 2272, physicalLines: 2399 };
+const checkpointMetrics = { effectiveCodeLines: 85, physicalLines: 94 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -126,25 +127,56 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol task checkpoint (P2.B15 Stage A)", () => {
-  it("locks task checkpoint declarations on the current barrel", async () => {
+  it("locks task checkpoint extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const checkpointSource = readFileSync(checkpointPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(checkpointPath)).toBe(false);
-    expect(existsSync(rankingPath)).toBe(false);
-    expect(source).toContain(stateDefinition);
-    expect(source).toContain(checkpointDefinition);
-    expect(source).toContain(redirectDefinition);
-    expect(source).toContain(resumeDefinition);
-    expect(source).toContain(validateCheckpointSignature);
-    expect(source).toContain(validateRedirectSignature);
-    expect(source).toMatch(/^export type TaskCheckpointState =/m);
-    expect(source).toMatch(/^export interface TaskCheckpoint \{/m);
-    expect(source).toMatch(/^export interface TaskRedirectRequest \{/m);
-    expect(source).toMatch(/^export interface TaskResumeResult \{/m);
-    expect(source).toMatch(/^export function validateTaskCheckpoint\(/m);
-    expect(source).toMatch(/^export function validateTaskRedirectRequest\(/m);
+    expect(
+      measureProductionSource(checkpointSource, checkpointPath),
+    ).toMatchObject(checkpointMetrics);
+    expect(existsSync(checkpointPath)).toBe(true);
+    expect(existsSync(rankingPath)).toBe(true);
+    expect(checkpointSource).toContain(stateDefinition);
+    expect(checkpointSource).toContain(checkpointDefinition);
+    expect(checkpointSource).toContain(redirectDefinition);
+    expect(checkpointSource).toContain(resumeDefinition);
+    expect(checkpointSource).toContain(validateCheckpointSignature);
+    expect(checkpointSource).toContain(validateRedirectSignature);
+    expect(checkpointSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(checkpointSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(checkpointSource).toMatch(/^export type TaskCheckpointState =/m);
+    expect(checkpointSource).toMatch(/^export interface TaskCheckpoint \{/m);
+    expect(checkpointSource).toMatch(
+      /^export interface TaskRedirectRequest \{/m,
+    );
+    expect(checkpointSource).toMatch(/^export interface TaskResumeResult \{/m);
+    expect(checkpointSource).toMatch(
+      /^export function validateTaskCheckpoint\(/m,
+    );
+    expect(checkpointSource).toMatch(
+      /^export function validateTaskRedirectRequest\(/m,
+    );
+    expect(checkpointSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(stateDefinition);
+    expect(source).not.toContain(checkpointDefinition);
+    expect(source).not.toContain(redirectDefinition);
+    expect(source).not.toContain(resumeDefinition);
+    expect(source).not.toContain(validateCheckpointSignature);
+    expect(source).not.toContain(validateRedirectSignature);
+    expect(source).toContain('from "./task-checkpoint/task-checkpoint.js"');
+    expect(source).toContain(
+      "export type {\n  TaskCheckpoint,\n  TaskCheckpointState,\n  TaskRedirectRequest,\n  TaskResumeResult,\n};",
+    );
+    expect(source).toContain(
+      "export { validateTaskCheckpoint, validateTaskRedirectRequest };",
+    );
+    expect(source).not.toMatch(/^export type TaskCheckpointState =/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toContain('from "./context-retrieval/context-retrieval.js"');
@@ -154,7 +186,9 @@ describe("protocol task checkpoint (P2.B15 Stage A)", () => {
     ) as { exports: Record<string, string> };
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./task-checkpoint");
+    expect(packageJson.exports).not.toHaveProperty("./task-checkpoint.ts");
     expect(packageJson.exports).not.toHaveProperty("./semantic-ranking");
+    expect(packageJson.exports).not.toHaveProperty("./semantic-ranking.ts");
 
     const protocol = await import("../packages/protocol/src/index.js");
     const names = Object.keys(protocol).toSorted();

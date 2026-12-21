@@ -12,7 +12,8 @@ const indexPath = "packages/protocol/src/index.ts";
 const rankingPath =
   "packages/protocol/src/semantic-ranking/semantic-ranking.ts";
 
-const barrelMetrics = { effectiveCodeLines: 2461, physicalLines: 2611 };
+const barrelMetrics = { effectiveCodeLines: 2272, physicalLines: 2399 };
+const rankingMetrics = { effectiveCodeLines: 142, physicalLines: 156 };
 
 const providerDefinition = `export type SemanticRankingProvider =
   "local-tf-idf" | "local-embeddings" | "external-provider";`;
@@ -85,24 +86,54 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol semantic ranking (P2.B15 Stage A)", () => {
-  it("locks semantic ranking declarations on the current barrel", async () => {
+  it("locks semantic ranking extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const rankingSource = readFileSync(rankingPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(rankingPath)).toBe(false);
-    expect(source).toContain(providerDefinition);
-    expect(source).toContain(configDefinition);
-    expect(source).toContain(itemDefinition);
-    expect(source).toContain(resultDefinition);
-    expect(source).toContain(validateConfigSignature);
-    expect(source).toContain(validateResultSignature);
-    expect(source).toMatch(/^export type SemanticRankingProvider =/m);
-    expect(source).toMatch(/^export interface SemanticRankingConfig \{/m);
-    expect(source).toMatch(/^export interface SemanticRankItem \{/m);
-    expect(source).toMatch(/^export interface SemanticRankResult \{/m);
-    expect(source).toMatch(/^export function validateSemanticRankingConfig\(/m);
-    expect(source).toMatch(/^export function validateSemanticRankResult\(/m);
+    expect(measureProductionSource(rankingSource, rankingPath)).toMatchObject(
+      rankingMetrics,
+    );
+    expect(existsSync(rankingPath)).toBe(true);
+    expect(rankingSource).toContain(providerDefinition);
+    expect(rankingSource).toContain(configDefinition);
+    expect(rankingSource).toContain(itemDefinition);
+    expect(rankingSource).toContain(resultDefinition);
+    expect(rankingSource).toContain(validateConfigSignature);
+    expect(rankingSource).toContain(validateResultSignature);
+    expect(rankingSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(rankingSource).toContain('from "../protocol-validation-error.js"');
+    expect(rankingSource).toMatch(/^export type SemanticRankingProvider =/m);
+    expect(rankingSource).toMatch(
+      /^export interface SemanticRankingConfig \{/m,
+    );
+    expect(rankingSource).toMatch(/^export interface SemanticRankItem \{/m);
+    expect(rankingSource).toMatch(/^export interface SemanticRankResult \{/m);
+    expect(rankingSource).toMatch(
+      /^export function validateSemanticRankingConfig\(/m,
+    );
+    expect(rankingSource).toMatch(
+      /^export function validateSemanticRankResult\(/m,
+    );
+    expect(rankingSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(providerDefinition);
+    expect(source).not.toContain(configDefinition);
+    expect(source).not.toContain(itemDefinition);
+    expect(source).not.toContain(resultDefinition);
+    expect(source).not.toContain(validateConfigSignature);
+    expect(source).not.toContain(validateResultSignature);
+    expect(source).toContain('from "./semantic-ranking/semantic-ranking.js"');
+    expect(source).toContain(
+      "export type {\n  SemanticRankItem,\n  SemanticRankResult,\n  SemanticRankingConfig,\n  SemanticRankingProvider,\n};",
+    );
+    expect(source).toContain(
+      "export { validateSemanticRankResult, validateSemanticRankingConfig };",
+    );
+    expect(source).not.toMatch(/^export type SemanticRankingProvider =/m);
+    expect(source).toContain('from "./task-checkpoint/task-checkpoint.js"');
 
     const protocol = await import("../packages/protocol/src/index.js");
     expect(typeof protocol.validateSemanticRankingConfig).toBe("function");

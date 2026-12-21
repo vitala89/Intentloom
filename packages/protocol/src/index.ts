@@ -174,6 +174,22 @@ import {
   type ContextSource,
   type ContextSourceType,
 } from "./context-retrieval/context-retrieval.js";
+import {
+  validateTaskCheckpoint,
+  validateTaskRedirectRequest,
+  type TaskCheckpoint,
+  type TaskCheckpointState,
+  type TaskRedirectRequest,
+  type TaskResumeResult,
+} from "./task-checkpoint/task-checkpoint.js";
+import {
+  validateSemanticRankResult,
+  validateSemanticRankingConfig,
+  type SemanticRankItem,
+  type SemanticRankResult,
+  type SemanticRankingConfig,
+  type SemanticRankingProvider,
+} from "./semantic-ranking/semantic-ranking.js";
 
 export type { RetentionState, TrustClass };
 export type {
@@ -306,6 +322,20 @@ export type {
   ContextSourceType,
 };
 export { validateContextRetrievalRequest, validateContextRetrievalResult };
+export type {
+  TaskCheckpoint,
+  TaskCheckpointState,
+  TaskRedirectRequest,
+  TaskResumeResult,
+};
+export { validateTaskCheckpoint, validateTaskRedirectRequest };
+export type {
+  SemanticRankItem,
+  SemanticRankResult,
+  SemanticRankingConfig,
+  SemanticRankingProvider,
+};
+export { validateSemanticRankResult, validateSemanticRankingConfig };
 
 import type {
   QualityCatalogRequest,
@@ -2284,248 +2314,6 @@ export function validateSkillMutationPlan(value: unknown): SkillMutationPlan {
       : {}),
     checksum: stringValue(value.checksum, "checksum"),
     createdAt: stringValue(value.createdAt, "createdAt"),
-  };
-}
-
-export type TaskCheckpointState =
-  "active" | "paused" | "cancelled" | "redirected" | "resumed";
-
-export interface TaskCheckpoint {
-  readonly schemaVersion: "1";
-  readonly id: string;
-  readonly taskId: string;
-  readonly state: TaskCheckpointState;
-  readonly completedSteps: readonly string[];
-  readonly unresolvedWork: readonly string[];
-  readonly createdSnapshotChecksum: string;
-  readonly invalidatedPlans: readonly string[];
-  readonly createdAt: string;
-  readonly updatedAt: string;
-}
-
-export interface TaskRedirectRequest {
-  readonly checkpointId: string;
-  readonly newIntent: string;
-  readonly reason?: string;
-}
-
-export interface TaskResumeResult {
-  readonly checkpointId: string;
-  readonly verifiedRoot: string;
-  readonly valid: boolean;
-  readonly invalidatedCount: number;
-  readonly resumedAt: string;
-}
-
-export function validateTaskCheckpoint(value: unknown): TaskCheckpoint {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "task checkpoint must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported task checkpoint schema version",
-    );
-
-  const state = stringValue(value.state, "state");
-  const validStates: TaskCheckpointState[] = [
-    "active",
-    "paused",
-    "cancelled",
-    "redirected",
-    "resumed",
-  ];
-  if (!validStates.includes(state as TaskCheckpointState))
-    throw new ProtocolValidationError(-32602, `invalid state: ${state}`);
-
-  return {
-    schemaVersion: "1",
-    id: stringValue(value.id, "id"),
-    taskId: stringValue(value.taskId, "taskId"),
-    state: state as TaskCheckpointState,
-    completedSteps: stringArray(value.completedSteps, "completedSteps"),
-    unresolvedWork: stringArray(value.unresolvedWork, "unresolvedWork"),
-    createdSnapshotChecksum: stringValue(
-      value.createdSnapshotChecksum,
-      "createdSnapshotChecksum",
-    ),
-    invalidatedPlans: stringArray(value.invalidatedPlans, "invalidatedPlans"),
-    createdAt: stringValue(value.createdAt, "createdAt"),
-    updatedAt: stringValue(value.updatedAt, "updatedAt"),
-  };
-}
-
-export function validateTaskRedirectRequest(
-  value: unknown,
-): TaskRedirectRequest {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "task redirect request must be an object",
-    );
-
-  return {
-    checkpointId: stringValue(value.checkpointId, "checkpointId"),
-    newIntent: stringValue(value.newIntent, "newIntent"),
-    ...(typeof value.reason === "string" && value.reason.length > 0
-      ? { reason: value.reason }
-      : {}),
-  };
-}
-
-export type SemanticRankingProvider =
-  "local-tf-idf" | "local-embeddings" | "external-provider";
-
-export interface SemanticRankingConfig {
-  readonly schemaVersion: "1";
-  readonly enabled: boolean;
-  readonly provider: SemanticRankingProvider;
-  readonly model?: string;
-  readonly networkDestination?: string;
-  readonly maxMemoryMb?: number;
-  readonly dataScope?: string;
-  readonly retentionPolicy?: string;
-  readonly externalProviderApproved?: boolean;
-}
-
-export interface SemanticRankItem {
-  readonly id: string;
-  readonly type: "skill" | "proposal" | "summary" | "evidence";
-  readonly score: number;
-  readonly relevanceReason: string;
-  readonly record: Record<string, unknown>;
-}
-
-export interface SemanticRankResult {
-  readonly schemaVersion: "1";
-  readonly query: string;
-  readonly items: readonly SemanticRankItem[];
-  readonly rankingLatencyMs: number;
-  readonly provider: SemanticRankingProvider;
-  readonly enabled: boolean;
-}
-
-export function validateSemanticRankingConfig(
-  value: unknown,
-): SemanticRankingConfig {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "semantic ranking config must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported semantic ranking config schema version",
-    );
-
-  if (typeof value.enabled !== "boolean")
-    throw new ProtocolValidationError(-32602, "enabled must be a boolean");
-
-  const provider = stringValue(value.provider, "provider");
-  const validProviders: SemanticRankingProvider[] = [
-    "local-tf-idf",
-    "local-embeddings",
-    "external-provider",
-  ];
-  if (!validProviders.includes(provider as SemanticRankingProvider))
-    throw new ProtocolValidationError(-32602, `invalid provider: ${provider}`);
-
-  if (
-    provider === "external-provider" &&
-    (typeof value.networkDestination !== "string" ||
-      typeof value.model !== "string" ||
-      typeof value.dataScope !== "string" ||
-      typeof value.retentionPolicy !== "string" ||
-      value.externalProviderApproved !== true)
-  )
-    throw new ProtocolValidationError(
-      -32602,
-      "external provider requires model, network destination, data scope, retention policy, and explicit approval",
-    );
-  return {
-    schemaVersion: "1",
-    enabled: value.enabled,
-    provider: provider as SemanticRankingProvider,
-    ...(typeof value.model === "string" && value.model.length > 0
-      ? { model: value.model }
-      : {}),
-    ...(typeof value.networkDestination === "string" &&
-    value.networkDestination.length > 0
-      ? { networkDestination: value.networkDestination }
-      : {}),
-    ...(typeof value.maxMemoryMb === "number" && value.maxMemoryMb > 0
-      ? { maxMemoryMb: value.maxMemoryMb }
-      : {}),
-    ...(typeof value.dataScope === "string" && value.dataScope.length > 0
-      ? { dataScope: value.dataScope }
-      : {}),
-    ...(typeof value.retentionPolicy === "string" &&
-    value.retentionPolicy.length > 0
-      ? { retentionPolicy: value.retentionPolicy }
-      : {}),
-    ...(value.externalProviderApproved === true
-      ? { externalProviderApproved: true }
-      : {}),
-  };
-}
-
-export function validateSemanticRankResult(value: unknown): SemanticRankResult {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "semantic rank result must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported semantic rank result schema version",
-    );
-
-  if (typeof value.enabled !== "boolean")
-    throw new ProtocolValidationError(-32602, "enabled must be a boolean");
-
-  if (typeof value.rankingLatencyMs !== "number")
-    throw new ProtocolValidationError(
-      -32602,
-      "rankingLatencyMs must be a number",
-    );
-
-  if (!Array.isArray(value.items))
-    throw new ProtocolValidationError(-32602, "items must be an array");
-
-  const provider = stringValue(value.provider, "provider");
-
-  return {
-    schemaVersion: "1",
-    query: stringValue(value.query, "query"),
-    items: value.items.map((item, idx) => {
-      if (!isObject(item))
-        throw new ProtocolValidationError(
-          -32602,
-          `item at index ${idx} must be an object`,
-        );
-      return {
-        id: stringValue(item["id"], `items[${idx}].id`),
-        type: stringValue(
-          item["type"],
-          `items[${idx}].type`,
-        ) as SemanticRankItem["type"],
-        score: typeof item["score"] === "number" ? item["score"] : 0,
-        relevanceReason: stringValue(
-          item["relevanceReason"],
-          `items[${idx}].relevanceReason`,
-        ),
-        record: isObject(item["record"])
-          ? (item["record"] as Record<string, unknown>)
-          : {},
-      };
-    }),
-    rankingLatencyMs: value.rankingLatencyMs,
-    provider: provider as SemanticRankingProvider,
-    enabled: value.enabled,
   };
 }
 
