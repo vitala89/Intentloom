@@ -12,7 +12,8 @@ const indexPath = "packages/protocol/src/index.ts";
 const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
 const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
 
-const barrelMetrics = { effectiveCodeLines: 2272, physicalLines: 2399 };
+const barrelMetrics = { effectiveCodeLines: 2086, physicalLines: 2197 };
+const evaluationMetrics = { effectiveCodeLines: 97, physicalLines: 106 };
 
 const outcomeDefinition = `export type EvaluationOutcome =
   "improved" | "regressed" | "ambiguous" | "unsupported" | "unsafe" | "passed";`;
@@ -100,21 +101,54 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol skill evaluation (P2.B16 Stage A)", () => {
-  it("locks skill evaluation declarations on the current barrel", async () => {
+  it("locks skill evaluation extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const evaluationSource = readFileSync(evaluationPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(proposalPath)).toBe(false);
-    expect(existsSync(evaluationPath)).toBe(false);
-    expect(source).toContain(outcomeDefinition);
-    expect(source).toContain(caseDefinition);
-    expect(source).toContain(resultDefinition);
-    expect(source).toContain(validateResultSignature);
-    expect(source).toMatch(/^export type EvaluationOutcome =/m);
-    expect(source).toMatch(/^export interface EvaluationCase \{/m);
-    expect(source).toMatch(/^export interface SkillEvaluationResult \{/m);
-    expect(source).toMatch(/^export function validateSkillEvaluationResult\(/m);
+    expect(
+      measureProductionSource(evaluationSource, evaluationPath),
+    ).toMatchObject(evaluationMetrics);
+    expect(existsSync(proposalPath)).toBe(true);
+    expect(existsSync(evaluationPath)).toBe(true);
+    expect(evaluationSource).toContain(outcomeDefinition);
+    expect(evaluationSource).toContain(caseDefinition);
+    expect(evaluationSource).toContain(resultDefinition);
+    expect(evaluationSource).toContain(validateResultSignature);
+    expect(evaluationSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(evaluationSource).toContain(
+      'from "../protocol-validation-error.js"',
+    );
+    expect(evaluationSource).toMatch(/^export type EvaluationOutcome =/m);
+    expect(evaluationSource).toMatch(/^export interface EvaluationCase \{/m);
+    expect(evaluationSource).toMatch(
+      /^export interface SkillEvaluationResult \{/m,
+    );
+    expect(evaluationSource).toMatch(
+      /^export function validateSkillEvaluationResult\(/m,
+    );
+    expect(evaluationSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(outcomeDefinition);
+    expect(source).not.toContain(caseDefinition);
+    expect(source).not.toContain(resultDefinition);
+    expect(source).not.toContain(validateResultSignature);
+    expect(source).toContain('from "./skill/skill-evaluation.js"');
+    expect(source).toContain(
+      "export type { EvaluationCase, EvaluationOutcome, SkillEvaluationResult };",
+    );
+    expect(source).toContain("export { validateSkillEvaluationResult };");
+    expect(source).not.toMatch(/^export type EvaluationOutcome =/m);
+    expect(source).toContain('from "./skill/skill-proposal.js"');
+
+    const packageJson = JSON.parse(
+      readFileSync("packages/protocol/package.json", "utf8"),
+    ) as { exports: Record<string, string> };
+    expect(packageJson.exports).not.toHaveProperty("./skill");
+    expect(packageJson.exports).not.toHaveProperty("./skill-evaluation");
+    expect(packageJson.exports).not.toHaveProperty("./skill-evaluation.ts");
 
     const protocol = await import("../packages/protocol/src/index.js");
     expect(typeof protocol.validateSkillEvaluationResult).toBe("function");

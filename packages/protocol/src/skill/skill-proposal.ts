@@ -1,0 +1,150 @@
+import { ProtocolValidationError } from "../protocol-validation-error.js";
+import {
+  isObject,
+  stringArray,
+  stringValue,
+} from "../protocol-value/protocol-value.js";
+import type { TrustClass } from "../lifecycle/lifecycle-contracts.js";
+
+export type SkillProposalState =
+  | "proposed"
+  | "under-review"
+  | "approved"
+  | "rejected"
+  | "active"
+  | "deprecated"
+  | "archived"
+  | "superseded"
+  | "rolled-back";
+
+export interface SkillProposal {
+  readonly schemaVersion: "1";
+  readonly id: string;
+  readonly name: string;
+  readonly version: string;
+  readonly state: SkillProposalState;
+  readonly sourceTaskIds: readonly string[];
+  readonly observedPattern: string;
+  readonly confidence: number;
+  readonly uncertainty: string;
+  readonly requestedCapabilities: readonly string[];
+  readonly supportedProfiles: readonly string[];
+  readonly validationExpectations: readonly string[];
+  readonly privacyImpact: string;
+  readonly licenseNotice?: string;
+  readonly trustClass: TrustClass;
+  readonly content: string;
+  readonly approvalEvidence?: string;
+  readonly previousVersion?: string;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+function requireSkillProposalObject(
+  value: unknown,
+): asserts value is Record<string, unknown> {
+  if (!isObject(value))
+    throw new ProtocolValidationError(
+      -32602,
+      "skill proposal must be an object",
+    );
+}
+
+function requireSkillProposalSchemaVersion(
+  value: Record<string, unknown>,
+): void {
+  if (value.schemaVersion !== "1")
+    throw new ProtocolValidationError(
+      -32602,
+      "unsupported skill proposal schema version",
+    );
+}
+
+function readSkillProposalState(
+  value: Record<string, unknown>,
+): SkillProposalState {
+  const state = stringValue(value.state, "state");
+  const validStates: SkillProposalState[] = [
+    "proposed",
+    "under-review",
+    "approved",
+    "rejected",
+    "active",
+    "deprecated",
+    "archived",
+    "superseded",
+    "rolled-back",
+  ];
+  if (!validStates.includes(state as SkillProposalState))
+    throw new ProtocolValidationError(-32602, `invalid state: ${state}`);
+  return state as SkillProposalState;
+}
+
+function readSkillProposalTrustClass(
+  value: Record<string, unknown>,
+): TrustClass {
+  const trustClass = stringValue(value.trustClass, "trustClass");
+  if (
+    ![
+      "canonical-policy",
+      "verified-evidence",
+      "user-supplied",
+      "agent-generated",
+    ].includes(trustClass)
+  )
+    throw new ProtocolValidationError(-32602, "invalid trustClass");
+  return trustClass as TrustClass;
+}
+
+function readSkillProposalConfidence(value: Record<string, unknown>): number {
+  return typeof value.confidence === "number" ? value.confidence : 0.5;
+}
+
+export function validateSkillProposal(value: unknown): SkillProposal {
+  requireSkillProposalObject(value);
+  requireSkillProposalSchemaVersion(value);
+  const state = readSkillProposalState(value);
+  const trustClass = readSkillProposalTrustClass(value);
+  const confidence = readSkillProposalConfidence(value);
+
+  return {
+    schemaVersion: "1",
+    id: stringValue(value.id, "id"),
+    name: stringValue(value.name, "name"),
+    version: stringValue(value.version, "version"),
+    state,
+    sourceTaskIds: stringArray(value.sourceTaskIds, "sourceTaskIds"),
+    observedPattern: stringValue(value.observedPattern, "observedPattern"),
+    confidence,
+    uncertainty: stringValue(value.uncertainty, "uncertainty"),
+    requestedCapabilities: stringArray(
+      value.requestedCapabilities,
+      "requestedCapabilities",
+    ),
+    supportedProfiles: stringArray(
+      value.supportedProfiles,
+      "supportedProfiles",
+    ),
+    validationExpectations: stringArray(
+      value.validationExpectations,
+      "validationExpectations",
+    ),
+    privacyImpact: stringValue(value.privacyImpact, "privacyImpact"),
+    ...(typeof value.licenseNotice === "string" &&
+    value.licenseNotice.length > 0
+      ? { licenseNotice: value.licenseNotice }
+      : {}),
+    trustClass,
+    content: stringValue(value.content, "content"),
+    ...(typeof value.approvalEvidence === "string" &&
+    value.approvalEvidence.length > 0
+      ? { approvalEvidence: value.approvalEvidence }
+      : {}),
+    ...(typeof value.previousVersion === "string" &&
+    value.previousVersion.length > 0
+      ? { previousVersion: value.previousVersion }
+      : {}),
+    createdAt: stringValue(value.createdAt, "createdAt"),
+    updatedAt: stringValue(value.updatedAt, "updatedAt"),
+  };
+}

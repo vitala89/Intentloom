@@ -190,6 +190,17 @@ import {
   type SemanticRankingConfig,
   type SemanticRankingProvider,
 } from "./semantic-ranking/semantic-ranking.js";
+import {
+  validateSkillProposal,
+  type SkillProposal,
+  type SkillProposalState,
+} from "./skill/skill-proposal.js";
+import {
+  validateSkillEvaluationResult,
+  type EvaluationCase,
+  type EvaluationOutcome,
+  type SkillEvaluationResult,
+} from "./skill/skill-evaluation.js";
 
 export type { RetentionState, TrustClass };
 export type {
@@ -336,6 +347,10 @@ export type {
   SemanticRankingProvider,
 };
 export { validateSemanticRankResult, validateSemanticRankingConfig };
+export type { SkillProposal, SkillProposalState };
+export { validateSkillProposal };
+export type { EvaluationCase, EvaluationOutcome, SkillEvaluationResult };
+export { validateSkillEvaluationResult };
 
 import type {
   QualityCatalogRequest,
@@ -2036,223 +2051,6 @@ export function validateSkillDiscoveryResult(
         reason: stringValue(dec.reason, "reason"),
       };
     }),
-  };
-}
-
-export type SkillProposalState =
-  | "proposed"
-  | "under-review"
-  | "approved"
-  | "rejected"
-  | "active"
-  | "deprecated"
-  | "archived"
-  | "superseded"
-  | "rolled-back";
-
-export interface SkillProposal {
-  readonly schemaVersion: "1";
-  readonly id: string;
-  readonly name: string;
-  readonly version: string;
-  readonly state: SkillProposalState;
-  readonly sourceTaskIds: readonly string[];
-  readonly observedPattern: string;
-  readonly confidence: number;
-  readonly uncertainty: string;
-  readonly requestedCapabilities: readonly string[];
-  readonly supportedProfiles: readonly string[];
-  readonly validationExpectations: readonly string[];
-  readonly privacyImpact: string;
-  readonly licenseNotice?: string;
-  readonly trustClass: TrustClass;
-  readonly content: string;
-  readonly approvalEvidence?: string;
-  readonly previousVersion?: string;
-  readonly createdAt: string;
-  readonly updatedAt: string;
-}
-
-export function validateSkillProposal(value: unknown): SkillProposal {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "skill proposal must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported skill proposal schema version",
-    );
-
-  const state = stringValue(value.state, "state");
-  const validStates: SkillProposalState[] = [
-    "proposed",
-    "under-review",
-    "approved",
-    "rejected",
-    "active",
-    "deprecated",
-    "archived",
-    "superseded",
-    "rolled-back",
-  ];
-  if (!validStates.includes(state as SkillProposalState))
-    throw new ProtocolValidationError(-32602, `invalid state: ${state}`);
-
-  const trustClass = stringValue(value.trustClass, "trustClass");
-  if (
-    ![
-      "canonical-policy",
-      "verified-evidence",
-      "user-supplied",
-      "agent-generated",
-    ].includes(trustClass)
-  )
-    throw new ProtocolValidationError(-32602, "invalid trustClass");
-
-  const confidence =
-    typeof value.confidence === "number" ? value.confidence : 0.5;
-
-  return {
-    schemaVersion: "1",
-    id: stringValue(value.id, "id"),
-    name: stringValue(value.name, "name"),
-    version: stringValue(value.version, "version"),
-    state: state as SkillProposalState,
-    sourceTaskIds: stringArray(value.sourceTaskIds, "sourceTaskIds"),
-    observedPattern: stringValue(value.observedPattern, "observedPattern"),
-    confidence,
-    uncertainty: stringValue(value.uncertainty, "uncertainty"),
-    requestedCapabilities: stringArray(
-      value.requestedCapabilities,
-      "requestedCapabilities",
-    ),
-    supportedProfiles: stringArray(
-      value.supportedProfiles,
-      "supportedProfiles",
-    ),
-    validationExpectations: stringArray(
-      value.validationExpectations,
-      "validationExpectations",
-    ),
-    privacyImpact: stringValue(value.privacyImpact, "privacyImpact"),
-    ...(typeof value.licenseNotice === "string" &&
-    value.licenseNotice.length > 0
-      ? { licenseNotice: value.licenseNotice }
-      : {}),
-    trustClass: trustClass as TrustClass,
-    content: stringValue(value.content, "content"),
-    ...(typeof value.approvalEvidence === "string" &&
-    value.approvalEvidence.length > 0
-      ? { approvalEvidence: value.approvalEvidence }
-      : {}),
-    ...(typeof value.previousVersion === "string" &&
-    value.previousVersion.length > 0
-      ? { previousVersion: value.previousVersion }
-      : {}),
-    createdAt: stringValue(value.createdAt, "createdAt"),
-    updatedAt: stringValue(value.updatedAt, "updatedAt"),
-  };
-}
-
-export type EvaluationOutcome =
-  "improved" | "regressed" | "ambiguous" | "unsupported" | "unsafe" | "passed";
-
-export interface EvaluationCase {
-  readonly id: string;
-  readonly title: string;
-  readonly profile: string;
-  readonly prompt: string;
-  readonly expectedCapabilities: readonly string[];
-  readonly expectedTools: readonly string[];
-  readonly maxContextBudget?: number;
-}
-
-export interface SkillEvaluationResult {
-  readonly schemaVersion: "1";
-  readonly id: string;
-  readonly skillId: string;
-  readonly proposalId?: string;
-  readonly outcome: EvaluationOutcome;
-  readonly passed: boolean;
-  readonly contextCost: number;
-  readonly toolSelectionScore: number;
-  readonly capabilityScore: number;
-  readonly securityPass: boolean;
-  readonly details: readonly string[];
-  readonly provenance: {
-    readonly runtime: string;
-    readonly provider: string;
-    readonly model: string;
-    readonly environment: string;
-  };
-  readonly evaluatedAt: string;
-}
-
-export function validateSkillEvaluationResult(
-  value: unknown,
-): SkillEvaluationResult {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "skill evaluation result must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported skill evaluation schema version",
-    );
-
-  const outcome = stringValue(value.outcome, "outcome");
-  const validOutcomes: EvaluationOutcome[] = [
-    "improved",
-    "regressed",
-    "ambiguous",
-    "unsupported",
-    "unsafe",
-    "passed",
-  ];
-  if (!validOutcomes.includes(outcome as EvaluationOutcome))
-    throw new ProtocolValidationError(-32602, `invalid outcome: ${outcome}`);
-
-  if (typeof value.passed !== "boolean")
-    throw new ProtocolValidationError(-32602, "passed must be a boolean");
-
-  if (typeof value.securityPass !== "boolean")
-    throw new ProtocolValidationError(-32602, "securityPass must be a boolean");
-
-  if (!isObject(value.provenance))
-    throw new ProtocolValidationError(-32602, "provenance must be an object");
-
-  return {
-    schemaVersion: "1",
-    id: stringValue(value.id, "id"),
-    skillId: stringValue(value.skillId, "skillId"),
-    ...(typeof value.proposalId === "string" && value.proposalId.length > 0
-      ? { proposalId: value.proposalId }
-      : {}),
-    outcome: outcome as EvaluationOutcome,
-    passed: value.passed,
-    contextCost: typeof value.contextCost === "number" ? value.contextCost : 0,
-    toolSelectionScore:
-      typeof value.toolSelectionScore === "number"
-        ? value.toolSelectionScore
-        : 1.0,
-    capabilityScore:
-      typeof value.capabilityScore === "number" ? value.capabilityScore : 1.0,
-    securityPass: value.securityPass,
-    details: stringArray(value.details, "details"),
-    provenance: {
-      runtime: stringValue(value.provenance.runtime, "provenance.runtime"),
-      provider: stringValue(value.provenance.provider, "provenance.provider"),
-      model: stringValue(value.provenance.model, "provenance.model"),
-      environment: stringValue(
-        value.provenance.environment,
-        "provenance.environment",
-      ),
-    },
-    evaluatedAt: stringValue(value.evaluatedAt, "evaluatedAt"),
   };
 }
 

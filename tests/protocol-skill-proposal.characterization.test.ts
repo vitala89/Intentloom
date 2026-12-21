@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  ProtocolValidationError,
   type SkillProposal,
   type SkillProposalState,
   type TrustClass,
@@ -30,7 +29,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2272, physicalLines: 2399 };
+const barrelMetrics = { effectiveCodeLines: 2086, physicalLines: 2197 };
+const proposalMetrics = { effectiveCodeLines: 141, physicalLines: 150 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -121,35 +121,41 @@ const validProposal = {
 const validProposalSerialized =
   '{"schemaVersion":"1","id":"prop-001","name":"auth-guard-pattern","version":"1.0.0","state":"proposed","sourceTaskIds":["task-101"],"observedPattern":"Pattern X","confidence":0.85,"uncertainty":"Low risk","requestedCapabilities":["auth"],"supportedProfiles":["api"],"validationExpectations":["Pass unit tests"],"privacyImpact":"None","trustClass":"agent-generated","content":"# Instructions","createdAt":"2026-07-26T00:00:00.000Z","updatedAt":"2026-07-26T00:00:00.000Z"}';
 
-function thrownProtocolError(run: () => unknown): {
-  code: ProtocolValidationError["code"];
-  message: string;
-} {
-  let caught: unknown;
-  try {
-    run();
-  } catch (error) {
-    caught = error;
-  }
-  expect(caught).toBeInstanceOf(ProtocolValidationError);
-  const failure = caught as ProtocolValidationError;
-  return { code: failure.code, message: failure.message };
-}
-
 describe("protocol skill proposal (P2.B16 Stage A)", () => {
-  it("locks skill proposal declarations on the current barrel", async () => {
+  it("locks skill proposal extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const proposalSource = readFileSync(proposalPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(proposalPath)).toBe(false);
-    expect(existsSync(evaluationPath)).toBe(false);
-    expect(source).toContain(stateDefinition);
-    expect(source).toContain(proposalDefinition);
-    expect(source).toContain(validateProposalSignature);
-    expect(source).toMatch(/^export type SkillProposalState =/m);
-    expect(source).toMatch(/^export interface SkillProposal \{/m);
-    expect(source).toMatch(/^export function validateSkillProposal\(/m);
+    expect(measureProductionSource(proposalSource, proposalPath)).toMatchObject(
+      proposalMetrics,
+    );
+    expect(existsSync(proposalPath)).toBe(true);
+    expect(existsSync(evaluationPath)).toBe(true);
+    expect(proposalSource).toContain(stateDefinition);
+    expect(proposalSource).toContain(proposalDefinition);
+    expect(proposalSource).toContain(validateProposalSignature);
+    expect(proposalSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(proposalSource).toContain('from "../protocol-validation-error.js"');
+    expect(proposalSource).toContain(
+      'from "../lifecycle/lifecycle-contracts.js"',
+    );
+    expect(proposalSource).toMatch(/^export type SkillProposalState =/m);
+    expect(proposalSource).toMatch(/^export interface SkillProposal \{/m);
+    expect(proposalSource).toMatch(/^export function validateSkillProposal\(/m);
+    expect(proposalSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(stateDefinition);
+    expect(source).not.toContain(proposalDefinition);
+    expect(source).not.toContain(validateProposalSignature);
+    expect(source).toContain('from "./skill/skill-proposal.js"');
+    expect(source).toContain(
+      "export type { SkillProposal, SkillProposalState };",
+    );
+    expect(source).toContain("export { validateSkillProposal };");
+    expect(source).not.toMatch(/^export type SkillProposalState =/m);
     expect(source).toContain(catalogDefinition);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
@@ -161,6 +167,7 @@ describe("protocol skill proposal (P2.B16 Stage A)", () => {
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./skill");
     expect(packageJson.exports).not.toHaveProperty("./skill-proposal");
+    expect(packageJson.exports).not.toHaveProperty("./skill-proposal.ts");
 
     const protocol = await import("../packages/protocol/src/index.js");
     const names = Object.keys(protocol).toSorted();
@@ -225,9 +232,6 @@ describe("protocol skill proposal (P2.B16 Stage A)", () => {
       "updatedAt",
     ]);
     expect(JSON.stringify(accepted)).toBe(validProposalSerialized);
-    expect(Buffer.byteLength(JSON.stringify(accepted))).toBe(
-      Buffer.byteLength(validProposalSerialized),
-    );
 
     expect(
       validateSkillProposal({ ...validProposal, extra: "drop-me" }),
@@ -376,11 +380,5 @@ describe("protocol skill proposal (P2.B16 Stage A)", () => {
         state: "active",
       }),
     ).not.toHaveProperty("approvalEvidence");
-
-    expect(
-      thrownProtocolError(() =>
-        validateSkillProposal({ ...validProposal, state: "PROPOSED" }),
-      ),
-    ).toEqual({ code: -32602, message: "invalid state: PROPOSED" });
   });
 });

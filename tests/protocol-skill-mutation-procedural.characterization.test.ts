@@ -8,7 +8,7 @@ import {
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
-const barrelMetrics = { effectiveCodeLines: 2272, physicalLines: 2399 };
+const barrelMetrics = { effectiveCodeLines: 2086, physicalLines: 2197 };
 
 const summaryDefinition = `export interface ProceduralMemorySummary {
   readonly totalProposals: number;
@@ -87,6 +87,8 @@ describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () =>
       "readonly evaluations: readonly SkillEvaluationResult[];",
     );
     expect(source).toContain("readonly outcome?: EvaluationOutcome;");
+    expect(source).toContain('from "./skill/skill-proposal.js"');
+    expect(source).toContain('from "./skill/skill-evaluation.js"');
 
     const protocol = await import("../packages/protocol/src/index.js");
     expect(typeof protocol.validateSkillMutationPlan).toBe("function");
