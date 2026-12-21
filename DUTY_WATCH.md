@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-checkpoint-ranking`.
+- **Branch / PR:** `refactor/protocol-checkpoint-ranking`,
+  [PR #761](https://github.com/vitala89/Intentloom/pull/761).
 - **Objective:** Extract Task Checkpoint and Semantic Ranking
   contracts under Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
@@ -85,8 +86,9 @@ month, newest first. They are history, not current authority.
   external-provider empty-string metadata, result provider and
   type casts, score default 0, and permissive numeric values
   remain by design. Do not start B16.
-- **Next first action:** Independent review of the B15 pull
-  request. Do not merge or start B16.
+- **Next first action:** Independent review of
+  [PR #761](https://github.com/vitala89/Intentloom/pull/761). Do
+  not merge or start B16.
 
 ### 2026-12-21, P2.B14 context retrieval extraction
 
