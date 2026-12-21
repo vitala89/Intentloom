@@ -58,6 +58,36 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-21, P2.B15 checkpoint and ranking extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-checkpoint-ranking`.
+- **Objective:** Extract Task Checkpoint and Semantic Ranking
+  contracts under Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `278d19aa` (PR #760), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B14 merge. Stage A locked
+  checkpoint states, redirect fields, ranking providers, numeric
+  defaults, external-provider approval and required metadata,
+  serialization, exact errors, precedence, permissive behavior,
+  and barrel 2461/2611. Stage B moved checkpoint to
+  `task-checkpoint/task-checkpoint.ts` (85/94) and ranking to
+  `semantic-ranking/semantic-ranking.ts` (142/156) with named
+  re-exports and barrel 2272/2399. Neutron stays.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 480/3936; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  external-provider empty-string metadata, result provider and
+  type casts, score default 0, and permissive numeric values
+  remain by design. Do not start B16.
+- **Next first action:** Independent review of the B15 pull
+  request. Do not merge or start B16.
+
 ### 2026-12-21, P2.B14 context retrieval extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -307,25 +337,3 @@ month, newest first. They are history, not current authority.
   permissive defaults remain by design.
 - **Next first action:** Independent review of the B8 pull
   request. Do not merge or start B9.
-
-### 2026-12-20, CI-O6 measurement matrix corrections
-
-- **Status:** partial. Matrix corrections recorded; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `docs/ci-optimization-closure`,
-  [PR #752](https://github.com/vitala89/Intentloom/pull/752).
-- **Objective:** Complete the CI-O6 measurement matrix with
-  per-run queue times, reproducible medians, attempts, cache,
-  runner images, commands, and retry/cancellation rates.
-- **Completed:** Re-fetched hosted Compatibility and benchmark
-  evidence. Recorded source rows, unavailable protocol
-  candidates, mixed-attempt exclusions, and the retain-full-mode
-  recommendation in the CI optimization design.
-- **Validation:** Local gates and exact-head CI belong in the
-  pull request and the design measurement record.
-- **Not completed / risks:** Reduced mode was never activated.
-  Cross-era timing savings stay unproven. Native Desktop skips
-  remain unproven.
-- **Next first action:** Independent review of PR #752. Do not
-  merge or start P2.B8.
