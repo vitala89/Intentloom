@@ -45,8 +45,9 @@ private protocol value helpers merged
 ([PR #760](https://github.com/vitala89/Intentloom/pull/760) as
 `278d19aa`). B15 task checkpoint and semantic ranking extraction
 merged ([PR #761](https://github.com/vitala89/Intentloom/pull/761)
-as `3bfc0c94`). B16 skill proposal and evaluation extraction is
-implemented on the review branch and awaits independent review.
+as `3bfc0c94`). B16 skill proposal, evaluation, mutation plan,
+and procedural memory extraction is implemented on the review
+branch and awaits independent review.
 B17–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
 not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe

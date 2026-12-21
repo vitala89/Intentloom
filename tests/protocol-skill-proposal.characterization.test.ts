@@ -29,8 +29,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2086, physicalLines: 2197 };
-const proposalMetrics = { effectiveCodeLines: 141, physicalLines: 150 };
+const barrelMetrics = { effectiveCodeLines: 2039, physicalLines: 2143 };
+const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(

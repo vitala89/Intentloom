@@ -4,6 +4,7 @@ import {
   stringArray,
   stringValue,
 } from "../protocol-value/protocol-value.js";
+import type { SkillProposal } from "./skill-proposal.js";
 
 export type EvaluationOutcome =
   "improved" | "regressed" | "ambiguous" | "unsupported" | "unsafe" | "passed";
@@ -103,4 +104,20 @@ export function validateSkillEvaluationResult(
     },
     evaluatedAt: stringValue(value.evaluatedAt, "evaluatedAt"),
   };
+}
+
+export interface ProceduralMemorySummary {
+  readonly totalProposals: number;
+  readonly proposalCountsByState: Record<string, number>;
+  readonly totalEvaluations: number;
+  readonly evaluationPassRate: number;
+  readonly activeSkillsCount: number;
+  readonly extensionLockStatus: "clean" | "stale" | "unverified" | "corrupted";
+}
+
+export interface ProceduralMemoryInspection {
+  readonly summary: ProceduralMemorySummary;
+  readonly proposals: readonly SkillProposal[];
+  readonly evaluations: readonly SkillEvaluationResult[];
+  readonly issues: readonly string[];
 }

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ProtocolValidationError,
@@ -8,7 +8,11 @@ import {
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
-const barrelMetrics = { effectiveCodeLines: 2086, physicalLines: 2197 };
+const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
+const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
+const barrelMetrics = { effectiveCodeLines: 2039, physicalLines: 2143 };
+const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
+const evaluationMetrics = { effectiveCodeLines: 112, physicalLines: 123 };
 
 const summaryDefinition = `export interface ProceduralMemorySummary {
   readonly totalProposals: number;
@@ -70,25 +74,59 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () => {
-  it("locks mutation plan and procedural memory declarations on the current barrel", async () => {
+  it("locks mutation plan and procedural memory extraction structure", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const proposalSource = readFileSync(proposalPath, "utf8");
+    const evaluationSource = readFileSync(evaluationPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(source).toContain(summaryDefinition);
-    expect(source).toContain(inspectionDefinition);
-    expect(source).toContain(planDefinition);
-    expect(source).toContain(validatePlanSignature);
-    expect(source).toMatch(/^export interface ProceduralMemorySummary \{/m);
-    expect(source).toMatch(/^export interface ProceduralMemoryInspection \{/m);
-    expect(source).toMatch(/^export interface SkillMutationPlan \{/m);
-    expect(source).toMatch(/^export function validateSkillMutationPlan\(/m);
+    expect(measureProductionSource(proposalSource, proposalPath)).toMatchObject(
+      proposalMetrics,
+    );
+    expect(
+      measureProductionSource(evaluationSource, evaluationPath),
+    ).toMatchObject(evaluationMetrics);
+    expect(existsSync(proposalPath)).toBe(true);
+    expect(existsSync(evaluationPath)).toBe(true);
+    expect(proposalSource).toContain(planDefinition);
+    expect(proposalSource).toContain(validatePlanSignature);
+    expect(evaluationSource).toContain(summaryDefinition);
+    expect(evaluationSource).toContain(inspectionDefinition);
+    expect(proposalSource).toMatch(/^export interface SkillMutationPlan \{/m);
+    expect(proposalSource).toMatch(
+      /^export function validateSkillMutationPlan\(/m,
+    );
+    expect(evaluationSource).toMatch(
+      /^export interface ProceduralMemorySummary \{/m,
+    );
+    expect(evaluationSource).toMatch(
+      /^export interface ProceduralMemoryInspection \{/m,
+    );
+    expect(evaluationSource).toContain('from "./skill-proposal.js"');
+    expect(proposalSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(evaluationSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(summaryDefinition);
+    expect(source).not.toContain(inspectionDefinition);
+    expect(source).not.toContain(planDefinition);
+    expect(source).not.toContain(validatePlanSignature);
+    expect(source).not.toMatch(/^export interface ProceduralMemorySummary \{/m);
+    expect(source).not.toMatch(
+      /^export interface ProceduralMemoryInspection \{/m,
+    );
+    expect(source).not.toMatch(/^export interface SkillMutationPlan \{/m);
+    expect(source).not.toMatch(/^export function validateSkillMutationPlan\(/m);
     expect(source).toContain(
       "readonly evaluations: readonly SkillEvaluationResult[];",
     );
     expect(source).toContain("readonly outcome?: EvaluationOutcome;");
     expect(source).toContain('from "./skill/skill-proposal.js"');
     expect(source).toContain('from "./skill/skill-evaluation.js"');
+    expect(source).toContain("export type { SkillMutationPlan };");
+    expect(source).toContain("export { validateSkillMutationPlan };");
+    expect(source).toContain(
+      "export type { ProceduralMemoryInspection, ProceduralMemorySummary };",
+    );
 
     const protocol = await import("../packages/protocol/src/index.js");
     expect(typeof protocol.validateSkillMutationPlan).toBe("function");

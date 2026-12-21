@@ -23,7 +23,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2086, physicalLines: 2197 };
+const barrelMetrics = { effectiveCodeLines: 2039, physicalLines: 2143 };
 const engineeringConformanceMetrics = {
   effectiveCodeLines: 369,
   physicalLines: 381,

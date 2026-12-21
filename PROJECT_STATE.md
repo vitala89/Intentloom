@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-21.
+Last verified: 2026-12-22.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -138,8 +138,9 @@ before a new release or implementation milestone is declared complete.
    `3bfc0c94`). Verify Main on that SHA succeeded, including
    Compatibility, CodeQL, Documentation, Desktop Rust, and the
    trusted evaluator. The Owner authorized P2.B16 after that
-   verification. B16 skill proposal and evaluation extraction is on the
-   review branch. The AI Infrastructure Assurance roadmap
+   verification. B16 skill proposal, evaluation, mutation plan, and
+   procedural memory extraction is on the review branch. The AI
+   Infrastructure Assurance roadmap
    from [PR #732](https://github.com/vitala89/Intentloom/pull/732)
    remains merged documentation. Do not start B17–B22, P3 through
    P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.

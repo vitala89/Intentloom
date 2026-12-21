@@ -49,9 +49,10 @@ and semantic ranking extraction merged as
 `3bfc0c94786dc2b023fccaf5789200050beba5d9`. Verify Main on that
 SHA succeeded, including Compatibility, CodeQL, Documentation,
 Desktop Rust, and the trusted evaluator. The Owner authorized
-P2.B16 after that verification. B16 skill proposal and
-evaluation extraction is implemented on the review branch and
-awaits independent review. B17–B22 have not started.
+P2.B16 after that verification. B16 skill proposal, evaluation,
+mutation plan, and procedural memory extraction is implemented
+on the review branch and awaits independent review. B17–B22
+have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
