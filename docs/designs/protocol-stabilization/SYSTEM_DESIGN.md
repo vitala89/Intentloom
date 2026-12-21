@@ -40,12 +40,15 @@ extraction merged as
 `75239a48b2316732b7c99be22d4e4759dd26703d`. B13 delegation
 extraction merged as
 [PR #759](https://github.com/vitala89/Intentloom/pull/759) on
-`eca3790f53523000e7a196e5113dea2130e8bd2a`. Verify Main on that
+`eca3790f53523000e7a196e5113dea2130e8bd2a`. B14 context retrieval
+extraction merged as
+[PR #760](https://github.com/vitala89/Intentloom/pull/760) on
+`278d19aad2acbb79e23a1a4cd1cbe36d098df837`. Verify Main on that
 SHA succeeded, including Compatibility, CodeQL, Documentation,
 Desktop Rust, and the trusted evaluator. The Owner authorized
-P2.B14 after that verification. B14 context retrieval extraction is
-implemented on the review branch and awaits independent review.
-B15–B22 have not started.
+P2.B15 after that verification. B15 task checkpoint and semantic
+ranking extraction is implemented on the review branch and awaits
+independent review. B16–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
