@@ -1,0 +1,298 @@
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  ProtocolValidationError,
+  type TaskCheckpoint,
+  type TaskCheckpointState,
+  type TaskRedirectRequest,
+  validateTaskCheckpoint,
+  validateTaskRedirectRequest,
+} from "../packages/protocol/src/index.js";
+import {
+  collectDependencyReport,
+  cyclesForRoot,
+  loadTrackedSources,
+} from "../scripts/check-dependencies.mjs";
+import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
+
+const indexPath = "packages/protocol/src/index.ts";
+const protocolRoot = "packages/protocol/src";
+const checkpointPath =
+  "packages/protocol/src/task-checkpoint/task-checkpoint.ts";
+const rankingPath =
+  "packages/protocol/src/semantic-ranking/semantic-ranking.ts";
+
+const packageExports = {
+  ".": "./src/index.ts",
+  "./model-adapter": "./src/model-adapter.ts",
+  "./neutron-runtime": "./src/neutron/runtime/neutron-runtime.ts",
+  "./neutron-mutation": "./src/neutron/mutation/neutron-mutation.ts",
+  "./neutron-session": "./src/neutron/session/neutron-session-rpc.ts",
+  "./neutron-graph": "./src/neutron/graph/neutron-graph-rpc.ts",
+  "./engineering-assessment": "./src/engineering-assessment.ts",
+  "./engineering-quality": "./src/engineering-quality.ts",
+} as const;
+
+const barrelMetrics = { effectiveCodeLines: 2461, physicalLines: 2611 };
+
+const baselineExportNames = JSON.parse(
+  readFileSync(
+    new URL("./fixtures/protocol-b0-public-export-names.json", import.meta.url),
+    "utf8",
+  ),
+) as string[];
+
+const stateDefinition = `export type TaskCheckpointState =
+  "active" | "paused" | "cancelled" | "redirected" | "resumed";`;
+
+const checkpointDefinition = `export interface TaskCheckpoint {
+  readonly schemaVersion: "1";
+  readonly id: string;
+  readonly taskId: string;
+  readonly state: TaskCheckpointState;
+  readonly completedSteps: readonly string[];
+  readonly unresolvedWork: readonly string[];
+  readonly createdSnapshotChecksum: string;
+  readonly invalidatedPlans: readonly string[];
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}`;
+
+const redirectDefinition = `export interface TaskRedirectRequest {
+  readonly checkpointId: string;
+  readonly newIntent: string;
+  readonly reason?: string;
+}`;
+
+const resumeDefinition = `export interface TaskResumeResult {
+  readonly checkpointId: string;
+  readonly verifiedRoot: string;
+  readonly valid: boolean;
+  readonly invalidatedCount: number;
+  readonly resumedAt: string;
+}`;
+
+const validateCheckpointSignature =
+  "export function validateTaskCheckpoint(value: unknown): TaskCheckpoint {";
+const validateRedirectSignature =
+  "export function validateTaskRedirectRequest(\n  value: unknown,\n): TaskRedirectRequest {";
+
+const neutronSubagentDefinition = `export type NeutronSubagentRole =`;
+
+const checkpointStates = [
+  "active",
+  "paused",
+  "cancelled",
+  "redirected",
+  "resumed",
+] as const satisfies readonly TaskCheckpointState[];
+
+const validCheckpoint = {
+  schemaVersion: "1",
+  id: "chk-1",
+  taskId: "task-101",
+  state: "active",
+  completedSteps: ["Step 1"],
+  unresolvedWork: ["Step 2"],
+  createdSnapshotChecksum: "abcdef",
+  invalidatedPlans: [],
+  createdAt: "2026-07-26T00:00:00.000Z",
+  updatedAt: "2026-07-26T00:00:00.000Z",
+} as const satisfies TaskCheckpoint;
+
+const validCheckpointSerialized =
+  '{"schemaVersion":"1","id":"chk-1","taskId":"task-101","state":"active","completedSteps":["Step 1"],"unresolvedWork":["Step 2"],"createdSnapshotChecksum":"abcdef","invalidatedPlans":[],"createdAt":"2026-07-26T00:00:00.000Z","updatedAt":"2026-07-26T00:00:00.000Z"}';
+
+const validRedirect = {
+  checkpointId: "c1",
+  newIntent: "go",
+} as const satisfies TaskRedirectRequest;
+
+const validRedirectSerialized = '{"checkpointId":"c1","newIntent":"go"}';
+
+function thrownProtocolError(run: () => unknown): {
+  code: ProtocolValidationError["code"];
+  message: string;
+} {
+  let caught: unknown;
+  try {
+    run();
+  } catch (error) {
+    caught = error;
+  }
+  expect(caught).toBeInstanceOf(ProtocolValidationError);
+  const failure = caught as ProtocolValidationError;
+  return { code: failure.code, message: failure.message };
+}
+
+describe("protocol task checkpoint (P2.B15 Stage A)", () => {
+  it("locks task checkpoint declarations on the current barrel", async () => {
+    const source = readFileSync(indexPath, "utf8");
+    expect(measureProductionSource(source, indexPath)).toMatchObject(
+      barrelMetrics,
+    );
+    expect(existsSync(checkpointPath)).toBe(false);
+    expect(existsSync(rankingPath)).toBe(false);
+    expect(source).toContain(stateDefinition);
+    expect(source).toContain(checkpointDefinition);
+    expect(source).toContain(redirectDefinition);
+    expect(source).toContain(resumeDefinition);
+    expect(source).toContain(validateCheckpointSignature);
+    expect(source).toContain(validateRedirectSignature);
+    expect(source).toMatch(/^export type TaskCheckpointState =/m);
+    expect(source).toMatch(/^export interface TaskCheckpoint \{/m);
+    expect(source).toMatch(/^export interface TaskRedirectRequest \{/m);
+    expect(source).toMatch(/^export interface TaskResumeResult \{/m);
+    expect(source).toMatch(/^export function validateTaskCheckpoint\(/m);
+    expect(source).toMatch(/^export function validateTaskRedirectRequest\(/m);
+    expect(source).toContain(neutronSubagentDefinition);
+    expect(source).toMatch(/^export type NeutronSubagentRole =/m);
+    expect(source).toContain('from "./context-retrieval/context-retrieval.js"');
+
+    const packageJson = JSON.parse(
+      readFileSync("packages/protocol/package.json", "utf8"),
+    ) as { exports: Record<string, string> };
+    expect(packageJson.exports).toEqual(packageExports);
+    expect(packageJson.exports).not.toHaveProperty("./task-checkpoint");
+    expect(packageJson.exports).not.toHaveProperty("./semantic-ranking");
+
+    const protocol = await import("../packages/protocol/src/index.js");
+    const names = Object.keys(protocol).toSorted();
+    expect(names).toEqual(baselineExportNames);
+    expect(names).toHaveLength(514);
+    expect(typeof protocol.validateTaskCheckpoint).toBe("function");
+    expect(typeof protocol.validateTaskRedirectRequest).toBe("function");
+  });
+
+  it("records zero protocol SCCs and layer violations on the live tree", () => {
+    const sources = loadTrackedSources();
+    expect(
+      cyclesForRoot(sources, protocolRoot, { includeReexports: false }),
+    ).toEqual([]);
+    expect(
+      cyclesForRoot(sources, protocolRoot, { includeReexports: true }),
+    ).toEqual([]);
+
+    const report = collectDependencyReport(sources);
+    expect(
+      report.cycles.filter(
+        (cycle: { root: string; files: string[] }) =>
+          cycle.root === protocolRoot ||
+          cycle.files.some((file) => file.includes("packages/protocol/")),
+      ),
+    ).toEqual([]);
+    expect(
+      report.layerViolations.filter((violation: string) =>
+        violation.includes("protocol"),
+      ),
+    ).toEqual([]);
+  }, 60_000);
+
+  it("locks validateTaskCheckpoint through the public API", () => {
+    const accepted = validateTaskCheckpoint(validCheckpoint);
+    expect(accepted).toStrictEqual(validCheckpoint);
+    expect(accepted).not.toBe(validCheckpoint);
+    expect(accepted.completedSteps).toBe(validCheckpoint.completedSteps);
+    expect(accepted.unresolvedWork).toBe(validCheckpoint.unresolvedWork);
+    expect(accepted.invalidatedPlans).toBe(validCheckpoint.invalidatedPlans);
+    expect(Object.keys(accepted)).toEqual([
+      "schemaVersion",
+      "id",
+      "taskId",
+      "state",
+      "completedSteps",
+      "unresolvedWork",
+      "createdSnapshotChecksum",
+      "invalidatedPlans",
+      "createdAt",
+      "updatedAt",
+    ]);
+    expect(JSON.stringify(accepted)).toBe(validCheckpointSerialized);
+    expect(Buffer.byteLength(JSON.stringify(accepted))).toBe(
+      Buffer.byteLength(validCheckpointSerialized),
+    );
+
+    expect(
+      validateTaskCheckpoint({ ...validCheckpoint, extra: "drop-me" }),
+    ).toStrictEqual(validCheckpoint);
+    expect(
+      validateTaskCheckpoint({
+        ...validCheckpoint,
+        completedSteps: [],
+        unresolvedWork: [],
+        invalidatedPlans: [],
+      }),
+    ).toMatchObject({
+      completedSteps: [],
+      unresolvedWork: [],
+      invalidatedPlans: [],
+    });
+    expect(
+      validateTaskCheckpoint({
+        ...validCheckpoint,
+        completedSteps: [""],
+      }).completedSteps,
+    ).toEqual([""]);
+    expect(
+      validateTaskCheckpoint({
+        ...validCheckpoint,
+        completedSteps: ["a", "a"],
+      }).completedSteps,
+    ).toEqual(["a", "a"]);
+
+    for (const state of checkpointStates) {
+      expect(validateTaskCheckpoint({ ...validCheckpoint, state }).state).toBe(
+        state,
+      );
+    }
+
+    expect(
+      thrownProtocolError(() =>
+        validateTaskCheckpoint({ ...validCheckpoint, state: "ACTIVE" }),
+      ),
+    ).toEqual({ code: -32602, message: "invalid state: ACTIVE" });
+  });
+
+  it("locks validateTaskRedirectRequest through the public API", () => {
+    const accepted = validateTaskRedirectRequest(validRedirect);
+    expect(accepted).toStrictEqual(validRedirect);
+    expect(accepted).not.toBe(validRedirect);
+    expect(Object.keys(accepted)).toEqual(["checkpointId", "newIntent"]);
+    expect(JSON.stringify(accepted)).toBe(validRedirectSerialized);
+    expect(accepted).not.toHaveProperty("reason");
+
+    const withReason = validateTaskRedirectRequest({
+      ...validRedirect,
+      reason: "why",
+    });
+    expect(withReason).toStrictEqual({
+      checkpointId: "c1",
+      newIntent: "go",
+      reason: "why",
+    });
+    expect(Object.keys(withReason)).toEqual([
+      "checkpointId",
+      "newIntent",
+      "reason",
+    ]);
+    expect(JSON.stringify(withReason)).toBe(
+      '{"checkpointId":"c1","newIntent":"go","reason":"why"}',
+    );
+
+    expect(
+      validateTaskRedirectRequest({ ...validRedirect, reason: "" }),
+    ).toStrictEqual(validRedirect);
+    expect(
+      validateTaskRedirectRequest({ ...validRedirect, reason: " " }).reason,
+    ).toBe(" ");
+    expect(
+      validateTaskRedirectRequest({ ...validRedirect, reason: 1 }),
+    ).toStrictEqual(validRedirect);
+    expect(
+      validateTaskRedirectRequest({ ...validRedirect, reason: null }),
+    ).toStrictEqual(validRedirect);
+    expect(
+      validateTaskRedirectRequest({ ...validRedirect, extra: true }),
+    ).toStrictEqual(validRedirect);
+  });
+});
