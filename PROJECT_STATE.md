@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B14 merged; P2.B15 awaits independent review.**
+1. **P2.B15 merged; P2.B16 awaits independent review.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    records CI-O1 through CI-O6 as merged. CI-O6 merged
    ([PR #752](https://github.com/vitala89/Intentloom/pull/752) as
@@ -133,15 +133,15 @@ before a new release or implementation milestone is declared complete.
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   P2.B14 merged
-   ([PR #760](https://github.com/vitala89/Intentloom/pull/760) as
-   `278d19aa`). Verify Main on that SHA succeeded, including
+   P2.B15 merged
+   ([PR #761](https://github.com/vitala89/Intentloom/pull/761) as
+   `3bfc0c94`). Verify Main on that SHA succeeded, including
    Compatibility, CodeQL, Documentation, Desktop Rust, and the
-   trusted evaluator. The Owner authorized P2.B15 after that
-   verification. B15 checkpoint and ranking extraction is on the
+   trusted evaluator. The Owner authorized P2.B16 after that
+   verification. B16 skill proposal and evaluation extraction is on the
    review branch. The AI Infrastructure Assurance roadmap
    from [PR #732](https://github.com/vitala89/Intentloom/pull/732)
-   remains merged documentation. Do not start B16–B22, P3 through
+   remains merged documentation. Do not start B17–B22, P3 through
    P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
