@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-skill-proposal`.
+- **Branch / PR:** `refactor/protocol-skill-proposal`,
+  [PR #762](https://github.com/vitala89/Intentloom/pull/762).
 - **Objective:** Extract Skill Proposal and Evaluation
   contracts under Owner-authorized Revision 4
   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
@@ -88,8 +89,9 @@ month, newest first. They are history, not current authority.
   omission, approved/active without protocol-layer
   `approvalEvidence`, and mutation `targetState` casts remain
   by design. Do not start B17.
-- **Next first action:** Independent review of the B16 pull
-  request. Do not merge or start B17.
+- **Next first action:** Independent review of
+  [PR #762](https://github.com/vitala89/Intentloom/pull/762). Do
+  not merge or start B17.
 
 ### 2026-12-21, P2.B15 metadata coverage correction
 
