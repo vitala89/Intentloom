@@ -29,7 +29,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2039, physicalLines: 2143 };
+const barrelMetrics = { effectiveCodeLines: 1804, physicalLines: 1884 };
 const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
 
 const baselineExportNames = JSON.parse(
@@ -156,7 +156,10 @@ describe("protocol skill proposal (P2.B16 Stage A)", () => {
     );
     expect(source).toContain("export { validateSkillProposal };");
     expect(source).not.toMatch(/^export type SkillProposalState =/m);
-    expect(source).toContain(catalogDefinition);
+    expect(source).not.toContain(catalogDefinition);
+    expect(
+      readFileSync("packages/protocol/src/skill/skill-catalog.ts", "utf8"),
+    ).toContain(catalogDefinition);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toContain('from "./semantic-ranking/semantic-ranking.js"');

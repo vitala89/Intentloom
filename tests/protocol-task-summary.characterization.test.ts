@@ -32,7 +32,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 2039, physicalLines: 2143 };
+const barrelMetrics = { effectiveCodeLines: 1804, physicalLines: 1884 };
+const summaryMetrics = { effectiveCodeLines: 109, physicalLines: 117 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -146,21 +147,44 @@ function thrownProtocolError(run: () => unknown): {
 }
 
 describe("protocol task and session summaries", () => {
-  it("locks task summary declarations on the current barrel", async () => {
+  it("locks task summary extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const summarySource = readFileSync(summaryPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(summaryPath)).toBe(false);
-    expect(existsSync(catalogPath)).toBe(false);
-    expect(source).toContain(taskDefinition);
-    expect(source).toContain(sessionDefinition);
-    expect(source).toContain(validateTaskSignature);
-    expect(source).toContain(validateSessionSignature);
-    expect(source).toMatch(/^export interface TaskSummary \{/m);
-    expect(source).toMatch(/^export interface SessionSummary \{/m);
-    expect(source).toMatch(/^export function validateTaskSummary\(/m);
-    expect(source).toMatch(/^export function validateSessionSummary\(/m);
+    expect(measureProductionSource(summarySource, summaryPath)).toMatchObject(
+      summaryMetrics,
+    );
+    expect(existsSync(summaryPath)).toBe(true);
+    expect(existsSync(catalogPath)).toBe(true);
+    expect(summarySource).toContain(taskDefinition);
+    expect(summarySource).toContain(sessionDefinition);
+    expect(summarySource).toContain(validateTaskSignature);
+    expect(summarySource).toContain(validateSessionSignature);
+    expect(summarySource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(summarySource).toContain('from "../protocol-validation-error.js"');
+    expect(summarySource).toContain(
+      'from "../lifecycle/lifecycle-contracts.js"',
+    );
+    expect(summarySource).toMatch(/^export interface TaskSummary \{/m);
+    expect(summarySource).toMatch(/^export interface SessionSummary \{/m);
+    expect(summarySource).toMatch(/^export function validateTaskSummary\(/m);
+    expect(summarySource).toMatch(/^export function validateSessionSummary\(/m);
+    expect(summarySource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(taskDefinition);
+    expect(source).not.toContain(sessionDefinition);
+    expect(source).not.toContain(validateTaskSignature);
+    expect(source).not.toContain(validateSessionSignature);
+    expect(source).toContain('from "./task-summary/task-summary.js"');
+    expect(source).toContain("export type { SessionSummary, TaskSummary };");
+    expect(source).toContain(
+      "export { validateSessionSummary, validateTaskSummary };",
+    );
+    expect(source).not.toMatch(/^export interface TaskSummary \{/m);
+    expect(source).not.toMatch(/^export interface SessionSummary \{/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toContain('from "./skill/skill-evaluation.js"');

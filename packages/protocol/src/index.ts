@@ -205,6 +205,23 @@ import {
   type ProceduralMemorySummary,
   type SkillEvaluationResult,
 } from "./skill/skill-evaluation.js";
+import {
+  validateSkillCatalogMetadata,
+  validateSkillDiscoveryResult,
+  type SkillCatalogMetadata,
+  type SkillContextCost,
+  type SkillDiscoveryDecision,
+  type SkillDiscoveryResult,
+  type SkillExecutionContract,
+  type SkillLoadingLevel,
+  type SkillProcedure,
+} from "./skill/skill-catalog.js";
+import {
+  validateSessionSummary,
+  validateTaskSummary,
+  type SessionSummary,
+  type TaskSummary,
+} from "./task-summary/task-summary.js";
 
 export type { RetentionState, TrustClass };
 export type {
@@ -358,6 +375,18 @@ export { validateSkillMutationPlan };
 export type { EvaluationCase, EvaluationOutcome, SkillEvaluationResult };
 export { validateSkillEvaluationResult };
 export type { ProceduralMemoryInspection, ProceduralMemorySummary };
+export type { SessionSummary, TaskSummary };
+export { validateSessionSummary, validateTaskSummary };
+export type {
+  SkillCatalogMetadata,
+  SkillContextCost,
+  SkillDiscoveryDecision,
+  SkillDiscoveryResult,
+  SkillExecutionContract,
+  SkillLoadingLevel,
+  SkillProcedure,
+};
+export { validateSkillCatalogMetadata, validateSkillDiscoveryResult };
 
 import type {
   QualityCatalogRequest,
@@ -1771,294 +1800,6 @@ export function parseProjectTimelineResponse(
     findings,
     diagnostics: stringArray(value.result.diagnostics, "diagnostics"),
   });
-}
-
-export interface TaskSummary {
-  readonly schemaVersion: "1";
-  readonly id: string;
-  readonly root: string;
-  readonly intent: string;
-  readonly planRef?: string;
-  readonly affectedPaths: readonly string[];
-  readonly validationOutcome: "passed" | "failed" | "partial" | "skipped";
-  readonly evidenceReferences: readonly string[];
-  readonly usedSkills: readonly string[];
-  readonly unresolvedWork: readonly string[];
-  readonly provenance: string;
-  readonly trustClass: TrustClass;
-  readonly retentionState: RetentionState;
-  readonly createdAt: string;
-}
-
-export interface SessionSummary {
-  readonly schemaVersion: "1";
-  readonly id: string;
-  readonly root: string;
-  readonly profile: string;
-  readonly activeAdapters: readonly string[];
-  readonly completedTaskIds: readonly string[];
-  readonly summaryNotes?: string;
-  readonly createdAt: string;
-}
-
-export function validateTaskSummary(value: unknown): TaskSummary {
-  if (!isObject(value))
-    throw new ProtocolValidationError(-32602, "task summary must be an object");
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported task summary schema version",
-    );
-  const trustClass = stringValue(value.trustClass, "trustClass");
-  if (
-    ![
-      "canonical-policy",
-      "verified-evidence",
-      "user-supplied",
-      "agent-generated",
-    ].includes(trustClass)
-  )
-    throw new ProtocolValidationError(-32602, "invalid trustClass");
-
-  const retentionState = stringValue(value.retentionState, "retentionState");
-  if (!["active", "archived", "superseded", "deleted"].includes(retentionState))
-    throw new ProtocolValidationError(-32602, "invalid retentionState");
-
-  const validationOutcome = stringValue(
-    value.validationOutcome,
-    "validationOutcome",
-  );
-  if (!["passed", "failed", "partial", "skipped"].includes(validationOutcome))
-    throw new ProtocolValidationError(-32602, "invalid validationOutcome");
-
-  return {
-    schemaVersion: "1",
-    id: stringValue(value.id, "id"),
-    root: stringValue(value.root, "root"),
-    intent: stringValue(value.intent, "intent"),
-    ...(typeof value.planRef === "string" && value.planRef.length > 0
-      ? { planRef: value.planRef }
-      : {}),
-    affectedPaths: stringArray(value.affectedPaths, "affectedPaths"),
-    validationOutcome: validationOutcome as TaskSummary["validationOutcome"],
-    evidenceReferences: stringArray(
-      value.evidenceReferences,
-      "evidenceReferences",
-    ),
-    usedSkills: stringArray(value.usedSkills, "usedSkills"),
-    unresolvedWork: stringArray(value.unresolvedWork, "unresolvedWork"),
-    provenance: stringValue(value.provenance, "provenance"),
-    trustClass: trustClass as TrustClass,
-    retentionState: retentionState as RetentionState,
-    createdAt: stringValue(value.createdAt, "createdAt"),
-  };
-}
-
-export function validateSessionSummary(value: unknown): SessionSummary {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "session summary must be an object",
-    );
-  if (value.schemaVersion !== "1")
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported session summary schema version",
-    );
-
-  return {
-    schemaVersion: "1",
-    id: stringValue(value.id, "id"),
-    root: stringValue(value.root, "root"),
-    profile: stringValue(value.profile, "profile"),
-    activeAdapters: stringArray(value.activeAdapters, "activeAdapters"),
-    completedTaskIds: stringArray(value.completedTaskIds, "completedTaskIds"),
-    ...(typeof value.summaryNotes === "string" && value.summaryNotes.length > 0
-      ? { summaryNotes: value.summaryNotes }
-      : {}),
-    createdAt: stringValue(value.createdAt, "createdAt"),
-  };
-}
-
-export type SkillLoadingLevel = "catalog" | "contract" | "procedure";
-
-export interface SkillContextCost {
-  readonly catalogCost: number;
-  readonly contractCost: number;
-  readonly procedureCost: number;
-}
-
-export interface SkillCatalogMetadata {
-  readonly level: "catalog";
-  readonly id: string;
-  readonly name: string;
-  readonly version: string;
-  readonly description: string;
-  readonly packs: readonly string[];
-  readonly roles: readonly string[];
-  readonly trustClass: TrustClass;
-  readonly compatibility: readonly string[];
-  readonly capabilities: readonly string[];
-  readonly permissions: readonly string[];
-  readonly contextCost: SkillContextCost;
-}
-
-export interface SkillExecutionContract extends Omit<
-  SkillCatalogMetadata,
-  "level"
-> {
-  readonly level: "contract";
-  readonly inputs: readonly {
-    readonly name: string;
-    readonly description: string;
-    readonly required: boolean;
-  }[];
-  readonly outputs: readonly {
-    readonly name: string;
-    readonly description: string;
-  }[];
-  readonly triggers: readonly string[];
-  readonly toolRequirements: readonly string[];
-  readonly executionConstraints: readonly string[];
-}
-
-export interface SkillProcedure extends Omit<SkillExecutionContract, "level"> {
-  readonly level: "procedure";
-  readonly content: string;
-}
-
-export interface SkillDiscoveryDecision {
-  readonly skillId: string;
-  readonly status: "selected" | "rejected" | "incompatible" | "unavailable";
-  readonly reason: string;
-}
-
-export interface SkillDiscoveryResult {
-  readonly level: SkillLoadingLevel;
-  readonly totalBudgetEstimate: number;
-  readonly eagerBudgetEstimate: number;
-  readonly budgetSavingsPercentage: number;
-  readonly skills: readonly (
-    SkillCatalogMetadata | SkillExecutionContract | SkillProcedure
-  )[];
-  readonly decisions: readonly SkillDiscoveryDecision[];
-}
-
-export function validateSkillCatalogMetadata(
-  value: unknown,
-): SkillCatalogMetadata {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "skill catalog metadata must be an object",
-    );
-  if (value.level !== "catalog")
-    throw new ProtocolValidationError(-32602, "level must be catalog");
-
-  const trustClass = stringValue(value.trustClass, "trustClass");
-  if (
-    ![
-      "canonical-policy",
-      "verified-evidence",
-      "user-supplied",
-      "agent-generated",
-    ].includes(trustClass)
-  )
-    throw new ProtocolValidationError(-32602, "invalid trustClass");
-
-  if (!isObject(value.contextCost))
-    throw new ProtocolValidationError(-32602, "contextCost must be an object");
-
-  return {
-    level: "catalog",
-    id: stringValue(value.id, "id"),
-    name: stringValue(value.name, "name"),
-    version: stringValue(value.version, "version"),
-    description: stringValue(value.description, "description"),
-    packs: stringArray(value.packs, "packs"),
-    roles: stringArray(value.roles, "roles"),
-    trustClass: trustClass as TrustClass,
-    compatibility: stringArray(value.compatibility, "compatibility"),
-    capabilities: stringArray(value.capabilities, "capabilities"),
-    permissions: stringArray(value.permissions, "permissions"),
-    contextCost: {
-      catalogCost:
-        typeof value.contextCost.catalogCost === "number"
-          ? value.contextCost.catalogCost
-          : 0,
-      contractCost:
-        typeof value.contextCost.contractCost === "number"
-          ? value.contextCost.contractCost
-          : 0,
-      procedureCost:
-        typeof value.contextCost.procedureCost === "number"
-          ? value.contextCost.procedureCost
-          : 0,
-    },
-  };
-}
-
-export function validateSkillDiscoveryResult(
-  value: unknown,
-): SkillDiscoveryResult {
-  if (!isObject(value))
-    throw new ProtocolValidationError(
-      -32602,
-      "skill discovery result must be an object",
-    );
-
-  const level = stringValue(value.level, "level");
-  if (!["catalog", "contract", "procedure"].includes(level))
-    throw new ProtocolValidationError(-32602, "invalid level");
-
-  if (!Array.isArray(value.skills))
-    throw new ProtocolValidationError(-32602, "skills must be an array");
-
-  if (!Array.isArray(value.decisions))
-    throw new ProtocolValidationError(-32602, "decisions must be an array");
-
-  return {
-    level: level as SkillLoadingLevel,
-    totalBudgetEstimate:
-      typeof value.totalBudgetEstimate === "number"
-        ? value.totalBudgetEstimate
-        : 0,
-    eagerBudgetEstimate:
-      typeof value.eagerBudgetEstimate === "number"
-        ? value.eagerBudgetEstimate
-        : 0,
-    budgetSavingsPercentage:
-      typeof value.budgetSavingsPercentage === "number"
-        ? value.budgetSavingsPercentage
-        : 0,
-    skills: value.skills.map((entry) => {
-      if (!isObject(entry))
-        throw new ProtocolValidationError(
-          -32602,
-          "skill entry must be an object",
-        );
-      return validateSkillCatalogMetadata({
-        ...entry,
-        level: "catalog",
-      });
-    }),
-    decisions: value.decisions.map((dec) => {
-      if (!isObject(dec))
-        throw new ProtocolValidationError(-32602, "decision must be an object");
-      const status = stringValue(dec.status, "status");
-      if (
-        !["selected", "rejected", "incompatible", "unavailable"].includes(
-          status,
-        )
-      )
-        throw new ProtocolValidationError(-32602, "invalid decision status");
-      return {
-        skillId: stringValue(dec.skillId, "skillId"),
-        status: status as SkillDiscoveryDecision["status"],
-        reason: stringValue(dec.reason, "reason"),
-      };
-    }),
-  };
 }
 
 export type NeutronSubagentRole =

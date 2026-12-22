@@ -13,7 +13,8 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 const indexPath = "packages/protocol/src/index.ts";
 const summaryPath = "packages/protocol/src/task-summary/task-summary.ts";
 const catalogPath = "packages/protocol/src/skill/skill-catalog.ts";
-const barrelMetrics = { effectiveCodeLines: 2039, physicalLines: 2143 };
+const barrelMetrics = { effectiveCodeLines: 1804, physicalLines: 1884 };
+const catalogMetrics = { effectiveCodeLines: 172, physicalLines: 188 };
 
 const loadingLevelDefinition =
   'export type SkillLoadingLevel = "catalog" | "contract" | "procedure";';
@@ -133,26 +134,62 @@ const validDiscoverySerialized =
   '{"level":"catalog","totalBudgetEstimate":10,"eagerBudgetEstimate":20,"budgetSavingsPercentage":50,"skills":[{"level":"catalog","id":"safe-code-format","name":"Safe Code Format","version":"1.0.0","description":"Format code","packs":["quality"],"roles":["developer"],"trustClass":"canonical-policy","compatibility":["generic"],"capabilities":["format"],"permissions":["read"],"contextCost":{"catalogCost":10,"contractCost":20,"procedureCost":30}}],"decisions":[{"skillId":"safe-code-format","status":"selected","reason":"match"}]}';
 
 describe("protocol skill catalog and discovery", () => {
-  it("locks skill catalog declarations on the current barrel", async () => {
+  it("locks skill catalog extraction structure, baseline metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const catalogSource = readFileSync(catalogPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(summaryPath)).toBe(false);
-    expect(existsSync(catalogPath)).toBe(false);
-    expect(source).toContain(loadingLevelDefinition);
-    expect(source).toContain(contextCostDefinition);
-    expect(source).toContain(catalogDefinition);
-    expect(source).toContain(contractDefinition);
-    expect(source).toContain(procedureDefinition);
-    expect(source).toContain(decisionDefinition);
-    expect(source).toContain(discoveryDefinition);
-    expect(source).toContain(validateCatalogSignature);
-    expect(source).toContain(validateDiscoverySignature);
-    expect(source).toMatch(/^export type SkillLoadingLevel =/m);
-    expect(source).toMatch(/^export interface SkillCatalogMetadata \{/m);
-    expect(source).toMatch(/^export function validateSkillCatalogMetadata\(/m);
-    expect(source).toMatch(/^export function validateSkillDiscoveryResult\(/m);
+    expect(measureProductionSource(catalogSource, catalogPath)).toMatchObject(
+      catalogMetrics,
+    );
+    expect(existsSync(summaryPath)).toBe(true);
+    expect(existsSync(catalogPath)).toBe(true);
+    expect(catalogSource).toContain(loadingLevelDefinition);
+    expect(catalogSource).toContain(contextCostDefinition);
+    expect(catalogSource).toContain(catalogDefinition);
+    expect(catalogSource).toContain(contractDefinition);
+    expect(catalogSource).toContain(procedureDefinition);
+    expect(catalogSource).toContain(decisionDefinition);
+    expect(catalogSource).toContain(discoveryDefinition);
+    expect(catalogSource).toContain(validateCatalogSignature);
+    expect(catalogSource).toContain(validateDiscoverySignature);
+    expect(catalogSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(catalogSource).toContain('from "../protocol-validation-error.js"');
+    expect(catalogSource).toContain(
+      'from "../lifecycle/lifecycle-contracts.js"',
+    );
+    expect(catalogSource).toMatch(/^export type SkillLoadingLevel =/m);
+    expect(catalogSource).toMatch(/^export interface SkillCatalogMetadata \{/m);
+    expect(catalogSource).toMatch(
+      /^export function validateSkillCatalogMetadata\(/m,
+    );
+    expect(catalogSource).toMatch(
+      /^export function validateSkillDiscoveryResult\(/m,
+    );
+    expect(catalogSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(catalogSource).not.toMatch(/from ["']\.\/skill-proposal/);
+    expect(catalogSource).not.toMatch(/from ["']\.\/skill-evaluation/);
+    expect(source).not.toContain(loadingLevelDefinition);
+    expect(source).not.toContain(contextCostDefinition);
+    expect(source).not.toContain(catalogDefinition);
+    expect(source).not.toContain(contractDefinition);
+    expect(source).not.toContain(procedureDefinition);
+    expect(source).not.toContain(decisionDefinition);
+    expect(source).not.toContain(discoveryDefinition);
+    expect(source).not.toContain(validateCatalogSignature);
+    expect(source).not.toContain(validateDiscoverySignature);
+    expect(source).toContain('from "./skill/skill-catalog.js"');
+    expect(source).toContain(
+      "export type {\n  SkillCatalogMetadata,\n  SkillContextCost,\n  SkillDiscoveryDecision,\n  SkillDiscoveryResult,\n  SkillExecutionContract,\n  SkillLoadingLevel,\n  SkillProcedure,\n};",
+    );
+    expect(source).toContain(
+      "export { validateSkillCatalogMetadata, validateSkillDiscoveryResult };",
+    );
+    expect(source).not.toMatch(/^export type SkillLoadingLevel =/m);
+    expect(source).not.toMatch(/^export interface SkillCatalogMetadata \{/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 
