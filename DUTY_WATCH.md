@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-task-summary`.
+- **Branch / PR:** `refactor/protocol-task-summary`,
+  [PR #763](https://github.com/vitala89/Intentloom/pull/763).
 - **Objective:** Extract Revision 4 B17 baseline range
   1510–1798: task and session summaries, skill catalog,
   execution contracts, procedures, and discovery.
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Existing
   permission permissiveness, numeric defaults, and discovery
   normalization remain by design. Do not start B18.
-- **Next first action:** Independent review of the B17 pull
-  request. Do not merge or start B18.
+- **Next first action:** Independent review of
+  [PR #763](https://github.com/vitala89/Intentloom/pull/763). Do
+  not merge or start B18.
 
 ### 2026-12-22, P2.B16 mutation plan and procedural memory extraction
 
