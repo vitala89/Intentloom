@@ -58,6 +58,69 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-22, P2.B16 mutation plan and procedural memory extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-skill-proposal`,
+  [PR #762](https://github.com/vitala89/Intentloom/pull/762).
+- **Objective:** Complete Revision 4 B16 baseline range
+  1799–2076, including mutation plan and procedural memory.
+- **Completed:** Moved `SkillMutationPlan` and
+  `validateSkillMutationPlan` to `skill/skill-proposal.ts`
+  (181/195). Moved `ProceduralMemorySummary` and
+  `ProceduralMemoryInspection` to `skill/skill-evaluation.ts`
+  (112/123). Kept named root re-exports and public validation
+  behavior. `skill-evaluation.ts` imports `SkillProposal` from
+  `skill-proposal.ts`. Skill catalog and Neutron stay. Barrel
+  is 2039/2143.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 486/3947; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  mutation `targetState` casts remain by design. Do not start
+  B17.
+- **Next first action:** Independent review of
+  [PR #762](https://github.com/vitala89/Intentloom/pull/762). Do
+  not merge or start B17.
+
+### 2026-12-21, P2.B16 skill proposal and evaluation extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-skill-proposal`,
+  [PR #762](https://github.com/vitala89/Intentloom/pull/762).
+- **Objective:** Extract Skill Proposal and Evaluation
+  contracts under Owner-authorized Revision 4
+  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
+- **Completed:** Verified main `3bfc0c94` (PR #761), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B15 merge. Stage A locked
+  proposal states, trust classes, evaluation outcomes, mutation
+  plan and procedural memory contracts, security flags,
+  provenance, numeric defaults, serialization, exact errors,
+  precedence, and barrel 2272/2399. Stage B moved proposal to
+  `skill/skill-proposal.ts` (141/150) and evaluation to
+  `skill/skill-evaluation.ts` (97/106), split
+  `validateSkillProposal` by named checks, kept named
+  re-exports, and ratcheted the barrel to 2086/2197. Mutation
+  plan, procedural memory, skill catalog, and Neutron stay.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 486/3947; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permissive confidence and score defaults, optional-string
+  omission, approved/active without protocol-layer
+  `approvalEvidence`, and mutation `targetState` casts remain
+  by design. Do not start B17.
+- **Next first action:** Independent review of
+  [PR #762](https://github.com/vitala89/Intentloom/pull/762). Do
+  not merge or start B17.
+
 ### 2026-12-21, P2.B15 metadata coverage correction
 
 - **Status:** partial. Coverage on PR #761; independent review
@@ -287,53 +350,3 @@ month, newest first. They are history, not current authority.
   permissive defaults remain by design. Do not start B11.
 - **Next first action:** Independent review of the B10 pull
   request. Do not merge or start B11.
-
-### 2026-12-20, P2.B9 security policy and baseline extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `refactor/protocol-security-policy`,
-  [PR #754](https://github.com/vitala89/Intentloom/pull/754).
-- **Objective:** Extract Security Policy and Security Baseline
-  contracts under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `3e4b74c0` (PR #753), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B8 merge. Stage A locked
-  enforcement levels, rules, severity overrides, scanners,
-  findings, exit codes, defaults, serialization, error
-  precedence, exports, and barrel 3226/3457. Stage B moved eight
-  declarations to `security/security-policy.ts` (168/183) with
-  direct helper and Security Finding imports, named re-exports,
-  and barrel 3091/3307. Adapter, Sandbox, and audit stay.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers. Full local gates belong in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permissive defaults remain by design.
-- **Next first action:** Independent review of the B9 pull
-  request. Do not merge or start B10.
-
-### 2026-12-20, add playwright-cli and ponytail agent skills
-
-- **Status:** complete
-- **Agent/tool:** Claude Code (Sonnet 5.5).
-- **Branch / PR:** `chore/add-playwright-cli-skill`; PR opened from this branch.
-- **Objective:** Keep the Playwright CLI and ponytail agent skills in the
-  repository so every checkout and agent gets the same setup, and point
-  agents at ponytail to keep code changes minimal.
-- **Completed:** Added `.agents/skills/playwright-cli/` (generated by
-  `playwright-cli install --skills`) with a `.claude/skills/playwright-cli`
-  symlink, matching the existing skill layout. Ignored `.playwright-cli/`
-  output in `.gitignore` because it may contain credentials. Added
-  `.agents/skills/ponytail/` (MIT, from `DietrichGebert/ponytail`) with the
-  same symlink, and one row in `AGENT_START_HERE.md` "By scope" that makes it
-  the default for code changes. Rotated the
-  oldest entry (CI-O4A audit) to `docs/journal/duty-watch/2026-12.md`.
-- **Validation:** `git diff --check` and `pnpm verify`; results in the pull
-  request.
-- **Not completed / risks:** Both skills are third-party text and are not in
-  `skills-lock.json`. The caveman skill set stays outside the repository on
-  purpose. Ponytail is advisory and cannot override `AGENTS.md`.
-- **Next first action:** Review the PR. Do not merge from this agent.

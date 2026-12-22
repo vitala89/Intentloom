@@ -2,7 +2,7 @@
 
 [Packages stabilization index](README.md)
 
-**Present state (2026-12-20):** P1 is complete. P1A through P1K.17 have
+**Present state (2026-12-21):** P1 is complete. P1A through P1K.17 have
 merged. The final implementation is
 [PR #725](https://github.com/vitala89/Intentloom/pull/725) at `843a063`.
 The gate audit is
@@ -44,9 +44,12 @@ private protocol value helpers merged
 `eca3790f`). B14 context retrieval extraction merged
 ([PR #760](https://github.com/vitala89/Intentloom/pull/760) as
 `278d19aa`). B15 task checkpoint and semantic ranking extraction
-is implemented on the review branch and awaits independent
-review. B16–B22, P3 through P6, Undo U4, Desktop Undo U5, and
-AFS-6 have not started. The narrative below is
+merged ([PR #761](https://github.com/vitala89/Intentloom/pull/761)
+as `3bfc0c94`). B16 skill proposal, evaluation, mutation plan,
+and procedural memory extraction is implemented on the review
+branch and awaits independent review.
+B17–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
+not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
 
@@ -339,8 +342,10 @@ merged on PR #727. B0 merged as
 [PR #759](https://github.com/vitala89/Intentloom/pull/759)
 (`eca3790f`). B14 merged as
 [PR #760](https://github.com/vitala89/Intentloom/pull/760)
-(`278d19aa`). B15 is on the review branch.
-B16–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
+(`278d19aa`). B15 merged as
+[PR #761](https://github.com/vitala89/Intentloom/pull/761)
+(`3bfc0c94`). B16 is on the review branch.
+B17–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
