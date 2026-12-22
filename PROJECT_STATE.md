@@ -120,12 +120,14 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B16 merged; P2.B17 awaits independent review.**
+1. **P2.B17 merged; Verify Main pending.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    records CI-O1 through CI-O6 as merged. CI-O6 merged
    ([PR #752](https://github.com/vitala89/Intentloom/pull/752) as
    `1717b903`). All six Compatibility jobs remain required. CI-O3B
-   stays diagnostic-only. Reduced mode, the 20% reduced-mode
+   stays diagnostic-only. The Owner approved a follow-up to limit
+   hosted evaluation to default-branch pushes; post-merge trigger
+   evidence remains pending. Reduced mode, the 20% reduced-mode
    target, and Ruleset migration stay deferred. CI-O4B remains
    coverage repair, not universal fail-closed startup. Do not add a
    Desktop SEA main-push trigger. P1 is complete
@@ -137,9 +139,10 @@ before a new release or implementation milestone is declared complete.
    ([PR #762](https://github.com/vitala89/Intentloom/pull/762) as
    `9bba0a16`). Verify Main on that SHA succeeded, including
    Compatibility, CodeQL, Documentation, Desktop Rust, and the
-   trusted evaluator. The Owner authorized P2.B17 after that
-   verification. B17 task summary and skill catalog extraction is
-   on the review branch. The AI Infrastructure Assurance roadmap
+   trusted evaluator. P2.B17 task summary and skill catalog extraction
+   merged ([PR #763](https://github.com/vitala89/Intentloom/pull/763)
+   as `c8aa48b4`). Its post-merge Compatibility run was still queued
+   at the last check. The AI Infrastructure Assurance roadmap
    from [PR #732](https://github.com/vitala89/Intentloom/pull/732)
    remains merged documentation. Do not start B18–B22, P3 through
    P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.

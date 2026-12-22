@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-22, CI-O3B diagnostic scheduling follow-up
+
+- **Status:** partial. Owner authorized the diagnostic scheduling fix;
+  independent review and hosted validation remain pending.
+- **Agent/tool:** ChatGPT.
+- **Branch / PR:** `ci/compatibility-diagnostic-noise`.
+- **Objective:** Stop recurring unverified PR-head status publication
+  while retaining full Compatibility and trusted main-push evaluation.
+- **Completed:** Confirmed PR #763 merged as `c8aa48b4`; its six
+  Compatibility cells and both shadow jobs passed. The trusted evaluator
+  failed on missing independent merge provenance. Added a job-level
+  restriction to same-repository default-branch pushes and matching
+  workflow regression assertion. Required checks, evaluator policy,
+  permissions and reduced mode remain unchanged.
+- **Validation:** Local YAML parse and structural diff passed. Full
+  `pnpm verify` and staged gates unavailable in this environment
+  because repository checkout failed. Owner authorized the Draft PR
+  with hosted validation instead; CI evidence remains pending.
+- **Not completed / risks:** Merge requires Owner review. The old
+  default-branch evaluator can still publish failure before this PR
+  merges; new PR and main-push behavior needs post-merge evidence.
+  Verify Main for P2.B17 was queued at the last check.
+- **Next first action:** Review the CI follow-up PR, validate its hosted
+  checks, and verify default-branch and PR trigger behavior after merge.
+  Do not start P2.B18.
+
 ### 2026-12-22, P2.B17 task summary and skill catalog extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -324,32 +350,3 @@ month, newest first. They are history, not current authority.
   validators unchanged. Do not start B12.
 - **Next first action:** Independent review of PR #757. Do
   not merge or start B12.
-
-### 2026-12-20, P2.B11 persistent memory extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-persistent-memory`,
-  [PR #757](https://github.com/vitala89/Intentloom/pull/757).
-- **Objective:** Extract Persistent Memory contracts under
-  Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `a4698717` (PR #756), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B10 merge. Stage A locked
-  classifications, lifecycle states, approval evidence, trust
-  and retention values, optional fields, export and search
-  results, Boolean coercion, serialization, errors, and barrel
-  2925/3119. Stage B moved memory to
-  `persistent-memory/persistent-memory-item.ts` (177/184) with
-  named re-exports and barrel 2784/2971. Agent Session stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 463/3900; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permissive trust, retention, and Boolean defaults remain by
-  design. Do not start B12.
-- **Next first action:** Independent review of the B11 pull
-  request. Do not merge or start B12.

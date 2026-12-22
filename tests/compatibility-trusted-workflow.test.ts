@@ -20,6 +20,12 @@ describe("trusted Compatibility evaluator workflow", () => {
     expect(evaluator).not.toContain("pull_request:");
   });
 
+  it("evaluates only pushes to the repository default branch", () => {
+    expect(evaluator).toContain(
+      "if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == github.event.repository.default_branch && github.event.workflow_run.head_repository.full_name == github.repository",
+    );
+  });
+
   it("checks out the default branch and never the untrusted head SHA", () => {
     expect(evaluator).toContain(
       "ref: ${{ github.event.repository.default_branch }}",

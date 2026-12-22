@@ -10,7 +10,9 @@ CI-O3B design merged in PR #743 (`aef0040c`). Trusted evaluator
 implementation merged in PR #744 (`2724406a`). CI-O3B remains
 diagnostic-only: default-branch `workflow_run` policy, exact
 workflow content, and a non-required `Compatibility aggregate`
-commit status. Pull-request merge provenance stays unverified
+commit status. The Owner approved limiting hosted evaluation to
+pushes to the default branch to avoid repeatedly publishing an
+unverified PR status. Pull-request merge provenance stays unverified
 without independent authoritative evidence. The six Compatibility
 jobs and both shadow checks remain. Ruleset migration and reduced
 mode are deferred. CI-O4A Desktop dependency audit and design
@@ -431,6 +433,31 @@ non-required. All six Compatibility jobs remain required and still
 run. Shadow checks remain. Hosted observation of the evaluator
 itself requires post-merge Verify Main, because `workflow_run`
 loads only a workflow that already exists on the default branch.
+
+#### Diagnostic scheduling follow-up
+
+PRs #761 and #763 demonstrate that all six required Compatibility
+cells and the shadow aggregate can pass while the trusted evaluator
+publishes an unverified failure due to missing independent merge
+provenance. The Owner approved skipping the hosted evaluator job
+unless the completed Compatibility run is a same-repository push to
+the default branch. The workflow run may still be recorded as
+skipped; it must not allocate an evaluator runner or publish a PR
+commit status. Existing PR statuses are not rewritten.
+
+The evaluator's fail-closed policy, CLI, evidence-binding tests,
+permissions, action pins, and main-push status publication remain
+unchanged. No required check, Ruleset, matrix cell, shadow check,
+security workflow, release gate, or reduced-mode policy changes.
+Rollback is a revert of the scheduling guard and its matching test.
+
+Validate the job-level guard in the workflow regression suite and
+run the full verification gate. After Owner merge, verify a
+Compatibility main-push run still evaluates and publishes its
+actual verdict. On the next PR run, verify the evaluator job is
+skipped and publishes no `Compatibility aggregate` PR status.
+Neither a skipped diagnostic nor an unverified result is a
+successful compatibility verdict.
 
 #### Problem and requirements
 
