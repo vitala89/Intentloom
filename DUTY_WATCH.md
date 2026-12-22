@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-22, P2.B17 task summary and skill catalog extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-task-summary`.
+- **Objective:** Extract Revision 4 B17 baseline range
+  1510–1798: task and session summaries, skill catalog,
+  execution contracts, procedures, and discovery.
+- **Completed:** Verified main `9bba0a16` (PR #762), including
+  Compatibility, CodeQL, Documentation, Desktop Rust, and the
+  trusted evaluator. Reconciled B16 merge. Stage A locked four
+  validators, trust classes, retention states, permissions,
+  numeric defaults, discovery normalization, serialization,
+  exact errors, and rejection precedence. Stage B moved
+  summaries to `task-summary/task-summary.ts` (109/117) and
+  catalog/discovery to `skill/skill-catalog.ts` (172/188) with
+  named re-exports and barrel 1804/1884. Lifecycle types are
+  reused. Neutron stays.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 490/3958; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  permission permissiveness, numeric defaults, and discovery
+  normalization remain by design. Do not start B18.
+- **Next first action:** Independent review of the B17 pull
+  request. Do not merge or start B18.
+
 ### 2026-12-22, P2.B16 mutation plan and procedural memory extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -322,31 +351,3 @@ month, newest first. They are history, not current authority.
   design. Do not start B12.
 - **Next first action:** Independent review of the B11 pull
   request. Do not merge or start B12.
-
-### 2026-12-20, P2.B10 sandbox and continuous audit extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor Cloud Agent (Grok Build).
-- **Branch / PR:** `refactor/protocol-sandbox-audit`,
-  [PR #756](https://github.com/vitala89/Intentloom/pull/756).
-- **Objective:** Extract Sandbox and Continuous Security Audit
-  contracts under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `2da599bc` (PR #754), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B9 merge. Stage A locked
-  sandbox modes, path and command rules, permission flags,
-  network defaults, evaluation results, invariant statuses,
-  audit scores, optional fields, serialization, errors, and
-  barrel 3091/3307. Stage B moved sandbox to
-  `security/security-sandbox.ts` (129/142) and audit to
-  `security/security-continuous-audit.ts` (74/83) with named
-  re-exports and barrel 2925/3119. Persistent memory stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers. Full local gates belong in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permissive defaults remain by design. Do not start B11.
-- **Next first action:** Independent review of the B10 pull
-  request. Do not merge or start B11.
