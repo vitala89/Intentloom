@@ -10,7 +10,7 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 const indexPath = "packages/protocol/src/index.ts";
 const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
 const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
-const barrelMetrics = { effectiveCodeLines: 2039, physicalLines: 2143 };
+const barrelMetrics = { effectiveCodeLines: 1804, physicalLines: 1884 };
 const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
 const evaluationMetrics = { effectiveCodeLines: 112, physicalLines: 123 };
 

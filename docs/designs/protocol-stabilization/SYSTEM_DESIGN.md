@@ -46,13 +46,16 @@ extraction merged as
 `278d19aad2acbb79e23a1a4cd1cbe36d098df837`. B15 task checkpoint
 and semantic ranking extraction merged as
 [PR #761](https://github.com/vitala89/Intentloom/pull/761) on
-`3bfc0c94786dc2b023fccaf5789200050beba5d9`. Verify Main on that
+`3bfc0c94786dc2b023fccaf5789200050beba5d9`. B16 skill proposal,
+evaluation, mutation plan, and procedural memory extraction
+merged as
+[PR #762](https://github.com/vitala89/Intentloom/pull/762) on
+`9bba0a168c122b3a2a3366928ea427c10b705bca`. Verify Main on that
 SHA succeeded, including Compatibility, CodeQL, Documentation,
 Desktop Rust, and the trusted evaluator. The Owner authorized
-P2.B16 after that verification. B16 skill proposal, evaluation,
-mutation plan, and procedural memory extraction is implemented
-on the review branch and awaits independent review. B17–B22
-have not started.
+P2.B17 after that verification. B17 task summary and skill
+catalog extraction is implemented on the review branch and
+awaits independent review. B18–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
