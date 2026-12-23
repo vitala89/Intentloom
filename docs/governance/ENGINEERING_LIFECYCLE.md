@@ -325,6 +325,9 @@ policy. It is not the local pre-push command.
   Ruleset evidence and commit-status producer provenance is not a
   Ruleset pin. The evaluator binds the run artifact merge commit,
   the complete execution contract, and mandatory step results.
+  Hosted evaluation runs only for same-repository pushes to the
+  default branch; it skips PR runs without publishing a PR commit
+  status. Its fail-closed policy is unchanged.
   Full Compatibility verification remains required.
   Base-relative dependency validation stays in Governance. The workflow
   does not run `git diff --check`.
