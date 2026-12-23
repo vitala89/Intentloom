@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-daemon-read-project`.
+- **Branch / PR:** `refactor/protocol-daemon-read-project`,
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
 - **Objective:** Extract Revision 4 Timeline, Doctor, and
   Inspect daemon-read project family. Keep the shared
   dispatcher in the barrel for B22.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Existing
   factory permissiveness for empty doctor and inspect roots
   remains by design. Do not start B19.
-- **Next first action:** Independent review of this pull
-  request. Do not merge or start B19.
+- **Next first action:** Independent review of
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765). Do
+  not merge or start B19.
 
 ### 2026-12-22, CI-O3B diagnostic scheduling follow-up
 
