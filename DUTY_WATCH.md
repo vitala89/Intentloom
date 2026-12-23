@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-23, macOS runner stabilization design
+
+- **Status:** partial. Design proposal only. Owner approval is
+  required before any workflow change.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/ci-macos-runner-stabilization`.
+- **Objective:** Record why Compatibility run 51227668883 failed
+  and propose a fail-closed stabilization path.
+- **Completed:** Analyzed all six attempts. macOS jobs were
+  cancelled with no runner after about 15 minutes under the
+  hosted arm64 capacity notice. Partial reruns also missed the
+  current-attempt change-impact artifact. Desktop SEA did not
+  hold a macOS runner during those waits. Pull request #765 was
+  not modified.
+- **Validation:** GitHub Actions job, annotation, artifact, and
+  Ruleset reads. Local documentation checks are recorded on the
+  design pull request.
+- **Not completed / risks:** No runner-label trial. Attempts 2
+  and 3 cancelled Node 24 in seconds; that behavior is still
+  unexplained. Do not implement, merge, or start P2.B19.
+- **Next first action:** Owner review of the design pull
+  request. Do not change Compatibility until that approval.
+
 ### 2026-12-22, CI-O3B diagnostic scheduling follow-up
 
 - **Status:** partial. Owner authorized the diagnostic scheduling fix;
@@ -327,26 +350,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #758](https://github.com/vitala89/Intentloom/pull/758). Do
   not merge or start B13.
-
-### 2026-12-20, P2.B11 characterization coverage correction
-
-- **Status:** partial. Coverage on PR #757; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-persistent-memory`,
-  [PR #757](https://github.com/vitala89/Intentloom/pull/757).
-- **Objective:** Lock missing required-field rejections for
-  Persistent Memory items without changing production behavior.
-- **Completed:** Added empty, missing, non-string, and null
-  fixtures for `projectId`, `provenance`, `createdAt`, and
-  `updatedAt`, plus exact `-32602` messages and field
-  precedence. The same fixtures passed against pre-extraction
-  `a4698717` and the extracted module.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 464/3902; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Production
-  validators unchanged. Do not start B12.
-- **Next first action:** Independent review of PR #757. Do
-  not merge or start B12.
