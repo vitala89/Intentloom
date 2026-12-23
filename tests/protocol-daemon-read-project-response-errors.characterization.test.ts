@@ -151,6 +151,48 @@ describe("protocol daemon-read doctor and inspect response errors", () => {
           ...validDoctor,
           result: {
             ...validDoctor.result,
+            findings: [{ ...validDoctor.result.findings[0], category: "" }],
+          },
+        }),
+      ),
+    ).toEqual({
+      code: -32602,
+      message: "finding category must be a non-empty string",
+    });
+    expect(
+      thrownProtocolError(() =>
+        parseDoctorResponse({
+          ...validDoctor,
+          result: {
+            ...validDoctor.result,
+            findings: [{ ...validDoctor.result.findings[0], path: "" }],
+          },
+        }),
+      ),
+    ).toEqual({
+      code: -32602,
+      message: "finding path must be a non-empty string",
+    });
+    expect(
+      thrownProtocolError(() =>
+        parseDoctorResponse({
+          ...validDoctor,
+          result: {
+            ...validDoctor.result,
+            findings: [{ ...validDoctor.result.findings[0], message: "" }],
+          },
+        }),
+      ),
+    ).toEqual({
+      code: -32602,
+      message: "finding message must be a non-empty string",
+    });
+    expect(
+      thrownProtocolError(() =>
+        parseDoctorResponse({
+          ...validDoctor,
+          result: {
+            ...validDoctor.result,
             exitCode: 2,
             diagnostics: "x",
           },
@@ -169,11 +211,39 @@ describe("protocol daemon-read doctor and inspect response errors", () => {
       message: "diagnostics must be an array of strings",
     });
 
+    expect(thrownProtocolError(() => parseInspectResponse(null))).toEqual({
+      code: -32600,
+      message: "jsonrpc must equal 2.0",
+    });
     expect(
       thrownProtocolError(() =>
         parseInspectResponse({ ...validInspect, jsonrpc: 2 }),
       ),
     ).toEqual({ code: -32600, message: "jsonrpc must equal 2.0" });
+    expect(
+      thrownProtocolError(() =>
+        parseInspectResponse({
+          result: validInspect.result,
+          id: validInspect.id,
+        }),
+      ),
+    ).toEqual({ code: -32600, message: "jsonrpc must equal 2.0" });
+    expect(
+      thrownProtocolError(() =>
+        parseInspectResponse({ ...validInspect, id: true }),
+      ),
+    ).toEqual({
+      code: -32600,
+      message: "request id must be a string or number",
+    });
+    expect(
+      thrownProtocolError(() =>
+        parseInspectResponse({ ...validInspect, id: null }),
+      ),
+    ).toEqual({
+      code: -32600,
+      message: "request id must be a string or number",
+    });
     expect(
       thrownProtocolError(() =>
         parseInspectResponse({ ...validInspect, result: null }),

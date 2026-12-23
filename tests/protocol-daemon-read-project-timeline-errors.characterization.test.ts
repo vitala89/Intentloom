@@ -46,6 +46,38 @@ describe("protocol daemon-read timeline response errors", () => {
   it("locks timeline response errors and rejection precedence", () => {
     const event = validTimeline.result.events[0]!;
     expect(
+      thrownProtocolError(() => parseProjectTimelineResponse(null)),
+    ).toEqual({ code: -32600, message: "jsonrpc must equal 2.0" });
+    expect(
+      thrownProtocolError(() =>
+        parseProjectTimelineResponse({ ...validTimeline, jsonrpc: "1.0" }),
+      ),
+    ).toEqual({ code: -32600, message: "jsonrpc must equal 2.0" });
+    expect(
+      thrownProtocolError(() =>
+        parseProjectTimelineResponse({
+          result: validTimeline.result,
+          id: validTimeline.id,
+        }),
+      ),
+    ).toEqual({ code: -32600, message: "jsonrpc must equal 2.0" });
+    expect(
+      thrownProtocolError(() =>
+        parseProjectTimelineResponse({ ...validTimeline, id: true }),
+      ),
+    ).toEqual({
+      code: -32600,
+      message: "request id must be a string or number",
+    });
+    expect(
+      thrownProtocolError(() =>
+        parseProjectTimelineResponse({ ...validTimeline, id: null }),
+      ),
+    ).toEqual({
+      code: -32600,
+      message: "request id must be a string or number",
+    });
+    expect(
       thrownProtocolError(() =>
         parseProjectTimelineResponse({ ...validTimeline, result: "x" }),
       ),
@@ -146,6 +178,28 @@ describe("protocol daemon-read timeline response errors", () => {
           ...validTimeline,
           result: {
             ...validTimeline.result,
+            events: [{ ...event, source: "remote" }],
+          },
+        }),
+      ),
+    ).toEqual({ code: -32602, message: "invalid timeline event" });
+    expect(
+      thrownProtocolError(() =>
+        parseProjectTimelineResponse({
+          ...validTimeline,
+          result: {
+            ...validTimeline.result,
+            events: [{ ...event, trust: "verified" }],
+          },
+        }),
+      ),
+    ).toEqual({ code: -32602, message: "invalid timeline event" });
+    expect(
+      thrownProtocolError(() =>
+        parseProjectTimelineResponse({
+          ...validTimeline,
+          result: {
+            ...validTimeline.result,
             events: [{ ...event, timestamp: "x", id: "" }],
           },
         }),
@@ -175,6 +229,20 @@ describe("protocol daemon-read timeline response errors", () => {
     ).toEqual({
       code: -32602,
       message: "timeline event id must be a non-empty string",
+    });
+    expect(
+      thrownProtocolError(() =>
+        parseProjectTimelineResponse({
+          ...validTimeline,
+          result: {
+            ...validTimeline.result,
+            events: [{ ...event, commitId: "" }],
+          },
+        }),
+      ),
+    ).toEqual({
+      code: -32602,
+      message: "timeline commit id must be a non-empty string",
     });
     expect(
       thrownProtocolError(() =>

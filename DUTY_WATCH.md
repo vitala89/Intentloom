@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-23, P2.B18 characterization coverage correction
+
+- **Status:** partial. Coverage on PR #765; independent review
+  pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-daemon-read-project`,
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
+- **Objective:** Lock missing Doctor, Inspect, and Timeline
+  characterization fixtures without changing production
+  behavior.
+- **Completed:** Added independent Doctor finding rejections
+  for empty category, path, and message. Added independent
+  Timeline event rejections for empty commitId and invalid
+  source and trust. Added Timeline dispatcher positive-integer
+  checks for timeoutMs and maxOutputBytes. Added Inspect and
+  Timeline response coverage for a missing JSON-RPC envelope
+  and invalid request IDs. Split dispatcher fixtures into
+  `protocol-daemon-read-project-dispatcher-errors`.
+- **Validation:** Characterization suites; `pnpm verify`
+  495/3970; `pnpm docs:build`. Full hosted CI belongs in the
+  pull request.
+- **Not completed / risks:** Owner merges only. Production
+  parsers unchanged. Do not start B19.
+- **Next first action:** Independent review of
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
+  Do not merge or start B19.
+
 ### 2026-12-23, P2.B18 daemon-read project extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -326,33 +353,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #759](https://github.com/vitala89/Intentloom/pull/759). Do
   not merge or start B14.
-
-### 2026-12-20, P2.B12 agent session extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-agent-session`,
-  [PR #758](https://github.com/vitala89/Intentloom/pull/758).
-- **Objective:** Extract Agent Session contracts under
-  Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `f70b8103` (PR #757), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B11 merge. Stage A locked
-  session states, required fields, string arrays, trust and
-  retention values, optional closedAt and metadata, nested
-  export results, identity, serialization, errors, and barrel
-  2784/2971. Stage B moved session contracts to
-  `agent-session/agent-session-item.ts` (100/107) with named
-  re-exports and barrel 2703/2883. Neutron stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 468/3911; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permissive trust and retention casts remain by design. Do
-  not start B13.
-- **Next first action:** Independent review of
-  [PR #758](https://github.com/vitala89/Intentloom/pull/758). Do
-  not merge or start B13.
