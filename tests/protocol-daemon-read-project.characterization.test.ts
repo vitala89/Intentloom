@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   DOCTOR_METHOD,
@@ -34,6 +34,9 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 
 const indexPath = "packages/protocol/src/index.ts";
 const protocolRoot = "packages/protocol/src";
+const projectPath = "packages/protocol/src/daemon-read/daemon-read-project.ts";
+const timelinePath =
+  "packages/protocol/src/daemon-read/daemon-read-project-timeline.ts";
 
 const packageExports = {
   ".": "./src/index.ts",
@@ -46,7 +49,9 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 1804, physicalLines: 1884 };
+const barrelMetrics = { effectiveCodeLines: 1510, physicalLines: 1576 };
+const projectMetrics = { effectiveCodeLines: 164, physicalLines: 173 };
+const timelineMetrics = { effectiveCodeLines: 202, physicalLines: 208 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -75,7 +80,7 @@ const timelineEvent = {
 };
 
 describe("protocol daemon-read project contracts", () => {
-  it("locks timeline constants, method strings, barrel metrics, and public names", async () => {
+  it("locks daemon-read project extraction structure, metrics, and public names", async () => {
     expect(TIMELINE_DEFAULT_LIMIT).toBe(50);
     expect(TIMELINE_MAX_LIMIT).toBe(500);
     expect(TIMELINE_DEFAULT_TIMEOUT_MS).toBe(5_000);
@@ -88,17 +93,57 @@ describe("protocol daemon-read project contracts", () => {
     expect(PROTOCOL_VERSION).toBe(1);
 
     const source = readFileSync(indexPath, "utf8");
+    const projectSource = readFileSync(projectPath, "utf8");
+    const timelineSource = readFileSync(timelinePath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
+    expect(measureProductionSource(projectSource, projectPath)).toMatchObject(
+      projectMetrics,
+    );
+    expect(measureProductionSource(timelineSource, timelinePath)).toMatchObject(
+      timelineMetrics,
+    );
+    expect(existsSync(projectPath)).toBe(true);
+    expect(existsSync(timelinePath)).toBe(true);
+    expect(projectSource).toContain("export function createDoctorRequest(");
+    expect(projectSource).toContain("export function parseDoctorRequest(");
+    expect(projectSource).toContain("export function parseInspectResponse(");
+    expect(timelineSource).toContain(
+      "export function createProjectTimelineRequest(",
+    );
+    expect(timelineSource).toContain(
+      "export function parseProjectTimelineResponse(",
+    );
+    expect(projectSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(timelineSource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(projectSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(timelineSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain("export function createDoctorRequest(");
+    expect(source).not.toContain("export function parseDoctorRequest(");
+    expect(source).not.toContain(
+      "export function createProjectTimelineRequest(",
+    );
+    expect(source).toContain('from "./daemon-read/daemon-read-project.js"');
+    expect(source).toContain(
+      'from "./daemon-read/daemon-read-project-timeline.js"',
+    );
     expect(source).toContain("export function parseDaemonRequest(");
     expect(source).toContain("export function serializeRequest(");
+    expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 
     const packageJson = JSON.parse(
       readFileSync("packages/protocol/package.json", "utf8"),
     ) as { exports: Record<string, string> };
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./daemon-read-project");
+    expect(packageJson.exports).not.toHaveProperty(
+      "./daemon-read-project-timeline",
+    );
 
     const protocol = await import("../packages/protocol/src/index.js");
     const names = Object.keys(protocol).toSorted();

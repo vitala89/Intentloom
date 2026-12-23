@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-23, P2.B18 daemon-read project extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-daemon-read-project`.
+- **Objective:** Extract Revision 4 Timeline, Doctor, and
+  Inspect daemon-read project family. Keep the shared
+  dispatcher in the barrel for B22.
+- **Completed:** Verified main `d21fa62e` (PR #764), including
+  Compatibility attempt 2 and the trusted evaluator. Stage A
+  locked factories, parsers, timeline bounds, serialization,
+  exact errors, and rejection precedence. Stage B moved Doctor
+  and Inspect to `daemon-read/daemon-read-project.ts` (164/173)
+  and Timeline to `daemon-read/daemon-read-project-timeline.ts`
+  (202/208). Named root re-exports stay. Barrel is 1510/1576.
+  Neutron stays. Dispatcher stays in `index.ts`.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 494/3970; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  factory permissiveness for empty doctor and inspect roots
+  remains by design. Do not start B19.
+- **Next first action:** Independent review of this pull
+  request. Do not merge or start B19.
+
 ### 2026-12-22, CI-O3B diagnostic scheduling follow-up
 
 - **Status:** partial. Owner authorized the diagnostic scheduling fix;
@@ -327,26 +354,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #758](https://github.com/vitala89/Intentloom/pull/758). Do
   not merge or start B13.
-
-### 2026-12-20, P2.B11 characterization coverage correction
-
-- **Status:** partial. Coverage on PR #757; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-persistent-memory`,
-  [PR #757](https://github.com/vitala89/Intentloom/pull/757).
-- **Objective:** Lock missing required-field rejections for
-  Persistent Memory items without changing production behavior.
-- **Completed:** Added empty, missing, non-string, and null
-  fixtures for `projectId`, `provenance`, `createdAt`, and
-  `updatedAt`, plus exact `-32602` messages and field
-  precedence. The same fixtures passed against pre-extraction
-  `a4698717` and the extracted module.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 464/3902; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Production
-  validators unchanged. Do not start B12.
-- **Next first action:** Independent review of PR #757. Do
-  not merge or start B12.

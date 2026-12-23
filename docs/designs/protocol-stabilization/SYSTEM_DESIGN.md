@@ -54,8 +54,16 @@ merged as
 SHA succeeded, including Compatibility, CodeQL, Documentation,
 Desktop Rust, and the trusted evaluator. The Owner authorized
 P2.B17 after that verification. B17 task summary and skill
-catalog extraction is implemented on the review branch and
-awaits independent review. B18–B22 have not started.
+catalog extraction merged as
+[PR #763](https://github.com/vitala89/Intentloom/pull/763) on
+`c8aa48b4867973a95c42ef182d07a9e8e411bcaf`. The CI-O3B diagnostic
+scheduling follow-up merged as
+[PR #764](https://github.com/vitala89/Intentloom/pull/764) on
+`d21fa62e16d14b6921f85df409477c063ba739ae`. Verify Main on that
+SHA succeeded, including Compatibility and the trusted evaluator.
+The Owner authorized P2.B18 after that verification. B18 Timeline,
+Doctor, and Inspect extraction is implemented on the review
+branch and awaits independent review. B19–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

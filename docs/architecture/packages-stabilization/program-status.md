@@ -48,9 +48,11 @@ merged ([PR #761](https://github.com/vitala89/Intentloom/pull/761)
 as `3bfc0c94`). B16 skill proposal, evaluation, mutation plan,
 and procedural memory extraction merged
 ([PR #762](https://github.com/vitala89/Intentloom/pull/762) as
-`9bba0a16`). B17 task summary and skill catalog extraction is
+`9bba0a16`). B17 task summary and skill catalog extraction merged
+([PR #763](https://github.com/vitala89/Intentloom/pull/763) as
+`c8aa48b4`). B18 Timeline, Doctor, and Inspect extraction is
 implemented on the review branch and awaits independent review.
-B18–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
+B19–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
 not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -348,8 +350,10 @@ merged on PR #727. B0 merged as
 [PR #761](https://github.com/vitala89/Intentloom/pull/761)
 (`3bfc0c94`). B16 merged as
 [PR #762](https://github.com/vitala89/Intentloom/pull/762)
-(`9bba0a16`). B17 is on the review branch.
-B18–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
+(`9bba0a16`). B17 merged as
+[PR #763](https://github.com/vitala89/Intentloom/pull/763)
+(`c8aa48b4`). B18 is on the review branch.
+B19–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink

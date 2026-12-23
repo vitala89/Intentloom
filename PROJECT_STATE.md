@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-22.
+Last verified: 2026-12-23.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -120,31 +120,30 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B17 merged; Verify Main pending.**
+1. **P2.B17 merged; P2.B18 awaits independent review.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    records CI-O1 through CI-O6 as merged. CI-O6 merged
    ([PR #752](https://github.com/vitala89/Intentloom/pull/752) as
    `1717b903`). All six Compatibility jobs remain required. CI-O3B
-   stays diagnostic-only. The Owner approved a follow-up to limit
-   hosted evaluation to default-branch pushes; post-merge trigger
-   evidence remains pending. Reduced mode, the 20% reduced-mode
-   target, and Ruleset migration stay deferred. CI-O4B remains
-   coverage repair, not universal fail-closed startup. Do not add a
-   Desktop SEA main-push trigger. P1 is complete
+   stays diagnostic-only. The trusted evaluator now runs on
+   default-branch pushes
+   ([PR #764](https://github.com/vitala89/Intentloom/pull/764) as
+   `d21fa62e`). Verify Main on that SHA succeeded, including
+   Compatibility attempt 2 and the trusted evaluator. Reduced mode,
+   the 20% reduced-mode target, and Ruleset migration stay deferred.
+   CI-O4B remains coverage repair, not universal fail-closed startup.
+   Do not add a Desktop SEA main-push trigger. P1 is complete
    ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
    [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   P2.B16 merged
-   ([PR #762](https://github.com/vitala89/Intentloom/pull/762) as
-   `9bba0a16`). Verify Main on that SHA succeeded, including
-   Compatibility, CodeQL, Documentation, Desktop Rust, and the
-   trusted evaluator. P2.B17 task summary and skill catalog extraction
-   merged ([PR #763](https://github.com/vitala89/Intentloom/pull/763)
-   as `c8aa48b4`). Its post-merge Compatibility run was still queued
-   at the last check. The AI Infrastructure Assurance roadmap
+   P2.B17 task summary and skill catalog extraction merged
+   ([PR #763](https://github.com/vitala89/Intentloom/pull/763) as
+   `c8aa48b4`). The Owner authorized P2.B18 after Verify Main on
+   `d21fa62e`. B18 Timeline, Doctor, and Inspect extraction is on
+   the review branch. The AI Infrastructure Assurance roadmap
    from [PR #732](https://github.com/vitala89/Intentloom/pull/732)
-   remains merged documentation. Do not start B18–B22, P3 through
+   remains merged documentation. Do not start B19–B22, P3 through
    P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the

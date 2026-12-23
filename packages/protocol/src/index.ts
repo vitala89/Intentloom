@@ -388,6 +388,60 @@ export type {
 };
 export { validateSkillCatalogMetadata, validateSkillDiscoveryResult };
 
+export type {
+  DoctorFinding,
+  DoctorParams,
+  DoctorRequest,
+  DoctorResponse,
+  DoctorResult,
+  InspectParams,
+  InspectRequest,
+  InspectResponse,
+  InspectResult,
+} from "./daemon-read/daemon-read-project.js";
+export {
+  createDoctorRequest,
+  createDoctorResponse,
+  createInspectRequest,
+  createInspectResponse,
+  parseDoctorRequest,
+  parseDoctorResponse,
+  parseInspectResponse,
+} from "./daemon-read/daemon-read-project.js";
+export type {
+  ProjectTimelineEvent,
+  ProjectTimelineParams,
+  ProjectTimelineRequest,
+  ProjectTimelineResponse,
+  ProjectTimelineResult,
+} from "./daemon-read/daemon-read-project-timeline.js";
+export {
+  TIMELINE_DEFAULT_LIMIT,
+  TIMELINE_DEFAULT_MAX_OUTPUT_BYTES,
+  TIMELINE_DEFAULT_TIMEOUT_MS,
+  TIMELINE_MAX_LIMIT,
+  TIMELINE_MAX_OUTPUT_BYTES,
+  TIMELINE_MAX_TIMEOUT_MS,
+  createProjectTimelineRequest,
+  createProjectTimelineResponse,
+  parseProjectTimelineResponse,
+} from "./daemon-read/daemon-read-project-timeline.js";
+import {
+  createDoctorRequest,
+  createInspectRequest,
+} from "./daemon-read/daemon-read-project.js";
+import { createProjectTimelineRequest } from "./daemon-read/daemon-read-project-timeline.js";
+import type {
+  DoctorRequest,
+  DoctorResponse,
+  InspectRequest,
+  InspectResponse,
+} from "./daemon-read/daemon-read-project.js";
+import type {
+  ProjectTimelineRequest,
+  ProjectTimelineResponse,
+} from "./daemon-read/daemon-read-project-timeline.js";
+
 import type {
   QualityCatalogRequest,
   QualityCatalogResponse,
@@ -434,85 +488,6 @@ export * from "./approved-apply.js";
 export * from "./model-adapter.js";
 export * from "./engineering-assessment.js";
 export * from "./engineering-quality-entry.js";
-
-export const TIMELINE_DEFAULT_LIMIT = 50;
-export const TIMELINE_MAX_LIMIT = 500;
-export const TIMELINE_DEFAULT_TIMEOUT_MS = 5_000;
-export const TIMELINE_MAX_TIMEOUT_MS = 30_000;
-export const TIMELINE_DEFAULT_MAX_OUTPUT_BYTES = 512 * 1024;
-export const TIMELINE_MAX_OUTPUT_BYTES = 4 * 1024 * 1024;
-
-export interface ProjectTimelineParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly root: string;
-  readonly caseId: string;
-  readonly limit: number;
-  readonly timeoutMs: number;
-  readonly maxOutputBytes: number;
-}
-export interface ProjectTimelineEvent {
-  readonly id: string;
-  readonly eventType: "commit";
-  readonly timestamp: number;
-  readonly commitId: string;
-  readonly parents: readonly string[];
-  readonly changedPaths: readonly string[];
-  readonly source: "local-git";
-  readonly trust: "local-observed-unverified";
-}
-export interface ProjectTimelineResult {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly operationVersion: 1;
-  readonly root: string;
-  readonly caseType: "release";
-  readonly caseId: string;
-  readonly quality: "complete" | "bounded" | "unavailable";
-  readonly events: readonly ProjectTimelineEvent[];
-  readonly findings: readonly ("evidence-bounded" | "evidence-unavailable")[];
-  readonly diagnostics: readonly string[];
-}
-export type ProjectTimelineRequest = JsonRpcRequest<
-  typeof PROJECT_TIMELINE_METHOD,
-  ProjectTimelineParams
->;
-export type ProjectTimelineResponse = JsonRpcSuccess<ProjectTimelineResult>;
-
-export interface DoctorParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly root: string;
-  readonly profile?: string;
-  readonly adapters?: readonly string[];
-}
-export interface DoctorFinding {
-  readonly code: string;
-  readonly severity: "error" | "warning" | "info";
-  readonly category: string;
-  readonly path: string;
-  readonly message: string;
-}
-export interface DoctorResult {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly findings: readonly DoctorFinding[];
-  readonly diagnostics: readonly string[];
-  readonly exitCode: 0 | 3;
-}
-export type DoctorRequest = JsonRpcRequest<typeof DOCTOR_METHOD, DoctorParams>;
-export type DoctorResponse = JsonRpcSuccess<DoctorResult>;
-
-export interface InspectParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly root: string;
-}
-export interface InspectResult {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly projectId: string;
-  readonly root: string;
-}
-export type InspectRequest = JsonRpcRequest<
-  typeof INSPECT_METHOD,
-  InspectParams
->;
-export type InspectResponse = JsonRpcSuccess<InspectResult>;
 
 export interface SecurityAuditParams {
   readonly protocolVersion: typeof PROTOCOL_VERSION;
@@ -730,55 +705,6 @@ export type DaemonResponse =
   | SpecializedPacksDetectResponse
   | WorkspaceDaemonResponse;
 
-function validateTimelineBounds(
-  limit: number,
-  timeoutMs: number,
-  maxOutputBytes: number,
-): void {
-  if (!Number.isInteger(limit) || limit < 1 || limit > TIMELINE_MAX_LIMIT)
-    throw new ProtocolValidationError(
-      -32602,
-      `limit must be between 1 and ${TIMELINE_MAX_LIMIT}`,
-    );
-  if (
-    !Number.isInteger(timeoutMs) ||
-    timeoutMs < 100 ||
-    timeoutMs > TIMELINE_MAX_TIMEOUT_MS
-  )
-    throw new ProtocolValidationError(
-      -32602,
-      `timeoutMs must be between 100 and ${TIMELINE_MAX_TIMEOUT_MS}`,
-    );
-  if (
-    !Number.isInteger(maxOutputBytes) ||
-    maxOutputBytes < 4096 ||
-    maxOutputBytes > TIMELINE_MAX_OUTPUT_BYTES
-  )
-    throw new ProtocolValidationError(
-      -32602,
-      `maxOutputBytes must be between 4096 and ${TIMELINE_MAX_OUTPUT_BYTES}`,
-    );
-}
-
-export function createDoctorRequest(
-  id: RequestId,
-  params: Omit<DoctorParams, "protocolVersion">,
-): DoctorRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: DOCTOR_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      root: params.root,
-      ...(params.profile !== undefined ? { profile: params.profile } : {}),
-      ...(params.adapters !== undefined
-        ? { adapters: [...params.adapters] }
-        : {}),
-    },
-  };
-}
-
 export function createDaemonInfoRequest(
   id: RequestId,
   clientProtocolVersion: number = PROTOCOL_VERSION,
@@ -814,51 +740,6 @@ export function createProjectDiffRequest(
       ...(params.adapters !== undefined
         ? { adapters: [...params.adapters] }
         : {}),
-    },
-  };
-}
-
-export function createProjectTimelineRequest(
-  id: RequestId,
-  params: Omit<
-    ProjectTimelineParams,
-    "protocolVersion" | "limit" | "timeoutMs" | "maxOutputBytes"
-  > &
-    Partial<
-      Pick<ProjectTimelineParams, "limit" | "timeoutMs" | "maxOutputBytes">
-    >,
-): ProjectTimelineRequest {
-  const limit = params.limit ?? TIMELINE_DEFAULT_LIMIT;
-  const timeoutMs = params.timeoutMs ?? TIMELINE_DEFAULT_TIMEOUT_MS;
-  const maxOutputBytes =
-    params.maxOutputBytes ?? TIMELINE_DEFAULT_MAX_OUTPUT_BYTES;
-  validateTimelineBounds(limit, timeoutMs, maxOutputBytes);
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: PROJECT_TIMELINE_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      root: params.root,
-      caseId: params.caseId,
-      limit,
-      timeoutMs,
-      maxOutputBytes,
-    },
-  };
-}
-
-export function createInspectRequest(
-  id: RequestId,
-  params: Omit<InspectParams, "protocolVersion">,
-): InspectRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: INSPECT_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      root: params.root,
     },
   };
 }
@@ -1021,19 +902,6 @@ export function createApprovedApplyRpcRequest(
       request,
     },
   };
-}
-
-export function parseDoctorRequest(value: unknown): DoctorRequest {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  if (value.method !== DOCTOR_METHOD)
-    throw new ProtocolValidationError(-32601, "unsupported protocol method");
-  if (!isObject(value.params))
-    throw new ProtocolValidationError(-32602, "params must be an object");
-  if (value.params.protocolVersion !== PROTOCOL_VERSION)
-    throw new ProtocolValidationError(-32602, "unsupported protocol version");
-  return createDoctorRequest(id, projectHealthParams(value.params));
 }
 
 export function parseDaemonRequest(value: unknown): DaemonRequest {
@@ -1254,22 +1122,6 @@ export function parseSerializedRequest(serialized: string): DaemonRequest {
   return parseDaemonRequest(parsed);
 }
 
-export function createDoctorResponse(
-  id: RequestId,
-  result: Omit<DoctorResult, "protocolVersion">,
-): DoctorResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      findings: result.findings.map((finding) => ({ ...finding })),
-      diagnostics: [...result.diagnostics],
-      exitCode: result.exitCode,
-    },
-  };
-}
-
 export function createDaemonInfoResponse(
   id: RequestId,
   result: Omit<DaemonInfoResult, "protocolVersion">,
@@ -1302,46 +1154,6 @@ export function createProjectDiffResponse(
       root: result.root,
       changes: result.changes.map((change) => ({ ...change })),
       diagnostics: [...result.diagnostics],
-    },
-  };
-}
-
-export function createProjectTimelineResponse(
-  id: RequestId,
-  result: Omit<ProjectTimelineResult, "protocolVersion">,
-): ProjectTimelineResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      operationVersion: 1,
-      root: result.root,
-      caseType: "release",
-      caseId: result.caseId,
-      quality: result.quality,
-      events: result.events.map((event) => ({
-        ...event,
-        parents: [...event.parents],
-        changedPaths: [...event.changedPaths],
-      })),
-      findings: [...result.findings],
-      diagnostics: [...result.diagnostics],
-    },
-  };
-}
-
-export function createInspectResponse(
-  id: RequestId,
-  result: Omit<InspectResult, "protocolVersion">,
-): InspectResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      projectId: result.projectId,
-      root: result.root,
     },
   };
 }
@@ -1485,54 +1297,6 @@ export function createSessionGetResponse(
       session: result.session,
     },
   };
-}
-
-export function parseDoctorResponse(value: unknown): DoctorResponse {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  if (!isObject(value.result))
-    throw new ProtocolValidationError(-32600, "result must be an object");
-  if (value.result.protocolVersion !== PROTOCOL_VERSION)
-    throw new ProtocolValidationError(-32602, "unsupported protocol version");
-  if (!Array.isArray(value.result.findings))
-    throw new ProtocolValidationError(-32602, "findings must be an array");
-  const findings = value.result.findings.map((finding) => {
-    if (!isObject(finding))
-      throw new ProtocolValidationError(-32602, "finding must be an object");
-    const severity = stringValue(finding.severity, "finding severity");
-    if (!["error", "warning", "info"].includes(severity))
-      throw new ProtocolValidationError(-32602, "invalid finding severity");
-    return {
-      code: stringValue(finding.code, "finding code"),
-      severity: severity as DoctorFinding["severity"],
-      category: stringValue(finding.category, "finding category"),
-      path: stringValue(finding.path, "finding path"),
-      message: stringValue(finding.message, "finding message"),
-    };
-  });
-  const exitCode = value.result.exitCode;
-  if (exitCode !== 0 && exitCode !== 3)
-    throw new ProtocolValidationError(-32602, "invalid doctor exit code");
-  return createDoctorResponse(id, {
-    findings,
-    diagnostics: stringArray(value.result.diagnostics, "diagnostics"),
-    exitCode,
-  });
-}
-
-export function parseInspectResponse(value: unknown): InspectResponse {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  if (!isObject(value.result))
-    throw new ProtocolValidationError(-32600, "result must be an object");
-  if (value.result.protocolVersion !== PROTOCOL_VERSION)
-    throw new ProtocolValidationError(-32602, "unsupported protocol version");
-  return createInspectResponse(id, {
-    projectId: stringValue(value.result.projectId, "projectId"),
-    root: stringValue(value.result.root, "root"),
-  });
 }
 
 export function parseDaemonInfoResponse(value: unknown): DaemonInfoResponse {
@@ -1726,78 +1490,6 @@ export function parseProjectDiffResponse(value: unknown): ProjectDiffResponse {
     operationVersion: 1,
     root: stringValue(value.result.root, "root"),
     changes,
-    diagnostics: stringArray(value.result.diagnostics, "diagnostics"),
-  });
-}
-
-export function parseProjectTimelineResponse(
-  value: unknown,
-): ProjectTimelineResponse {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  if (!isObject(value.result))
-    throw new ProtocolValidationError(-32600, "result must be an object");
-  if (
-    value.result.protocolVersion !== PROTOCOL_VERSION ||
-    value.result.operationVersion !== 1 ||
-    value.result.caseType !== "release"
-  )
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported project timeline version",
-    );
-  const quality = stringValue(value.result.quality, "timeline quality");
-  if (!["complete", "bounded", "unavailable"].includes(quality))
-    throw new ProtocolValidationError(-32602, "invalid timeline quality");
-  if (!Array.isArray(value.result.events))
-    throw new ProtocolValidationError(-32602, "events must be an array");
-  const events = value.result.events.map((event) => {
-    if (!isObject(event))
-      throw new ProtocolValidationError(
-        -32602,
-        "timeline event must be an object",
-      );
-    if (
-      event.eventType !== "commit" ||
-      event.source !== "local-git" ||
-      event.trust !== "local-observed-unverified"
-    )
-      throw new ProtocolValidationError(-32602, "invalid timeline event");
-    if (
-      typeof event.timestamp !== "number" ||
-      !Number.isFinite(event.timestamp)
-    )
-      throw new ProtocolValidationError(-32602, "invalid timeline timestamp");
-    return {
-      id: stringValue(event.id, "timeline event id"),
-      eventType: "commit" as const,
-      timestamp: event.timestamp,
-      commitId: stringValue(event.commitId, "timeline commit id"),
-      parents: stringArray(event.parents, "timeline parents"),
-      changedPaths: stringArray(event.changedPaths, "timeline changedPaths"),
-      source: "local-git" as const,
-      trust: "local-observed-unverified" as const,
-    };
-  });
-  if (!Array.isArray(value.result.findings))
-    throw new ProtocolValidationError(
-      -32602,
-      "timeline findings must be an array",
-    );
-  const findings = value.result.findings.map((finding) => {
-    if (finding !== "evidence-bounded" && finding !== "evidence-unavailable")
-      throw new ProtocolValidationError(-32602, "invalid timeline finding");
-    return finding;
-  });
-  return createProjectTimelineResponse(id, {
-    operationVersion: 1,
-    root: stringValue(value.result.root, "root"),
-    caseType: "release",
-    caseId: stringValue(value.result.caseId, "caseId"),
-    quality: quality as ProjectTimelineResult["quality"],
-    events,
-    findings,
     diagnostics: stringArray(value.result.diagnostics, "diagnostics"),
   });
 }
