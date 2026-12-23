@@ -64,7 +64,8 @@ month, newest first. They are history, not current authority.
   Implementation is on a separate branch. Independent review
   and hosted validation remain pending.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/compatibility-partial-rerun-evidence`.
+- **Branch / PR:** `fix/compatibility-partial-rerun-evidence`,
+  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
 - **Objective:** Let a partial Compatibility rerun find the
   change-impact artifact uploaded by the reused successful job,
   without treating a cancelled macOS job as success.
@@ -79,9 +80,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** This fix does not assign a hosted
   macOS runner. A cancelled macOS job still fails the required
   checks. Do not merge or start P2.B19.
-- **Next first action:** Open the implementation pull request
-  and record its hosted Compatibility result. Recover a macOS
-  acquisition cancellation with Re-run all jobs.
+- **Next first action:** Record hosted Compatibility on
+  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
+  Recover a macOS acquisition cancellation with Re-run all jobs.
 
 ### 2026-12-22, CI-O3B diagnostic scheduling follow-up
 
