@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Design proposal only. Owner approval is
   required before any workflow change.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-macos-runner-stabilization`.
+- **Branch / PR:** `docs/ci-macos-runner-stabilization`,
+  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
 - **Objective:** Record why Compatibility run 51227668883 failed
   and propose a fail-closed stabilization path.
 - **Completed:** Analyzed all six attempts. macOS jobs were
@@ -78,8 +79,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** No runner-label trial. Attempts 2
   and 3 cancelled Node 24 in seconds; that behavior is still
   unexplained. Do not implement, merge, or start P2.B19.
-- **Next first action:** Owner review of the design pull
-  request. Do not change Compatibility until that approval.
+- **Next first action:** Owner review of
+  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
+  Do not change Compatibility until that approval.
 
 ### 2026-12-22, CI-O3B diagnostic scheduling follow-up
 
