@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-info`.
+- **Branch / PR:** `refactor/protocol-daemon-read-info`,
+  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
 - **Objective:** Extract Revision 4 B19 Daemon Info, Project
   Diff, and Quality response parsers after main `d8c424ea`
   is green.
@@ -81,9 +82,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. A partial
   Compatibility rerun still fails the trusted evaluator.
   Do not start B20.
-- **Next first action:** Independent review of the B19 pull
-  request on `refactor/protocol-daemon-read-info`. Do not
-  merge or start B20.
+- **Next first action:** Independent review of
+  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
+  Do not merge or start B20.
 
 ### 2026-12-24, characterization metrics scan stabilization
 

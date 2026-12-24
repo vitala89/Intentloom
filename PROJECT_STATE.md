@@ -121,7 +121,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P2.B19 Daemon Info, Project Diff, and Quality extraction awaits
-   independent review.**
+   independent review**
+   ([PR #769](https://github.com/vitala89/Intentloom/pull/769)).
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    records CI-O1 through CI-O6 as merged. All six Compatibility jobs
    remain required. CI-O3B stays diagnostic-only. Trusted evaluation
