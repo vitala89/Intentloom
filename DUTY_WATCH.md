@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Correction on branch; independent review
   pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/characterization-metrics-scan`.
+- **Branch / PR:** `fix/characterization-metrics-scan`,
+  [PR #768](https://github.com/vitala89/Intentloom/pull/768).
 - **Objective:** Stop Ubuntu Node 22 coverage timeouts in
   protocol characterization metrics locks without raising
   timeouts or skipping tests.
@@ -79,8 +80,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Do not start
   P2.B19. A full Compatibility rerun is still required after
   merge if macOS acquisition fails again.
-- **Next first action:** Independent review of the metrics
-  correction pull request. Do not merge or start B19.
+- **Next first action:** Independent review of
+  [PR #768](https://github.com/vitala89/Intentloom/pull/768).
+  Do not merge or start B19.
 
 ### 2026-12-24, merge main into P2.B18 review branch
 

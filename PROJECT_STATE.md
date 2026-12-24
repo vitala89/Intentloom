@@ -135,7 +135,8 @@ before a new release or implementation milestone is declared complete.
    `2b91be75`. Compatibility on that SHA failed: Ubuntu Node 22
    coverage timed out sixteen characterization metrics locks, and
    macOS Node 22 was cancelled with `runner_id` 0. The metrics
-   line-lookup correction is on a separate review branch. The
+   line-lookup correction is
+   [PR #768](https://github.com/vitala89/Intentloom/pull/768). The
    macOS runner stabilization design merged in
    [PR #766](https://github.com/vitala89/Intentloom/pull/766).
    The partial-rerun evidence fix merged in
@@ -186,8 +187,9 @@ before a new release or implementation milestone is declared complete.
   `main`. Hosted macOS acquisition can still cancel a required job.
 - Ubuntu Node 22 coverage on `2b91be75` timed out sixteen protocol
   characterization metrics locks after the B18 barrel token count
-  rose. The line-lookup correction is in review and is not yet on
-  `main`.
+  rose. The line-lookup correction is
+  [PR #768](https://github.com/vitala89/Intentloom/pull/768) and is
+  not yet on `main`.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.
