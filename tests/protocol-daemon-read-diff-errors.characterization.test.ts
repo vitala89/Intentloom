@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   PROJECT_DIFF_METHOD,
-  PROTOCOL_VERSION,
   ProtocolValidationError,
   createProjectDiffResponse,
   parseDaemonRequest,

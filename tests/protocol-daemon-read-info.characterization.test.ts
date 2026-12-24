@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   DAEMON_INFO_METHOD,
@@ -35,6 +35,8 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 
 const indexPath = "packages/protocol/src/index.ts";
 const protocolRoot = "packages/protocol/src";
+const infoPath = "packages/protocol/src/daemon-read/daemon-read-info.ts";
+const qualityPath = "packages/protocol/src/daemon-read/daemon-read-quality.ts";
 
 const packageExports = {
   ".": "./src/index.ts",
@@ -47,7 +49,9 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 1510, physicalLines: 1576 };
+const barrelMetrics = { effectiveCodeLines: 1267, physicalLines: 1322 };
+const infoMetrics = { effectiveCodeLines: 243, physicalLines: 252 };
+const qualityMetrics = { effectiveCodeLines: 53, physicalLines: 58 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -80,9 +84,43 @@ describe("protocol daemon-read info, diff, and quality contracts", () => {
     expect(PROTOCOL_VERSION).toBe(1);
 
     const source = readFileSync(indexPath, "utf8");
+    const infoSource = readFileSync(infoPath, "utf8");
+    const qualitySource = readFileSync(qualityPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
+    expect(measureProductionSource(infoSource, infoPath)).toMatchObject(
+      infoMetrics,
+    );
+    expect(measureProductionSource(qualitySource, qualityPath)).toMatchObject(
+      qualityMetrics,
+    );
+    expect(existsSync(infoPath)).toBe(true);
+    expect(existsSync(qualityPath)).toBe(true);
+    expect(infoSource).toContain("export function createDaemonInfoRequest(");
+    expect(infoSource).toContain("export function parseDaemonInfoResponse(");
+    expect(infoSource).toContain("export function parseProjectDiffResponse(");
+    expect(infoSource).toContain("function parseDaemonInfoCapabilities(");
+    expect(infoSource).toContain("function parseDaemonInfoLimits(");
+    expect(infoSource).toContain("function parseDaemonInfoCompatibility(");
+    expect(qualitySource).toContain("function parseQualityResponse(");
+    expect(qualitySource).toContain(
+      "export function parseQualityStandardsResponse(",
+    );
+    expect(qualitySource).not.toContain(
+      "export function parseQualityResponse(",
+    );
+    expect(infoSource).toContain('from "../protocol-value/protocol-value.js"');
+    expect(qualitySource).toContain(
+      'from "../protocol-value/protocol-value.js"',
+    );
+    expect(infoSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(qualitySource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain("export function createDaemonInfoRequest(");
+    expect(source).not.toContain("export function parseDaemonInfoResponse(");
+    expect(source).not.toContain("function parseQualityResponse(");
+    expect(source).toContain('from "./daemon-read/daemon-read-info.js"');
+    expect(source).toContain('from "./daemon-read/daemon-read-quality.js"');
     expect(source).toContain("export function parseDaemonRequest(");
     expect(source).toContain("export function serializeRequest(");
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
