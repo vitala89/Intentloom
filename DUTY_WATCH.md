@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Design correction only. Independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-o7-design-correction`.
+- **Branch / PR:** `docs/ci-o7-design-correction`,
+  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
 - **Objective:** Correct CI-O7 section 9 against the
   independent review findings. Do not change workflows,
   Rulesets, release configuration, or start P2.B20.
@@ -80,9 +81,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner
   approval are required before any implementation. Do not
   merge or start P2.B20.
-- **Next first action:** Independent review of the CI-O7
-  design correction pull request. Do not edit workflows,
-  Rulesets, or `release.yml`.
+- **Next first action:** Independent review of
+  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
+  Do not edit workflows, Rulesets, or `release.yml`.
 
 ### 2026-12-24, CI-O7 development fast path design
 
