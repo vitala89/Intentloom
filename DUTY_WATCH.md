@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-24, merge main into P2.B18 review branch
+
+- **Status:** complete. Conflict resolution only. The review
+  pull request stays open.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-daemon-read-project`,
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
+- **Objective:** Merge current `main` into the B18 branch and
+  keep the extraction, the design record, and the partial-rerun
+  fix.
+- **Completed:** Fetched `origin/main` at `6ee247dd` and merged
+  it into `refactor/protocol-daemon-read-project`. Resolved
+  Duty Watch, Project State, and journal conflicts. Protocol
+  extraction files remain on the branch.
+- **Validation:** Conflict markers removed. Documentation
+  boundary checks and the repository verify gate are recorded
+  on the pull request.
+- **Not completed / risks:** Independent review is still
+  pending. Do not merge this pull request from this agent or
+  start P2.B19.
+- **Next first action:** Confirm hosted checks on
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765)
+  after the merge commit is pushed.
+
 ### 2026-12-24, merge main into macOS stabilization design
 
 - **Status:** complete. Conflict resolution only. The design
@@ -80,6 +104,62 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Confirm hosted checks on
   [PR #766](https://github.com/vitala89/Intentloom/pull/766)
   after the merge commit is pushed.
+
+### 2026-12-23, P2.B18 characterization coverage correction
+
+- **Status:** partial. Coverage on PR #765; independent review
+  pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-daemon-read-project`,
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
+- **Objective:** Lock missing Doctor, Inspect, and Timeline
+  characterization fixtures without changing production
+  behavior.
+- **Completed:** Added independent Doctor finding rejections
+  for empty category, path, and message. Added independent
+  Timeline event rejections for empty commitId and invalid
+  source and trust. Added Timeline dispatcher positive-integer
+  checks for timeoutMs and maxOutputBytes. Added Inspect and
+  Timeline response coverage for a missing JSON-RPC envelope
+  and invalid request IDs. Split dispatcher fixtures into
+  `protocol-daemon-read-project-dispatcher-errors`.
+- **Validation:** Characterization suites; `pnpm verify`
+  495/3970; `pnpm docs:build`. Full hosted CI belongs in the
+  pull request.
+- **Not completed / risks:** Owner merges only. Production
+  parsers unchanged. Do not start B19.
+- **Next first action:** Independent review of
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
+  Do not merge or start B19.
+
+### 2026-12-23, P2.B18 daemon-read project extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Composer).
+- **Branch / PR:** `refactor/protocol-daemon-read-project`,
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
+- **Objective:** Extract Revision 4 Timeline, Doctor, and
+  Inspect daemon-read project family. Keep the shared
+  dispatcher in the barrel for B22.
+- **Completed:** Verified main `d21fa62e` (PR #764), including
+  Compatibility attempt 2 and the trusted evaluator. Stage A
+  locked factories, parsers, timeline bounds, serialization,
+  exact errors, and rejection precedence. Stage B moved Doctor
+  and Inspect to `daemon-read/daemon-read-project.ts` (164/173)
+  and Timeline to `daemon-read/daemon-read-project-timeline.ts`
+  (202/208). Named root re-exports stay. Barrel is 1510/1576.
+  Neutron stays. Dispatcher stays in `index.ts`.
+- **Validation:** Characterization suites; `cyclesForRoot` both
+  modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 494/3970; `pnpm docs:build`.
+  Full hosted CI belongs in the pull request.
+- **Not completed / risks:** Owner merges only. Existing
+  factory permissiveness for empty doctor and inspect roots
+  remains by design. Do not start B19.
+- **Next first action:** Independent review of
+  [PR #765](https://github.com/vitala89/Intentloom/pull/765). Do
+  not merge or start B19.
 
 ### 2026-12-23, partial-rerun change-impact evidence
 
@@ -251,92 +331,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #762](https://github.com/vitala89/Intentloom/pull/762). Do
   not merge or start B17.
-
-### 2026-12-21, P2.B15 metadata coverage correction
-
-- **Status:** partial. Coverage on PR #761; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-checkpoint-ranking`,
-  [PR #761](https://github.com/vitala89/Intentloom/pull/761).
-- **Objective:** Lock independent external-provider metadata
-  rejections without changing production validators.
-- **Completed:** Added missing and non-string fixtures for
-  `model`, `networkDestination`, `dataScope`, and
-  `retentionPolicy`. Confirmed explicit approval and metadata
-  requirements still apply when `enabled` is `false`. Preserved
-  exact `-32602` messages, rejection order, and empty-string
-  acceptance with later omission.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 481/3938. Hosted CI belongs in
-  the pull request.
-- **Not completed / risks:** Owner merges only. Production
-  validators unchanged. Empty-string metadata still passes.
-  Do not start B16.
-- **Next first action:** Independent review of
-  [PR #761](https://github.com/vitala89/Intentloom/pull/761). Do
-  not merge or start B16.
-
-### 2026-12-21, P2.B15 checkpoint and ranking extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-checkpoint-ranking`,
-  [PR #761](https://github.com/vitala89/Intentloom/pull/761).
-- **Objective:** Extract Task Checkpoint and Semantic Ranking
-  contracts under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `278d19aa` (PR #760), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B14 merge. Stage A locked
-  checkpoint states, redirect fields, ranking providers, numeric
-  defaults, external-provider approval and required metadata,
-  serialization, exact errors, precedence, permissive behavior,
-  and barrel 2461/2611. Stage B moved checkpoint to
-  `task-checkpoint/task-checkpoint.ts` (85/94) and ranking to
-  `semantic-ranking/semantic-ranking.ts` (142/156) with named
-  re-exports and barrel 2272/2399. Neutron stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 480/3936; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  external-provider empty-string metadata, result provider and
-  type casts, score default 0, and permissive numeric values
-  remain by design. Do not start B16.
-- **Next first action:** Independent review of
-  [PR #761](https://github.com/vitala89/Intentloom/pull/761). Do
-  not merge or start B16.
-
-### 2026-12-21, P2.B14 context retrieval extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-context-retrieval`,
-  [PR #760](https://github.com/vitala89/Intentloom/pull/760).
-- **Objective:** Extract Context Retrieval contracts under
-  Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `eca3790f` (PR #759), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B13 merge. Stage A locked
-  source-type filtering, optional fields, numeric limits and
-  defaults, trust-class casts, serialization, exact errors,
-  precedence, and barrel 2563/2726. Stage B moved context
-  retrieval to `context-retrieval/context-retrieval.ts`
-  (124/137) with named re-exports and barrel 2461/2611.
-  Neutron stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 475/3925; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  source-type filtering, tokenCount default 0, permissive
-  numeric values, and type/trust-class casts remain by design.
-  Do not start B15.
-- **Next first action:** Independent review of
-  [PR #760](https://github.com/vitala89/Intentloom/pull/760). Do
-  not merge or start B15.

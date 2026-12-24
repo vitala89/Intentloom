@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B18 is in review; macOS Compatibility cancellations block it.**
+1. **P2.B18 awaits independent review.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    records CI-O1 through CI-O6 as merged. All six Compatibility jobs
    remain required. CI-O3B stays diagnostic-only. Trusted evaluation
@@ -132,11 +132,11 @@ before a new release or implementation milestone is declared complete.
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
    P2.B17 merged
    ([PR #763](https://github.com/vitala89/Intentloom/pull/763)).
-   P2.B18 is open as
+   P2.B18 Timeline, Doctor, and Inspect extraction is open as
    [PR #765](https://github.com/vitala89/Intentloom/pull/765) and is
-   not merged. The Owner approved the
-   [macOS runner stabilization design](docs/designs/ci-macos-runner-stabilization/SYSTEM_DESIGN.md)
-   ([PR #766](https://github.com/vitala89/Intentloom/pull/766)).
+   not merged. Compatibility on `2474b8b6` succeeded, including both
+   macOS jobs. The macOS runner stabilization design merged in
+   [PR #766](https://github.com/vitala89/Intentloom/pull/766).
    The partial-rerun evidence fix merged in
    [PR #767](https://github.com/vitala89/Intentloom/pull/767) and
    does not create hosted macOS capacity. Do not start B19–B22,
