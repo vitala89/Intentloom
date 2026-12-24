@@ -189,11 +189,17 @@ export function parseDaemonInfoResponse(value: unknown): DaemonInfoResponse {
     value.result.daemonVersion,
     "daemonVersion",
   );
+  const capabilities = parseDaemonInfoCapabilities(value.result.capabilities);
+  if (!isObject(value.result.limits))
+    throw new ProtocolValidationError(-32602, "limits must be an object");
+  const compatibility = parseDaemonInfoCompatibility(
+    value.result.compatibility,
+  );
   return createDaemonInfoResponse(id, {
     daemonVersion,
-    capabilities: parseDaemonInfoCapabilities(value.result.capabilities),
+    capabilities,
     limits: parseDaemonInfoLimits(value.result.limits),
-    compatibility: parseDaemonInfoCompatibility(value.result.compatibility),
+    compatibility,
   });
 }
 

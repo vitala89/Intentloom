@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-24, P2.B19 daemon info precedence correction
+
+- **Status:** partial. Correction on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-daemon-read-info`,
+  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
+- **Objective:** Restore baseline `parseDaemonInfoResponse`
+  precedence after the B19 extraction.
+- **Completed:** Confirmed `main` checks the limits object,
+  then compatibility object, status, and versions, then
+  numeric limits in original field order. The extraction
+  validated numeric limits before compatibility. Restored
+  that order. Added combined-invalid fixtures. Baseline
+  `d8c424ea` and the corrected parser both pass them.
+  `daemon-read-info.ts` is 249/258.
+- **Validation:** Precedence fixtures failed on the extracted
+  parser and passed on `main`. After the correction,
+  `pnpm verify` 501/3991 passed, 3 skipped; `pnpm docs:build`.
+  Hosted CI belongs on the pull request.
+- **Not completed / risks:** Owner merges only. Do not start
+  B20.
+- **Next first action:** Independent review of
+  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
+  Do not merge or start B20.
+
 ### 2026-12-24, P2.B19 daemon-read info and quality extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -291,34 +317,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Review the CI follow-up PR, validate its hosted
   checks, and verify default-branch and PR trigger behavior after merge.
   Do not start P2.B18.
-
-### 2026-12-22, P2.B17 task summary and skill catalog extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-task-summary`,
-  [PR #763](https://github.com/vitala89/Intentloom/pull/763).
-- **Objective:** Extract Revision 4 B17 baseline range
-  1510–1798: task and session summaries, skill catalog,
-  execution contracts, procedures, and discovery.
-- **Completed:** Verified main `9bba0a16` (PR #762), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B16 merge. Stage A locked four
-  validators, trust classes, retention states, permissions,
-  numeric defaults, discovery normalization, serialization,
-  exact errors, and rejection precedence. Stage B moved
-  summaries to `task-summary/task-summary.ts` (109/117) and
-  catalog/discovery to `skill/skill-catalog.ts` (172/188) with
-  named re-exports and barrel 1804/1884. Lifecycle types are
-  reused. Neutron stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 490/3958; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permission permissiveness, numeric defaults, and discovery
-  normalization remain by design. Do not start B18.
-- **Next first action:** Independent review of
-  [PR #763](https://github.com/vitala89/Intentloom/pull/763). Do
-  not merge or start B18.

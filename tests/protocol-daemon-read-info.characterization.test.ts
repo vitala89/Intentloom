@@ -50,7 +50,7 @@ const packageExports = {
 } as const;
 
 const barrelMetrics = { effectiveCodeLines: 1267, physicalLines: 1322 };
-const infoMetrics = { effectiveCodeLines: 243, physicalLines: 252 };
+const infoMetrics = { effectiveCodeLines: 249, physicalLines: 258 };
 const qualityMetrics = { effectiveCodeLines: 53, physicalLines: 58 };
 
 const baselineExportNames = JSON.parse(
