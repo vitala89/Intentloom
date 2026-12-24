@@ -335,11 +335,13 @@ class; `reducedModeActive` stays false. Evidence always includes
 `runAttempt`.
 
 **Artifacts and safe rerun.** Change-impact and aggregate artifacts are
-named with `run_id`, `run_attempt`, and `sha`. A workflow rerun uploads
-and downloads only the current attempt's evidence. The gate requires
-matching `runAttempt` in workflow context, classifier evidence, and
-each job identity; missing values fail closed. Prior-attempt jobs from
-the same run id are ignored and never accepted as substitutes.
+named with `run_id`, `run_attempt`, and `sha`. A full rerun uploads and
+downloads the current attempt's evidence. A partial rerun may reuse a
+successful Change impact job, so the aggregate downloads the artifact
+from the attempt that uploaded it only when that job finished before
+the current attempt started. The gate requires matching run, SHA, and
+repository. Evidence from an older attempt is rejected unless that
+reuse condition holds. Missing values fail closed.
 
 **Aggregate gate.** After the six Compatibility jobs finish
 (`if: always()`), the gate loads SHA/run/attempt/repository-bound
@@ -776,11 +778,13 @@ Safe reruns:
   the latest conclusion is `success`. CI-O2 attempt 2 of run
   50197657808 is evidence that latest jobs can include earlier
   successful cells alongside a rerun cell.
-- Current CI-O3 artifact download requires the current attempt's
-  change-impact artifact. A partial rerun of the aggregate can miss
-  that artifact and fail closed. That is safe but not a complete
-  rerun policy. The trusted evaluator therefore recomputes
-  classification instead of requiring the prior attempt artifact.
+- A partial rerun may reuse the successful Change impact job. The
+  shadow aggregate then downloads that job's prior artifact only when
+  the job finished before the current attempt started. If Change
+  impact ran in the current attempt and the current artifact is
+  missing, the aggregate fails closed. The trusted evaluator still
+  recomputes classification instead of requiring the prior attempt
+  artifact.
 - A successful job from another run, another SHA, or a superseded
   PR head is never reused.
 - Infrastructure reruns remain Owner or maintainer actions.

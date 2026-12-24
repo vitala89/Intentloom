@@ -58,6 +58,55 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-24, merge main into macOS stabilization design
+
+- **Status:** complete. Conflict resolution only. The design
+  pull request stays open for review.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/ci-macos-runner-stabilization`,
+  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
+- **Objective:** Merge current `main` into the design branch
+  and keep both the design record and the merged partial-rerun
+  fix.
+- **Completed:** Fetched `origin/main` at `c8bbdab9` and merged
+  it into `docs/ci-macos-runner-stabilization`. Resolved
+  `DUTY_WATCH.md` and `PROJECT_STATE.md`. The design document
+  and the #767 workflow changes are both present.
+- **Validation:** Conflict markers removed. Documentation
+  boundary checks and the repository verify gate are recorded
+  on the pull request.
+- **Not completed / risks:** Design review is still open. Do
+  not merge this pull request from this agent or start P2.B19.
+- **Next first action:** Confirm hosted checks on
+  [PR #766](https://github.com/vitala89/Intentloom/pull/766)
+  after the merge commit is pushed.
+
+### 2026-12-23, partial-rerun change-impact evidence
+
+- **Status:** partial. Owner approved the stabilization design.
+  Implementation is on a separate branch. Independent review
+  and hosted validation remain pending.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `fix/compatibility-partial-rerun-evidence`,
+  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
+- **Objective:** Let a partial Compatibility rerun find the
+  change-impact artifact uploaded by the reused successful job,
+  without treating a cancelled macOS job as success.
+- **Completed:** The aggregate selects the current artifact, or
+  the prior artifact only when Change impact finished before the
+  current attempt started. Missing current evidence after a
+  same-attempt Change impact run still fails closed. Required
+  job names, action pins, and the Ruleset are unchanged.
+- **Validation:** Focused regression tests are in
+  `tests/compatibility-partial-rerun-evidence.test.ts`. Full
+  hosted CI belongs in the pull request.
+- **Not completed / risks:** This fix does not assign a hosted
+  macOS runner. A cancelled macOS job still fails the required
+  checks. Do not merge or start P2.B19.
+- **Next first action:** Record hosted Compatibility on
+  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
+  Recover a macOS acquisition cancellation with Re-run all jobs.
+
 ### 2026-12-23, macOS runner stabilization design
 
 - **Status:** partial. Design proposal only. Owner approval is
@@ -291,64 +340,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #760](https://github.com/vitala89/Intentloom/pull/760). Do
   not merge or start B15.
-
-### 2026-12-20, P2.B13 delegation extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-delegation`,
-  [PR #759](https://github.com/vitala89/Intentloom/pull/759).
-- **Objective:** Extract Delegation contracts under
-  Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `75239a48` (PR #758), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B12 merge. Stage A locked
-  agent roles, capability flags, allowed paths and tools,
-  budget defaults, profile definitions, requests and results,
-  role filtering, Boolean coercion, optional capabilities,
-  exact errors, precedence, serialization, and barrel
-  2703/2883. Stage B moved delegation contracts to
-  `delegation/delegation-profile.ts` (168/185) with named
-  re-exports and barrel 2563/2726. Neutron stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 472/3919; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permissive Boolean coercion, budget defaults, role filtering,
-  and granted-role casts remain by design. Do not start B14.
-- **Next first action:** Independent review of
-  [PR #759](https://github.com/vitala89/Intentloom/pull/759). Do
-  not merge or start B14.
-
-### 2026-12-20, P2.B12 agent session extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-agent-session`,
-  [PR #758](https://github.com/vitala89/Intentloom/pull/758).
-- **Objective:** Extract Agent Session contracts under
-  Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `f70b8103` (PR #757), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B11 merge. Stage A locked
-  session states, required fields, string arrays, trust and
-  retention values, optional closedAt and metadata, nested
-  export results, identity, serialization, errors, and barrel
-  2784/2971. Stage B moved session contracts to
-  `agent-session/agent-session-item.ts` (100/107) with named
-  re-exports and barrel 2703/2883. Neutron stays.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 468/3911; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permissive trust and retention casts remain by design. Do
-  not start B13.
-- **Next first action:** Independent review of
-  [PR #758](https://github.com/vitala89/Intentloom/pull/758). Do
-  not merge or start B13.

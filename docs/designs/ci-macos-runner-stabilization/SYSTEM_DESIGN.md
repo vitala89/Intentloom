@@ -1,8 +1,10 @@
 # macOS runner stabilization
 
-**Status:** proposed. Design only. Implementation waits for Project
-Owner approval. This document does not change workflows, Rulesets,
-required checks, or reduced mode.
+**Status:** approved by the Project Owner on 2026-12-23. The
+partial-rerun evidence implementation merged in
+[PR #767](https://github.com/vitala89/Intentloom/pull/767). This
+design document does not itself change workflows, Rulesets, required
+checks, or reduced mode.
 
 Related canon:
 [CI/CD optimization](../ci-cd-optimization/SYSTEM_DESIGN.md),
