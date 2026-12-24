@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-24, CI-O7 development fast path design correction
+
+- **Status:** partial. Design correction only. Independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/ci-o7-design-correction`.
+- **Objective:** Correct CI-O7 section 9 against the
+  independent review findings. Do not change workflows,
+  Rulesets, release configuration, or start P2.B20.
+- **Completed:** Confirmed `main` is `0fecf895` after
+  PR #770. Recorded the trusted platform-sensitive merge
+  gate, classifier and evaluator producer provenance,
+  exact-SHA pre-release binding, one Desktop reactivation
+  stage, daily `03:15` UTC full CI, `tests/**` as
+  platform-sensitive, event-specific Verify Main, and
+  hosted trigger evidence before two-cell activation.
+- **Validation:** `pnpm docs:build` passed. `pnpm verify`
+  501 files, 3991 tests passed, 3 skipped. Current required
+  checks remain the six Compatibility jobs.
+- **Not completed / risks:** Independent review and Owner
+  approval are required before any implementation. Do not
+  merge or start P2.B20.
+- **Next first action:** Independent review of the CI-O7
+  design correction pull request. Do not edit workflows,
+  Rulesets, or `release.yml`.
+
 ### 2026-12-24, CI-O7 development fast path design
 
 - **Status:** partial. Design proposal only. Independent
@@ -295,28 +321,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Record hosted Compatibility on
   [PR #767](https://github.com/vitala89/Intentloom/pull/767).
   Recover a macOS acquisition cancellation with Re-run all jobs.
-
-### 2026-12-23, macOS runner stabilization design
-
-- **Status:** partial. Design proposal only. Owner approval is
-  required before any workflow change.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-macos-runner-stabilization`,
-  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
-- **Objective:** Record why Compatibility run 51227668883 failed
-  and propose a fail-closed stabilization path.
-- **Completed:** Analyzed all six attempts. macOS jobs were
-  cancelled with no runner after about 15 minutes under the
-  hosted arm64 capacity notice. Partial reruns also missed the
-  current-attempt change-impact artifact. Desktop SEA did not
-  hold a macOS runner during those waits. Pull request #765 was
-  not modified.
-- **Validation:** GitHub Actions job, annotation, artifact, and
-  Ruleset reads. Local documentation checks are recorded on the
-  design pull request.
-- **Not completed / risks:** No runner-label trial. Attempts 2
-  and 3 cancelled Node 24 in seconds; that behavior is still
-  unexplained. Do not implement, merge, or start P2.B19.
-- **Next first action:** Owner review of
-  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
-  Do not change Compatibility until that approval.

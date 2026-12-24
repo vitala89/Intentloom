@@ -43,10 +43,11 @@ CI-O3 shadow, CI-O3B, CI-O4A, CI-O4B, CI-O5, or this evaluation.
 If trustworthy enforcement cannot be established, retain full
 verification.
 
-CI-O7 in section 9 proposes a later development fast path. Until that
-design is independently reviewed, approved, and implemented through
-the staged migration, the six Compatibility jobs remain required and
-still run.
+CI-O7 in section 9 proposes a later development fast path. Section 9
+now records the independent-review correction of that proposal.
+Until the corrected design is independently reviewed, approved, and
+implemented through the staged migration, the six Compatibility jobs
+remain required and still run.
 
 ## 1. Scope and requirements
 
@@ -2124,25 +2125,32 @@ That proposal does not authorize a workflow change, a Ruleset edit,
 reduced mode, or a check-name change.
 
 Section 9 records the later Owner-approved CI-O7 development fast
-path proposal. It does not change the current six required
-Compatibility jobs.
+path proposal and the independent-review correction of that
+proposal. It does not change the current six required Compatibility
+jobs.
 
 ## 9. CI-O7 — Development fast path (proposal)
 
-**Status:** proposed. The Project Owner approved this direction on
-2026-12-24. This section updates the existing CI architecture. It does
-not replace CI-O1 through CI-O6 records. It does not change workflows,
-Rulesets, required checks, or reduced mode. Implementation stays in
-later pull requests after independent review and Owner approval of
-this design. Do not start P2.B20 from this proposal.
+**Status:** proposed correction. The Project Owner approved the
+development fast path direction on 2026-12-24. The original proposal
+merged in [PR #770](https://github.com/vitala89/Intentloom/pull/770)
+as `0fecf895`. This correction addresses the independent review
+findings recorded in section 9.2. This section updates the existing
+CI architecture. It
+does not replace CI-O1 through CI-O6 records. It does not change
+workflows, Rulesets, required checks, release configuration, or
+reduced mode. Implementation stays in later pull requests after
+independent review and Owner approval of this corrected design. Do
+not start P2.B20 from this proposal.
 
-Verified current `main` at the time of this proposal is `6cc35131`
-([PR #769](https://github.com/vitala89/Intentloom/pull/769)).
+Verified current `main` at the time of this correction is `0fecf895`.
 Compatibility still runs six required OS/Node jobs on every pull
 request and every push to `main`. Desktop SEA still has no `push` to
 `main`. Desktop Rust still runs on matching pull requests and matching
 `main` pushes. CI-O3 shadow and the CI-O3B trusted evaluator remain
-diagnostic. All six Compatibility names remain required.
+diagnostic. All six Compatibility names remain required. `release.yml`
+stays dispatch-only and does not yet require bound pre-release
+evidence.
 
 ### 9.1 Problem, scope, and requirements
 
@@ -2171,19 +2179,44 @@ Owner-approved direction:
 - Define rollback, acceptance criteria, and Desktop reactivation
   conditions.
 
-Non-goals: workflow or Ruleset edits in this design pull request;
-weakening CodeQL, Governance, Dependency Review, coverage thresholds,
-or `pnpm verify`; treating cancelled or skipped jobs as passed;
-activating the old CI-O3 four-cell reduced matrix; adding a Desktop
-SEA `push` to `main` trigger in this design; starting P2.B20.
+Independent review of the merged proposal required the corrections
+in section 9.2 before any implementation. Those corrections are
+normative for later CI-O7 work.
 
-### 9.2 Current and proposed architecture
+Non-goals: workflow, Ruleset, or release-configuration edits in this
+design pull request; weakening CodeQL, Governance, Dependency Review,
+coverage thresholds, or `pnpm verify`; treating cancelled or skipped
+jobs as passed; activating the old CI-O3 four-cell reduced matrix;
+adding a Desktop SEA `push` to `main` trigger in this design;
+starting P2.B20.
+
+### 9.2 Independent review findings and corrections
+
+The original CI-O7 proposal left nine gaps. This correction closes
+them. Later subsections replace any earlier CI-O7 sentence that
+disagrees with this table.
+
+| Finding                             | Required correction                                                                                                                       |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Platform-sensitive merge gate       | A mandatory, trusted, fail-closed merge gate must exist for platform-sensitive changes before any required Compatibility name is removed. |
+| Classifier and evaluator provenance | Classifier and evaluator producers must be proven. Untrusted pull-request content must never authorize cheaper execution.                 |
+| Pre-release binding                 | Pre-release validation binds to the exact release commit. Publication requires that bound evidence.                                       |
+| Duplicated Desktop stages           | Schedule and pre-release Desktop reactivation is one stage. It is not added twice.                                                        |
+| Daily full CI                       | Daily full CI starts at `03:15` UTC. Desktop SEA macOS does not overlap Compatibility macOS.                                              |
+| `tests/**` classification           | The first implementation classifies every `tests/**` change as platform-sensitive.                                                        |
+| Verify Main                         | Verify Main requirements are event-specific.                                                                                              |
+| Preserved gates                     | Existing security gates, CI-O4B coverage, test thresholds, and rollback guarantees stay.                                                  |
+| Hosted activation evidence          | Actual hosted trigger evidence is required before the two-cell development path is activated.                                             |
+
+### 9.3 Current and proposed architecture
 
 Current development path: every pull request and every `main` push
 starts Compatibility. Ubuntu Node 22 runs coverage. The other five
 cells run the full test suite. Desktop SEA starts on a broad pull
 request path filter and on manual dispatch. Desktop Rust starts on a
-matching path filter for pull requests and `main`.
+matching path filter for pull requests and `main`. The trusted
+evaluator remains diagnostic and currently evaluates only
+same-repository default-branch pushes.
 
 ```mermaid
 flowchart TD
@@ -2201,22 +2234,23 @@ flowchart TD
     D --> R
 ```
 
-Proposed development path, after a later approved implementation and
+Proposed development path, after a later approved implementation,
+proven producer, required trusted gate, hosted trigger evidence, and
 a coordinated Ruleset change:
 
 ```mermaid
 flowchart TD
-    E[Event] --> C[Trusted change-impact class]
-    C --> Dev[Development: Ubuntu Node 22 and 24]
-    C --> Plat[Platform-sensitive: all six Compatibility cells]
-    C --> Desk[Desktop reactivation: SEA and/or Rust]
-    S[Daily schedule] --> Full[Full six-cell Compatibility]
-    S --> DeskS[Desktop SEA and Rust]
-    P[Pre-release dispatch] --> Rel[Six cells, Desktop SEA, Desktop Rust, CodeQL]
-    Dev --> Gate[Required development checks]
+    E[Event] --> T[Trusted default-branch classifier]
+    T --> Dev[Development: Ubuntu Node 22 and 24]
+    T --> Plat[Platform-sensitive: all six Compatibility cells]
+    T --> Desk[Desktop reactivation: SEA and/or Rust]
+    S[Daily 03:15 UTC] --> Full[Full six-cell Compatibility]
+    Full --> DeskS[Desktop Rust, then Desktop SEA after Compatibility macOS]
+    P[Pre-release dispatch on exact SHA] --> Rel[Six cells, Desktop SEA, Desktop Rust, CodeQL]
+    Dev --> Gate[Required trusted Compatibility aggregate]
     Plat --> Gate
+    Rel --> Pub[Publication only if bound evidence matches the release SHA]
     Full --> Obs[Observed platform evidence]
-    Rel --> Ship[Release validation]
     Gate --> Review[Independent review and Owner merge]
 ```
 
@@ -2227,82 +2261,227 @@ both CodeQL analyses stay required. Full test definitions stay. No
 test selection.
 
 Windows and macOS Compatibility leave the ordinary development path
-only after the staged migration in section 9.6. Until that migration,
+only after the staged migration in section 9.10. Until that migration,
 all six jobs still run and remain required.
 
 The old CI-O3 reduced matrix (`Ubuntu 22`, `Ubuntu 24`, `Windows 22`,
 `macOS 22`) is superseded as a development target by this Owner
 direction. It remains a historical proposal. It is not activated.
 
-### 9.3 Event classes
+### 9.4 Event classes
 
-The classifier later records one execution class. Unknown, missing
-base, truncated detection, policy edits, and mixed unclassified
-changes fail closed to the platform-sensitive class.
+The trusted classifier later records one execution class. Unknown,
+missing base, truncated detection, policy edits, mixed unclassified
+changes, and any `tests/**` path fail closed to the
+platform-sensitive class. The pull-request shadow classifier never
+selects the class that can omit Windows or macOS.
 
-| Class              | Compatibility cells             | Desktop SEA and Rust                 | Typical events                                                                                     |
-| ------------------ | ------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| Development        | Ubuntu Node 22 and 24           | Only if Desktop reactivation matches | Docs-only and other changes with no platform-sensitive path                                        |
-| Platform-sensitive | All six cells, macOS sequential | If Desktop reactivation matches      | Workflows, lockfile, manifests, adapters, daemon, process tests, Desktop, packaging, unknown paths |
-| Scheduled          | All six cells                   | SEA three platforms and Rust         | Proposed daily `03:15` UTC, after the Monday CodeQL window                                         |
-| Pre-release        | All six cells                   | SEA three platforms and Rust         | Manual dispatch before `release.yml`                                                               |
-| Manual full        | All six cells                   | Dispatch                             | `workflow_dispatch`                                                                                |
+| Class              | Compatibility cells                    | Desktop SEA and Rust                                        | Typical events                                                                                  |
+| ------------------ | -------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Development        | Ubuntu Node 22 and 24                  | Only if Desktop reactivation matches                        | Docs-only and other changes with no platform-sensitive path                                     |
+| Platform-sensitive | All six cells, macOS sequential        | If Desktop reactivation matches                             | Workflows, lockfile, manifests, adapters, daemon, `tests/**`, Desktop, packaging, unknown paths |
+| Scheduled          | All six cells                          | Rust at `03:15` UTC; SEA after Compatibility macOS finishes | Daily `03:15` UTC                                                                               |
+| Pre-release        | All six cells on the exact release SHA | SEA three platforms and Rust on that SHA                    | Manual dispatch before publication                                                              |
+| Manual full        | All six cells                          | Dispatch                                                    | `workflow_dispatch`                                                                             |
 
-Platform-sensitive Compatibility paths, conservative first list:
+Platform-sensitive Compatibility paths, first implementation list:
 
 - `.github/**`
 - `scripts/**`
 - `pnpm-lock.yaml`, `pnpm-workspace.yaml`, root and nested manifests
 - `packages/adapters/**`, `packages/daemon/**`, `packages/cli/**`
 - `apps/desktop/**`
-- `tests/**` process, packed-process, adapter, and hook tests
+- `tests/**`
 - CI policy scripts and Compatibility workflows
 - any unknown path, rename out of a reviewed allowlist, or missing base
 
-A later implementation may narrow this list only with fixtures that
-prove the excluded paths cannot change Windows or macOS behavior.
-Until then, keep the conservative list.
+A later implementation may narrow `tests/**` or another listed path
+only with fixtures that prove the excluded paths cannot change
+Windows or macOS behavior, plus an Owner decision. Until then, keep
+this list.
 
-Desktop reactivation, after a later approved trigger change:
+### 9.5 Trusted merge gate and producer provenance
 
-- current CI-O4 path filters still start SEA or Rust;
-- scheduled Desktop runs cover `main` without adding a SEA `push` to
+Removing a Windows or macOS required name without a replacement
+merge gate would let a platform-sensitive change merge after Ubuntu
+success alone. That is rejected.
+
+Before any of the four Windows or macOS Compatibility names leave
+the Ruleset, `Compatibility aggregate` must be a required,
+trusted, fail-closed merge gate. The gate uses the CI-O3B producer
+contract:
+
+- The producer is the default-branch trusted evaluator, identified
+  by workflow path, workflow id, eligible event, and GitHub Actions
+  app. The Ruleset pins that app. App pinning alone is not enough.
+- Exactly one latest check with that name exists on the evaluation
+  commit. A same-named pull-request job, commit status, or replayed
+  check is spoofing and fails closed.
+- The verdict binds repository, head, base, tested merge commit,
+  Compatibility run id, and attempt.
+- The evaluator recomputes classification with default-branch
+  scripts. It does not trust the pull-request shadow classifier,
+  pull-request workflow YAML, labels, comments, or artifacts as
+  code.
+- For a platform-sensitive, unknown, missing-base, truncated, or
+  policy-changing class, the gate requires all six Compatibility
+  cells, with command and configuration provenance. A missing,
+  failed, cancelled, timed-out, or unexpectedly skipped expected
+  cell fails the gate.
+- For a development class, the gate requires Ubuntu Node 22 and
+  Ubuntu Node 24 with the same command and configuration
+  provenance. Windows and macOS cells are inapplicable only after
+  that trusted development verdict.
+- Publication must attach to the commit GitHub evaluates for the
+  pull request. Prefer a dedicated default-branch
+  `pull_request_target` job that never checks out or executes
+  pull-request code. `workflow_run` job checks and `GITHUB_TOKEN`
+  Checks API publication stay unusable as the required producer
+  unless hosted proof shows GitHub evaluates them for the pull
+  request and they do not remain `Expected`.
+
+Untrusted pull-request content never authorizes cheaper execution.
+The current shadow `Change impact` job and the current diagnostic
+evaluator cannot authorize two-cell execution. Pull-request
+evaluation stays diagnostic until producer provenance is proven on
+this repository.
+
+If producer provenance, publication, command provenance, or
+fail-closed platform-sensitive enforcement cannot be demonstrated,
+retain full verification: all six Compatibility jobs continue to
+run and remain required.
+
+The required trusted name remains `Compatibility aggregate`,
+distinct from `Compatibility aggregate (shadow)`. Shadow names do
+not become required names.
+
+### 9.6 Schedule, macOS contention, and Desktop reactivation
+
+Daily full CI starts at `03:15` UTC. That time is after the Monday
+CodeQL window at `02:30` UTC. CodeQL uses `ubuntu-latest`. The
+contention risk is hosted macOS, not CodeQL.
+
+Current macOS consumers that CI-O7 can start:
+
+- Compatibility `macos-latest / Node 22`, then sequential
+  `macos-latest / Node 24`
+- Desktop SEA `macos-latest`
+
+Desktop Rust uses `ubuntu-latest` and does not take a macOS runner.
+
+Daily schedule, after a later approved workflow change:
+
+1. At `03:15` UTC, start six-cell Compatibility and Desktop Rust.
+2. Keep Compatibility macOS sequential, as CI-O2 requires.
+3. Start Desktop SEA only after Compatibility `macos-latest /
+Node 24` has concluded. Do not start Compatibility macOS and
+   Desktop SEA macOS at the same time.
+4. If Compatibility macOS is queued, cancelled, or still running,
+   Desktop SEA waits or fails closed. A non-started Desktop SEA
+   run is unproven, not passed.
+
+Desktop reactivation is one later implementation stage. It is not
+split across additive full runs and a second Desktop stage.
+
+After that single Desktop stage:
+
+- current CI-O4B path filters still start SEA or Rust;
+- the daily schedule covers `main` without adding a SEA `push` to
   `main`;
-- pre-release dispatch runs SEA on three platforms and Desktop Rust;
+- pre-release dispatch runs SEA on three platforms and Desktop Rust
+  on the exact release SHA;
 - `workflow_dispatch` remains;
 - incomplete or truncated diffs start the applicable Desktop
   workflow; a non-started path-filtered workflow is not a pass;
 - docs-only changes continue to skip Desktop only while the current
   filters already skip them.
 
-Do not narrow CI-O4B coverage in the first Desktop optimization
-slice. Optimization here means adding schedule and pre-release
-reactivation, keeping fail-closed start rules, and reducing hosted
-macOS contention by taking ordinary Compatibility macOS jobs off the
-development path after migration.
+Do not narrow CI-O4B coverage in that Desktop stage. Optimization
+here means adding the single schedule and pre-release reactivation,
+keeping fail-closed start rules, and reducing hosted macOS
+contention.
 
-### 9.4 Security, trust, and failure handling
+### 9.7 Event-specific Verify Main
+
+Verify Main always checks the actual current `main` SHA. It never
+reuses a pull-request status. Cancelled is never success.
+
+Until the two-cell development path is activated, every `main` push
+still runs all six Compatibility cells. After activation, Verify
+Main follows the trusted class of that `main` SHA:
+
+| Event                                              | Compatibility on the `main` SHA         | Desktop                                                                        |
+| -------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
+| Development-class merge                            | Ubuntu Node 22 and Ubuntu Node 24       | Desktop Rust if CI-O4B paths match. Desktop SEA still has no `push` to `main`. |
+| Platform-sensitive merge                           | All six cells, macOS sequential         | Desktop Rust if CI-O4B paths match. Desktop SEA still has no `push` to `main`. |
+| Unknown, missing base, truncated, or policy change | All six cells                           | Fail-closed start of the applicable Desktop workflow                           |
+| Daily schedule                                     | All six cells on the current `main` SHA | Desktop Rust at `03:15` UTC; Desktop SEA after Compatibility macOS finishes    |
+| Pre-release                                        | All six cells on the exact release SHA  | SEA three platforms and Desktop Rust on that SHA                               |
+| Manual full                                        | All six cells                           | Dispatch                                                                       |
+
+A development-class merge does not wait for the next daily full run
+before Verify Main can succeed. The next daily run still records
+Windows and macOS evidence for the then-current `main` SHA. A
+scheduled or pre-release failure is visible and blocks release
+validation. It does not rewrite a previous development merge as
+failed unless the Owner later adds that rule.
+
+### 9.8 Pre-release binding and publication enforcement
+
+Pre-release validation is bound to one exact commit: the `main` SHA
+or `v*` tag SHA that `release.yml` will later dispatch. Evidence
+from another SHA, a pull-request merge commit, a later `main` SHA,
+or a scheduled run of a different commit is not release evidence.
+
+The later pre-release dispatch must:
+
+- check out and record that exact SHA;
+- run six Compatibility cells, three-platform Desktop SEA, Desktop
+  Rust, and both CodeQL analyses on that SHA;
+- fail closed on missing, failed, cancelled, skipped, or unbound
+  results;
+- publish a producer-bound record that names the SHA, workflow
+  identities, run ids, and attempts.
+
+Publication enforcement, in a later release-configuration change
+that this design does not make:
+
+- `release.yml` stays dispatch-only and still requires the
+  protected `npm-publish` environment.
+- A non-dry-run publication fails closed unless the dispatched SHA
+  equals the bound pre-release SHA and that SHA has successful
+  pre-release evidence.
+- A dry run may execute without publishing. A successful dry run is
+  not publication authorization.
+- Missing, stale, or mismatched pre-release evidence blocks
+  publication. It does not fall back to Ubuntu-only development
+  checks.
+
+This design pull request does not edit `release.yml`. Until that
+later enforcement exists, publication remains an Owner action under
+the current release process, and CI-O7 does not claim that
+publication is already gated by bound pre-release evidence.
+
+### 9.9 Security, trust, and failure handling
 
 Untrusted pull-request text still cannot choose a cheaper class.
 Classification that can omit Windows or macOS must run from
-default-branch policy, as CI-O3B already requires for any reduced
-execution. The trusted evaluator stays non-required until producer
-provenance is proven. Commit-status publication remains insufficient
-for a required Ruleset context.
+default-branch policy. The trusted evaluator stays non-required
+until producer provenance is proven and the Owner adds
+`Compatibility aggregate` as a required context. Commit-status
+publication remains insufficient for a required Ruleset context.
 
 Skipped required jobs report Success on GitHub. Windows and macOS
 jobs must keep running while their names remain required. Never skip
-a still-required cell. Cancelled jobs remain failures. A scheduled
-or pre-release failure blocks release validation and is visible; it
-does not rewrite a previous development merge as failed unless the
-Owner later adds that rule.
+a still-required cell. Cancelled jobs remain failures.
 
 CodeQL, Governance, Dependency Review, coverage thresholds, frozen
-installs, and SHA-pinned actions stay. `release.yml` stays
-dispatch-only. Pre-release verification is a separate Compatibility
-and Desktop run, not a silent expansion of the publish workflow.
+installs, and SHA-pinned actions stay. CI-O4B Desktop path coverage
+stays. `pnpm verify` and current test thresholds stay. Rollback
+still restores six-cell execution before any trusted-gate
+requirement is withdrawn.
 
-### 9.5 Alternatives
+### 9.10 Alternatives
 
 - Keep all six Compatibility jobs required on every pull request and
   `main` push. Safest current policy. Rejected as the target because
@@ -2314,62 +2493,104 @@ and Desktop run, not a silent expansion of the publish workflow.
   platform evidence.
 - Skip Windows and macOS while those names remain required.
   Rejected. GitHub treats a skipped required job as Success.
+- Remove Windows and macOS required names before a trusted
+  platform-sensitive merge gate exists. Rejected by independent
+  review.
+- Let the pull-request shadow classifier authorize two-cell
+  execution. Rejected. Untrusted pull-request content must never
+  authorize cheaper execution.
+- Bind pre-release evidence to a nearby `main` SHA or to a
+  scheduled run of another commit. Rejected. Publication requires
+  the exact release commit.
+- Add Desktop schedule and pre-release reactivation in two stages.
+  Rejected as duplicated work.
+- Start Compatibility macOS and Desktop SEA macOS together at
+  `03:15` UTC. Rejected. That creates avoidable hosted macOS
+  contention.
+- Classify only process and packed-process tests as
+  platform-sensitive in the first implementation. Rejected. All
+  `tests/**` changes start platform-sensitive.
+- Treat simulated trigger fixtures as activation evidence.
+  Rejected. Hosted trigger evidence is required.
 - Add a Desktop SEA `push` to `main` now. Deferred. Schedule and
   pre-release reactivation cover `main` without that trigger.
 - Make the trusted aggregate required before producer proof.
   Rejected by CI-O3B and unchanged here.
 
-### 9.6 Staged migration
+### 9.11 Staged migration
 
 Each code stage is a separate pull request. Ruleset edits are Owner
 administrative actions. No agent edits repository settings.
 
-1. **Design.** This section. No workflow or Ruleset change. Current
-   six required Compatibility names stay.
-2. **Classifier and evaluator shadow.** Teach the classifier the
-   CI-O7 classes and teach the evaluator to record the expected
+1. **Design correction.** This section. No workflow, Ruleset, or
+   release-configuration change. Current six required Compatibility
+   names stay.
+2. **Classifier and evaluator shadow.** Teach the trusted
+   classifier the CI-O7 classes, including all `tests/**` paths as
+   platform-sensitive. Teach the evaluator to record the expected
    development or platform-sensitive set. All six jobs still run.
    Shadow output stays non-required. Fixtures cover docs-only,
-   platform-sensitive, unknown, missing base, and truncated diffs.
-3. **Additive full runs.** Add scheduled six-cell Compatibility and
-   scheduled Desktop SEA and Rust. Add a pre-release dispatch that
-   runs six Compatibility cells, Desktop SEA, Desktop Rust, and
-   CodeQL. Do not remove any current required name.
-4. **Observe.** Shadow classes must agree with the still-running six
-   jobs on representative development and platform-sensitive pull
-   requests and on `main`. Scheduled and pre-release runs must
-   succeed or fail closed. Producer provenance remains unproven, so
-   the aggregate stays non-required.
-5. **Owner Ruleset change.** After independent review of the
+   `tests/**`, platform-sensitive, unknown, missing base, and
+   truncated diffs. Pull-request shadow output still cannot
+   authorize cheaper execution.
+3. **Producer proof and required trusted gate.** Prove classifier
+   and evaluator producer provenance on this repository. The Owner
+   adds `Compatibility aggregate` as a required context while all
+   six Compatibility names remain required. Verify the gate on a
+   representative development pull request, a platform-sensitive
+   pull request, and `main`. If producer proof fails, stop and
+   retain full verification.
+4. **Additive full runs and one Desktop reactivation stage.** Add
+   daily `03:15` UTC six-cell Compatibility. In the same Desktop
+   stage, add scheduled Desktop Rust, delayed Desktop SEA, and
+   pre-release dispatch bound to an exact SHA. Do not add those
+   Desktop triggers again in a later stage. Do not remove any
+   current required name.
+5. **Observe hosted trigger evidence.** Shadow classes must agree
+   with the still-running six jobs on representative development
+   and platform-sensitive pull requests and on `main`. Collect
+   actual hosted evidence for a docs-only change, a `tests/**`
+   change, another platform-sensitive change, an unknown or
+   truncated fail-closed case, one scheduled run with the Desktop
+   SEA delay, and one pre-release dispatch on an exact SHA.
+   Simulated fixtures are not this evidence. The two-cell
+   development path stays inactive.
+6. **Owner Ruleset change.** After independent review of the hosted
    observation evidence, the Owner inspects every applicable
-   protection, keeps Ubuntu Node 22, Ubuntu Node 24, Governance, and
-   both CodeQL names required, and removes the four Windows and
-   macOS Compatibility names only in the same coordinated change
-   that leaves no skipped required job. If that coordination cannot
-   be done, retain the six required names.
-6. **Development execution change.** Only after stage 5, ordinary
-   development events run Ubuntu Node 22 and 24. Platform-sensitive,
-   scheduled, pre-release, and manual events still run all six
-   cells. macOS Node 24 still needs macOS Node 22 when those jobs
-   run.
-7. **Desktop trigger implementation.** Separate pull request. Add
-   schedule and pre-release reactivation. Keep CI-O4B path coverage.
-   Do not add a SEA `push` to `main` unless a later Owner decision
-   asks for it.
+   protection, keeps Ubuntu Node 22, Ubuntu Node 24, Governance,
+   both CodeQL names, and `Compatibility aggregate` required, and
+   removes the four Windows and macOS Compatibility names only in
+   the same coordinated change that leaves no skipped required job
+   and leaves the trusted gate enforcing six cells for every
+   platform-sensitive class. If that coordination cannot be done,
+   retain the six required names.
+7. **Development execution change.** Only after stages 3, 5, and 6,
+   ordinary development events may run Ubuntu Node 22 and 24 under
+   the required trusted gate. Platform-sensitive, scheduled,
+   pre-release, and manual events still run all six cells. macOS
+   Node 24 still needs macOS Node 22 when those jobs run.
+8. **Publication enforcement.** Separate later change. Bind
+   `release.yml` non-dry-run publication to successful pre-release
+   evidence for the exact dispatched SHA. This design does not
+   authorize that edit.
 
 Never remove a required check before its replacement evidence exists
-for that event class. Never start stage 6 while any Windows or macOS
-Compatibility name remains required.
+for that event class. Never start stage 7 while any Windows or macOS
+Compatibility name remains required, while `Compatibility aggregate`
+is not required, or while hosted trigger evidence is missing.
 
-### 9.7 Acceptance criteria
+### 9.12 Acceptance criteria
 
-Design acceptance for this pull request:
+Design acceptance for this correction pull request:
 
-- This section records the Owner direction, current versus proposed
-  diagrams, event classes, staged migration, rollback, Desktop
-  reactivation, and unresolved questions.
-- No workflow, Ruleset, classifier script, or evaluator script
-  changes.
+- This section records the Owner direction, the independent-review
+  findings, current versus proposed diagrams, event classes, the
+  trusted merge gate, producer provenance, exact-SHA pre-release
+  binding, one Desktop reactivation stage, the `03:15` UTC
+  schedule, `tests/**` classification, event-specific Verify Main,
+  hosted activation evidence, rollback, and preserved gates.
+- No workflow, Ruleset, classifier script, evaluator script, or
+  release-configuration change.
 - Current required checks remain the six Compatibility names,
   Governance, and both CodeQL names.
 
@@ -2380,28 +2601,39 @@ Later implementation acceptance:
 - Ubuntu Node 22 still runs coverage with unchanged thresholds.
 - Ordinary development pull requests still run the full Vitest
   suite on Ubuntu.
-- After stage 6, Windows and macOS Compatibility run on
+- `Compatibility aggregate` is required, producer-proven, and
+  fail-closed for platform-sensitive changes before any Windows or
+  macOS required name is removed.
+- Untrusted pull-request content never authorizes cheaper
+  execution.
+- After stage 7, Windows and macOS Compatibility run on
   platform-sensitive, scheduled, pre-release, and manual events.
-- Platform-sensitive fixtures start all six cells.
+- Every `tests/**` fixture starts all six cells in the first
+  implementation.
 - Unknown or incomplete detection fails closed to six cells.
 - A skipped still-required job is never used as a merge barrier.
 - Cancelled Windows or macOS jobs remain failures.
 - Governance and both CodeQL analyses remain required.
-- Pre-release validation runs six Compatibility cells, three-platform
-  Desktop SEA, and Desktop Rust before publication.
+- Pre-release validation runs on the exact release SHA and
+  publication fails closed without that bound evidence.
 - Desktop path-filter coverage from CI-O4B remains, unless a later
   Owner-approved fixture set proves a narrower filter.
-- Hosted evidence exists for one docs-only development change, one
-  platform-sensitive change, one scheduled run, and one pre-release
-  dispatch.
+- Daily full CI starts at `03:15` UTC, and Desktop SEA macOS does
+  not overlap Compatibility macOS.
+- Verify Main follows section 9.7 for the event class of the
+  actual `main` SHA.
+- Hosted trigger evidence from stage 5 exists before stage 7.
 
-### 9.8 Rollback
+### 9.13 Rollback
 
 1. Restore six-cell Compatibility on pull requests and `main`.
 2. Restore the four Windows and macOS required names if they were
    removed.
-3. Keep Ubuntu Node 22, Ubuntu Node 24, Governance, and CodeQL
-   required throughout.
+3. Keep Ubuntu Node 22, Ubuntu Node 24, Governance, CodeQL, and
+   `Compatibility aggregate` required until a fresh full run
+   succeeds. Remove the aggregate requirement only if the trusted
+   gate itself is being withdrawn, and only after six-cell
+   execution is restored.
 4. Verify a fresh full Compatibility run on `main` and both CodeQL
    analyses.
 5. Revert the CI-O7 implementation slice. Do not revert product code
@@ -2409,79 +2641,105 @@ Later implementation acceptance:
 6. Leave scheduled and pre-release jobs in place if they still add
    evidence; remove them only if they cause contention or false
    confidence.
+7. Restore the previous `release.yml` publication checks if the
+   later publication-enforcement slice is withdrawn. Do not publish
+   from an unbound SHA during rollback.
 
-### 9.9 Test strategy
+### 9.14 Test strategy
 
 This design pull request changes documentation only. Validate
-`pnpm docs:build`, documentation-boundary tests, `git diff --check`,
-and `pnpm verify`. Do not invent hosted timings.
+`pnpm docs:build`, `pnpm verify`, `pnpm verify:staged`, and
+`git diff --check`. Do not invent hosted timings.
 
 Later implementation tests, before workflow edits:
 
-- classifier fixtures for each event class and fail-closed case;
+- trusted classifier fixtures for each event class, every
+  `tests/**` path, and each fail-closed case;
 - evaluator fixtures that reject a development verdict when a
-  platform-sensitive path changed;
+  platform-sensitive path changed, including `tests/**`;
+- producer-spoofing fixtures for a same-named pull-request job,
+  commit status, or replayed check;
+- fixtures that reject pull-request shadow output as authorization
+  for cheaper execution;
 - workflow tests that keep six jobs while those names remain
   required;
-- Desktop reactivation fixtures for schedule, pre-release, path
-  match, docs-only skip, and truncated diff;
+- one Desktop reactivation fixture set for schedule delay,
+  pre-release exact SHA, path match, docs-only skip, and truncated
+  diff;
+- pre-release fixtures that reject evidence from another SHA;
+- publication fixtures that fail closed on missing or mismatched
+  bound evidence;
+- Verify Main fixtures for development, platform-sensitive,
+  scheduled, and pre-release events;
 - regression that cancelled or skipped required cells are not
   success.
 
-Existing behavior to preserve until stage 6: six Compatibility jobs,
+Existing behavior to preserve until stage 7: six Compatibility jobs,
 shadow checks, diagnostic trusted evaluator on default-branch pushes,
-CI-O1 static deduplication, sequential macOS jobs, and CI-O4B Desktop
-path filters.
+CI-O1 static deduplication, sequential macOS jobs, CI-O4B Desktop
+path filters, coverage thresholds, and current `release.yml`
+dispatch rules.
 
-### 9.10 Plan, RACI, SWOT, and RAID
+### 9.15 Plan, RACI, SWOT, and RAID
 
-RACI: the AI coding agent writes this design. The Independent
-Reviewer reviews it. The Project Owner approves or rejects
-implementation, performs any Ruleset change, and is the only merger.
-Security and CI review are consulted.
+RACI: the AI coding agent writes this design correction. The
+Independent Reviewer reviews it. The Project Owner approves or
+rejects implementation, performs any Ruleset change, and is the only
+merger. Security and CI review are consulted.
 
 SWOT: current six-cell required checks are a strength because they
 fail closed and already run the full suite on every supported cell.
 The weakness is development latency and hosted macOS acquisition on
-every change. The opportunity is an Ubuntu development path with
-scheduled, platform-sensitive, and pre-release cross-platform
-evidence. The threat is a platform regression landing on `main`
-between scheduled runs, or a Ruleset change that skips a still
-required job.
+every change. The opportunity is an Ubuntu development path with a
+trusted platform-sensitive merge gate and scheduled, platform-
+sensitive, and pre-release cross-platform evidence. The threat is a
+platform regression landing on `main` between scheduled runs, a
+Ruleset change that skips a still required job, or cheaper execution
+authorized by untrusted pull-request content.
 
 RAID:
 
 - Risk: platform regression on a development-only merge. Mitigation:
-  conservative platform-sensitive list, daily full schedule,
-  pre-release full matrix. Contingency: rollback to six required
-  cells.
+  conservative platform-sensitive list, including all `tests/**`,
+  daily full schedule, pre-release full matrix. Contingency:
+  rollback to six required cells.
 - Risk: skipped required Windows or macOS jobs report Success.
-  Mitigation: stage 5 before stage 6. Contingency: restore the six
-  names and six-cell runs.
+  Mitigation: required trusted gate before any name removal; stage 6
+  before stage 7. Contingency: restore the six names and six-cell
+  runs.
 - Risk: classifier false development class. Mitigation: fail closed
-  on unknown paths; default-branch policy. Contingency: force
-  platform-sensitive.
-- Risk: Desktop coverage loss. Mitigation: keep CI-O4B filters; add
-  schedule and pre-release; do not treat a non-started workflow as
-  passed.
+  on unknown paths; default-branch policy; producer provenance.
+  Contingency: force platform-sensitive.
+- Risk: untrusted pull-request content authorizes cheaper execution.
+  Mitigation: trusted classifier and evaluator only. Contingency:
+  retain six-cell required execution.
+- Risk: publication from a commit that lacks bound pre-release
+  evidence. Mitigation: exact-SHA binding and fail-closed
+  publication enforcement. Contingency: block publication.
+- Risk: Desktop coverage loss. Mitigation: keep CI-O4B filters; one
+  schedule and pre-release reactivation stage; do not treat a
+  non-started workflow as passed.
+- Risk: hosted macOS contention at `03:15` UTC. Mitigation: delay
+  Desktop SEA until Compatibility macOS finishes.
 - Issue: hosted macOS `runner_id` 0 cancellations. Scheduled and
   platform-sensitive macOS jobs still fail closed.
 - Dependency: independent review, Owner approval, Owner Ruleset
-  administration, hosted runner capacity.
+  administration, proven producer, hosted trigger evidence, hosted
+  runner capacity.
 
-Unresolved questions for review:
+Resolved review questions:
 
-- Confirm daily `03:15` UTC as the Compatibility and Desktop
-  schedule, or name another cadence.
-- Confirm whether `tests/**` outside process and packed-process
-  tests stay platform-sensitive in the first implementation.
-- Confirm that Verify Main for a development-only merge is Ubuntu
-  Node 22 and 24 until the next scheduled full run.
+- Daily full CI starts at `03:15` UTC.
+- Every `tests/**` change is platform-sensitive in the first
+  implementation.
+- Verify Main is event-specific, as section 9.7 records.
 
-### 9.11 Stop gate
+### 9.16 Stop gate
 
 This proposal does not authorize workflow edits, Ruleset edits,
-reduced-mode activation, a Desktop SEA `push` to `main`, merge of
-this design, or P2.B20. Independent review is required. After
-approval, implementation stays in separate pull requests that follow
-section 9.6.
+release-configuration edits, reduced-mode activation, a Desktop SEA
+`push` to `main`, merge of this design, or P2.B20. Independent
+review is required. After approval, implementation stays in separate
+pull requests that follow section 9.11. The two-cell development
+path stays inactive until the trusted gate is required, producer
+provenance is proven, and hosted trigger evidence exists.
