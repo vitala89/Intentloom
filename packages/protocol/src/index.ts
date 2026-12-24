@@ -30,15 +30,14 @@ import { ProtocolValidationError, WORKSPACE_DAEMON_REQUEST_METHODS, parseWorkspa
 // prettier-ignore
 import type { ApprovedApplyRequest, ApprovedApplyExecutionResult } from "./approved-apply.js";
 // prettier-ignore
-import type { CapabilityClassification, DaemonCapability, DaemonLimits, DaemonInfoResult, DaemonInfoRequest, DaemonInfoResponse } from "./daemon.js";
+import type { DaemonInfoRequest, DaemonInfoResponse } from "./daemon.js";
 // prettier-ignore
-import type { ProjectDiffParams, ProjectDiffChange, ProjectDiffResult, ProjectDiffRequest, ProjectDiffResponse } from "./diff.js";
+import type { ProjectDiffRequest, ProjectDiffResponse } from "./diff.js";
 import { projectHealthParams } from "./project-health-params.js";
 import {
   isObject,
   positiveInteger,
   requestId,
-  stringArray,
   stringValue,
 } from "./protocol-value/protocol-value.js";
 import type {
@@ -441,6 +440,24 @@ import type {
   ProjectTimelineRequest,
   ProjectTimelineResponse,
 } from "./daemon-read/daemon-read-project-timeline.js";
+export {
+  createDaemonInfoRequest,
+  createDaemonInfoResponse,
+  createProjectDiffRequest,
+  createProjectDiffResponse,
+  parseDaemonInfoResponse,
+  parseProjectDiffResponse,
+} from "./daemon-read/daemon-read-info.js";
+export {
+  parseQualityCatalogResponse,
+  parseQualityCheckersResponse,
+  parseQualityGraphResponse,
+  parseQualityStandardsResponse,
+} from "./daemon-read/daemon-read-quality.js";
+import {
+  createDaemonInfoRequest,
+  createProjectDiffRequest,
+} from "./daemon-read/daemon-read-info.js";
 
 import type {
   QualityCatalogRequest,
@@ -451,7 +468,6 @@ import type {
   QualityGraphResponse,
   QualityStandardsRequest,
   QualityStandardsResponse,
-  QualityViewmodelPayload,
 } from "./engineering-quality/daemon-rpc.js";
 import {
   createQualityCatalogRequest,
@@ -704,45 +720,6 @@ export type DaemonResponse =
   | SpecializedPacksCatalogResponse
   | SpecializedPacksDetectResponse
   | WorkspaceDaemonResponse;
-
-export function createDaemonInfoRequest(
-  id: RequestId,
-  clientProtocolVersion: number = PROTOCOL_VERSION,
-): DaemonInfoRequest {
-  if (!Number.isInteger(clientProtocolVersion) || clientProtocolVersion < 1)
-    throw new ProtocolValidationError(
-      -32602,
-      "clientProtocolVersion must be a positive integer",
-    );
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: DAEMON_INFO_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      clientProtocolVersion,
-    },
-  };
-}
-
-export function createProjectDiffRequest(
-  id: RequestId,
-  params: Omit<ProjectDiffParams, "protocolVersion">,
-): ProjectDiffRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: PROJECT_DIFF_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      root: params.root,
-      ...(params.profile !== undefined ? { profile: params.profile } : {}),
-      ...(params.adapters !== undefined
-        ? { adapters: [...params.adapters] }
-        : {}),
-    },
-  };
-}
 
 export function createSecurityAuditRequest(
   id: RequestId,
@@ -1122,42 +1099,6 @@ export function parseSerializedRequest(serialized: string): DaemonRequest {
   return parseDaemonRequest(parsed);
 }
 
-export function createDaemonInfoResponse(
-  id: RequestId,
-  result: Omit<DaemonInfoResult, "protocolVersion">,
-): DaemonInfoResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      daemonVersion: result.daemonVersion,
-      capabilities: result.capabilities.map((capability) => ({
-        ...capability,
-      })),
-      limits: { ...result.limits },
-      compatibility: { ...result.compatibility },
-    },
-  };
-}
-
-export function createProjectDiffResponse(
-  id: RequestId,
-  result: Omit<ProjectDiffResult, "protocolVersion">,
-): ProjectDiffResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      operationVersion: 1,
-      root: result.root,
-      changes: result.changes.map((change) => ({ ...change })),
-      diagnostics: [...result.diagnostics],
-    },
-  };
-}
-
 export function createSecurityAuditResponse(
   id: RequestId,
   result: Omit<SecurityAuditResult, "protocolVersion">,
@@ -1297,201 +1238,6 @@ export function createSessionGetResponse(
       session: result.session,
     },
   };
-}
-
-export function parseDaemonInfoResponse(value: unknown): DaemonInfoResponse {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  if (!isObject(value.result))
-    throw new ProtocolValidationError(-32600, "result must be an object");
-  if (value.result.protocolVersion !== PROTOCOL_VERSION)
-    throw new ProtocolValidationError(-32602, "unsupported protocol version");
-  const daemonVersion = stringValue(
-    value.result.daemonVersion,
-    "daemonVersion",
-  );
-  if (!Array.isArray(value.result.capabilities))
-    throw new ProtocolValidationError(-32602, "capabilities must be an array");
-  const capabilities: readonly DaemonCapability[] =
-    value.result.capabilities.map((capability) => {
-      if (!isObject(capability))
-        throw new ProtocolValidationError(
-          -32602,
-          "capability must be an object",
-        );
-      const classification = stringValue(
-        capability.classification,
-        "capability classification",
-      );
-      if (classification !== "read-only" && classification !== "mutating")
-        throw new ProtocolValidationError(
-          -32602,
-          "invalid capability classification",
-        );
-      return {
-        method: stringValue(capability.method, "capability method"),
-        operation: stringValue(capability.operation, "capability operation"),
-        classification: classification as CapabilityClassification,
-      };
-    });
-  if (!isObject(value.result.limits))
-    throw new ProtocolValidationError(-32602, "limits must be an object");
-  const limits = value.result.limits;
-  const limit = (field: keyof DaemonLimits): number => {
-    const valueForField = limits[field];
-    if (
-      typeof valueForField !== "number" ||
-      !Number.isInteger(valueForField) ||
-      valueForField < 1
-    )
-      throw new ProtocolValidationError(
-        -32602,
-        `${field} must be a positive integer`,
-      );
-    return valueForField;
-  };
-  if (!isObject(value.result.compatibility))
-    throw new ProtocolValidationError(
-      -32602,
-      "compatibility must be an object",
-    );
-  const status = stringValue(
-    value.result.compatibility.status,
-    "compatibility status",
-  );
-  if (status !== "compatible" && status !== "incompatible")
-    throw new ProtocolValidationError(-32602, "invalid compatibility status");
-  const clientProtocolVersion =
-    value.result.compatibility.clientProtocolVersion;
-  const daemonProtocolVersion =
-    value.result.compatibility.daemonProtocolVersion;
-  if (
-    typeof clientProtocolVersion !== "number" ||
-    !Number.isInteger(clientProtocolVersion) ||
-    clientProtocolVersion < 1 ||
-    daemonProtocolVersion !== PROTOCOL_VERSION
-  )
-    throw new ProtocolValidationError(-32602, "invalid compatibility versions");
-  return createDaemonInfoResponse(id, {
-    daemonVersion,
-    capabilities,
-    limits: {
-      maxMessageBytes: limit("maxMessageBytes"),
-      maxResponseBytes: limit("maxResponseBytes"),
-      maxConnections: limit("maxConnections"),
-      requestTimeoutMs: limit("requestTimeoutMs"),
-    },
-    compatibility: {
-      status,
-      clientProtocolVersion,
-      daemonProtocolVersion,
-      ...(typeof value.result.compatibility.reason === "string"
-        ? { reason: value.result.compatibility.reason }
-        : {}),
-    },
-  });
-}
-
-function parseQualityResponse(value: unknown): JsonRpcSuccess<{
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly viewmodel: QualityViewmodelPayload;
-}> {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  if (!isObject(value.result))
-    throw new ProtocolValidationError(-32600, "result must be an object");
-  if (value.result.protocolVersion !== PROTOCOL_VERSION)
-    throw new ProtocolValidationError(-32602, "unsupported protocol version");
-  if (!isObject(value.result.viewmodel))
-    throw new ProtocolValidationError(-32602, "viewmodel must be an object");
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      viewmodel: value.result.viewmodel,
-    },
-  };
-}
-
-export function parseQualityStandardsResponse(
-  value: unknown,
-): QualityStandardsResponse {
-  return parseQualityResponse(value) as QualityStandardsResponse;
-}
-
-export function parseQualityCatalogResponse(
-  value: unknown,
-): QualityCatalogResponse {
-  return parseQualityResponse(value) as QualityCatalogResponse;
-}
-
-export function parseQualityCheckersResponse(
-  value: unknown,
-): QualityCheckersResponse {
-  return parseQualityResponse(value) as QualityCheckersResponse;
-}
-
-export function parseQualityGraphResponse(
-  value: unknown,
-): QualityGraphResponse {
-  return parseQualityResponse(value) as QualityGraphResponse;
-}
-
-export function parseProjectDiffResponse(value: unknown): ProjectDiffResponse {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  if (!isObject(value.result))
-    throw new ProtocolValidationError(-32600, "result must be an object");
-  if (
-    value.result.protocolVersion !== PROTOCOL_VERSION ||
-    value.result.operationVersion !== 1
-  )
-    throw new ProtocolValidationError(
-      -32602,
-      "unsupported project diff version",
-    );
-  if (!Array.isArray(value.result.changes))
-    throw new ProtocolValidationError(-32602, "changes must be an array");
-  const changes = value.result.changes.map((change) => {
-    if (!isObject(change))
-      throw new ProtocolValidationError(-32602, "change must be an object");
-    const kind = stringValue(change.kind, "change kind");
-    if (
-      ![
-        "create",
-        "update",
-        "conflict",
-        "modified",
-        "missing",
-        "stale",
-        "security-error",
-      ].includes(kind)
-    )
-      throw new ProtocolValidationError(-32602, "invalid change kind");
-    if (change.content !== undefined && typeof change.content !== "string")
-      throw new ProtocolValidationError(
-        -32602,
-        "change content must be a string",
-      );
-    return {
-      path: stringValue(change.path, "change path"),
-      kind: kind as ProjectDiffChange["kind"],
-      reason: stringValue(change.reason, "change reason"),
-      ...(typeof change.content === "string"
-        ? { content: change.content }
-        : {}),
-    };
-  });
-  return createProjectDiffResponse(id, {
-    operationVersion: 1,
-    root: stringValue(value.result.root, "root"),
-    changes,
-    diagnostics: stringArray(value.result.diagnostics, "diagnostics"),
-  });
 }
 
 export type NeutronSubagentRole =

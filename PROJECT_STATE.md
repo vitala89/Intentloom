@@ -120,7 +120,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI characterization stabilization awaits independent review.**
+1. **P2.B19 Daemon Info, Project Diff, and Quality extraction awaits
+   independent review**
+   ([PR #769](https://github.com/vitala89/Intentloom/pull/769)).
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    records CI-O1 through CI-O6 as merged. All six Compatibility jobs
    remain required. CI-O3B stays diagnostic-only. Trusted evaluation
@@ -132,18 +134,19 @@ before a new release or implementation milestone is declared complete.
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
    P2.B18 Timeline, Doctor, and Inspect extraction merged as
    [PR #765](https://github.com/vitala89/Intentloom/pull/765) on
-   `2b91be75`. Compatibility on that SHA failed: Ubuntu Node 22
-   coverage timed out sixteen characterization metrics locks, and
-   macOS Node 22 was cancelled with `runner_id` 0. The metrics
-   line-lookup correction is
-   [PR #768](https://github.com/vitala89/Intentloom/pull/768). The
+   `2b91be75`. The metrics line-lookup correction merged as
+   [PR #768](https://github.com/vitala89/Intentloom/pull/768) on
+   `d8c424ea`. Compatibility and the trusted evaluator on that
+   SHA succeeded after a full rerun. The
    macOS runner stabilization design merged in
    [PR #766](https://github.com/vitala89/Intentloom/pull/766).
    The partial-rerun evidence fix merged in
    [PR #767](https://github.com/vitala89/Intentloom/pull/767) and
-   does not create hosted macOS capacity. Do not start B19–B22,
-   P3 through P6, Undo U4, Desktop Undo U5, or AFS-6 until the
-   Owner asks.
+   does not create hosted macOS capacity. A partial Compatibility
+   rerun still fails the trusted evaluator because current-attempt
+   artifacts must include both change-impact and the aggregate.
+   Do not start B20–B22, P3 through P6, Undo U4, Desktop Undo U5,
+   or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
@@ -185,11 +188,10 @@ before a new release or implementation milestone is declared complete.
   fails. Record them as failures and recover with a full rerun; do
   not count them as passes. The partial-rerun evidence fix is on
   `main`. Hosted macOS acquisition can still cancel a required job.
-- Ubuntu Node 22 coverage on `2b91be75` timed out sixteen protocol
-  characterization metrics locks after the B18 barrel token count
-  rose. The line-lookup correction is
-  [PR #768](https://github.com/vitala89/Intentloom/pull/768) and is
-  not yet on `main`.
+- The trusted Compatibility evaluator requires current-attempt
+  `change-impact` and `compatibility-aggregate` artifacts. A
+  partial rerun can succeed all six cells and still fail closed.
+  Recover with a full rerun of the Compatibility workflow.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.
