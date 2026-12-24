@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Design proposal only. Independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-development-fast-path`.
+- **Branch / PR:** `cursor/ci-development-fast-path-c325`,
+  [PR #770](https://github.com/vitala89/Intentloom/pull/770).
 - **Objective:** Update the existing CI architecture with the
   Owner-approved development fast path. Do not change
   workflows, Rulesets, or PR #769.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner
   approval are required before any implementation. Do not
   merge or start P2.B20.
-- **Next first action:** Independent review of the CI-O7
-  design pull request. Do not edit workflows or Rulesets.
+- **Next first action:** Independent review of
+  [PR #770](https://github.com/vitala89/Intentloom/pull/770).
+  Do not edit workflows or Rulesets.
 
 ### 2026-12-24, P2.B19 daemon info precedence correction
 
