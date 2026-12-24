@@ -51,8 +51,9 @@ jobs:
             --output change-impact.json
           node --input-type=commonjs -e \
             'const fs=require("node:fs"); const d=JSON.parse(fs.readFileSync("change-impact.json","utf8")); console.log("riskClass="+d.riskClass); console.log("executionPolicy="+d.executionPolicy); console.log("reducedModeActive="+d.reducedModeActive); console.log("reasons="+d.reasons.join("; "));'
-      # Attempt is part of artifact identity so a workflow rerun cannot
-      # download stale evidence from a prior attempt of the same run.
+      # Attempt stays in the artifact name. A partial rerun may reuse the
+      # successful Change impact job, so the aggregate selects the artifact
+      # from the attempt that actually uploaded it.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: change-impact-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
@@ -170,22 +171,43 @@ jobs:
             HEAD_SHA="${{ github.sha }}"
           fi
           printf 'head=%s\n' "$HEAD_SHA" >> "$GITHUB_OUTPUT"
-      - name: Download change-impact evidence
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
-        with:
-          name: change-impact-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
-          path: evidence
-      - name: Fetch workflow jobs
+      - name: Fetch workflow run, jobs, and artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          api="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           curl -fsSL \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
-            > jobs.json
+            "$api" > run.json
+          curl -fsSL \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$api/jobs?per_page=100" > jobs.json
+          curl -fsSL \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$api/artifacts?per_page=100" > artifacts.json
+      - name: Select change-impact evidence
+        id: evidence
+        run: |
+          set -euo pipefail
+          node scripts/compatibility-change-impact-artifact.mjs \
+            --artifacts artifacts.json \
+            --jobs jobs.json \
+            --run run.json \
+            --run-id "${GITHUB_RUN_ID}" \
+            --run-attempt "${GITHUB_RUN_ATTEMPT}" \
+            --sha "${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - name: Download change-impact evidence
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: ${{ steps.evidence.outputs.name }}
+          path: evidence
       - name: Evaluate aggregate Compatibility gate
         env:
           HEAD_SHA: ${{ steps.refs.outputs.head }}
@@ -195,6 +217,7 @@ jobs:
             --head "$HEAD_SHA" \
             --run-id "${GITHUB_RUN_ID}" \
             --run-attempt "${GITHUB_RUN_ATTEMPT}" \
+            --run run.json \
             --repository "${GITHUB_REPOSITORY}" \
             --jobs jobs.json \
             --change-impact evidence/change-impact.json \

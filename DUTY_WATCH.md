@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-23, partial-rerun change-impact evidence
+
+- **Status:** partial. Owner approved the stabilization design.
+  Implementation is on a separate branch. Independent review
+  and hosted validation remain pending.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `fix/compatibility-partial-rerun-evidence`,
+  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
+- **Objective:** Let a partial Compatibility rerun find the
+  change-impact artifact uploaded by the reused successful job,
+  without treating a cancelled macOS job as success.
+- **Completed:** The aggregate selects the current artifact, or
+  the prior artifact only when Change impact finished before the
+  current attempt started. Missing current evidence after a
+  same-attempt Change impact run still fails closed. Required
+  job names, action pins, and the Ruleset are unchanged.
+- **Validation:** Focused regression tests are in
+  `tests/compatibility-partial-rerun-evidence.test.ts`. Full
+  hosted CI belongs in the pull request.
+- **Not completed / risks:** This fix does not assign a hosted
+  macOS runner. A cancelled macOS job still fails the required
+  checks. Do not merge or start P2.B19.
+- **Next first action:** Record hosted Compatibility on
+  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
+  Recover a macOS acquisition cancellation with Re-run all jobs.
+
 ### 2026-12-22, CI-O3B diagnostic scheduling follow-up
 
 - **Status:** partial. Owner authorized the diagnostic scheduling fix;
@@ -327,26 +353,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #758](https://github.com/vitala89/Intentloom/pull/758). Do
   not merge or start B13.
-
-### 2026-12-20, P2.B11 characterization coverage correction
-
-- **Status:** partial. Coverage on PR #757; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-persistent-memory`,
-  [PR #757](https://github.com/vitala89/Intentloom/pull/757).
-- **Objective:** Lock missing required-field rejections for
-  Persistent Memory items without changing production behavior.
-- **Completed:** Added empty, missing, non-string, and null
-  fixtures for `projectId`, `provenance`, `createdAt`, and
-  `updatedAt`, plus exact `-32602` messages and field
-  precedence. The same fixtures passed against pre-extraction
-  `a4698717` and the extracted module.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 464/3902; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Production
-  validators unchanged. Do not start B12.
-- **Next first action:** Independent review of PR #757. Do
-  not merge or start B12.
