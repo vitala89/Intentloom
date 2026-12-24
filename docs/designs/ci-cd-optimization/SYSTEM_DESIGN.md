@@ -2111,3 +2111,9 @@ After each implementation PR: independent review, Owner merge, Verify
 Main. Resume P2.B8 only after Owner acceptance of CI-O6 closure or
 an explicit Owner decision to defer remaining optimizations with
 existing full gates.
+
+macOS acquisition cancellations observed after CI-O6, including
+Compatibility run 51227668883, are recorded in the proposed
+[macOS runner stabilization design](../ci-macos-runner-stabilization/SYSTEM_DESIGN.md).
+That proposal does not authorize a workflow change, a Ruleset edit,
+reduced mode, or a check-name change.
