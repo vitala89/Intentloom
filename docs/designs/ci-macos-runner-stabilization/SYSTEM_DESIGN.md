@@ -315,3 +315,8 @@ capacity cancellations as product failures or, worse, as passes.
 Stop here. Do not implement, do not modify pull request #765, do not
 merge, and do not start P2.B19 until the Project Owner approves this
 design.
+
+The later CI-O7 proposal in
+[CI/CD optimization](../ci-cd-optimization/SYSTEM_DESIGN.md#9-ci-o7--development-fast-path-proposal)
+does not change the six required Compatibility jobs until that
+design is approved and a staged implementation lands.
