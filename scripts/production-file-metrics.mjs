@@ -42,14 +42,29 @@ function splitSourceLines(source) {
   return lines;
 }
 
-function lineNumberAt(source, offset) {
-  let line = 0;
-  for (let index = 0; index < offset && index < source.length; index += 1) {
+// Token-by-token scans of high-token files cannot afford a linear walk per offset.
+function lineStarts(source) {
+  const starts = [0];
+  for (let index = 0; index < source.length; index += 1) {
     if (source.charCodeAt(index) === 10) {
-      line += 1;
+      starts.push(index + 1);
     }
   }
-  return line;
+  return starts;
+}
+
+function lineNumberAt(starts, offset) {
+  let low = 0;
+  let high = starts.length - 1;
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2);
+    if (starts[mid] <= offset) {
+      low = mid;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return low;
 }
 
 function markLineRange(lineKinds, startLine, endLine, kind) {
@@ -111,6 +126,7 @@ function countJsTsMetrics(source, extension) {
   const lines = splitSourceLines(source);
   const physicalLines = lines.length;
   const lineKinds = Array.from({ length: lines.length }, () => "unknown");
+  const starts = lineStarts(source);
 
   const languageVariant = languageVariantForExtension(extension);
   const scanner = createScanner(false, languageVariant, source);
@@ -124,8 +140,8 @@ function countJsTsMetrics(source, extension) {
       pos += 1;
       continue;
     }
-    const startLine = lineNumberAt(source, start);
-    const endLine = lineNumberAt(source, Math.max(start, end - 1));
+    const startLine = lineNumberAt(starts, start);
+    const endLine = lineNumberAt(starts, Math.max(start, end - 1));
     if (token === END_OF_FILE) {
       break;
     }
@@ -159,10 +175,11 @@ function countRustMetrics(source) {
   const lines = splitSourceLines(source);
   const physicalLines = lines.length;
   const lineKinds = Array.from({ length: lines.length }, () => "unknown");
+  const starts = lineStarts(source);
   let index = 0;
 
   while (index < source.length) {
-    const startLine = lineNumberAt(source, index);
+    const startLine = lineNumberAt(starts, index);
     const character = source[index];
     const next = source[index + 1];
 
@@ -182,7 +199,7 @@ function countRustMetrics(source) {
       markLineRange(
         lineKinds,
         startLine,
-        lineNumberAt(source, Math.max(index, endIndex - 1)),
+        lineNumberAt(starts, Math.max(index, endIndex - 1)),
         "comment",
       );
       index = endIndex;
@@ -208,7 +225,7 @@ function countRustMetrics(source) {
       markLineRange(
         lineKinds,
         startLine,
-        lineNumberAt(source, Math.max(index - 1, 0)),
+        lineNumberAt(starts, Math.max(index - 1, 0)),
         "comment",
       );
       continue;
@@ -230,7 +247,7 @@ function countRustMetrics(source) {
       markLineRange(
         lineKinds,
         startLine,
-        lineNumberAt(source, Math.max(index - 1, 0)),
+        lineNumberAt(starts, Math.max(index - 1, 0)),
         "code",
       );
       continue;
@@ -252,7 +269,7 @@ function countRustMetrics(source) {
       markLineRange(
         lineKinds,
         startLine,
-        lineNumberAt(source, Math.max(index - 1, 0)),
+        lineNumberAt(starts, Math.max(index - 1, 0)),
         "code",
       );
       continue;
@@ -289,7 +306,7 @@ function countRustMetrics(source) {
       markLineRange(
         lineKinds,
         startLine,
-        lineNumberAt(source, Math.max(index - 1, 0)),
+        lineNumberAt(starts, Math.max(index - 1, 0)),
         "code",
       );
       continue;
@@ -317,7 +334,7 @@ function countRustMetrics(source) {
         markLineRange(
           lineKinds,
           startLine,
-          lineNumberAt(source, Math.max(cursor - 1, 0)),
+          lineNumberAt(starts, Math.max(cursor - 1, 0)),
           "code",
         );
         index = cursor;
@@ -336,7 +353,7 @@ function countRustMetrics(source) {
       markLineRange(
         lineKinds,
         startLine,
-        lineNumberAt(source, Math.max(cursor - 1, index)),
+        lineNumberAt(starts, Math.max(cursor - 1, index)),
         "code",
       );
       index = cursor;

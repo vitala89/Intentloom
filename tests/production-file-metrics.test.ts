@@ -281,6 +281,23 @@ describe("production file budget governance", () => {
     ).toBe(true);
   });
 
+  it("counts a high-token re-export barrel without changing line kinds", () => {
+    const source = Array.from(
+      { length: 800 },
+      (_, index) => `export { name${index} } from "./mod-${index}.js";`,
+    ).join("\n");
+    const metrics = measureProductionSource(
+      source,
+      "packages/example/src/index.ts",
+    );
+    expect(metrics).toEqual({
+      physicalLines: 800,
+      blankLines: 0,
+      commentOnlyLines: 0,
+      effectiveCodeLines: 800,
+    });
+  });
+
   it("returns deterministic results across repeated runs", () => {
     const source = [
       "// header",
