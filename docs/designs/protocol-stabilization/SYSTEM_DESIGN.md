@@ -62,8 +62,18 @@ scheduling follow-up merged as
 `d21fa62e16d14b6921f85df409477c063ba739ae`. Verify Main on that
 SHA succeeded, including Compatibility and the trusted evaluator.
 The Owner authorized P2.B18 after that verification. B18 Timeline,
-Doctor, and Inspect extraction is implemented on the review
-branch and awaits independent review. B19–B22 have not started.
+Doctor, and Inspect extraction merged as
+[PR #765](https://github.com/vitala89/Intentloom/pull/765) on
+`2b91be75fcf8de8558437f945f7e33226005ede1`. The metrics
+line-lookup correction merged as
+[PR #768](https://github.com/vitala89/Intentloom/pull/768) on
+`d8c424ea416d7b218db1dae3e10b113d6c681422`. Verify Main on that
+SHA succeeded after a full Compatibility rerun, including the
+trusted evaluator. The Owner
+authorized P2.B19 after that verification. B19 Daemon Info,
+Project Diff, and Quality extraction is implemented on the
+review branch and awaits independent review. B20–B22 have not
+started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

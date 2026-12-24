@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-24, P2.B19 daemon-read info and quality extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-daemon-read-info`.
+- **Objective:** Extract Revision 4 B19 Daemon Info, Project
+  Diff, and Quality response parsers after main `d8c424ea`
+  is green.
+- **Completed:** Characterized accepted payloads, defaults,
+  rejection codes, messages, and precedence. Moved factories
+  and parsers to `daemon-read/daemon-read-info.ts` (243/252)
+  and `daemon-read/daemon-read-quality.ts` (53/58). Split
+  `parseDaemonInfoResponse` into named checks. Kept
+  `parseQualityResponse` private. Barrel is 1267/1322.
+  Shared dispatch and Neutron stay in the barrel.
+- **Validation:** Characterization suites; `cyclesForRoot`
+  both modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 500/3988 passed, 3 skipped;
+  `pnpm docs:build`. Hosted CI belongs on the pull request.
+- **Not completed / risks:** Owner merges only. A partial
+  Compatibility rerun still fails the trusted evaluator.
+  Do not start B20.
+- **Next first action:** Independent review of the B19 pull
+  request on `refactor/protocol-daemon-read-info`. Do not
+  merge or start B20.
+
 ### 2026-12-24, characterization metrics scan stabilization
 
 - **Status:** partial. Correction on branch; independent review
@@ -294,31 +321,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #763](https://github.com/vitala89/Intentloom/pull/763). Do
   not merge or start B18.
-
-### 2026-12-22, P2.B16 mutation plan and procedural memory extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-skill-proposal`,
-  [PR #762](https://github.com/vitala89/Intentloom/pull/762).
-- **Objective:** Complete Revision 4 B16 baseline range
-  1799–2076, including mutation plan and procedural memory.
-- **Completed:** Moved `SkillMutationPlan` and
-  `validateSkillMutationPlan` to `skill/skill-proposal.ts`
-  (181/195). Moved `ProceduralMemorySummary` and
-  `ProceduralMemoryInspection` to `skill/skill-evaluation.ts`
-  (112/123). Kept named root re-exports and public validation
-  behavior. `skill-evaluation.ts` imports `SkillProposal` from
-  `skill-proposal.ts`. Skill catalog and Neutron stay. Barrel
-  is 2039/2143.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 486/3947; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  mutation `targetState` casts remain by design. Do not start
-  B17.
-- **Next first action:** Independent review of
-  [PR #762](https://github.com/vitala89/Intentloom/pull/762). Do
-  not merge or start B17.
