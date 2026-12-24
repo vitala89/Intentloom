@@ -81,8 +81,9 @@ B15 merged as [PR #761](https://github.com/vitala89/Intentloom/pull/761).
 B16 merged as [PR #762](https://github.com/vitala89/Intentloom/pull/762).
 B17 merged as [PR #763](https://github.com/vitala89/Intentloom/pull/763).
 B18 merged as [PR #765](https://github.com/vitala89/Intentloom/pull/765).
-B19 is on the review branch. B20–B22, P3 through P6, Undo U4, Desktop
-Undo U5, and AFS-6 stay unstarted.
+B19 merged as [PR #769](https://github.com/vitala89/Intentloom/pull/769).
+B20–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 stay
+unstarted.
 
 ## 15. What this PR does not do
 

@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-24, CI-O7 development fast path design
+
+- **Status:** partial. Design proposal only. Independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `cursor/ci-development-fast-path-c325`,
+  [PR #770](https://github.com/vitala89/Intentloom/pull/770).
+- **Objective:** Update the existing CI architecture with the
+  Owner-approved development fast path. Do not change
+  workflows, Rulesets, or PR #769.
+- **Completed:** Confirmed `main` is `6cc35131` after B19
+  merged. Recorded CI-O7 in
+  `docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md`:
+  Ubuntu Node 22 and 24 stay mandatory development checks;
+  Windows and macOS move to scheduled, platform-sensitive,
+  and pre-release execution after a staged Ruleset,
+  classifier, and evaluator migration. Desktop reactivation,
+  rollback, and acceptance criteria are in that section.
+- **Validation:** `pnpm docs:build` passed.
+  Documentation-boundary tests 7/7. `pnpm verify` 501
+  files, 3991 tests passed, 3 skipped. Current required
+  checks remain the six Compatibility jobs.
+- **Not completed / risks:** Independent review and Owner
+  approval are required before any implementation. Do not
+  merge or start P2.B20.
+- **Next first action:** Independent review of
+  [PR #770](https://github.com/vitala89/Intentloom/pull/770).
+  Do not edit workflows or Rulesets.
+
 ### 2026-12-24, P2.B19 daemon info precedence correction
 
 - **Status:** partial. Correction on branch; independent
@@ -291,29 +320,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Owner review of
   [PR #766](https://github.com/vitala89/Intentloom/pull/766).
   Do not change Compatibility until that approval.
-
-### 2026-12-22, CI-O3B diagnostic scheduling follow-up
-
-- **Status:** partial. Owner authorized the diagnostic scheduling fix;
-  independent review and hosted validation remain pending.
-- **Agent/tool:** ChatGPT.
-- **Branch / PR:** `ci/compatibility-diagnostic-noise`.
-- **Objective:** Stop recurring unverified PR-head status publication
-  while retaining full Compatibility and trusted main-push evaluation.
-- **Completed:** Confirmed PR #763 merged as `c8aa48b4`; its six
-  Compatibility cells and both shadow jobs passed. The trusted evaluator
-  failed on missing independent merge provenance. Added a job-level
-  restriction to same-repository default-branch pushes and matching
-  workflow regression assertion. Required checks, evaluator policy,
-  permissions and reduced mode remain unchanged.
-- **Validation:** Local YAML parse and structural diff passed. Full
-  `pnpm verify` and staged gates unavailable in this environment
-  because repository checkout failed. Owner authorized the Draft PR
-  with hosted validation instead; CI evidence remains pending.
-- **Not completed / risks:** Merge requires Owner review. The old
-  default-branch evaluator can still publish failure before this PR
-  merges; new PR and main-push behavior needs post-merge evidence.
-  Verify Main for P2.B17 was queued at the last check.
-- **Next first action:** Review the CI follow-up PR, validate its hosted
-  checks, and verify default-branch and PR trigger behavior after merge.
-  Do not start P2.B18.

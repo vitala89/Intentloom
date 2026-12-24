@@ -120,33 +120,22 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B19 Daemon Info, Project Diff, and Quality extraction awaits
-   independent review**
-   ([PR #769](https://github.com/vitala89/Intentloom/pull/769)).
+1. **CI-O7 development fast path design awaits independent review.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-   records CI-O1 through CI-O6 as merged. All six Compatibility jobs
-   remain required. CI-O3B stays diagnostic-only. Trusted evaluation
-   is limited to default-branch pushes
+   records CI-O1 through CI-O6 as merged and proposes CI-O7 in
+   section 9. All six Compatibility jobs remain required until that
+   design is approved and a later staged implementation lands.
+   CI-O3B stays diagnostic-only. Trusted evaluation is limited to
+   default-branch pushes
    ([PR #764](https://github.com/vitala89/Intentloom/pull/764),
    `d21fa62e`). Reduced mode, the 20% reduced-mode target, and
    Ruleset migration stay deferred. Do not add a Desktop SEA
    main-push trigger. Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   P2.B18 Timeline, Doctor, and Inspect extraction merged as
-   [PR #765](https://github.com/vitala89/Intentloom/pull/765) on
-   `2b91be75`. The metrics line-lookup correction merged as
-   [PR #768](https://github.com/vitala89/Intentloom/pull/768) on
-   `d8c424ea`. Compatibility and the trusted evaluator on that
-   SHA succeeded after a full rerun. The
-   macOS runner stabilization design merged in
-   [PR #766](https://github.com/vitala89/Intentloom/pull/766).
-   The partial-rerun evidence fix merged in
-   [PR #767](https://github.com/vitala89/Intentloom/pull/767) and
-   does not create hosted macOS capacity. A partial Compatibility
-   rerun still fails the trusted evaluator because current-attempt
-   artifacts must include both change-impact and the aggregate.
-   Do not start B20–B22, P3 through P6, Undo U4, Desktop Undo U5,
-   or AFS-6 until the Owner asks.
+   P2.B19 Daemon Info, Project Diff, and Quality extraction merged
+   as [PR #769](https://github.com/vitala89/Intentloom/pull/769) on
+   `6cc35131`. Do not start B20–B22, P3 through P6, Undo U4,
+   Desktop Undo U5, or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
