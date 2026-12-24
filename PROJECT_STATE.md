@@ -120,7 +120,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B18 awaits independent review.**
+1. **CI characterization stabilization awaits independent review.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
    records CI-O1 through CI-O6 as merged. All six Compatibility jobs
    remain required. CI-O3B stays diagnostic-only. Trusted evaluation
@@ -130,12 +130,13 @@ before a new release or implementation milestone is declared complete.
    Ruleset migration stay deferred. Do not add a Desktop SEA
    main-push trigger. Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   P2.B17 merged
-   ([PR #763](https://github.com/vitala89/Intentloom/pull/763)).
-   P2.B18 Timeline, Doctor, and Inspect extraction is open as
-   [PR #765](https://github.com/vitala89/Intentloom/pull/765) and is
-   not merged. Compatibility on `2474b8b6` succeeded, including both
-   macOS jobs. The macOS runner stabilization design merged in
+   P2.B18 Timeline, Doctor, and Inspect extraction merged as
+   [PR #765](https://github.com/vitala89/Intentloom/pull/765) on
+   `2b91be75`. Compatibility on that SHA failed: Ubuntu Node 22
+   coverage timed out sixteen characterization metrics locks, and
+   macOS Node 22 was cancelled with `runner_id` 0. The metrics
+   line-lookup correction is on a separate review branch. The
+   macOS runner stabilization design merged in
    [PR #766](https://github.com/vitala89/Intentloom/pull/766).
    The partial-rerun evidence fix merged in
    [PR #767](https://github.com/vitala89/Intentloom/pull/767) and
@@ -183,6 +184,10 @@ before a new release or implementation milestone is declared complete.
   fails. Record them as failures and recover with a full rerun; do
   not count them as passes. The partial-rerun evidence fix is on
   `main`. Hosted macOS acquisition can still cancel a required job.
+- Ubuntu Node 22 coverage on `2b91be75` timed out sixteen protocol
+  characterization metrics locks after the B18 barrel token count
+  rose. The line-lookup correction is in review and is not yet on
+  `main`.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.

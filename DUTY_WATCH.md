@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-24, characterization metrics scan stabilization
+
+- **Status:** partial. Correction on branch; independent review
+  pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `fix/characterization-metrics-scan`.
+- **Objective:** Stop Ubuntu Node 22 coverage timeouts in
+  protocol characterization metrics locks without raising
+  timeouts or skipping tests.
+- **Completed:** Confirmed main `2b91be75` Compatibility
+  [run 51496484894](https://github.com/vitala89/Intentloom/actions/runs/51496484894)
+  failed sixteen structure tests at 15s. The barrel scan was
+  quadratic in token offsets. Replaced that lookup with a line
+  index. Metrics stay 1510/1576. macOS Node 22 on the same run
+  was cancelled with `runner_id` 0 and is independent.
+- **Validation:** `pnpm verify` 496/3976; `pnpm test:coverage`
+  passed with unchanged thresholds. Hosted CI belongs on the
+  pull request.
+- **Not completed / risks:** Owner merges only. Do not start
+  P2.B19. A full Compatibility rerun is still required after
+  merge if macOS acquisition fails again.
+- **Next first action:** Independent review of the metrics
+  correction pull request. Do not merge or start B19.
+
 ### 2026-12-24, merge main into P2.B18 review branch
 
 - **Status:** complete. Conflict resolution only. The review
@@ -293,41 +317,6 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Existing
   mutation `targetState` casts remain by design. Do not start
   B17.
-- **Next first action:** Independent review of
-  [PR #762](https://github.com/vitala89/Intentloom/pull/762). Do
-  not merge or start B17.
-
-### 2026-12-21, P2.B16 skill proposal and evaluation extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-skill-proposal`,
-  [PR #762](https://github.com/vitala89/Intentloom/pull/762).
-- **Objective:** Extract Skill Proposal and Evaluation
-  contracts under Owner-authorized Revision 4
-  ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-- **Completed:** Verified main `3bfc0c94` (PR #761), including
-  Compatibility, CodeQL, Documentation, Desktop Rust, and the
-  trusted evaluator. Reconciled B15 merge. Stage A locked
-  proposal states, trust classes, evaluation outcomes, mutation
-  plan and procedural memory contracts, security flags,
-  provenance, numeric defaults, serialization, exact errors,
-  precedence, and barrel 2272/2399. Stage B moved proposal to
-  `skill/skill-proposal.ts` (141/150) and evaluation to
-  `skill/skill-evaluation.ts` (97/106), split
-  `validateSkillProposal` by named checks, kept named
-  re-exports, and ratcheted the barrel to 2086/2197. Mutation
-  plan, procedural memory, skill catalog, and Neutron stay.
-- **Validation:** Characterization suites; `cyclesForRoot` both
-  modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 486/3947; `pnpm docs:build`.
-  Full hosted CI belongs in the pull request.
-- **Not completed / risks:** Owner merges only. Existing
-  permissive confidence and score defaults, optional-string
-  omission, approved/active without protocol-layer
-  `approvalEvidence`, and mutation `targetState` casts remain
-  by design. Do not start B17.
 - **Next first action:** Independent review of
   [PR #762](https://github.com/vitala89/Intentloom/pull/762). Do
   not merge or start B17.
