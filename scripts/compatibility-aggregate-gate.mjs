@@ -125,14 +125,92 @@ export function validateChangeImpactEvidence(changeImpact, context) {
   }
 
   if (contextAttempt.ok) {
-    if (String(changeImpact.runAttempt) !== contextAttempt.runAttempt) {
-      errors.push(
-        "change-impact runAttempt does not match the workflow run attempt",
-      );
+    const evidenceAttempt = normalizeRunAttempt(
+      changeImpact.runAttempt,
+      "change-impact runAttempt",
+    );
+    if (!evidenceAttempt.ok) {
+      errors.push(evidenceAttempt.reason);
+    } else if (evidenceAttempt.runAttempt !== contextAttempt.runAttempt) {
+      const reuse = priorAttemptEvidenceAllowed(context);
+      if (!reuse.ok) {
+        errors.push(reuse.reason);
+      } else if (
+        Number(evidenceAttempt.runAttempt) > Number(contextAttempt.runAttempt)
+      ) {
+        errors.push(
+          "change-impact runAttempt is newer than the workflow run attempt",
+        );
+      }
     }
   }
 
   return { ok: errors.length === 0, errors };
+}
+
+/**
+ * Prior-attempt evidence is usable only when Change impact finished
+ * before the current attempt started. A full rerun must supply current
+ * attempt evidence.
+ */
+export function priorAttemptEvidenceAllowed({
+  jobs,
+  attemptStartedAt,
+  headSha,
+  runId,
+} = {}) {
+  if (!attemptStartedAt) {
+    return {
+      ok: false,
+      reason:
+        "change-impact runAttempt does not match the workflow run attempt",
+    };
+  }
+  const startedAt = Date.parse(attemptStartedAt);
+  if (!Number.isFinite(startedAt)) {
+    return { ok: false, reason: "current attempt start time is invalid" };
+  }
+  if (!Array.isArray(jobs)) {
+    return { ok: false, reason: "jobs payload must be an array" };
+  }
+  const matches = jobs.filter((job) => job?.name === "Change impact (shadow)");
+  if (matches.length !== 1) {
+    return {
+      ok: false,
+      reason:
+        "prior-attempt change-impact evidence requires one Change impact job",
+    };
+  }
+  const job = matches[0];
+  if (job.status !== "completed" || job.conclusion !== "success") {
+    return {
+      ok: false,
+      reason:
+        "prior-attempt change-impact evidence requires a successful Change impact job",
+    };
+  }
+  if (String(job.run_id) !== String(runId)) {
+    return {
+      ok: false,
+      reason: "Change impact run_id does not match the workflow run",
+    };
+  }
+  if (
+    String(job.head_sha ?? "").toLowerCase() !== String(headSha).toLowerCase()
+  ) {
+    return {
+      ok: false,
+      reason: "Change impact head_sha does not match the checked commit",
+    };
+  }
+  const completedAt = Date.parse(job.completed_at);
+  if (!Number.isFinite(completedAt) || completedAt >= startedAt) {
+    return {
+      ok: false,
+      reason: "change-impact evidence is stale for this workflow run attempt",
+    };
+  }
+  return { ok: true };
 }
 
 /**
@@ -148,6 +226,7 @@ export function evaluateAggregateGate({
   runAttempt,
   repository,
   changeImpact,
+  attemptStartedAt,
   allowInapplicable = [],
 }) {
   const head = normalizeGitSha(headSha, "head");
@@ -195,6 +274,8 @@ export function evaluateAggregateGate({
     runId,
     repository,
     runAttempt: attempt.ok ? attempt.runAttempt : runAttempt,
+    jobs,
+    attemptStartedAt,
   });
   if (!evidence.ok) {
     errors.push(...evidence.errors);
@@ -296,6 +377,7 @@ function main(argv = process.argv) {
   const headSha = valueFor("--head", argv);
   const runId = valueFor("--run-id", argv);
   const runAttempt = valueFor("--run-attempt", argv);
+  const runPath = valueFor("--run", argv);
   const repository = valueFor("--repository", argv);
   const jobsPath = valueFor("--jobs", argv);
   const changeImpactPath = valueFor("--change-impact", argv);
@@ -317,11 +399,15 @@ function main(argv = process.argv) {
 
   const jobs = parseJobsJson(readFileSync(jobsPath, "utf8"));
   const changeImpact = JSON.parse(readFileSync(changeImpactPath, "utf8"));
+  const attemptStartedAt = runPath
+    ? JSON.parse(readFileSync(runPath, "utf8")).run_started_at
+    : undefined;
   const result = evaluateAggregateGate({
     jobs,
     headSha,
     runId,
     runAttempt,
+    attemptStartedAt,
     repository,
     changeImpact,
   });

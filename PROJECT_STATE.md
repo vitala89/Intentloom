@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-23.
+Last verified: 2026-12-24.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -120,31 +120,28 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B17 merged; P2.B18 awaits independent review.**
+1. **P2.B18 awaits independent review.**
    The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-   records CI-O1 through CI-O6 as merged. CI-O6 merged
-   ([PR #752](https://github.com/vitala89/Intentloom/pull/752) as
-   `1717b903`). All six Compatibility jobs remain required. CI-O3B
-   stays diagnostic-only. The trusted evaluator now runs on
-   default-branch pushes
-   ([PR #764](https://github.com/vitala89/Intentloom/pull/764) as
-   `d21fa62e`). Verify Main on that SHA succeeded, including
-   Compatibility attempt 2 and the trusted evaluator. Reduced mode,
-   the 20% reduced-mode target, and Ruleset migration stay deferred.
-   CI-O4B remains coverage repair, not universal fail-closed startup.
-   Do not add a Desktop SEA main-push trigger. P1 is complete
-   ([PR #725](https://github.com/vitala89/Intentloom/pull/725), gate
-   [§32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit)).
-   Protocol Revision 4 remains the P2 design
+   records CI-O1 through CI-O6 as merged. All six Compatibility jobs
+   remain required. CI-O3B stays diagnostic-only. Trusted evaluation
+   is limited to default-branch pushes
+   ([PR #764](https://github.com/vitala89/Intentloom/pull/764),
+   `d21fa62e`). Reduced mode, the 20% reduced-mode target, and
+   Ruleset migration stay deferred. Do not add a Desktop SEA
+   main-push trigger. Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   P2.B17 task summary and skill catalog extraction merged
-   ([PR #763](https://github.com/vitala89/Intentloom/pull/763) as
-   `c8aa48b4`). The Owner authorized P2.B18 after Verify Main on
-   `d21fa62e`. B18 Timeline, Doctor, and Inspect extraction is on
-   the review branch. The AI Infrastructure Assurance roadmap
-   from [PR #732](https://github.com/vitala89/Intentloom/pull/732)
-   remains merged documentation. Do not start B19–B22, P3 through
-   P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
+   P2.B17 merged
+   ([PR #763](https://github.com/vitala89/Intentloom/pull/763)).
+   P2.B18 Timeline, Doctor, and Inspect extraction is open as
+   [PR #765](https://github.com/vitala89/Intentloom/pull/765) and is
+   not merged. Compatibility on `2474b8b6` succeeded, including both
+   macOS jobs. The macOS runner stabilization design merged in
+   [PR #766](https://github.com/vitala89/Intentloom/pull/766).
+   The partial-rerun evidence fix merged in
+   [PR #767](https://github.com/vitala89/Intentloom/pull/767) and
+   does not create hosted macOS capacity. Do not start B19–B22,
+   P3 through P6, Undo U4, Desktop Undo U5, or AFS-6 until the
+   Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
@@ -182,8 +179,10 @@ before a new release or implementation milestone is declared complete.
   package-owner action and is not verified.
 - Compatibility CI has intermittent failures that are not product regressions:
   a Windows hook timeout in `tests/adapter-packed-process.test.ts` and
-  cancelled macOS jobs with no steps. Record them as failures and rerun; do
-  not count them as passes.
+  cancelled macOS jobs with no steps after hosted arm64 acquisition
+  fails. Record them as failures and recover with a full rerun; do
+  not count them as passes. The partial-rerun evidence fix is on
+  `main`. Hosted macOS acquisition can still cancel a required job.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.
