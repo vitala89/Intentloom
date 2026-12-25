@@ -30,7 +30,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const workspaceConversationMetrics = {
   effectiveCodeLines: 74,
   physicalLines: 82,
@@ -156,9 +156,11 @@ describe("protocol workspace conversation (P2.B6 Stage A)", () => {
       'from "./workspace-conversation/workspace-conversation-record.js"',
     );
     expect(source).toContain(
-      "export type {\n  AgentWorkspaceMode,\n  WorkspaceConversationRecord,\n  WorkspaceMessage,\n};",
+      'export * from "./workspace-conversation/workspace-conversation-record.js"',
     );
-    expect(source).toContain("export { validateWorkspaceConversationRecord };");
+    expect(source).toContain(
+      'export * from "./workspace-conversation/workspace-conversation-record.js"',
+    );
     expect(source).toContain(neutronSubagentRoleDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toMatch(

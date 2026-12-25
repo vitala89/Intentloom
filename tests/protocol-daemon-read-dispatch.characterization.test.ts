@@ -50,7 +50,7 @@ const dispatchPath =
 const parsePath =
   "packages/protocol/src/daemon-read/daemon-read-dispatch-parse.ts";
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const dispatchMetrics = { effectiveCodeLines: 206, physicalLines: 212 };
 const parseMetrics = { effectiveCodeLines: 325, physicalLines: 332 };
 

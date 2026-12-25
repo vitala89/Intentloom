@@ -30,7 +30,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const workflowTransitionMetrics = {
   effectiveCodeLines: 173,
   physicalLines: 181,
@@ -146,10 +146,10 @@ describe("protocol workflow transition report (P2.B3 Stage A)", () => {
       'from "./workflow-summary/workflow-summary-transition.js"',
     );
     expect(source).toContain(
-      "export type { WorkflowTransitionInterval, WorkflowTransitionIntervalsReport };",
+      'export * from "./workflow-summary/workflow-summary-transition.js"',
     );
     expect(source).toContain(
-      "export { validateWorkflowTransitionIntervalsReport };",
+      'export * from "./workflow-summary/workflow-summary-transition.js"',
     );
     expect(transitionSource).not.toMatch(
       /^export (?:function|const|type|interface).*\breadTimestampCoverage\b/m,

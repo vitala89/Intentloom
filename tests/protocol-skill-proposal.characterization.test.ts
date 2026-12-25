@@ -29,7 +29,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
 
 const baselineExportNames = JSON.parse(
@@ -151,10 +151,8 @@ describe("protocol skill proposal (P2.B16 Stage A)", () => {
     expect(source).not.toContain(proposalDefinition);
     expect(source).not.toContain(validateProposalSignature);
     expect(source).toContain('from "./skill/skill-proposal.js"');
-    expect(source).toContain(
-      "export type { SkillProposal, SkillProposalState };",
-    );
-    expect(source).toContain("export { validateSkillProposal };");
+    expect(source).toContain('export * from "./skill/skill-proposal.js"');
+    expect(source).toContain('export * from "./skill/skill-proposal.js"');
     expect(source).not.toMatch(/^export type SkillProposalState =/m);
     expect(source).not.toContain(catalogDefinition);
     expect(

@@ -32,7 +32,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const memoryMetrics = { effectiveCodeLines: 177, physicalLines: 184 };
 
 const baselineExportNames = JSON.parse(
@@ -180,10 +180,10 @@ describe("protocol persistent memory item (P2.B11 Stage A)", () => {
       'from "./persistent-memory/persistent-memory-item.js"',
     );
     expect(source).toContain(
-      "export type {\n  MemoryApproval,\n  MemoryClassification,\n  MemoryLifecycleState,\n  MemoryRenderTarget,\n  PersistentMemoryExport,\n  PersistentMemoryItem,\n  PersistentMemorySearchResult,\n};",
+      'export * from "./persistent-memory/persistent-memory-item.js"',
     );
     expect(source).toContain(
-      "export {\n  validatePersistentMemoryExport,\n  validatePersistentMemoryItem,\n  validatePersistentMemorySearchResult,\n};",
+      'export * from "./persistent-memory/persistent-memory-item.js"',
     );
     expect(source).not.toMatch(/^export type MemoryClassification =/m);
     expect(source).toContain(neutronSubagentDefinition);

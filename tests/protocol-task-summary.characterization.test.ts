@@ -32,7 +32,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const summaryMetrics = { effectiveCodeLines: 109, physicalLines: 117 };
 
 const baselineExportNames = JSON.parse(
@@ -179,10 +179,8 @@ describe("protocol task and session summaries", () => {
     expect(source).not.toContain(validateTaskSignature);
     expect(source).not.toContain(validateSessionSignature);
     expect(source).toContain('from "./task-summary/task-summary.js"');
-    expect(source).toContain("export type { SessionSummary, TaskSummary };");
-    expect(source).toContain(
-      "export { validateSessionSummary, validateTaskSummary };",
-    );
+    expect(source).toContain('export * from "./task-summary/task-summary.js"');
+    expect(source).toContain('export * from "./task-summary/task-summary.js"');
     expect(source).not.toMatch(/^export interface TaskSummary \{/m);
     expect(source).not.toMatch(/^export interface SessionSummary \{/m);
     expect(source).toContain(neutronSubagentDefinition);

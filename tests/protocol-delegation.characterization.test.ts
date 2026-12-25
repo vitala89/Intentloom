@@ -29,7 +29,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const delegationMetrics = { effectiveCodeLines: 168, physicalLines: 185 };
 
 const baselineExportNames = JSON.parse(
@@ -185,10 +185,10 @@ describe("protocol delegation profile (P2.B13 Stage A)", () => {
     expect(source).not.toContain(validateResultSignature);
     expect(source).toContain('from "./delegation/delegation-profile.js"');
     expect(source).toContain(
-      "export type {\n  AgentRoleCapabilities,\n  DelegatedAgentRole,\n  DelegationRequest,\n  DelegationResult,\n  ProfileDefinition,\n};",
+      'export * from "./delegation/delegation-profile.js"',
     );
     expect(source).toContain(
-      "export {\n  validateDelegationRequest,\n  validateDelegationResult,\n  validateProfileDefinition,\n};",
+      'export * from "./delegation/delegation-profile.js"',
     );
     expect(source).not.toMatch(/^export type DelegatedAgentRole =/m);
     expect(source).toContain(neutronSubagentDefinition);

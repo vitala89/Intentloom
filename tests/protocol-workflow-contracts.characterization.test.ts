@@ -32,7 +32,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const workflowContractsMetrics = {
   effectiveCodeLines: 26,
   physicalLines: 31,
@@ -131,7 +131,7 @@ describe("protocol workflow contracts (P2.B2 Stage A)", () => {
       'from "./workflow-summary/workflow-summary-contracts.js"',
     );
     expect(source).toContain(
-      "export type {\n  EngineeringWorkflowCaseType,\n  WorkflowElapsedMinutes,\n  WorkflowTimestampCoverage,\n};",
+      'export type {\n  EngineeringWorkflowCaseType,\n  WorkflowElapsedMinutes,\n  WorkflowTimestampCoverage,\n} from "./workflow-summary/workflow-summary-contracts.js";',
     );
     expect(source).not.toMatch(
       /export\s+(?:type\s+)?\{[^}]*\bengineeringCaseType\b/,

@@ -29,7 +29,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const securityPolicyMetrics = {
   effectiveCodeLines: 168,
   physicalLines: 183,
@@ -187,12 +187,8 @@ describe("protocol security policy (P2.B9 Stage A)", () => {
     expect(source).not.toContain(validateSecurityBaselineSignature);
     expect(source).not.toContain(validateSecurityBaselineCheckResultSignature);
     expect(source).toContain('from "./security/security-policy.js"');
-    expect(source).toContain(
-      "export type {\n  SecurityBaseline,\n  SecurityBaselineCheckResult,\n  SecurityPolicy,\n  SecurityPolicyEnforcementLevel,\n  SecurityPolicyRule,\n};",
-    );
-    expect(source).toContain(
-      "export {\n  validateSecurityBaseline,\n  validateSecurityBaselineCheckResult,\n  validateSecurityPolicy,\n};",
-    );
+    expect(source).toContain('export * from "./security/security-policy.js"');
+    expect(source).toContain('export * from "./security/security-policy.js"');
     expect(source).not.toContain(sandboxDefinition);
     expect(source).not.toMatch(/^export type SandboxCapabilityMode =/m);
 

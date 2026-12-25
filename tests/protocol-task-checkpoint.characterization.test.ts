@@ -33,7 +33,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const checkpointMetrics = { effectiveCodeLines: 85, physicalLines: 94 };
 
 const baselineExportNames = JSON.parse(
@@ -171,10 +171,10 @@ describe("protocol task checkpoint (P2.B15 Stage A)", () => {
     expect(source).not.toContain(validateRedirectSignature);
     expect(source).toContain('from "./task-checkpoint/task-checkpoint.js"');
     expect(source).toContain(
-      "export type {\n  TaskCheckpoint,\n  TaskCheckpointState,\n  TaskRedirectRequest,\n  TaskResumeResult,\n};",
+      'export * from "./task-checkpoint/task-checkpoint.js"',
     );
     expect(source).toContain(
-      "export { validateTaskCheckpoint, validateTaskRedirectRequest };",
+      'export * from "./task-checkpoint/task-checkpoint.js"',
     );
     expect(source).not.toMatch(/^export type TaskCheckpointState =/m);
     expect(source).toContain(neutronSubagentDefinition);

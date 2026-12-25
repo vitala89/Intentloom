@@ -23,7 +23,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const engineeringConformanceMetrics = {
   effectiveCodeLines: 369,
   physicalLines: 381,
@@ -136,10 +136,10 @@ const validateEngineeringConformanceReportSignature =
   "export function validateEngineeringConformanceReport(\n  value: unknown,\n): EngineeringConformanceReport {";
 
 const typeReexport =
-  "export type {\n  EngineeringConformanceFinding,\n  EngineeringConformanceReport,\n  EngineeringConformanceStatus,\n  EngineeringConformanceSummary,\n  EngineeringEvidenceRef,\n  EngineeringRule,\n  EngineeringRuleCondition,\n  EngineeringRuleConditionType,\n  EngineeringRuleRemediation,\n  EngineeringRuleSeverity,\n  EngineeringWorkflowPolicy,\n  GenericTimeline,\n  TimelineEventRef,\n};";
+  'export * from "./engineering-conformance/engineering-conformance-report.js"';
 
 const valueReexport =
-  "export {\n  validateEngineeringConformanceReport,\n  validateEngineeringWorkflowPolicy,\n  validateGenericTimeline,\n};";
+  'export * from "./engineering-conformance/engineering-conformance-report.js"';
 
 describe("protocol engineering conformance (P2.B5 Stage A)", () => {
   it("locks conformance extraction structure, baseline metrics, and package exports", () => {

@@ -13,7 +13,7 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 const indexPath = "packages/protocol/src/index.ts";
 const summaryPath = "packages/protocol/src/task-summary/task-summary.ts";
 const catalogPath = "packages/protocol/src/skill/skill-catalog.ts";
-const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const catalogMetrics = { effectiveCodeLines: 172, physicalLines: 188 };
 
 const loadingLevelDefinition =
@@ -182,12 +182,8 @@ describe("protocol skill catalog and discovery", () => {
     expect(source).not.toContain(validateCatalogSignature);
     expect(source).not.toContain(validateDiscoverySignature);
     expect(source).toContain('from "./skill/skill-catalog.js"');
-    expect(source).toContain(
-      "export type {\n  SkillCatalogMetadata,\n  SkillContextCost,\n  SkillDiscoveryDecision,\n  SkillDiscoveryResult,\n  SkillExecutionContract,\n  SkillLoadingLevel,\n  SkillProcedure,\n};",
-    );
-    expect(source).toContain(
-      "export { validateSkillCatalogMetadata, validateSkillDiscoveryResult };",
-    );
+    expect(source).toContain('export * from "./skill/skill-catalog.js"');
+    expect(source).toContain('export * from "./skill/skill-catalog.js"');
     expect(source).not.toMatch(/^export type SkillLoadingLevel =/m);
     expect(source).not.toMatch(/^export interface SkillCatalogMetadata \{/m);
     expect(source).toContain(neutronSubagentDefinition);
