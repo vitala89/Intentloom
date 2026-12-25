@@ -132,9 +132,11 @@ before a new release or implementation milestone is declared complete.
    Stage 2 and the artifact recovery are already on `main`
    ([PR #772](https://github.com/vitala89/Intentloom/pull/772),
    [PR #773](https://github.com/vitala89/Intentloom/pull/773)).
-   Do not start later CI-O7 stages. Ruleset migration is Owner-only
-   and is documented in
+   Do not start later CI-O7 stages. On 2026-12-25 the Owner
+   authorized the Ruleset migration in
    [CI design section 10](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md#10-local-first-ci-transition).
+   Protect main now requires `Ubuntu Node 22`, Governance, and both
+   CodeQL analyses.
    Actual publication stays prohibited until exact-SHA pre-release
    enforcement is implemented and independently verified. Protocol
    Revision 4 remains the P2 design
@@ -185,11 +187,10 @@ before a new release or implementation milestone is declared complete.
   jobs succeeded. The Owner withdrew automatic Compatibility
   execution. Manual Compatibility runs still treat cancelled jobs
   as failures.
-- Protect main still requires the six Compatibility OS/Node names.
-  After automatic Compatibility stops, those contexts will not
-  start. The Owner must migrate the Ruleset as documented in CI
-  design section 10.3 before merge can succeed. No agent edits
-  those settings.
+- Protect main no longer requires the six Compatibility OS/Node
+  names. Required checks are `Ubuntu Node 22`, Commit and change
+  policy, and both CodeQL analyses. Manual Compatibility runs still
+  treat cancelled jobs as failures.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.

@@ -2959,9 +2959,7 @@ the full suite.
 
 ### 10.3 Ruleset migration
 
-This pull request does not change the Protect main Ruleset. After
-independent review, the Owner must migrate required checks before
-merge can succeed. The Ruleset currently requires:
+The Protect main Ruleset previously required:
 
 - `ubuntu-latest / Node 22`
 - `ubuntu-latest / Node 24`
@@ -2973,30 +2971,28 @@ merge can succeed. The Ruleset currently requires:
 - `Analyze (actions)`
 - `Analyze (javascript-typescript)`
 
-Those six OS/Node names will not start from Compatibility after this
-change. Leaving them required would block merge, or worse, accept a
-different workflow that reuses a Node 22 name. Desktop SEA jobs are
-currently named `ubuntu-latest / Node 22`, `macos-latest / Node 22`,
-and `windows-latest / Node 22`. A SEA result with one of those names
-is not Compatibility evidence.
+Those six OS/Node names do not start from Compatibility after this
+change. Leaving them required blocked merge, or could accept a
+Desktop SEA result that reuses a Node 22 name. A SEA result is not
+Compatibility evidence.
 
-Owner migration, in this order:
+On 2026-12-25 the Project Owner authorized the Ruleset migration
+because pull request 774 was blocked waiting for Compatibility
+checks that no longer start. The migration added `Ubuntu Node 22`
+first, kept Governance and both CodeQL names, then removed the six
+Compatibility OS/Node names. `Evaluate Compatibility` and both
+shadow jobs stay non-required.
 
-1. Confirm the implementation pull request is independently
-   reviewed.
-2. Add required context `Ubuntu Node 22` from workflow `CI`.
-3. Keep `Commit and change policy`, `Analyze (actions)`, and
-   `Analyze (javascript-typescript)` required.
-4. Remove the six Compatibility OS/Node required contexts.
-5. Do not add `Evaluate Compatibility` or either shadow job as a
-   required check.
-6. Merge only after the new required checks succeed on the pull
-   request head.
-7. Verify `main` with `Ubuntu Node 22`, both CodeQL analyses, and
-   local `pnpm verify`.
+Protect main now requires:
+
+- `Ubuntu Node 22`
+- `Commit and change policy`
+- `Analyze (actions)`
+- `Analyze (javascript-typescript)`
 
 Never remove a required check before its replacement has been added.
-No agent performs these settings changes.
+Restore the previous six names only through the restoration
+procedure in section 10.4.
 
 ### 10.4 Restoration
 

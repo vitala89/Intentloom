@@ -58,6 +58,25 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, Local-First CI Ruleset migration
+
+- **Status:** complete. Settings only. Pull request not merged.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `ci/local-first-verification`,
+  [PR #774](https://github.com/vitala89/Intentloom/pull/774).
+- **Objective:** Stop merge waiting on Compatibility checks that
+  no longer start.
+- **Completed:** Owner authorized the Ruleset migration. Added
+  required `Ubuntu Node 22`, kept Governance and both CodeQL
+  names, then removed the six Compatibility OS/Node names.
+- **Validation:** Protect main now requires those four checks.
+  PR #774 is `CLEAN` and `MERGEABLE` on head `54b62beb`.
+- **Not completed / risks:** Owner merge is still required. Do
+  not treat a missing Compatibility job as passed.
+- **Next first action:** Owner merge of
+  [PR #774](https://github.com/vitala89/Intentloom/pull/774),
+  then Verify Main.
+
 ### 2026-12-25, Local-First CI transition
 
 - **Status:** partial. Implementation only. Independent review
@@ -305,29 +324,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #769](https://github.com/vitala89/Intentloom/pull/769).
   Do not merge or start B20.
-
-### 2026-12-24, characterization metrics scan stabilization
-
-- **Status:** partial. Correction on branch; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/characterization-metrics-scan`,
-  [PR #768](https://github.com/vitala89/Intentloom/pull/768).
-- **Objective:** Stop Ubuntu Node 22 coverage timeouts in
-  protocol characterization metrics locks without raising
-  timeouts or skipping tests.
-- **Completed:** Confirmed main `2b91be75` Compatibility
-  [run 51496484894](https://github.com/vitala89/Intentloom/actions/runs/51496484894)
-  failed sixteen structure tests at 15s. The barrel scan was
-  quadratic in token offsets. Replaced that lookup with a line
-  index. Metrics stay 1510/1576. macOS Node 22 on the same run
-  was cancelled with `runner_id` 0 and is independent.
-- **Validation:** `pnpm verify` 496/3976; `pnpm test:coverage`
-  passed with unchanged thresholds. Hosted CI belongs on the
-  pull request.
-- **Not completed / risks:** Owner merges only. Do not start
-  P2.B19. A full Compatibility rerun is still required after
-  merge if macOS acquisition fails again.
-- **Next first action:** Independent review of
-  [PR #768](https://github.com/vitala89/Intentloom/pull/768).
-  Do not merge or start B19.
