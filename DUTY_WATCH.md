@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Stage 2 implementation only.
   Independent review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `feat/ci-o7-classifier-shadow`.
+- **Branch / PR:** `cursor/ci-o7-classifier-shadow-684a`,
+  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
 - **Objective:** Implement CI-O7 stage 2 observational
   classification and evaluator recording. Keep all six
   Compatibility jobs required and executing.
@@ -75,13 +76,15 @@ month, newest first. They are history, not current authority.
   mixed, and truncated diffs. Two-cell execution stays
   inactive.
 - **Validation:** `pnpm verify` 503 files, 4010 tests
-  passed, 3 skipped. `pnpm docs:build` passed. Hosted CI
-  belongs in the pull request.
+  passed, 3 skipped. `pnpm docs:build` passed. Hosted
+  checks on `1892b7f2` succeeded, including all six
+  Compatibility jobs.
 - **Not completed / risks:** Independent review required.
   Do not activate two-cell execution, change Rulesets, or
   start stage 3 or P2.B20.
-- **Next first action:** Independent review of the stage 2
-  pull request. Do not merge.
+- **Next first action:** Independent review of
+  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
+  Do not merge.
 
 ### 2026-12-25, CI-O7 remaining review findings
 
