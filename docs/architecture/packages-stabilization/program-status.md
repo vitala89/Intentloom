@@ -62,10 +62,11 @@ Approved Apply extraction merged as
 [PR #776](https://github.com/vitala89/Intentloom/pull/776)
 (`f1a6511c`). B22 dispatcher extraction merged as
 [PR #777](https://github.com/vitala89/Intentloom/pull/777)
-(`491bf600`). S1 export map is on
-[PR #778](https://github.com/vitala89/Intentloom/pull/778).
-R1, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
-not started. The narrative below is
+(`491bf600`). S1 export map merged as
+[PR #778](https://github.com/vitala89/Intentloom/pull/778)
+(`86eaadfe`). R1 application import retargeting is implemented
+and awaits independent review. R2–R4, P3 through P6, Undo U4,
+Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
 
@@ -376,10 +377,11 @@ Approved Apply extraction merged as
 [PR #776](https://github.com/vitala89/Intentloom/pull/776)
 (`f1a6511c`). B22 dispatcher extraction merged as
 [PR #777](https://github.com/vitala89/Intentloom/pull/777)
-(`491bf600`). S1 export map is on
-[PR #778](https://github.com/vitala89/Intentloom/pull/778).
-R1, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have
-not started.
+(`491bf600`). S1 export map merged as
+[PR #778](https://github.com/vitala89/Intentloom/pull/778)
+(`86eaadfe`). R1 application import retargeting is implemented
+and awaits independent review. R2–R4, P3 through P6, Undo U4,
+Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
 following and caller-supplied task-id traversal) stay open.

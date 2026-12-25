@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, P2.R1 application protocol import retarget
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-application-import-retarget`.
+- **Objective:** Retarget application relative imports into
+  `packages/protocol/src` to Revision 4 section 6 package
+  specifiers after Verify Main on `86eaadfe`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded 259 relative sites in 121 files
+  to 29 protocol targets. Stage B replaced those specifiers
+  only. Imported symbols and type-only imports stay. The
+  32-key export map and frozen Neutron invariants stay.
+  Validator relative imports into protocol remain for R3.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm verify` 515/4058 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  R2–R4 or layout slices. Automatic Compatibility did not
+  start.
+- **Next first action:** Independent review of the R1 pull
+  request. Do not merge or start R2.
+
 ### 2026-12-25, P2.S1 protocol package export map
 
 - **Status:** partial. Implementation on branch; independent
@@ -294,33 +320,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #772](https://github.com/vitala89/Intentloom/pull/772).
   Do not merge.
-
-### 2026-12-25, CI-O7 remaining review findings
-
-- **Status:** partial. Design correction only. Independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-o7-design-correction`,
-  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
-- **Objective:** Address the remaining independent review
-  findings on PR #771. Documentation only.
-- **Completed:** Separated shadow classification from
-  active enforcement. All six Compatibility results stay
-  required until two-cell execution is explicitly
-  activated. Completed Verify Main with the trusted
-  aggregate and both CodeQL analyses on the exact `main`
-  SHA. Kept Governance as a pull-request gate. Prohibited
-  actual publication until exact-SHA pre-release
-  enforcement is implemented and independently verified.
-  Corrected the migration reference to section 9.11 and
-  split stage 3 six-cell evaluation from stage 7
-  activation.
-- **Validation:** `pnpm docs:build` passed. `pnpm verify`
-  501 files, 3991 tests passed, 3 skipped. Current required
-  checks remain the six Compatibility jobs.
-- **Not completed / risks:** Independent review and Owner
-  approval are still required. Do not merge or start
-  P2.B20.
-- **Next first action:** Independent review of
-  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
-  Do not edit workflows, Rulesets, or `release.yml`.
