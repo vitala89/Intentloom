@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, P2.S1 protocol package export map
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `cursor/protocol-package-export-map-996c`,
+  [PR #778](https://github.com/vitala89/Intentloom/pull/778).
+- **Objective:** Set the Revision 4 section 6 protocol
+  export map after Verify Main on `491bf600`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Added the 32-key map, preserved the eight existing
+  keys and targets, and kept `./approved-apply` on
+  `./src/approved-apply.ts`. Updated topology
+  `PACKAGE_EXPORTS` and characterization assertions.
+  All 32 targets exist and resolve. The 514 public runtime
+  names stay. No source files moved.
+- **Validation:** Topology and characterization suites;
+  `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm verify` 515/4058 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  R1. Automatic Compatibility did not start.
+- **Next first action:** Independent review of
+  [PR #778](https://github.com/vitala89/Intentloom/pull/778).
+  Do not merge or start R1.
+
 ### 2026-12-25, P2.B22 daemon request dispatcher extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -293,33 +321,6 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner
   approval are still required. Do not merge or start
   P2.B20.
-- **Next first action:** Independent review of
-  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
-  Do not edit workflows, Rulesets, or `release.yml`.
-
-### 2026-12-24, CI-O7 development fast path design correction
-
-- **Status:** partial. Design correction only. Independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-o7-design-correction`,
-  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
-- **Objective:** Correct CI-O7 section 9 against the
-  independent review findings. Do not change workflows,
-  Rulesets, release configuration, or start P2.B20.
-- **Completed:** Confirmed `main` is `0fecf895` after
-  PR #770. Recorded the trusted platform-sensitive merge
-  gate, classifier and evaluator producer provenance,
-  exact-SHA pre-release binding, one Desktop reactivation
-  stage, daily `03:15` UTC full CI, `tests/**` as
-  platform-sensitive, event-specific Verify Main, and
-  hosted trigger evidence before two-cell activation.
-- **Validation:** `pnpm docs:build` passed. `pnpm verify`
-  501 files, 3991 tests passed, 3 skipped. Current required
-  checks remain the six Compatibility jobs.
-- **Not completed / risks:** Independent review and Owner
-  approval are required before any implementation. Do not
-  merge or start P2.B20.
 - **Next first action:** Independent review of
   [PR #771](https://github.com/vitala89/Intentloom/pull/771).
   Do not edit workflows, Rulesets, or `release.yml`.

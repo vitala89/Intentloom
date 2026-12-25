@@ -90,9 +90,15 @@ Get, and Approved Apply extraction merged as
 `f1a6511c`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized P2.B22
-after that verification. B22 dispatcher extraction is implemented on
-[PR #777](https://github.com/vitala89/Intentloom/pull/777) and awaits
-independent review. S1 has not started. The remasured barrel is 126/136.
+after that verification. B22 dispatcher extraction merged as
+[PR #777](https://github.com/vitala89/Intentloom/pull/777) on
+`491bf600`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
+Automatic Compatibility did not start. The Owner authorized P2.S1
+after that verification. S1 export map is implemented on
+[PR #778](https://github.com/vitala89/Intentloom/pull/778) and awaits
+independent review. R1 has not started. The
+remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
