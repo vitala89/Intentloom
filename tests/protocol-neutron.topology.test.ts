@@ -68,6 +68,50 @@ const PACKAGE_EXPORTS: Readonly<Record<string, string>> = {
   "./neutron-graph": "./src/neutron/graph/neutron-graph-rpc.ts",
   "./engineering-assessment": "./src/engineering-assessment.ts",
   "./engineering-quality": "./src/engineering-quality.ts",
+  "./neutron-graph-snapshot": "./src/neutron/graph/neutron-graph.ts",
+  "./neutron-session-activity":
+    "./src/neutron/session/neutron-session-activity.ts",
+  "./neutron-graph-mutation":
+    "./src/neutron/mutation/neutron-graph-mutation.ts",
+  "./neutron-mutation-apply":
+    "./src/neutron/mutation/apply/neutron-mutation-apply.ts",
+  "./neutron-mutation-approval":
+    "./src/neutron/mutation/approval/neutron-mutation-approval.ts",
+  "./neutron-mutation-approval-intent":
+    "./src/neutron/mutation/approval/neutron-mutation-approval-intent.ts",
+  "./neutron-mutation-approve-apply-result":
+    "./src/neutron/mutation/approval/neutron-mutation-approve-apply-result.ts",
+  "./neutron-mutation-approve-apply-rpc":
+    "./src/neutron/mutation/approval/neutron-mutation-approve-apply-rpc.ts",
+  "./neutron-mutation-proposal-candidate":
+    "./src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.ts",
+  "./neutron-mutation-review-artifact":
+    "./src/neutron/mutation/review/neutron-mutation-review-artifact.ts",
+  "./neutron-mutation-review-view":
+    "./src/neutron/mutation/review/neutron-mutation-review-view.ts",
+  "./neutron-mutation-status-result":
+    "./src/neutron/mutation/status/neutron-mutation-status-result.ts",
+  "./neutron-mutation-status-rpc":
+    "./src/neutron/mutation/status/neutron-mutation-status-rpc.ts",
+  "./neutron-mutation-undo":
+    "./src/neutron/mutation/undo/neutron-mutation-undo.ts",
+  "./neutron-mutation-undo-execution":
+    "./src/neutron/mutation/undo/neutron-mutation-undo-execution.ts",
+  "./neutron-mutation-undo-request":
+    "./src/neutron/mutation/undo/neutron-mutation-undo-request.ts",
+  "./neutron-mutation-undo-result":
+    "./src/neutron/mutation/undo/neutron-mutation-undo-result.ts",
+  "./neutron-mutation-undo-snapshot":
+    "./src/neutron/mutation/undo/neutron-mutation-undo-snapshot.ts",
+  "./neutron-mutation-verification":
+    "./src/neutron/mutation/verification/neutron-mutation-verification.ts",
+  "./neutron-mutation-verification-retry-result":
+    "./src/neutron/mutation/verification/neutron-mutation-verification-retry-result.ts",
+  "./neutron-mutation-verification-retry-rpc":
+    "./src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.ts",
+  "./approved-apply": "./src/approved-apply.ts",
+  "./jsonrpc": "./src/jsonrpc.ts",
+  "./protocol-validation-error": "./src/protocol-validation-error.ts",
 };
 const EXPORT_SYMBOLS: Readonly<Record<string, string>> = {
   "./neutron-runtime": "NEUTRON_RUNTIME_SESSION_SCHEMA_URN",
@@ -210,6 +254,11 @@ describe("protocol Neutron topology", () => {
       readFileSync(join("packages", "protocol", "package.json"), "utf8"),
     ) as { exports: Record<string, string> };
     expect(manifest.exports).toEqual(PACKAGE_EXPORTS);
+    expect(Object.keys(manifest.exports)).toHaveLength(32);
+    for (const target of Object.values(PACKAGE_EXPORTS)) {
+      const file = nativePathFromPosix("packages/protocol", target.slice(2));
+      expect(existsSync(file)).toBe(true);
+    }
     for (const [subpath, symbol] of Object.entries(EXPORT_SYMBOLS)) {
       const target = manifest.exports[subpath] ?? "";
       const file = nativePathFromPosix("packages/protocol", target.slice(2));
