@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, P2.B21 daemon-read conformance and session extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-daemon-read-conformance-session`.
+- **Objective:** Extract Revision 4 B21 Conformance,
+  workflow-summary, Session Get, and Approved Apply RPC
+  contracts after Verify Main on `991380de`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22, and local
+  `pnpm verify` on `main`. Characterized factories,
+  serialization, dispatcher parsing, rejection codes,
+  messages, and precedence. Moved those contracts to
+  `daemon-read-conformance.ts` (268/286) and
+  `daemon-read-session.ts` (77/82). Barrel is 951/974.
+  Dispatcher, Neutron, and root `approved-apply.ts` stay.
+- **Validation:** Characterization suites; `cyclesForRoot`
+  both modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 513/4052 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  B22. Automatic Compatibility did not start.
+- **Next first action:** Independent review of the B21 pull
+  request. Do not merge or start B22.
+
 ### 2026-12-25, P2.B20 daemon-read memory extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -296,29 +321,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #770](https://github.com/vitala89/Intentloom/pull/770).
   Do not edit workflows or Rulesets.
-
-### 2026-12-24, P2.B19 daemon info precedence correction
-
-- **Status:** partial. Correction on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-info`,
-  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
-- **Objective:** Restore baseline `parseDaemonInfoResponse`
-  precedence after the B19 extraction.
-- **Completed:** Confirmed `main` checks the limits object,
-  then compatibility object, status, and versions, then
-  numeric limits in original field order. The extraction
-  validated numeric limits before compatibility. Restored
-  that order. Added combined-invalid fixtures. Baseline
-  `d8c424ea` and the corrected parser both pass them.
-  `daemon-read-info.ts` is 249/258.
-- **Validation:** Precedence fixtures failed on the extracted
-  parser and passed on `main`. After the correction,
-  `pnpm verify` 501/3991 passed, 3 skipped; `pnpm docs:build`.
-  Hosted CI belongs on the pull request.
-- **Not completed / risks:** Owner merges only. Do not start
-  B20.
-- **Next first action:** Independent review of
-  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
-  Do not merge or start B20.
