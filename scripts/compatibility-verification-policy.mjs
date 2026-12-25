@@ -9,7 +9,7 @@
  * artifacts, including a shadow development class.
  */
 
-export const POLICY_VERSION = "ci-o7-shadow-1";
+export const POLICY_VERSION = "ci-o7-shadow-2";
 
 export const REQUIRED_COMPATIBILITY_JOBS = Object.freeze([
   "ubuntu-latest / Node 22",
@@ -445,17 +445,73 @@ export function validateChangeImpactSchema(changeImpact) {
     if (!proposedCheck.ok) errors.push(...proposedCheck.errors);
   }
 
+  errors.push(...validateEventClassConsistency(changeImpact));
+
+  return { ok: errors.length === 0, errors };
+}
+
+/**
+ * Development classification requires a non-empty, reliable, allowlisted
+ * path set on a pull-request or push event. Contradictory claims fail closed.
+ */
+export function validateEventClassConsistency(changeImpact) {
+  const errors = [];
+  if (!changeImpact || typeof changeImpact !== "object") {
+    return ["change-impact evidence must be a JSON object"];
+  }
+  if (changeImpact.eventClass !== "development") return errors;
+
+  if (!PATH_DERIVED_EVENTS.includes(changeImpact.event)) {
+    errors.push(
+      "development eventClass requires a pull_request or push event",
+    );
+  }
   if (
-    changeImpact.eventClass === "development" &&
-    (changeImpact.riskClass !== "reduced_candidate" ||
-      changeImpact.baseReliable !== true ||
-      (Array.isArray(changeImpact.fullPaths) &&
-        changeImpact.fullPaths.length > 0))
+    changeImpact.riskClass !== "reduced_candidate" ||
+    changeImpact.baseReliable !== true
+  ) {
+    errors.push(
+      "development eventClass requires a reliable docs-only reduced candidate",
+    );
+  }
+  if (
+    !Array.isArray(changeImpact.changedPaths) ||
+    changeImpact.changedPaths.length === 0 ||
+    !Array.isArray(changeImpact.reducedPaths) ||
+    changeImpact.reducedPaths.length === 0
+  ) {
+    errors.push(
+      "development eventClass requires a non-empty allowlisted path set",
+    );
+  }
+  if (
+    Array.isArray(changeImpact.fullPaths) &&
+    changeImpact.fullPaths.length > 0
   ) {
     errors.push(
       "development eventClass requires a reliable docs-only reduced candidate",
     );
   }
 
-  return { ok: errors.length === 0, errors };
+  const paths = [
+    ...(Array.isArray(changeImpact.changedPaths)
+      ? changeImpact.changedPaths
+      : []),
+    ...(Array.isArray(changeImpact.reducedPaths)
+      ? changeImpact.reducedPaths
+      : []),
+  ];
+  for (const path of paths) {
+    if (typeof path !== "string" || path.length === 0) {
+      errors.push("development eventClass cannot include malformed paths");
+      break;
+    }
+    if (isTestsPath(path) || !isReducedCandidatePath(path)) {
+      errors.push(
+        "development eventClass cannot include tests or non-allowlisted paths",
+      );
+      break;
+    }
+  }
+  return errors;
 }

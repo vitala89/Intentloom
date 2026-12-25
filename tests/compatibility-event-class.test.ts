@@ -13,6 +13,7 @@ import {
   POLICY_VERSION,
   REQUIRED_COMPATIBILITY_JOBS,
   resolveEventClass,
+  validateChangeImpactSchema,
 } from "../scripts/compatibility-verification-policy.mjs";
 
 const SAMPLE_HEAD = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
@@ -121,6 +122,21 @@ describe("CI-O7 shadow event classes", () => {
   });
 });
 
+describe("malformed change entries", () => {
+  it("rejects empty or malformed change entries instead of treating them as development", () => {
+    for (const input of [{}, { paths: [] }, { path: "" }, null, ""]) {
+      const classified = classifyChangedPaths([input]);
+      expect(classified.riskClass).toBe("full");
+    }
+    const emptyEntries = decision({
+      paths: undefined,
+      entries: [{}],
+    });
+    expect(emptyEntries.eventClass).toBe("platform_sensitive");
+    expect(emptyEntries.riskClass).toBe("full");
+  });
+});
+
 describe("incomplete Compatibility diffs", () => {
   it("rejects truncated raw diff records", () => {
     expect(inspectRawDiff(":100644 100644 abcd abcd M").ok).toBe(false);
@@ -128,6 +144,22 @@ describe("incomplete Compatibility diffs", () => {
       inspectRawDiff(":100644 100644 abcd abcd R100\0docs/old.md").ok,
     ).toBe(false);
     expect(inspectRawDiff("not-a-record\0docs/a.md").ok).toBe(false);
+  });
+
+  it("fails closed on missing terminal NUL, malformed metadata, and unknown modes or statuses", () => {
+    expect(inspectRawDiff(":100644 100644 abcd abcd M\0docs/a.md").ok).toBe(
+      false,
+    );
+    expect(inspectRawDiff(":100644 100644 abcd M\0docs/a.md\0").ok).toBe(false);
+    expect(inspectRawDiff(":999999 100644 abcd abcd M\0docs/a.md\0").ok).toBe(
+      false,
+    );
+    expect(inspectRawDiff(":100644 100644 abcd abcd Z\0docs/a.md\0").ok).toBe(
+      false,
+    );
+    expect(
+      inspectRawDiff(":100644 100644 abcd abcd R100\0docs/old.md\0").ok,
+    ).toBe(false);
   });
 
   it("fail-closes classification when path discovery returns a truncated diff", () => {
@@ -161,6 +193,53 @@ describe("incomplete Compatibility diffs", () => {
     expect(result.enforcedCompatibilityJobs).toEqual([
       ...REQUIRED_COMPATIBILITY_JOBS,
     ]);
+  });
+});
+
+describe("contradictory and legacy change-impact evidence", () => {
+  it("rejects development claims that contain tests, unknown paths, or incompatible events", () => {
+    const base = decision();
+    expect(
+      validateChangeImpactSchema({
+        ...base,
+        changedPaths: ["tests/example.test.ts"],
+      }).ok,
+    ).toBe(false);
+    expect(
+      validateChangeImpactSchema({
+        ...base,
+        changedPaths: ["packages/core/src/index.ts"],
+      }).ok,
+    ).toBe(false);
+    expect(
+      validateChangeImpactSchema({
+        ...base,
+        event: "schedule",
+      }).ok,
+    ).toBe(false);
+    expect(
+      validateChangeImpactSchema({
+        ...base,
+        changedPaths: [],
+        reducedPaths: [],
+      }).ok,
+    ).toBe(false);
+  });
+
+  it("fail-closes incompatible CI-O3 legacy evidence", () => {
+    const legacy = { ...decision(), policyVersion: "ci-o3-shadow-3" };
+    delete (legacy as { eventClass?: string }).eventClass;
+    delete (legacy as { proposedCompatibilityJobs?: string[] })
+      .proposedCompatibilityJobs;
+    delete (legacy as { enforcedCompatibilityJobs?: string[] })
+      .enforcedCompatibilityJobs;
+    delete (legacy as { twoCellExecutionActive?: boolean })
+      .twoCellExecutionActive;
+    const result = validateChangeImpactSchema(legacy);
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toMatch(
+      /policyVersion mismatch|missing required field/i,
+    );
   });
 });
 

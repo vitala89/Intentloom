@@ -24,9 +24,8 @@ import {
   EVENT_CLASSES,
   REQUIRED_COMPATIBILITY_JOBS,
   TWO_CELL_EXECUTION_ACTIVE,
-  isTestsPath,
   proposedJobsForEventClass,
-  validateCanonicalExpectedJobs,
+  validateChangeImpactSchema,
 } from "./compatibility-verification-policy.mjs";
 
 export function readGitBlob({ sha, path, cwd, gitExec = gitExecFile }) {
@@ -138,6 +137,10 @@ function finishTrustedEvaluation(input, errors) {
 }
 
 function verifyTrustedShadowClassification(classification, errors) {
+  const schema = validateChangeImpactSchema(classification);
+  if (!schema.ok) {
+    errors.push(...schema.errors);
+  }
   if (!classification || classification.executionPolicy !== "full") {
     errors.push("trusted classification must retain full verification");
   }
@@ -146,49 +149,6 @@ function verifyTrustedShadowClassification(classification, errors) {
   }
   if (classification?.twoCellExecutionActive !== false) {
     errors.push("two-cell execution must remain inactive");
-  }
-  if (!EVENT_CLASSES.includes(classification?.eventClass)) {
-    errors.push("trusted classification must record a CI-O7 event class");
-  }
-  const classifiedExpected = validateCanonicalExpectedJobs(
-    classification?.expectedCompatibilityJobs,
-  );
-  if (!classifiedExpected.ok) {
-    errors.push(
-      "trusted classification cannot shrink or replace the enforced six-job set",
-    );
-  }
-  const classifiedEnforced = validateCanonicalExpectedJobs(
-    classification?.enforcedCompatibilityJobs,
-  );
-  if (!classifiedEnforced.ok) {
-    errors.push("trusted classification must enforce the canonical six-job set");
-  }
-  if (
-    EVENT_CLASSES.includes(classification?.eventClass) &&
-    JSON.stringify(classification?.proposedCompatibilityJobs) !==
-      JSON.stringify(proposedJobsForEventClass(classification.eventClass))
-  ) {
-    errors.push(
-      "proposed Compatibility jobs must stay separate from enforcement",
-    );
-  }
-  if (classification?.eventClass !== "development") return;
-  const changed = Array.isArray(classification.changedPaths)
-    ? classification.changedPaths
-    : [];
-  const fullPaths = Array.isArray(classification.fullPaths)
-    ? classification.fullPaths
-    : [];
-  if (
-    classification.riskClass !== "reduced_candidate" ||
-    classification.baseReliable !== true ||
-    fullPaths.length > 0 ||
-    changed.some((path) => isTestsPath(path))
-  ) {
-    errors.push(
-      "development eventClass requires a reliable docs-only reduced candidate",
-    );
   }
 }
 

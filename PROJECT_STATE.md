@@ -125,6 +125,9 @@ before a new release or implementation milestone is declared complete.
    [PR #771](https://github.com/vitala89/Intentloom/pull/771) on
    `85160d48`. Stage 2 records CI-O7 event classes and a proposed
    job set while the enforced Compatibility set stays all six jobs.
+   Policy `ci-o7-shadow-2` fail-closes incomplete diffs, empty
+   change entries, contradictory development evidence, and
+   incompatible CI-O3 legacy evidence.
    Shadow classification remains observational. Two-cell execution
    stays inactive. All six Compatibility jobs remain required and
    still run. CI-O3B stays diagnostic-only. Trusted evaluation stays

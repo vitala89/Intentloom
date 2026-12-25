@@ -35,26 +35,35 @@ function valueFor(name, argv = process.argv) {
   return index >= 0 ? argv[index + 1] : undefined;
 }
 
+function isNonEmptyPath(path) {
+  return typeof path === "string" && path.length > 0;
+}
+
 function toChangeEntries(pathsOrEntries) {
   if (!Array.isArray(pathsOrEntries)) return null;
-  return pathsOrEntries.map((item) => {
+  const entries = [];
+  for (const item of pathsOrEntries) {
     if (typeof item === "string") {
-      return { paths: [item], srcMode: null, dstMode: null };
+      if (!isNonEmptyPath(item)) return null;
+      entries.push({ paths: [item], srcMode: null, dstMode: null });
+      continue;
     }
-    if (item && typeof item === "object") {
-      const paths = Array.isArray(item.paths)
-        ? item.paths
-        : typeof item.path === "string"
-          ? [item.path]
-          : [];
-      return {
-        paths,
-        srcMode: item.srcMode ?? null,
-        dstMode: item.dstMode ?? null,
-      };
+    if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+    const paths = Array.isArray(item.paths)
+      ? item.paths
+      : typeof item.path === "string"
+        ? [item.path]
+        : null;
+    if (!paths || paths.length === 0 || !paths.every(isNonEmptyPath)) {
+      return null;
     }
-    return { paths: [String(item)], srcMode: null, dstMode: null };
-  });
+    entries.push({
+      paths,
+      srcMode: item.srcMode ?? null,
+      dstMode: item.dstMode ?? null,
+    });
+  }
+  return entries;
 }
 
 /**
@@ -106,7 +115,10 @@ export function classifyChangedPaths(pathsOrEntries) {
   }
 
   const uniqueReasons = [...new Set(reasons)];
-  if (entries.length === 0) {
+  if (
+    entries.length === 0 ||
+    (reducedPaths.length === 0 && fullPaths.length === 0)
+  ) {
     return {
       riskClass: RISK_FULL,
       reasons: ["no changed paths were observed; defaulting to full"],

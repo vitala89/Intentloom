@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { REQUIRED_COMPATIBILITY_JOBS } from "../scripts/compatibility-verification-policy.mjs";
+import { buildChangeImpactDecision } from "../scripts/compatibility-change-impact.mjs";
 import { fetchAllWorkflowJobs } from "../scripts/compatibility-github-pagination.mjs";
 import { extractWorkflowCommandContract } from "../scripts/compatibility-command-contract.mjs";
 import {
@@ -105,15 +106,15 @@ function evaluate(overrides: Record<string, unknown> = {}) {
     currentPullBaseSha: SAMPLE_BASE,
     currentPullMergeSha: SAMPLE_MERGE,
     jobs: successfulJobs(),
-    classification: {
-      executionPolicy: "full",
-      reducedModeActive: false,
-      twoCellExecutionActive: false,
-      eventClass: "platform_sensitive",
-      expectedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
-      enforcedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
-      proposedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
-    },
+    classification: buildChangeImpactDecision({
+      event: "pull_request",
+      baseSha: SAMPLE_BASE,
+      headSha: SAMPLE_HEAD,
+      runId: "42",
+      runAttempt: "1",
+      repository: SAMPLE_REPO,
+      paths: ["packages/core/src/index.ts"],
+    }),
     trustedWorkflowYaml: workflowYaml,
     testedWorkflowYaml: workflowYaml,
     trustedPackageJson: packageJson,

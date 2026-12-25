@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, CI-O7 stage 2 fail-closed correction
+
+- **Status:** partial. Correction on the stage 2 pull
+  request. Independent review pending. No merge.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `cursor/ci-o7-classifier-shadow-684a`,
+  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
+- **Objective:** Fix independently reproduced fail-closed
+  gaps in raw diff parsing, change entries, event-class
+  evidence, and legacy Compatibility evidence.
+- **Completed:** Raw diff parsing now requires a terminal
+  NUL and rejects malformed metadata, unknown modes or
+  statuses, and incomplete rename or copy records. Empty
+  change entries cannot classify as development.
+  Contradictory development evidence fails closed through
+  shared schema validation in the trusted evaluator.
+  Policy is `ci-o7-shadow-2`.
+- **Validation:** `pnpm verify` 503 files, 4015 tests
+  passed, 3 skipped. `pnpm docs:build` passed. Hosted CI
+  belongs in the pull request.
+- **Not completed / risks:** Independent review required.
+  Do not activate two-cell execution, change Rulesets, or
+  start stage 3 or P2.B20.
+- **Next first action:** Finish repository validation and
+  hosted CI on [PR #772](https://github.com/vitala89/Intentloom/pull/772).
+  Do not merge.
+
 ### 2026-12-25, CI-O7 classifier and evaluator shadow
 
 - **Status:** partial. Stage 2 implementation only.
@@ -298,30 +325,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Confirm hosted checks on
   [PR #766](https://github.com/vitala89/Intentloom/pull/766)
   after the merge commit is pushed.
-
-### 2026-12-23, P2.B18 characterization coverage correction
-
-- **Status:** partial. Coverage on PR #765; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor (Composer).
-- **Branch / PR:** `refactor/protocol-daemon-read-project`,
-  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
-- **Objective:** Lock missing Doctor, Inspect, and Timeline
-  characterization fixtures without changing production
-  behavior.
-- **Completed:** Added independent Doctor finding rejections
-  for empty category, path, and message. Added independent
-  Timeline event rejections for empty commitId and invalid
-  source and trust. Added Timeline dispatcher positive-integer
-  checks for timeoutMs and maxOutputBytes. Added Inspect and
-  Timeline response coverage for a missing JSON-RPC envelope
-  and invalid request IDs. Split dispatcher fixtures into
-  `protocol-daemon-read-project-dispatcher-errors`.
-- **Validation:** Characterization suites; `pnpm verify`
-  495/3970; `pnpm docs:build`. Full hosted CI belongs in the
-  pull request.
-- **Not completed / risks:** Owner merges only. Production
-  parsers unchanged. Do not start B19.
-- **Next first action:** Independent review of
-  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
-  Do not merge or start B19.

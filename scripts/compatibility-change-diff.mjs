@@ -86,6 +86,37 @@ export function listChangedPaths({
   };
 }
 
+const RAW_GIT_MODES = new Set([
+  "000000",
+  "100644",
+  "100755",
+  "120000",
+  "160000",
+]);
+const RAW_GIT_SHA = /^[0-9a-f]{4,40}$/i;
+const RAW_GIT_STATUS = /^[ADMTUXB]$|^[RC](?:100|[0-9]{1,2})$/;
+
+function parseRawDiffMetadata(meta) {
+  if (typeof meta !== "string" || !meta.startsWith(":")) {
+    return { ok: false, reason: "raw diff is incomplete or truncated" };
+  }
+  const fields = meta.slice(1).split(" ");
+  if (fields.length !== 5 || fields.some((field) => field.length === 0)) {
+    return { ok: false, reason: "raw diff metadata is malformed" };
+  }
+  const [srcMode, dstMode, srcSha, dstSha, statusToken] = fields;
+  if (!RAW_GIT_MODES.has(srcMode) || !RAW_GIT_MODES.has(dstMode)) {
+    return { ok: false, reason: "raw diff contains an unknown Git mode" };
+  }
+  if (!RAW_GIT_SHA.test(srcSha) || !RAW_GIT_SHA.test(dstSha)) {
+    return { ok: false, reason: "raw diff metadata is malformed" };
+  }
+  if (!RAW_GIT_STATUS.test(statusToken)) {
+    return { ok: false, reason: "raw diff contains an unknown status" };
+  }
+  return { ok: true, srcMode, dstMode, status: statusToken[0] };
+}
+
 /**
  * Parse `git diff --raw -z` output. Incomplete or truncated records fail closed.
  * Format: `:srcMode dstMode srcSha dstSha status\0path[\0path2]\0`
@@ -99,30 +130,23 @@ export function inspectRawDiff(output) {
     };
   }
   if (output.length === 0) return { ok: true, entries: [] };
+  if (!output.endsWith("\0")) {
+    return {
+      ok: false,
+      reason: "raw diff is missing the terminal NUL",
+      entries: [],
+    };
+  }
 
   const parts = output.split("\0");
-  if (parts.at(-1) === "") parts.pop();
+  parts.pop();
   const entries = [];
   for (let index = 0; index < parts.length;) {
-    const meta = parts[index];
-    if (!meta || !meta.startsWith(":")) {
-      return {
-        ok: false,
-        reason: "raw diff is incomplete or truncated",
-        entries,
-      };
+    const parsed = parseRawDiffMetadata(parts[index]);
+    if (!parsed.ok) {
+      return { ok: false, reason: parsed.reason, entries };
     }
-    const fields = meta.slice(1).split(" ");
-    if (fields.length < 5 || !fields[4]) {
-      return {
-        ok: false,
-        reason: "raw diff record is truncated",
-        entries,
-      };
-    }
-    const [srcMode, dstMode, , , statusToken] = fields;
-    const status = statusToken[0];
-    if (status === "R" || status === "C") {
+    if (parsed.status === "R" || parsed.status === "C") {
       const fromPath = parts[index + 1];
       const toPath = parts[index + 2];
       if (!fromPath || !toPath) {
@@ -132,7 +156,12 @@ export function inspectRawDiff(output) {
           entries,
         };
       }
-      entries.push({ status, srcMode, dstMode, paths: [fromPath, toPath] });
+      entries.push({
+        status: parsed.status,
+        srcMode: parsed.srcMode,
+        dstMode: parsed.dstMode,
+        paths: [fromPath, toPath],
+      });
       index += 3;
       continue;
     }
@@ -144,7 +173,12 @@ export function inspectRawDiff(output) {
         entries,
       };
     }
-    entries.push({ status, srcMode, dstMode, paths: [path] });
+    entries.push({
+      status: parsed.status,
+      srcMode: parsed.srcMode,
+      dstMode: parsed.dstMode,
+      paths: [path],
+    });
     index += 2;
   }
   return { ok: true, entries };

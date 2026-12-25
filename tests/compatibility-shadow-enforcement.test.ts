@@ -240,7 +240,9 @@ describe("trusted evaluator shadow recording", () => {
       }),
     });
     expect(result.ok).toBe(false);
-    expect(result.errors.join("\n")).toMatch(/six-job|shrink/i);
+    expect(result.errors.join("\n")).toMatch(
+      /canonical|missing canonical|six/i,
+    );
   });
 
   it("rejects two-cell activation in trusted classification", () => {
@@ -252,6 +254,20 @@ describe("trusted evaluator shadow recording", () => {
     });
     expect(result.ok).toBe(false);
     expect(result.errors.join("\n")).toMatch(/two-cell/i);
+  });
+
+  it("rejects contradictory development evidence through shared schema validation", () => {
+    const forged = developmentImpact({
+      event: "push",
+      changedPaths: ["tests/example.test.ts"],
+      reducedPaths: ["docs/guides/a.md"],
+      fullPaths: [],
+    });
+    const result = evaluateTrusted({ classification: forged });
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toMatch(
+      /tests or non-allowlisted|docs-only/i,
+    );
   });
 
   it("rejects a platform-sensitive tests change recorded as development", () => {

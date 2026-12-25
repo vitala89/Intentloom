@@ -2587,9 +2587,10 @@ administrative actions. No agent edits repository settings.
    truncated diffs. Pull-request shadow output still cannot
    authorize cheaper execution.
 
-   Stage 2 implementation record: policy `ci-o7-shadow-1` extends
+   Stage 2 implementation record: policy `ci-o7-shadow-2` extends
    `scripts/compatibility-verification-policy.mjs`,
-   `scripts/compatibility-change-impact.mjs`, and
+   `scripts/compatibility-change-impact.mjs`,
+   `scripts/compatibility-change-diff.mjs`, and
    `scripts/compatibility-trusted-evaluator.mjs`. Evidence keeps
    `riskClass`, `executionPolicy: full`, `reducedModeActive: false`,
    and the six-job `expectedCompatibilityJobs` set. It adds
@@ -2598,8 +2599,15 @@ administrative actions. No agent edits repository settings.
    Docs-only pull-request and push events may record `development`
    and propose Ubuntu Node 22 and 24. Every other class proposes
    six jobs. The aggregate gate and trusted evaluator still require
-   all six Compatibility results. Incomplete raw diffs fail closed.
-   The trusted evaluator version is `ci-o7-trusted-shadow-1`.
+   all six Compatibility results. Raw diff parsing fails closed on a
+   missing terminal NUL, malformed metadata, unknown modes or
+   statuses, and incomplete rename or copy records. Empty or
+   malformed change entries cannot classify as development.
+   Development evidence requires a non-empty, reliable, allowlisted
+   path set on a pull-request or push event. The trusted evaluator
+   reuses `validateChangeImpactSchema`. Incompatible CI-O3 legacy
+   evidence, including policy `ci-o3-shadow-3`, fails closed. The
+   trusted evaluator version is `ci-o7-trusted-shadow-1`.
    Publication stays limited to same-repository default-branch
    pushes. Two-cell execution stays inactive.
 
