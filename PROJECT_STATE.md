@@ -123,7 +123,8 @@ before a new release or implementation milestone is declared complete.
 
 1. **P2.B22 Protocol Daemon Request Dispatcher extraction is on
    [PR #777](https://github.com/vitala89/Intentloom/pull/777) and awaits
-   independent review.** B21 merged as
+   independent review.** The protocol barrel is 126/136 after the
+   dispatcher extraction. B21 merged as
    [PR #776](https://github.com/vitala89/Intentloom/pull/776) on
    `f1a6511c`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
    Node 22, Documentation, Desktop Rust, and local `pnpm verify`.

@@ -73,16 +73,16 @@ month, newest first. They are history, not current authority.
   serialization, rejection codes, messages, precedence, and
   workspace fallback. Moved those contracts to
   `daemon-read-dispatch.ts` (206/212). Split method-group
-  validation into `daemon-read-dispatch-parse.ts` (325/332)
-  so every function stays within 80 lines. Barrel is 575/587.
-  Neutron stays in the barrel.
+  validation into `daemon-read-dispatch-parse.ts` (325/332).
+  Thinned the barrel to 126/136 with star re-exports where
+  public names stay identical. Removed the barrel
+  grandfathered baseline. Neutron stays in the barrel.
 - **Validation:** Characterization suites; `cyclesForRoot`
   both modes empty; `collectDependencyReport` zero protocol
   cycles/layers; `pnpm verify` 515/4058 passed, 3 skipped;
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
-  S1. Barrel remains above 400 because named re-exports stay.
-  Automatic Compatibility did not start.
+  S1. Automatic Compatibility did not start.
 - **Next first action:** Independent review of
   [PR #777](https://github.com/vitala89/Intentloom/pull/777).
   Do not merge or start S1.
