@@ -101,7 +101,8 @@ after that verification. S1 export map merged as
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized P2.R1
 after that verification. R1 application import retargeting is
-implemented on `refactor/protocol-application-import-retarget` and
+implemented on
+[PR #779](https://github.com/vitala89/Intentloom/pull/779) and
 awaits independent review. R2–R4 have not started. The
 remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real

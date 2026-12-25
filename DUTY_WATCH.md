@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-application-import-retarget`.
+- **Branch / PR:** `refactor/protocol-application-import-retarget`,
+  [PR #779](https://github.com/vitala89/Intentloom/pull/779).
 - **Objective:** Retarget application relative imports into
   `packages/protocol/src` to Revision 4 section 6 package
   specifiers after Verify Main on `86eaadfe`.
@@ -81,8 +82,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Do not start
   R2–R4 or layout slices. Automatic Compatibility did not
   start.
-- **Next first action:** Independent review of the R1 pull
-  request. Do not merge or start R2.
+- **Next first action:** Independent review of
+  [PR #779](https://github.com/vitala89/Intentloom/pull/779).
+  Do not merge or start R2.
 
 ### 2026-12-25, P2.S1 protocol package export map
 

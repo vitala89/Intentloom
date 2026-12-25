@@ -122,7 +122,7 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P2.R1 Protocol Import Retargeting: Application is on
-   `refactor/protocol-application-import-retarget` and awaits
+   [PR #779](https://github.com/vitala89/Intentloom/pull/779) and awaits
    independent review.** Application relative imports into
    `packages/protocol/src` now use the approved section 6 package
    specifiers. S1 merged as
