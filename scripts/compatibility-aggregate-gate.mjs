@@ -360,6 +360,14 @@ export function evaluateAggregateGate({
     runAttempt: attempt.ok ? attempt.runAttempt : null,
     repository: repository ?? null,
     expectedJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    enforcedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    eventClass: changeImpact?.eventClass ?? null,
+    proposedCompatibilityJobs: Array.isArray(
+      changeImpact?.proposedCompatibilityJobs,
+    )
+      ? [...changeImpact.proposedCompatibilityJobs]
+      : null,
+    twoCellExecutionActive: false,
     jobResults,
     errors,
     changeImpactRiskClass: changeImpact?.riskClass ?? null,

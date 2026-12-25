@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Deterministic Compatibility change-impact classifier (CI-O3 shadow).
+ * Deterministic Compatibility change-impact classifier (CI-O7 shadow).
  * Uses exact base/head SHAs. Never trusts PR body, labels, or agent claims.
  */
 
@@ -11,13 +11,18 @@ import {
   parseRawDiffNullSeparated,
 } from "./compatibility-change-diff.mjs";
 import {
+  PATH_DERIVED_EVENTS,
   POLICY_VERSION,
   REQUIRED_COMPATIBILITY_JOBS,
+  TWO_CELL_EXECUTION_ACTIVE,
   isFullForceGitMode,
   isNullGitSha,
   isReducedCandidatePath,
+  isTestsPath,
   normalizeGitSha,
   normalizeRunAttempt,
+  proposedJobsForEventClass,
+  resolveEventClass,
 } from "./compatibility-verification-policy.mjs";
 
 export { listChangedPaths, parseRawDiffNullSeparated };
@@ -30,26 +35,35 @@ function valueFor(name, argv = process.argv) {
   return index >= 0 ? argv[index + 1] : undefined;
 }
 
+function isNonEmptyPath(path) {
+  return typeof path === "string" && path.length > 0;
+}
+
 function toChangeEntries(pathsOrEntries) {
   if (!Array.isArray(pathsOrEntries)) return null;
-  return pathsOrEntries.map((item) => {
+  const entries = [];
+  for (const item of pathsOrEntries) {
     if (typeof item === "string") {
-      return { paths: [item], srcMode: null, dstMode: null };
+      if (!isNonEmptyPath(item)) return null;
+      entries.push({ paths: [item], srcMode: null, dstMode: null });
+      continue;
     }
-    if (item && typeof item === "object") {
-      const paths = Array.isArray(item.paths)
-        ? item.paths
-        : typeof item.path === "string"
-          ? [item.path]
-          : [];
-      return {
-        paths,
-        srcMode: item.srcMode ?? null,
-        dstMode: item.dstMode ?? null,
-      };
+    if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+    const paths = Array.isArray(item.paths)
+      ? item.paths
+      : typeof item.path === "string"
+        ? [item.path]
+        : null;
+    if (!paths || paths.length === 0 || !paths.every(isNonEmptyPath)) {
+      return null;
     }
-    return { paths: [String(item)], srcMode: null, dstMode: null };
-  });
+    entries.push({
+      paths,
+      srcMode: item.srcMode ?? null,
+      dstMode: item.dstMode ?? null,
+    });
+  }
+  return entries;
 }
 
 /**
@@ -90,13 +104,21 @@ export function classifyChangedPaths(pathsOrEntries) {
           fullPaths: [...fullPaths, String(path)],
         };
       }
+      if (isTestsPath(path)) {
+        reasons.push("tests/** changes are platform-sensitive");
+        fullPaths.push(path);
+        continue;
+      }
       if (isReducedCandidatePath(path)) reducedPaths.push(path);
       else fullPaths.push(path);
     }
   }
 
   const uniqueReasons = [...new Set(reasons)];
-  if (entries.length === 0) {
+  if (
+    entries.length === 0 ||
+    (reducedPaths.length === 0 && fullPaths.length === 0)
+  ) {
     return {
       riskClass: RISK_FULL,
       reasons: ["no changed paths were observed; defaulting to full"],
@@ -219,6 +241,27 @@ export function buildChangeImpactDecision(input) {
     riskClass = RISK_FULL;
   }
 
+  const knownEvents = [
+    ...PATH_DERIVED_EVENTS,
+    "schedule",
+    "workflow_dispatch",
+    "pre_release",
+  ];
+  if (!knownEvents.includes(event)) {
+    reasons.push("unknown event is fail-closed to platform-sensitive");
+    riskClass = RISK_FULL;
+  }
+
+  const eventClass = resolveEventClass({
+    event,
+    riskClass,
+    baseReliable,
+    pathListOk: pathListOk && baseReliable,
+  });
+  if (eventClass !== "development") {
+    riskClass = eventClass === "platform_sensitive" ? RISK_FULL : riskClass;
+  }
+
   const changedPaths = Array.isArray(paths)
     ? [...paths]
     : Array.isArray(entries)
@@ -233,13 +276,17 @@ export function buildChangeImpactDecision(input) {
     headSha: head.sha,
     baseReliable,
     riskClass,
+    eventClass,
     reasons: reasons.length > 0 ? reasons : ["classification completed"],
     changedPaths,
     reducedPaths,
     fullPaths,
     expectedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    proposedCompatibilityJobs: proposedJobsForEventClass(eventClass),
+    enforcedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
     executionPolicy: "full",
     reducedModeActive: false,
+    twoCellExecutionActive: TWO_CELL_EXECUTION_ACTIVE,
     runId: String(runId),
     runAttempt: attempt.runAttempt,
     repository: repository ?? null,

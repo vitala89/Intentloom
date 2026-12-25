@@ -53,50 +53,137 @@ export function listChangedPaths({
     };
   }
 
-  const output = gitExec(
-    ["diff", "--raw", "--find-renames", "-z", base.sha, head.sha],
-    { cwd },
-  );
-  const entries = parseRawDiffNullSeparated(output);
-  const paths = [...new Set(entries.flatMap((entry) => entry.paths))];
-  return { ok: true, paths, entries, baseSha: base.sha, headSha: head.sha };
+  let output;
+  try {
+    output = gitExec(
+      ["diff", "--raw", "--find-renames", "-z", base.sha, head.sha],
+      { cwd },
+    );
+  } catch {
+    return {
+      ok: false,
+      reason: "changed path discovery failed",
+      paths: [],
+      entries: [],
+    };
+  }
+  const inspected = inspectRawDiff(output);
+  if (!inspected.ok) {
+    return {
+      ok: false,
+      reason: inspected.reason,
+      paths: [],
+      entries: inspected.entries,
+    };
+  }
+  const paths = [...new Set(inspected.entries.flatMap((entry) => entry.paths))];
+  return {
+    ok: true,
+    paths,
+    entries: inspected.entries,
+    baseSha: base.sha,
+    headSha: head.sha,
+  };
+}
+
+const RAW_GIT_MODES = new Set([
+  "000000",
+  "100644",
+  "100755",
+  "120000",
+  "160000",
+]);
+const RAW_GIT_SHA = /^[0-9a-f]{4,40}$/i;
+const RAW_GIT_STATUS = /^[ADMTUXB]$|^[RC](?:100|[0-9]{1,2})$/;
+
+function parseRawDiffMetadata(meta) {
+  if (typeof meta !== "string" || !meta.startsWith(":")) {
+    return { ok: false, reason: "raw diff is incomplete or truncated" };
+  }
+  const fields = meta.slice(1).split(" ");
+  if (fields.length !== 5 || fields.some((field) => field.length === 0)) {
+    return { ok: false, reason: "raw diff metadata is malformed" };
+  }
+  const [srcMode, dstMode, srcSha, dstSha, statusToken] = fields;
+  if (!RAW_GIT_MODES.has(srcMode) || !RAW_GIT_MODES.has(dstMode)) {
+    return { ok: false, reason: "raw diff contains an unknown Git mode" };
+  }
+  if (!RAW_GIT_SHA.test(srcSha) || !RAW_GIT_SHA.test(dstSha)) {
+    return { ok: false, reason: "raw diff metadata is malformed" };
+  }
+  if (!RAW_GIT_STATUS.test(statusToken)) {
+    return { ok: false, reason: "raw diff contains an unknown status" };
+  }
+  return { ok: true, srcMode, dstMode, status: statusToken[0] };
 }
 
 /**
- * Parse `git diff --raw -z` output into path/mode entries.
+ * Parse `git diff --raw -z` output. Incomplete or truncated records fail closed.
  * Format: `:srcMode dstMode srcSha dstSha status\0path[\0path2]\0`
  */
-export function parseRawDiffNullSeparated(output) {
-  const parts = output.split("\0").filter((part) => part.length > 0);
+export function inspectRawDiff(output) {
+  if (typeof output !== "string") {
+    return {
+      ok: false,
+      reason: "raw diff output is not a string",
+      entries: [],
+    };
+  }
+  if (output.length === 0) return { ok: true, entries: [] };
+  if (!output.endsWith("\0")) {
+    return {
+      ok: false,
+      reason: "raw diff is missing the terminal NUL",
+      entries: [],
+    };
+  }
+
+  const parts = output.split("\0");
+  parts.pop();
   const entries = [];
   for (let index = 0; index < parts.length;) {
-    const meta = parts[index];
-    if (!meta || !meta.startsWith(":")) break;
-    const fields = meta.slice(1).split(" ");
-    if (fields.length < 5) {
-      index += 1;
-      continue;
+    const parsed = parseRawDiffMetadata(parts[index]);
+    if (!parsed.ok) {
+      return { ok: false, reason: parsed.reason, entries };
     }
-    const [srcMode, dstMode, , , statusToken] = fields;
-    const status = statusToken[0];
-    if (status === "R" || status === "C") {
+    if (parsed.status === "R" || parsed.status === "C") {
       const fromPath = parts[index + 1];
       const toPath = parts[index + 2];
-      const paths = [];
-      if (fromPath) paths.push(fromPath);
-      if (toPath) paths.push(toPath);
-      entries.push({ status, srcMode, dstMode, paths });
+      if (!fromPath || !toPath) {
+        return {
+          ok: false,
+          reason: "raw rename or copy record is truncated",
+          entries,
+        };
+      }
+      entries.push({
+        status: parsed.status,
+        srcMode: parsed.srcMode,
+        dstMode: parsed.dstMode,
+        paths: [fromPath, toPath],
+      });
       index += 3;
       continue;
     }
     const path = parts[index + 1];
+    if (!path) {
+      return {
+        ok: false,
+        reason: "raw diff path is missing",
+        entries,
+      };
+    }
     entries.push({
-      status,
-      srcMode,
-      dstMode,
-      paths: path ? [path] : [],
+      status: parsed.status,
+      srcMode: parsed.srcMode,
+      dstMode: parsed.dstMode,
+      paths: [path],
     });
     index += 2;
   }
-  return entries;
+  return { ok: true, entries };
+}
+
+export function parseRawDiffNullSeparated(output) {
+  return inspectRawDiff(output).entries;
 }

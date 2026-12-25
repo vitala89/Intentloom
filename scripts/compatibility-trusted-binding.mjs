@@ -7,7 +7,7 @@ import {
   normalizeRunAttempt,
 } from "./compatibility-verification-policy.mjs";
 
-export const TRUSTED_POLICY_VERSION = "ci-o3b-trusted-1";
+export const TRUSTED_POLICY_VERSION = "ci-o7-trusted-shadow-1";
 export const TRUSTED_CHECK_NAME = "Compatibility aggregate";
 export const COMPATIBILITY_WORKFLOW_NAME = "Compatibility";
 export const COMPATIBILITY_WORKFLOW_PATH =

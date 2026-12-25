@@ -1,6 +1,7 @@
 /**
- * Trusted Compatibility evaluator (CI-O3B).
+ * Trusted Compatibility evaluator (CI-O7 shadow).
  * Executes default-branch policy only. Never runs pull-request scripts.
+ * Records the proposed job set separately from the enforced six-job set.
  * The published check stays non-required.
  */
 
@@ -19,7 +20,13 @@ import {
   verifyWorkflowIdentity,
 } from "./compatibility-trusted-binding.mjs";
 import { evaluateLatestRequiredJobs } from "./compatibility-trusted-jobs.mjs";
-import { REQUIRED_COMPATIBILITY_JOBS } from "./compatibility-verification-policy.mjs";
+import {
+  EVENT_CLASSES,
+  REQUIRED_COMPATIBILITY_JOBS,
+  TWO_CELL_EXECUTION_ACTIVE,
+  proposedJobsForEventClass,
+  validateChangeImpactSchema,
+} from "./compatibility-verification-policy.mjs";
 
 export function readGitBlob({ sha, path, cwd, gitExec = gitExecFile }) {
   try {
@@ -129,6 +136,22 @@ function finishTrustedEvaluation(input, errors) {
   };
 }
 
+function verifyTrustedShadowClassification(classification, errors) {
+  const schema = validateChangeImpactSchema(classification);
+  if (!schema.ok) {
+    errors.push(...schema.errors);
+  }
+  if (!classification || classification.executionPolicy !== "full") {
+    errors.push("trusted classification must retain full verification");
+  }
+  if (classification?.reducedModeActive !== false) {
+    errors.push("reduced mode must remain inactive");
+  }
+  if (classification?.twoCellExecutionActive !== false) {
+    errors.push("two-cell execution must remain inactive");
+  }
+}
+
 /**
  * Pure evaluation over already-fetched evidence. Fail closed.
  */
@@ -164,15 +187,7 @@ export function evaluateTrustedCompatibility(input) {
   });
   if (!binding.ok) errors.push(...binding.errors);
 
-  if (
-    !input.classification ||
-    input.classification.executionPolicy !== "full"
-  ) {
-    errors.push("trusted classification must retain full verification");
-  }
-  if (input.classification?.reducedModeActive !== false) {
-    errors.push("reduced mode must remain inactive");
-  }
+  verifyTrustedShadowClassification(input.classification, errors);
 
   const trustedContract = extractWorkflowCommandContract(
     input.trustedWorkflowYaml,
@@ -195,7 +210,15 @@ export function evaluateTrustedCompatibility(input) {
     checkName: TRUSTED_CHECK_NAME,
     required: false,
     reducedModeActive: false,
+    twoCellExecutionActive: TWO_CELL_EXECUTION_ACTIVE,
     expectedJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    enforcedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    eventClass: input.classification?.eventClass ?? null,
+    proposedCompatibilityJobs: EVENT_CLASSES.includes(
+      input.classification?.eventClass,
+    )
+      ? proposedJobsForEventClass(input.classification.eventClass)
+      : [...REQUIRED_COMPATIBILITY_JOBS],
     event: input.event ?? null,
     repository: input.repository ?? null,
     headSha: binding.headSha,

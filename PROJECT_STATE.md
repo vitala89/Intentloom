@@ -120,33 +120,27 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O7 development fast path design correction awaits independent review.**
-   The original CI-O7 proposal merged as
-   [PR #770](https://github.com/vitala89/Intentloom/pull/770) on
-   `0fecf895`. The [CI optimization design](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md)
-   section 9 now records the independent-review correction: a
-   trusted fail-closed merge gate before any required-check removal,
-   classifier and evaluator producer provenance, exact-SHA
-   pre-release binding, one Desktop reactivation stage, daily
-   `03:15` UTC full CI, `tests/**` as platform-sensitive, and
-   event-specific Verify Main. Shadow classification stays separate
-   from active enforcement: all six Compatibility results remain
-   required until two-cell execution is explicitly activated.
-   Verify Main requires the trusted aggregate and both CodeQL
-   analyses on the exact `main` SHA. Governance stays a
-   pull-request gate. Actual publication stays prohibited until
-   exact-SHA pre-release enforcement is implemented and
-   independently verified. All six Compatibility jobs remain
-   required until that corrected design is approved and a later
-   staged implementation lands. CI-O3B stays diagnostic-only.
-   Trusted evaluation is limited to default-branch pushes
+1. **CI-O7 stage 2 classifier and evaluator shadow awaits independent review.**
+   The corrected CI-O7 design merged as
+   [PR #771](https://github.com/vitala89/Intentloom/pull/771) on
+   `85160d48`. Stage 2 records CI-O7 event classes and a proposed
+   job set while the enforced Compatibility set stays all six jobs.
+   Policy `ci-o7-shadow-2` fail-closes incomplete diffs, empty
+   change entries, contradictory development evidence, and
+   incompatible CI-O3 legacy evidence.
+   Shadow classification remains observational. Two-cell execution
+   stays inactive. All six Compatibility jobs remain required and
+   still run. CI-O3B stays diagnostic-only. Trusted evaluation stays
+   limited to same-repository default-branch pushes
    ([PR #764](https://github.com/vitala89/Intentloom/pull/764),
-   `d21fa62e`). Reduced mode, the 20% reduced-mode target, and
-   Ruleset migration stay deferred. Do not add a Desktop SEA
-   main-push trigger. Protocol Revision 4 remains the P2 design
+   `d21fa62e`). Actual publication stays prohibited until exact-SHA
+   pre-release enforcement is implemented and independently
+   verified. Do not start stage 3, Ruleset migration, reduced mode,
+   or a Desktop SEA main-push trigger. Protocol Revision 4 remains
+   the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   P2.B19 Daemon Info, Project Diff, and Quality extraction merged
-   as [PR #769](https://github.com/vitala89/Intentloom/pull/769) on
+   P2.B19 merged as
+   [PR #769](https://github.com/vitala89/Intentloom/pull/769) on
    `6cc35131`. Do not start B20–B22, P3 through P6, Undo U4,
    Desktop Undo U5, or AFS-6 until the Owner asks.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
