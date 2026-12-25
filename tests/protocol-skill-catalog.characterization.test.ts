@@ -13,7 +13,7 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 const indexPath = "packages/protocol/src/index.ts";
 const summaryPath = "packages/protocol/src/task-summary/task-summary.ts";
 const catalogPath = "packages/protocol/src/skill/skill-catalog.ts";
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
 const catalogMetrics = { effectiveCodeLines: 172, physicalLines: 188 };
 
 const loadingLevelDefinition =

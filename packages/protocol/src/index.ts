@@ -1,43 +1,5 @@
-import {
-  PROTOCOL_VERSION,
-  DAEMON_INFO_METHOD,
-  DOCTOR_METHOD,
-  INSPECT_METHOD,
-  PROJECT_DIFF_METHOD,
-  PROJECT_TIMELINE_METHOD,
-  SECURITY_AUDIT_METHOD,
-  MEMORY_SEARCH_METHOD,
-  MEMORY_EVALUATIONS_LIST_METHOD,
-  ENGINEERING_CONFORMANCE_METHOD,
-  WORKFLOW_VARIANT_SUMMARY_METHOD,
-  WORKFLOW_DURATION_SUMMARY_METHOD,
-  CONFORMANCE_TREND_SUMMARY_METHOD,
-  WORKFLOW_REPETITION_SUMMARY_METHOD,
-  WORKFLOW_TRANSITION_INTERVALS_METHOD,
-  SESSION_GET_METHOD,
-  APPROVED_APPLY_METHOD,
-  QUALITY_STANDARDS_METHOD,
-  QUALITY_CATALOG_METHOD,
-  QUALITY_CHECKERS_METHOD,
-  QUALITY_GRAPH_METHOD,
-  SPECIALIZED_PACKS_CATALOG_METHOD,
-  SPECIALIZED_PACKS_DETECT_METHOD,
-} from "./jsonrpc.js";
-// prettier-ignore
-import { ProtocolValidationError, WORKSPACE_DAEMON_REQUEST_METHODS, parseWorkspaceDaemonRequest, type WorkspaceDaemonRequest, type WorkspaceDaemonResponse } from "./workspace-daemon-request.js";
-// prettier-ignore
-import type { ApprovedApplyRequest } from "./approved-apply.js";
-// prettier-ignore
-import type { DaemonInfoRequest, DaemonInfoResponse } from "./daemon.js";
-// prettier-ignore
-import type { ProjectDiffRequest, ProjectDiffResponse } from "./diff.js";
-import { projectHealthParams } from "./project-health-params.js";
-import {
-  isObject,
-  positiveInteger,
-  requestId,
-  stringValue,
-} from "./protocol-value/protocol-value.js";
+import { ProtocolValidationError } from "./workspace-daemon-request.js";
+import { isObject, stringValue } from "./protocol-value/protocol-value.js";
 import type {
   RetentionState,
   TrustClass,
@@ -423,21 +385,6 @@ export {
   createProjectTimelineResponse,
   parseProjectTimelineResponse,
 } from "./daemon-read/daemon-read-project-timeline.js";
-import {
-  createDoctorRequest,
-  createInspectRequest,
-} from "./daemon-read/daemon-read-project.js";
-import { createProjectTimelineRequest } from "./daemon-read/daemon-read-project-timeline.js";
-import type {
-  DoctorRequest,
-  DoctorResponse,
-  InspectRequest,
-  InspectResponse,
-} from "./daemon-read/daemon-read-project.js";
-import type {
-  ProjectTimelineRequest,
-  ProjectTimelineResponse,
-} from "./daemon-read/daemon-read-project-timeline.js";
 export {
   createDaemonInfoRequest,
   createDaemonInfoResponse,
@@ -452,10 +399,6 @@ export {
   parseQualityGraphResponse,
   parseQualityStandardsResponse,
 } from "./daemon-read/daemon-read-quality.js";
-import {
-  createDaemonInfoRequest,
-  createProjectDiffRequest,
-} from "./daemon-read/daemon-read-info.js";
 export type {
   MemoryEvaluationsListParams,
   MemoryEvaluationsListRequest,
@@ -477,19 +420,6 @@ export {
   createMemorySearchResponse,
   createSecurityAuditRequest,
   createSecurityAuditResponse,
-} from "./daemon-read/daemon-read-memory.js";
-import {
-  createMemoryEvaluationsListRequest,
-  createMemorySearchRequest,
-  createSecurityAuditRequest,
-} from "./daemon-read/daemon-read-memory.js";
-import type {
-  MemoryEvaluationsListRequest,
-  MemoryEvaluationsListResponse,
-  MemorySearchRequest,
-  MemorySearchResponse,
-  SecurityAuditRequest,
-  SecurityAuditResponse,
 } from "./daemon-read/daemon-read-memory.js";
 export type {
   ConformanceTrendSummaryParams,
@@ -531,28 +461,6 @@ export {
   createWorkflowVariantSummaryRequest,
   createWorkflowVariantSummaryResponse,
 } from "./daemon-read/daemon-read-conformance.js";
-import {
-  createConformanceTrendSummaryRequest,
-  createEngineeringConformanceRequest,
-  createWorkflowDurationSummaryRequest,
-  createWorkflowRepetitionSummaryRequest,
-  createWorkflowTransitionIntervalsRequest,
-  createWorkflowVariantSummaryRequest,
-} from "./daemon-read/daemon-read-conformance.js";
-import type {
-  ConformanceTrendSummaryRequest,
-  ConformanceTrendSummaryResponse,
-  EngineeringConformanceRequest,
-  EngineeringConformanceResponse,
-  WorkflowDurationSummaryRequest,
-  WorkflowDurationSummaryResponse,
-  WorkflowRepetitionSummaryRequest,
-  WorkflowRepetitionSummaryResponse,
-  WorkflowTransitionIntervalsRequest,
-  WorkflowTransitionIntervalsResponse,
-  WorkflowVariantSummaryRequest,
-  WorkflowVariantSummaryResponse,
-} from "./daemon-read/daemon-read-conformance.js";
 export type {
   ApprovedApplyParams,
   ApprovedApplyRpcRequest,
@@ -567,43 +475,6 @@ export {
   createSessionGetRequest,
   createSessionGetResponse,
 } from "./daemon-read/daemon-read-session.js";
-import {
-  createApprovedApplyRpcRequest,
-  createSessionGetRequest,
-} from "./daemon-read/daemon-read-session.js";
-import type {
-  ApprovedApplyRpcRequest,
-  ApprovedApplyRpcResponse,
-  SessionGetRequest,
-  SessionGetResponse,
-} from "./daemon-read/daemon-read-session.js";
-
-import type {
-  QualityCatalogRequest,
-  QualityCatalogResponse,
-  QualityCheckersRequest,
-  QualityCheckersResponse,
-  QualityGraphRequest,
-  QualityGraphResponse,
-  QualityStandardsRequest,
-  QualityStandardsResponse,
-} from "./engineering-quality/daemon-rpc.js";
-import {
-  createQualityCatalogRequest,
-  createQualityCheckersRequest,
-  createQualityGraphRequest,
-  createQualityStandardsRequest,
-} from "./engineering-quality/daemon-rpc.js";
-import type {
-  SpecializedPacksCatalogRequest,
-  SpecializedPacksCatalogResponse,
-  SpecializedPacksDetectRequest,
-  SpecializedPacksDetectResponse,
-} from "./engineering-quality/specialized-daemon-rpc.js";
-import {
-  createSpecializedPacksCatalogRequest,
-  createSpecializedPacksDetectRequest,
-} from "./engineering-quality/specialized-daemon-rpc.js";
 // prettier-ignore
 export { QUALITY_REMEDIATION_PLAN_SCHEMA_URN, QUALITY_ORGANIZATION_CATALOG_SCHEMA_URN, QUALITY_EXECUTABLE_MARKETPLACE_SCHEMA_URN, QUALITY_DISCIPLINE_SCHEMA_URN, QUALITY_ROLE_COMPOSITION_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_TRUST_STATE_SCHEMA_URN, QUALITY_DISCIPLINE_ALIAS_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_DETECTION_RULE_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_DETECTION_RESULT_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_DETECTION_RESOLUTION_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_CHECK_DEFINITION_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_CHECK_RESULT_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_CHECK_REPORT_SCHEMA_URN, type QualityDetectionConfidence, type QualityDetectionSecurityImpact, type QualityDetectionPathMatchKind } from "./engineering-quality/common.js";
 
@@ -624,273 +495,15 @@ export * from "./model-adapter.js";
 export * from "./engineering-assessment.js";
 export * from "./engineering-quality-entry.js";
 
-export type DaemonRequest =
-  | DaemonInfoRequest
-  | DoctorRequest
-  | InspectRequest
-  | ProjectDiffRequest
-  | ProjectTimelineRequest
-  | SecurityAuditRequest
-  | MemorySearchRequest
-  | MemoryEvaluationsListRequest
-  | EngineeringConformanceRequest
-  | WorkflowVariantSummaryRequest
-  | WorkflowDurationSummaryRequest
-  | ConformanceTrendSummaryRequest
-  | WorkflowRepetitionSummaryRequest
-  | WorkflowTransitionIntervalsRequest
-  | SessionGetRequest
-  | ApprovedApplyRpcRequest
-  | QualityStandardsRequest
-  | QualityCatalogRequest
-  | QualityCheckersRequest
-  | QualityGraphRequest
-  | SpecializedPacksCatalogRequest
-  | SpecializedPacksDetectRequest
-  | WorkspaceDaemonRequest;
-
-export type DaemonResponse =
-  | DaemonInfoResponse
-  | DoctorResponse
-  | InspectResponse
-  | ProjectDiffResponse
-  | ProjectTimelineResponse
-  | SecurityAuditResponse
-  | MemorySearchResponse
-  | MemoryEvaluationsListResponse
-  | EngineeringConformanceResponse
-  | WorkflowVariantSummaryResponse
-  | WorkflowDurationSummaryResponse
-  | ConformanceTrendSummaryResponse
-  | WorkflowRepetitionSummaryResponse
-  | WorkflowTransitionIntervalsResponse
-  | SessionGetResponse
-  | ApprovedApplyRpcResponse
-  | QualityStandardsResponse
-  | QualityCatalogResponse
-  | QualityCheckersResponse
-  | QualityGraphResponse
-  | SpecializedPacksCatalogResponse
-  | SpecializedPacksDetectResponse
-  | WorkspaceDaemonResponse;
-
-export function parseDaemonRequest(value: unknown): DaemonRequest {
-  if (!isObject(value) || value.jsonrpc !== "2.0")
-    throw new ProtocolValidationError(-32600, "jsonrpc must equal 2.0");
-  const id = requestId(value.id);
-  const validMethods: readonly string[] = [
-    DAEMON_INFO_METHOD,
-    DOCTOR_METHOD,
-    INSPECT_METHOD,
-    PROJECT_DIFF_METHOD,
-    PROJECT_TIMELINE_METHOD,
-    SECURITY_AUDIT_METHOD,
-    MEMORY_SEARCH_METHOD,
-    MEMORY_EVALUATIONS_LIST_METHOD,
-    ENGINEERING_CONFORMANCE_METHOD,
-    WORKFLOW_VARIANT_SUMMARY_METHOD,
-    WORKFLOW_DURATION_SUMMARY_METHOD,
-    CONFORMANCE_TREND_SUMMARY_METHOD,
-    WORKFLOW_REPETITION_SUMMARY_METHOD,
-    WORKFLOW_TRANSITION_INTERVALS_METHOD,
-    SESSION_GET_METHOD,
-    APPROVED_APPLY_METHOD,
-    QUALITY_STANDARDS_METHOD,
-    QUALITY_CATALOG_METHOD,
-    QUALITY_CHECKERS_METHOD,
-    QUALITY_GRAPH_METHOD,
-    SPECIALIZED_PACKS_CATALOG_METHOD,
-    SPECIALIZED_PACKS_DETECT_METHOD,
-    ...WORKSPACE_DAEMON_REQUEST_METHODS,
-  ];
-  if (typeof value.method !== "string" || !validMethods.includes(value.method))
-    throw new ProtocolValidationError(-32601, "unsupported protocol method");
-  if (!isObject(value.params))
-    throw new ProtocolValidationError(-32602, "params must be an object");
-  if (value.params.protocolVersion !== PROTOCOL_VERSION)
-    throw new ProtocolValidationError(-32602, "unsupported protocol version");
-
-  if (value.method === DAEMON_INFO_METHOD) {
-    const clientProtocolVersion = value.params.clientProtocolVersion;
-    if (
-      typeof clientProtocolVersion !== "number" ||
-      !Number.isInteger(clientProtocolVersion) ||
-      clientProtocolVersion < 1
-    )
-      throw new ProtocolValidationError(
-        -32602,
-        "clientProtocolVersion must be a positive integer",
-      );
-    return createDaemonInfoRequest(id, clientProtocolVersion);
-  }
-
-  if (value.method === DOCTOR_METHOD) {
-    return createDoctorRequest(id, projectHealthParams(value.params));
-  }
-  if (value.method === INSPECT_METHOD) {
-    return createInspectRequest(id, {
-      root: stringValue(value.params.root, "root"),
-    });
-  }
-  if (value.method === PROJECT_DIFF_METHOD) {
-    return createProjectDiffRequest(id, projectHealthParams(value.params));
-  }
-  if (value.method === PROJECT_TIMELINE_METHOD) {
-    return createProjectTimelineRequest(id, {
-      root: stringValue(value.params.root, "root"),
-      caseId: stringValue(value.params.caseId, "caseId"),
-      limit: positiveInteger(value.params.limit, "limit"),
-      timeoutMs: positiveInteger(value.params.timeoutMs, "timeoutMs"),
-      maxOutputBytes: positiveInteger(
-        value.params.maxOutputBytes,
-        "maxOutputBytes",
-      ),
-    });
-  }
-  if (value.method === SECURITY_AUDIT_METHOD) {
-    return createSecurityAuditRequest(id, {
-      root: stringValue(value.params.root, "root"),
-      projectId: stringValue(value.params.projectId, "projectId"),
-    });
-  }
-  if (value.method === MEMORY_SEARCH_METHOD) {
-    return createMemorySearchRequest(id, {
-      root: stringValue(value.params.root, "root"),
-      query: stringValue(value.params.query, "query"),
-    });
-  }
-  if (value.method === MEMORY_EVALUATIONS_LIST_METHOD) {
-    const outcome = value.params.outcome;
-    if (
-      outcome !== undefined &&
-      ![
-        "passed",
-        "failed",
-        "improved",
-        "regressed",
-        "ambiguous",
-        "unsupported",
-        "unsafe",
-      ].includes(stringValue(outcome, "outcome"))
-    ) {
-      throw new ProtocolValidationError(-32602, "invalid evaluation outcome");
-    }
-    return createMemoryEvaluationsListRequest(id, {
-      root: stringValue(value.params.root, "root"),
-      ...(typeof value.params.skillId === "string" &&
-      value.params.skillId.length > 0
-        ? { skillId: value.params.skillId }
-        : {}),
-      ...(outcome !== undefined
-        ? { outcome: outcome as EvaluationOutcome }
-        : {}),
-    });
-  }
-  if (value.method === ENGINEERING_CONFORMANCE_METHOD) {
-    return createEngineeringConformanceRequest(id, {
-      root: stringValue(value.params.root, "root"),
-      timeline: validateGenericTimeline(value.params.timeline),
-      policy: validateEngineeringWorkflowPolicy(value.params.policy),
-    });
-  }
-  if (value.method === WORKFLOW_VARIANT_SUMMARY_METHOD) {
-    if (!Array.isArray(value.params.timelines))
-      throw new ProtocolValidationError(-32602, "timelines must be an array");
-    return createWorkflowVariantSummaryRequest(id, {
-      timelines: value.params.timelines.map(validateGenericTimeline),
-    });
-  }
-  if (value.method === WORKFLOW_DURATION_SUMMARY_METHOD) {
-    if (!Array.isArray(value.params.timelines))
-      throw new ProtocolValidationError(-32602, "timelines must be an array");
-    return createWorkflowDurationSummaryRequest(id, {
-      timelines: value.params.timelines.map(validateGenericTimeline),
-    });
-  }
-  if (value.method === CONFORMANCE_TREND_SUMMARY_METHOD) {
-    if (!Array.isArray(value.params.reports))
-      throw new ProtocolValidationError(-32602, "reports must be an array");
-    return createConformanceTrendSummaryRequest(id, {
-      reports: value.params.reports.map(validateEngineeringConformanceReport),
-    });
-  }
-  if (value.method === WORKFLOW_REPETITION_SUMMARY_METHOD) {
-    if (!Array.isArray(value.params.timelines))
-      throw new ProtocolValidationError(-32602, "timelines must be an array");
-    return createWorkflowRepetitionSummaryRequest(id, {
-      timelines: value.params.timelines.map(validateGenericTimeline),
-    });
-  }
-  if (value.method === WORKFLOW_TRANSITION_INTERVALS_METHOD) {
-    if (!Array.isArray(value.params.timelines))
-      throw new ProtocolValidationError(-32602, "timelines must be an array");
-    return createWorkflowTransitionIntervalsRequest(id, {
-      timelines: value.params.timelines.map(validateGenericTimeline),
-    });
-  }
-  if (value.method === SESSION_GET_METHOD) {
-    return createSessionGetRequest(id, {
-      root: stringValue(value.params.root, "root"),
-      sessionId: stringValue(value.params.sessionId, "sessionId"),
-    });
-  }
-  if (value.method === APPROVED_APPLY_METHOD) {
-    if (!isObject(value.params.request)) {
-      throw new ProtocolValidationError(-32602, "request must be an object");
-    }
-    return createApprovedApplyRpcRequest(
-      id,
-      value.params.request as unknown as ApprovedApplyRequest,
-    );
-  }
-  if (value.method === QUALITY_STANDARDS_METHOD)
-    return createQualityStandardsRequest(
-      id,
-      stringValue(value.params.root, "root"),
-    );
-  if (value.method === QUALITY_CATALOG_METHOD)
-    return createQualityCatalogRequest(
-      id,
-      stringValue(value.params.root, "root"),
-    );
-  if (value.method === QUALITY_CHECKERS_METHOD)
-    return createQualityCheckersRequest(
-      id,
-      stringValue(value.params.root, "root"),
-    );
-  if (value.method === QUALITY_GRAPH_METHOD)
-    return createQualityGraphRequest(
-      id,
-      stringValue(value.params.root, "root"),
-    );
-  if (value.method === SPECIALIZED_PACKS_CATALOG_METHOD)
-    return createSpecializedPacksCatalogRequest(
-      id,
-      stringValue(value.params.root, "root"),
-    );
-  if (value.method === SPECIALIZED_PACKS_DETECT_METHOD)
-    return createSpecializedPacksDetectRequest(
-      id,
-      stringValue(value.params.root, "root"),
-    );
-  const workspaceRequest = parseWorkspaceDaemonRequest(value, id);
-  if (workspaceRequest) return workspaceRequest;
-  throw new ProtocolValidationError(-32601, "unsupported protocol method");
-}
-
-export function serializeRequest(request: DaemonRequest): string {
-  return JSON.stringify(request);
-}
-
-export function parseSerializedRequest(serialized: string): DaemonRequest {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(serialized);
-  } catch {
-    throw new ProtocolValidationError(-32600, "request is not valid JSON");
-  }
-  return parseDaemonRequest(parsed);
-}
+export type {
+  DaemonRequest,
+  DaemonResponse,
+} from "./daemon-read/daemon-read-dispatch.js";
+export {
+  parseDaemonRequest,
+  parseSerializedRequest,
+  serializeRequest,
+} from "./daemon-read/daemon-read-dispatch.js";
 
 export type NeutronSubagentRole =
   | "research"

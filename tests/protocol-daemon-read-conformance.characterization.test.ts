@@ -41,7 +41,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
 const conformanceMetrics = { effectiveCodeLines: 268, physicalLines: 286 };
 
 const baselineExportNames = JSON.parse(
@@ -216,24 +216,29 @@ describe("protocol daemon-read conformance and workflow-summary contracts", () =
       "export function createWorkflowTransitionIntervalsResponse(",
     );
     expect(source).toContain('from "./daemon-read/daemon-read-conformance.js"');
-    expect(source).toContain("export function parseDaemonRequest(");
-    expect(source).toContain("export function serializeRequest(");
-    expect(source).toContain(
+    expect(source).toContain('from "./daemon-read/daemon-read-dispatch.js"');
+    expect(source).not.toContain("export function parseDaemonRequest(");
+    expect(source).not.toContain("export function serializeRequest(");
+    const parseSource = readFileSync(
+      "packages/protocol/src/daemon-read/daemon-read-dispatch-parse.ts",
+      "utf8",
+    );
+    expect(parseSource).toContain(
       "if (value.method === ENGINEERING_CONFORMANCE_METHOD)",
     );
-    expect(source).toContain(
+    expect(parseSource).toContain(
       "if (value.method === WORKFLOW_VARIANT_SUMMARY_METHOD)",
     );
-    expect(source).toContain(
+    expect(parseSource).toContain(
       "if (value.method === WORKFLOW_DURATION_SUMMARY_METHOD)",
     );
-    expect(source).toContain(
+    expect(parseSource).toContain(
       "if (value.method === CONFORMANCE_TREND_SUMMARY_METHOD)",
     );
-    expect(source).toContain(
+    expect(parseSource).toContain(
       "if (value.method === WORKFLOW_REPETITION_SUMMARY_METHOD)",
     );
-    expect(source).toContain(
+    expect(parseSource).toContain(
       "if (value.method === WORKFLOW_TRANSITION_INTERVALS_METHOD)",
     );
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);

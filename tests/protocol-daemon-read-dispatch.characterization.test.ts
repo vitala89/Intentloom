@@ -45,7 +45,14 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const dispatchPath =
+  "packages/protocol/src/daemon-read/daemon-read-dispatch.ts";
+const parsePath =
+  "packages/protocol/src/daemon-read/daemon-read-dispatch-parse.ts";
+
+const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
+const dispatchMetrics = { effectiveCodeLines: 206, physicalLines: 212 };
+const parseMetrics = { effectiveCodeLines: 325, physicalLines: 332 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -57,14 +64,39 @@ const baselineExportNames = JSON.parse(
 describe("protocol daemon-read dispatcher contracts", () => {
   it("locks public names, barrel metrics, and package exports", async () => {
     const source = readFileSync(indexPath, "utf8");
+    const dispatchSource = readFileSync(dispatchPath, "utf8");
+    const parseSource = readFileSync(parsePath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(source).toContain("export function parseDaemonRequest(");
-    expect(source).toContain("export function serializeRequest(");
-    expect(source).toContain("export function parseSerializedRequest(");
-    expect(source).toContain("export type DaemonRequest =");
-    expect(source).toContain("export type DaemonResponse =");
+    expect(measureProductionSource(dispatchSource, dispatchPath)).toMatchObject(
+      dispatchMetrics,
+    );
+    expect(measureProductionSource(parseSource, parsePath)).toMatchObject(
+      parseMetrics,
+    );
+    expect(source).not.toContain("export function parseDaemonRequest(");
+    expect(source).not.toContain("export function serializeRequest(");
+    expect(source).not.toContain("export function parseSerializedRequest(");
+    expect(source).not.toContain("export type DaemonRequest =");
+    expect(source).not.toContain("export type DaemonResponse =");
+    expect(source).toContain('from "./daemon-read/daemon-read-dispatch.js"');
+    expect(dispatchSource).toContain("export function parseDaemonRequest(");
+    expect(dispatchSource).toContain("export function serializeRequest(");
+    expect(dispatchSource).toContain("export function parseSerializedRequest(");
+    expect(dispatchSource).toContain("export type DaemonRequest =");
+    expect(dispatchSource).toContain("export type DaemonResponse =");
+    expect(dispatchSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(parseSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(parseSource).toContain(
+      "export function parseProjectReadDaemonRequest(",
+    );
+    expect(parseSource).toContain("export function parseMemoryDaemonRequest(");
+    expect(parseSource).toContain(
+      "export function parseConformanceDaemonRequest(",
+    );
+    expect(parseSource).toContain("export function parseSessionDaemonRequest(");
+    expect(parseSource).toContain("export function parseQualityDaemonRequest(");
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
     expect(source).toContain("export interface NeutronSubagentTaskRecord");
 

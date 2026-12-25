@@ -49,7 +49,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
 const projectMetrics = { effectiveCodeLines: 164, physicalLines: 173 };
 const timelineMetrics = { effectiveCodeLines: 202, physicalLines: 208 };
 
@@ -132,8 +132,9 @@ describe("protocol daemon-read project contracts", () => {
     expect(source).toContain(
       'from "./daemon-read/daemon-read-project-timeline.js"',
     );
-    expect(source).toContain("export function parseDaemonRequest(");
-    expect(source).toContain("export function serializeRequest(");
+    expect(source).toContain('from "./daemon-read/daemon-read-dispatch.js"');
+    expect(source).not.toContain("export function parseDaemonRequest(");
+    expect(source).not.toContain("export function serializeRequest(");
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 
     const packageJson = JSON.parse(

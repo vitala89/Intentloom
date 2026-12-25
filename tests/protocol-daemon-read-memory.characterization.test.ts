@@ -34,7 +34,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 575, physicalLines: 587 };
 const memoryMetrics = { effectiveCodeLines: 144, physicalLines: 153 };
 
 const baselineExportNames = JSON.parse(
@@ -124,11 +124,18 @@ describe("protocol daemon-read memory and security audit contracts", () => {
       "export function createMemoryEvaluationsListResponse(",
     );
     expect(source).toContain('from "./daemon-read/daemon-read-memory.js"');
-    expect(source).toContain("export function parseDaemonRequest(");
-    expect(source).toContain("export function serializeRequest(");
-    expect(source).toContain("if (value.method === SECURITY_AUDIT_METHOD)");
-    expect(source).toContain("if (value.method === MEMORY_SEARCH_METHOD)");
-    expect(source).toContain(
+    expect(source).toContain('from "./daemon-read/daemon-read-dispatch.js"');
+    expect(source).not.toContain("export function parseDaemonRequest(");
+    expect(source).not.toContain("export function serializeRequest(");
+    const parseSource = readFileSync(
+      "packages/protocol/src/daemon-read/daemon-read-dispatch-parse.ts",
+      "utf8",
+    );
+    expect(parseSource).toContain(
+      "if (value.method === SECURITY_AUDIT_METHOD)",
+    );
+    expect(parseSource).toContain("if (value.method === MEMORY_SEARCH_METHOD)");
+    expect(parseSource).toContain(
       "if (value.method === MEMORY_EVALUATIONS_LIST_METHOD)",
     );
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
