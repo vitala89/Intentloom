@@ -127,9 +127,11 @@ before a new release or implementation milestone is declared complete.
    while the enforced Compatibility set stays all six jobs.
    Shadow classification remains observational. Two-cell execution
    stays inactive. All six Compatibility jobs remain required and
-   still run. The trusted evaluator recovery binds a reused
-   producer artifact only when that job succeeded and finished
-   before the current attempt started. CI-O3B stays diagnostic-only.
+   still run. The trusted evaluator recovery on
+   [PR #773](https://github.com/vitala89/Intentloom/pull/773)
+   binds a reused producer artifact only when that job succeeded
+   and finished before the current attempt started. CI-O3B stays
+   diagnostic-only.
    Trusted evaluation stays limited to same-repository
    default-branch pushes
    ([PR #764](https://github.com/vitala89/Intentloom/pull/764),

@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Recovery implementation only.
   Independent review pending. No merge.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/trusted-partial-rerun-artifacts`.
+- **Branch / PR:** `fix/trusted-partial-rerun-artifacts`,
+  [PR #773](https://github.com/vitala89/Intentloom/pull/773).
 - **Objective:** Bind trusted Compatibility artifacts after a
   partial rerun without weakening fail-closed evaluation.
 - **Completed:** Reproduced evaluator run `51803565334` against
@@ -80,8 +81,9 @@ month, newest first. They are history, not current authority.
   `main` stays fail-closed until this recovery merges. Do not
   activate two-cell execution, change Rulesets, or start
   stage 3.
-- **Next first action:** Open the recovery pull request for
-  independent review. Do not merge.
+- **Next first action:** Independent review of
+  [PR #773](https://github.com/vitala89/Intentloom/pull/773).
+  Do not merge.
 
 ### 2026-12-25, CI-O7 stage 2 fail-closed correction
 
