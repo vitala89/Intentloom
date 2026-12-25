@@ -89,6 +89,18 @@ const ALLOWED_PACKAGE_SPECIFIERS = new Set([
   "@intentloom/core",
   "@intentloom/protocol",
 ]);
+const PROTOCOL_PACKAGE_EXPORTS = (
+  JSON.parse(
+    readFileSync(join("packages", "protocol", "package.json"), "utf8"),
+  ) as { exports: Record<string, string> }
+).exports;
+const ALLOWED_PROTOCOL_PACKAGE_SPECIFIERS = new Set(
+  Object.keys(PROTOCOL_PACKAGE_EXPORTS).map((key) =>
+    key === "."
+      ? "@intentloom/protocol"
+      : `@intentloom/protocol/${key.slice(2)}`,
+  ),
+);
 
 describe("validator Neutron topology", () => {
   it("keeps Neutron validation in semantic directories", () => {
@@ -180,6 +192,36 @@ describe("validator Neutron topology", () => {
 
   it("keeps Neutron validation on core and protocol only", () => {
     expect(dependencyViolations()).toEqual([]);
+  });
+
+  it("allows only approved protocol package export specifiers", () => {
+    expect(ALLOWED_PROTOCOL_PACKAGE_SPECIFIERS.size).toBe(
+      Object.keys(PROTOCOL_PACKAGE_EXPORTS).length,
+    );
+    expect(
+      isAllowedProtocolPackageSpecifier("@intentloom/protocol/jsonrpc"),
+    ).toBe(true);
+    expect(
+      isAllowedProtocolPackageSpecifier(
+        "@intentloom/protocol/neutron-graph-snapshot",
+      ),
+    ).toBe(true);
+  });
+
+  it("rejects unknown and private protocol package subpaths", () => {
+    expect(
+      isAllowedProtocolPackageSpecifier(
+        "@intentloom/protocol/not-a-protocol-export",
+      ),
+    ).toBe(false);
+    expect(
+      isAllowedProtocolPackageSpecifier("@intentloom/protocol/src/jsonrpc"),
+    ).toBe(false);
+    expect(
+      isAllowedProtocolPackageSpecifier(
+        "@intentloom/protocol/protocol-value/protocol-value",
+      ),
+    ).toBe(false);
   });
 
   it("normalizes architecture ids to POSIX paths", () => {
@@ -455,10 +497,14 @@ function dependencyViolations(): string[] {
   return violations.toSorted();
 }
 
+function isAllowedProtocolPackageSpecifier(specifier: string): boolean {
+  return ALLOWED_PROTOCOL_PACKAGE_SPECIFIERS.has(specifier);
+}
+
 function isAllowedOutside(specifier: string, resolved: string | null): boolean {
   if (isForbiddenSpecifier(specifier)) return false;
   if (ALLOWED_PACKAGE_SPECIFIERS.has(specifier)) return true;
-  if (specifier.startsWith("@intentloom/protocol/")) return true;
+  if (isAllowedProtocolPackageSpecifier(specifier)) return true;
   if (resolved === null) return false;
   const target = repoRelative(resolved);
   if (target.startsWith("packages/protocol/")) return true;
