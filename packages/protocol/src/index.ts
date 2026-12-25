@@ -23,12 +23,10 @@ import {
   SPECIALIZED_PACKS_CATALOG_METHOD,
   SPECIALIZED_PACKS_DETECT_METHOD,
 } from "./jsonrpc.js";
-import type { RequestId, JsonRpcRequest } from "./jsonrpc.js";
-import type { JsonRpcSuccess } from "./jsonrpc.js";
 // prettier-ignore
 import { ProtocolValidationError, WORKSPACE_DAEMON_REQUEST_METHODS, parseWorkspaceDaemonRequest, type WorkspaceDaemonRequest, type WorkspaceDaemonResponse } from "./workspace-daemon-request.js";
 // prettier-ignore
-import type { ApprovedApplyRequest, ApprovedApplyExecutionResult } from "./approved-apply.js";
+import type { ApprovedApplyRequest } from "./approved-apply.js";
 // prettier-ignore
 import type { DaemonInfoRequest, DaemonInfoResponse } from "./daemon.js";
 // prettier-ignore
@@ -493,6 +491,92 @@ import type {
   SecurityAuditRequest,
   SecurityAuditResponse,
 } from "./daemon-read/daemon-read-memory.js";
+export type {
+  ConformanceTrendSummaryParams,
+  ConformanceTrendSummaryRequest,
+  ConformanceTrendSummaryResponse,
+  ConformanceTrendSummaryResultPayload,
+  EngineeringConformanceParams,
+  EngineeringConformanceRequest,
+  EngineeringConformanceResponse,
+  EngineeringConformanceResultPayload,
+  WorkflowDurationSummaryParams,
+  WorkflowDurationSummaryRequest,
+  WorkflowDurationSummaryResponse,
+  WorkflowDurationSummaryResultPayload,
+  WorkflowRepetitionSummaryParams,
+  WorkflowRepetitionSummaryRequest,
+  WorkflowRepetitionSummaryResponse,
+  WorkflowRepetitionSummaryResultPayload,
+  WorkflowTransitionIntervalsParams,
+  WorkflowTransitionIntervalsRequest,
+  WorkflowTransitionIntervalsResponse,
+  WorkflowTransitionIntervalsResultPayload,
+  WorkflowVariantSummaryParams,
+  WorkflowVariantSummaryRequest,
+  WorkflowVariantSummaryResponse,
+  WorkflowVariantSummaryResultPayload,
+} from "./daemon-read/daemon-read-conformance.js";
+export {
+  createConformanceTrendSummaryRequest,
+  createConformanceTrendSummaryResponse,
+  createEngineeringConformanceRequest,
+  createEngineeringConformanceResponse,
+  createWorkflowDurationSummaryRequest,
+  createWorkflowDurationSummaryResponse,
+  createWorkflowRepetitionSummaryRequest,
+  createWorkflowRepetitionSummaryResponse,
+  createWorkflowTransitionIntervalsRequest,
+  createWorkflowTransitionIntervalsResponse,
+  createWorkflowVariantSummaryRequest,
+  createWorkflowVariantSummaryResponse,
+} from "./daemon-read/daemon-read-conformance.js";
+import {
+  createConformanceTrendSummaryRequest,
+  createEngineeringConformanceRequest,
+  createWorkflowDurationSummaryRequest,
+  createWorkflowRepetitionSummaryRequest,
+  createWorkflowTransitionIntervalsRequest,
+  createWorkflowVariantSummaryRequest,
+} from "./daemon-read/daemon-read-conformance.js";
+import type {
+  ConformanceTrendSummaryRequest,
+  ConformanceTrendSummaryResponse,
+  EngineeringConformanceRequest,
+  EngineeringConformanceResponse,
+  WorkflowDurationSummaryRequest,
+  WorkflowDurationSummaryResponse,
+  WorkflowRepetitionSummaryRequest,
+  WorkflowRepetitionSummaryResponse,
+  WorkflowTransitionIntervalsRequest,
+  WorkflowTransitionIntervalsResponse,
+  WorkflowVariantSummaryRequest,
+  WorkflowVariantSummaryResponse,
+} from "./daemon-read/daemon-read-conformance.js";
+export type {
+  ApprovedApplyParams,
+  ApprovedApplyRpcRequest,
+  ApprovedApplyRpcResponse,
+  SessionGetParams,
+  SessionGetRequest,
+  SessionGetResponse,
+  SessionGetResultPayload,
+} from "./daemon-read/daemon-read-session.js";
+export {
+  createApprovedApplyRpcRequest,
+  createSessionGetRequest,
+  createSessionGetResponse,
+} from "./daemon-read/daemon-read-session.js";
+import {
+  createApprovedApplyRpcRequest,
+  createSessionGetRequest,
+} from "./daemon-read/daemon-read-session.js";
+import type {
+  ApprovedApplyRpcRequest,
+  ApprovedApplyRpcResponse,
+  SessionGetRequest,
+  SessionGetResponse,
+} from "./daemon-read/daemon-read-session.js";
 
 import type {
   QualityCatalogRequest,
@@ -539,124 +623,6 @@ export * from "./approved-apply.js";
 export * from "./model-adapter.js";
 export * from "./engineering-assessment.js";
 export * from "./engineering-quality-entry.js";
-
-export interface EngineeringConformanceParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly root: string;
-  readonly timeline: GenericTimeline;
-  readonly policy: EngineeringWorkflowPolicy;
-}
-export interface EngineeringConformanceResultPayload {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly report: EngineeringConformanceReport;
-}
-export type EngineeringConformanceRequest = JsonRpcRequest<
-  typeof ENGINEERING_CONFORMANCE_METHOD,
-  EngineeringConformanceParams
->;
-export type EngineeringConformanceResponse =
-  JsonRpcSuccess<EngineeringConformanceResultPayload>;
-
-export interface WorkflowVariantSummaryParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly timelines: readonly GenericTimeline[];
-}
-export interface WorkflowVariantSummaryResultPayload {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly report: WorkflowVariantSummaryReport;
-}
-export type WorkflowVariantSummaryRequest = JsonRpcRequest<
-  typeof WORKFLOW_VARIANT_SUMMARY_METHOD,
-  WorkflowVariantSummaryParams
->;
-export type WorkflowVariantSummaryResponse =
-  JsonRpcSuccess<WorkflowVariantSummaryResultPayload>;
-
-export interface WorkflowDurationSummaryParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly timelines: readonly GenericTimeline[];
-}
-export interface WorkflowDurationSummaryResultPayload {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly report: WorkflowDurationSummaryReport;
-}
-export type WorkflowDurationSummaryRequest = JsonRpcRequest<
-  typeof WORKFLOW_DURATION_SUMMARY_METHOD,
-  WorkflowDurationSummaryParams
->;
-export type WorkflowDurationSummaryResponse =
-  JsonRpcSuccess<WorkflowDurationSummaryResultPayload>;
-
-export interface ConformanceTrendSummaryParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly reports: readonly EngineeringConformanceReport[];
-}
-export interface ConformanceTrendSummaryResultPayload {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly report: ConformanceTrendSummaryReport;
-}
-export type ConformanceTrendSummaryRequest = JsonRpcRequest<
-  typeof CONFORMANCE_TREND_SUMMARY_METHOD,
-  ConformanceTrendSummaryParams
->;
-export type ConformanceTrendSummaryResponse =
-  JsonRpcSuccess<ConformanceTrendSummaryResultPayload>;
-
-export interface WorkflowRepetitionSummaryParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly timelines: readonly GenericTimeline[];
-}
-export interface WorkflowRepetitionSummaryResultPayload {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly report: WorkflowRepetitionSummaryReport;
-}
-export type WorkflowRepetitionSummaryRequest = JsonRpcRequest<
-  typeof WORKFLOW_REPETITION_SUMMARY_METHOD,
-  WorkflowRepetitionSummaryParams
->;
-export type WorkflowRepetitionSummaryResponse =
-  JsonRpcSuccess<WorkflowRepetitionSummaryResultPayload>;
-
-export interface WorkflowTransitionIntervalsParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly timelines: readonly GenericTimeline[];
-}
-export interface WorkflowTransitionIntervalsResultPayload {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly report: WorkflowTransitionIntervalsReport;
-}
-export type WorkflowTransitionIntervalsRequest = JsonRpcRequest<
-  typeof WORKFLOW_TRANSITION_INTERVALS_METHOD,
-  WorkflowTransitionIntervalsParams
->;
-export type WorkflowTransitionIntervalsResponse =
-  JsonRpcSuccess<WorkflowTransitionIntervalsResultPayload>;
-
-export interface SessionGetParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly root: string;
-  readonly sessionId: string;
-}
-export interface SessionGetResultPayload {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly session: AgentSessionItem | null;
-}
-export type SessionGetRequest = JsonRpcRequest<
-  typeof SESSION_GET_METHOD,
-  SessionGetParams
->;
-export type SessionGetResponse = JsonRpcSuccess<SessionGetResultPayload>;
-
-export interface ApprovedApplyParams {
-  readonly protocolVersion: typeof PROTOCOL_VERSION;
-  readonly request: ApprovedApplyRequest;
-}
-export type ApprovedApplyRpcRequest = JsonRpcRequest<
-  typeof APPROVED_APPLY_METHOD,
-  ApprovedApplyParams
->;
-export type ApprovedApplyRpcResponse =
-  JsonRpcSuccess<ApprovedApplyExecutionResult>;
 
 export type DaemonRequest =
   | DaemonInfoRequest
@@ -707,117 +673,6 @@ export type DaemonResponse =
   | SpecializedPacksCatalogResponse
   | SpecializedPacksDetectResponse
   | WorkspaceDaemonResponse;
-
-export function createEngineeringConformanceRequest(
-  id: RequestId,
-  params: Omit<EngineeringConformanceParams, "protocolVersion">,
-): EngineeringConformanceRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: ENGINEERING_CONFORMANCE_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      root: params.root,
-      timeline: params.timeline,
-      policy: params.policy,
-    },
-  };
-}
-
-export function createWorkflowVariantSummaryRequest(
-  id: RequestId,
-  params: Omit<WorkflowVariantSummaryParams, "protocolVersion">,
-): WorkflowVariantSummaryRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: WORKFLOW_VARIANT_SUMMARY_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      timelines: params.timelines,
-    },
-  };
-}
-
-export function createWorkflowDurationSummaryRequest(
-  id: RequestId,
-  params: Omit<WorkflowDurationSummaryParams, "protocolVersion">,
-): WorkflowDurationSummaryRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: WORKFLOW_DURATION_SUMMARY_METHOD,
-    params: { protocolVersion: PROTOCOL_VERSION, timelines: params.timelines },
-  };
-}
-
-export function createConformanceTrendSummaryRequest(
-  id: RequestId,
-  params: Omit<ConformanceTrendSummaryParams, "protocolVersion">,
-): ConformanceTrendSummaryRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: CONFORMANCE_TREND_SUMMARY_METHOD,
-    params: { protocolVersion: PROTOCOL_VERSION, reports: params.reports },
-  };
-}
-
-export function createWorkflowRepetitionSummaryRequest(
-  id: RequestId,
-  params: Omit<WorkflowRepetitionSummaryParams, "protocolVersion">,
-): WorkflowRepetitionSummaryRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: WORKFLOW_REPETITION_SUMMARY_METHOD,
-    params: { protocolVersion: PROTOCOL_VERSION, timelines: params.timelines },
-  };
-}
-
-export function createWorkflowTransitionIntervalsRequest(
-  id: RequestId,
-  params: Omit<WorkflowTransitionIntervalsParams, "protocolVersion">,
-): WorkflowTransitionIntervalsRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: WORKFLOW_TRANSITION_INTERVALS_METHOD,
-    params: { protocolVersion: PROTOCOL_VERSION, timelines: params.timelines },
-  };
-}
-
-export function createSessionGetRequest(
-  id: RequestId,
-  params: Omit<SessionGetParams, "protocolVersion">,
-): SessionGetRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: SESSION_GET_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      root: params.root,
-      sessionId: params.sessionId,
-    },
-  };
-}
-
-export function createApprovedApplyRpcRequest(
-  id: RequestId,
-  request: ApprovedApplyRequest,
-): ApprovedApplyRpcRequest {
-  return {
-    jsonrpc: "2.0",
-    id,
-    method: APPROVED_APPLY_METHOD,
-    params: {
-      protocolVersion: PROTOCOL_VERSION,
-      request,
-    },
-  };
-}
 
 export function parseDaemonRequest(value: unknown): DaemonRequest {
   if (!isObject(value) || value.jsonrpc !== "2.0")
@@ -1035,104 +890,6 @@ export function parseSerializedRequest(serialized: string): DaemonRequest {
     throw new ProtocolValidationError(-32600, "request is not valid JSON");
   }
   return parseDaemonRequest(parsed);
-}
-
-export function createEngineeringConformanceResponse(
-  id: RequestId,
-  result: Omit<EngineeringConformanceResultPayload, "protocolVersion">,
-): EngineeringConformanceResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      report: validateEngineeringConformanceReport(result.report),
-    },
-  };
-}
-
-export function createWorkflowVariantSummaryResponse(
-  id: RequestId,
-  result: Omit<WorkflowVariantSummaryResultPayload, "protocolVersion">,
-): WorkflowVariantSummaryResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      report: validateWorkflowVariantSummaryReport(result.report),
-    },
-  };
-}
-
-export function createWorkflowDurationSummaryResponse(
-  id: RequestId,
-  result: Omit<WorkflowDurationSummaryResultPayload, "protocolVersion">,
-): WorkflowDurationSummaryResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      report: validateWorkflowDurationSummaryReport(result.report),
-    },
-  };
-}
-
-export function createConformanceTrendSummaryResponse(
-  id: RequestId,
-  result: Omit<ConformanceTrendSummaryResultPayload, "protocolVersion">,
-): ConformanceTrendSummaryResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      report: validateConformanceTrendSummaryReport(result.report),
-    },
-  };
-}
-
-export function createWorkflowRepetitionSummaryResponse(
-  id: RequestId,
-  result: Omit<WorkflowRepetitionSummaryResultPayload, "protocolVersion">,
-): WorkflowRepetitionSummaryResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      report: validateWorkflowRepetitionSummaryReport(result.report),
-    },
-  };
-}
-
-export function createWorkflowTransitionIntervalsResponse(
-  id: RequestId,
-  result: Omit<WorkflowTransitionIntervalsResultPayload, "protocolVersion">,
-): WorkflowTransitionIntervalsResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      report: validateWorkflowTransitionIntervalsReport(result.report),
-    },
-  };
-}
-
-export function createSessionGetResponse(
-  id: RequestId,
-  result: Omit<SessionGetResultPayload, "protocolVersion">,
-): SessionGetResponse {
-  return {
-    jsonrpc: "2.0",
-    id,
-    result: {
-      protocolVersion: PROTOCOL_VERSION,
-      session: result.session,
-    },
-  };
 }
 
 export type NeutronSubagentRole =

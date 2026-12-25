@@ -12,7 +12,7 @@ const indexPath = "packages/protocol/src/index.ts";
 const rankingPath =
   "packages/protocol/src/semantic-ranking/semantic-ranking.ts";
 
-const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
+const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
 const rankingMetrics = { effectiveCodeLines: 142, physicalLines: 156 };
 
 const providerDefinition = `export type SemanticRankingProvider =

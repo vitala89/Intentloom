@@ -11,7 +11,7 @@ const indexPath = "packages/protocol/src/index.ts";
 const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
 const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
 const memoryPath = "packages/protocol/src/daemon-read/daemon-read-memory.ts";
-const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
+const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
 const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
 const evaluationMetrics = { effectiveCodeLines: 112, physicalLines: 123 };
 

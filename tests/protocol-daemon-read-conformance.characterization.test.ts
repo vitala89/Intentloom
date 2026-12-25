@@ -41,7 +41,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
+const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const conformanceMetrics = { effectiveCodeLines: 268, physicalLines: 286 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -100,65 +101,121 @@ describe("protocol daemon-read conformance and workflow-summary contracts", () =
     expect(PROTOCOL_VERSION).toBe(1);
 
     const source = readFileSync(indexPath, "utf8");
+    const conformanceSource = readFileSync(conformancePath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(conformancePath)).toBe(false);
-    expect(source).toContain("export interface EngineeringConformanceParams {");
-    expect(source).toContain(
+    expect(
+      measureProductionSource(conformanceSource, conformancePath),
+    ).toMatchObject(conformanceMetrics);
+    expect(existsSync(conformancePath)).toBe(true);
+    expect(conformanceSource).toContain(
+      "export interface EngineeringConformanceParams {",
+    );
+    expect(conformanceSource).toContain(
       "export interface EngineeringConformanceResultPayload {",
     );
-    expect(source).toContain("export type EngineeringConformanceRequest =");
-    expect(source).toContain("export type EngineeringConformanceResponse =");
-    expect(source).toContain("export interface WorkflowVariantSummaryParams {");
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
+      "export type EngineeringConformanceRequest =",
+    );
+    expect(conformanceSource).toContain(
+      "export type EngineeringConformanceResponse =",
+    );
+    expect(conformanceSource).toContain(
+      "export interface WorkflowVariantSummaryParams {",
+    );
+    expect(conformanceSource).toContain(
       "export interface WorkflowDurationSummaryParams {",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export interface ConformanceTrendSummaryParams {",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export interface WorkflowRepetitionSummaryParams {",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export interface WorkflowTransitionIntervalsParams {",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createEngineeringConformanceRequest(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowVariantSummaryRequest(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowDurationSummaryRequest(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createConformanceTrendSummaryRequest(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowRepetitionSummaryRequest(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowTransitionIntervalsRequest(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createEngineeringConformanceResponse(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowVariantSummaryResponse(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowDurationSummaryResponse(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createConformanceTrendSummaryResponse(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowRepetitionSummaryResponse(",
     );
-    expect(source).toContain(
+    expect(conformanceSource).toContain(
       "export function createWorkflowTransitionIntervalsResponse(",
     );
+    expect(conformanceSource).toContain(
+      'from "../engineering-conformance/engineering-conformance-report.js"',
+    );
+    expect(conformanceSource).toContain(
+      'from "../workflow-summary/workflow-summary-reports.js"',
+    );
+    expect(conformanceSource).toContain(
+      'from "../workflow-summary/workflow-summary-transition.js"',
+    );
+    expect(conformanceSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain(
+      "export interface EngineeringConformanceParams {",
+    );
+    expect(source).not.toContain(
+      "export function createEngineeringConformanceRequest(",
+    );
+    expect(source).not.toContain(
+      "export function createWorkflowVariantSummaryRequest(",
+    );
+    expect(source).not.toContain(
+      "export function createWorkflowDurationSummaryRequest(",
+    );
+    expect(source).not.toContain(
+      "export function createConformanceTrendSummaryRequest(",
+    );
+    expect(source).not.toContain(
+      "export function createWorkflowRepetitionSummaryRequest(",
+    );
+    expect(source).not.toContain(
+      "export function createWorkflowTransitionIntervalsRequest(",
+    );
+    expect(source).not.toContain(
+      "export function createEngineeringConformanceResponse(",
+    );
+    expect(source).not.toContain(
+      "export function createWorkflowVariantSummaryResponse(",
+    );
+    expect(source).not.toContain(
+      "export function createConformanceTrendSummaryResponse(",
+    );
+    expect(source).not.toContain(
+      "export function createWorkflowTransitionIntervalsResponse(",
+    );
+    expect(source).toContain('from "./daemon-read/daemon-read-conformance.js"');
     expect(source).toContain("export function parseDaemonRequest(");
     expect(source).toContain("export function serializeRequest(");
     expect(source).toContain(
@@ -217,16 +274,16 @@ describe("protocol daemon-read conformance and workflow-summary contracts", () =
       cyclesForRoot(sources, protocolRoot, { includeReexports: true }),
     ).toEqual([]);
 
-    const report = collectDependencyReport(sources);
+    const dependencyReport = collectDependencyReport(sources);
     expect(
-      report.cycles.filter(
+      dependencyReport.cycles.filter(
         (cycle: { root: string; files: string[] }) =>
           cycle.root === protocolRoot ||
           cycle.files.some((file) => file.includes("packages/protocol/")),
       ),
     ).toEqual([]);
     expect(
-      report.layerViolations.filter((violation: string) =>
+      dependencyReport.layerViolations.filter((violation: string) =>
         violation.includes("protocol"),
       ),
     ).toEqual([]);

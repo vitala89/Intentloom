@@ -33,7 +33,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
+const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const sessionMetrics = { effectiveCodeLines: 77, physicalLines: 82 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -77,23 +78,49 @@ describe("protocol daemon-read session get and approved apply contracts", () => 
     expect(PROTOCOL_VERSION).toBe(1);
 
     const source = readFileSync(indexPath, "utf8");
+    const sessionSource = readFileSync(sessionPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(sessionPath)).toBe(false);
-    expect(source).toContain("export interface SessionGetParams {");
-    expect(source).toContain("export interface SessionGetResultPayload {");
-    expect(source).toContain("export type SessionGetRequest =");
-    expect(source).toContain("export type SessionGetResponse =");
-    expect(source).toContain("export interface ApprovedApplyParams {");
-    expect(source).toContain("export type ApprovedApplyRpcRequest =");
-    expect(source).toContain("export type ApprovedApplyRpcResponse =");
-    expect(source).toContain("export function createSessionGetRequest(");
-    expect(source).toContain("export function createApprovedApplyRpcRequest(");
-    expect(source).toContain("export function createSessionGetResponse(");
+    expect(measureProductionSource(sessionSource, sessionPath)).toMatchObject(
+      sessionMetrics,
+    );
+    expect(existsSync(sessionPath)).toBe(true);
+    expect(sessionSource).toContain("export interface SessionGetParams {");
+    expect(sessionSource).toContain(
+      "export interface SessionGetResultPayload {",
+    );
+    expect(sessionSource).toContain("export type SessionGetRequest =");
+    expect(sessionSource).toContain("export type SessionGetResponse =");
+    expect(sessionSource).toContain("export interface ApprovedApplyParams {");
+    expect(sessionSource).toContain("export type ApprovedApplyRpcRequest =");
+    expect(sessionSource).toContain("export type ApprovedApplyRpcResponse =");
+    expect(sessionSource).toContain("export function createSessionGetRequest(");
+    expect(sessionSource).toContain(
+      "export function createApprovedApplyRpcRequest(",
+    );
+    expect(sessionSource).toContain(
+      "export function createSessionGetResponse(",
+    );
+    expect(sessionSource).not.toContain(
+      "export function createApprovedApplyRpcResponse(",
+    );
+    expect(sessionSource).toContain('from "../approved-apply.js"');
+    expect(sessionSource).toContain(
+      'from "../agent-session/agent-session-item.js"',
+    );
+    expect(sessionSource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain("export interface SessionGetParams {");
+    expect(source).not.toContain("export interface ApprovedApplyParams {");
+    expect(source).not.toContain("export function createSessionGetRequest(");
+    expect(source).not.toContain(
+      "export function createApprovedApplyRpcRequest(",
+    );
+    expect(source).not.toContain("export function createSessionGetResponse(");
     expect(source).not.toContain(
       "export function createApprovedApplyRpcResponse(",
     );
+    expect(source).toContain('from "./daemon-read/daemon-read-session.js"');
     expect(source).toContain("export function parseDaemonRequest(");
     expect(source).toContain("export function serializeRequest(");
     expect(source).toContain("if (value.method === SESSION_GET_METHOD)");
