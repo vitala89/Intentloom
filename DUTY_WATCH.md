@@ -77,15 +77,15 @@ month, newest first. They are history, not current authority.
   Policy is `ci-o7-shadow-2`.
 - **Validation:** `pnpm verify` 503 files, 4015 tests
   passed, 3 skipped. `pnpm docs:build` passed. Hosted
-  Compatibility on `e27f5aa5` and `0b39b0cf` failed
-  closed after `macos-latest / Node 22` cancelled with
-  `runner_id` 0 and no steps. Those runs are not passes.
+  [Compatibility run 51789874615](https://github.com/vitala89/Intentloom/actions/runs/51789874615)
+  on `87c5c851` ran all six cells and passed the shadow
+  aggregate. Earlier cancelled macOS runs are not passes.
 - **Not completed / risks:** Independent review required.
   Do not activate two-cell execution, change Rulesets, or
   start stage 3 or P2.B20.
-- **Next first action:** Finish repository validation and
-  hosted CI on [PR #772](https://github.com/vitala89/Intentloom/pull/772).
-  Do not merge.
+- **Next first action:** Independent review of
+  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
+  Do not merge or start stage 3.
 
 ### 2026-12-25, CI-O7 classifier and evaluator shadow
 
