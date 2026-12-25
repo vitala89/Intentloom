@@ -71,9 +71,17 @@ line-lookup correction merged as
 SHA succeeded after a full Compatibility rerun, including the
 trusted evaluator. The Owner
 authorized P2.B19 after that verification. B19 Daemon Info,
-Project Diff, and Quality extraction is implemented on the
-review branch and awaits independent review. B20–B22 have not
-started.
+Project Diff, and Quality extraction merged as
+[PR #769](https://github.com/vitala89/Intentloom/pull/769) on
+`6cc35131`. Local-First CI merged as
+[PR #774](https://github.com/vitala89/Intentloom/pull/774) on
+`ec874ca`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
+Automatic Compatibility did not start. The Owner authorized
+P2.B20 after that verification. B20 Security Audit and Memory
+extraction is implemented on
+[PR #775](https://github.com/vitala89/Intentloom/pull/775) and awaits
+independent review. B21–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

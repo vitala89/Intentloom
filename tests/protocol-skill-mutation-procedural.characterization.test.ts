@@ -10,7 +10,8 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 const indexPath = "packages/protocol/src/index.ts";
 const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
 const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
-const barrelMetrics = { effectiveCodeLines: 1267, physicalLines: 1322 };
+const memoryPath = "packages/protocol/src/daemon-read/daemon-read-memory.ts";
+const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
 const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
 const evaluationMetrics = { effectiveCodeLines: 112, physicalLines: 123 };
 
@@ -78,6 +79,7 @@ describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () =>
     const source = readFileSync(indexPath, "utf8");
     const proposalSource = readFileSync(proposalPath, "utf8");
     const evaluationSource = readFileSync(evaluationPath, "utf8");
+    const memorySource = readFileSync(memoryPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
@@ -116,10 +118,11 @@ describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () =>
     );
     expect(source).not.toMatch(/^export interface SkillMutationPlan \{/m);
     expect(source).not.toMatch(/^export function validateSkillMutationPlan\(/m);
-    expect(source).toContain(
+    expect(memorySource).toContain(
       "readonly evaluations: readonly SkillEvaluationResult[];",
     );
-    expect(source).toContain("readonly outcome?: EvaluationOutcome;");
+    expect(memorySource).toContain("readonly outcome?: EvaluationOutcome;");
+    expect(source).not.toContain("readonly outcome?: EvaluationOutcome;");
     expect(source).toContain('from "./skill/skill-proposal.js"');
     expect(source).toContain('from "./skill/skill-evaluation.js"');
     expect(source).toContain("export type { SkillMutationPlan };");
