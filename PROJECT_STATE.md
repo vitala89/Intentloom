@@ -121,7 +121,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Local-First CI transition is Owner-approved and awaits independent review.**
+1. **Local-First CI transition is on [PR #774](https://github.com/vitala89/Intentloom/pull/774) and awaits independent review.**
    The Owner stopped the CI-O7 staged migration on 2026-12-25
    because hosted macOS runner acquisition kept cancelling required
    Compatibility jobs. Automatic Compatibility and evaluator

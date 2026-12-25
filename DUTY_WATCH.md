@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation only. Independent review
   pending. No merge. No Ruleset edit.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `ci/local-first-verification`.
+- **Branch / PR:** `ci/local-first-verification`,
+  [PR #774](https://github.com/vitala89/Intentloom/pull/774).
 - **Objective:** Stop automatic Compatibility after persistent
   hosted macOS acquisition failures. Keep full verification local.
 - **Completed:** Confirmed `main` is `c4cec5da` after PR #773.
@@ -76,8 +77,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review required. Protect
   main still requires the six Compatibility names until the Owner
   migrates the Ruleset. Do not merge or edit settings.
-- **Next first action:** Independent review of the Local-First CI
-  pull request. Do not merge.
+- **Next first action:** Independent review of
+  [PR #774](https://github.com/vitala89/Intentloom/pull/774).
+  Do not merge.
 
 ### 2026-12-25, CI-O7 stage 2 verification recovery
 
