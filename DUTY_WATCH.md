@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-26, P2.R2 topology protocol export membership
+
+- **Status:** partial. Correction on the R2 pull request.
+  Independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-validator-import-retarget`,
+  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
+- **Objective:** Replace the wildcard protocol subpath
+  allowance in the validator Neutron topology test with
+  exact membership in the approved protocol package exports.
+- **Completed:** Loaded the live protocol `exports` map and
+  allowed only those package specifiers. Added regression
+  coverage that rejects unknown and private protocol
+  subpaths. The 41 validator import replacements and the
+  existing topology restrictions stay.
+- **Validation:** Topology suite; `pnpm verify` 515 files,
+  4060 passed, 3 skipped; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  R3–R4 or layout slices.
+- **Next first action:** Independent review of
+  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
+  Do not merge or start R3.
+
 ### 2026-12-25, P2.R2 validator protocol import retarget
 
 - **Status:** partial. Implementation on branch; independent
@@ -293,33 +316,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #773](https://github.com/vitala89/Intentloom/pull/773).
   Do not merge.
-
-### 2026-12-25, CI-O7 stage 2 fail-closed correction
-
-- **Status:** partial. Correction on the stage 2 pull
-  request. Independent review pending. No merge.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `cursor/ci-o7-classifier-shadow-684a`,
-  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
-- **Objective:** Fix independently reproduced fail-closed
-  gaps in raw diff parsing, change entries, event-class
-  evidence, and legacy Compatibility evidence.
-- **Completed:** Raw diff parsing now requires a terminal
-  NUL and rejects malformed metadata, unknown modes or
-  statuses, and incomplete rename or copy records. Empty
-  change entries cannot classify as development.
-  Contradictory development evidence fails closed through
-  shared schema validation in the trusted evaluator.
-  Policy is `ci-o7-shadow-2`.
-- **Validation:** `pnpm verify` 503 files, 4015 tests
-  passed, 3 skipped. `pnpm docs:build` passed. Hosted
-  Compatibility on `87c5c851` ran all six cells. The
-  follow-up handoff on `467e731b` failed closed after
-  macOS acquisition cancelled with `runner_id` 0.
-- **Not completed / risks:** Independent review required.
-  Exact-head hosted CI on the latest push is still
-  pending. Do not activate two-cell execution, change
-  Rulesets, or start stage 3 or P2.B20.
-- **Next first action:** Recover hosted Compatibility on
-  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
-  Do not merge or start stage 3.

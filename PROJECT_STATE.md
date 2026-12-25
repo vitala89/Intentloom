@@ -125,7 +125,9 @@ before a new release or implementation milestone is declared complete.
    [PR #780](https://github.com/vitala89/Intentloom/pull/780) and awaits
    independent review.** Validator relative
    imports into `packages/protocol/src` now use the approved
-   section 6 package specifiers. R1 merged as
+   section 6 package specifiers. The validator Neutron
+   topology test allows those specifiers only when they are
+   members of the protocol export map. R1 merged as
    [PR #779](https://github.com/vitala89/Intentloom/pull/779) on
    `220e71bf`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
    Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
