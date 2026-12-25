@@ -45,9 +45,12 @@ verification.
 
 CI-O7 in section 9 records the development fast path. The corrected
 design merged in [PR #771](https://github.com/vitala89/Intentloom/pull/771)
-as `85160d48`. Stage 2 classifier and evaluator shadow is the current
-implementation slice. Until later stages and an explicit two-cell
-activation, the six Compatibility jobs remain required and still run.
+as `85160d48`. Stage 2 classifier and evaluator shadow merged in
+[PR #772](https://github.com/vitala89/Intentloom/pull/772) as
+`615633f2`. Verification recovery binds partial-rerun artifacts
+without activating later stages. Until later stages and an explicit
+two-cell activation, the six Compatibility jobs remain required and
+still run.
 
 ## 1. Scope and requirements
 
@@ -416,11 +419,12 @@ workflow path, workflow id, event, run id, attempt, PR head, base,
 and tested merge commit; pages the jobs API to completion; accepts
 a latest-job snapshot after partial reruns; recomputes
 classification with default-branch scripts; inspects artifact
-metadata only and rejects stale, future-attempt, expired, and
-contradictory artifacts; never treats artifact names, downloads,
-or the current pull-request merge SHA as independent merge
-provenance; requires the tested Compatibility workflow file to
-match the trusted default-branch workflow exactly; requires every
+metadata only and rejects stale, future-attempt, expired, missing,
+unverified, and contradictory artifacts; never treats artifact
+names, downloads, or the current pull-request merge SHA as
+independent merge provenance; requires the tested Compatibility
+workflow file to match the trusted default-branch workflow
+exactly; requires every
 mandatory step to succeed; and compares verification scripts,
 lockfile, and Vitest configuration with the default-branch
 contract. Pull-request evaluation remains diagnostic-only.
@@ -784,13 +788,14 @@ Safe reruns:
   the latest conclusion is `success`. CI-O2 attempt 2 of run
   50197657808 is evidence that latest jobs can include earlier
   successful cells alongside a rerun cell.
-- A partial rerun may reuse the successful Change impact job. The
-  shadow aggregate then downloads that job's prior artifact only when
-  the job finished before the current attempt started. If Change
-  impact ran in the current attempt and the current artifact is
-  missing, the aggregate fails closed. The trusted evaluator still
-  recomputes classification instead of requiring the prior attempt
-  artifact.
+- A partial rerun may reuse a successful producer job. The shadow
+  aggregate and the trusted evaluator then accept that job's prior
+  artifact only when the producer finished before the current
+  attempt started. If the producer ran in the current attempt and
+  the current artifact is missing, evaluation fails closed. Missing
+  jobs, missing attempt start times, expired reused artifacts, and
+  contradictory reused metadata also fail closed. The trusted
+  evaluator still recomputes classification from the tested tree.
 - A successful job from another run, another SHA, or a superseded
   PR head is never reused.
 - Infrastructure reruns remain Owner or maintainer actions.

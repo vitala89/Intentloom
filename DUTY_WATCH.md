@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, CI-O7 stage 2 verification recovery
+
+- **Status:** partial. Recovery implementation only.
+  Independent review pending. No merge.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `fix/trusted-partial-rerun-artifacts`.
+- **Objective:** Bind trusted Compatibility artifacts after a
+  partial rerun without weakening fail-closed evaluation.
+- **Completed:** Reproduced evaluator run `51803565334` against
+  Compatibility run `51797645186` attempt 8. Change impact
+  finished before that attempt started, so its artifact stayed
+  on attempt 7 while the aggregate artifact was attempt 8.
+  The trusted resolver now reuses a prior producer artifact
+  only with latest-job provenance.
+- **Validation:** Local resolver replay of the hosted artifact
+  list failed before the fix and passed after it. `pnpm verify`
+  504 files, 4026 tests passed, 3 skipped. `pnpm docs:build`
+  passed. `git diff --check` passed.
+- **Not completed / risks:** Independent review required.
+  `main` stays fail-closed until this recovery merges. Do not
+  activate two-cell execution, change Rulesets, or start
+  stage 3.
+- **Next first action:** Open the recovery pull request for
+  independent review. Do not merge.
+
 ### 2026-12-25, CI-O7 stage 2 fail-closed correction
 
 - **Status:** partial. Correction on the stage 2 pull
@@ -304,27 +329,4 @@ month, newest first. They are history, not current authority.
   start P2.B19.
 - **Next first action:** Confirm hosted checks on
   [PR #765](https://github.com/vitala89/Intentloom/pull/765)
-  after the merge commit is pushed.
-
-### 2026-12-24, merge main into macOS stabilization design
-
-- **Status:** complete. Conflict resolution only. The design
-  pull request stays open for review.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-macos-runner-stabilization`,
-  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
-- **Objective:** Merge current `main` into the design branch
-  and keep both the design record and the merged partial-rerun
-  fix.
-- **Completed:** Fetched `origin/main` at `c8bbdab9` and merged
-  it into `docs/ci-macos-runner-stabilization`. Resolved
-  `DUTY_WATCH.md` and `PROJECT_STATE.md`. The design document
-  and the #767 workflow changes are both present.
-- **Validation:** Conflict markers removed. Documentation
-  boundary checks and the repository verify gate are recorded
-  on the pull request.
-- **Not completed / risks:** Design review is still open. Do
-  not merge this pull request from this agent or start P2.B19.
-- **Next first action:** Confirm hosted checks on
-  [PR #766](https://github.com/vitala89/Intentloom/pull/766)
   after the merge commit is pushed.

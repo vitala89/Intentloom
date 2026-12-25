@@ -1,10 +1,17 @@
 /**
  * Inspect Compatibility artifact metadata only. Artifact names, downloads,
  * and pull-request merge SHAs are not independent merge provenance.
+ * A partial rerun may reuse a successful producer job, so a prior-attempt
+ * artifact is accepted only when that producer finished before this attempt.
  */
 
 const TESTED_MERGE_ARTIFACT =
   /^(change-impact|compatibility-aggregate)-(\d+)-(\d+)-([0-9a-f]{40})$/iu;
+
+const PRODUCER_JOBS = Object.freeze({
+  "change-impact": "Change impact (shadow)",
+  "compatibility-aggregate": "Compatibility aggregate (shadow)",
+});
 
 function artifactExpired(artifact, now) {
   if (artifact.expired === true) return "expired";
@@ -19,21 +26,8 @@ function artifactExpired(artifact, now) {
   return null;
 }
 
-function inspectMergeArtifact(artifact, context) {
+function boundMetadata(artifact, context, parsed) {
   const name = typeof artifact?.name === "string" ? artifact.name : "";
-  const parsed = TESTED_MERGE_ARTIFACT.exec(name);
-  if (!parsed) return { skip: true };
-  if (parsed[2] !== String(context.runId)) {
-    return { error: `contradictory artifact run id: ${name}` };
-  }
-  const attempt = Number(parsed[3]);
-  if (!Number.isInteger(attempt) || attempt < 1) {
-    return { error: `artifact attempt is invalid: ${name}` };
-  }
-  if (attempt > Number(context.runAttempt)) {
-    return { error: `future-attempt artifact rejected: ${name}` };
-  }
-  if (attempt < Number(context.runAttempt)) return { skip: true };
   const expiry = artifactExpired(artifact, context.now);
   if (expiry === "expired") {
     return { error: `expired artifact rejected: ${name}` };
@@ -59,9 +53,38 @@ function inspectMergeArtifact(artifact, context) {
       id: artifact.id,
       name,
       kind: parsed[1],
+      attempt: Number(parsed[3]),
       sha: parsed[4].toLowerCase(),
     },
   };
+}
+
+function inspectMergeArtifact(artifact, context) {
+  const name = typeof artifact?.name === "string" ? artifact.name : "";
+  const parsed = TESTED_MERGE_ARTIFACT.exec(name);
+  if (!parsed) return { skip: true };
+  if (parsed[2] !== String(context.runId)) {
+    return { error: `contradictory artifact run id: ${name}` };
+  }
+  const attempt = Number(parsed[3]);
+  if (!Number.isInteger(attempt) || attempt < 1) {
+    return { error: `artifact attempt is invalid: ${name}` };
+  }
+  if (attempt > Number(context.runAttempt)) {
+    return { error: `future-attempt artifact rejected: ${name}` };
+  }
+  if (attempt < Number(context.runAttempt)) {
+    return {
+      prior: {
+        artifact,
+        name,
+        kind: parsed[1],
+        attempt,
+        sha: parsed[4].toLowerCase(),
+      },
+    };
+  }
+  return boundMetadata(artifact, context, parsed);
 }
 
 function contradictoryCurrentArtifacts(current) {
@@ -84,14 +107,109 @@ function contradictoryCurrentArtifacts(current) {
   return errors;
 }
 
+function producerReuse(kind, context) {
+  const jobName = PRODUCER_JOBS[kind];
+  if (!Array.isArray(context.jobs) || !context.runStartedAt) {
+    return { reused: false, unverified: true };
+  }
+  const matches = context.jobs.filter((job) => job?.name === jobName);
+  if (matches.length !== 1) {
+    return { error: `expected exactly one ${jobName} job` };
+  }
+  const job = matches[0];
+  if (job.conclusion !== "success" || job.status !== "completed") {
+    return { error: `${jobName} did not succeed for artifact reuse` };
+  }
+  const completedAt = Date.parse(job.completed_at);
+  const startedAt = Date.parse(context.runStartedAt);
+  if (!Number.isFinite(completedAt) || !Number.isFinite(startedAt)) {
+    return { error: `${jobName} reuse timestamps are missing or invalid` };
+  }
+  return { reused: completedAt < startedAt };
+}
+
+function selectPriorArtifact(kind, priors, context) {
+  const matches = priors.filter((item) => item.kind === kind);
+  const byAttempt = new Map();
+  for (const item of matches) {
+    const seen = byAttempt.get(item.attempt) ?? [];
+    seen.push(item);
+    byAttempt.set(item.attempt, seen);
+  }
+  for (const items of byAttempt.values()) {
+    if (items.length > 1) {
+      return { error: `contradictory duplicate ${kind} artifacts` };
+    }
+  }
+  const latestAttempt = Math.max(0, ...matches.map((item) => item.attempt));
+  const selected = matches.find((item) => item.attempt === latestAttempt);
+  if (!selected) {
+    return { error: `no reusable ${kind} artifact for this run` };
+  }
+  const parsed = TESTED_MERGE_ARTIFACT.exec(selected.name);
+  const bound = boundMetadata(selected.artifact, context, parsed);
+  if (bound.error) return bound;
+  return { accepted: [bound.accepted] };
+}
+
+function selectKindArtifact(kind, current, priors, context) {
+  const present = current.filter((item) => item.kind === kind);
+  if (present.length > 0) return { accepted: present };
+  const reuse = producerReuse(kind, context);
+  if (reuse.error) return { error: reuse.error };
+  if (reuse.unverified || !reuse.reused) {
+    if (!reuse.unverified) {
+      return {
+        error: `current ${kind} artifact is missing after ${PRODUCER_JOBS[kind]} ran in this attempt`,
+      };
+    }
+    return { missing: true };
+  }
+  return selectPriorArtifact(kind, priors, context);
+}
+
+function collectBoundArtifacts(artifacts, context, errors) {
+  const current = [];
+  const priors = [];
+  for (const artifact of artifacts) {
+    const inspected = inspectMergeArtifact(artifact, context);
+    if (inspected.skip) continue;
+    if (inspected.error) {
+      errors.push(inspected.error);
+      continue;
+    }
+    if (inspected.prior) {
+      priors.push(inspected.prior);
+      continue;
+    }
+    current.push(inspected.accepted);
+  }
+  errors.push(...contradictoryCurrentArtifacts(current));
+  return { current, priors };
+}
+
+function selectBoundArtifacts({ current, priors }, context, errors) {
+  const selected = [];
+  for (const kind of Object.keys(PRODUCER_JOBS)) {
+    const choice = selectKindArtifact(kind, current, priors, context);
+    if (choice.error) errors.push(choice.error);
+    else if (choice.accepted) selected.push(...choice.accepted);
+  }
+  return selected;
+}
+
 /**
- * Select current-attempt artifact metadata. The name SHA is diagnostic only.
+ * Select bound artifact metadata. Current-attempt evidence is preferred.
+ * Prior-attempt evidence is reused only with producer provenance.
+ * The name SHA is diagnostic only.
  */
 export function resolveTestedMergeSha({
   artifacts,
   runId,
   runAttempt,
   headSha,
+  jobs,
+  runStartedAt,
   now = Date.now(),
 }) {
   const errors = [];
@@ -103,34 +221,24 @@ export function resolveTestedMergeSha({
       errors: ["run artifacts payload is missing"],
     };
   }
-  const current = [];
-  for (const artifact of artifacts) {
-    const inspected = inspectMergeArtifact(artifact, {
-      runId,
-      runAttempt,
-      headSha,
-      now,
-    });
-    if (inspected.skip) continue;
-    if (inspected.error) {
-      errors.push(inspected.error);
-      continue;
-    }
-    current.push(inspected.accepted);
-  }
-  errors.push(...contradictoryCurrentArtifacts(current));
-  const kinds = new Set(current.map((item) => item.kind));
+  const context = { runId, runAttempt, headSha, jobs, runStartedAt, now };
+  const collected = collectBoundArtifacts(artifacts, context, errors);
+  const selected = selectBoundArtifacts(collected, context, errors);
+  const kinds = new Set(selected.map((item) => item.kind));
   if (!kinds.has("change-impact") || !kinds.has("compatibility-aggregate")) {
     errors.push(
       "tested merge commit cannot be resolved from current-attempt artifacts",
     );
   }
-  const sha = current.length > 0 && errors.length === 0 ? current[0].sha : null;
+  errors.push(...contradictoryCurrentArtifacts(selected));
+  const uniqueErrors = [...new Set(errors)];
+  const sha =
+    selected.length > 0 && uniqueErrors.length === 0 ? selected[0].sha : null;
   return {
-    ok: errors.length === 0,
+    ok: uniqueErrors.length === 0,
     sha,
-    artifacts: current,
-    errors,
+    artifacts: selected,
+    errors: uniqueErrors,
   };
 }
 
