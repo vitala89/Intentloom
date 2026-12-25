@@ -121,13 +121,12 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.R1 Protocol Import Retargeting: Application is on
-   [PR #779](https://github.com/vitala89/Intentloom/pull/779) and awaits
-   independent review.** Application relative imports into
-   `packages/protocol/src` now use the approved section 6 package
-   specifiers. S1 merged as
-   [PR #778](https://github.com/vitala89/Intentloom/pull/778) on
-   `86eaadfe`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+1. **P2.R2 Protocol Import Retargeting: Validator is implemented
+   on branch and awaits independent review.** Validator relative
+   imports into `packages/protocol/src` now use the approved
+   section 6 package specifiers. R1 merged as
+   [PR #779](https://github.com/vitala89/Intentloom/pull/779) on
+   `220e71bf`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
    Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
    Automatic Compatibility did not start and is not treated as passed.
    The protocol `exports` map keeps the approved 32 keys, and
@@ -142,8 +141,8 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently verified.
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   Do not start R2–R4, layout slices, P3 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge R1 from this
+   Do not start R3–R4, layout slices, P3 through P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge R2 from this
    agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the

@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, P2.R2 validator protocol import retarget
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-validator-import-retarget`.
+- **Objective:** Retarget validator relative imports into
+  `packages/protocol/src` to Revision 4 section 6 package
+  specifiers after Verify Main on `220e71bf`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded 41 relative sites in 23 files
+  to 15 protocol targets. Stage B replaced those specifiers
+  only. Imported symbols and type-only imports stay. The
+  Neutron topology test accepts the protocol package
+  subpaths. The 32-key export map and frozen Neutron
+  invariants stay.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm verify` 515/4058 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  R3–R4 or layout slices. Automatic Compatibility did not
+  start.
+- **Next first action:** Independent review of this
+  implementation. Do not merge or start R3.
+
 ### 2026-12-25, P2.R1 application protocol import retarget
 
 - **Status:** partial. Implementation on branch; independent
@@ -294,31 +321,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Recover hosted Compatibility on
   [PR #772](https://github.com/vitala89/Intentloom/pull/772).
   Do not merge or start stage 3.
-
-### 2026-12-25, CI-O7 classifier and evaluator shadow
-
-- **Status:** partial. Stage 2 implementation only.
-  Independent review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `cursor/ci-o7-classifier-shadow-684a`,
-  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
-- **Objective:** Implement CI-O7 stage 2 observational
-  classification and evaluator recording. Keep all six
-  Compatibility jobs required and executing.
-- **Completed:** Confirmed `main` is `85160d48` after
-  PR #771. Extended the classifier, verification policy,
-  and trusted evaluator. Recorded CI-O7 event classes and
-  a proposed job set separately from the enforced six-job
-  set. Fail-closed `tests/**`, unknown, missing-base,
-  mixed, and truncated diffs. Two-cell execution stays
-  inactive.
-- **Validation:** `pnpm verify` 503 files, 4010 tests
-  passed, 3 skipped. `pnpm docs:build` passed. Hosted
-  checks on `1892b7f2` succeeded, including all six
-  Compatibility jobs.
-- **Not completed / risks:** Independent review required.
-  Do not activate two-cell execution, change Rulesets, or
-  start stage 3 or P2.B20.
-- **Next first action:** Independent review of
-  [PR #772](https://github.com/vitala89/Intentloom/pull/772).
-  Do not merge.
