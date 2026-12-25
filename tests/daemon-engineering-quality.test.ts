@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import * as application from "../packages/application/src/index.js";
-import * as protocol from "../packages/protocol/src/index.js";
+import * as protocol from "@intentloom/protocol";
 import * as qualityHandlers from "../packages/daemon/src/engineering-quality-handlers.js";
 import { startLocalDaemon } from "../packages/daemon/src/index.js";
 

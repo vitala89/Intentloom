@@ -7,7 +7,7 @@ import {
   type TrustClass,
   validateSkillCatalogMetadata,
   validateSkillDiscoveryResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
@@ -195,7 +195,7 @@ describe("protocol skill catalog and discovery", () => {
     expect(packageJson.exports).not.toHaveProperty("./skill");
     expect(packageJson.exports).not.toHaveProperty("./skill-catalog");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     expect(typeof protocol.validateSkillCatalogMetadata).toBe("function");
     expect(typeof protocol.validateSkillDiscoveryResult).toBe("function");
   });

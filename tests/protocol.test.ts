@@ -30,7 +30,7 @@ import {
   parseDoctorRequest,
   parseSerializedRequest,
   serializeRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 describe("versioned local protocol", () => {
   it("round-trips a JSON-RPC-compatible doctor request", () => {

@@ -3,7 +3,7 @@ import {
   ProtocolValidationError,
   type EngineeringRule,
   validateEngineeringWorkflowPolicy,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const baseRule = {
   ruleId: "rule:require-review",

@@ -5,7 +5,7 @@ import {
   type ContextSource,
   validateContextRetrievalRequest,
   validateContextRetrievalResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validItem = {
   id: "ctx-1",

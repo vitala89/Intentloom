@@ -17,12 +17,12 @@ import {
   type NeutronMutationApproval,
   type NeutronMutationPreflightRequest,
   type NeutronMutationProposal,
-} from "../packages/protocol/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/protocol/neutron-mutation";
 import {
   NEUTRON_READ_ONLY_TOOLS,
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
   type NeutronRuntimeSession,
-} from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import {
   digestNeutronMutationApproval,
   digestNeutronMutationProposal,

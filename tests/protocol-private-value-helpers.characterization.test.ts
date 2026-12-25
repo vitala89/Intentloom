@@ -12,7 +12,7 @@ import {
   parseDoctorResponse,
   parseInspectResponse,
   validateConformanceTrendSummaryReport,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -182,7 +182,7 @@ describe("protocol private value helpers (P2.B0 Stage A)", () => {
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./protocol-value");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

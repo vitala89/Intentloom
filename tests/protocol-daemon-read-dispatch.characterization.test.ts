@@ -23,7 +23,7 @@ import {
   parseDaemonRequest,
   parseSerializedRequest,
   serializeRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -150,7 +150,7 @@ describe("protocol daemon-read dispatcher contracts", () => {
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./daemon-read-dispatch");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

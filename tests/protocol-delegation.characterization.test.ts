@@ -6,7 +6,7 @@ import {
   type DelegatedAgentRole,
   type ProfileDefinition,
   validateProfileDefinition,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -247,7 +247,7 @@ describe("protocol delegation profile (P2.B13 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./delegation");
     expect(packageJson.exports).not.toHaveProperty("./delegation-profile");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

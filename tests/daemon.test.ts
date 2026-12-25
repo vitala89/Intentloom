@@ -29,7 +29,7 @@ import {
   createWorkflowRepetitionSummaryRequest,
   createWorkflowTransitionIntervalsRequest,
   createSessionGetRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   doctorProject,
   initProject,

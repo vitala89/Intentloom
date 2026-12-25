@@ -12,11 +12,11 @@ import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutr
 import { neutronAdapterCapability } from "../packages/application/src/neutron/session/neutron-session-runtime-helpers.js";
 import type { StoredNeutronSession } from "../packages/application/src/neutron/session/neutron-session-turn.js";
 import type { ModelAdapter } from "../packages/application/src/model-adapter.js";
-import { NEUTRON_READ_ONLY_TOOLS } from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
+import { NEUTRON_READ_ONLY_TOOLS } from "@intentloom/protocol/neutron-runtime";
 import type {
   ModelTurnRequest,
   ModelTurnResult,
-} from "../packages/protocol/src/model-adapter.js";
+} from "@intentloom/protocol/model-adapter";
 import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
 import { validateModelAdapterCapabilities } from "../packages/validator/src/model-adapter.js";
 import {

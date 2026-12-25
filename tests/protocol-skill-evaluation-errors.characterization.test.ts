@@ -3,7 +3,7 @@ import {
   ProtocolValidationError,
   type SkillEvaluationResult,
   validateSkillEvaluationResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validResult = {
   schemaVersion: "1",

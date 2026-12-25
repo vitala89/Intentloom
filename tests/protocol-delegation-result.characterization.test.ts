@@ -4,7 +4,7 @@ import {
   type DelegatedAgentRole,
   type DelegationResult,
   validateDelegationResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const delegatedRoles = [
   "context-scout",

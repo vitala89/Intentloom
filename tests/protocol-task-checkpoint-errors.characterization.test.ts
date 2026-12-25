@@ -4,7 +4,7 @@ import {
   type TaskCheckpoint,
   validateTaskCheckpoint,
   validateTaskRedirectRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validCheckpoint = {
   schemaVersion: "1",

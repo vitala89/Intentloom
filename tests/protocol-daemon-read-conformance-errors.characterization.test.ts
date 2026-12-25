@@ -9,7 +9,7 @@ import {
   WORKFLOW_TRANSITION_INTERVALS_METHOD,
   WORKFLOW_VARIANT_SUMMARY_METHOD,
   parseDaemonRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 function thrownProtocolError(run: () => unknown): {
   code: ProtocolValidationError["code"];

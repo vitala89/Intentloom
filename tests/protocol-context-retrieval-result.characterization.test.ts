@@ -5,7 +5,7 @@ import {
   type ContextSourceType,
   type TrustClass,
   validateContextRetrievalResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const sourceTypes = [
   "intent",

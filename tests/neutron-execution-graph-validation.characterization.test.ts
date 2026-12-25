@@ -3,7 +3,7 @@ import {
   NEUTRON_TASK_GRAPH_SCHEMA_URN,
   type NeutronTaskGraph,
   type NeutronTaskNode,
-} from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import {
   NeutronSchedulerError,
   validateNeutronTaskGraphForExecution,

@@ -8,7 +8,7 @@ import {
   validateDelegationRequest,
   validateDelegationResult,
   validateProfileDefinition,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validCapabilities = {
   readOnly: false,

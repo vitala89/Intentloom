@@ -8,7 +8,7 @@ import {
   SPECIALIZED_PACKS_CHECKS_METHOD,
   parseDaemonRequest,
   parseSerializedRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 function thrownProtocolError(run: () => unknown): {
   code: ProtocolValidationError["code"];

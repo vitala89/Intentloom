@@ -4,7 +4,7 @@ import {
   type EngineeringConformanceReport,
   type EngineeringConformanceStatus,
   validateEngineeringConformanceReport,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const statuses = [
   "pass",

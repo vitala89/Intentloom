@@ -6,7 +6,7 @@ import {
   type SecurityPolicyEnforcementLevel,
   type SecurityPolicyRule,
   validateSecurityPolicy,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -243,7 +243,7 @@ describe("protocol security policy (P2.B9 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./security");
     expect(packageJson.exports).not.toHaveProperty("./security-policy");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

@@ -8,7 +8,7 @@ import {
   validateGenericTimeline,
   validateWorkflowDurationSummaryReport,
   validateWorkflowVariantSummaryReport,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,

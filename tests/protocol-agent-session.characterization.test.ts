@@ -7,7 +7,7 @@ import {
   type RetentionState,
   type TrustClass,
   validateAgentSessionItem,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -209,7 +209,7 @@ describe("protocol agent session item (P2.B12 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./agent-session");
     expect(packageJson.exports).not.toHaveProperty("./agent-session-item");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

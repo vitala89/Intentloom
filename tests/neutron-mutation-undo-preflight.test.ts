@@ -32,13 +32,13 @@ import { retryAppliedNeutronMutationVerification } from "../packages/application
 import {
   NEUTRON_MUTATION_APPROVAL_INTENT_ACTION,
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
-} from "../packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
+} from "@intentloom/protocol/neutron-mutation-approval-intent";
 import {
   NEUTRON_MUTATION_UNDO_AUTHORITY_KEYS,
   NEUTRON_MUTATION_UNDO_INTENT_SCHEMA_URN,
   parseNeutronMutationUndoIntent,
-} from "../packages/protocol/src/neutron/mutation/undo/neutron-mutation-undo.js";
-import { NEUTRON_MUTATION_VERIFICATION_RETRY_SCHEMA_URN } from "../packages/protocol/src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.js";
+} from "@intentloom/protocol/neutron-mutation-undo";
+import { NEUTRON_MUTATION_VERIFICATION_RETRY_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-verification-retry-rpc";
 import {
   REVIEW_GRAPH_ID,
   materializeReviewBundle,

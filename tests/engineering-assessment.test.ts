@@ -8,7 +8,7 @@ import {
   type AssessmentFindingProjection,
   type AssessmentReportModel,
   type TechnicalDebtMap,
-} from "../packages/protocol/src/engineering-assessment.js";
+} from "@intentloom/protocol/engineering-assessment";
 import {
   validateArchitectureAssessmentResult,
   validateAssessmentEnvelope,

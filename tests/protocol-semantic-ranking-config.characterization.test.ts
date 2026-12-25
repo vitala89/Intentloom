@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ProtocolValidationError,
   validateSemanticRankingConfig,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const externalApprovalMessage =
   "external provider requires model, network destination, data scope, retention policy, and explicit approval";

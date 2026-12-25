@@ -5,7 +5,7 @@ import {
   createInspectResponse,
   parseDoctorResponse,
   parseInspectResponse,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 function thrownProtocolError(run: () => unknown): {
   code: ProtocolValidationError["code"];

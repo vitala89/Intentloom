@@ -5,7 +5,7 @@ import {
   type AgentSessionExportResult,
   type AgentSessionItem,
   validateAgentSessionExportResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const indexPath = "packages/protocol/src/index.ts";
 const sessionPath = "packages/protocol/src/agent-session/agent-session-item.ts";

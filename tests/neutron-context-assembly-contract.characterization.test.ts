@@ -5,7 +5,7 @@ import {
   NEUTRON_CONTEXT_ASSEMBLY_REQUEST_SCHEMA_URN,
   NEUTRON_CONTEXT_BUNDLE_SCHEMA_URN,
   type NeutronRuntimeContractSnapshot,
-} from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import {
   validateAssembleNeutronContextRequest,
   validateNeutronContextBundle,

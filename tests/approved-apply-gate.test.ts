@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateApprovedApplyPlan } from "../packages/application/src/approved-apply-gate.js";
-import type { ApprovedApplyRequest } from "../packages/protocol/src/approved-apply.js";
+import type { ApprovedApplyRequest } from "@intentloom/protocol/approved-apply";
 
 describe("evaluateApprovedApplyPlan", () => {
   it("approves valid request", () => {

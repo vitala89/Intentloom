@@ -4,7 +4,7 @@ import {
   createMemoryEvaluationsListResponse,
   createMemorySearchResponse,
   createSecurityAuditResponse,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validReport = {
   schemaVersion: "1" as const,

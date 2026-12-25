@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validateDesktopExtensionContribution } from "../packages/validator/src/index.js";
-import type { DesktopExtensionContribution } from "../packages/protocol/src/index.js";
+import type { DesktopExtensionContribution } from "@intentloom/protocol";
 
 describe("Desktop Extension Host API validation", () => {
   it("validates a valid desktop theme contribution", () => {

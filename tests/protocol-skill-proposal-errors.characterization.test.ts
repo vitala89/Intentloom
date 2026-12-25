@@ -3,7 +3,7 @@ import {
   ProtocolValidationError,
   type SkillProposal,
   validateSkillProposal,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validProposal = {
   schemaVersion: "1",

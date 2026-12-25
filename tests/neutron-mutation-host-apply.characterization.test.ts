@@ -22,12 +22,12 @@ import {
   NEUTRON_MUTATION_APPROVAL_SCHEMA_URN,
   NEUTRON_MUTATION_APPROVAL_SOURCE,
   NEUTRON_MUTATION_CLASS,
-} from "../packages/protocol/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/protocol/neutron-mutation";
 import type {
   NeutronMutationApproval,
   NeutronMutationProposal,
-} from "../packages/protocol/src/neutron/mutation/neutron-mutation.js";
-import { NEUTRON_READ_ONLY_TOOLS } from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-mutation";
+import { NEUTRON_READ_ONLY_TOOLS } from "@intentloom/protocol/neutron-runtime";
 import {
   digestNeutronMutationApproval,
   expectedNeutronMutationApprovalToken,
@@ -37,7 +37,7 @@ import { validateModelAdapterCapabilities } from "../packages/validator/src/mode
 import type {
   ModelTurnRequest,
   ModelTurnResult,
-} from "../packages/protocol/src/model-adapter.js";
+} from "@intentloom/protocol/model-adapter";
 import {
   NEUTRON_STRUCTURED_MUTATION_PROPOSAL_PREFIX,
   bindStructuredNeutronMutationProposal,

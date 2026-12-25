@@ -20,11 +20,11 @@ import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutr
 import { neutronAdapterCapability } from "../packages/application/src/neutron/session/neutron-session-runtime-helpers.js";
 import type { StoredNeutronSession } from "../packages/application/src/neutron/session/neutron-session-turn.js";
 import type { ModelAdapter } from "../packages/application/src/model-adapter.js";
-import { NEUTRON_MUTATION_CLASS } from "../packages/protocol/src/neutron/mutation/neutron-mutation.js";
+import { NEUTRON_MUTATION_CLASS } from "@intentloom/protocol/neutron-mutation";
 import type {
   ModelTurnRequest,
   ModelTurnResult,
-} from "../packages/protocol/src/model-adapter.js";
+} from "@intentloom/protocol/model-adapter";
 import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
 import { validateModelAdapterCapabilities } from "../packages/validator/src/model-adapter.js";
 import {

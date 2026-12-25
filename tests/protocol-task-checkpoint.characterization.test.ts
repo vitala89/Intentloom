@@ -7,7 +7,7 @@ import {
   type TaskRedirectRequest,
   validateTaskCheckpoint,
   validateTaskRedirectRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -234,7 +234,7 @@ describe("protocol task checkpoint (P2.B15 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./semantic-ranking");
     expect(packageJson.exports).not.toHaveProperty("./semantic-ranking.ts");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

@@ -5,7 +5,7 @@ import {
   type SkillDiscoveryResult,
   validateSkillCatalogMetadata,
   validateSkillDiscoveryResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validCatalog = {
   level: "catalog",

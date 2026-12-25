@@ -6,7 +6,7 @@ import {
   type WorkflowTransitionInterval,
   type WorkflowTransitionIntervalsReport,
   validateWorkflowTransitionIntervalsReport,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,

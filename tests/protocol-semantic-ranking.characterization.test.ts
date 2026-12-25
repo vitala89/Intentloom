@@ -5,7 +5,7 @@ import {
   type SemanticRankingConfig,
   type SemanticRankingProvider,
   validateSemanticRankingConfig,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
@@ -135,7 +135,7 @@ describe("protocol semantic ranking (P2.B15 Stage A)", () => {
     expect(source).not.toMatch(/^export type SemanticRankingProvider =/m);
     expect(source).toContain('from "./task-checkpoint/task-checkpoint.js"');
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     expect(typeof protocol.validateSemanticRankingConfig).toBe("function");
     expect(typeof protocol.validateSemanticRankResult).toBe("function");
   });
