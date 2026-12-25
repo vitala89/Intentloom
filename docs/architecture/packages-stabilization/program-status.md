@@ -61,7 +61,7 @@ extraction merged
 Approved Apply extraction merged as
 [PR #776](https://github.com/vitala89/Intentloom/pull/776)
 (`f1a6511c`). B22 dispatcher extraction is on
-`refactor/protocol-daemon-read-dispatch`. S1, P3 through
+[PR #777](https://github.com/vitala89/Intentloom/pull/777). S1, P3 through
 P6, Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -372,7 +372,7 @@ B20 Security Audit and Memory extraction merged as
 Approved Apply extraction merged as
 [PR #776](https://github.com/vitala89/Intentloom/pull/776)
 (`f1a6511c`). B22 dispatcher extraction is on
-`refactor/protocol-daemon-read-dispatch`. S1, P3 through
+[PR #777](https://github.com/vitala89/Intentloom/pull/777). S1, P3 through
 P6, Undo U4, Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink

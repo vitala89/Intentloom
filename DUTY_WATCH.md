@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-dispatch`.
+- **Branch / PR:** `refactor/protocol-daemon-read-dispatch`,
+  [PR #777](https://github.com/vitala89/Intentloom/pull/777).
 - **Objective:** Extract Revision 4 B22 DaemonRequest,
   DaemonResponse, parseDaemonRequest, serializeRequest, and
   parseSerializedRequest after Verify Main on `f1a6511c`.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Do not start
   S1. Barrel remains above 400 because named re-exports stay.
   Automatic Compatibility did not start.
-- **Next first action:** Independent review of the B22
-  dispatcher extraction. Do not merge or start S1.
+- **Next first action:** Independent review of
+  [PR #777](https://github.com/vitala89/Intentloom/pull/777).
+  Do not merge or start S1.
 
 ### 2026-12-25, P2.B21 daemon-read conformance and session extraction
 

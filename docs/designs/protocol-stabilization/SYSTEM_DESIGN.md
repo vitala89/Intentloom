@@ -91,8 +91,8 @@ Get, and Approved Apply extraction merged as
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized P2.B22
 after that verification. B22 dispatcher extraction is implemented on
-`refactor/protocol-daemon-read-dispatch` and awaits independent
-review. S1 has not started. The remasured barrel is 575/587.
+[PR #777](https://github.com/vitala89/Intentloom/pull/777) and awaits
+independent review. S1 has not started. The remasured barrel is 575/587.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
