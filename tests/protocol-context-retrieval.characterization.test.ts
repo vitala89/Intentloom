@@ -29,7 +29,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const contextRetrievalMetrics = {
   effectiveCodeLines: 124,
   physicalLines: 137,
@@ -166,10 +166,10 @@ describe("protocol context retrieval (P2.B14 Stage A)", () => {
     expect(source).not.toContain(validateResultSignature);
     expect(source).toContain('from "./context-retrieval/context-retrieval.js"');
     expect(source).toContain(
-      "export type {\n  ContextRetrievalRequest,\n  ContextRetrievalResult,\n  ContextSource,\n  ContextSourceType,\n};",
+      'export * from "./context-retrieval/context-retrieval.js"',
     );
     expect(source).toContain(
-      "export { validateContextRetrievalRequest, validateContextRetrievalResult };",
+      'export * from "./context-retrieval/context-retrieval.js"',
     );
     expect(source).not.toMatch(/^export type ContextSourceType =/m);
     expect(source).toContain(neutronSubagentDefinition);

@@ -33,7 +33,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const sessionMetrics = { effectiveCodeLines: 77, physicalLines: 82 };
 
 const baselineExportNames = JSON.parse(
@@ -121,10 +121,17 @@ describe("protocol daemon-read session get and approved apply contracts", () => 
       "export function createApprovedApplyRpcResponse(",
     );
     expect(source).toContain('from "./daemon-read/daemon-read-session.js"');
-    expect(source).toContain("export function parseDaemonRequest(");
-    expect(source).toContain("export function serializeRequest(");
-    expect(source).toContain("if (value.method === SESSION_GET_METHOD)");
-    expect(source).toContain("if (value.method === APPROVED_APPLY_METHOD)");
+    expect(source).toContain('from "./daemon-read/daemon-read-dispatch.js"');
+    expect(source).not.toContain("export function parseDaemonRequest(");
+    expect(source).not.toContain("export function serializeRequest(");
+    const parseSource = readFileSync(
+      "packages/protocol/src/daemon-read/daemon-read-dispatch-parse.ts",
+      "utf8",
+    );
+    expect(parseSource).toContain("if (value.method === SESSION_GET_METHOD)");
+    expect(parseSource).toContain(
+      "if (value.method === APPROVED_APPLY_METHOD)",
+    );
     expect(source).toContain('from "./approved-apply.js"');
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 

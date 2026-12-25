@@ -30,7 +30,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const sessionMetrics = { effectiveCodeLines: 100, physicalLines: 107 };
 
 const baselineExportNames = JSON.parse(
@@ -149,10 +149,10 @@ describe("protocol agent session item (P2.B12 Stage A)", () => {
     expect(source).not.toContain(validateItemSignature);
     expect(source).toContain('from "./agent-session/agent-session-item.js"');
     expect(source).toContain(
-      "export type { AgentSessionExportResult, AgentSessionItem, AgentSessionState };",
+      'export * from "./agent-session/agent-session-item.js"',
     );
     expect(source).toContain(
-      "export { validateAgentSessionExportResult, validateAgentSessionItem };",
+      'export * from "./agent-session/agent-session-item.js"',
     );
     expect(source).not.toMatch(/^export type AgentSessionState =/m);
     expect(source).toContain(neutronSubagentDefinition);

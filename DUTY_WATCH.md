@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, P2.B22 daemon request dispatcher extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-daemon-read-dispatch`,
+  [PR #777](https://github.com/vitala89/Intentloom/pull/777).
+- **Objective:** Extract Revision 4 B22 DaemonRequest,
+  DaemonResponse, parseDaemonRequest, serializeRequest, and
+  parseSerializedRequest after Verify Main on `f1a6511c`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22, and local
+  `pnpm verify` on `main`. Characterized dispatcher parsing,
+  serialization, rejection codes, messages, precedence, and
+  workspace fallback. Moved those contracts to
+  `daemon-read-dispatch.ts` (206/212). Split method-group
+  validation into `daemon-read-dispatch-parse.ts` (325/332).
+  Thinned the barrel to 126/136 with star re-exports where
+  public names stay identical. Removed the barrel
+  grandfathered baseline. Neutron stays in the barrel.
+- **Validation:** Characterization suites; `cyclesForRoot`
+  both modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 515/4058 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  S1. Automatic Compatibility did not start.
+- **Next first action:** Independent review of
+  [PR #777](https://github.com/vitala89/Intentloom/pull/777).
+  Do not merge or start S1.
+
 ### 2026-12-25, P2.B21 daemon-read conformance and session extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -294,32 +323,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #771](https://github.com/vitala89/Intentloom/pull/771).
   Do not edit workflows, Rulesets, or `release.yml`.
-
-### 2026-12-24, CI-O7 development fast path design
-
-- **Status:** partial. Design proposal only. Independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `cursor/ci-development-fast-path-c325`,
-  [PR #770](https://github.com/vitala89/Intentloom/pull/770).
-- **Objective:** Update the existing CI architecture with the
-  Owner-approved development fast path. Do not change
-  workflows, Rulesets, or PR #769.
-- **Completed:** Confirmed `main` is `6cc35131` after B19
-  merged. Recorded CI-O7 in
-  `docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md`:
-  Ubuntu Node 22 and 24 stay mandatory development checks;
-  Windows and macOS move to scheduled, platform-sensitive,
-  and pre-release execution after a staged Ruleset,
-  classifier, and evaluator migration. Desktop reactivation,
-  rollback, and acceptance criteria are in that section.
-- **Validation:** `pnpm docs:build` passed.
-  Documentation-boundary tests 7/7. `pnpm verify` 501
-  files, 3991 tests passed, 3 skipped. Current required
-  checks remain the six Compatibility jobs.
-- **Not completed / risks:** Independent review and Owner
-  approval are required before any implementation. Do not
-  merge or start P2.B20.
-- **Next first action:** Independent review of
-  [PR #770](https://github.com/vitala89/Intentloom/pull/770).
-  Do not edit workflows or Rulesets.

@@ -23,7 +23,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const workflowReportsMetrics = {
   effectiveCodeLines: 324,
   physicalLines: 336,
@@ -104,10 +104,10 @@ const validateWorkflowRepetitionSummaryReportSignature =
   "export function validateWorkflowRepetitionSummaryReport(\n  value: unknown,\n): WorkflowRepetitionSummaryReport {";
 
 const typeReexport =
-  "export type {\n  ConformanceSeverityCounts,\n  ConformanceStatusCounts,\n  ConformanceTrendSummaryReport,\n  WorkflowDurationSummaryReport,\n  WorkflowRepetitionPattern,\n  WorkflowRepetitionSummaryReport,\n  WorkflowVariant,\n  WorkflowVariantSummaryReport,\n};";
+  'export * from "./workflow-summary/workflow-summary-reports.js"';
 
 const valueReexport =
-  "export {\n  validateConformanceTrendSummaryReport,\n  validateWorkflowDurationSummaryReport,\n  validateWorkflowRepetitionSummaryReport,\n  validateWorkflowVariantSummaryReport,\n};";
+  'export * from "./workflow-summary/workflow-summary-reports.js"';
 
 describe("protocol workflow reports (P2.B4 Stage A)", () => {
   it("locks report extraction structure, baseline metrics, and package exports", () => {

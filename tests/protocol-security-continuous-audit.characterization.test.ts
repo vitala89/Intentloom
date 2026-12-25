@@ -11,7 +11,7 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 
 const indexPath = "packages/protocol/src/index.ts";
 const auditPath = "packages/protocol/src/security/security-continuous-audit.ts";
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const auditMetrics = {
   effectiveCodeLines: 74,
   physicalLines: 83,
@@ -111,10 +111,10 @@ describe("protocol continuous security audit (P2.B10 Stage A)", () => {
     expect(source).not.toContain(validateAuditSignature);
     expect(source).toContain('from "./security/security-continuous-audit.js"');
     expect(source).toContain(
-      "export type {\n  ContinuousSecurityAuditReport,\n  SecurityInvariantCheck,\n  SecurityInvariantStatus,\n};",
+      'export * from "./security/security-continuous-audit.js"',
     );
     expect(source).toContain(
-      "export { validateContinuousSecurityAuditReport };",
+      'export * from "./security/security-continuous-audit.js"',
     );
     expect(source).not.toMatch(/^export type SecurityInvariantStatus =/m);
   });

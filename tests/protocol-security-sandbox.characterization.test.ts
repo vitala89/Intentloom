@@ -31,7 +31,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const sandboxMetrics = {
   effectiveCodeLines: 129,
   physicalLines: 142,
@@ -183,12 +183,8 @@ describe("protocol security sandbox (P2.B10 Stage A)", () => {
     expect(source).not.toContain(validateSandboxPolicySignature);
     expect(source).not.toContain(validateSandboxEvaluationSignature);
     expect(source).toContain('from "./security/security-sandbox.js"');
-    expect(source).toContain(
-      "export type {\n  SandboxCapabilityMode,\n  SandboxCapabilityPolicy,\n  SandboxCommandRule,\n  SandboxEvaluationResult,\n  SandboxPathRule,\n};",
-    );
-    expect(source).toContain(
-      "export { validateSandboxCapabilityPolicy, validateSandboxEvaluationResult };",
-    );
+    expect(source).toContain('export * from "./security/security-sandbox.js"');
+    expect(source).toContain('export * from "./security/security-sandbox.js"');
     expect(source).not.toMatch(/^export type SandboxCapabilityMode =/m);
     expect(source).toContain(neutronSubagentDefinition);
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);

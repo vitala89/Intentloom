@@ -30,7 +30,7 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const lifecycleMetrics = { effectiveCodeLines: 6, physicalLines: 7 };
 
 const trustClassDefinition = `export type TrustClass =
@@ -117,9 +117,8 @@ describe("protocol lifecycle contracts (P2.B1 Stage A)", () => {
     expect(source).not.toContain(trustClassDefinition);
     expect(source).not.toContain(retentionStateDefinition);
     expect(source).toContain('from "./lifecycle/lifecycle-contracts.js"');
-    expect(source).toContain("export type { RetentionState, TrustClass };");
-    expect(source).toMatch(
-      /import type \{\s*RetentionState,\s*TrustClass,\s*\} from "\.\/lifecycle\/lifecycle-contracts\.js";/s,
+    expect(source).toContain(
+      'export * from "./lifecycle/lifecycle-contracts.js"',
     );
 
     const packageJson = JSON.parse(

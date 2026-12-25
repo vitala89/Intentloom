@@ -11,7 +11,7 @@ const indexPath = "packages/protocol/src/index.ts";
 const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
 const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
 const memoryPath = "packages/protocol/src/daemon-read/daemon-read-memory.ts";
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
 const evaluationMetrics = { effectiveCodeLines: 112, physicalLines: 123 };
 
@@ -125,11 +125,9 @@ describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () =>
     expect(source).not.toContain("readonly outcome?: EvaluationOutcome;");
     expect(source).toContain('from "./skill/skill-proposal.js"');
     expect(source).toContain('from "./skill/skill-evaluation.js"');
-    expect(source).toContain("export type { SkillMutationPlan };");
-    expect(source).toContain("export { validateSkillMutationPlan };");
-    expect(source).toContain(
-      "export type { ProceduralMemoryInspection, ProceduralMemorySummary };",
-    );
+    expect(source).toContain('export * from "./skill/skill-proposal.js"');
+    expect(source).toContain('export * from "./skill/skill-proposal.js"');
+    expect(source).toContain('export * from "./skill/skill-evaluation.js"');
 
     const protocol = await import("../packages/protocol/src/index.js");
     expect(typeof protocol.validateSkillMutationPlan).toBe("function");

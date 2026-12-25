@@ -12,7 +12,7 @@ const indexPath = "packages/protocol/src/index.ts";
 const rankingPath =
   "packages/protocol/src/semantic-ranking/semantic-ranking.ts";
 
-const barrelMetrics = { effectiveCodeLines: 951, physicalLines: 974 };
+const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
 const rankingMetrics = { effectiveCodeLines: 142, physicalLines: 156 };
 
 const providerDefinition = `export type SemanticRankingProvider =
@@ -127,10 +127,10 @@ describe("protocol semantic ranking (P2.B15 Stage A)", () => {
     expect(source).not.toContain(validateResultSignature);
     expect(source).toContain('from "./semantic-ranking/semantic-ranking.js"');
     expect(source).toContain(
-      "export type {\n  SemanticRankItem,\n  SemanticRankResult,\n  SemanticRankingConfig,\n  SemanticRankingProvider,\n};",
+      'export * from "./semantic-ranking/semantic-ranking.js"',
     );
     expect(source).toContain(
-      "export { validateSemanticRankResult, validateSemanticRankingConfig };",
+      'export * from "./semantic-ranking/semantic-ranking.js"',
     );
     expect(source).not.toMatch(/^export type SemanticRankingProvider =/m);
     expect(source).toContain('from "./task-checkpoint/task-checkpoint.js"');

@@ -8,11 +8,6 @@
   },
   "grandfatheredBaselines": [
     {
-      "path": "packages/protocol/src/index.ts",
-      "effectiveCodeLines": 951,
-      "physicalLines": 974
-    },
-    {
       "path": "packages/daemon/src/index.ts",
       "effectiveCodeLines": 1023,
       "physicalLines": 1050
