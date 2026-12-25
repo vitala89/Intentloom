@@ -47,10 +47,16 @@ CI-O7 in section 9 records the development fast path. The corrected
 design merged in [PR #771](https://github.com/vitala89/Intentloom/pull/771)
 as `85160d48`. Stage 2 classifier and evaluator shadow merged in
 [PR #772](https://github.com/vitala89/Intentloom/pull/772) as
-`615633f2`. Verification recovery binds partial-rerun artifacts
-without activating later stages. Until later stages and an explicit
-two-cell activation, the six Compatibility jobs remain required and
-still run.
+`615633f2`. Verification recovery merged in
+[PR #773](https://github.com/vitala89/Intentloom/pull/773) as
+`c4cec5da`.
+
+The Project Owner stopped the CI-O7 staged migration on 2026-12-25
+and approved the Local-First CI transition in section 10. Automatic
+Compatibility and evaluator execution are withdrawn because hosted
+macOS runner acquisition kept cancelling required jobs. Full
+Compatibility remains available by manual dispatch. Section 9 is
+historical design. It does not authorize later CI-O7 stages.
 
 ## 1. Scope and requirements
 
@@ -2875,3 +2881,145 @@ trigger evidence exists, and the Owner explicitly activates
 two-cell execution. Actual publication stays prohibited until
 exact-SHA pre-release enforcement is implemented and independently
 verified.
+
+## 10. Local-First CI transition
+
+**Status:** Owner-approved on 2026-12-25. This section is the
+canonical CI design for the transition. Implementation stays in one
+focused pull request for independent review. No agent edits Ruleset
+or branch-protection settings, and no agent merges.
+
+### 10.1 Problem and decision
+
+Hosted Compatibility still requires two macOS jobs. Those jobs
+repeatedly cancel with `runner_id` 0 after hosted macOS acquisition
+fails. A cancelled required job is a failure. Full reruns did not
+remove the acquisition failure. After
+[PR #773](https://github.com/vitala89/Intentloom/pull/773) merged as
+`c4cec5da`, `main` Compatibility still cancelled both macOS jobs
+while Ubuntu and Windows jobs succeeded.
+
+The Owner explicitly authorizes removing automatic Compatibility
+execution. Local `pnpm verify` remains the complete verification
+gate. Hosted CI keeps a lightweight Ubuntu Node 22 check plus the
+existing Governance, CodeQL, and security protections.
+
+Non-goals: deleting Compatibility tests or scripts; weakening
+assertions or coverage thresholds; treating a cancelled job as
+passed; changing repository settings from this pull request;
+continuing CI-O7 stage 3 or later; starting product milestones that
+the Owner has not asked for.
+
+### 10.2 Proposed hosted and local gates
+
+```mermaid
+flowchart TD
+    Push[Local push] --> Hook[pre-push: pnpm verify]
+    Hook --> PR[Pull request or main push]
+    PR --> CI[Ubuntu Node 22: install, typecheck, smoke]
+    PR --> G[Governance on pull requests]
+    PR --> C[CodeQL]
+    PR --> S[Dependency Review, Desktop Rust, Desktop SEA when filtered]
+    Manual[workflow_dispatch] --> Comp[Compatibility six jobs]
+    Manual --> Eval[Compatibility evaluator]
+    CI --> Review[Independent review]
+    G --> Review
+    C --> Review
+    Review --> Owner[Owner Ruleset migration, then Owner merge]
+```
+
+Automatic hosted checks:
+
+- `.github/workflows/ci.yml` job `Ubuntu Node 22`: frozen-lockfile
+  install, `pnpm typecheck`, and `pnpm test:smoke`.
+- Governance `Commit and change policy` on pull requests.
+- CodeQL `Analyze (javascript-typescript)` and `Analyze (actions)`.
+- Existing Dependency Review, Desktop Rust, Desktop SEA, Docs, and
+  Release workflows keep their current triggers.
+
+Manual hosted checks:
+
+- `.github/workflows/compatibility.yml` runs only on
+  `workflow_dispatch`. The six OS/Node jobs, shadow jobs, tests, and
+  scripts stay.
+- `.github/workflows/compatibility-evaluator.yml` runs only on
+  `workflow_dispatch`. Automatic `workflow_run` evaluation is
+  disabled. A dispatch without a Compatibility `workflow_run`
+  payload fails closed. Evaluator scripts stay for restoration.
+
+Local gate:
+
+- `.githooks/pre-push` runs `pnpm verify`.
+- Install hooks once per checkout with `pnpm hooks:install`.
+- `pnpm verify` still runs typecheck, lint, dependency check,
+  format check, the full Vitest suite, build, and `git diff --check`.
+
+`pnpm test:smoke` is a hosted contract smoke. It does not replace
+the full suite.
+
+### 10.3 Ruleset migration
+
+This pull request does not change the Protect main Ruleset. After
+independent review, the Owner must migrate required checks before
+merge can succeed. The Ruleset currently requires:
+
+- `ubuntu-latest / Node 22`
+- `ubuntu-latest / Node 24`
+- `macos-latest / Node 22`
+- `macos-latest / Node 24`
+- `windows-latest / Node 22`
+- `windows-latest / Node 24`
+- `Commit and change policy`
+- `Analyze (actions)`
+- `Analyze (javascript-typescript)`
+
+Those six OS/Node names will not start on a pull request after this
+change. Leaving them required would block every merge.
+
+Owner migration, in this order:
+
+1. Confirm the implementation pull request is independently
+   reviewed.
+2. Add required context `Ubuntu Node 22` from workflow `CI`.
+3. Keep `Commit and change policy`, `Analyze (actions)`, and
+   `Analyze (javascript-typescript)` required.
+4. Remove the six Compatibility OS/Node required contexts.
+5. Do not add `Evaluate Compatibility` or either shadow job as a
+   required check.
+6. Merge only after the new required checks succeed on the pull
+   request head.
+7. Verify `main` with `Ubuntu Node 22`, both CodeQL analyses, and
+   local `pnpm verify`.
+
+Never remove a required check before its replacement has been added.
+No agent performs these settings changes.
+
+### 10.4 Restoration
+
+Restore automatic Compatibility only after an explicit Owner
+decision that hosted macOS acquisition is reliable enough, or that
+Compatibility must again be a merge gate.
+
+1. Restore `pull_request` and `push` to `main` on
+   `compatibility.yml`.
+2. Restore `workflow_run` completion of Compatibility on
+   `compatibility-evaluator.yml`, including the default-branch push
+   condition.
+3. Owner Ruleset restoration: add back the six OS/Node required
+   contexts, keep Governance and CodeQL, then remove `Ubuntu Node 22`
+   only after a full Compatibility run succeeds on `main`.
+4. Keep local `pnpm verify` on pre-push.
+5. Do not treat a cancelled or skipped Compatibility job as passed.
+
+### 10.5 Acceptance
+
+- Compatibility and the evaluator do not start on pull requests or
+  `main` pushes.
+- Compatibility jobs, tests, and scripts remain for manual dispatch.
+- One Ubuntu Node 22 hosted job installs with a frozen lockfile,
+  typechecks, and runs smoke tests.
+- CodeQL, Governance, and Dependency Review stay.
+- Pre-push still requires `pnpm verify`.
+- Tests lock the new triggers and the preserved Compatibility jobs.
+- Ruleset migration and restoration are documented. Settings stay
+  Owner-only.

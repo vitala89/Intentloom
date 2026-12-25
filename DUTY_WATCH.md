@@ -58,6 +58,27 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, Local-First CI transition
+
+- **Status:** partial. Implementation only. Independent review
+  pending. No merge. No Ruleset edit.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `ci/local-first-verification`.
+- **Objective:** Stop automatic Compatibility after persistent
+  hosted macOS acquisition failures. Keep full verification local.
+- **Completed:** Confirmed `main` is `c4cec5da` after PR #773.
+  Compatibility and the evaluator are `workflow_dispatch` only.
+  Added Ubuntu Node 22 CI for frozen install, typecheck, and
+  smoke tests. Pre-push still runs `pnpm verify`.
+- **Validation:** `pnpm verify` 505 files, 4031 tests passed,
+  3 skipped. `pnpm test:smoke` 37 tests passed. `pnpm docs:build`
+  passed.
+- **Not completed / risks:** Independent review required. Protect
+  main still requires the six Compatibility names until the Owner
+  migrates the Ruleset. Do not merge or edit settings.
+- **Next first action:** Independent review of the Local-First CI
+  pull request. Do not merge.
+
 ### 2026-12-25, CI-O7 stage 2 verification recovery
 
 - **Status:** partial. Recovery implementation only.
@@ -308,27 +329,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #768](https://github.com/vitala89/Intentloom/pull/768).
   Do not merge or start B19.
-
-### 2026-12-24, merge main into P2.B18 review branch
-
-- **Status:** complete. Conflict resolution only. The review
-  pull request stays open.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-project`,
-  [PR #765](https://github.com/vitala89/Intentloom/pull/765).
-- **Objective:** Merge current `main` into the B18 branch and
-  keep the extraction, the design record, and the partial-rerun
-  fix.
-- **Completed:** Fetched `origin/main` at `6ee247dd` and merged
-  it into `refactor/protocol-daemon-read-project`. Resolved
-  Duty Watch, Project State, and journal conflicts. Protocol
-  extraction files remain on the branch.
-- **Validation:** Conflict markers removed. Documentation
-  boundary checks and the repository verify gate are recorded
-  on the pull request.
-- **Not completed / risks:** Independent review is still
-  pending. Do not merge this pull request from this agent or
-  start P2.B19.
-- **Next first action:** Confirm hosted checks on
-  [PR #765](https://github.com/vitala89/Intentloom/pull/765)
-  after the merge commit is pushed.

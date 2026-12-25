@@ -74,8 +74,9 @@ they do not overlap the shared `pnpm build` and `pnpm pack`.
 `tests/**/*.test.ts` file is in more than one project or in none.
 `pnpm test:coverage` collects v8 coverage. Each package threshold in
 `scripts/coverage-thresholds.json` is the measured percentage rounded down,
-then lowered by 2 points. Compatibility CI runs that command on Ubuntu Node
-22 and uploads the report.
+then lowered by 2 points. Local verification and a manual Compatibility
+dispatch still run that command. Hosted development CI runs `pnpm test:smoke`
+on Ubuntu Node 22 and does not replace the full suite.
 
 ## Validation
 

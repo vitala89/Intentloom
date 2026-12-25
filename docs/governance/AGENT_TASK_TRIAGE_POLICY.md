@@ -161,8 +161,10 @@ intentionally does not freeze model names or context limits.
   (whitespace and production-file budgets), tracked file names, and package
   dependencies/cycles through `scripts/validate-commit-range.mjs`,
   `scripts/validate-diff.mjs`, `scripts/check-file-names.mjs`, and
-  `scripts/check-dependencies.mjs`. Compatibility CI runs typecheck, lint,
-  `deps:check`, format check, build, and test on its matrix. It does not run
+  `scripts/check-dependencies.mjs`. Hosted development CI runs one Ubuntu
+  Node 22 job: frozen-lockfile install, typecheck, and smoke tests. Manual
+  Compatibility dispatch still runs typecheck, lint, `deps:check`, format
+  check, build, and test on its matrix. Neither hosted path runs
   `git diff --check`. Manual quality checks, including
   accessibility, and the release checks in `docs/releases/` are separate
   again. Triage does not invent a gate and does not collapse these into one

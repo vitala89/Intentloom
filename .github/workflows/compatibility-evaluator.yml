@@ -1,9 +1,10 @@
 name: Compatibility evaluator
 
+# Automatic workflow_run evaluation is disabled. The trusted evaluator
+# scripts remain for future manual validation. A dispatch without a
+# Compatibility workflow_run payload fails closed.
 on:
-  workflow_run:
-    workflows: [Compatibility]
-    types: [completed]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,8 +15,6 @@ permissions:
 jobs:
   evaluate:
     name: Evaluate Compatibility
-    # PR merge provenance remains unverified; keep diagnostics on main only.
-    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == github.event.repository.default_branch && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Check out trusted default branch

@@ -13,20 +13,14 @@ const compatibility = readFileSync(
 );
 
 describe("trusted Compatibility evaluator workflow", () => {
-  it("loads only from workflow_run completion of Compatibility", () => {
-    expect(evaluator).toContain("workflow_run:");
-    expect(evaluator).toContain("workflows: [Compatibility]");
-    expect(evaluator).toContain("types: [completed]");
+  it("does not load automatically from Compatibility completion", () => {
+    expect(evaluator).toContain("workflow_dispatch:");
+    expect(evaluator).not.toContain("workflow_run:");
     expect(evaluator).not.toContain("pull_request:");
+    expect(evaluator).not.toContain("push:");
   });
 
-  it("evaluates only pushes to the repository default branch", () => {
-    expect(evaluator).toContain(
-      "if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == github.event.repository.default_branch && github.event.workflow_run.head_repository.full_name == github.repository",
-    );
-  });
-
-  it("checks out the default branch and never the untrusted head SHA", () => {
+  it("checks out the default branch and never an untrusted head SHA", () => {
     expect(evaluator).toContain(
       "ref: ${{ github.event.repository.default_branch }}",
     );

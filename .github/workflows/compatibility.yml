@@ -1,9 +1,9 @@
 name: Compatibility
 
+# Owner-approved Local-First CI: Compatibility is manual-only.
+# Jobs and scripts stay for future manual validation and restoration.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: compatibility-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -29,6 +29,13 @@ jobs:
           if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
             BASE_SHA="${{ github.event.pull_request.base.sha }}"
             HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          elif [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
+            HEAD_SHA="${{ github.sha }}"
+            if ! git rev-parse --verify "origin/${DEFAULT_BRANCH}" >/dev/null 2>&1; then
+              git fetch origin "${DEFAULT_BRANCH}"
+            fi
+            BASE_SHA="$(git merge-base "${HEAD_SHA}" "origin/${DEFAULT_BRANCH}")"
           else
             BASE_SHA="${{ github.event.before }}"
             HEAD_SHA="${{ github.sha }}"

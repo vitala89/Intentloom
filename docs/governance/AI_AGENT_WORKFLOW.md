@@ -186,11 +186,13 @@ permitted; `scripts/commit-policy.mjs` rejects neither.
 Install the repository hooks once per checkout with `pnpm hooks:install`.
 `commit-msg` validates the subject and the commit script’s current attribution
 rules. `pre-commit` checks staged formatting, whitespace, and production-file
-budgets. `pre-push` runs `pnpm verify`. The Governance pull-request workflow
-checks the commit range and the diff policy. It does not run `pnpm verify`.
-Compatibility CI runs the typecheck, lint, format, build, and test matrix. It
-does not replace local `git diff --check`, manual quality checks, or release
-validation. Hooks are a fast local guard, not the only enforcement point.
+budgets. `pre-push` runs `pnpm verify`. That local gate is required before
+every push. The Governance pull-request workflow checks the commit range and
+the diff policy. It does not run `pnpm verify`. Hosted development CI runs
+one Ubuntu Node 22 job: frozen-lockfile install, typecheck, and smoke tests.
+Compatibility remains available by manual dispatch. Hosted CI does not
+replace local `git diff --check`, the full Vitest suite, manual quality
+checks, or release validation.
 
 Before committing or pushing, the agent must inspect the staged diff, run the
 relevant checks, and record failures or unavailable checks in Duty Watch. A
