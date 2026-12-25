@@ -3,7 +3,7 @@ import {
   NEUTRON_MUTATION_APPLY_RESULT_SCHEMA_URN,
   NEUTRON_MUTATION_APPLY_STATUSES,
   type NeutronMutationApplyResult,
-} from "../../../../../protocol/src/neutron/mutation/apply/neutron-mutation-apply.js";
+} from "@intentloom/protocol/neutron-mutation-apply";
 import { assertNeutronMutationDigest } from "../neutron-mutation-canonical.js";
 import { validateNeutronMutationVerificationEvidence } from "../verification/neutron-mutation-verification.js";
 import {

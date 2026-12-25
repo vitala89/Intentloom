@@ -8,7 +8,7 @@ import type {
   ModelTurnRequest,
   ModelTurnResult,
   ModelUsageRecord,
-} from "../../protocol/src/model-adapter.js";
+} from "@intentloom/protocol/model-adapter";
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

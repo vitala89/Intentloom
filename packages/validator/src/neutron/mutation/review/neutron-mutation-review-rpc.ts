@@ -4,8 +4,8 @@ import {
   NEUTRON_MUTATION_REVIEW_OUTCOMES,
   type NeutronMutationReviewGetResult,
   type NeutronMutationReviewListResult,
-} from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
+} from "@intentloom/protocol/neutron-mutation-review-view";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
 import { oneOf } from "../../runtime/neutron-runtime-helpers.js";
 import {
   asReviewObject,
