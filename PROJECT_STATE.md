@@ -109,8 +109,9 @@ before a new release or implementation milestone is declared complete.
   re-export cycles across `packages/` and `apps/desktop/src` plus workspace
   layer direction from [Architecture](docs/architecture/ARCHITECTURE.md),
   using shrink-only temporary cycle exceptions in
-  `docs/governance/dependency-exceptions.json`. It runs in `pnpm verify`,
-  Governance CI, and Compatibility CI.
+  `docs/governance/dependency-exceptions.json`. It runs in `pnpm verify`
+  and Governance CI. Manual Compatibility dispatch still runs it on
+  Ubuntu Node 22.
 - Tool attribution lines are permitted. Repository text is English. Pull
   requests follow the
   [write-pull-request skill](.agents/skills/write-pull-request/SKILL.md).
@@ -120,31 +121,31 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O7 stage 2 is merged. Verification recovery awaits independent review.**
-   Stage 2 merged as
-   [PR #772](https://github.com/vitala89/Intentloom/pull/772) on
-   `615633f2`. Policy `ci-o7-shadow-2` records CI-O7 event classes
-   while the enforced Compatibility set stays all six jobs.
-   Shadow classification remains observational. Two-cell execution
-   stays inactive. All six Compatibility jobs remain required and
-   still run. The trusted evaluator recovery on
-   [PR #773](https://github.com/vitala89/Intentloom/pull/773)
-   binds a reused producer artifact only when that job succeeded
-   and finished before the current attempt started. CI-O3B stays
-   diagnostic-only.
-   Trusted evaluation stays limited to same-repository
-   default-branch pushes
-   ([PR #764](https://github.com/vitala89/Intentloom/pull/764),
-   `d21fa62e`). Actual publication stays prohibited until exact-SHA
-   pre-release enforcement is implemented and independently
-   verified. Do not start stage 3, Ruleset migration, reduced mode,
-   or a Desktop SEA main-push trigger. Protocol Revision 4 remains
-   the P2 design
+1. **Local-First CI transition is on [PR #774](https://github.com/vitala89/Intentloom/pull/774) and awaits independent review.**
+   The Owner stopped the CI-O7 staged migration on 2026-12-25
+   because hosted macOS runner acquisition kept cancelling required
+   Compatibility jobs. Automatic Compatibility and evaluator
+   execution are withdrawn. Full Compatibility stays available by
+   manual dispatch. Local `pnpm verify` on `pre-push` remains the
+   complete gate. Hosted development CI is one Ubuntu Node 22 job
+   plus Governance, CodeQL, and existing security protections.
+   Stage 2 and the artifact recovery are already on `main`
+   ([PR #772](https://github.com/vitala89/Intentloom/pull/772),
+   [PR #773](https://github.com/vitala89/Intentloom/pull/773)).
+   Do not start later CI-O7 stages. On 2026-12-25 the Owner
+   authorized the Ruleset migration in
+   [CI design section 10](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md#10-local-first-ci-transition).
+   Protect main now requires `Ubuntu Node 22`, Governance, and both
+   CodeQL analyses.
+   Actual publication stays prohibited until exact-SHA pre-release
+   enforcement is implemented and independently verified. Protocol
+   Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
    P2.B19 merged as
    [PR #769](https://github.com/vitala89/Intentloom/pull/769) on
    `6cc35131`. Do not start B20–B22, P3 through P6, Undo U4,
-   Desktop Undo U5, or AFS-6 until the Owner asks.
+   Desktop Undo U5, or AFS-6 until the Owner asks. Resume the
+   product roadmap only after Owner merge and Verify Main.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
@@ -180,19 +181,16 @@ before a new release or implementation milestone is declared complete.
   specification, and threat review.
 - The npm package-level "disallow tokens" setting needs an authenticated
   package-owner action and is not verified.
-- Compatibility CI has intermittent failures that are not product regressions:
-  a Windows hook timeout in `tests/adapter-packed-process.test.ts` and
-  cancelled macOS jobs with no steps after hosted arm64 acquisition
-  fails. Record them as failures and recover with a full rerun; do
-  not count them as passes. The partial-rerun evidence fix is on
-  `main`. Hosted macOS acquisition can still cancel a required job.
-- On current `main`, the trusted Compatibility evaluator still
-  requires current-attempt `change-impact` and
-  `compatibility-aggregate` artifacts. A successful partial
-  rerun can leave change-impact evidence on an earlier attempt
-  and fail closed. The recovery pull request accepts that
-  reused artifact only with producer provenance. Until it
-  merges, recover `main` with a full Compatibility rerun.
+- Hosted macOS Compatibility acquisition still cancels jobs with
+  `runner_id` 0. After PR #773 merged as `c4cec5da`, `main`
+  Compatibility cancelled both macOS jobs while Ubuntu and Windows
+  jobs succeeded. The Owner withdrew automatic Compatibility
+  execution. Manual Compatibility runs still treat cancelled jobs
+  as failures.
+- Protect main no longer requires the six Compatibility OS/Node
+  names. Required checks are `Ubuntu Node 22`, Commit and change
+  policy, and both CodeQL analyses. Manual Compatibility runs still
+  treat cancelled jobs as failures.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.

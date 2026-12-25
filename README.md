@@ -10,7 +10,7 @@
   <a href="https://www.npmjs.com/package/intentloom"><img src="https://img.shields.io/npm/v/intentloom?label=npm" alt="npm version"></a>
   <img src="https://img.shields.io/badge/node-%3E%3D22-339933" alt="Node.js 22+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://github.com/vitala89/Intentloom/actions/workflows/compatibility.yml"><img src="https://img.shields.io/github/actions/workflow/status/vitala89/Intentloom/compatibility.yml?branch=main&label=compatibility" alt="Compatibility CI"></a>
+  <a href="https://github.com/vitala89/Intentloom/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/vitala89/Intentloom/ci.yml?branch=main&label=ci" alt="CI"></a>
 </p>
 
 <p align="center">
