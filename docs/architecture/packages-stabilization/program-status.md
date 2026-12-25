@@ -66,7 +66,8 @@ Approved Apply extraction merged as
 [PR #778](https://github.com/vitala89/Intentloom/pull/778)
 (`86eaadfe`). R1 application import retargeting merged as
 [PR #779](https://github.com/vitala89/Intentloom/pull/779)
-(`220e71bf`). R2 validator import retargeting is implemented
+(`220e71bf`). R2 validator import retargeting is on
+[PR #780](https://github.com/vitala89/Intentloom/pull/780)
 and awaits independent review. R3–R4, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
@@ -383,7 +384,8 @@ Approved Apply extraction merged as
 [PR #778](https://github.com/vitala89/Intentloom/pull/778)
 (`86eaadfe`). R1 application import retargeting merged as
 [PR #779](https://github.com/vitala89/Intentloom/pull/779)
-(`220e71bf`). R2 validator import retargeting is implemented
+(`220e71bf`). R2 validator import retargeting is on
+[PR #780](https://github.com/vitala89/Intentloom/pull/780)
 and awaits independent review. R3–R4, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.

@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-validator-import-retarget`.
+- **Branch / PR:** `refactor/protocol-validator-import-retarget`,
+  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
 - **Objective:** Retarget validator relative imports into
   `packages/protocol/src` to Revision 4 section 6 package
   specifiers after Verify Main on `220e71bf`.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Do not start
   R3–R4 or layout slices. Automatic Compatibility did not
   start.
-- **Next first action:** Independent review of this
-  implementation. Do not merge or start R3.
+- **Next first action:** Independent review of
+  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
+  Do not merge or start R3.
 
 ### 2026-12-25, P2.R1 application protocol import retarget
 

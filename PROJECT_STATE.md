@@ -121,8 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.R2 Protocol Import Retargeting: Validator is implemented
-   on branch and awaits independent review.** Validator relative
+1. **P2.R2 Protocol Import Retargeting: Validator is on
+   [PR #780](https://github.com/vitala89/Intentloom/pull/780) and awaits
+   independent review.** Validator relative
    imports into `packages/protocol/src` now use the approved
    section 6 package specifiers. R1 merged as
    [PR #779](https://github.com/vitala89/Intentloom/pull/779) on
