@@ -79,9 +79,15 @@ Project Diff, and Quality extraction merged as
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized
 P2.B20 after that verification. B20 Security Audit and Memory
-extraction is implemented on
-[PR #775](https://github.com/vitala89/Intentloom/pull/775) and awaits
-independent review. B21–B22 have not started.
+extraction merged as
+[PR #775](https://github.com/vitala89/Intentloom/pull/775) on
+`991380de`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
+Automatic Compatibility did not start. The Owner authorized P2.B21
+after that verification. B21 Conformance, Workflow Summary, Session
+Get, and Approved Apply extraction is implemented on
+[PR #776](https://github.com/vitala89/Intentloom/pull/776) and awaits
+independent review. B22 has not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

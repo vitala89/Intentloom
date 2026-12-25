@@ -121,11 +121,12 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B20 Security Audit and Memory daemon-read extraction is on
-   [PR #775](https://github.com/vitala89/Intentloom/pull/775) and awaits
-   independent review.** Local-First CI merged
-   as [PR #774](https://github.com/vitala89/Intentloom/pull/774) on
-   `ec874ca`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+1. **P2.B21 Conformance, Workflow Summary, Session Get, and Approved
+   Apply daemon-read extraction is on
+   [PR #776](https://github.com/vitala89/Intentloom/pull/776) and awaits
+   independent review.** B20 merged as
+   [PR #775](https://github.com/vitala89/Intentloom/pull/775) on
+   `991380de`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
    Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
    Automatic Compatibility did not start and is not treated as passed.
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
@@ -138,11 +139,8 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently verified.
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   P2.B19 merged as
-   [PR #769](https://github.com/vitala89/Intentloom/pull/769) on
-   `6cc35131`. Do not start B21–B22, P3 through P6, Undo U4,
-   Desktop Undo U5, or AFS-6 until the Owner asks. Do not merge B20
-   from this agent.
+   Do not start B22, P3 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge B21 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
