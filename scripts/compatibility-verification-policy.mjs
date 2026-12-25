@@ -1,15 +1,15 @@
 /**
- * Shared Compatibility verification policy for CI-O3 shadow mode.
- * Reduced execution is not active; classification is evidence only.
+ * Shared Compatibility verification policy for CI-O7 shadow classification.
+ * Two-cell execution is not active; classification is evidence only.
  *
  * Trust boundary: these scripts on the checked-out commit are the only
- * authority for reduced-candidate classification and aggregate validation.
- * Untrusted PR text, labels, and agent claims never authorize reduced
- * verification. The aggregate gate must enforce the canonical six-job set
- * independently of classifier artifacts before any future Ruleset activation.
+ * authority for classification and aggregate validation. Untrusted PR text,
+ * labels, and agent claims never authorize cheaper execution. The aggregate
+ * gate must enforce the canonical six-job set independently of classifier
+ * artifacts, including a shadow development class.
  */
 
-export const POLICY_VERSION = "ci-o3-shadow-3";
+export const POLICY_VERSION = "ci-o7-shadow-1";
 
 export const REQUIRED_COMPATIBILITY_JOBS = Object.freeze([
   "ubuntu-latest / Node 22",
@@ -20,7 +20,13 @@ export const REQUIRED_COMPATIBILITY_JOBS = Object.freeze([
   "macos-latest / Node 24",
 ]);
 
-/** Future reduced matrix (not executed in shadow mode). */
+/** Proposed development set after a later explicit two-cell activation. */
+export const DEVELOPMENT_COMPATIBILITY_JOBS = Object.freeze([
+  "ubuntu-latest / Node 22",
+  "ubuntu-latest / Node 24",
+]);
+
+/** Historical CI-O3 reduced matrix. Not a CI-O7 target and not executed. */
 export const REDUCED_COMPATIBILITY_JOBS = Object.freeze([
   "ubuntu-latest / Node 22",
   "ubuntu-latest / Node 24",
@@ -31,6 +37,15 @@ export const REDUCED_COMPATIBILITY_JOBS = Object.freeze([
 export const RISK_CLASSES = Object.freeze(["full", "reduced_candidate"]);
 export const EXECUTION_POLICIES = Object.freeze(["full"]);
 export const POLICY_MODES = Object.freeze(["shadow"]);
+export const TWO_CELL_EXECUTION_ACTIVE = false;
+export const EVENT_CLASSES = Object.freeze([
+  "development",
+  "platform_sensitive",
+  "scheduled",
+  "pre_release",
+  "manual_full",
+]);
+export const PATH_DERIVED_EVENTS = Object.freeze(["pull_request", "push"]);
 
 /** Git tree modes that always require full verification. */
 export const FULL_FORCE_GIT_MODES = Object.freeze([
@@ -133,6 +148,59 @@ export function isFullForceGitMode(mode) {
   if (mode === undefined || mode === null) return false;
   const normalized = String(mode).padStart(6, "0");
   return FULL_FORCE_GIT_MODES.includes(normalized);
+}
+
+export function isTestsPath(path) {
+  return (
+    path === "tests" ||
+    (typeof path === "string" && path.startsWith("tests/"))
+  );
+}
+
+export function proposedJobsForEventClass(eventClass) {
+  if (eventClass === "development") {
+    return [...DEVELOPMENT_COMPATIBILITY_JOBS];
+  }
+  return [...REQUIRED_COMPATIBILITY_JOBS];
+}
+
+/**
+ * Event class for shadow recording. Path-derived development is allowed
+ * only for pull-request and push events with a reliable docs-only class.
+ */
+export function resolveEventClass({
+  event,
+  riskClass,
+  baseReliable,
+  pathListOk,
+} = {}) {
+  if (event === "schedule") return "scheduled";
+  if (event === "workflow_dispatch") return "manual_full";
+  if (event === "pre_release") return "pre_release";
+  if (!PATH_DERIVED_EVENTS.includes(event)) return "platform_sensitive";
+  if (baseReliable !== true || pathListOk !== true) {
+    return "platform_sensitive";
+  }
+  if (riskClass === "reduced_candidate") return "development";
+  return "platform_sensitive";
+}
+
+function sameJobSet(actual, expected) {
+  if (!Array.isArray(actual) || actual.length !== expected.length) return false;
+  return expected.every((name, index) => actual[index] === name);
+}
+
+export function validateProposedCompatibilityJobs(eventClass, proposedJobs) {
+  const expected = proposedJobsForEventClass(eventClass);
+  if (!sameJobSet(proposedJobs, expected)) {
+    return {
+      ok: false,
+      errors: [
+        "proposedCompatibilityJobs must match the recorded event class and stay separate from enforcement",
+      ],
+    };
+  }
+  return { ok: true, errors: [] };
 }
 
 export function normalizeGitSha(value, label = "sha") {
@@ -262,6 +330,10 @@ export function validateChangeImpactSchema(changeImpact) {
     "executionPolicy",
     "reducedModeActive",
     "expectedCompatibilityJobs",
+    "eventClass",
+    "proposedCompatibilityJobs",
+    "enforcedCompatibilityJobs",
+    "twoCellExecutionActive",
     "runId",
     "runAttempt",
     "repository",
@@ -300,6 +372,14 @@ export function validateChangeImpactSchema(changeImpact) {
   }
   if (changeImpact.reducedModeActive !== false) {
     errors.push("reduced mode must not be active during shadow validation");
+  }
+  if (changeImpact.twoCellExecutionActive !== false) {
+    errors.push("two-cell execution must remain inactive during shadow validation");
+  }
+  if (!EVENT_CLASSES.includes(changeImpact.eventClass)) {
+    errors.push(
+      `change-impact eventClass must be one of: ${EVENT_CLASSES.join(", ")}`,
+    );
   }
   if (typeof changeImpact.baseReliable !== "boolean") {
     errors.push("change-impact baseReliable must be a boolean");
@@ -347,6 +427,35 @@ export function validateChangeImpactSchema(changeImpact) {
     changeImpact.expectedCompatibilityJobs,
   );
   if (!expectedCheck.ok) errors.push(...expectedCheck.errors);
+
+  const enforcedCheck = validateCanonicalExpectedJobs(
+    changeImpact.enforcedCompatibilityJobs,
+  );
+  if (!enforcedCheck.ok) {
+    errors.push(
+      ...enforcedCheck.errors.map((error) => `enforced ${error}`),
+    );
+  }
+
+  if (EVENT_CLASSES.includes(changeImpact.eventClass)) {
+    const proposedCheck = validateProposedCompatibilityJobs(
+      changeImpact.eventClass,
+      changeImpact.proposedCompatibilityJobs,
+    );
+    if (!proposedCheck.ok) errors.push(...proposedCheck.errors);
+  }
+
+  if (
+    changeImpact.eventClass === "development" &&
+    (changeImpact.riskClass !== "reduced_candidate" ||
+      changeImpact.baseReliable !== true ||
+      (Array.isArray(changeImpact.fullPaths) &&
+        changeImpact.fullPaths.length > 0))
+  ) {
+    errors.push(
+      "development eventClass requires a reliable docs-only reduced candidate",
+    );
+  }
 
   return { ok: errors.length === 0, errors };
 }

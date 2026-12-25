@@ -1,6 +1,7 @@
 /**
- * Trusted Compatibility evaluator (CI-O3B).
+ * Trusted Compatibility evaluator (CI-O7 shadow).
  * Executes default-branch policy only. Never runs pull-request scripts.
+ * Records the proposed job set separately from the enforced six-job set.
  * The published check stays non-required.
  */
 
@@ -19,7 +20,14 @@ import {
   verifyWorkflowIdentity,
 } from "./compatibility-trusted-binding.mjs";
 import { evaluateLatestRequiredJobs } from "./compatibility-trusted-jobs.mjs";
-import { REQUIRED_COMPATIBILITY_JOBS } from "./compatibility-verification-policy.mjs";
+import {
+  EVENT_CLASSES,
+  REQUIRED_COMPATIBILITY_JOBS,
+  TWO_CELL_EXECUTION_ACTIVE,
+  isTestsPath,
+  proposedJobsForEventClass,
+  validateCanonicalExpectedJobs,
+} from "./compatibility-verification-policy.mjs";
 
 export function readGitBlob({ sha, path, cwd, gitExec = gitExecFile }) {
   try {
@@ -129,6 +137,61 @@ function finishTrustedEvaluation(input, errors) {
   };
 }
 
+function verifyTrustedShadowClassification(classification, errors) {
+  if (!classification || classification.executionPolicy !== "full") {
+    errors.push("trusted classification must retain full verification");
+  }
+  if (classification?.reducedModeActive !== false) {
+    errors.push("reduced mode must remain inactive");
+  }
+  if (classification?.twoCellExecutionActive !== false) {
+    errors.push("two-cell execution must remain inactive");
+  }
+  if (!EVENT_CLASSES.includes(classification?.eventClass)) {
+    errors.push("trusted classification must record a CI-O7 event class");
+  }
+  const classifiedExpected = validateCanonicalExpectedJobs(
+    classification?.expectedCompatibilityJobs,
+  );
+  if (!classifiedExpected.ok) {
+    errors.push(
+      "trusted classification cannot shrink or replace the enforced six-job set",
+    );
+  }
+  const classifiedEnforced = validateCanonicalExpectedJobs(
+    classification?.enforcedCompatibilityJobs,
+  );
+  if (!classifiedEnforced.ok) {
+    errors.push("trusted classification must enforce the canonical six-job set");
+  }
+  if (
+    EVENT_CLASSES.includes(classification?.eventClass) &&
+    JSON.stringify(classification?.proposedCompatibilityJobs) !==
+      JSON.stringify(proposedJobsForEventClass(classification.eventClass))
+  ) {
+    errors.push(
+      "proposed Compatibility jobs must stay separate from enforcement",
+    );
+  }
+  if (classification?.eventClass !== "development") return;
+  const changed = Array.isArray(classification.changedPaths)
+    ? classification.changedPaths
+    : [];
+  const fullPaths = Array.isArray(classification.fullPaths)
+    ? classification.fullPaths
+    : [];
+  if (
+    classification.riskClass !== "reduced_candidate" ||
+    classification.baseReliable !== true ||
+    fullPaths.length > 0 ||
+    changed.some((path) => isTestsPath(path))
+  ) {
+    errors.push(
+      "development eventClass requires a reliable docs-only reduced candidate",
+    );
+  }
+}
+
 /**
  * Pure evaluation over already-fetched evidence. Fail closed.
  */
@@ -164,15 +227,7 @@ export function evaluateTrustedCompatibility(input) {
   });
   if (!binding.ok) errors.push(...binding.errors);
 
-  if (
-    !input.classification ||
-    input.classification.executionPolicy !== "full"
-  ) {
-    errors.push("trusted classification must retain full verification");
-  }
-  if (input.classification?.reducedModeActive !== false) {
-    errors.push("reduced mode must remain inactive");
-  }
+  verifyTrustedShadowClassification(input.classification, errors);
 
   const trustedContract = extractWorkflowCommandContract(
     input.trustedWorkflowYaml,
@@ -195,7 +250,15 @@ export function evaluateTrustedCompatibility(input) {
     checkName: TRUSTED_CHECK_NAME,
     required: false,
     reducedModeActive: false,
+    twoCellExecutionActive: TWO_CELL_EXECUTION_ACTIVE,
     expectedJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    enforcedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    eventClass: input.classification?.eventClass ?? null,
+    proposedCompatibilityJobs: EVENT_CLASSES.includes(
+      input.classification?.eventClass,
+    )
+      ? proposedJobsForEventClass(input.classification.eventClass)
+      : [...REQUIRED_COMPATIBILITY_JOBS],
     event: input.event ?? null,
     repository: input.repository ?? null,
     headSha: binding.headSha,

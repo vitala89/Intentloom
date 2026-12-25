@@ -43,11 +43,11 @@ CI-O3 shadow, CI-O3B, CI-O4A, CI-O4B, CI-O5, or this evaluation.
 If trustworthy enforcement cannot be established, retain full
 verification.
 
-CI-O7 in section 9 proposes a later development fast path. Section 9
-now records the independent-review correction of that proposal.
-Until the corrected design is independently reviewed, approved, and
-implemented through the staged migration, the six Compatibility jobs
-remain required and still run.
+CI-O7 in section 9 records the development fast path. The corrected
+design merged in [PR #771](https://github.com/vitala89/Intentloom/pull/771)
+as `85160d48`. Stage 2 classifier and evaluator shadow is the current
+implementation slice. Until later stages and an explicit two-cell
+activation, the six Compatibility jobs remain required and still run.
 
 ## 1. Scope and requirements
 
@@ -2131,19 +2131,18 @@ jobs.
 
 ## 9. CI-O7 — Development fast path (proposal)
 
-**Status:** proposed correction. The Project Owner approved the
-development fast path direction on 2026-12-24. The original proposal
-merged in [PR #770](https://github.com/vitala89/Intentloom/pull/770)
-as `0fecf895`. This correction addresses the independent review
-findings recorded in section 9.2, including the remaining PR #771
-findings. This section updates the existing CI architecture. It
-does not replace CI-O1 through CI-O6 records. It does not change
-workflows, Rulesets, required checks, release configuration, or
-reduced mode. Implementation stays in later pull requests after
-independent review and Owner approval of this corrected design. Do
-not start P2.B20 from this proposal.
+**Status:** design correction merged in
+[PR #771](https://github.com/vitala89/Intentloom/pull/771) as
+`85160d48`. The Project Owner approved the development fast path
+direction on 2026-12-24. The original proposal merged in
+[PR #770](https://github.com/vitala89/Intentloom/pull/770) as
+`0fecf895`. Section 9.2 remains normative. Stage 2 implements
+observational CI-O7 classification and evaluator recording. It does
+not activate two-cell execution, change Rulesets, required checks,
+release configuration, or reduced mode. Later stages stay in
+separate pull requests. Do not start P2.B20 from this work.
 
-Verified current `main` at the time of this correction is `0fecf895`.
+Verified current `main` at the start of stage 2 is `85160d48`.
 Compatibility still runs six required OS/Node jobs on every pull
 request and every push to `main`. Desktop SEA still has no `push` to
 `main`. Desktop Rust still runs on matching pull requests and matching
@@ -2587,6 +2586,23 @@ administrative actions. No agent edits repository settings.
    `tests/**`, platform-sensitive, unknown, missing base, and
    truncated diffs. Pull-request shadow output still cannot
    authorize cheaper execution.
+
+   Stage 2 implementation record: policy `ci-o7-shadow-1` extends
+   `scripts/compatibility-verification-policy.mjs`,
+   `scripts/compatibility-change-impact.mjs`, and
+   `scripts/compatibility-trusted-evaluator.mjs`. Evidence keeps
+   `riskClass`, `executionPolicy: full`, `reducedModeActive: false`,
+   and the six-job `expectedCompatibilityJobs` set. It adds
+   `eventClass`, `proposedCompatibilityJobs`,
+   `enforcedCompatibilityJobs`, and `twoCellExecutionActive: false`.
+   Docs-only pull-request and push events may record `development`
+   and propose Ubuntu Node 22 and 24. Every other class proposes
+   six jobs. The aggregate gate and trusted evaluator still require
+   all six Compatibility results. Incomplete raw diffs fail closed.
+   The trusted evaluator version is `ci-o7-trusted-shadow-1`.
+   Publication stays limited to same-repository default-branch
+   pushes. Two-cell execution stays inactive.
+
 3. **Producer proof and required trusted gate.** Prove classifier
    and evaluator producer provenance on this repository. The Owner
    adds `Compatibility aggregate` as a required context while all

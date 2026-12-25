@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Deterministic Compatibility change-impact classifier (CI-O3 shadow).
+ * Deterministic Compatibility change-impact classifier (CI-O7 shadow).
  * Uses exact base/head SHAs. Never trusts PR body, labels, or agent claims.
  */
 
@@ -11,13 +11,18 @@ import {
   parseRawDiffNullSeparated,
 } from "./compatibility-change-diff.mjs";
 import {
+  PATH_DERIVED_EVENTS,
   POLICY_VERSION,
   REQUIRED_COMPATIBILITY_JOBS,
+  TWO_CELL_EXECUTION_ACTIVE,
   isFullForceGitMode,
   isNullGitSha,
   isReducedCandidatePath,
+  isTestsPath,
   normalizeGitSha,
   normalizeRunAttempt,
+  proposedJobsForEventClass,
+  resolveEventClass,
 } from "./compatibility-verification-policy.mjs";
 
 export { listChangedPaths, parseRawDiffNullSeparated };
@@ -89,6 +94,11 @@ export function classifyChangedPaths(pathsOrEntries) {
           reducedPaths,
           fullPaths: [...fullPaths, String(path)],
         };
+      }
+      if (isTestsPath(path)) {
+        reasons.push("tests/** changes are platform-sensitive");
+        fullPaths.push(path);
+        continue;
       }
       if (isReducedCandidatePath(path)) reducedPaths.push(path);
       else fullPaths.push(path);
@@ -219,6 +229,27 @@ export function buildChangeImpactDecision(input) {
     riskClass = RISK_FULL;
   }
 
+  const knownEvents = [
+    ...PATH_DERIVED_EVENTS,
+    "schedule",
+    "workflow_dispatch",
+    "pre_release",
+  ];
+  if (!knownEvents.includes(event)) {
+    reasons.push("unknown event is fail-closed to platform-sensitive");
+    riskClass = RISK_FULL;
+  }
+
+  const eventClass = resolveEventClass({
+    event,
+    riskClass,
+    baseReliable,
+    pathListOk: pathListOk && baseReliable,
+  });
+  if (eventClass !== "development") {
+    riskClass = eventClass === "platform_sensitive" ? RISK_FULL : riskClass;
+  }
+
   const changedPaths = Array.isArray(paths)
     ? [...paths]
     : Array.isArray(entries)
@@ -233,13 +264,17 @@ export function buildChangeImpactDecision(input) {
     headSha: head.sha,
     baseReliable,
     riskClass,
+    eventClass,
     reasons: reasons.length > 0 ? reasons : ["classification completed"],
     changedPaths,
     reducedPaths,
     fullPaths,
     expectedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+    proposedCompatibilityJobs: proposedJobsForEventClass(eventClass),
+    enforcedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
     executionPolicy: "full",
     reducedModeActive: false,
+    twoCellExecutionActive: TWO_CELL_EXECUTION_ACTIVE,
     runId: String(runId),
     runAttempt: attempt.runAttempt,
     repository: repository ?? null,

@@ -108,6 +108,11 @@ function evaluate(overrides: Record<string, unknown> = {}) {
     classification: {
       executionPolicy: "full",
       reducedModeActive: false,
+      twoCellExecutionActive: false,
+      eventClass: "platform_sensitive",
+      expectedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+      enforcedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
+      proposedCompatibilityJobs: [...REQUIRED_COMPATIBILITY_JOBS],
     },
     trustedWorkflowYaml: workflowYaml,
     testedWorkflowYaml: workflowYaml,

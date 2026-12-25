@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 jobs:
-  # CI-O3 shadow: classify the exact base/head diff. Does not authorize
-  # reduced execution. Untrusted PR text is never consulted.
+  # CI-O7 shadow: classify the exact base/head diff. Does not authorize
+  # two-cell execution. Untrusted PR text is never consulted.
   change-impact:
     name: Change impact (shadow)
     runs-on: ubuntu-latest
@@ -50,7 +50,7 @@ jobs:
             --repository "${GITHUB_REPOSITORY}" \
             --output change-impact.json
           node --input-type=commonjs -e \
-            'const fs=require("node:fs"); const d=JSON.parse(fs.readFileSync("change-impact.json","utf8")); console.log("riskClass="+d.riskClass); console.log("executionPolicy="+d.executionPolicy); console.log("reducedModeActive="+d.reducedModeActive); console.log("reasons="+d.reasons.join("; "));'
+            'const fs=require("node:fs"); const d=JSON.parse(fs.readFileSync("change-impact.json","utf8")); console.log("riskClass="+d.riskClass); console.log("eventClass="+d.eventClass); console.log("executionPolicy="+d.executionPolicy); console.log("reducedModeActive="+d.reducedModeActive); console.log("twoCellExecutionActive="+d.twoCellExecutionActive); console.log("proposedCompatibilityJobs="+d.proposedCompatibilityJobs.join(",")); console.log("enforcedCompatibilityJobs="+d.enforcedCompatibilityJobs.join(",")); console.log("reasons="+d.reasons.join("; "));'
       # Attempt stays in the artifact name. A partial rerun may reuse the
       # successful Change impact job, so the aggregate selects the artifact
       # from the attempt that actually uploaded it.
@@ -145,8 +145,8 @@ jobs:
       - run: pnpm build
       - run: pnpm test
 
-  # CI-O3 shadow aggregate gate: verify the six required job results for this
-  # run and SHA. Not added to the Protect main Ruleset in this slice.
+  # CI-O7 shadow aggregate gate: verify the six required job results for this
+  # run and SHA. Shadow class cannot skip a still-required cell.
   compatibility-aggregate:
     name: Compatibility aggregate (shadow)
     if: always()
