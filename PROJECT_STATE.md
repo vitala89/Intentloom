@@ -122,7 +122,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P2.B21 Conformance, Workflow Summary, Session Get, and Approved
-   Apply daemon-read extraction is on the review branch and awaits
+   Apply daemon-read extraction is on
+   [PR #776](https://github.com/vitala89/Intentloom/pull/776) and awaits
    independent review.** B20 merged as
    [PR #775](https://github.com/vitala89/Intentloom/pull/775) on
    `991380de`. Verify Main on that SHA succeeded for CodeQL, Ubuntu

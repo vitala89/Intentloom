@@ -85,8 +85,9 @@ extraction merged as
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized P2.B21
 after that verification. B21 Conformance, Workflow Summary, Session
-Get, and Approved Apply extraction is implemented on the review
-branch and awaits independent review. B22 has not started.
+Get, and Approved Apply extraction is implemented on
+[PR #776](https://github.com/vitala89/Intentloom/pull/776) and awaits
+independent review. B22 has not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

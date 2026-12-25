@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-conformance-session`.
+- **Branch / PR:** `refactor/protocol-daemon-read-conformance-session`,
+  [PR #776](https://github.com/vitala89/Intentloom/pull/776).
 - **Objective:** Extract Revision 4 B21 Conformance,
   workflow-summary, Session Get, and Approved Apply RPC
   contracts after Verify Main on `991380de`.
@@ -80,8 +81,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   B22. Automatic Compatibility did not start.
-- **Next first action:** Independent review of the B21 pull
-  request. Do not merge or start B22.
+- **Next first action:** Independent review of
+  [PR #776](https://github.com/vitala89/Intentloom/pull/776).
+  Do not merge or start B22.
 
 ### 2026-12-25, P2.B20 daemon-read memory extraction
 
