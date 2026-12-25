@@ -120,18 +120,20 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **CI-O7 stage 2 classifier and evaluator shadow awaits independent review.**
-   The corrected CI-O7 design merged as
-   [PR #771](https://github.com/vitala89/Intentloom/pull/771) on
-   `85160d48`. Stage 2 records CI-O7 event classes and a proposed
-   job set while the enforced Compatibility set stays all six jobs.
-   Policy `ci-o7-shadow-2` fail-closes incomplete diffs, empty
-   change entries, contradictory development evidence, and
-   incompatible CI-O3 legacy evidence.
+1. **CI-O7 stage 2 is merged. Verification recovery awaits independent review.**
+   Stage 2 merged as
+   [PR #772](https://github.com/vitala89/Intentloom/pull/772) on
+   `615633f2`. Policy `ci-o7-shadow-2` records CI-O7 event classes
+   while the enforced Compatibility set stays all six jobs.
    Shadow classification remains observational. Two-cell execution
    stays inactive. All six Compatibility jobs remain required and
-   still run. CI-O3B stays diagnostic-only. Trusted evaluation stays
-   limited to same-repository default-branch pushes
+   still run. The trusted evaluator recovery on
+   [PR #773](https://github.com/vitala89/Intentloom/pull/773)
+   binds a reused producer artifact only when that job succeeded
+   and finished before the current attempt started. CI-O3B stays
+   diagnostic-only.
+   Trusted evaluation stays limited to same-repository
+   default-branch pushes
    ([PR #764](https://github.com/vitala89/Intentloom/pull/764),
    `d21fa62e`). Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently
@@ -184,10 +186,13 @@ before a new release or implementation milestone is declared complete.
   fails. Record them as failures and recover with a full rerun; do
   not count them as passes. The partial-rerun evidence fix is on
   `main`. Hosted macOS acquisition can still cancel a required job.
-- The trusted Compatibility evaluator requires current-attempt
-  `change-impact` and `compatibility-aggregate` artifacts. A
-  partial rerun can succeed all six cells and still fail closed.
-  Recover with a full rerun of the Compatibility workflow.
+- On current `main`, the trusted Compatibility evaluator still
+  requires current-attempt `change-impact` and
+  `compatibility-aggregate` artifacts. A successful partial
+  rerun can leave change-impact evidence on an earlier attempt
+  and fail closed. The recovery pull request accepts that
+  reused artifact only with producer provenance. Until it
+  merges, recover `main` with a full Compatibility rerun.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.

@@ -84,9 +84,11 @@ function unverifiedResult(errors, extras = {}) {
 function resolveRunBinding({
   workflowRun,
   artifacts,
+  jobs,
   runId,
   runAttempt,
   headSha,
+  runStartedAt,
   cwd,
 }) {
   const selected = resolveTestedMergeSha({
@@ -94,6 +96,8 @@ function resolveRunBinding({
     runId,
     runAttempt,
     headSha,
+    jobs,
+    runStartedAt,
   });
   if (workflowRun.event !== "pull_request") {
     if (!selected.ok || selected.sha !== String(headSha ?? "").toLowerCase()) {
@@ -288,9 +292,11 @@ export async function evaluateCompatibilityRun({
   const binding = resolveRunBinding({
     workflowRun,
     artifacts: evidence.artifacts,
+    jobs: evidence.jobsPage.jobs,
     runId: evidence.runId,
     runAttempt,
     headSha,
+    runStartedAt: workflowRun.run_started_at,
     cwd,
   });
   if (!binding.baseSha || !binding.mergeSha) {
