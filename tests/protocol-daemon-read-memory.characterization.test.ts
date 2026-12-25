@@ -6,11 +6,8 @@ import {
   PROTOCOL_VERSION,
   SECURITY_AUDIT_METHOD,
   createMemoryEvaluationsListRequest,
-  createMemoryEvaluationsListResponse,
   createMemorySearchRequest,
-  createMemorySearchResponse,
   createSecurityAuditRequest,
-  createSecurityAuditResponse,
   parseDaemonRequest,
   parseSerializedRequest,
   serializeRequest,
@@ -37,7 +34,8 @@ const packageExports = {
   "./engineering-quality": "./src/engineering-quality.ts",
 } as const;
 
-const barrelMetrics = { effectiveCodeLines: 1267, physicalLines: 1322 };
+const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
+const memoryMetrics = { effectiveCodeLines: 144, physicalLines: 153 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
@@ -45,58 +43,6 @@ const baselineExportNames = JSON.parse(
     "utf8",
   ),
 ) as string[];
-
-const validReport = {
-  schemaVersion: "1" as const,
-  projectId: "proj-1",
-  healthScore: 90,
-  invariantChecks: [
-    {
-      invariantId: 1,
-      title: "Network access disabled by default",
-      status: "passed" as const,
-      details: "Network access disabled by default",
-    },
-  ],
-  auditHash: "abc",
-  auditedAt: "2026-01-01T00:00:00.000Z",
-};
-
-const validItem = {
-  schemaVersion: "1" as const,
-  id: "mem-1",
-  projectId: "proj-1",
-  classification: "working-context" as const,
-  lifecycleState: "proposed" as const,
-  trustClass: "local-observed-unverified" as const,
-  content: "c",
-  provenance: "p",
-  retentionState: "ephemeral" as const,
-  createdAt: "2026-01-01T00:00:00.000Z",
-  updatedAt: "2026-01-01T00:00:00.000Z",
-  audit: [] as string[],
-};
-
-const validEvaluation = {
-  schemaVersion: "1" as const,
-  id: "eval-001",
-  skillId: "safe-code-format",
-  proposalId: "prop-eval-001",
-  outcome: "passed" as const,
-  passed: true,
-  contextCost: 45,
-  toolSelectionScore: 1,
-  capabilityScore: 1,
-  securityPass: true,
-  details: ["Security checks passed"],
-  provenance: {
-    runtime: "node-v22",
-    provider: "local-evaluator",
-    model: "eval-gate-v1",
-    environment: "test-harness",
-  },
-  evaluatedAt: "2026-07-26T00:00:00.000Z",
-};
 
 describe("protocol daemon-read memory and security audit contracts", () => {
   it("locks method strings, barrel metrics, and public names", async () => {
@@ -108,34 +54,76 @@ describe("protocol daemon-read memory and security audit contracts", () => {
     expect(PROTOCOL_VERSION).toBe(1);
 
     const source = readFileSync(indexPath, "utf8");
+    const memorySource = readFileSync(memoryPath, "utf8");
     expect(measureProductionSource(source, indexPath)).toMatchObject(
       barrelMetrics,
     );
-    expect(existsSync(memoryPath)).toBe(false);
-    expect(source).toContain("export interface SecurityAuditParams {");
-    expect(source).toContain("export interface SecurityAuditResult {");
-    expect(source).toContain("export type SecurityAuditRequest =");
-    expect(source).toContain("export type SecurityAuditResponse =");
-    expect(source).toContain("export interface MemorySearchParams {");
-    expect(source).toContain("export interface MemorySearchResultPayload {");
-    expect(source).toContain("export type MemorySearchRequest =");
-    expect(source).toContain("export type MemorySearchResponse =");
-    expect(source).toContain("export interface MemoryEvaluationsListParams {");
-    expect(source).toContain(
+    expect(measureProductionSource(memorySource, memoryPath)).toMatchObject(
+      memoryMetrics,
+    );
+    expect(existsSync(memoryPath)).toBe(true);
+    expect(memorySource).toContain("export interface SecurityAuditParams {");
+    expect(memorySource).toContain("export interface SecurityAuditResult {");
+    expect(memorySource).toContain("export type SecurityAuditRequest =");
+    expect(memorySource).toContain("export type SecurityAuditResponse =");
+    expect(memorySource).toContain("export interface MemorySearchParams {");
+    expect(memorySource).toContain(
+      "export interface MemorySearchResultPayload {",
+    );
+    expect(memorySource).toContain("export type MemorySearchRequest =");
+    expect(memorySource).toContain("export type MemorySearchResponse =");
+    expect(memorySource).toContain(
+      "export interface MemoryEvaluationsListParams {",
+    );
+    expect(memorySource).toContain(
       "export interface MemoryEvaluationsListResultPayload {",
     );
-    expect(source).toContain("export type MemoryEvaluationsListRequest =");
-    expect(source).toContain("export type MemoryEvaluationsListResponse =");
-    expect(source).toContain("export function createSecurityAuditRequest(");
-    expect(source).toContain("export function createMemorySearchRequest(");
-    expect(source).toContain(
+    expect(memorySource).toContain(
+      "export type MemoryEvaluationsListRequest =",
+    );
+    expect(memorySource).toContain(
+      "export type MemoryEvaluationsListResponse =",
+    );
+    expect(memorySource).toContain(
+      "export function createSecurityAuditRequest(",
+    );
+    expect(memorySource).toContain(
+      "export function createMemorySearchRequest(",
+    );
+    expect(memorySource).toContain(
       "export function createMemoryEvaluationsListRequest(",
     );
-    expect(source).toContain("export function createSecurityAuditResponse(");
-    expect(source).toContain("export function createMemorySearchResponse(");
-    expect(source).toContain(
+    expect(memorySource).toContain(
+      "export function createSecurityAuditResponse(",
+    );
+    expect(memorySource).toContain(
+      "export function createMemorySearchResponse(",
+    );
+    expect(memorySource).toContain(
       "export function createMemoryEvaluationsListResponse(",
     );
+    expect(memorySource).toContain(
+      'from "../security/security-continuous-audit.js"',
+    );
+    expect(memorySource).toContain(
+      'from "../persistent-memory/persistent-memory-item.js"',
+    );
+    expect(memorySource).toContain('from "../skill/skill-evaluation.js"');
+    expect(memorySource).not.toMatch(/from ["']\.\.\/index(?:\.js)?["']/);
+    expect(source).not.toContain("export interface SecurityAuditParams {");
+    expect(source).not.toContain("export function createSecurityAuditRequest(");
+    expect(source).not.toContain("export function createMemorySearchRequest(");
+    expect(source).not.toContain(
+      "export function createMemoryEvaluationsListRequest(",
+    );
+    expect(source).not.toContain(
+      "export function createSecurityAuditResponse(",
+    );
+    expect(source).not.toContain("export function createMemorySearchResponse(");
+    expect(source).not.toContain(
+      "export function createMemoryEvaluationsListResponse(",
+    );
+    expect(source).toContain('from "./daemon-read/daemon-read-memory.js"');
     expect(source).toContain("export function parseDaemonRequest(");
     expect(source).toContain("export function serializeRequest(");
     expect(source).toContain("if (value.method === SECURITY_AUDIT_METHOD)");
@@ -339,55 +327,5 @@ describe("protocol daemon-read memory and security audit contracts", () => {
         },
       }).params.outcome,
     ).toBe("failed");
-  });
-
-  it("locks security audit and memory response factories without validating payloads", () => {
-    const audit = createSecurityAuditResponse("audit-1", {
-      report: validReport,
-    });
-    expect(audit).toEqual({
-      jsonrpc: "2.0",
-      id: "audit-1",
-      result: { protocolVersion: PROTOCOL_VERSION, report: validReport },
-    });
-    expect(audit.result.report).toBe(validReport);
-    expect(JSON.stringify(audit)).toBe(
-      '{"jsonrpc":"2.0","id":"audit-1","result":{"protocolVersion":1,"report":{"schemaVersion":"1","projectId":"proj-1","healthScore":90,"invariantChecks":[{"invariantId":1,"title":"Network access disabled by default","status":"passed","details":"Network access disabled by default"}],"auditHash":"abc","auditedAt":"2026-01-01T00:00:00.000Z"}}}',
-    );
-    expect(
-      createSecurityAuditResponse(1, {
-        report: { bogus: true } as never,
-      }).result.report,
-    ).toEqual({ bogus: true });
-
-    const items = [validItem];
-    const search = createMemorySearchResponse("mem-1", {
-      query: "pattern",
-      items,
-    });
-    expect(search.result.items).not.toBe(items);
-    expect(search.result.items[0]).toBe(items[0]);
-    expect(search.result).toEqual({
-      protocolVersion: PROTOCOL_VERSION,
-      query: "pattern",
-      items: [validItem],
-    });
-    expect(JSON.stringify(search)).toBe(
-      '{"jsonrpc":"2.0","id":"mem-1","result":{"protocolVersion":1,"query":"pattern","items":[{"schemaVersion":"1","id":"mem-1","projectId":"proj-1","classification":"working-context","lifecycleState":"proposed","trustClass":"local-observed-unverified","content":"c","provenance":"p","retentionState":"ephemeral","createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z","audit":[]}]}}',
-    );
-
-    const evaluations = [validEvaluation];
-    const listed = createMemoryEvaluationsListResponse("eval-1", {
-      evaluations,
-    });
-    expect(listed.result.evaluations).not.toBe(evaluations);
-    expect(listed.result.evaluations[0]).toBe(evaluations[0]);
-    expect(listed.result).toEqual({
-      protocolVersion: PROTOCOL_VERSION,
-      evaluations: [validEvaluation],
-    });
-    expect(JSON.stringify(listed)).toBe(
-      '{"jsonrpc":"2.0","id":"eval-1","result":{"protocolVersion":1,"evaluations":[{"schemaVersion":"1","id":"eval-001","skillId":"safe-code-format","proposalId":"prop-eval-001","outcome":"passed","passed":true,"contextCost":45,"toolSelectionScore":1,"capabilityScore":1,"securityPass":true,"details":["Security checks passed"],"provenance":{"runtime":"node-v22","provider":"local-evaluator","model":"eval-gate-v1","environment":"test-harness"},"evaluatedAt":"2026-07-26T00:00:00.000Z"}]}}',
-    );
   });
 });

@@ -12,7 +12,7 @@ const indexPath = "packages/protocol/src/index.ts";
 const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
 const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
 
-const barrelMetrics = { effectiveCodeLines: 1267, physicalLines: 1322 };
+const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
 const evaluationMetrics = { effectiveCodeLines: 112, physicalLines: 123 };
 
 const outcomeDefinition = `export type EvaluationOutcome =
