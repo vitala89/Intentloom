@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-26, P2.R3 tests protocol import retarget
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-test-import-retarget`.
+- **Objective:** Retarget test relative imports into
+  `packages/protocol/src` to Revision 4 section 6 package
+  specifiers after Verify Main on `04c02902`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded 194 relative sites in 123 files
+  to 15 protocol targets. Stage B replaced those specifiers
+  only. Assertions, fixtures, characterization coverage, and
+  filesystem inspection paths stay. The 32-key export map
+  and frozen Neutron invariants stay. CLI and daemon relative
+  imports into protocol remain for R4.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm verify` 515/4060 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  R4 or layout slices. Automatic Compatibility did not
+  start.
+- **Next first action:** Independent review of this pull
+  request. Do not merge or start R4.
+
 ### 2026-12-26, P2.R2 topology protocol export membership
 
 - **Status:** partial. Correction on the R2 pull request.
@@ -288,31 +315,4 @@ month, newest first. They are history, not current authority.
   migrates the Ruleset. Do not merge or edit settings.
 - **Next first action:** Independent review of
   [PR #774](https://github.com/vitala89/Intentloom/pull/774).
-  Do not merge.
-
-### 2026-12-25, CI-O7 stage 2 verification recovery
-
-- **Status:** partial. Recovery implementation only.
-  Independent review pending. No merge.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/trusted-partial-rerun-artifacts`,
-  [PR #773](https://github.com/vitala89/Intentloom/pull/773).
-- **Objective:** Bind trusted Compatibility artifacts after a
-  partial rerun without weakening fail-closed evaluation.
-- **Completed:** Reproduced evaluator run `51803565334` against
-  Compatibility run `51797645186` attempt 8. Change impact
-  finished before that attempt started, so its artifact stayed
-  on attempt 7 while the aggregate artifact was attempt 8.
-  The trusted resolver now reuses a prior producer artifact
-  only with latest-job provenance.
-- **Validation:** Local resolver replay of the hosted artifact
-  list failed before the fix and passed after it. `pnpm verify`
-  504 files, 4026 tests passed, 3 skipped. `pnpm docs:build`
-  passed. `git diff --check` passed.
-- **Not completed / risks:** Independent review required.
-  `main` stays fail-closed until this recovery merges. Do not
-  activate two-cell execution, change Rulesets, or start
-  stage 3.
-- **Next first action:** Independent review of
-  [PR #773](https://github.com/vitala89/Intentloom/pull/773).
   Do not merge.
