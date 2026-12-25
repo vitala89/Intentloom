@@ -1,4 +1,4 @@
-import type { NeutronContextSource } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+import type { NeutronContextSource } from "@intentloom/protocol/neutron-runtime";
 import {
   compareAssemblyCandidates,
   type AssemblyCandidate,

@@ -1,8 +1,8 @@
-import type { NeutronMutationStatusQuery } from "../../../../protocol/src/neutron/mutation/status/neutron-mutation-status-rpc.js";
+import type { NeutronMutationStatusQuery } from "@intentloom/protocol/neutron-mutation-status-rpc";
 import {
   closedNeutronMutationStatus,
   type NeutronMutationStatusResult,
-} from "../../../../protocol/src/neutron/mutation/status/neutron-mutation-status-result.js";
+} from "@intentloom/protocol/neutron-mutation-status-result";
 import type { StoredNeutronSession } from "./neutron-session-turn.js";
 import { readNeutronMutationStatus } from "../mutation/status/neutron-mutation-status-read.js";
 

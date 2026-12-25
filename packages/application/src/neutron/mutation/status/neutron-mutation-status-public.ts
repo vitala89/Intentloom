@@ -1,9 +1,9 @@
-import type { NeutronMutationApplyResult } from "../../../../../protocol/src/neutron/mutation/apply/neutron-mutation-apply.js";
-import type { NeutronMutationTransactionState } from "../../../../../protocol/src/neutron/mutation/apply/neutron-mutation-apply.js";
-import { validateNeutronMutationStatusResult } from "../../../../../protocol/src/neutron/mutation/status/neutron-mutation-status-result.js";
-import type { NeutronMutationStatusResult } from "../../../../../protocol/src/neutron/mutation/status/neutron-mutation-status-result.js";
-import { NEUTRON_MUTATION_STATUS_SCHEMA_URN } from "../../../../../protocol/src/neutron/mutation/status/neutron-mutation-status-rpc.js";
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
+import type { NeutronMutationApplyResult } from "@intentloom/protocol/neutron-mutation-apply";
+import type { NeutronMutationTransactionState } from "@intentloom/protocol/neutron-mutation-apply";
+import { validateNeutronMutationStatusResult } from "@intentloom/protocol/neutron-mutation-status-result";
+import type { NeutronMutationStatusResult } from "@intentloom/protocol/neutron-mutation-status-result";
+import { NEUTRON_MUTATION_STATUS_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-status-rpc";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
 import type { NeutronMutationTransactionRecord } from "../apply/neutron-mutation-apply-store.js";
 
 const DIAGNOSTIC_LIMIT = 500;

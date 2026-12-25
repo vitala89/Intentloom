@@ -1,7 +1,7 @@
 import {
   type NeutronTaskGraph,
   type NeutronTaskNode,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import { validateNeutronTaskGraph } from "../../../../validator/src/neutron/runtime/neutron-runtime.js";
 import { NeutronSchedulerError } from "./neutron-scheduler-errors.js";
 import {

@@ -3,8 +3,8 @@ import {
   type NeutronRuntimeSession,
   type NeutronToolEnvelope,
   type NeutronToolInvocation,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import type { AgentRoleCapabilities } from "../../../../protocol/src/index.js";
+} from "@intentloom/protocol/neutron-runtime";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import { validateNeutronToolEnvelope } from "../../../../validator/src/neutron/runtime/neutron-runtime.js";
 import {
   authorizeNeutronToolInvocation,

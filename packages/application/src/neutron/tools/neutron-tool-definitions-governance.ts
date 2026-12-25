@@ -1,9 +1,9 @@
 import {
   validateEngineeringWorkflowPolicy,
   validateGenericTimeline,
-} from "../../../../protocol/src/index.js";
-import type { NeutronRuntimeSession } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import type { NeutronToolInvocation } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol";
+import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
+import type { NeutronToolInvocation } from "@intentloom/protocol/neutron-runtime";
 import {
   definition,
   fail,

@@ -1,6 +1,6 @@
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
-import { NEUTRON_MUTATION_UNDO_INTENT_SCHEMA_URN } from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo.js";
-import type { NeutronMutationUndoRequest } from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-request.js";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
+import { NEUTRON_MUTATION_UNDO_INTENT_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-undo";
+import type { NeutronMutationUndoRequest } from "@intentloom/protocol/neutron-mutation-undo-request";
 import type { NeutronMutationTransactionRecord } from "../apply/neutron-mutation-apply-store.js";
 import { createPersistentNeutronMutationApprovalStore } from "../apply/neutron-mutation-apply-durable-store.js";
 import {

@@ -1,12 +1,12 @@
 import type { GeneratedFile } from "@intentloom/core";
-import type { AgentRoleCapabilities } from "../../../../../protocol/src/index.js";
-import type { NeutronMutationApplyFailureCode } from "../../../../../protocol/src/neutron/mutation/apply/neutron-mutation-apply.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
+import type { NeutronMutationApplyFailureCode } from "@intentloom/protocol/neutron-mutation-apply";
 import type {
   NeutronMutationApproval,
   NeutronMutationProposal,
-} from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import type { NeutronMutationReviewArtifact } from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-artifact.js";
-import type { NeutronRuntimeSession } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-mutation";
+import type { NeutronMutationReviewArtifact } from "@intentloom/protocol/neutron-mutation-review-artifact";
+import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
 import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
 import { assertCanonicalContentBoundPlanDigest } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-artifact.js";
 import {

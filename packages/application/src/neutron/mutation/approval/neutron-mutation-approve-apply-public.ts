@@ -1,14 +1,14 @@
-import { NEUTRON_MUTATION_CLASS } from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import type { NeutronMutationApproval } from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
+import { NEUTRON_MUTATION_CLASS } from "@intentloom/protocol/neutron-mutation";
+import type { NeutronMutationApproval } from "@intentloom/protocol/neutron-mutation";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
 import {
   NEUTRON_MUTATION_APPROVE_AND_APPLY_SCHEMA_URN,
   type NeutronMutationApproveAndApplyApprovalOutcome,
-} from "../../../../../protocol/src/neutron/mutation/approval/neutron-mutation-approve-apply-rpc.js";
+} from "@intentloom/protocol/neutron-mutation-approve-apply-rpc";
 import {
   validateNeutronMutationApproveAndApplyResult,
   type NeutronMutationApproveAndApplyResult,
-} from "../../../../../protocol/src/neutron/mutation/approval/neutron-mutation-approve-apply-result.js";
+} from "@intentloom/protocol/neutron-mutation-approve-apply-result";
 import { redactApprovalToken } from "../apply/neutron-mutation-apply-result.js";
 import type { ApplyApprovedNeutronGraphMutationResult } from "../apply/neutron-graph-mutation-apply.js";
 

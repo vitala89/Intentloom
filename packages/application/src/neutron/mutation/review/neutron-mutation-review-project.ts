@@ -1,15 +1,15 @@
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
-import { NEUTRON_MUTATION_REVIEW_VIEW_SCHEMA_URN } from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
+import { NEUTRON_MUTATION_REVIEW_VIEW_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-review-view";
 import type {
   NeutronMutationReviewGetResult,
   NeutronMutationReviewListResult,
   NeutronMutationReviewSummary,
   NeutronMutationReviewView,
-} from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
-import { NEUTRON_MUTATION_REVIEW_GET_SCHEMA_URN } from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
-import { NEUTRON_MUTATION_REVIEW_LIST_SCHEMA_URN } from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
-import type { NeutronRuntimeSession } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import type { NeutronMutationProposal } from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/protocol/neutron-mutation-review-view";
+import { NEUTRON_MUTATION_REVIEW_GET_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-review-view";
+import { NEUTRON_MUTATION_REVIEW_LIST_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-review-view";
+import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
+import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-mutation";
 import {
   validateNeutronMutationReviewGetResult,
   validateNeutronMutationReviewListResult,

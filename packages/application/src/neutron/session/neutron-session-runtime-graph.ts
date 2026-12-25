@@ -1,6 +1,6 @@
-import type { AgentRoleCapabilities } from "../../../../protocol/src/index.js";
-import type { NeutronTaskNode } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import type { NeutronSessionViewmodel } from "../../../../protocol/src/neutron/session/neutron-session-rpc.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
+import type { NeutronTaskNode } from "@intentloom/protocol/neutron-runtime";
+import type { NeutronSessionViewmodel } from "@intentloom/protocol/neutron-session";
 import type { FileSystem } from "../../index.js";
 import type { ModelAdapter } from "../../model-adapter.js";
 import {

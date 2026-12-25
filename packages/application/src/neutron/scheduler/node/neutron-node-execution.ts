@@ -1,4 +1,4 @@
-import type { AgentRoleCapabilities } from "../../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import type {
   NeutronAdapterCapability,
   NeutronTaskGraph,
@@ -6,7 +6,7 @@ import type {
   NeutronTaskState,
   NeutronToolEnvelope,
   NeutronUsageBudget,
-} from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import type { AssembleNeutronContextResult } from "../../context/neutron-context-assembly.js";
 import type { NeutronN2LoopResult } from "../../neutron-read-only-loop.js";
 import {

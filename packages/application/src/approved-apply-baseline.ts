@@ -1,5 +1,5 @@
 import { dirname, relative, resolve } from "node:path";
-import type { ApprovedApplyRollbackFile } from "../../protocol/src/approved-apply.js";
+import type { ApprovedApplyRollbackFile } from "@intentloom/protocol/approved-apply";
 import type { FileSystem } from "./host-file-system.js";
 
 /**

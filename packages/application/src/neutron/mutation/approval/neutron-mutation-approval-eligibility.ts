@@ -1,7 +1,7 @@
-import { NEUTRON_MUTATION_CLASS } from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import type { NeutronMutationReviewOutcome } from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
-import type { NeutronMutationApprovalIntent } from "../../../../../protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
-import type { NeutronRuntimeSession } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+import { NEUTRON_MUTATION_CLASS } from "@intentloom/protocol/neutron-mutation";
+import type { NeutronMutationReviewOutcome } from "@intentloom/protocol/neutron-mutation-review-view";
+import type { NeutronMutationApprovalIntent } from "@intentloom/protocol/neutron-mutation-approval-intent";
+import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
 import { digestNeutronMutationProposal } from "../../../../../validator/src/neutron/mutation/neutron-mutation-digest.js";
 import { assertCanonicalContentBoundPlanDigest } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-artifact.js";
 import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";

@@ -2,7 +2,7 @@ import type {
   ModelAdapterCapabilities,
   ModelTurnRequest,
   ModelTurnResult,
-} from "../../protocol/src/model-adapter.js";
+} from "@intentloom/protocol/model-adapter";
 import {
   validateModelAdapterCapabilities,
   validateModelTurnRequest,

@@ -1,8 +1,8 @@
-import type { NeutronMutationApproval } from "../../../../../protocol/src/neutron/mutation/approval/neutron-mutation-approval.js";
-import { NEUTRON_MUTATION_APPROVAL_SOURCE } from "../../../../../protocol/src/neutron/mutation/approval/neutron-mutation-approval.js";
-import type { NeutronMutationProposal } from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import type { NeutronMutationProposalSource } from "../../../../../protocol/src/neutron/mutation/neutron-graph-mutation.js";
-import type { NeutronRuntimeSession } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+import type { NeutronMutationApproval } from "@intentloom/protocol/neutron-mutation-approval";
+import { NEUTRON_MUTATION_APPROVAL_SOURCE } from "@intentloom/protocol/neutron-mutation-approval";
+import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-mutation";
+import type { NeutronMutationProposalSource } from "@intentloom/protocol/neutron-graph-mutation";
+import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
 import type { NeutronGraphMutationReviewBundle } from "../review/neutron-graph-mutation-store.js";
 import type { NeutronGraphMutationPayloadStore } from "../review/neutron-graph-mutation-store.js";
 import type {

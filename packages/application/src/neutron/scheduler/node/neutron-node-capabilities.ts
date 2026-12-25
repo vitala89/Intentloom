@@ -1,8 +1,8 @@
-import type { AgentRoleCapabilities } from "../../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import {
   NEUTRON_READ_ONLY_TOOLS,
   type NeutronReadOnlyTool,
-} from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 
 export interface ResolveNeutronNodeCapabilitiesInput {
   readonly sessionCapabilities: AgentRoleCapabilities;

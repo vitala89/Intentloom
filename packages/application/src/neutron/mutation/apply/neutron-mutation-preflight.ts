@@ -1,9 +1,9 @@
-import type { AgentRoleCapabilities } from "../../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import type {
   NeutronMutationPreflightRejectionReason,
   NeutronMutationPreflightRequest,
-} from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import type { NeutronRuntimeSession } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-mutation";
+import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
 import {
   resolveNeutronMutationAuthorization,
   type NeutronMutationAuthorizationInput,

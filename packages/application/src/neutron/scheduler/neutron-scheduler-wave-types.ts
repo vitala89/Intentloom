@@ -1,8 +1,8 @@
-import type { AgentRoleCapabilities } from "../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import type {
   NeutronRuntimeSession,
   NeutronTaskGraph,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import type { FileSystem } from "../../index.js";
 import type { ModelAdapter } from "../../model-adapter.js";
 import type {

@@ -1,16 +1,16 @@
 import { checksum } from "@intentloom/core";
-import type { NeutronGraphMutationApplyEvidence } from "../../../../protocol/src/neutron/mutation/neutron-graph-mutation.js";
-import type { NeutronGraphMutationProposalEvidence } from "../../../../protocol/src/neutron/mutation/neutron-graph-mutation.js";
+import type { NeutronGraphMutationApplyEvidence } from "@intentloom/protocol/neutron-graph-mutation";
+import type { NeutronGraphMutationProposalEvidence } from "@intentloom/protocol/neutron-graph-mutation";
 import type {
   NeutronRuntimeSession,
   NeutronTaskGraph,
   NeutronTaskState,
   NeutronUsageBudget,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import {
   NEUTRON_GRAPH_STATUSES,
   type NeutronGraphStatus,
-} from "../../../../protocol/src/neutron/graph/neutron-graph.js";
+} from "@intentloom/protocol/neutron-graph-snapshot";
 import {
   compareNeutronTaskIds,
   sortNeutronTaskIds,

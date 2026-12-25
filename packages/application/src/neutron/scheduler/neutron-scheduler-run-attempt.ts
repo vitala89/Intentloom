@@ -1,7 +1,7 @@
 import type {
   NeutronTaskGraph,
   NeutronTaskState,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import type { ExecuteNeutronTaskNodeResult } from "./node/neutron-node-execution.js";
 import { executeNeutronTaskNode } from "./node/neutron-node-execution.js";
 import {

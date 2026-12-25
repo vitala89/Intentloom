@@ -1,20 +1,20 @@
-import type { AgentRoleCapabilities } from "../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import type {
   NeutronErrorCode,
   NeutronReadOnlyTool,
   NeutronRuntimeSession,
   NeutronSessionState,
   NeutronToolEnvelope,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import type { NeutronAdapterCapability } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
+import type { NeutronAdapterCapability } from "@intentloom/protocol/neutron-runtime";
 import type {
   NeutronTurnContextSummary,
   NeutronTurnToolActivity,
-} from "../../../../protocol/src/neutron/session/neutron-session-activity.js";
-import type { NeutronGraphSnapshot } from "../../../../protocol/src/neutron/graph/neutron-graph.js";
-import type { NeutronMutationProposal } from "../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import type { NeutronMutationProposalSource } from "../../../../protocol/src/neutron/mutation/neutron-graph-mutation.js";
-import type { NeutronTaskGraph } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-session-activity";
+import type { NeutronGraphSnapshot } from "@intentloom/protocol/neutron-graph-snapshot";
+import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-mutation";
+import type { NeutronMutationProposalSource } from "@intentloom/protocol/neutron-graph-mutation";
+import type { NeutronTaskGraph } from "@intentloom/protocol/neutron-runtime";
 import type { NeutronGraphMutationPayloadStore } from "../mutation/review/neutron-graph-mutation-store.js";
 import type { NeutronGraphStaleBaseline } from "../scheduler/neutron-scheduler-stale.js";
 import type { NeutronSchedulingPlan } from "../scheduler/neutron-scheduler-select.js";

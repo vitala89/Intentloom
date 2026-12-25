@@ -2,7 +2,7 @@ import {
   NEUTRON_MUTATION_PREFLIGHT_RESULT_SCHEMA_URN,
   type NeutronMutationPreflightRejectionReason,
   type NeutronMutationPreflightResult,
-} from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/protocol/neutron-mutation";
 import { validateNeutronMutationPreflightResult } from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
 
 export interface NeutronMutationPreflightDiagnostics {
