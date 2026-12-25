@@ -1,10 +1,10 @@
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
 import {
   NEUTRON_MUTATION_APPROVAL_INTENT_ACTION,
   NEUTRON_MUTATION_APPROVAL_INTENT_FIELDS,
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
   type NeutronMutationApprovalIntent,
-} from "../../../../../protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
+} from "@intentloom/protocol/neutron-mutation-approval-intent";
 import {
   isObject,
   nonEmpty,

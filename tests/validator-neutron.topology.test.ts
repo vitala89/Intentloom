@@ -458,6 +458,7 @@ function dependencyViolations(): string[] {
 function isAllowedOutside(specifier: string, resolved: string | null): boolean {
   if (isForbiddenSpecifier(specifier)) return false;
   if (ALLOWED_PACKAGE_SPECIFIERS.has(specifier)) return true;
+  if (specifier.startsWith("@intentloom/protocol/")) return true;
   if (resolved === null) return false;
   const target = repoRelative(resolved);
   if (target.startsWith("packages/protocol/")) return true;

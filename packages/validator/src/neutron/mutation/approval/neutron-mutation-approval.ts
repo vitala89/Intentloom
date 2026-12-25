@@ -1,9 +1,9 @@
-import { NEUTRON_MUTATION_CLASS } from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
+import { NEUTRON_MUTATION_CLASS } from "@intentloom/protocol/neutron-mutation";
 import {
   NEUTRON_MUTATION_APPROVAL_SCHEMA_URN,
   NEUTRON_MUTATION_APPROVAL_SOURCE,
   type NeutronMutationApproval,
-} from "../../../../../protocol/src/neutron/mutation/approval/neutron-mutation-approval.js";
+} from "@intentloom/protocol/neutron-mutation-approval";
 import {
   assertNeutronMutationDigest,
   canonicalizeNeutronMutationPaths,

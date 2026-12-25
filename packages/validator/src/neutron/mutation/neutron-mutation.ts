@@ -8,8 +8,8 @@ import {
   type NeutronMutationPreflightRequest,
   type NeutronMutationPreflightResult,
   type NeutronMutationProposal,
-} from "../../../../protocol/src/neutron/mutation/neutron-mutation.js";
-import { NEUTRON_SESSION_STATES } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-mutation";
+import { NEUTRON_SESSION_STATES } from "@intentloom/protocol/neutron-runtime";
 import { validateApprovedApplyPlan } from "../../approved-apply.js";
 import { validateNeutronMutationApproval } from "./approval/neutron-mutation-approval.js";
 import {

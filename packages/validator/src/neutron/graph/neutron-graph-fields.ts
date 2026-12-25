@@ -3,7 +3,7 @@ import {
   NEUTRON_TASK_STATES,
   type NeutronErrorCode,
   type NeutronTaskState,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import {
   NEUTRON_GRAPH_ATTEMPT_STATES,
   NEUTRON_GRAPH_DEFAULT_CONCURRENCY,
@@ -21,7 +21,7 @@ import {
   type NeutronGraphStaleSnapshot,
   type NeutronGraphToolInvocationSnapshot,
   type NeutronGraphUsageSnapshot,
-} from "../../../../protocol/src/neutron/graph/neutron-graph.js";
+} from "@intentloom/protocol/neutron-graph-snapshot";
 import {
   finiteInt,
   isObject,
