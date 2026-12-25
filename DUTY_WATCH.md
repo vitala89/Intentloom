@@ -58,6 +58,63 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, CI-O7 remaining review findings
+
+- **Status:** partial. Design correction only. Independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/ci-o7-design-correction`,
+  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
+- **Objective:** Address the remaining independent review
+  findings on PR #771. Documentation only.
+- **Completed:** Separated shadow classification from
+  active enforcement. All six Compatibility results stay
+  required until two-cell execution is explicitly
+  activated. Completed Verify Main with the trusted
+  aggregate and both CodeQL analyses on the exact `main`
+  SHA. Kept Governance as a pull-request gate. Prohibited
+  actual publication until exact-SHA pre-release
+  enforcement is implemented and independently verified.
+  Corrected the migration reference to section 9.11 and
+  split stage 3 six-cell evaluation from stage 7
+  activation.
+- **Validation:** `pnpm docs:build` passed. `pnpm verify`
+  501 files, 3991 tests passed, 3 skipped. Current required
+  checks remain the six Compatibility jobs.
+- **Not completed / risks:** Independent review and Owner
+  approval are still required. Do not merge or start
+  P2.B20.
+- **Next first action:** Independent review of
+  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
+  Do not edit workflows, Rulesets, or `release.yml`.
+
+### 2026-12-24, CI-O7 development fast path design correction
+
+- **Status:** partial. Design correction only. Independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/ci-o7-design-correction`,
+  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
+- **Objective:** Correct CI-O7 section 9 against the
+  independent review findings. Do not change workflows,
+  Rulesets, release configuration, or start P2.B20.
+- **Completed:** Confirmed `main` is `0fecf895` after
+  PR #770. Recorded the trusted platform-sensitive merge
+  gate, classifier and evaluator producer provenance,
+  exact-SHA pre-release binding, one Desktop reactivation
+  stage, daily `03:15` UTC full CI, `tests/**` as
+  platform-sensitive, event-specific Verify Main, and
+  hosted trigger evidence before two-cell activation.
+- **Validation:** `pnpm docs:build` passed. `pnpm verify`
+  501 files, 3991 tests passed, 3 skipped. Current required
+  checks remain the six Compatibility jobs.
+- **Not completed / risks:** Independent review and Owner
+  approval are required before any implementation. Do not
+  merge or start P2.B20.
+- **Next first action:** Independent review of
+  [PR #771](https://github.com/vitala89/Intentloom/pull/771).
+  Do not edit workflows, Rulesets, or `release.yml`.
+
 ### 2026-12-24, CI-O7 development fast path design
 
 - **Status:** partial. Design proposal only. Independent
@@ -269,54 +326,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #765](https://github.com/vitala89/Intentloom/pull/765). Do
   not merge or start B19.
-
-### 2026-12-23, partial-rerun change-impact evidence
-
-- **Status:** partial. Owner approved the stabilization design.
-  Implementation is on a separate branch. Independent review
-  and hosted validation remain pending.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/compatibility-partial-rerun-evidence`,
-  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
-- **Objective:** Let a partial Compatibility rerun find the
-  change-impact artifact uploaded by the reused successful job,
-  without treating a cancelled macOS job as success.
-- **Completed:** The aggregate selects the current artifact, or
-  the prior artifact only when Change impact finished before the
-  current attempt started. Missing current evidence after a
-  same-attempt Change impact run still fails closed. Required
-  job names, action pins, and the Ruleset are unchanged.
-- **Validation:** Focused regression tests are in
-  `tests/compatibility-partial-rerun-evidence.test.ts`. Full
-  hosted CI belongs in the pull request.
-- **Not completed / risks:** This fix does not assign a hosted
-  macOS runner. A cancelled macOS job still fails the required
-  checks. Do not merge or start P2.B19.
-- **Next first action:** Record hosted Compatibility on
-  [PR #767](https://github.com/vitala89/Intentloom/pull/767).
-  Recover a macOS acquisition cancellation with Re-run all jobs.
-
-### 2026-12-23, macOS runner stabilization design
-
-- **Status:** partial. Design proposal only. Owner approval is
-  required before any workflow change.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/ci-macos-runner-stabilization`,
-  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
-- **Objective:** Record why Compatibility run 51227668883 failed
-  and propose a fail-closed stabilization path.
-- **Completed:** Analyzed all six attempts. macOS jobs were
-  cancelled with no runner after about 15 minutes under the
-  hosted arm64 capacity notice. Partial reruns also missed the
-  current-attempt change-impact artifact. Desktop SEA did not
-  hold a macOS runner during those waits. Pull request #765 was
-  not modified.
-- **Validation:** GitHub Actions job, annotation, artifact, and
-  Ruleset reads. Local documentation checks are recorded on the
-  design pull request.
-- **Not completed / risks:** No runner-label trial. Attempts 2
-  and 3 cancelled Node 24 in seconds; that behavior is still
-  unexplained. Do not implement, merge, or start P2.B19.
-- **Next first action:** Owner review of
-  [PR #766](https://github.com/vitala89/Intentloom/pull/766).
-  Do not change Compatibility until that approval.
