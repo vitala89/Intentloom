@@ -1,15 +1,15 @@
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
 import {
   NEUTRON_MUTATION_UNDO_PREFLIGHT_SCHEMA_URN,
   parseNeutronMutationUndoIntent,
   type NeutronMutationUndoIntent,
   type NeutronMutationUndoOutcome,
-} from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo.js";
+} from "@intentloom/protocol/neutron-mutation-undo";
 import {
   validateNeutronMutationUndoPreflightResult,
   type NeutronMutationUndoPathProjection,
   type NeutronMutationUndoPreflightResult,
-} from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-result.js";
+} from "@intentloom/protocol/neutron-mutation-undo-result";
 import type { FileSystem } from "../../../index.js";
 import { createPersistentNeutronMutationApprovalStore } from "../apply/neutron-mutation-apply-durable-store.js";
 import type { NeutronMutationTransactionRecord } from "../apply/neutron-mutation-apply-store.js";

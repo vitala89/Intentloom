@@ -1,4 +1,4 @@
-import type { NeutronRuntimeContractSnapshot } from "../../../protocol/src/neutron/runtime/neutron-runtime.js";
+import type { NeutronRuntimeContractSnapshot } from "@intentloom/protocol/neutron-runtime";
 import { validateNeutronRuntimeContractSnapshot } from "../../../validator/src/neutron/runtime/neutron-runtime.js";
 
 export interface PrepareNeutronRuntimeContractInput {

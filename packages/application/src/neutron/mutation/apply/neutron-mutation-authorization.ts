@@ -1,9 +1,9 @@
-import type { AgentRoleCapabilities } from "../../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import {
   NEUTRON_MUTATION_CLASS,
   type NeutronMutationClass,
   type NeutronMutationPreflightRejectionReason,
-} from "../../../../../protocol/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/protocol/neutron-mutation";
 
 export type NeutronMutationAuthorizationInput =
   | {

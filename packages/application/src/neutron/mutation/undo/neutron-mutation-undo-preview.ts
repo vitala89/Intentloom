@@ -1,7 +1,7 @@
 import type { FileSystem } from "../../../index.js";
-import type { NeutronMutationUndoExecutionResult } from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-execution.js";
-import type { NeutronMutationUndoRequest } from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-request.js";
-import type { NeutronMutationUndoPathProjection } from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-result.js";
+import type { NeutronMutationUndoExecutionResult } from "@intentloom/protocol/neutron-mutation-undo-execution";
+import type { NeutronMutationUndoRequest } from "@intentloom/protocol/neutron-mutation-undo-request";
+import type { NeutronMutationUndoPathProjection } from "@intentloom/protocol/neutron-mutation-undo-result";
 import { preflightNeutronMutationUndo } from "./neutron-mutation-undo-preflight.js";
 import {
   locateUndoApplyRecord,

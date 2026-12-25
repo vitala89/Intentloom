@@ -6,7 +6,7 @@ import {
   type NeutronSessionState,
   type NeutronTaskGraph,
   type NeutronTaskNode,
-} from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import { validateNeutronRuntimeSession } from "../../../../../validator/src/neutron/runtime/neutron-runtime.js";
 import { NeutronSchedulerError } from "../neutron-scheduler-errors.js";
 import { planNeutronTaskScheduling } from "../neutron-scheduler-select.js";

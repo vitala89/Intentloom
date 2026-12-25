@@ -3,7 +3,7 @@ import type {
   ModelMessage,
   ModelTurnRequest,
   ModelTurnResult,
-} from "../../protocol/src/model-adapter.js";
+} from "@intentloom/protocol/model-adapter";
 import {
   NEUTRON_N2_MAX_BODY_BYTES,
   NeutronN2Error,

@@ -1,4 +1,4 @@
-import type { AgentRoleCapabilities } from "../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import {
   NEUTRON_READ_ONLY_TOOLS,
   NEUTRON_SESSION_STATES,
@@ -6,7 +6,7 @@ import {
   type NeutronRuntimeSession,
   type NeutronSessionState,
   type NeutronToolInvocation,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import { NEUTRON_N2_MAX_BODY_BYTES } from "../../../../validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
 import { validateNeutronRuntimeSession } from "../../../../validator/src/neutron/runtime/neutron-runtime.js";
 import {

@@ -1,12 +1,12 @@
-import type { NeutronMutationUndoPreflightResult } from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-result.js";
+import type { NeutronMutationUndoPreflightResult } from "@intentloom/protocol/neutron-mutation-undo-result";
 import {
   assembleNeutronMutationUndoExecutionResult,
   type NeutronMutationUndoExecutionBody,
   type NeutronMutationUndoExecutionOutcome,
   type NeutronMutationUndoExecutionPath,
   type NeutronMutationUndoExecutionResult,
-} from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-execution.js";
-import type { NeutronMutationUndoRequest } from "../../../../../protocol/src/neutron/mutation/undo/neutron-mutation-undo-request.js";
+} from "@intentloom/protocol/neutron-mutation-undo-execution";
+import type { NeutronMutationUndoRequest } from "@intentloom/protocol/neutron-mutation-undo-request";
 import type { NeutronMutationUndoPlan } from "./neutron-mutation-undo-plan.js";
 
 export function closedUndoExecution(

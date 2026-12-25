@@ -1,9 +1,9 @@
-import type { AgentRoleCapabilities } from "../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import {
   NEUTRON_TASK_GRAPH_SCHEMA_URN,
   type NeutronTaskNode,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import { ProtocolValidationError } from "../../../../protocol/src/protocol-validation-error.js";
+} from "@intentloom/protocol/neutron-runtime";
+import { ProtocolValidationError } from "@intentloom/protocol/protocol-validation-error";
 import type { FileSystem } from "../../index.js";
 import { inspectProject } from "../../index.js";
 import type { ModelAdapter } from "../../model-adapter.js";

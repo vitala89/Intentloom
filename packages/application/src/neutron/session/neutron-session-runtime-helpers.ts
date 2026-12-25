@@ -2,8 +2,8 @@ import {
   NEUTRON_ADAPTER_CAPABILITY_SCHEMA_URN,
   type NeutronAdapterCapability,
   type NeutronSessionState,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import type { NeutronSessionViewmodel } from "../../../../protocol/src/neutron/session/neutron-session-rpc.js";
+} from "@intentloom/protocol/neutron-runtime";
+import type { NeutronSessionViewmodel } from "@intentloom/protocol/neutron-session";
 import { validateNeutronN2AdapterCapability } from "../../../../validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
 import type { ModelAdapter } from "../../model-adapter.js";
 import { NeutronSessionOperationError } from "./neutron-session-errors.js";

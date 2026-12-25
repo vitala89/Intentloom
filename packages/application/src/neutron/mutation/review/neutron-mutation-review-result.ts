@@ -1,11 +1,11 @@
-import { PROTOCOL_VERSION } from "../../../../../protocol/src/jsonrpc.js";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
 import {
   NEUTRON_MUTATION_REVIEW_GET_SCHEMA_URN,
   NEUTRON_MUTATION_REVIEW_LIST_SCHEMA_URN,
   type NeutronMutationReviewGetResult,
   type NeutronMutationReviewListResult,
   type NeutronMutationReviewOutcome,
-} from "../../../../../protocol/src/neutron/mutation/review/neutron-mutation-review-view.js";
+} from "@intentloom/protocol/neutron-mutation-review-view";
 
 export function emptyNeutronMutationReviewList(
   outcome: NeutronMutationReviewOutcome,

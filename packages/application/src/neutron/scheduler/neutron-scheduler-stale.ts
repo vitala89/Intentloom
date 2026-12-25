@@ -3,7 +3,7 @@ import type {
   AgentRoleCapabilities,
   ProfileDefinition,
   TaskCheckpoint,
-} from "../../../../protocol/src/index.js";
+} from "@intentloom/protocol";
 import { compareNeutronTaskIds } from "./neutron-scheduler-sort.js";
 
 export const NEUTRON_GRAPH_STALE_KINDS = [

@@ -12,7 +12,7 @@ import type {
   AssembleNeutronContextRequest,
   NeutronContextSource,
   NeutronSkillLoadingLevel,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import { getBoundedProjectContext, type FileSystem } from "../../index.js";
 import { discoverSkills } from "../../skills/skill-discovery.js";
 import {

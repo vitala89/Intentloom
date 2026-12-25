@@ -3,8 +3,8 @@ import type {
   NeutronContextSourceType,
   NeutronDelegatedAgentRole,
   NeutronSkillLoadingLevel,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
-import { NEUTRON_CONTEXT_ASSEMBLY_REQUEST_SCHEMA_URN } from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
+import { NEUTRON_CONTEXT_ASSEMBLY_REQUEST_SCHEMA_URN } from "@intentloom/protocol/neutron-runtime";
 import { nodeFileSystem, type FileSystem } from "../../index.js";
 import {
   assembleNeutronContext,

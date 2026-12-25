@@ -1,5 +1,5 @@
-import type { NeutronMutationApplyResult } from "../../../../../protocol/src/neutron/mutation/apply/neutron-mutation-apply.js";
-import type { NeutronRuntimeSession } from "../../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+import type { NeutronMutationApplyResult } from "@intentloom/protocol/neutron-mutation-apply";
+import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
 import { continueClaimedApplyWithLock } from "./neutron-mutation-apply-after-claim.js";
 import { neutronMutationApplyLockOwnedByLiveProcess } from "./neutron-mutation-apply-durable-lock.js";
 import type { ParsedNeutronMutationApplyRequest } from "./neutron-mutation-apply-parse.js";

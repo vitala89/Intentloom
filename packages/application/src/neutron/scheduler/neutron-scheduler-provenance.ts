@@ -1,12 +1,12 @@
 import { checksum } from "@intentloom/core";
-import type { AgentRoleCapabilities } from "../../../../protocol/src/index.js";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import type {
   NeutronAdapterCapability,
   NeutronTaskNode,
   NeutronTaskState,
   NeutronToolEnvelope,
   NeutronUsageBudget,
-} from "../../../../protocol/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/protocol/neutron-runtime";
 import type { AssembleNeutronContextResult } from "../context/neutron-context-assembly.js";
 import type { NeutronNodeExecutionFailure } from "./node/neutron-node-errors.js";
 import type { NeutronNodeExecutionSuccess } from "./node/neutron-node-execution.js";
