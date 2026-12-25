@@ -121,8 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.B20 Security Audit and Memory daemon-read extraction is on the
-   review branch and awaits independent review.** Local-First CI merged
+1. **P2.B20 Security Audit and Memory daemon-read extraction is on
+   [PR #775](https://github.com/vitala89/Intentloom/pull/775) and awaits
+   independent review.** Local-First CI merged
    as [PR #774](https://github.com/vitala89/Intentloom/pull/774) on
    `ec874ca`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
    Node 22, Documentation, Desktop Rust, and local `pnpm verify`.

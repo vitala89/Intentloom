@@ -79,7 +79,8 @@ Project Diff, and Quality extraction merged as
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized
 P2.B20 after that verification. B20 Security Audit and Memory
-extraction is implemented on the review branch and awaits
+extraction is implemented on
+[PR #775](https://github.com/vitala89/Intentloom/pull/775) and awaits
 independent review. B21–B22 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from

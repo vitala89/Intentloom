@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-memory`.
+- **Branch / PR:** `refactor/protocol-daemon-read-memory`,
+  [PR #775](https://github.com/vitala89/Intentloom/pull/775).
 - **Objective:** Extract Revision 4 B20 Security Audit,
   Memory Search, and Memory Evaluations List contracts after
   Verify Main on `ec874ca`.
@@ -79,8 +80,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   B21. Automatic Compatibility did not start.
-- **Next first action:** Independent review of the B20 pull
-  request. Do not merge or start B21.
+- **Next first action:** Independent review of
+  [PR #775](https://github.com/vitala89/Intentloom/pull/775).
+  Do not merge or start B21.
 
 ### 2026-12-25, Local-First CI Ruleset migration
 
