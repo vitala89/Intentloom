@@ -121,31 +121,27 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Local-First CI transition is on [PR #774](https://github.com/vitala89/Intentloom/pull/774) and awaits independent review.**
-   The Owner stopped the CI-O7 staged migration on 2026-12-25
-   because hosted macOS runner acquisition kept cancelling required
-   Compatibility jobs. Automatic Compatibility and evaluator
-   execution are withdrawn. Full Compatibility stays available by
-   manual dispatch. Local `pnpm verify` on `pre-push` remains the
-   complete gate. Hosted development CI is one Ubuntu Node 22 job
-   plus Governance, CodeQL, and existing security protections.
-   Stage 2 and the artifact recovery are already on `main`
-   ([PR #772](https://github.com/vitala89/Intentloom/pull/772),
-   [PR #773](https://github.com/vitala89/Intentloom/pull/773)).
-   Do not start later CI-O7 stages. On 2026-12-25 the Owner
-   authorized the Ruleset migration in
-   [CI design section 10](docs/designs/ci-cd-optimization/SYSTEM_DESIGN.md#10-local-first-ci-transition).
-   Protect main now requires `Ubuntu Node 22`, Governance, and both
-   CodeQL analyses.
-   Actual publication stays prohibited until exact-SHA pre-release
-   enforcement is implemented and independently verified. Protocol
-   Revision 4 remains the P2 design
+1. **P2.B20 Security Audit and Memory daemon-read extraction is on the
+   review branch and awaits independent review.** Local-First CI merged
+   as [PR #774](https://github.com/vitala89/Intentloom/pull/774) on
+   `ec874ca`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+   Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
+   Automatic Compatibility did not start and is not treated as passed.
+   The Owner stopped the CI-O7 staged migration on 2026-12-25.
+   Full Compatibility stays available by manual dispatch. Local
+   `pnpm verify` on `pre-push` remains the complete gate. Hosted
+   development CI is one Ubuntu Node 22 job plus Governance, CodeQL,
+   and existing security protections. Do not start later CI-O7 stages.
+   Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
+   analyses. Actual publication stays prohibited until exact-SHA
+   pre-release enforcement is implemented and independently verified.
+   Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
    P2.B19 merged as
    [PR #769](https://github.com/vitala89/Intentloom/pull/769) on
-   `6cc35131`. Do not start B20–B22, P3 through P6, Undo U4,
-   Desktop Undo U5, or AFS-6 until the Owner asks. Resume the
-   product roadmap only after Owner merge and Verify Main.
+   `6cc35131`. Do not start B21–B22, P3 through P6, Undo U4,
+   Desktop Undo U5, or AFS-6 until the Owner asks. Do not merge B20
+   from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

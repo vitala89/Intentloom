@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-25, P2.B20 daemon-read memory extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-daemon-read-memory`.
+- **Objective:** Extract Revision 4 B20 Security Audit,
+  Memory Search, and Memory Evaluations List contracts after
+  Verify Main on `ec874ca`.
+- **Completed:** Confirmed CodeQL and local `pnpm verify` on
+  `main`. Characterized factories, serialization, dispatcher
+  parsing, rejection codes, messages, and precedence. Moved
+  those contracts to `daemon-read/daemon-read-memory.ts`
+  (144/153). Barrel is 1171/1217. Dispatcher and Neutron
+  stay in the barrel.
+- **Validation:** Characterization suites; `cyclesForRoot`
+  both modes empty; `collectDependencyReport` zero protocol
+  cycles/layers; `pnpm verify` 508/4039 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  B21. Automatic Compatibility did not start.
+- **Next first action:** Independent review of the B20 pull
+  request. Do not merge or start B21.
+
 ### 2026-12-25, Local-First CI Ruleset migration
 
 - **Status:** complete. Settings only. Pull request not merged.
@@ -293,34 +317,6 @@ month, newest first. They are history, not current authority.
   Hosted CI belongs on the pull request.
 - **Not completed / risks:** Owner merges only. Do not start
   B20.
-- **Next first action:** Independent review of
-  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
-  Do not merge or start B20.
-
-### 2026-12-24, P2.B19 daemon-read info and quality extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-info`,
-  [PR #769](https://github.com/vitala89/Intentloom/pull/769).
-- **Objective:** Extract Revision 4 B19 Daemon Info, Project
-  Diff, and Quality response parsers after main `d8c424ea`
-  is green.
-- **Completed:** Characterized accepted payloads, defaults,
-  rejection codes, messages, and precedence. Moved factories
-  and parsers to `daemon-read/daemon-read-info.ts` (243/252)
-  and `daemon-read/daemon-read-quality.ts` (53/58). Split
-  `parseDaemonInfoResponse` into named checks. Kept
-  `parseQualityResponse` private. Barrel is 1267/1322.
-  Shared dispatch and Neutron stay in the barrel.
-- **Validation:** Characterization suites; `cyclesForRoot`
-  both modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 500/3988 passed, 3 skipped;
-  `pnpm docs:build`. Hosted CI belongs on the pull request.
-- **Not completed / risks:** Owner merges only. A partial
-  Compatibility rerun still fails the trusted evaluator.
-  Do not start B20.
 - **Next first action:** Independent review of
   [PR #769](https://github.com/vitala89/Intentloom/pull/769).
   Do not merge or start B20.

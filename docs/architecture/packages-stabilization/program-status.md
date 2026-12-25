@@ -2,7 +2,7 @@
 
 [Packages stabilization index](README.md)
 
-**Present state (2026-12-24):** P1 is complete. P1A through P1K.17 have
+**Present state (2026-12-25):** P1 is complete. P1A through P1K.17 have
 merged. The final implementation is
 [PR #725](https://github.com/vitala89/Intentloom/pull/725) at `843a063`.
 The gate audit is
@@ -55,7 +55,8 @@ and procedural memory extraction merged
 `2b91be75`). B19 Daemon Info, Project Diff, and Quality
 extraction merged
 ([PR #769](https://github.com/vitala89/Intentloom/pull/769) as
-`6cc35131`). B20–B22, P3 through P6, Undo U4, Desktop
+`6cc35131`). B20 Security Audit and Memory extraction is on
+the review branch. B21–B22, P3 through P6, Undo U4, Desktop
 Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -360,7 +361,8 @@ merged on PR #727. B0 merged as
 (`2b91be75`). B19 merged as
 [PR #769](https://github.com/vitala89/Intentloom/pull/769)
 (`6cc35131`).
-B20–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
+B20 Security Audit and Memory extraction is on the review branch.
+B21–B22, P3 through P6, Undo U4, Desktop Undo U5, and AFS-6 have not
 started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
