@@ -76,8 +76,10 @@ month, newest first. They are history, not current authority.
   shared schema validation in the trusted evaluator.
   Policy is `ci-o7-shadow-2`.
 - **Validation:** `pnpm verify` 503 files, 4015 tests
-  passed, 3 skipped. `pnpm docs:build` passed. Hosted CI
-  belongs in the pull request.
+  passed, 3 skipped. `pnpm docs:build` passed. Hosted
+  Compatibility attempt 1 on `e27f5aa5` failed closed
+  after `macos-latest / Node 22` cancelled with
+  `runner_id` 0 and no steps. That attempt is not a pass.
 - **Not completed / risks:** Independent review required.
   Do not activate two-cell execution, change Rulesets, or
   start stage 3 or P2.B20.
