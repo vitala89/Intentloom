@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `feat/protocol-package-export-map`.
+- **Branch / PR:** `cursor/protocol-package-export-map-996c`,
+  [PR #778](https://github.com/vitala89/Intentloom/pull/778).
 - **Objective:** Set the Revision 4 section 6 protocol
   export map after Verify Main on `491bf600`.
 - **Completed:** Confirmed CodeQL, Ubuntu Node 22,
@@ -81,8 +82,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   R1. Automatic Compatibility did not start.
-- **Next first action:** Independent review of the S1 pull
-  request. Do not merge or start R1.
+- **Next first action:** Independent review of
+  [PR #778](https://github.com/vitala89/Intentloom/pull/778).
+  Do not merge or start R1.
 
 ### 2026-12-25, P2.B22 daemon request dispatcher extraction
 

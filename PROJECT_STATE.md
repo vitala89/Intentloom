@@ -121,9 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.S1 Protocol Package Export Map is implemented on
-   `feat/protocol-package-export-map` and awaits independent
-   review.** The protocol `exports` map has the approved 32
+1. **P2.S1 Protocol Package Export Map is on
+   [PR #778](https://github.com/vitala89/Intentloom/pull/778) and awaits
+   independent review.** The protocol `exports` map has the approved 32
    keys. The eight existing keys and targets stay, and
    `./approved-apply` still points at `./src/approved-apply.ts`
    until L7. B22 merged as
