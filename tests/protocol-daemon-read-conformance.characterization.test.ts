@@ -1,0 +1,341 @@
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  CONFORMANCE_TREND_SUMMARY_METHOD,
+  ENGINEERING_CONFORMANCE_METHOD,
+  PROTOCOL_VERSION,
+  WORKFLOW_DURATION_SUMMARY_METHOD,
+  WORKFLOW_REPETITION_SUMMARY_METHOD,
+  WORKFLOW_TRANSITION_INTERVALS_METHOD,
+  WORKFLOW_VARIANT_SUMMARY_METHOD,
+  createConformanceTrendSummaryRequest,
+  createEngineeringConformanceRequest,
+  createWorkflowDurationSummaryRequest,
+  createWorkflowRepetitionSummaryRequest,
+  createWorkflowTransitionIntervalsRequest,
+  createWorkflowVariantSummaryRequest,
+  parseDaemonRequest,
+  parseSerializedRequest,
+  serializeRequest,
+} from "../packages/protocol/src/index.js";
+import {
+  collectDependencyReport,
+  cyclesForRoot,
+  loadTrackedSources,
+} from "../scripts/check-dependencies.mjs";
+import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
+
+const indexPath = "packages/protocol/src/index.ts";
+const protocolRoot = "packages/protocol/src";
+const conformancePath =
+  "packages/protocol/src/daemon-read/daemon-read-conformance.ts";
+
+const packageExports = {
+  ".": "./src/index.ts",
+  "./model-adapter": "./src/model-adapter.ts",
+  "./neutron-runtime": "./src/neutron/runtime/neutron-runtime.ts",
+  "./neutron-mutation": "./src/neutron/mutation/neutron-mutation.ts",
+  "./neutron-session": "./src/neutron/session/neutron-session-rpc.ts",
+  "./neutron-graph": "./src/neutron/graph/neutron-graph-rpc.ts",
+  "./engineering-assessment": "./src/engineering-assessment.ts",
+  "./engineering-quality": "./src/engineering-quality.ts",
+} as const;
+
+const barrelMetrics = { effectiveCodeLines: 1171, physicalLines: 1217 };
+
+const baselineExportNames = JSON.parse(
+  readFileSync(
+    new URL("./fixtures/protocol-b0-public-export-names.json", import.meta.url),
+    "utf8",
+  ),
+) as string[];
+
+const timeline = {
+  caseType: "release" as const,
+  caseId: "release:1",
+  events: [] as const,
+};
+const policy = {
+  schemaVersion: "1" as const,
+  policyId: "policy:release",
+  rules: [] as const,
+};
+const report = {
+  operationVersion: 1 as const,
+  policyId: "policy:release-v1",
+  evaluatedAt: "2026-07-26T00:00:00.000Z",
+  caseType: "release" as const,
+  caseId: "release:1",
+  summary: {
+    totalRules: 0,
+    passed: 0,
+    violations: 0,
+    missingEvidence: 0,
+    ambiguousEvidence: 0,
+    unsupported: 0,
+  },
+  findings: [] as const,
+};
+
+describe("protocol daemon-read conformance and workflow-summary contracts", () => {
+  it("locks method strings, barrel metrics, and public names", async () => {
+    expect(ENGINEERING_CONFORMANCE_METHOD).toBe(
+      "intentloom.engineering.conformance.v1",
+    );
+    expect(WORKFLOW_VARIANT_SUMMARY_METHOD).toBe(
+      "intentloom.workflow.variants.summary.v1",
+    );
+    expect(WORKFLOW_DURATION_SUMMARY_METHOD).toBe(
+      "intentloom.workflow.durations.summary.v1",
+    );
+    expect(CONFORMANCE_TREND_SUMMARY_METHOD).toBe(
+      "intentloom.conformance.trend.summary.v1",
+    );
+    expect(WORKFLOW_REPETITION_SUMMARY_METHOD).toBe(
+      "intentloom.workflow.repetitions.summary.v1",
+    );
+    expect(WORKFLOW_TRANSITION_INTERVALS_METHOD).toBe(
+      "intentloom.workflow.transitions.intervals.v1",
+    );
+    expect(PROTOCOL_VERSION).toBe(1);
+
+    const source = readFileSync(indexPath, "utf8");
+    expect(measureProductionSource(source, indexPath)).toMatchObject(
+      barrelMetrics,
+    );
+    expect(existsSync(conformancePath)).toBe(false);
+    expect(source).toContain("export interface EngineeringConformanceParams {");
+    expect(source).toContain(
+      "export interface EngineeringConformanceResultPayload {",
+    );
+    expect(source).toContain("export type EngineeringConformanceRequest =");
+    expect(source).toContain("export type EngineeringConformanceResponse =");
+    expect(source).toContain("export interface WorkflowVariantSummaryParams {");
+    expect(source).toContain(
+      "export interface WorkflowDurationSummaryParams {",
+    );
+    expect(source).toContain(
+      "export interface ConformanceTrendSummaryParams {",
+    );
+    expect(source).toContain(
+      "export interface WorkflowRepetitionSummaryParams {",
+    );
+    expect(source).toContain(
+      "export interface WorkflowTransitionIntervalsParams {",
+    );
+    expect(source).toContain(
+      "export function createEngineeringConformanceRequest(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowVariantSummaryRequest(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowDurationSummaryRequest(",
+    );
+    expect(source).toContain(
+      "export function createConformanceTrendSummaryRequest(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowRepetitionSummaryRequest(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowTransitionIntervalsRequest(",
+    );
+    expect(source).toContain(
+      "export function createEngineeringConformanceResponse(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowVariantSummaryResponse(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowDurationSummaryResponse(",
+    );
+    expect(source).toContain(
+      "export function createConformanceTrendSummaryResponse(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowRepetitionSummaryResponse(",
+    );
+    expect(source).toContain(
+      "export function createWorkflowTransitionIntervalsResponse(",
+    );
+    expect(source).toContain("export function parseDaemonRequest(");
+    expect(source).toContain("export function serializeRequest(");
+    expect(source).toContain(
+      "if (value.method === ENGINEERING_CONFORMANCE_METHOD)",
+    );
+    expect(source).toContain(
+      "if (value.method === WORKFLOW_VARIANT_SUMMARY_METHOD)",
+    );
+    expect(source).toContain(
+      "if (value.method === WORKFLOW_DURATION_SUMMARY_METHOD)",
+    );
+    expect(source).toContain(
+      "if (value.method === CONFORMANCE_TREND_SUMMARY_METHOD)",
+    );
+    expect(source).toContain(
+      "if (value.method === WORKFLOW_REPETITION_SUMMARY_METHOD)",
+    );
+    expect(source).toContain(
+      "if (value.method === WORKFLOW_TRANSITION_INTERVALS_METHOD)",
+    );
+    expect(source).toMatch(/^export type NeutronSubagentRole =/m);
+
+    const packageJson = JSON.parse(
+      readFileSync("packages/protocol/package.json", "utf8"),
+    ) as { exports: Record<string, string> };
+    expect(packageJson.exports).toEqual(packageExports);
+    expect(packageJson.exports).not.toHaveProperty("./daemon-read-conformance");
+
+    const protocol = await import("../packages/protocol/src/index.js");
+    const names = Object.keys(protocol).toSorted();
+    expect(names).toEqual(baselineExportNames);
+    expect(names).toHaveLength(514);
+    expect(typeof protocol.createEngineeringConformanceRequest).toBe(
+      "function",
+    );
+    expect(typeof protocol.createEngineeringConformanceResponse).toBe(
+      "function",
+    );
+    expect(typeof protocol.createWorkflowVariantSummaryRequest).toBe(
+      "function",
+    );
+    expect(typeof protocol.createConformanceTrendSummaryRequest).toBe(
+      "function",
+    );
+    expect(typeof protocol.createWorkflowTransitionIntervalsResponse).toBe(
+      "function",
+    );
+  });
+
+  it("records zero protocol SCCs and layer violations on the live tree", () => {
+    const sources = loadTrackedSources();
+    expect(
+      cyclesForRoot(sources, protocolRoot, { includeReexports: false }),
+    ).toEqual([]);
+    expect(
+      cyclesForRoot(sources, protocolRoot, { includeReexports: true }),
+    ).toEqual([]);
+
+    const report = collectDependencyReport(sources);
+    expect(
+      report.cycles.filter(
+        (cycle: { root: string; files: string[] }) =>
+          cycle.root === protocolRoot ||
+          cycle.files.some((file) => file.includes("packages/protocol/")),
+      ),
+    ).toEqual([]);
+    expect(
+      report.layerViolations.filter((violation: string) =>
+        violation.includes("protocol"),
+      ),
+    ).toEqual([]);
+  }, 60_000);
+
+  it("locks conformance and workflow request factories, serialization, and dispatcher parsing", () => {
+    const conformance = createEngineeringConformanceRequest("c1", {
+      root: "/project",
+      timeline,
+      policy,
+    });
+    expect(conformance).toEqual({
+      jsonrpc: "2.0",
+      id: "c1",
+      method: ENGINEERING_CONFORMANCE_METHOD,
+      params: {
+        protocolVersion: PROTOCOL_VERSION,
+        root: "/project",
+        timeline,
+        policy,
+      },
+    });
+    expect(conformance.params.timeline).toBe(timeline);
+    expect(conformance.params.policy).toBe(policy);
+    expect(
+      createEngineeringConformanceRequest(1, {
+        root: "",
+        timeline: { bogus: true } as never,
+        policy: { bogus: true } as never,
+      }).params,
+    ).toEqual({
+      protocolVersion: PROTOCOL_VERSION,
+      root: "",
+      timeline: { bogus: true },
+      policy: { bogus: true },
+    });
+    expect(serializeRequest(conformance)).toBe(
+      '{"jsonrpc":"2.0","id":"c1","method":"intentloom.engineering.conformance.v1","params":{"protocolVersion":1,"root":"/project","timeline":{"caseType":"release","caseId":"release:1","events":[]},"policy":{"schemaVersion":"1","policyId":"policy:release","rules":[]}}}',
+    );
+    expect(Buffer.byteLength(serializeRequest(conformance))).toBe(262);
+    expect(parseSerializedRequest(serializeRequest(conformance))).toEqual(
+      conformance,
+    );
+    expect(parseDaemonRequest(conformance)).toEqual(conformance);
+    expect(parseDaemonRequest(conformance).params.timeline).not.toBe(timeline);
+    expect(
+      parseDaemonRequest({
+        ...conformance,
+        extra: true,
+        params: { ...conformance.params, extra: true },
+      }),
+    ).toEqual(conformance);
+
+    const timelines = [timeline, { ...timeline, caseId: "release:2" }];
+    const variants = createWorkflowVariantSummaryRequest("v1", { timelines });
+    expect(variants.params.timelines).toBe(timelines);
+    expect(serializeRequest(variants)).toBe(
+      '{"jsonrpc":"2.0","id":"v1","method":"intentloom.workflow.variants.summary.v1","params":{"protocolVersion":1,"timelines":[{"caseType":"release","caseId":"release:1","events":[]},{"caseType":"release","caseId":"release:2","events":[]}]}}',
+    );
+    expect(Buffer.byteLength(serializeRequest(variants))).toBe(235);
+    expect(parseDaemonRequest(variants)).toEqual(variants);
+    expect(
+      parseDaemonRequest({
+        jsonrpc: "2.0",
+        id: 1,
+        method: WORKFLOW_VARIANT_SUMMARY_METHOD,
+        params: { protocolVersion: PROTOCOL_VERSION, timelines: [] },
+      }).params.timelines,
+    ).toEqual([]);
+
+    const duration = createWorkflowDurationSummaryRequest("d1", {
+      timelines: [timeline],
+    });
+    expect(serializeRequest(duration)).toBe(
+      '{"jsonrpc":"2.0","id":"d1","method":"intentloom.workflow.durations.summary.v1","params":{"protocolVersion":1,"timelines":[{"caseType":"release","caseId":"release:1","events":[]}]}}',
+    );
+    expect(parseDaemonRequest(duration)).toEqual(duration);
+
+    const trend = createConformanceTrendSummaryRequest("t1", {
+      reports: [report, { ...report, caseId: "release:2" }],
+    });
+    expect(serializeRequest(trend)).toBe(
+      '{"jsonrpc":"2.0","id":"t1","method":"intentloom.conformance.trend.summary.v1","params":{"protocolVersion":1,"reports":[{"operationVersion":1,"policyId":"policy:release-v1","evaluatedAt":"2026-07-26T00:00:00.000Z","caseType":"release","caseId":"release:1","summary":{"totalRules":0,"passed":0,"violations":0,"missingEvidence":0,"ambiguousEvidence":0,"unsupported":0},"findings":[]},{"operationVersion":1,"policyId":"policy:release-v1","evaluatedAt":"2026-07-26T00:00:00.000Z","caseType":"release","caseId":"release:2","summary":{"totalRules":0,"passed":0,"violations":0,"missingEvidence":0,"ambiguousEvidence":0,"unsupported":0},"findings":[]}]}}',
+    );
+    expect(Buffer.byteLength(serializeRequest(trend))).toBe(645);
+    expect(parseDaemonRequest(trend)).toEqual(trend);
+    expect(
+      parseDaemonRequest({
+        jsonrpc: "2.0",
+        id: 1,
+        method: CONFORMANCE_TREND_SUMMARY_METHOD,
+        params: { protocolVersion: PROTOCOL_VERSION, reports: [] },
+      }).params.reports,
+    ).toEqual([]);
+
+    const repetition = createWorkflowRepetitionSummaryRequest("r1", {
+      timelines: [timeline],
+    });
+    expect(serializeRequest(repetition)).toBe(
+      '{"jsonrpc":"2.0","id":"r1","method":"intentloom.workflow.repetitions.summary.v1","params":{"protocolVersion":1,"timelines":[{"caseType":"release","caseId":"release:1","events":[]}]}}',
+    );
+    expect(parseDaemonRequest(repetition)).toEqual(repetition);
+
+    const transitions = createWorkflowTransitionIntervalsRequest("tr1", {
+      timelines: [timeline],
+    });
+    expect(serializeRequest(transitions)).toBe(
+      '{"jsonrpc":"2.0","id":"tr1","method":"intentloom.workflow.transitions.intervals.v1","params":{"protocolVersion":1,"timelines":[{"caseType":"release","caseId":"release:1","events":[]}]}}',
+    );
+    expect(parseDaemonRequest(transitions)).toEqual(transitions);
+  });
+});
