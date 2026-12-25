@@ -2973,8 +2973,12 @@ merge can succeed. The Ruleset currently requires:
 - `Analyze (actions)`
 - `Analyze (javascript-typescript)`
 
-Those six OS/Node names will not start on a pull request after this
-change. Leaving them required would block every merge.
+Those six OS/Node names will not start from Compatibility after this
+change. Leaving them required would block merge, or worse, accept a
+different workflow that reuses a Node 22 name. Desktop SEA jobs are
+currently named `ubuntu-latest / Node 22`, `macos-latest / Node 22`,
+and `windows-latest / Node 22`. A SEA result with one of those names
+is not Compatibility evidence.
 
 Owner migration, in this order:
 
