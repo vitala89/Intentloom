@@ -82,7 +82,7 @@ import {
   type SessionGetResultPayload,
   type ApprovedApplyRpcRequest,
   type ApprovedApplyExecutionResult,
-} from "../../protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   dispatchQualityRequest,
   isQualityRequest,
