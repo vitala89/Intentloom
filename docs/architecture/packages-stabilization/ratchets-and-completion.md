@@ -101,8 +101,8 @@ Approved Apply extraction merged as
 (`11a362cd`). L1 adoption layout merged as
 [PR #783](https://github.com/vitala89/Intentloom/pull/783)
 (`332072cb`). L2 foundation layout is on
-`refactor/protocol-foundation-layout` and awaits independent
-review. Layout slices L3–L7, P3 through P6, Undo U4,
+[PR #784](https://github.com/vitala89/Intentloom/pull/784)
+and awaits independent review. Layout slices L3–L7, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do

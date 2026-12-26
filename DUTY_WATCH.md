@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-foundation-layout`.
+- **Branch / PR:** `refactor/protocol-foundation-layout`,
+  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
 - **Objective:** Move the protocol root `foundation-*` files into
   `packages/protocol/src/foundation/` after Verify Main on
   `332072cb`.
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   L3. Automatic Compatibility did not start.
-- **Next first action:** Independent review of the L2 pull
-  request. Do not merge or start L3–L7.
+- **Next first action:** Independent review of
+  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
+  Do not merge or start L3–L7.
 
 ### 2026-12-26, P2.L1 protocol adoption layout
 

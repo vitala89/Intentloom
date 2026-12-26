@@ -366,7 +366,9 @@ remeasured barrel remains 126/136.
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 foundation protocol tests passed. `pnpm verify` passed: 516
-files, 4062 tests, 3 skipped. L2 awaits independent review.
+files, 4062 tests, 3 skipped. L2 is on
+[PR #784](https://github.com/vitala89/Intentloom/pull/784)
+and awaits independent review.
 Layout slices L3–L7 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from

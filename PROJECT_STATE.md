@@ -122,8 +122,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P2.L2 Protocol Foundation Layout is on
-   `refactor/protocol-foundation-layout` and awaits independent
-   review.** Seven root `foundation-*` files now live in
+   [PR #784](https://github.com/vitala89/Intentloom/pull/784) and awaits
+   independent review.** Seven root `foundation-*` files now live in
    `packages/protocol/src/foundation/`. L1 merged as
    [PR #783](https://github.com/vitala89/Intentloom/pull/783) on
    `332072cb`. Verify Main on that SHA succeeded for CodeQL,
