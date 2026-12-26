@@ -78,9 +78,11 @@ month, newest first. They are history, not current authority.
   moves, and copies on staged and pull-request gates.
   `pnpm verify` 516/4068 passed, 3 skipped;
   `pnpm verify:staged`; `git diff --check`;
-  `validate-diff` against `332072cb`.
+  `validate-diff` against `332072cb`. Exact-head hosted
+  CI on `312f216a` is recorded on the pull request.
 - **Not completed / risks:** Owner merges only. Do not start
-  L3. Hosted exact-head CI is recorded on the pull request.
+  L3. Desktop SEA macOS cancelled with `runner_id` 0 and
+  empty steps; that job is not treated as passed.
 - **Next first action:** Independent review of
   [PR #784](https://github.com/vitala89/Intentloom/pull/784).
   Do not merge or start L3–L7.
