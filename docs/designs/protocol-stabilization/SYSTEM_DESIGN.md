@@ -111,7 +111,9 @@ after that verification. R2 validator import retargeting merged as
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized P2.R3
 after that verification. R3 test import retargeting is
-implemented on this branch and awaits independent review.
+implemented on
+[PR #781](https://github.com/vitala89/Intentloom/pull/781) and
+awaits independent review.
 R4 has not started. The
 remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real

@@ -121,8 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.R3 Protocol Import Retargeting: Tests is on this
-   branch and awaits independent review.** Test relative
+1. **P2.R3 Protocol Import Retargeting: Tests is on
+   [PR #781](https://github.com/vitala89/Intentloom/pull/781) and awaits
+   independent review.** Test relative
    imports into `packages/protocol/src` now use the approved
    section 6 package specifiers. Filesystem paths used for
    source inspection stay. R2 merged as

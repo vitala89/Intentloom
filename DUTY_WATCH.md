@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-test-import-retarget`.
+- **Branch / PR:** `refactor/protocol-test-import-retarget`,
+  [PR #781](https://github.com/vitala89/Intentloom/pull/781).
 - **Objective:** Retarget test relative imports into
   `packages/protocol/src` to Revision 4 section 6 package
   specifiers after Verify Main on `04c02902`.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Do not start
   R4 or layout slices. Automatic Compatibility did not
   start.
-- **Next first action:** Independent review of this pull
-  request. Do not merge or start R4.
+- **Next first action:** Independent review of
+  [PR #781](https://github.com/vitala89/Intentloom/pull/781).
+  Do not merge or start R4.
 
 ### 2026-12-26, P2.R2 topology protocol export membership
 
