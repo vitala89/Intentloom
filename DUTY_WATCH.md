@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-26, P2.L2 quality-gate rename inheritance
+
+- **Status:** partial. Review finding addressed on the L2
+  branch. Independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-foundation-layout`,
+  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
+- **Objective:** Restrict quality-baseline inheritance to
+  genuine renames of governed production sources. Keep the
+  Foundation layout. Do not start L3.
+- **Completed:** `scripts/previous-source-path.mjs` now
+  records only production-to-production Git renames. Copies
+  and non-production sources no longer inherit a baseline.
+  Foundation layout files stay. Quality limits and
+  exceptions stay.
+- **Validation:** Regression tests cover unchanged oversized
+  production renames, oversized growth, non-production
+  moves, and copies on staged and pull-request gates.
+  `pnpm verify` 516/4068 passed, 3 skipped;
+  `pnpm verify:staged`; `git diff --check`;
+  `validate-diff` against `332072cb`.
+- **Not completed / risks:** Owner merges only. Do not start
+  L3. Hosted exact-head CI is recorded on the pull request.
+- **Next first action:** Independent review of
+  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
+  Do not merge or start L3–L7.
+
 ### 2026-12-26, P2.L2 protocol foundation layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -312,30 +339,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #777](https://github.com/vitala89/Intentloom/pull/777).
   Do not merge or start S1.
-
-### 2026-12-25, P2.B21 daemon-read conformance and session extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-conformance-session`,
-  [PR #776](https://github.com/vitala89/Intentloom/pull/776).
-- **Objective:** Extract Revision 4 B21 Conformance,
-  workflow-summary, Session Get, and Approved Apply RPC
-  contracts after Verify Main on `991380de`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22, and local
-  `pnpm verify` on `main`. Characterized factories,
-  serialization, dispatcher parsing, rejection codes,
-  messages, and precedence. Moved those contracts to
-  `daemon-read-conformance.ts` (268/286) and
-  `daemon-read-session.ts` (77/82). Barrel is 951/974.
-  Dispatcher, Neutron, and root `approved-apply.ts` stay.
-- **Validation:** Characterization suites; `cyclesForRoot`
-  both modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 513/4052 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  B22. Automatic Compatibility did not start.
-- **Next first action:** Independent review of
-  [PR #776](https://github.com/vitala89/Intentloom/pull/776).
-  Do not merge or start B22.

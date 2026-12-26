@@ -124,7 +124,9 @@ before a new release or implementation milestone is declared complete.
 1. **P2.L2 Protocol Foundation Layout is on
    [PR #784](https://github.com/vitala89/Intentloom/pull/784) and awaits
    independent review.** Seven root `foundation-*` files now live in
-   `packages/protocol/src/foundation/`. L1 merged as
+   `packages/protocol/src/foundation/`. Quality checks inherit
+   a grandfathered baseline only for genuine production
+   renames. L1 merged as
    [PR #783](https://github.com/vitala89/Intentloom/pull/783) on
    `332072cb`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, Desktop Rust, and local
