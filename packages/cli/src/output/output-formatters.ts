@@ -3,7 +3,7 @@ import type {
   DoctorPlan,
   Plan,
 } from "@intentloom/application";
-import type { DoctorResult } from "../../../protocol/src/index.js";
+import type { DoctorResult } from "@intentloom/protocol";
 import type { ProviderEvidenceResult } from "@intentloom/evidence-provider";
 import type { ReleaseTimeline } from "@intentloom/evidence-git";
 import type { CleanCacheResult } from "../provider-cache/provider-cache-clean.js";

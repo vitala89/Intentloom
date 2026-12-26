@@ -110,12 +110,36 @@ after that verification. R2 validator import retargeting merged as
 `04c02902`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized P2.R3
-after that verification. R3 test import retargeting is
-implemented on
-[PR #781](https://github.com/vitala89/Intentloom/pull/781) and
-awaits independent review.
-R4 has not started. The
-remasured barrel remains 126/136.
+after that verification. R3 test import retargeting merged as
+[PR #781](https://github.com/vitala89/Intentloom/pull/781) on
+`8dd0372f`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, and local `pnpm verify`. Desktop Rust did
+not start because that merge did not touch Desktop Rust paths.
+Automatic Compatibility did not start. The Owner authorized P2.R4
+after that verification.
+
+R4 Stage A on `8dd0372f` recorded the remaining CLI and daemon
+relative imports into `packages/protocol/src`. Local `pnpm verify`
+on that SHA passed: 515 files, 4060 tests, 3 skipped. Three sites
+remain. Each resolves to `packages/protocol/src/index.ts`. The
+approved specifier is therefore the root barrel
+`@intentloom/protocol`. Section 6 gives no subpath for
+`daemon-read/*` or other barrel extractions. Those names stay
+available only through `@intentloom/protocol`.
+
+| File                                                 | Line | Kind                        | Imported names                                                                           | Relative specifier                  | Approved specifier     |
+| ---------------------------------------------------- | ---: | --------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- | ---------------------- |
+| `packages/cli/src/output/output-formatters.ts`       |    6 | `import type`               | `DoctorResult`                                                                           | `../../../protocol/src/index.js`    | `@intentloom/protocol` |
+| `packages/cli/src/commands/doctor/doctor-command.ts` |    5 | value import                | `createDoctorRequest`                                                                    | `../../../../protocol/src/index.js` | `@intentloom/protocol` |
+| `packages/daemon/src/index.ts`                       | 8–85 | mixed value and type import | daemon-read methods, factories, parsers, and related types currently named on the import | `../../protocol/src/index.js`       | `@intentloom/protocol` |
+
+R4 Stage B replaced only those three specifiers with
+`@intentloom/protocol`. Imported symbols, type-only form, runtime
+behavior, and existing tests stay. The 32-key export map and
+frozen Neutron topology stay. R4 is on
+[PR #782](https://github.com/vitala89/Intentloom/pull/782)
+and awaits independent review. Layout slices L1–L7 have not
+started. The remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
