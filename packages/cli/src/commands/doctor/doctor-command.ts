@@ -2,7 +2,7 @@ import { parseDoctorArguments, doctorUsage } from "./doctor-parse.js";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { requestDaemonDoctor } from "../../../../daemon/src/index.js";
-import { createDoctorRequest } from "../../../../protocol/src/index.js";
+import { createDoctorRequest } from "@intentloom/protocol";
 import {
   detectProjectProfiles,
   doctorExitCode,
