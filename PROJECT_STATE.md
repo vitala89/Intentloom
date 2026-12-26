@@ -121,16 +121,17 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.R3 Protocol Import Retargeting: Tests is on
-   [PR #781](https://github.com/vitala89/Intentloom/pull/781) and awaits
-   independent review.** Test relative
-   imports into `packages/protocol/src` now use the approved
-   section 6 package specifiers. Filesystem paths used for
-   source inspection stay. R2 merged as
-   [PR #780](https://github.com/vitala89/Intentloom/pull/780) on
-   `04c02902`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
-   Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
-   Automatic Compatibility did not start and is not treated as passed.
+1. **P2.R4 Protocol Import Retargeting: CLI and Daemon is
+   implemented on `refactor/protocol-cli-daemon-import-retarget`
+   and awaits a review pull request.** CLI and daemon relative
+   imports into `packages/protocol/src` now use
+   `@intentloom/protocol`. R3 merged as
+   [PR #781](https://github.com/vitala89/Intentloom/pull/781) on
+   `8dd0372f`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+   Node 22, Documentation, and local `pnpm verify`. Desktop Rust
+   did not start because that merge did not touch Desktop Rust
+   paths. Automatic Compatibility did not start and is not
+   treated as passed.
    The protocol `exports` map keeps the approved 32 keys, and
    `./approved-apply` still points at `./src/approved-apply.ts`
    until L7. The Owner stopped the CI-O7 staged migration on 2026-12-25.
@@ -143,8 +144,8 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently verified.
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   Do not start R4, layout slices, P3 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge R3 from this
+   Do not start layout slices, P3 through P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge R4 from this
    agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the

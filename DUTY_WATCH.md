@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-26, P2.R4 CLI and daemon protocol import retarget
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-cli-daemon-import-retarget`.
+- **Objective:** Retarget CLI and daemon relative imports into
+  `packages/protocol/src` to Revision 4 section 6 package
+  specifiers after Verify Main on `8dd0372f`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, and local `pnpm verify` on `main`. Desktop
+  Rust did not start on that tests-only merge. Stage A
+  recorded 3 relative sites in 3 files, all targeting
+  `index.ts`, mapped to `@intentloom/protocol`. Stage B
+  replaced those specifiers only. Imported symbols,
+  type-only imports, and existing tests stay. The 32-key
+  export map and frozen Neutron invariants stay.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm verify` 515/4060 passed, 3 skipped;
+  `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  layout slices. Automatic Compatibility did not start.
+- **Next first action:** Open the R4 review pull request.
+  Do not merge or start L1–L7.
+
 ### 2026-12-26, P2.R3 tests protocol import retarget
 
 - **Status:** partial. Implementation on branch; independent
@@ -295,26 +322,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Owner merge of
   [PR #774](https://github.com/vitala89/Intentloom/pull/774),
   then Verify Main.
-
-### 2026-12-25, Local-First CI transition
-
-- **Status:** partial. Implementation only. Independent review
-  pending. No merge. No Ruleset edit.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `ci/local-first-verification`,
-  [PR #774](https://github.com/vitala89/Intentloom/pull/774).
-- **Objective:** Stop automatic Compatibility after persistent
-  hosted macOS acquisition failures. Keep full verification local.
-- **Completed:** Confirmed `main` is `c4cec5da` after PR #773.
-  Compatibility and the evaluator are `workflow_dispatch` only.
-  Added Ubuntu Node 22 CI for frozen install, typecheck, and
-  smoke tests. Pre-push still runs `pnpm verify`.
-- **Validation:** `pnpm verify` 505 files, 4031 tests passed,
-  3 skipped. `pnpm test:smoke` 37 tests passed. `pnpm docs:build`
-  passed.
-- **Not completed / risks:** Independent review required. Protect
-  main still requires the six Compatibility names until the Owner
-  migrates the Ruleset. Do not merge or edit settings.
-- **Next first action:** Independent review of
-  [PR #774](https://github.com/vitala89/Intentloom/pull/774).
-  Do not merge.

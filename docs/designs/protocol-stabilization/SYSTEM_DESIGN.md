@@ -133,10 +133,11 @@ available only through `@intentloom/protocol`.
 | `packages/cli/src/commands/doctor/doctor-command.ts` |    5 | value import                | `createDoctorRequest`                                                                    | `../../../../protocol/src/index.js` | `@intentloom/protocol` |
 | `packages/daemon/src/index.ts`                       | 8–85 | mixed value and type import | daemon-read methods, factories, parsers, and related types currently named on the import | `../../protocol/src/index.js`       | `@intentloom/protocol` |
 
-Stage B replaces only those three specifiers. Imported symbols,
-type-only form, runtime behavior, and existing tests stay. The
-32-key export map and frozen Neutron topology stay. Layout slices
-L1–L7 have not started. The remasured barrel remains 126/136.
+R4 Stage B replaced only those three specifiers with
+`@intentloom/protocol`. Imported symbols, type-only form, runtime
+behavior, and existing tests stay. The 32-key export map and
+frozen Neutron topology stay. Layout slices L1–L7 have not
+started. The remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
