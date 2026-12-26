@@ -232,8 +232,27 @@ keys, `export interface NeutronSubagentTaskRecord`, and
 `export * from "./workspace-daemon-request.js"`, and still
 forbids `index.ts` imports from `"./neutron/`. The three
 adoption parse functions at 121, 94, and 88 lines stay
-residuals. L1 Stage B has not started. Layout slices L2–L7
-have not started. The remasured barrel remains 126/136.
+residuals. L1 Stage B moved those fourteen files into
+`packages/protocol/src/adoption/` with `git mv`, retargeted
+the incoming re-exports in `workspace-daemon-request.ts` and
+the incoming imports in `workspace-slice-daemon-parse.ts`,
+retargeted outgoing edges to `../jsonrpc.js`,
+`../protocol-validation-error.js`, and
+`../workspace-daemon-request-helpers.js`, and removed the
+fourteen `loose-file` rows. Intra-family `./adoption-*`
+specifiers stay. No `adoption/index.ts` was added. Function
+bodies, validation, serialization, public contracts, and
+dependencies stay. The protocol root now holds 49 tracked
+TypeScript files besides `index.ts`, and 49 protocol
+`loose-file` exceptions remain. The 32-key export map and
+frozen Neutron topology stay. The remasured barrel remains
+126/136. `workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+adoption protocol tests passed. `pnpm verify` passed: 515
+files, 4060 tests, 3 skipped. Layout slices L2–L7 have not
+started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-26, P2.L1 protocol adoption layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-adoption-layout`.
+- **Objective:** Move the protocol root `adoption-*` files into
+  `packages/protocol/src/adoption/` after Verify Main on
+  `11a362cd`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded fourteen `adoption-*` files; section
+  4 named thirteen. Incoming edges were 14 re-exports and 10
+  parse imports. Stage B used `git mv`, retargeted those edges
+  and the outgoing root-module specifiers, and removed 14
+  `loose-file` rows. Root TypeScript files besides `index.ts`
+  went from 63 to 49. No barrel was added. The 32-key export
+  map and frozen Neutron invariants stay.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm verify` 515/4060 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  L2. Automatic Compatibility did not start.
+- **Next first action:** Independent review of the L1 pull
+  request. Do not merge or start L2–L7.
+
 ### 2026-12-26, P2.R4 CLI and daemon protocol import retarget
 
 - **Status:** partial. Implementation on branch; independent
@@ -305,22 +332,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #775](https://github.com/vitala89/Intentloom/pull/775).
   Do not merge or start B21.
-
-### 2026-12-25, Local-First CI Ruleset migration
-
-- **Status:** complete. Settings only. Pull request not merged.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `ci/local-first-verification`,
-  [PR #774](https://github.com/vitala89/Intentloom/pull/774).
-- **Objective:** Stop merge waiting on Compatibility checks that
-  no longer start.
-- **Completed:** Owner authorized the Ruleset migration. Added
-  required `Ubuntu Node 22`, kept Governance and both CodeQL
-  names, then removed the six Compatibility OS/Node names.
-- **Validation:** Protect main now requires those four checks.
-  PR #774 is `CLEAN` and `MERGEABLE` on head `54b62beb`.
-- **Not completed / risks:** Owner merge is still required. Do
-  not treat a missing Compatibility job as passed.
-- **Next first action:** Owner merge of
-  [PR #774](https://github.com/vitala89/Intentloom/pull/774),
-  then Verify Main.

@@ -70,9 +70,11 @@ Approved Apply extraction merged as
 [PR #780](https://github.com/vitala89/Intentloom/pull/780)
 (`04c02902`). R3 test import retargeting merged as
 [PR #781](https://github.com/vitala89/Intentloom/pull/781)
-(`8dd0372f`). R4 CLI and daemon import retargeting is on
+(`8dd0372f`). R4 CLI and daemon import retargeting merged as
 [PR #782](https://github.com/vitala89/Intentloom/pull/782)
-and awaits independent review. Layout slices, P3 through P6, Undo U4,
+(`11a362cd`). L1 adoption layout is on
+`refactor/protocol-adoption-layout` and awaits independent
+review. Layout slices L2–L7, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -392,9 +394,11 @@ Approved Apply extraction merged as
 [PR #780](https://github.com/vitala89/Intentloom/pull/780)
 (`04c02902`). R3 test import retargeting merged as
 [PR #781](https://github.com/vitala89/Intentloom/pull/781)
-(`8dd0372f`). R4 CLI and daemon import retargeting is on
+(`8dd0372f`). R4 CLI and daemon import retargeting merged as
 [PR #782](https://github.com/vitala89/Intentloom/pull/782)
-and awaits independent review. Layout slices, P3 through P6, Undo U4,
+(`11a362cd`). L1 adoption layout is on
+`refactor/protocol-adoption-layout` and awaits independent
+review. Layout slices L2–L7, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
