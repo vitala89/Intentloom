@@ -1,5 +1,5 @@
 import type { FoundationQuestion } from "./foundation-workshop.js";
-import type { HarnessAgentDataPolicy } from "./harness-agent.js";
+import type { HarnessAgentDataPolicy } from "../harness-agent.js";
 
 export type FoundationDiscoveryEffort = "low" | "medium" | "high";
 

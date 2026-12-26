@@ -15,8 +15,8 @@ import {
   FOUNDATION_BLUEPRINT_COMPARE_METHOD,
   FOUNDATION_BLUEPRINT_APPROVE_METHOD,
   FOUNDATION_BLUEPRINT_REVOKE_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
 import type { FoundationAnswer } from "./foundation-workshop.js";
 import type { FoundationDiscoveryEffort } from "./foundation-discovery.js";
 import type { FoundationBlueprintTier } from "./foundation-blueprint.js";

@@ -73,7 +73,7 @@ import {
   createFoundationBlueprintCompareRequest,
   createFoundationBlueprintApproveRequest,
   createFoundationBlueprintRevokeRequest,
-} from "./foundation-daemon-rpc.js";
+} from "./foundation/foundation-daemon-rpc.js";
 import type {
   FoundationWorkshopCreateRequest,
   FoundationWorkshopGetRequest,
@@ -90,7 +90,7 @@ import type {
   FoundationBlueprintCompareRequest,
   FoundationBlueprintApproveRequest,
   FoundationBlueprintRevokeRequest,
-} from "./foundation-daemon-rpc.js";
+} from "./foundation/foundation-daemon-rpc.js";
 import {
   parseWorkspaceSliceDaemonRequest,
   type WorkspaceSliceDaemonRequest,
@@ -138,13 +138,13 @@ export type WorkspaceDaemonResponse = SpecializedPacksChecksResponse;
 
 export * from "./inception-common.js";
 export * from "./inception-daemon-rpc.js";
-export * from "./foundation-workshop.js";
-export * from "./foundation-common.js";
-export * from "./foundation-daemon-rpc.js";
-export * from "./foundation-discovery.js";
-export * from "./foundation-blueprint.js";
-export * from "./foundation-scaffold.js";
-export * from "./foundation-scaffold-daemon-rpc.js";
+export * from "./foundation/foundation-workshop.js";
+export * from "./foundation/foundation-common.js";
+export * from "./foundation/foundation-daemon-rpc.js";
+export * from "./foundation/foundation-discovery.js";
+export * from "./foundation/foundation-blueprint.js";
+export * from "./foundation/foundation-scaffold.js";
+export * from "./foundation/foundation-scaffold-daemon-rpc.js";
 export * from "./existing-project-workspace.js";
 export * from "./existing-project-daemon-rpc.js";
 export * from "./adoption/adoption-plan.js";

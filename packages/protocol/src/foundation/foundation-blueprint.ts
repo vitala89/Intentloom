@@ -2,7 +2,7 @@ import type {
   BlueprintApproval,
   BlueprintTopology,
   ProjectBlueprint,
-} from "./inception.js";
+} from "../inception.js";
 
 export type FoundationBlueprintTier = "minimal" | "recommended" | "extensible";
 
