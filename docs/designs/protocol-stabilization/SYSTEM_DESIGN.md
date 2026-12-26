@@ -136,10 +136,104 @@ available only through `@intentloom/protocol`.
 R4 Stage B replaced only those three specifiers with
 `@intentloom/protocol`. Imported symbols, type-only form, runtime
 behavior, and existing tests stay. The 32-key export map and
-frozen Neutron topology stay. R4 is on
-[PR #782](https://github.com/vitala89/Intentloom/pull/782)
-and awaits independent review. Layout slices L1–L7 have not
-started. The remasured barrel remains 126/136.
+frozen Neutron topology stay. R4 merged as
+[PR #782](https://github.com/vitala89/Intentloom/pull/782) on
+`11a362cd9ada12cd1d26ea446996b9e0663e0fc5`. Verify Main on that
+SHA succeeded for CodeQL, Ubuntu Node 22, Documentation, Desktop
+Rust, and local `pnpm verify`. Automatic Compatibility did not
+start. The Owner authorized P2.L1 after that verification.
+
+L1 Stage A on `11a362cd` recorded the protocol root `adoption-*`
+files. Local `pnpm verify` on that SHA passed: 515 files, 4060
+tests, 3 skipped. Hosted CI on `main` passed: CI run
+[51948053514](https://github.com/vitala89/Intentloom/actions/runs/51948053514),
+CodeQL run
+[51948053549](https://github.com/vitala89/Intentloom/actions/runs/51948053549),
+Documentation run
+[51948053553](https://github.com/vitala89/Intentloom/actions/runs/51948053553),
+and Desktop Rust run
+[51948053544](https://github.com/vitala89/Intentloom/actions/runs/51948053544).
+Section 4 names thirteen `adoption-*` root files. The tree on
+this SHA, and on the Revision 4 baseline `fd16dbd`, contains
+fourteen. L1 moves every `adoption-*` file. The protocol root
+holds 63 tracked TypeScript files besides `index.ts`. All 63
+are on the `loose-file` list, including these fourteen:
+
+| File                                   | Effective / physical |
+| -------------------------------------- | -------------------: |
+| `adoption-apply-daemon-rpc.ts`         |            107 / 114 |
+| `adoption-apply-parse.ts`              |            195 / 200 |
+| `adoption-apply.ts`                    |             95 / 104 |
+| `adoption-approval-daemon-rpc.ts`      |            107 / 114 |
+| `adoption-approval-parse.ts`           |            211 / 217 |
+| `adoption-approval.ts`                 |              42 / 47 |
+| `adoption-decision-daemon-rpc.ts`      |            117 / 126 |
+| `adoption-decision-parse.ts`           |            199 / 204 |
+| `adoption-decision.ts`                 |              69 / 80 |
+| `adoption-plan-daemon-rpc.ts`          |              86 / 95 |
+| `adoption-plan.ts`                     |            206 / 218 |
+| `adoption-prepared-plan-daemon-rpc.ts` |            184 / 198 |
+| `adoption-prepared-plan-parse.ts`      |            265 / 274 |
+| `adoption-prepared-plan.ts`            |              84 / 93 |
+
+No relative import from outside `packages/protocol/src` targets
+these files. Application, daemon, Desktop, and tests import the
+public names from `@intentloom/protocol`. `index.ts` does not
+name the adoption modules. It keeps
+`export * from "./workspace-daemon-request.js"`. Incoming
+protocol source edges:
+
+| Consumer                          | Kind          | Target                                                                                                                                                                      |
+| --------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `workspace-daemon-request.ts`     | `export *`    | each of the fourteen `adoption-*` modules                                                                                                                                   |
+| `workspace-slice-daemon-parse.ts` | value import  | `adoption-plan-daemon-rpc.ts`, `adoption-decision-daemon-rpc.ts`, `adoption-prepared-plan-daemon-rpc.ts`, `adoption-approval-daemon-rpc.ts`, `adoption-apply-daemon-rpc.ts` |
+| `workspace-slice-daemon-parse.ts` | `import type` | the same five daemon-rpc modules                                                                                                                                            |
+
+Outgoing edges from the fourteen files stay inside the family
+except for three root modules that L1 does not move:
+`jsonrpc.ts`, `protocol-validation-error.ts`, and
+`workspace-daemon-request-helpers.ts`. No adoption module
+imports `index.ts` or another workspace package.
+
+| From                                   | Kind                     | To                                                                                                                                                                                                           |
+| -------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `adoption-plan.ts`                     | value import             | `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`                                                                                                                                        |
+| `adoption-plan-daemon-rpc.ts`          | value import             | `jsonrpc.ts`, `protocol-validation-error.ts`                                                                                                                                                                 |
+| `adoption-plan-daemon-rpc.ts`          | `import type`            | `jsonrpc.ts`, `adoption-plan.ts`                                                                                                                                                                             |
+| `adoption-plan-daemon-rpc.ts`          | type and value re-export | `adoption-plan.ts`                                                                                                                                                                                           |
+| `adoption-decision.ts`                 | `import type`            | `adoption-plan.ts`                                                                                                                                                                                           |
+| `adoption-decision-parse.ts`           | value import             | `protocol-validation-error.ts`, `adoption-plan.ts`, `workspace-daemon-request-helpers.ts`, `adoption-decision.ts`                                                                                            |
+| `adoption-decision-daemon-rpc.ts`      | value import             | `jsonrpc.ts`, `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`, `adoption-decision-parse.ts`, `adoption-plan.ts`                                                                        |
+| `adoption-decision-daemon-rpc.ts`      | `import type`            | `jsonrpc.ts`, `adoption-decision.ts`                                                                                                                                                                         |
+| `adoption-decision-daemon-rpc.ts`      | type re-export           | `adoption-decision.ts`                                                                                                                                                                                       |
+| `adoption-prepared-plan.ts`            | `import type`            | `adoption-decision.ts`                                                                                                                                                                                       |
+| `adoption-prepared-plan.ts`            | value import             | `adoption-plan.ts`                                                                                                                                                                                           |
+| `adoption-prepared-plan-parse.ts`      | value import             | `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`, `adoption-plan.ts`, `adoption-decision-parse.ts`, `adoption-decision.ts`, `adoption-prepared-plan.ts`                                 |
+| `adoption-prepared-plan-daemon-rpc.ts` | value import             | `jsonrpc.ts`, `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`, `adoption-plan.ts`, `adoption-decision-parse.ts`, `adoption-prepared-plan-parse.ts`                                     |
+| `adoption-prepared-plan-daemon-rpc.ts` | `import type`            | `jsonrpc.ts`, `adoption-decision.ts`, `adoption-prepared-plan.ts`                                                                                                                                            |
+| `adoption-approval.ts`                 | `import type`            | `adoption-prepared-plan.ts`                                                                                                                                                                                  |
+| `adoption-approval-parse.ts`           | value import             | `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`, `adoption-plan.ts`, `adoption-prepared-plan.ts`, `adoption-prepared-plan-parse.ts`, `adoption-decision.ts`, `adoption-approval.ts`    |
+| `adoption-approval-daemon-rpc.ts`      | value import             | `jsonrpc.ts`, `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`, `adoption-prepared-plan.ts`, `adoption-prepared-plan-parse.ts`, `adoption-approval.ts`, `adoption-approval-parse.ts`    |
+| `adoption-approval-daemon-rpc.ts`      | `import type`            | `jsonrpc.ts`, `adoption-prepared-plan.ts`                                                                                                                                                                    |
+| `adoption-apply.ts`                    | `import type`            | `adoption-prepared-plan.ts`, `adoption-approval.ts`                                                                                                                                                          |
+| `adoption-apply-parse.ts`              | value import             | `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`, `adoption-plan.ts`, `adoption-prepared-plan-parse.ts`, `adoption-approval-parse.ts`, `adoption-apply.ts`                              |
+| `adoption-apply-daemon-rpc.ts`         | value import             | `jsonrpc.ts`, `protocol-validation-error.ts`, `workspace-daemon-request-helpers.ts`, `adoption-prepared-plan.ts`, `adoption-prepared-plan-parse.ts`, `adoption-approval-parse.ts`, `adoption-apply-parse.ts` |
+| `adoption-apply-daemon-rpc.ts`         | `import type`            | `jsonrpc.ts`, `adoption-prepared-plan.ts`, `adoption-approval.ts`, `adoption-apply.ts`                                                                                                                       |
+
+Existing tests already lock the public adoption contracts
+through `@intentloom/protocol`, including
+`tests/existing-project-adoption-plan.test.ts`,
+`tests/existing-project-adoption-decisions.test.ts`,
+`tests/existing-project-adoption-prepared-plan.test.ts`,
+`tests/existing-project-adoption-approval.test.ts`,
+`tests/existing-project-adoption-apply-protocol.test.ts`, and
+the matching daemon tests. Topology still requires 32 export
+keys, `export interface NeutronSubagentTaskRecord`, and
+`export * from "./workspace-daemon-request.js"`, and still
+forbids `index.ts` imports from `"./neutron/`. The three
+adoption parse functions at 121, 94, and 88 lines stay
+residuals. L1 Stage B has not started. Layout slices L2–L7
+have not started. The remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
