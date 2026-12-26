@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-adoption-layout`.
+- **Branch / PR:** `refactor/protocol-adoption-layout`,
+  [PR #783](https://github.com/vitala89/Intentloom/pull/783).
 - **Objective:** Move the protocol root `adoption-*` files into
   `packages/protocol/src/adoption/` after Verify Main on
   `11a362cd`.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   L2. Automatic Compatibility did not start.
-- **Next first action:** Independent review of the L1 pull
-  request. Do not merge or start L2–L7.
+- **Next first action:** Independent review of
+  [PR #783](https://github.com/vitala89/Intentloom/pull/783).
+  Do not merge or start L2–L7.
 
 ### 2026-12-26, P2.R4 CLI and daemon protocol import retarget
 

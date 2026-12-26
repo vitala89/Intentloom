@@ -122,8 +122,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P2.L1 Protocol Adoption Layout is on
-   `refactor/protocol-adoption-layout` and awaits independent
-   review.** Fourteen root `adoption-*` files now live in
+   [PR #783](https://github.com/vitala89/Intentloom/pull/783) and awaits
+   independent review.** Fourteen root `adoption-*` files now live in
    `packages/protocol/src/adoption/`. R4 merged as
    [PR #782](https://github.com/vitala89/Intentloom/pull/782) on
    `11a362cd`. Verify Main on that SHA succeeded for CodeQL,

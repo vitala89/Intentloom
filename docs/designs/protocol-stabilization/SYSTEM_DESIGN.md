@@ -251,7 +251,9 @@ frozen Neutron topology stay. The remasured barrel remains
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 adoption protocol tests passed. `pnpm verify` passed: 515
-files, 4060 tests, 3 skipped. Layout slices L2–L7 have not
+files, 4060 tests, 3 skipped. L1 is on
+[PR #783](https://github.com/vitala89/Intentloom/pull/783)
+and awaits independent review. Layout slices L2–L7 have not
 started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
