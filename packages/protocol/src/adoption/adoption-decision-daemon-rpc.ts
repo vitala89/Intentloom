@@ -1,10 +1,10 @@
 import {
   PROTOCOL_VERSION,
   EXISTING_PROJECT_ADOPTION_DECISIONS_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
-import { stringValue } from "./workspace-daemon-request-helpers.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
+import { stringValue } from "../workspace-daemon-request-helpers.js";
 import { parseSelectedAdoptionDecisions } from "./adoption-decision-parse.js";
 import {
   type ExistingProjectAdoptionDecisionViewModel,

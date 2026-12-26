@@ -1,9 +1,9 @@
 import {
   PROTOCOL_VERSION,
   EXISTING_PROJECT_ADOPTION_PLAN_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 import type { ExistingProjectAdoptionPlanViewModel } from "./adoption-plan.js";
 
 export type {

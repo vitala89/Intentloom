@@ -1,10 +1,10 @@
 import {
   PROTOCOL_VERSION,
   EXISTING_PROJECT_ADOPTION_APPLY_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
-import { stringValue } from "./workspace-daemon-request-helpers.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
+import { stringValue } from "../workspace-daemon-request-helpers.js";
 import { SHA256_HEX_PATTERN } from "./adoption-prepared-plan.js";
 import { parseExistingProjectAdoptionPreparedPlan } from "./adoption-prepared-plan-parse.js";
 import { parseExistingProjectAdoptionApproval } from "./adoption-approval-parse.js";

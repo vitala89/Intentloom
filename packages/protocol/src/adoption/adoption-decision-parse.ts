@@ -1,10 +1,10 @@
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 import {
   ADOPTION_PREVIEW_IDENTITY_PATTERN,
   MAX_ADOPTION_PLAN_ENTRIES,
   parseAdoptionPreviewItem,
 } from "./adoption-plan.js";
-import { isObject, stringValue } from "./workspace-daemon-request-helpers.js";
+import { isObject, stringValue } from "../workspace-daemon-request-helpers.js";
 import {
   ADOPTION_DECISION_INVALID_REASONS,
   ADOPTION_DECISION_KINDS,
