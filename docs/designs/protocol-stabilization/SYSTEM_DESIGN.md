@@ -342,8 +342,32 @@ remeasured barrel remains 126/136.
 `workspace-daemon-request.ts` remains 373/377.
 `cyclesForRoot` is empty with re-exports disabled and
 enabled. `collectDependencyReport` records zero protocol
-cycles and zero protocol layer violations. L2 Stage B has
-not started. Layout slices L3–L7 have not started.
+cycles and zero protocol layer violations. L2 Stage B moved
+those seven files into `packages/protocol/src/foundation/`
+with `git mv`, retargeted the incoming re-exports and
+imports in `workspace-daemon-request.ts` and
+`workspace-slice-daemon-parse.ts`, retargeted outgoing edges
+to `../jsonrpc.js`, `../protocol-validation-error.js`,
+`../inception.js`, and `../harness-agent.js`, removed the
+seven `loose-file` rows, and relocated the quality-exception
+path for `foundation-daemon-rpc.ts`. Intra-family
+`./foundation-*` specifiers stay. No `foundation/index.ts`
+was added. Function bodies, validation, serialization,
+public contracts, and dependencies stay.
+`foundation-daemon-rpc.ts` remains 473/525. The staged and
+pull-request quality checks now follow Git rename detection
+so that grandfathered file is not treated as new. The
+protocol root now holds 42 tracked TypeScript files besides
+`index.ts`, and 42 protocol `loose-file` exceptions remain.
+The 32-key export map and frozen Neutron topology stay. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+foundation protocol tests passed. `pnpm verify` passed: 516
+files, 4062 tests, 3 skipped. L2 awaits independent review.
+Layout slices L3–L7 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
@@ -1323,7 +1347,7 @@ These stay outside the P2 gate:
 
 - The frozen subagent block in `index.ts` (74 effective / 81 physical on
   this baseline), required by the topology test.
-- `foundation-daemon-rpc.ts` at 473 / 525, still grandfathered after L2
+- `foundation/foundation-daemon-rpc.ts` at 473 / 525, still grandfathered after L2
   updates its path.
 - `parseWorkspaceDaemonRequest` at 195 lines in the root union file.
 - The three adoption parse functions at 121, 94, and 88 lines.

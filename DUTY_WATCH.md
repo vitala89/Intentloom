@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-26, P2.L2 protocol foundation layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-foundation-layout`.
+- **Objective:** Move the protocol root `foundation-*` files into
+  `packages/protocol/src/foundation/` after Verify Main on
+  `332072cb`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded seven `foundation-*` files; section
+  4 named eight. Incoming edges were 7 re-exports plus
+  daemon-rpc and scaffold-parse imports. Stage B used
+  `git mv`, retargeted those edges and outgoing root
+  specifiers, removed 7 `loose-file` rows, and relocated the
+  473/525 quality exception. Root TypeScript files besides
+  `index.ts` went from 49 to 42. Quality checks now follow
+  Git renames. No barrel was added. The 32-key export map
+  and frozen Neutron invariants stay.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  `pnpm verify` 516/4062 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  L3. Automatic Compatibility did not start.
+- **Next first action:** Independent review of the L2 pull
+  request. Do not merge or start L3–L7.
+
 ### 2026-12-26, P2.L1 protocol adoption layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -308,29 +337,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #776](https://github.com/vitala89/Intentloom/pull/776).
   Do not merge or start B22.
-
-### 2026-12-25, P2.B20 daemon-read memory extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-memory`,
-  [PR #775](https://github.com/vitala89/Intentloom/pull/775).
-- **Objective:** Extract Revision 4 B20 Security Audit,
-  Memory Search, and Memory Evaluations List contracts after
-  Verify Main on `ec874ca`.
-- **Completed:** Confirmed CodeQL and local `pnpm verify` on
-  `main`. Characterized factories, serialization, dispatcher
-  parsing, rejection codes, messages, and precedence. Moved
-  those contracts to `daemon-read/daemon-read-memory.ts`
-  (144/153). Barrel is 1171/1217. Dispatcher and Neutron
-  stay in the barrel.
-- **Validation:** Characterization suites; `cyclesForRoot`
-  both modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 508/4039 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  B21. Automatic Compatibility did not start.
-- **Next first action:** Independent review of
-  [PR #775](https://github.com/vitala89/Intentloom/pull/775).
-  Do not merge or start B21.

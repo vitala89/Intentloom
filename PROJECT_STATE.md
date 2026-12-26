@@ -121,12 +121,12 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L1 Protocol Adoption Layout is on
-   [PR #783](https://github.com/vitala89/Intentloom/pull/783) and awaits
-   independent review.** Fourteen root `adoption-*` files now live in
-   `packages/protocol/src/adoption/`. R4 merged as
-   [PR #782](https://github.com/vitala89/Intentloom/pull/782) on
-   `11a362cd`. Verify Main on that SHA succeeded for CodeQL,
+1. **P2.L2 Protocol Foundation Layout is on
+   `refactor/protocol-foundation-layout` and awaits independent
+   review.** Seven root `foundation-*` files now live in
+   `packages/protocol/src/foundation/`. L1 merged as
+   [PR #783](https://github.com/vitala89/Intentloom/pull/783) on
+   `332072cb`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, Desktop Rust, and local
    `pnpm verify`. Automatic Compatibility did not start and is
    not treated as passed.
@@ -142,8 +142,8 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently verified.
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   Do not start L2–L7, P3 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge L1 from this
+   Do not start L3–L7, P3 through P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge L2 from this
    agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
