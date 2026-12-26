@@ -3,7 +3,7 @@ import {
   ProtocolValidationError,
   type AgentSessionItem,
   validateAgentSessionItem,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validItem = {
   schemaVersion: "1",

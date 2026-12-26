@@ -5,7 +5,7 @@ import {
   type TaskSummary,
   validateSessionSummary,
   validateTaskSummary,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validTask = {
   schemaVersion: "1",

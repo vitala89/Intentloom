@@ -6,7 +6,7 @@ import {
   type TrustClass,
   validatePersistentMemoryItem,
   validateTaskSummary,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,

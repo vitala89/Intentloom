@@ -3,7 +3,7 @@ import {
   createMemoryFileSystem,
   executeApprovedApplyPlan,
 } from "../packages/application/src/index.js";
-import type { ApprovedApplyRequest } from "../packages/protocol/src/approved-apply.js";
+import type { ApprovedApplyRequest } from "@intentloom/protocol/approved-apply";
 import type { GeneratedFile } from "@intentloom/core";
 
 describe("executeApprovedApplyPlan", () => {

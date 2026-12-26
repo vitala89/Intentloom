@@ -5,7 +5,7 @@ import {
   type SemanticRankResult,
   validateSemanticRankResult,
   validateSemanticRankingConfig,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validItem = {
   id: "prop-1",

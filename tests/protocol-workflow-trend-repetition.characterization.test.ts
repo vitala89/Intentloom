@@ -5,7 +5,7 @@ import {
   type WorkflowRepetitionSummaryReport,
   validateConformanceTrendSummaryReport,
   validateWorkflowRepetitionSummaryReport,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validTrendReport = {
   operationVersion: 1,

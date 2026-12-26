@@ -11,7 +11,7 @@ import {
   HARNESS_INSPECT_TOOL,
   HARNESS_REPLAY_TOOL,
 } from "../packages/mcp-server/src/index.js";
-import type { HarnessScorecard } from "../packages/protocol/src/index.js";
+import type { HarnessScorecard } from "@intentloom/protocol";
 
 const sampleScorecard: HarnessScorecard = {
   schemaVersion: 1,

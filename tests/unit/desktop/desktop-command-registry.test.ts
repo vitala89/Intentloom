@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { validateDesktopCommandContribution } from "../../../packages/validator/src/index.js";
 import { DesktopCommandRegistry } from "../../../apps/desktop/src/app/contributions/command-registry.js";
-import type { DesktopCommandContribution } from "../../../packages/protocol/src/index.js";
+import type { DesktopCommandContribution } from "@intentloom/protocol";
 
 describe("Desktop Command Palette Contribution & Registry", () => {
   it("validates a valid desktop command contribution", () => {

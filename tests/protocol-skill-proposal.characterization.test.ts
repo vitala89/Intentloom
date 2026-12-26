@@ -5,7 +5,7 @@ import {
   type SkillProposalState,
   type TrustClass,
   validateSkillProposal,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -214,7 +214,7 @@ describe("protocol skill proposal (P2.B16 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./skill-proposal");
     expect(packageJson.exports).not.toHaveProperty("./skill-proposal.ts");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

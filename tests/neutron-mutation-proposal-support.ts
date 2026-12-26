@@ -2,7 +2,7 @@ import { checksum } from "@intentloom/core";
 import {
   NEUTRON_MUTATION_PROPOSAL_CANDIDATE_SCHEMA_URN,
   type NeutronMutationProposalCandidate,
-} from "../packages/protocol/src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.js";
+} from "@intentloom/protocol/neutron-mutation-proposal-candidate";
 import {
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
   NEUTRON_SUBAGENT_RESULT_SCHEMA_URN,
@@ -10,8 +10,8 @@ import {
   type NeutronRuntimeSession,
   type NeutronTaskGraph,
   type NeutronTaskNode,
-} from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
-import type { AgentRoleCapabilities } from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol/neutron-runtime";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 import type { NeutronNodeExecutionSuccess } from "../packages/application/src/neutron/scheduler/node/neutron-node-execution.js";
 import { digestNeutronNodeOutput } from "../packages/application/src/neutron/scheduler/node/neutron-node-result.js";
 import type { NeutronAttemptEvidence } from "../packages/application/src/neutron/scheduler/neutron-scheduler-attempt.js";

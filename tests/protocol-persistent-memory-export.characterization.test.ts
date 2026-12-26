@@ -7,7 +7,7 @@ import {
   type PersistentMemorySearchResult,
   validatePersistentMemoryExport,
   validatePersistentMemorySearchResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const indexPath = "packages/protocol/src/index.ts";
 const memoryPath =

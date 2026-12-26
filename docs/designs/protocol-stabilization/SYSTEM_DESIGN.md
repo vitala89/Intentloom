@@ -105,10 +105,16 @@ after that verification. R1 application import retargeting merged as
 `220e71bf`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
 Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
 Automatic Compatibility did not start. The Owner authorized P2.R2
-after that verification. R2 validator import retargeting is
+after that verification. R2 validator import retargeting merged as
+[PR #780](https://github.com/vitala89/Intentloom/pull/780) on
+`04c02902`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, Desktop Rust, and local `pnpm verify`.
+Automatic Compatibility did not start. The Owner authorized P2.R3
+after that verification. R3 test import retargeting is
 implemented on
-[PR #780](https://github.com/vitala89/Intentloom/pull/780) and
-awaits independent review. R3–R4 have not started. The
+[PR #781](https://github.com/vitala89/Intentloom/pull/781) and
+awaits independent review.
+R4 has not started. The
 remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from

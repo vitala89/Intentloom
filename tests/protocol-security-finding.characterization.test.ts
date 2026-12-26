@@ -12,7 +12,7 @@ import {
   validateSarifImportResult,
   validateSecurityCoverageReport,
   validateSecurityFinding,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -337,7 +337,7 @@ describe("protocol security finding (P2.B7 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./security");
     expect(packageJson.exports).not.toHaveProperty("./security-finding");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

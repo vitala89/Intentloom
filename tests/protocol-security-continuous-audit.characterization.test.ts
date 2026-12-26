@@ -6,7 +6,7 @@ import {
   type SecurityInvariantCheck,
   type SecurityInvariantStatus,
   validateContinuousSecurityAuditReport,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type {
   ExtensionManifest,
   ExtensionSandboxPolicy,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   validateExtensionSandboxEvaluation,
   validateExtensionSandboxPolicy,

@@ -4,7 +4,7 @@ import {
   type GenericTimeline,
   type TimelineEventRef,
   validateGenericTimeline,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validEvent = {
   activity: "pull-request.reviewed",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DeterministicTestModelAdapter } from "../packages/application/src/model-adapter.js";
-import type { ModelTurnRequest } from "../packages/protocol/src/model-adapter.js";
+import type { ModelTurnRequest } from "@intentloom/protocol/model-adapter";
 import {
   validateModelAdapterConfig,
   validateModelTurnRequest,

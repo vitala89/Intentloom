@@ -36,7 +36,7 @@ import { projectMutationRecoveryView } from "../../../apps/desktop/src/neutron/m
 import {
   NEUTRON_MUTATION_APPROVAL_INTENT_ACTION,
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
-} from "../../../packages/protocol/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
+} from "@intentloom/protocol/neutron-mutation-approval-intent";
 import {
   REVIEW_GRAPH_ID,
   SLICE5_CONTENT_A,

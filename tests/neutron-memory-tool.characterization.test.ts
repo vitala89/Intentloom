@@ -12,8 +12,8 @@ import {
 import {
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
   type NeutronRuntimeSession,
-} from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
-import type { AgentRoleCapabilities } from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol/neutron-runtime";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 
 const CAPS: AgentRoleCapabilities = {
   readOnly: true,

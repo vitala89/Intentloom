@@ -9,7 +9,7 @@ import {
   NEUTRON_MUTATION_REVIEW_GET_SCHEMA_URN,
   NEUTRON_MUTATION_REVIEW_LIST_SCHEMA_URN,
 } from "@intentloom/protocol";
-import { PROTOCOL_VERSION } from "../../../packages/protocol/src/jsonrpc.js";
+import { PROTOCOL_VERSION } from "@intentloom/protocol/jsonrpc";
 import { neutronMutationReviewDesktopMethods } from "../../../apps/desktop/src/shared/ipc/desktop-client-neutron-review.js";
 import { composeDesktopClient } from "../../../apps/desktop/src/shared/ipc/desktop-client-facade.js";
 

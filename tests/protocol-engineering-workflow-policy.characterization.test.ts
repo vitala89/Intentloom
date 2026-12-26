@@ -6,7 +6,7 @@ import {
   type EngineeringRuleSeverity,
   type EngineeringWorkflowPolicy,
   validateEngineeringWorkflowPolicy,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const conditionTypes = [
   "required-activity",

@@ -5,7 +5,7 @@ import {
   type EvaluationOutcome,
   type SkillEvaluationResult,
   validateSkillEvaluationResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
@@ -148,7 +148,7 @@ describe("protocol skill evaluation (P2.B16 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./skill-evaluation");
     expect(packageJson.exports).not.toHaveProperty("./skill-evaluation.ts");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     expect(typeof protocol.validateSkillEvaluationResult).toBe("function");
   });
 

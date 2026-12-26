@@ -16,15 +16,15 @@ import { validateModelAdapterCapabilities } from "../packages/validator/src/mode
 import type {
   ModelTurnRequest,
   ModelTurnResult,
-} from "../packages/protocol/src/model-adapter.js";
+} from "@intentloom/protocol/model-adapter";
 import {
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
   NEUTRON_TASK_GRAPH_SCHEMA_URN,
   type NeutronRuntimeSession,
   type NeutronTaskGraph,
   type NeutronTaskNode,
-} from "../packages/protocol/src/neutron/runtime/neutron-runtime.js";
-import type { AgentRoleCapabilities } from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol/neutron-runtime";
+import type { AgentRoleCapabilities } from "@intentloom/protocol";
 
 const ROOT = "/project";
 const SESSION = "session-n5-2";

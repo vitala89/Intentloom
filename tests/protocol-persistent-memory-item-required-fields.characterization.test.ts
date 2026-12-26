@@ -4,7 +4,7 @@ import {
   type MemoryApproval,
   type PersistentMemoryItem,
   validatePersistentMemoryItem,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validApproval = {
   approvedBy: "owner",

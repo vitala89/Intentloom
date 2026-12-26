@@ -7,7 +7,7 @@ import {
   type WorkflowVariantSummaryReport,
   validateWorkflowDurationSummaryReport,
   validateWorkflowVariantSummaryReport,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validElapsedMinutes = {
   minimum: 1,

@@ -5,7 +5,7 @@ import {
   type ContextRetrievalRequest,
   type ContextSourceType,
   validateContextRetrievalRequest,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -227,7 +227,7 @@ describe("protocol context retrieval (P2.B14 Stage A)", () => {
     expect(packageJson.exports).not.toHaveProperty("./context-retrieval");
     expect(packageJson.exports).not.toHaveProperty("./context-retrieval.ts");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

@@ -8,7 +8,7 @@ import {
   type TrustClass,
   validateSessionSummary,
   validateTaskSummary,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import {
   collectDependencyReport,
   cyclesForRoot,
@@ -238,7 +238,7 @@ describe("protocol task and session summaries", () => {
     expect(packageJson.exports).not.toHaveProperty("./task-summary");
     expect(packageJson.exports).not.toHaveProperty("./skill-catalog");
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     const names = Object.keys(protocol).toSorted();
     expect(names).toEqual(baselineExportNames);
     expect(names).toHaveLength(514);

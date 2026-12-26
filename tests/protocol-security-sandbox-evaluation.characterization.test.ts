@@ -3,7 +3,7 @@ import {
   ProtocolValidationError,
   type SandboxEvaluationResult,
   validateSandboxEvaluationResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validEvaluation = {
   schemaVersion: "1",

@@ -6,7 +6,7 @@ import {
   type SecurityFinding,
   validateSecurityBaseline,
   validateSecurityBaselineCheckResult,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 
 const validFinding = {
   schemaVersion: "1",

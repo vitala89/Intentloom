@@ -4,7 +4,7 @@ import {
   ProtocolValidationError,
   type SkillMutationPlan,
   validateSkillMutationPlan,
-} from "../packages/protocol/src/index.js";
+} from "@intentloom/protocol";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
 
 const indexPath = "packages/protocol/src/index.ts";
@@ -129,7 +129,7 @@ describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () =>
     expect(source).toContain('export * from "./skill/skill-proposal.js"');
     expect(source).toContain('export * from "./skill/skill-evaluation.js"');
 
-    const protocol = await import("../packages/protocol/src/index.js");
+    const protocol = await import("@intentloom/protocol");
     expect(typeof protocol.validateSkillMutationPlan).toBe("function");
   });
 
