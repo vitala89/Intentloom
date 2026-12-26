@@ -3,22 +3,22 @@ import { parseFoundationScaffoldDaemonRequest } from "./foundation-scaffold-daem
 import type { FoundationScaffoldDaemonRequest } from "./foundation-scaffold-daemon-rpc.js";
 import { parseExistingProjectDaemonRequest } from "./existing-project-daemon-rpc.js";
 import type { ExistingProjectWorkspacePrepareRequest } from "./existing-project-daemon-rpc.js";
-import { parseExistingProjectAdoptionPlanRequest } from "./adoption-plan-daemon-rpc.js";
-import type { ExistingProjectAdoptionPlanRequest } from "./adoption-plan-daemon-rpc.js";
-import { parseExistingProjectAdoptionDecisionsRequest } from "./adoption-decision-daemon-rpc.js";
-import type { ExistingProjectAdoptionDecisionsRequest } from "./adoption-decision-daemon-rpc.js";
+import { parseExistingProjectAdoptionPlanRequest } from "./adoption/adoption-plan-daemon-rpc.js";
+import type { ExistingProjectAdoptionPlanRequest } from "./adoption/adoption-plan-daemon-rpc.js";
+import { parseExistingProjectAdoptionDecisionsRequest } from "./adoption/adoption-decision-daemon-rpc.js";
+import type { ExistingProjectAdoptionDecisionsRequest } from "./adoption/adoption-decision-daemon-rpc.js";
 import {
   parseExistingProjectAdoptionPrepareRequest,
   parseExistingProjectAdoptionRevalidateRequest,
-} from "./adoption-prepared-plan-daemon-rpc.js";
+} from "./adoption/adoption-prepared-plan-daemon-rpc.js";
 import type {
   ExistingProjectAdoptionPrepareRequest,
   ExistingProjectAdoptionRevalidateRequest,
-} from "./adoption-prepared-plan-daemon-rpc.js";
-import { parseExistingProjectAdoptionApproveRequest } from "./adoption-approval-daemon-rpc.js";
-import type { ExistingProjectAdoptionApproveRequest } from "./adoption-approval-daemon-rpc.js";
-import { parseExistingProjectAdoptionApplyRequest } from "./adoption-apply-daemon-rpc.js";
-import type { ExistingProjectAdoptionApplyRequest } from "./adoption-apply-daemon-rpc.js";
+} from "./adoption/adoption-prepared-plan-daemon-rpc.js";
+import { parseExistingProjectAdoptionApproveRequest } from "./adoption/adoption-approval-daemon-rpc.js";
+import type { ExistingProjectAdoptionApproveRequest } from "./adoption/adoption-approval-daemon-rpc.js";
+import { parseExistingProjectAdoptionApplyRequest } from "./adoption/adoption-apply-daemon-rpc.js";
+import type { ExistingProjectAdoptionApplyRequest } from "./adoption/adoption-apply-daemon-rpc.js";
 import { parseFeatureIntentDaemonRequest } from "./feature-intent-daemon-rpc.js";
 import type { FeatureIntentDaemonRequest } from "./feature-intent-daemon-rpc.js";
 import { parseBoundedExecutionDaemonRequest } from "./bounded-execution-daemon-rpc.js";

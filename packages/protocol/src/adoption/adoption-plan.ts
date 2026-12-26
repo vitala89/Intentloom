@@ -1,5 +1,5 @@
-import { ProtocolValidationError } from "./protocol-validation-error.js";
-import { isObject, stringValue } from "./workspace-daemon-request-helpers.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
+import { isObject, stringValue } from "../workspace-daemon-request-helpers.js";
 
 const ADOPTION_ACTIONS = [
   "create",

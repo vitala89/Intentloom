@@ -1,5 +1,5 @@
-import { ProtocolValidationError } from "./protocol-validation-error.js";
-import { isObject, stringValue } from "./workspace-daemon-request-helpers.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
+import { isObject, stringValue } from "../workspace-daemon-request-helpers.js";
 import { ADOPTION_PREVIEW_IDENTITY_PATTERN } from "./adoption-plan.js";
 import {
   ADOPTION_PREPARED_PLAN_REASONS,
