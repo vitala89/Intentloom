@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { isGovernedProductionSource } from "./production-file-metrics.mjs";
 
 export function parseRenameStatus(output) {
   const parts = output.split("\0");
@@ -9,7 +10,16 @@ export function parseRenameStatus(output) {
     if (status.startsWith("R") || status.startsWith("C")) {
       const from = parts[index++];
       const to = parts[index++];
-      if (from && to) previous.set(to, from);
+      // Copies and moves from outside production scope are new files, not baselines.
+      if (
+        status.startsWith("R") &&
+        from &&
+        to &&
+        isGovernedProductionSource(from) &&
+        isGovernedProductionSource(to)
+      ) {
+        previous.set(to, from);
+      }
       continue;
     }
     index += 1;
@@ -21,11 +31,13 @@ export function renamedPreviousPaths(gitArgs, cwd) {
   const output = execFileSync(
     "git",
     [
+      "-c",
+      "diff.renames=true",
       "diff",
       "--name-status",
       "-z",
       "--find-renames",
-      "--diff-filter=RC",
+      "--diff-filter=R",
       ...gitArgs,
     ],
     { encoding: "utf8", cwd },
