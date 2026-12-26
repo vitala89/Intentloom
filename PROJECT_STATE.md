@@ -121,9 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.R4 Protocol Import Retargeting: CLI and Daemon is
-   implemented on `refactor/protocol-cli-daemon-import-retarget`
-   and awaits a review pull request.** CLI and daemon relative
+1. **P2.R4 Protocol Import Retargeting: CLI and Daemon is on
+   [PR #782](https://github.com/vitala89/Intentloom/pull/782) and awaits
+   independent review.** CLI and daemon relative
    imports into `packages/protocol/src` now use
    `@intentloom/protocol`. R3 merged as
    [PR #781](https://github.com/vitala89/Intentloom/pull/781) on

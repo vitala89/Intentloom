@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-cli-daemon-import-retarget`.
+- **Branch / PR:** `refactor/protocol-cli-daemon-import-retarget`,
+  [PR #782](https://github.com/vitala89/Intentloom/pull/782).
 - **Objective:** Retarget CLI and daemon relative imports into
   `packages/protocol/src` to Revision 4 section 6 package
   specifiers after Verify Main on `8dd0372f`.
@@ -82,7 +83,8 @@ month, newest first. They are history, not current authority.
   `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   layout slices. Automatic Compatibility did not start.
-- **Next first action:** Open the R4 review pull request.
+- **Next first action:** Independent review of
+  [PR #782](https://github.com/vitala89/Intentloom/pull/782).
   Do not merge or start L1–L7.
 
 ### 2026-12-26, P2.R3 tests protocol import retarget

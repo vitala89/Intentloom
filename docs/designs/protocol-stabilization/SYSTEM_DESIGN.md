@@ -136,7 +136,9 @@ available only through `@intentloom/protocol`.
 R4 Stage B replaced only those three specifiers with
 `@intentloom/protocol`. Imported symbols, type-only form, runtime
 behavior, and existing tests stay. The 32-key export map and
-frozen Neutron topology stay. Layout slices L1–L7 have not
+frozen Neutron topology stay. R4 is on
+[PR #782](https://github.com/vitala89/Intentloom/pull/782)
+and awaits independent review. Layout slices L1–L7 have not
 started. The remasured barrel remains 126/136.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
