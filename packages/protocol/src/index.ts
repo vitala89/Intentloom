@@ -41,7 +41,7 @@ export * from "./jsonrpc.js";
 export * from "./daemon.js";
 export * from "./desktop-extension.js";
 export * from "./diff.js";
-export * from "./inception.js";
+export * from "./inception/inception.js";
 export * from "./workspace-daemon-request.js";
 export * from "./harness.js";
 export * from "./task-routing.js";

@@ -46,7 +46,7 @@ import {
   createInceptionConflictsIdentifyRequest,
   createInceptionSessionExportRequest,
   createInceptionSessionDeleteRequest,
-} from "./inception-daemon-rpc.js";
+} from "./inception/inception-daemon-rpc.js";
 import type {
   InceptionSessionCreateRequest,
   InceptionSessionGetRequest,
@@ -56,7 +56,7 @@ import type {
   InceptionConflictsIdentifyRequest,
   InceptionSessionExportRequest,
   InceptionSessionDeleteRequest,
-} from "./inception-daemon-rpc.js";
+} from "./inception/inception-daemon-rpc.js";
 import {
   createFoundationWorkshopCreateRequest,
   createFoundationWorkshopGetRequest,
@@ -136,8 +136,8 @@ export type WorkspaceDaemonRequest =
 
 export type WorkspaceDaemonResponse = SpecializedPacksChecksResponse;
 
-export * from "./inception-common.js";
-export * from "./inception-daemon-rpc.js";
+export * from "./inception/inception-common.js";
+export * from "./inception/inception-daemon-rpc.js";
 export * from "./foundation/foundation-workshop.js";
 export * from "./foundation/foundation-common.js";
 export * from "./foundation/foundation-daemon-rpc.js";

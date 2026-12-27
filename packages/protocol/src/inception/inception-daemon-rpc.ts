@@ -8,8 +8,8 @@ import {
   INCEPTION_SESSION_EXPORT_METHOD,
   INCEPTION_SESSION_GET_METHOD,
   INCEPTION_STATE_SUMMARIZE_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
 import type { InceptionAnswer } from "./inception.js";
 
 export type InceptionViewmodelPayload = Readonly<Record<string, unknown>>;
