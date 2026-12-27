@@ -121,8 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L4 Protocol Harness Layout awaits independent
-   review.** Seven root `harness*.ts` files now live in
+1. **P2.L4 Protocol Harness Layout is on
+   [PR #786](https://github.com/vitala89/Intentloom/pull/786) and awaits
+   independent review.** Seven root `harness*.ts` files now live in
    `packages/protocol/src/harness/`, beside
    `harness-contracts.ts`. Quality checks keep the
    production-rename baseline inheritance from L2. L3

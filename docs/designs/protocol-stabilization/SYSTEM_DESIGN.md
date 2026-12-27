@@ -585,8 +585,10 @@ remains 126/136. `workspace-daemon-request.ts` remains
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 harness and foundation protocol tests passed. `pnpm verify`
-passed: 516 files, 4068 tests, 3 skipped. L4 awaits
-independent review. Layout slices L5–L7 have not started.
+passed: 516 files, 4068 tests, 3 skipped. L4 is on
+[PR #786](https://github.com/vitala89/Intentloom/pull/786)
+and awaits independent review. Layout slices L5–L7 have
+not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

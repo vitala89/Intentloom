@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-harness-layout`.
+- **Branch / PR:** `refactor/protocol-harness-layout`,
+  [PR #786](https://github.com/vitala89/Intentloom/pull/786).
 - **Objective:** Move the protocol root `harness*.ts` files
   into `packages/protocol/src/harness/` after Verify Main
   on `afaffea0`.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
   `pnpm verify:staged`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   L5. Independent review pending.
-- **Next first action:** Independent review of the L4
-  harness layout branch. Do not merge or start L5–L7.
+- **Next first action:** Independent review of
+  [PR #786](https://github.com/vitala89/Intentloom/pull/786).
+  Do not merge or start L5–L7.
 
 ### 2026-12-27, P2.L3 protocol inception layout
 
