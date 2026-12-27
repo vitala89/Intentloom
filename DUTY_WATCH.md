@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-inception-layout`.
+- **Branch / PR:** `refactor/protocol-inception-layout`,
+  [PR #785](https://github.com/vitala89/Intentloom/pull/785).
 - **Objective:** Move the protocol root `inception*` files into
   `packages/protocol/src/inception/` after Verify Main on
   `1cab08f6`.
@@ -83,8 +84,9 @@ month, newest first. They are history, not current authority.
   `pnpm verify:staged`; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   L4. Independent review pending.
-- **Next first action:** Independent review of the L3
-  pull request. Do not merge or start L4–L7.
+- **Next first action:** Independent review of
+  [PR #785](https://github.com/vitala89/Intentloom/pull/785).
+  Do not merge or start L4–L7.
 
 ### 2026-12-26, P2.L2 quality-gate rename inheritance
 

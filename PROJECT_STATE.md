@@ -122,8 +122,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P2.L3 Protocol Inception Layout is on
-   `refactor/protocol-inception-layout` and awaits independent
-   review.** Three root `inception*` files now live in
+   [PR #785](https://github.com/vitala89/Intentloom/pull/785) and awaits
+   independent review.** Three root `inception*` files now live in
    `packages/protocol/src/inception/`. Quality checks keep
    the production-rename baseline inheritance from L2. L2
    merged as
