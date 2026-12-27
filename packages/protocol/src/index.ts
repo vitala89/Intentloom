@@ -38,21 +38,21 @@ export * from "./daemon-read/daemon-read-dispatch.js";
 export { QUALITY_REMEDIATION_PLAN_SCHEMA_URN, QUALITY_ORGANIZATION_CATALOG_SCHEMA_URN, QUALITY_EXECUTABLE_MARKETPLACE_SCHEMA_URN, QUALITY_DISCIPLINE_SCHEMA_URN, QUALITY_ROLE_COMPOSITION_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_TRUST_STATE_SCHEMA_URN, QUALITY_DISCIPLINE_ALIAS_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_DETECTION_RULE_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_DETECTION_RESULT_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_DETECTION_RESOLUTION_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_CHECK_DEFINITION_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_CHECK_RESULT_SCHEMA_URN, QUALITY_SPECIALIZED_PACK_CHECK_REPORT_SCHEMA_URN, type QualityDetectionConfidence, type QualityDetectionSecurityImpact, type QualityDetectionPathMatchKind } from "./engineering-quality/common.js";
 
 export * from "./jsonrpc.js";
-export * from "./daemon.js";
+export * from "./daemon/daemon.js";
 export * from "./extension/desktop-extension.js";
-export * from "./diff.js";
+export * from "./diff/diff.js";
 export * from "./inception/inception.js";
 export * from "./workspace-daemon-request.js";
 export * from "./harness/harness.js";
-export * from "./task-routing.js";
+export * from "./task-routing/task-routing.js";
 export * from "./extension/external-skill-import.js";
 export * from "./harness/harness-adoption-gate.js";
 export * from "./extension-lifecycle/extension-lifecycle.js";
-export * from "./knowledge-provider.js";
-export * from "./approved-apply.js";
+export * from "./knowledge-provider/knowledge-provider.js";
+export * from "./approved-apply/approved-apply.js";
 export * from "./model-adapter.js";
 export * from "./engineering-assessment.js";
-export * from "./engineering-quality-entry.js";
+export * from "./engineering-quality/engineering-quality-entry.js";
 
 export type NeutronSubagentRole =
   | "research"

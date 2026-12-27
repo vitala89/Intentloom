@@ -3,7 +3,7 @@ import type {
   DAEMON_INFO_METHOD,
   JsonRpcRequest,
   JsonRpcSuccess,
-} from "./jsonrpc.js";
+} from "../jsonrpc.js";
 
 export type ClientErrorCode =
   | "authentication_failed"

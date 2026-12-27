@@ -3,7 +3,7 @@ import type {
   PROJECT_DIFF_METHOD,
   JsonRpcRequest,
   JsonRpcSuccess,
-} from "./jsonrpc.js";
+} from "../jsonrpc.js";
 
 export interface ProjectDiffParams {
   readonly protocolVersion: typeof PROTOCOL_VERSION;

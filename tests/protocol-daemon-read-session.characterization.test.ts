@@ -72,7 +72,7 @@ const packageExports = {
     "./src/neutron/mutation/verification/neutron-mutation-verification-retry-result.ts",
   "./neutron-mutation-verification-retry-rpc":
     "./src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.ts",
-  "./approved-apply": "./src/approved-apply.ts",
+  "./approved-apply": "./src/approved-apply/approved-apply.ts",
   "./jsonrpc": "./src/jsonrpc.ts",
   "./protocol-validation-error": "./src/protocol-validation-error.ts",
 } as const;
@@ -149,7 +149,9 @@ describe("protocol daemon-read session get and approved apply contracts", () => 
     expect(sessionSource).not.toContain(
       "export function createApprovedApplyRpcResponse(",
     );
-    expect(sessionSource).toContain('from "../approved-apply.js"');
+    expect(sessionSource).toContain(
+      'from "../approved-apply/approved-apply.js"',
+    );
     expect(sessionSource).toContain(
       'from "../agent-session/agent-session-item.js"',
     );
@@ -176,7 +178,7 @@ describe("protocol daemon-read session get and approved apply contracts", () => 
     expect(parseSource).toContain(
       "if (value.method === APPROVED_APPLY_METHOD)",
     );
-    expect(source).toContain('from "./approved-apply.js"');
+    expect(source).toContain('from "./approved-apply/approved-apply.js"');
     expect(source).toMatch(/^export type NeutronSubagentRole =/m);
 
     const packageJson = JSON.parse(

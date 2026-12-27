@@ -121,20 +121,20 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L6 Protocol Workspace Layout awaits independent
-   review.** Eleven root workspace modules now live in
-   `packages/protocol/src/workspace/`.
-   `workspace-daemon-request.ts` stays at the protocol
-   root. Quality checks keep the production-rename
-   baseline inheritance from L2. L5 merged as
-   [PR #787](https://github.com/vitala89/Intentloom/pull/787) on
-   `e7b6aaa5`. Verify Main on that SHA succeeded for CodeQL,
+1. **P2.L7 Protocol Final Layout awaits independent
+   review.** Ten remaining singleton modules now live in
+   their section 4 context directories. `./approved-apply`
+   points at `./src/approved-apply/approved-apply.ts`.
+   The protocol root holds the six section 4 files besides
+   `index.ts`. Quality checks keep the production-rename
+   baseline inheritance from L2. L6 merged as
+   [PR #788](https://github.com/vitala89/Intentloom/pull/788) on
+   `655486b6`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, Desktop Rust, and local
    `pnpm verify`. Automatic Compatibility did not start and is
    not treated as passed.
-   The protocol `exports` map keeps the approved 32 keys, and
-   `./approved-apply` still points at `./src/approved-apply.ts`
-   until L7. The Owner stopped the CI-O7 staged migration on 2026-12-25.
+   The protocol `exports` map keeps the approved 32 keys.
+   The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate. Hosted
    development CI is one Ubuntu Node 22 job plus Governance, CodeQL,
@@ -144,8 +144,9 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently verified.
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   Do not start L7, P3 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge L6 from this
+   Do not declare P2 complete before Owner Merge and Verify
+   Main. Do not start P3 through P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge L7 from this
    agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
