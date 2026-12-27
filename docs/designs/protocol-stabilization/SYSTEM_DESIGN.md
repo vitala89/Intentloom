@@ -251,10 +251,125 @@ frozen Neutron topology stay. The remasured barrel remains
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 adoption protocol tests passed. `pnpm verify` passed: 515
-files, 4060 tests, 3 skipped. L1 is on
-[PR #783](https://github.com/vitala89/Intentloom/pull/783)
-and awaits independent review. Layout slices L2–L7 have not
-started.
+files, 4060 tests, 3 skipped. L1 merged as
+[PR #783](https://github.com/vitala89/Intentloom/pull/783) on
+`332072cb23b339558cc7b4ac08dd0c2339ffb84b`. Verify Main on
+that SHA succeeded for CodeQL, Ubuntu Node 22, Documentation,
+Desktop Rust, and local `pnpm verify`. Automatic
+Compatibility did not start. The Owner authorized P2.L2 after
+that verification.
+
+L2 Stage A on `332072cb` recorded the protocol root
+`foundation-*` files. Local `pnpm verify` on that SHA passed:
+515 files, 4060 tests, 3 skipped. Hosted CI on `main` passed:
+CI run
+[51954052934](https://github.com/vitala89/Intentloom/actions/runs/51954052934),
+CodeQL run
+[51954052987](https://github.com/vitala89/Intentloom/actions/runs/51954052987),
+Documentation run
+[51954052989](https://github.com/vitala89/Intentloom/actions/runs/51954052989),
+and Desktop Rust run
+[51954053067](https://github.com/vitala89/Intentloom/actions/runs/51954053067).
+Section 4 names eight `foundation-*` root files. The tree on
+this SHA, on the L1 merge, and on the Revision 4 baseline
+`fd16dbd` contains seven. The protocol `loose-file` list also
+names those seven. Git history never added an eighth
+protocol `foundation-*` file. L2 moves every existing
+`foundation-*` file. The protocol root holds 49 tracked
+TypeScript files besides `index.ts`. All 49 are on the
+`loose-file` list, including these seven:
+
+| File                                | Effective / physical |
+| ----------------------------------- | -------------------: |
+| `foundation-blueprint.ts`           |              43 / 51 |
+| `foundation-common.ts`              |             85 / 107 |
+| `foundation-daemon-rpc.ts`          |            473 / 525 |
+| `foundation-discovery.ts`           |              52 / 62 |
+| `foundation-scaffold-daemon-rpc.ts` |            337 / 371 |
+| `foundation-scaffold.ts`            |              72 / 86 |
+| `foundation-workshop.ts`            |            133 / 157 |
+
+`foundation-daemon-rpc.ts` is the only family file over the
+400 / 700 hard ceiling. Its quality-exception baseline is
+473 effective / 525 physical. L2 relocates that exception
+path and does not grow the file.
+
+No relative import from outside `packages/protocol/src`
+targets these files. Application, daemon, Desktop, and tests
+import the public names from `@intentloom/protocol`.
+`index.ts` does not name the foundation modules. It keeps
+`export * from "./workspace-daemon-request.js"`. Incoming
+protocol source edges:
+
+| Consumer                          | Kind          | Target                                   |
+| --------------------------------- | ------------- | ---------------------------------------- |
+| `workspace-daemon-request.ts`     | `export *`    | each of the seven `foundation-*` modules |
+| `workspace-daemon-request.ts`     | value import  | `foundation-daemon-rpc.ts`               |
+| `workspace-daemon-request.ts`     | `import type` | `foundation-daemon-rpc.ts`               |
+| `workspace-slice-daemon-parse.ts` | value import  | `foundation-scaffold-daemon-rpc.ts`      |
+| `workspace-slice-daemon-parse.ts` | `import type` | `foundation-scaffold-daemon-rpc.ts`      |
+
+Outgoing edges from the seven files stay inside the family
+except for four root modules that L2 does not move:
+`jsonrpc.ts`, `protocol-validation-error.ts`, `inception.ts`,
+and `harness-agent.ts`. No foundation module imports
+`index.ts` or another workspace package.
+
+| From                                | Kind          | To                                                                                           |
+| ----------------------------------- | ------------- | -------------------------------------------------------------------------------------------- |
+| `foundation-common.ts`              | `import type` | `foundation-workshop.ts`                                                                     |
+| `foundation-discovery.ts`           | `import type` | `foundation-workshop.ts`, `harness-agent.ts`                                                 |
+| `foundation-blueprint.ts`           | `import type` | `inception.ts`                                                                               |
+| `foundation-scaffold.ts`            | `import type` | `inception.ts`                                                                               |
+| `foundation-daemon-rpc.ts`          | value import  | `jsonrpc.ts`                                                                                 |
+| `foundation-daemon-rpc.ts`          | `import type` | `jsonrpc.ts`, `foundation-workshop.ts`, `foundation-discovery.ts`, `foundation-blueprint.ts` |
+| `foundation-scaffold-daemon-rpc.ts` | value import  | `jsonrpc.ts`, `protocol-validation-error.ts`                                                 |
+| `foundation-scaffold-daemon-rpc.ts` | `import type` | `jsonrpc.ts`, `foundation-daemon-rpc.ts`                                                     |
+
+Existing tests already lock the public foundation contracts
+through `@intentloom/protocol`, including
+`tests/foundation-session-urns.test.ts`,
+`tests/foundation-cli.test.ts`,
+`tests/foundation-discovery.test.ts`,
+`tests/foundation-blueprint.test.ts`,
+`tests/foundation-scaffold.test.ts`,
+`tests/foundation-scaffold-apply.test.ts`, and
+`tests/daemon-foundation.test.ts`. Topology still requires
+32 export keys, `export interface NeutronSubagentTaskRecord`,
+and `export * from "./workspace-daemon-request.js"`, and
+still forbids `index.ts` imports from `"./neutron/`. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. L2 Stage B moved
+those seven files into `packages/protocol/src/foundation/`
+with `git mv`, retargeted the incoming re-exports and
+imports in `workspace-daemon-request.ts` and
+`workspace-slice-daemon-parse.ts`, retargeted outgoing edges
+to `../jsonrpc.js`, `../protocol-validation-error.js`,
+`../inception.js`, and `../harness-agent.js`, removed the
+seven `loose-file` rows, and relocated the quality-exception
+path for `foundation-daemon-rpc.ts`. Intra-family
+`./foundation-*` specifiers stay. No `foundation/index.ts`
+was added. Function bodies, validation, serialization,
+public contracts, and dependencies stay.
+`foundation-daemon-rpc.ts` remains 473/525. The staged and
+pull-request quality checks now follow Git rename detection
+so that grandfathered file is not treated as new. The
+protocol root now holds 42 tracked TypeScript files besides
+`index.ts`, and 42 protocol `loose-file` exceptions remain.
+The 32-key export map and frozen Neutron topology stay. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+foundation protocol tests passed. `pnpm verify` passed: 516
+files, 4062 tests, 3 skipped. L2 is on
+[PR #784](https://github.com/vitala89/Intentloom/pull/784)
+and awaits independent review.
+Layout slices L3–L7 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
@@ -1234,7 +1349,7 @@ These stay outside the P2 gate:
 
 - The frozen subagent block in `index.ts` (74 effective / 81 physical on
   this baseline), required by the topology test.
-- `foundation-daemon-rpc.ts` at 473 / 525, still grandfathered after L2
+- `foundation/foundation-daemon-rpc.ts` at 473 / 525, still grandfathered after L2
   updates its path.
 - `parseWorkspaceDaemonRequest` at 195 lines in the root union file.
 - The three adoption parse functions at 121, 94, and 88 lines.

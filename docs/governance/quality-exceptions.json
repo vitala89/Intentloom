@@ -33,7 +33,7 @@
       "physicalLines": 518
     },
     {
-      "path": "packages/protocol/src/foundation-daemon-rpc.ts",
+      "path": "packages/protocol/src/foundation/foundation-daemon-rpc.ts",
       "effectiveCodeLines": 473,
       "physicalLines": 525
     }

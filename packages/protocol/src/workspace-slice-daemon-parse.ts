@@ -1,6 +1,6 @@
 import type { RequestId } from "./jsonrpc.js";
-import { parseFoundationScaffoldDaemonRequest } from "./foundation-scaffold-daemon-rpc.js";
-import type { FoundationScaffoldDaemonRequest } from "./foundation-scaffold-daemon-rpc.js";
+import { parseFoundationScaffoldDaemonRequest } from "./foundation/foundation-scaffold-daemon-rpc.js";
+import type { FoundationScaffoldDaemonRequest } from "./foundation/foundation-scaffold-daemon-rpc.js";
 import { parseExistingProjectDaemonRequest } from "./existing-project-daemon-rpc.js";
 import type { ExistingProjectWorkspacePrepareRequest } from "./existing-project-daemon-rpc.js";
 import { parseExistingProjectAdoptionPlanRequest } from "./adoption/adoption-plan-daemon-rpc.js";

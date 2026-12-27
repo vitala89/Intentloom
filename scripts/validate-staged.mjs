@@ -1,4 +1,8 @@
 import { execFileSync } from "node:child_process";
+import {
+  previousSourcePath,
+  renamedPreviousPaths,
+} from "./previous-source-path.mjs";
 import { hasQualityException } from "./quality-exceptions.mjs";
 import {
   PRODUCTION_SOURCE_PATTERN,
@@ -39,6 +43,7 @@ if (formatTargets.length > 0) {
   );
 }
 
+const previousPaths = renamedPreviousPaths(["--cached"], root);
 const errors = [];
 for (const file of staged.filter((candidate) =>
   PRODUCTION_SOURCE_PATTERN.test(candidate),
@@ -49,11 +54,15 @@ for (const file of staged.filter((candidate) =>
   });
   let baseSource = null;
   try {
-    baseSource = execFileSync("git", ["show", `HEAD:${file}`], {
-      encoding: "utf8",
-      cwd: root,
-      stdio: ["ignore", "pipe", "ignore"],
-    });
+    baseSource = execFileSync(
+      "git",
+      ["show", `HEAD:${previousSourcePath(file, previousPaths)}`],
+      {
+        encoding: "utf8",
+        cwd: root,
+        stdio: ["ignore", "pipe", "ignore"],
+      },
+    );
   } catch {
     // New files have no previous version.
   }

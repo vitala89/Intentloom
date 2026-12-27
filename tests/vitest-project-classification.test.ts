@@ -87,6 +87,7 @@ describe("Vitest project classification", () => {
       "tests/commit-policy.test.ts",
       "tests/compatibility-aggregate-gate.test.ts",
       "tests/compatibility-change-impact.test.ts",
+      "tests/previous-source-path.test.ts",
     ]);
     expect(projects.unit).toContain("tests/stored-path.test.ts");
     expect(projects.unit).toContain("tests/cli-sync.test.ts");

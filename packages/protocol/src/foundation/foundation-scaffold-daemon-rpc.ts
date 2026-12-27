@@ -6,10 +6,10 @@ import {
   FOUNDATION_SCAFFOLD_VALIDATE_METHOD,
   FOUNDATION_SCAFFOLD_APPLY_METHOD,
   FOUNDATION_SCAFFOLD_ROLLBACK_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
 import type { FoundationViewmodelPayload } from "./foundation-daemon-rpc.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 
 interface FoundationScaffoldResultPayload {
   readonly protocolVersion: typeof PROTOCOL_VERSION;

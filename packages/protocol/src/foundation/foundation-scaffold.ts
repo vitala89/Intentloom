@@ -1,4 +1,4 @@
-import type { ScaffoldPlan, ScaffoldResult } from "./inception.js";
+import type { ScaffoldPlan, ScaffoldResult } from "../inception.js";
 
 export const FOUNDATION_SCAFFOLD_PLAN_SCHEMA_URN =
   "urn:intentloom:schema:foundation-scaffold-plan:1" as const;

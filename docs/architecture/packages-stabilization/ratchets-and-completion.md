@@ -98,9 +98,11 @@ Approved Apply extraction merged as
 [PR #781](https://github.com/vitala89/Intentloom/pull/781)
 (`8dd0372f`). R4 CLI and daemon import retargeting merged as
 [PR #782](https://github.com/vitala89/Intentloom/pull/782)
-(`11a362cd`). L1 adoption layout is on
+(`11a362cd`). L1 adoption layout merged as
 [PR #783](https://github.com/vitala89/Intentloom/pull/783)
-and awaits independent review. Layout slices L2–L7, P3 through P6, Undo U4,
+(`332072cb`). L2 foundation layout is on
+[PR #784](https://github.com/vitala89/Intentloom/pull/784)
+and awaits independent review. Layout slices L3–L7, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do

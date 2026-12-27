@@ -1,4 +1,8 @@
 import { execFileSync } from "node:child_process";
+import {
+  previousSourcePath,
+  renamedPreviousPaths,
+} from "./previous-source-path.mjs";
 import { hasQualityException } from "./quality-exceptions.mjs";
 import {
   PRODUCTION_SOURCE_PATTERN,
@@ -25,6 +29,7 @@ const changed = execFileSync("git", ["diff", "--name-only", "-z", range], {
 })
   .split("\0")
   .filter(Boolean);
+const previousPaths = renamedPreviousPaths([range]);
 const errors = [];
 for (const file of changed.filter((candidate) =>
   PRODUCTION_SOURCE_PATTERN.test(candidate),
@@ -40,10 +45,14 @@ for (const file of changed.filter((candidate) =>
   }
   let baseSource = null;
   try {
-    baseSource = execFileSync("git", ["show", `${base}:${file}`], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    });
+    baseSource = execFileSync(
+      "git",
+      ["show", `${base}:${previousSourcePath(file, previousPaths)}`],
+      {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      },
+    );
   } catch {
     // New files are checked against the hard limit below.
   }
