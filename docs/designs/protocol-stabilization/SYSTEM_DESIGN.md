@@ -849,8 +849,36 @@ remeasured barrel remains 126/136.
 `workspace-daemon-request.ts` remains 373/377.
 `cyclesForRoot` is empty with re-exports disabled and
 enabled. `collectDependencyReport` records zero protocol
-cycles and zero protocol layer violations. Layout slices
-L6–L7 have not started.
+cycles and zero protocol layer violations. L6 Stage B moved
+those eleven files into `packages/protocol/src/workspace/`
+with `git mv`, and left `workspace-daemon-request.ts` at the
+root. It retargeted the incoming re-exports and imports in
+`workspace-daemon-request.ts` to `./workspace/`, retargeted
+the outgoing root specifiers in the moved files to `../`,
+retargeted `workspace-slice-daemon-parse.ts` to
+`../foundation/`, `../adoption/`, and `../neutron/`,
+retargeted the nine Adoption and two engineering-quality
+helper consumers to
+`../workspace/workspace-daemon-request-helpers.js`, left
+`daemon-read/daemon-read-dispatch.ts` on
+`../workspace-daemon-request.js`, and removed the eleven
+`loose-file` rows. Intra-family `./` specifiers stay. No
+`workspace/index.ts` was added. Function bodies, validation,
+serialization, public contracts, and dependencies stay.
+Family file sizes stay. The staged and pull-request quality
+checks keep the production-rename baseline inheritance from
+L2. The protocol root now holds 16 tracked TypeScript files
+besides `index.ts`, and 16 protocol `loose-file` exceptions
+remain. The 32-key export map and frozen Neutron topology
+stay. The remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+workspace, adoption, bounded-execution, continuous-loop, and
+daemon-read protocol tests passed. `pnpm verify` passed:
+516 files, 4068 tests, 3 skipped. L6 awaits independent
+review. Layout slice L7 has not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
