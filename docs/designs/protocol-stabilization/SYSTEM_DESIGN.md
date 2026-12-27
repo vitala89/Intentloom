@@ -713,10 +713,144 @@ remeasured barrel remains 126/136.
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 extension and security protocol tests passed. `pnpm verify`
-passed: 516 files, 4068 tests, 3 skipped. L5 is on
-[PR #787](https://github.com/vitala89/Intentloom/pull/787)
-and awaits independent review. Layout slices L6–L7 have
-not started.
+passed: 516 files, 4068 tests, 3 skipped. L5 merged as
+[PR #787](https://github.com/vitala89/Intentloom/pull/787) on
+`e7b6aaa554ae08c97d3cb5aa314404099b12de1d`. Verify Main on
+that SHA succeeded for CodeQL, Ubuntu Node 22, Documentation,
+Desktop Rust, and local `pnpm verify`. Automatic
+Compatibility did not start. The Owner authorized P2.L6 after
+that verification.
+
+L6 Stage A on `e7b6aaa5` recorded the eleven protocol root
+workspace modules. Local `pnpm verify` on that SHA passed:
+516 files, 4068 tests, 3 skipped. Hosted CI on `main` passed:
+CI run
+[52168466473](https://github.com/vitala89/Intentloom/actions/runs/52168466473),
+CodeQL run
+[52168466476](https://github.com/vitala89/Intentloom/actions/runs/52168466476),
+Documentation run
+[52168466551](https://github.com/vitala89/Intentloom/actions/runs/52168466551),
+and Desktop Rust run
+[52168466552](https://github.com/vitala89/Intentloom/actions/runs/52168466552).
+Section 4 names the existing-project, feature-intent,
+bounded-execution, and continuous-loop modules, plus the
+workspace daemon helper files, for `workspace/`, and leaves
+`workspace-daemon-request.ts` at the root. The tree on this
+SHA contains those eleven root files. The protocol
+`loose-file` list also names those eleven.
+`workspace/` does not exist yet. The protocol root holds 27
+tracked TypeScript files besides `index.ts`. All 27 are on
+the `loose-file` list, including these eleven and
+`workspace-daemon-request.ts`:
+
+| File                                  | Effective / physical |
+| ------------------------------------- | -------------------: |
+| `existing-project-daemon-rpc.ts`      |            100 / 110 |
+| `existing-project-workspace.ts`       |              75 / 87 |
+| `feature-intent-daemon-rpc.ts`        |            145 / 162 |
+| `feature-intent-workspace.ts`         |              71 / 82 |
+| `bounded-execution-daemon-rpc.ts`     |            197 / 217 |
+| `bounded-execution-workspace.ts`      |              76 / 87 |
+| `continuous-loop-daemon-rpc.ts`       |            223 / 246 |
+| `continuous-loop-workspace.ts`        |              73 / 85 |
+| `workspace-daemon-methods.ts`         |            118 / 119 |
+| `workspace-daemon-request-helpers.ts` |              55 / 60 |
+| `workspace-slice-daemon-parse.ts`     |              82 / 84 |
+
+`workspace-daemon-request.ts` stays at the root at 373/377.
+No family file is over the 250-line preference. None has a
+quality-exception entry. L6 does not grow these files.
+
+No relative import from outside `packages/protocol/src`
+targets these files. Application, validator, daemon,
+Desktop, and tests import the public names from
+`@intentloom/protocol`. `index.ts` keeps
+`export * from "./workspace-daemon-request.js"` and does
+not re-export the eleven files directly. Incoming protocol
+source edges:
+
+| Consumer                                                        | Kind          | Target                                |
+| --------------------------------------------------------------- | ------------- | ------------------------------------- |
+| `workspace-daemon-request.ts`                                   | `export *`    | `existing-project-workspace.ts`       |
+| `workspace-daemon-request.ts`                                   | `export *`    | `existing-project-daemon-rpc.ts`      |
+| `workspace-daemon-request.ts`                                   | `export *`    | `feature-intent-workspace.ts`         |
+| `workspace-daemon-request.ts`                                   | `export *`    | `feature-intent-daemon-rpc.ts`        |
+| `workspace-daemon-request.ts`                                   | `export *`    | `bounded-execution-workspace.ts`      |
+| `workspace-daemon-request.ts`                                   | `export *`    | `bounded-execution-daemon-rpc.ts`     |
+| `workspace-daemon-request.ts`                                   | `export *`    | `continuous-loop-workspace.ts`        |
+| `workspace-daemon-request.ts`                                   | `export *`    | `continuous-loop-daemon-rpc.ts`       |
+| `workspace-daemon-request.ts`                                   | `export *`    | `workspace-slice-daemon-parse.ts`     |
+| `workspace-daemon-request.ts`                                   | named export  | `workspace-daemon-methods.ts`         |
+| `workspace-daemon-request.ts`                                   | value import  | `workspace-slice-daemon-parse.ts`     |
+| `workspace-daemon-request.ts`                                   | `import type` | `workspace-slice-daemon-parse.ts`     |
+| `workspace-daemon-request.ts`                                   | value import  | `workspace-daemon-request-helpers.ts` |
+| `workspace-slice-daemon-parse.ts`                               | value import  | `existing-project-daemon-rpc.ts`      |
+| `workspace-slice-daemon-parse.ts`                               | `import type` | `existing-project-daemon-rpc.ts`      |
+| `workspace-slice-daemon-parse.ts`                               | value import  | `feature-intent-daemon-rpc.ts`        |
+| `workspace-slice-daemon-parse.ts`                               | `import type` | `feature-intent-daemon-rpc.ts`        |
+| `workspace-slice-daemon-parse.ts`                               | value import  | `bounded-execution-daemon-rpc.ts`     |
+| `workspace-slice-daemon-parse.ts`                               | `import type` | `bounded-execution-daemon-rpc.ts`     |
+| `workspace-slice-daemon-parse.ts`                               | value import  | `continuous-loop-daemon-rpc.ts`       |
+| `workspace-slice-daemon-parse.ts`                               | `import type` | `continuous-loop-daemon-rpc.ts`       |
+| `adoption/adoption-plan.ts`                                     | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-decision-parse.ts`                           | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-decision-daemon-rpc.ts`                      | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-prepared-plan-parse.ts`                      | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-prepared-plan-daemon-rpc.ts`                 | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-approval-parse.ts`                           | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-approval-daemon-rpc.ts`                      | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-apply-parse.ts`                              | value import  | `workspace-daemon-request-helpers.ts` |
+| `adoption/adoption-apply-daemon-rpc.ts`                         | value import  | `workspace-daemon-request-helpers.ts` |
+| `engineering-quality/specialized-pack-external-daemon-parse.ts` | value import  | `workspace-daemon-request-helpers.ts` |
+| `engineering-quality/specialized-pack-external-viewmodel.ts`    | value import  | `workspace-daemon-request-helpers.ts` |
+
+`daemon-read/daemon-read-dispatch.ts` imports
+`workspace-daemon-request.ts`, which stays at the root, so
+that specifier stays. Outgoing edges from the eleven files
+stay inside the family or target package-wide modules,
+`adoption/`, `foundation/`, and `neutron/`. No workspace
+module imports `index.ts` or another workspace package.
+
+| From                                  | Kind          | To                                                                      |
+| ------------------------------------- | ------------- | ----------------------------------------------------------------------- |
+| `existing-project-daemon-rpc.ts`      | value import  | `jsonrpc.ts`, `protocol-validation-error.ts`                            |
+| `existing-project-daemon-rpc.ts`      | `import type` | `jsonrpc.ts`, `existing-project-workspace.ts`                           |
+| `feature-intent-daemon-rpc.ts`        | value import  | `jsonrpc.ts`, `protocol-validation-error.ts`                            |
+| `feature-intent-daemon-rpc.ts`        | `import type` | `jsonrpc.ts`                                                            |
+| `bounded-execution-daemon-rpc.ts`     | value import  | `jsonrpc.ts`, `protocol-validation-error.ts`                            |
+| `bounded-execution-daemon-rpc.ts`     | `import type` | `jsonrpc.ts`                                                            |
+| `continuous-loop-daemon-rpc.ts`       | value import  | `jsonrpc.ts`, `protocol-validation-error.ts`                            |
+| `continuous-loop-daemon-rpc.ts`       | `import type` | `jsonrpc.ts`, `continuous-loop-workspace.ts`                            |
+| `workspace-daemon-methods.ts`         | value import  | `jsonrpc.ts`                                                            |
+| `workspace-daemon-request-helpers.ts` | value import  | `protocol-validation-error.ts`                                          |
+| `workspace-slice-daemon-parse.ts`     | value import  | `foundation/`, `adoption/`, family daemon-rpc, and `neutron/`           |
+| `workspace-slice-daemon-parse.ts`     | `import type` | `jsonrpc.ts`, `foundation/`, `adoption/`, family daemon-rpc, `neutron/` |
+
+The four workspace contract files import nothing.
+Existing tests already lock the public workspace, adoption,
+bounded-execution, and continuous-loop contracts through
+`@intentloom/protocol`, including
+`tests/existing-project-workspace.test.ts`,
+`tests/feature-intent-workspace.test.ts`,
+`tests/bounded-execution-workspace.test.ts`,
+`tests/continuous-loop-workspace.test.ts`,
+`tests/daemon-existing-project.test.ts`,
+`tests/daemon-feature-intent.test.ts`,
+`tests/daemon-bounded-execution.test.ts`,
+`tests/daemon-continuous-loop.test.ts`,
+`tests/existing-project-adoption-apply-protocol.test.ts`,
+`tests/protocol-daemon-read-dispatch.characterization.test.ts`,
+and `tests/protocol-neutron.topology.test.ts`. Topology
+still requires 32 export keys,
+`export interface NeutronSubagentTaskRecord`, and
+`export * from "./workspace-daemon-request.js"`, and still
+forbids `index.ts` imports from `"./neutron/`. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Layout slices
+L6–L7 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
