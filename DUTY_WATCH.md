@@ -58,6 +58,28 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3A validator stabilization design
+
+- **Status:** partial. Design on branch; independent review
+  pending. No merge from this agent. No P3 implementation.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p3-validator-stabilization-design`.
+- **Objective:** Close P2 on `3a2a2e4a` after PR #789, then
+  write the P3 validator stabilization design.
+- **Completed:** Confirmed main SHA, hosted Verify Main
+  checks, and PR-01 through PR-09. Recorded P2 complete.
+  Desktop SEA Ubuntu and Windows passed on the L7 pull
+  request. macOS SEA cancelled with `runner_id` 0 and is
+  not treated as passed. Audited `packages/validator` and
+  wrote the proposed design.
+- **Validation:** `pnpm verify` 516/4068 passed, 3 skipped
+  on a clean rerun after one unreproduced adoption-test
+  failure; `cyclesForRoot` empty; barrel 126/136.
+- **Not completed / risks:** Independent review and Owner
+  approval pending. Do not implement P3.
+- **Next first action:** Independent architectural review
+  of the P3A design pull request. Do not merge or start B0.
+
 ### 2026-12-27, P2.L7 protocol final layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -323,32 +345,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #782](https://github.com/vitala89/Intentloom/pull/782).
   Do not merge or start L1–L7.
-
-### 2026-12-26, P2.R3 tests protocol import retarget
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-test-import-retarget`,
-  [PR #781](https://github.com/vitala89/Intentloom/pull/781).
-- **Objective:** Retarget test relative imports into
-  `packages/protocol/src` to Revision 4 section 6 package
-  specifiers after Verify Main on `04c02902`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded 194 relative sites in 123 files
-  to 15 protocol targets. Stage B replaced those specifiers
-  only. Assertions, fixtures, characterization coverage, and
-  filesystem inspection paths stay. The 32-key export map
-  and frozen Neutron invariants stay. CLI and daemon relative
-  imports into protocol remain for R4.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm verify` 515/4060 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  R4 or layout slices. Automatic Compatibility did not
-  start.
-- **Next first action:** Independent review of
-  [PR #781](https://github.com/vitala89/Intentloom/pull/781).
-  Do not merge or start R4.

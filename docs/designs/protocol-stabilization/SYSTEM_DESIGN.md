@@ -1039,24 +1039,36 @@ passed. `pnpm verify` passed: 516 files, 4068 tests,
 3 skipped. `pnpm docs:build`, `pnpm verify:staged`, and
 `git diff --check` passed.
 
-Branch evidence for PR-01 through PR-09, pending Owner
-merge and Verify Main. This record does not declare P2
-complete:
+L7 merged as
+[PR #789](https://github.com/vitala89/Intentloom/pull/789) on
+`3a2a2e4a76e8fd718c645f90472cae53a5862627`. Verify Main on
+that SHA succeeded for CodeQL, Ubuntu Node 22, Documentation,
+Desktop Rust, and local `pnpm verify` (516 files, 4068 tests,
+3 skipped). Automatic Compatibility did not start and is not
+treated as passed. Desktop SEA on the L7 pull-request head
+passed Ubuntu and Windows. The macOS SEA job cancelled with
+`runner_id` 0 and no steps. That cancelled job is not treated
+as passed.
 
-| Check | Branch evidence                                                                                     |
+P2 gate evidence on `main` at `3a2a2e4a`:
+
+| Check | Main evidence                                                                                       |
 | ----- | --------------------------------------------------------------------------------------------------- |
 | PR-01 | Barrel 126/136. Public export names remain the 514-name baseline.                                   |
-| PR-02 | Six root files besides `index.ts`, matching section 4. No new exception.                            |
+| PR-02 | Six root files besides `index.ts`, matching section 4. Protocol `loose-file` rows are gone.         |
 | PR-03 | Topology still locks Neutron invariants and the section 6 export map.                               |
 | PR-04 | No `neutron/index.ts`. Existing engineering barrels stay. No new context barrel.                    |
 | PR-05 | Zero protocol cycles and layer violations. No protocol dependency exception.                        |
-| PR-06 | Existing protocol, Approved Apply, security, and daemon-read tests passed.                          |
-| PR-07 | Zero remaining cross-package relative imports into protocol `src`.                                  |
-| PR-08 | `pnpm verify` passed. No new dependency. P3–P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted. |
+| PR-06 | Protocol, Approved Apply, security, daemon-read, and topology tests passed in `pnpm verify`.        |
+| PR-07 | Zero remaining production or test relative imports into protocol `src`.                             |
+| PR-08 | `pnpm verify` passed. No new dependency. P3 implementation, P4–P6, Undo U4/U5, and AFS-6 unstarted. |
 | PR-09 | `package.json` `exports` equals section 6, including `./approved-apply`.                            |
 
-L7 awaits independent review. Do not declare P2 complete
-before Owner Merge and Verify Main.
+The protocol `index.ts` grandfathered quality baseline is
+gone. `foundation/foundation-daemon-rpc.ts` remains
+grandfathered at 473/525. PR-01 through PR-09 hold on
+`main`. P2 is complete.
+
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
@@ -2058,9 +2070,14 @@ P2 is complete when PR-01 through PR-09 hold on `main`, the `index.ts`
 quality exception is gone, the protocol `loose-file` exceptions are gone
 except for the six root files section 4 keeps, the final barrel is at or
 below 400 / 700 on a fresh `measureProductionSource` reading, and
-`DUTY_WATCH.md` records the implementation handoff. Until then,
-`PROJECT_STATE.md` says the design is in review or, after merge, that
-implementation has not started until the Owner asks for B0.
+`DUTY_WATCH.md` records the implementation handoff.
+
+**P2 gate (2026-12-27):** those criteria hold on `main`
+`3a2a2e4a76e8fd718c645f90472cae53a5862627` after
+[PR #789](https://github.com/vitala89/Intentloom/pull/789). The
+protocol root holds the six section 4 files besides `index.ts`, so
+every protocol `loose-file` row is gone. The barrel measures 126 / 136.
+P2 is complete.
 
 ## 13. What this pull request does not do
 

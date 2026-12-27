@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-27.
+Last verified: 2026-12-28.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -37,7 +37,7 @@ coding agents on purpose without instructions, rules, or architecture
 guidance, to observe how agents behave on their own. The current phase tests
 the same agents under written rules, Design First, file and function budgets,
 and the Duty Watch handoff. The packages stabilization program (P1 to P6) fixes the mistakes from the
-first phase and is part of that experiment. P1 is complete.
+first phase and is part of that experiment. P1 and P2 are complete.
 
 Desktop is in development. The current screens are first sketches that check
 how individual parts work. The final UI and UX design and the design system
@@ -96,6 +96,11 @@ history.
   [SYSTEM_DESIGN.md §32](docs/designs/p1k-remaining-application-barrel/SYSTEM_DESIGN.md#32-p1-gate--final-stabilization-audit).
   See the
   [`packages stabilization plan`](docs/architecture/packages-stabilization/README.md).
+- **Packages stabilization P2:** complete. Protocol Revision 4
+  implementation through L7 merged.
+  [PR #789](https://github.com/vitala89/Intentloom/pull/789) landed as
+  `3a2a2e4a`. PR-01 through PR-09 hold on that SHA. See the
+  [protocol stabilization design](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
 before a new release or implementation milestone is declared complete.
@@ -121,19 +126,16 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L7 Protocol Final Layout awaits independent
-   review.** Ten remaining singleton modules now live in
-   their section 4 context directories. `./approved-apply`
-   points at `./src/approved-apply/approved-apply.ts`.
-   The protocol root holds the six section 4 files besides
-   `index.ts`. Quality checks keep the production-rename
-   baseline inheritance from L2. L6 merged as
-   [PR #788](https://github.com/vitala89/Intentloom/pull/788) on
-   `655486b6`. Verify Main on that SHA succeeded for CodeQL,
-   Ubuntu Node 22, Documentation, Desktop Rust, and local
-   `pnpm verify`. Automatic Compatibility did not start and is
-   not treated as passed.
-   The protocol `exports` map keeps the approved 32 keys.
+1. **P3A Validator Architecture Stabilization design awaits
+   independent review.** The proposed design is
+   [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
+   P2 is complete on `3a2a2e4a` after
+   [PR #789](https://github.com/vitala89/Intentloom/pull/789).
+   Verify Main on that SHA succeeded for CodeQL, Ubuntu Node 22,
+   Documentation, Desktop Rust, and local `pnpm verify`.
+   Automatic Compatibility did not start and is not treated as
+   passed. Desktop SEA macOS on the L7 pull request cancelled
+   with `runner_id` 0 and is not treated as passed.
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate. Hosted
@@ -142,12 +144,9 @@ before a new release or implementation milestone is declared complete.
    Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
    analyses. Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently verified.
-   Protocol Revision 4 remains the P2 design
-   ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   Do not declare P2 complete before Owner Merge and Verify
-   Main. Do not start P3 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge L7 from this
-   agent.
+   Do not start P3 implementation, P4 through P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge this design
+   from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
@@ -193,6 +192,10 @@ before a new release or implementation milestone is declared complete.
   names. Required checks are `Ubuntu Node 22`, Commit and change
   policy, and both CodeQL analyses. Manual Compatibility runs still
   treat cancelled jobs as failures.
+- Desktop SEA macOS on
+  [PR #789](https://github.com/vitala89/Intentloom/pull/789)
+  cancelled with `runner_id` 0. Ubuntu and Windows SEA jobs on
+  that run succeeded. The cancelled macOS job is not a pass.
 - Accepted residuals for Desktop adoption: crash-safe recovery, external-editor
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.
