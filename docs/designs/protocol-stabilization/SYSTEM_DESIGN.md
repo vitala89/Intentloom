@@ -877,8 +877,135 @@ enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 workspace, adoption, bounded-execution, continuous-loop, and
 daemon-read protocol tests passed. `pnpm verify` passed:
-516 files, 4068 tests, 3 skipped. L6 awaits independent
-review. Layout slice L7 has not started.
+516 files, 4068 tests, 3 skipped. L6 merged as
+[PR #788](https://github.com/vitala89/Intentloom/pull/788) on
+`655486b6e910e752cb84077155893ef860f3931d`. Verify Main on
+that SHA succeeded for CodeQL, Ubuntu Node 22, Documentation,
+Desktop Rust, and local `pnpm verify`. Automatic
+Compatibility did not start. The Owner authorized P2.L7 after
+that verification.
+
+L7 Stage A on `655486b6` recorded the ten remaining protocol
+root singleton modules. Local `pnpm verify` on that SHA
+passed: 516 files, 4068 tests, 3 skipped. Hosted CI on
+`main` passed: CI run
+[52179447607](https://github.com/vitala89/Intentloom/actions/runs/52179447607),
+CodeQL run
+[52179447623](https://github.com/vitala89/Intentloom/actions/runs/52179447623),
+Documentation run
+[52179447529](https://github.com/vitala89/Intentloom/actions/runs/52179447529),
+and Desktop Rust run
+[52179447597](https://github.com/vitala89/Intentloom/actions/runs/52179447597).
+Section 4 names those ten files for `approved-apply/`,
+`daemon/`, `diff/`, `task-routing/`, `knowledge-provider/`,
+`curated-catalog/`, `graph-provider/`, `nx-graph/`,
+`project-health/`, and `engineering-quality/`, and keeps
+the six section 4 root files. The tree on this SHA contains
+those ten root files. The protocol `loose-file` list also
+names those ten, plus the six files that stay. The nine
+new destination directories do not exist yet.
+`engineering-quality/` already exists. The protocol root
+holds 16 tracked TypeScript files besides `index.ts`. All
+16 are on the `loose-file` list:
+
+| File                           | Effective / physical |
+| ------------------------------ | -------------------: |
+| `approved-apply.ts`            |              39 / 44 |
+| `daemon.ts`                    |              51 / 60 |
+| `diff.ts`                      |              37 / 42 |
+| `task-routing.ts`              |              29 / 32 |
+| `knowledge-provider.ts`        |              52 / 61 |
+| `curated-catalog-entry.ts`     |                1 / 1 |
+| `graph-provider-entry.ts`      |                1 / 1 |
+| `nx-graph-entry.ts`            |                1 / 1 |
+| `project-health-params.ts`     |              43 / 47 |
+| `engineering-quality-entry.ts` |              26 / 26 |
+
+The six files that stay are `jsonrpc.ts` at 179/181,
+`protocol-validation-error.ts` at 8/8, `model-adapter.ts`
+at 57/65, `engineering-assessment.ts` at 1/1,
+`engineering-quality.ts` at 2/2, and
+`workspace-daemon-request.ts` at 373/377. No family file
+is over the 250-line preference. None has a
+quality-exception entry. L7 does not grow these files.
+
+No relative import from outside `packages/protocol/src`
+targets these files. Application, validator, daemon,
+Desktop, and tests import the public names from
+`@intentloom/protocol` or `@intentloom/protocol/approved-apply`.
+Incoming protocol source edges:
+
+| Consumer                                    | Kind          | Target                         |
+| ------------------------------------------- | ------------- | ------------------------------ |
+| `index.ts`                                  | `export *`    | `daemon.ts`                    |
+| `index.ts`                                  | `export *`    | `diff.ts`                      |
+| `index.ts`                                  | `export *`    | `task-routing.ts`              |
+| `index.ts`                                  | `export *`    | `knowledge-provider.ts`        |
+| `index.ts`                                  | `export *`    | `approved-apply.ts`            |
+| `index.ts`                                  | `export *`    | `engineering-quality-entry.ts` |
+| `daemon-read/daemon-read-dispatch-parse.ts` | `import type` | `approved-apply.ts`            |
+| `daemon-read/daemon-read-dispatch-parse.ts` | `import type` | `daemon.ts`                    |
+| `daemon-read/daemon-read-dispatch-parse.ts` | `import type` | `diff.ts`                      |
+| `daemon-read/daemon-read-dispatch-parse.ts` | value import  | `project-health-params.ts`     |
+| `daemon-read/daemon-read-dispatch.ts`       | `import type` | `daemon.ts`                    |
+| `daemon-read/daemon-read-dispatch.ts`       | `import type` | `diff.ts`                      |
+| `daemon-read/daemon-read-info.ts`           | `import type` | `daemon.ts`                    |
+| `daemon-read/daemon-read-info.ts`           | `import type` | `diff.ts`                      |
+| `daemon-read/daemon-read-project.ts`        | value import  | `project-health-params.ts`     |
+| `daemon-read/daemon-read-session.ts`        | `import type` | `approved-apply.ts`            |
+| `neutron/mutation/neutron-mutation.ts`      | `import type` | `approved-apply.ts`            |
+
+`curated-catalog-entry.ts`, `graph-provider-entry.ts`, and
+`nx-graph-entry.ts` have no incoming protocol source edge.
+They stay as one-line engineering-quality re-exports.
+Outgoing edges from the ten files stay inside
+`engineering-quality/` or target package-wide modules.
+No singleton imports `index.ts` or another workspace
+package.
+
+| From                           | Kind          | To                                             |
+| ------------------------------ | ------------- | ---------------------------------------------- |
+| `daemon.ts`                    | `import type` | `jsonrpc.ts`                                   |
+| `diff.ts`                      | `import type` | `jsonrpc.ts`                                   |
+| `project-health-params.ts`     | value import  | `protocol-validation-error.ts`                 |
+| `curated-catalog-entry.ts`     | `export *`    | `engineering-quality/curated-catalog.ts`       |
+| `graph-provider-entry.ts`      | `export *`    | `engineering-quality/graph-provider.ts`        |
+| `nx-graph-entry.ts`            | `export *`    | `engineering-quality/nx-graph.ts`              |
+| `engineering-quality-entry.ts` | `export *`    | the 26 `engineering-quality/` modules it names |
+
+`approved-apply.ts`, `task-routing.ts`, and
+`knowledge-provider.ts` import nothing. Public names on
+the six barrel-exported modules are the Approved Apply
+plan, request, result, rollback, and execution types;
+the daemon info types; the project-diff types; the task
+route types; the knowledge-provider types; and the
+engineering-quality re-export surface.
+`projectHealthParams` is the only public function on
+the moved files. `./approved-apply` still points at
+`./src/approved-apply.ts`. Existing tests already lock
+the public contracts through `@intentloom/protocol`
+and `@intentloom/protocol/approved-apply`, including
+`tests/protocol.test.ts`, `tests/approved-apply-gate.test.ts`,
+`tests/approved-apply-engine.test.ts`,
+`tests/task-routing.test.ts`,
+`tests/knowledge-provider.test.ts`,
+`tests/daemon.test.ts`,
+`tests/protocol-daemon-read-info.characterization.test.ts`,
+`tests/protocol-daemon-read-session.characterization.test.ts`,
+`tests/protocol-daemon-read-diff-errors.characterization.test.ts`,
+`tests/protocol-security-finding.characterization.test.ts`,
+and `tests/protocol-neutron.topology.test.ts`. Topology
+still requires 32 export keys,
+`export interface NeutronSubagentTaskRecord`, and
+`export * from "./workspace-daemon-request.js"`, and still
+forbids `index.ts` imports from `"./neutron/`. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. One
+grandfathered application cycle remains outside protocol.
+Layout slice L7 Stage B has not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
