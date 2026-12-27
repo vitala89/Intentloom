@@ -1,4 +1,4 @@
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 
 export function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

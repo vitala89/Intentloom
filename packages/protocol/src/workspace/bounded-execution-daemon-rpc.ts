@@ -2,9 +2,9 @@ import {
   PROTOCOL_VERSION,
   BOUNDED_EXECUTION_WORKSPACE_PREPARE_METHOD,
   BOUNDED_EXECUTION_WORKSPACE_EXECUTE_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 
 export type BoundedExecutionViewmodelPayload = Readonly<
   Record<string, unknown>

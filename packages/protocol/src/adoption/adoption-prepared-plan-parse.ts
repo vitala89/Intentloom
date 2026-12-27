@@ -1,5 +1,8 @@
 import { ProtocolValidationError } from "../protocol-validation-error.js";
-import { isObject, stringValue } from "../workspace-daemon-request-helpers.js";
+import {
+  isObject,
+  stringValue,
+} from "../workspace/workspace-daemon-request-helpers.js";
 import {
   boundedStringArray,
   MAX_ADOPTION_PLAN_ENTRIES,

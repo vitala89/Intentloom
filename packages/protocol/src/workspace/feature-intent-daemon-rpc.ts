@@ -2,9 +2,9 @@ import {
   PROTOCOL_VERSION,
   FEATURE_INTENT_WORKSPACE_PREPARE_METHOD,
   FEATURE_INTENT_WORKSPACE_ANALYZE_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 
 export type FeatureIntentViewmodelPayload = Readonly<Record<string, unknown>>;
 
