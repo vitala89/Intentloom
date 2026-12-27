@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-workspace-layout`.
+- **Branch / PR:** `refactor/protocol-workspace-layout`,
+  [PR #788](https://github.com/vitala89/Intentloom/pull/788).
 - **Objective:** Move the eleven protocol root workspace
   modules into `packages/protocol/src/workspace/` after
   Verify Main on `e7b6aaa5`, leaving
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
   `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   L7. Independent review pending.
-- **Next first action:** Independent review of the L6 pull
-  request. Do not merge or start L7.
+- **Next first action:** Independent review of
+  [PR #788](https://github.com/vitala89/Intentloom/pull/788).
+  Do not merge or start L7.
 
 ### 2026-12-27, P2.L5 protocol extension layout
 

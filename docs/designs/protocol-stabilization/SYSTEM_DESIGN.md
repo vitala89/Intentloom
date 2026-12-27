@@ -877,8 +877,10 @@ enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 workspace, adoption, bounded-execution, continuous-loop, and
 daemon-read protocol tests passed. `pnpm verify` passed:
-516 files, 4068 tests, 3 skipped. L6 awaits independent
-review. Layout slice L7 has not started.
+516 files, 4068 tests, 3 skipped. L6 is on
+[PR #788](https://github.com/vitala89/Intentloom/pull/788)
+and awaits independent review. Layout slice L7 has
+not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

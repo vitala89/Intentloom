@@ -121,8 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L6 Protocol Workspace Layout awaits independent
-   review.** Eleven root workspace modules now live in
+1. **P2.L6 Protocol Workspace Layout is on
+   [PR #788](https://github.com/vitala89/Intentloom/pull/788) and awaits
+   independent review.** Eleven root workspace modules now live in
    `packages/protocol/src/workspace/`.
    `workspace-daemon-request.ts` stays at the protocol
    root. Quality checks keep the production-rename
