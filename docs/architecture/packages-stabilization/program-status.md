@@ -80,7 +80,9 @@ Approved Apply extraction merged as
 [PR #785](https://github.com/vitala89/Intentloom/pull/785)
 (`afaffea0`). L4 harness layout merged as
 [PR #786](https://github.com/vitala89/Intentloom/pull/786)
-(`4a4a62a9`). L5 extension layout awaits independent review.
+(`4a4a62a9`). L5 extension layout is on
+[PR #787](https://github.com/vitala89/Intentloom/pull/787)
+and awaits independent review.
 Layout slices L6–L7, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
@@ -411,7 +413,9 @@ Approved Apply extraction merged as
 [PR #785](https://github.com/vitala89/Intentloom/pull/785)
 (`afaffea0`). L4 harness layout merged as
 [PR #786](https://github.com/vitala89/Intentloom/pull/786)
-(`4a4a62a9`). L5 extension layout awaits independent review.
+(`4a4a62a9`). L5 extension layout is on
+[PR #787](https://github.com/vitala89/Intentloom/pull/787)
+and awaits independent review.
 Layout slices L6–L7, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.

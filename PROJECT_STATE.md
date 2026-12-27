@@ -121,8 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L5 Protocol Extension Layout awaits independent
-   review.** `extension-lifecycle.ts` now lives in
+1. **P2.L5 Protocol Extension Layout is on
+   [PR #787](https://github.com/vitala89/Intentloom/pull/787) and awaits
+   independent review.** `extension-lifecycle.ts` now lives in
    `packages/protocol/src/extension-lifecycle/`, beside
    `extension-lifecycle-contracts.ts`. `extension-sandbox.ts`,
    `extension-update.ts`, `desktop-extension.ts`, and
