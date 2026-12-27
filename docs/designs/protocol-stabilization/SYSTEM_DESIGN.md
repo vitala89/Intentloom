@@ -1005,7 +1005,58 @@ remeasured barrel remains 126/136.
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. One
 grandfathered application cycle remains outside protocol.
-Layout slice L7 Stage B has not started.
+L7 Stage B moved those ten files with `git mv` into
+`approved-apply/`, `daemon/`, `diff/`, `task-routing/`,
+`knowledge-provider/`, `curated-catalog/`, `graph-provider/`,
+`nx-graph/`, `project-health/`, and `engineering-quality/`.
+It retargeted the six barrel re-exports, the daemon-read
+imports, the Neutron mutation type import, and the outgoing
+root specifiers in the moved files. `./approved-apply` now
+points at `./src/approved-apply/approved-apply.ts`. The
+topology test and the characterization tests that lock the
+same export map update that one target. Function bodies,
+validation, serialization, public contracts, and
+dependencies stay. Family file sizes stay, except
+`daemon-read-dispatch.ts` which grew from 206/212 to
+209/215 because Prettier wrapped the longer daemon import.
+The staged and pull-request quality checks keep the
+production-rename baseline inheritance from L2. The
+protocol root now holds the six section 4 files besides
+`index.ts`. Because that count is at most eight, every
+protocol root `loose-file` exception is removed, including
+the six files that stay. The 32-key export map matches
+section 6. Frozen Neutron topology stays. The remeasured
+barrel remains 126/136. `workspace-daemon-request.ts`
+remains 373/377. `cyclesForRoot` is empty with re-exports
+disabled and enabled. `collectDependencyReport` records
+zero protocol cycles and zero protocol layer violations.
+No cross-package relative import into `packages/protocol/src`
+remains. `docs/governance/dependency-exceptions.json` and
+`docs/governance/quality-exceptions.json` stay unchanged.
+Topology, Approved Apply, security, task-routing,
+knowledge-provider, daemon, and daemon-read protocol tests
+passed. `pnpm verify` passed: 516 files, 4068 tests,
+3 skipped. `pnpm docs:build`, `pnpm verify:staged`, and
+`git diff --check` passed.
+
+Branch evidence for PR-01 through PR-09, pending Owner
+merge and Verify Main. This record does not declare P2
+complete:
+
+| Check | Branch evidence                                                                                     |
+| ----- | --------------------------------------------------------------------------------------------------- |
+| PR-01 | Barrel 126/136. Public export names remain the 514-name baseline.                                   |
+| PR-02 | Six root files besides `index.ts`, matching section 4. No new exception.                            |
+| PR-03 | Topology still locks Neutron invariants and the section 6 export map.                               |
+| PR-04 | No `neutron/index.ts`. Existing engineering barrels stay. No new context barrel.                    |
+| PR-05 | Zero protocol cycles and layer violations. No protocol dependency exception.                        |
+| PR-06 | Existing protocol, Approved Apply, security, and daemon-read tests passed.                          |
+| PR-07 | Zero remaining cross-package relative imports into protocol `src`.                                  |
+| PR-08 | `pnpm verify` passed. No new dependency. P3–P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted. |
+| PR-09 | `package.json` `exports` equals section 6, including `./approved-apply`.                            |
+
+L7 awaits independent review. Do not declare P2 complete
+before Owner Merge and Verify Main.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

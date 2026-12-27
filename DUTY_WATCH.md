@@ -58,6 +58,38 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-27, P2.L7 protocol final layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-final-layout`.
+- **Objective:** Move the ten remaining protocol root
+  singleton modules into their section 4 directories after
+  Verify Main on `655486b6`, and update `./approved-apply`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded ten root singleton files.
+  Incoming edges included six barrel re-exports, daemon-read
+  imports, and one Neutron mutation type import. Stage B
+  used `git mv`, retargeted those edges, updated the
+  `./approved-apply` export target, and removed the protocol
+  root `loose-file` rows after the root dropped to six
+  files. Root TypeScript files besides `index.ts` went
+  from 16 to 6.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  topology, Approved Apply, security, and daemon-read
+  tests; `pnpm verify` 516/4068 passed, 3 skipped;
+  `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`. Branch audit evidence for PR-01
+  through PR-09 is in the protocol design record.
+- **Not completed / risks:** Owner merges only. Do not
+  declare P2 complete before Owner Merge and Verify Main.
+  Independent review pending. Do not start P3.
+- **Next first action:** Independent review of the L7 pull
+  request. Do not merge or start P3.
+
 ### 2026-12-27, P2.L6 protocol workspace layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -320,26 +352,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #781](https://github.com/vitala89/Intentloom/pull/781).
   Do not merge or start R4.
-
-### 2026-12-26, P2.R2 topology protocol export membership
-
-- **Status:** partial. Correction on the R2 pull request.
-  Independent review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-validator-import-retarget`,
-  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
-- **Objective:** Replace the wildcard protocol subpath
-  allowance in the validator Neutron topology test with
-  exact membership in the approved protocol package exports.
-- **Completed:** Loaded the live protocol `exports` map and
-  allowed only those package specifiers. Added regression
-  coverage that rejects unknown and private protocol
-  subpaths. The 41 validator import replacements and the
-  existing topology restrictions stay.
-- **Validation:** Topology suite; `pnpm verify` 515 files,
-  4060 passed, 3 skipped; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  R3–R4 or layout slices.
-- **Next first action:** Independent review of
-  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
-  Do not merge or start R3.

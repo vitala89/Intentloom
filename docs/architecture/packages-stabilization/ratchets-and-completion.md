@@ -108,8 +108,10 @@ Approved Apply extraction merged as
 [PR #786](https://github.com/vitala89/Intentloom/pull/786)
 (`4a4a62a9`). L5 extension layout merged as
 [PR #787](https://github.com/vitala89/Intentloom/pull/787)
-(`e7b6aaa5`). L6 workspace layout awaits independent review.
-Layout slice L7, P3 through P6, Undo U4,
+(`e7b6aaa5`). L6 workspace layout merged as
+[PR #788](https://github.com/vitala89/Intentloom/pull/788)
+(`655486b6`). L7 final layout awaits independent review.
+P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do
