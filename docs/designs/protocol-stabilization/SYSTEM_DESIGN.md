@@ -366,10 +366,86 @@ remeasured barrel remains 126/136.
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 foundation protocol tests passed. `pnpm verify` passed: 516
-files, 4062 tests, 3 skipped. L2 is on
-[PR #784](https://github.com/vitala89/Intentloom/pull/784)
-and awaits independent review.
-Layout slices L3–L7 have not started.
+files, 4062 tests, 3 skipped. L2 merged as
+[PR #784](https://github.com/vitala89/Intentloom/pull/784) on
+`1cab08f6860d0702909cb29df4c41440c32b458b`. Verify Main on
+that SHA succeeded for CodeQL, Ubuntu Node 22, Documentation,
+Desktop Rust, and local `pnpm verify`. Automatic
+Compatibility did not start. The Owner authorized P2.L3 after
+that verification.
+
+L3 Stage A on `1cab08f6` recorded the protocol root
+`inception*` files. Local `pnpm verify` on that SHA passed:
+516 files, 4068 tests, 3 skipped. Hosted CI on `main` passed:
+CI run
+[52122496515](https://github.com/vitala89/Intentloom/actions/runs/52122496515),
+CodeQL run
+[52122496493](https://github.com/vitala89/Intentloom/actions/runs/52122496493),
+Documentation run
+[52122496503](https://github.com/vitala89/Intentloom/actions/runs/52122496503),
+and Desktop Rust run
+[52122496470](https://github.com/vitala89/Intentloom/actions/runs/52122496470).
+Section 4 names three `inception*` root files. The tree on
+this SHA contains those three. The protocol `loose-file` list
+also names those three. L3 moves every existing `inception*`
+file. The protocol root holds 42 tracked TypeScript files
+besides `index.ts`. All 42 are on the `loose-file` list,
+including these three:
+
+| File                      | Effective / physical |
+| ------------------------- | -------------------: |
+| `inception.ts`            |            162 / 192 |
+| `inception-common.ts`     |              59 / 75 |
+| `inception-daemon-rpc.ts` |            254 / 285 |
+
+`inception-daemon-rpc.ts` is over the 250-line preference and
+under the 400 / 700 hard ceiling. It has no quality-exception
+entry. L3 does not grow that file.
+
+No relative import from outside `packages/protocol/src`
+targets these files. Application, daemon, Desktop, and tests
+import the public names from `@intentloom/protocol`.
+`index.ts` re-exports `inception.ts` and keeps
+`export * from "./workspace-daemon-request.js"`. Incoming
+protocol source edges:
+
+| Consumer                             | Kind          | Target                    |
+| ------------------------------------ | ------------- | ------------------------- |
+| `index.ts`                           | `export *`    | `inception.ts`            |
+| `workspace-daemon-request.ts`        | `export *`    | `inception-common.ts`     |
+| `workspace-daemon-request.ts`        | `export *`    | `inception-daemon-rpc.ts` |
+| `workspace-daemon-request.ts`        | value import  | `inception-daemon-rpc.ts` |
+| `workspace-daemon-request.ts`        | `import type` | `inception-daemon-rpc.ts` |
+| `foundation/foundation-blueprint.ts` | `import type` | `inception.ts`            |
+| `foundation/foundation-scaffold.ts`  | `import type` | `inception.ts`            |
+
+Outgoing edges from the three files stay inside the family
+except for `jsonrpc.ts`, which L3 does not move.
+`inception.ts` imports nothing. No inception module imports
+`index.ts` or another workspace package.
+
+| From                      | Kind          | To                           |
+| ------------------------- | ------------- | ---------------------------- |
+| `inception-common.ts`     | `import type` | `inception.ts`               |
+| `inception-daemon-rpc.ts` | value import  | `jsonrpc.ts`                 |
+| `inception-daemon-rpc.ts` | `import type` | `jsonrpc.ts`, `inception.ts` |
+
+Existing tests already lock the public inception contracts
+through `@intentloom/protocol`, including
+`tests/inception-session-urns.test.ts`,
+`tests/inception-contracts.test.ts`,
+`tests/daemon-inception.test.ts`,
+`tests/foundation-blueprint.test.ts`, and
+`tests/foundation-scaffold.test.ts`. Topology still requires
+32 export keys, `export interface NeutronSubagentTaskRecord`,
+and `export * from "./workspace-daemon-request.js"`, and
+still forbids `index.ts` imports from `"./neutron/`. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. L3 Stage B has
+not started. Layout slices L4–L7 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
