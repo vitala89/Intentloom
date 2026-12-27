@@ -58,6 +58,36 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-27, P2.L3 protocol inception layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-inception-layout`,
+  [PR #785](https://github.com/vitala89/Intentloom/pull/785).
+- **Objective:** Move the protocol root `inception*` files into
+  `packages/protocol/src/inception/` after Verify Main on
+  `1cab08f6`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded three `inception*` files.
+  Incoming edges were the barrel re-export, workspace
+  request imports and re-exports, and two Foundation type
+  imports. Stage B used `git mv`, retargeted those edges
+  and the outgoing `jsonrpc.ts` specifiers, and removed 3
+  `loose-file` rows. Root TypeScript files besides
+  `index.ts` went from 42 to 39.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  topology and inception/foundation tests; `pnpm verify`
+  516/4068 passed, 3 skipped; `pnpm docs:build`;
+  `pnpm verify:staged`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  L4. Independent review pending.
+- **Next first action:** Independent review of
+  [PR #785](https://github.com/vitala89/Intentloom/pull/785).
+  Do not merge or start L4–L7.
+
 ### 2026-12-26, P2.L2 quality-gate rename inheritance
 
 - **Status:** partial. Review finding addressed on the L2
@@ -312,32 +342,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #778](https://github.com/vitala89/Intentloom/pull/778).
   Do not merge or start R1.
-
-### 2026-12-25, P2.B22 daemon request dispatcher extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-daemon-read-dispatch`,
-  [PR #777](https://github.com/vitala89/Intentloom/pull/777).
-- **Objective:** Extract Revision 4 B22 DaemonRequest,
-  DaemonResponse, parseDaemonRequest, serializeRequest, and
-  parseSerializedRequest after Verify Main on `f1a6511c`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22, and local
-  `pnpm verify` on `main`. Characterized dispatcher parsing,
-  serialization, rejection codes, messages, precedence, and
-  workspace fallback. Moved those contracts to
-  `daemon-read-dispatch.ts` (206/212). Split method-group
-  validation into `daemon-read-dispatch-parse.ts` (325/332).
-  Thinned the barrel to 126/136 with star re-exports where
-  public names stay identical. Removed the barrel
-  grandfathered baseline. Neutron stays in the barrel.
-- **Validation:** Characterization suites; `cyclesForRoot`
-  both modes empty; `collectDependencyReport` zero protocol
-  cycles/layers; `pnpm verify` 515/4058 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  S1. Automatic Compatibility did not start.
-- **Next first action:** Independent review of
-  [PR #777](https://github.com/vitala89/Intentloom/pull/777).
-  Do not merge or start S1.
