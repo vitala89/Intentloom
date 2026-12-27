@@ -585,9 +585,137 @@ remains 126/136. `workspace-daemon-request.ts` remains
 enabled. `collectDependencyReport` records zero protocol
 cycles and zero protocol layer violations. Topology and the
 harness and foundation protocol tests passed. `pnpm verify`
-passed: 516 files, 4068 tests, 3 skipped. L4 is on
-[PR #786](https://github.com/vitala89/Intentloom/pull/786)
-and awaits independent review. Layout slices L5–L7 have
+passed: 516 files, 4068 tests, 3 skipped. L4 merged as
+[PR #786](https://github.com/vitala89/Intentloom/pull/786) on
+`4a4a62a9b2f7aa3437cde28f2f2a268c3d467ec1`. Verify Main on
+that SHA succeeded for CodeQL, Ubuntu Node 22, Documentation,
+Desktop Rust, and local `pnpm verify`. Automatic
+Compatibility did not start. The Owner authorized P2.L5 after
+that verification.
+
+L5 Stage A on `4a4a62a9` recorded the five protocol root
+extension modules. Local `pnpm verify` on that SHA passed:
+516 files, 4068 tests, 3 skipped. Hosted CI on `main` passed:
+CI run
+[52133355540](https://github.com/vitala89/Intentloom/actions/runs/52133355540),
+CodeQL run
+[52133355534](https://github.com/vitala89/Intentloom/actions/runs/52133355534),
+Documentation run
+[52133355517](https://github.com/vitala89/Intentloom/actions/runs/52133355517),
+and Desktop Rust run
+[52133355607](https://github.com/vitala89/Intentloom/actions/runs/52133355607).
+Section 4 names `extension-lifecycle.ts` for
+`extension-lifecycle/`, beside the existing
+`extension-lifecycle/extension-lifecycle-contracts.ts`, and
+names `extension-sandbox.ts`, `extension-update.ts`,
+`desktop-extension.ts`, and `external-skill-import.ts` for
+`extension/`. The tree on this SHA contains those five root
+files. The protocol `loose-file` list also names those five.
+The protocol root holds 32 tracked TypeScript files besides
+`index.ts`. All 32 are on the `loose-file` list, including
+these five:
+
+| File                       | Effective / physical |
+| -------------------------- | -------------------: |
+| `extension-lifecycle.ts`   |                3 / 3 |
+| `extension-sandbox.ts`     |              32 / 35 |
+| `extension-update.ts`      |            116 / 128 |
+| `desktop-extension.ts`     |              27 / 31 |
+| `external-skill-import.ts` |              29 / 33 |
+
+`extension-lifecycle/extension-lifecycle-contracts.ts`
+already lives in `extension-lifecycle/` at 164/187 and
+stays there. `extension/` does not exist yet. No family
+file is over the 250-line preference. None has a
+quality-exception entry. L5 does not grow these files.
+
+No relative import from outside `packages/protocol/src`
+targets these files. Application, validator, daemon,
+Desktop, and tests import the public names from
+`@intentloom/protocol`. `index.ts` re-exports
+`desktop-extension.ts`, `external-skill-import.ts`, and
+`extension-lifecycle.ts`, and keeps
+`export * from "./workspace-daemon-request.js"`. Incoming
+protocol source edges:
+
+| Consumer   | Kind       | Target                     |
+| ---------- | ---------- | -------------------------- |
+| `index.ts` | `export *` | `desktop-extension.ts`     |
+| `index.ts` | `export *` | `external-skill-import.ts` |
+| `index.ts` | `export *` | `extension-lifecycle.ts`   |
+
+Outgoing edges from the five files stay inside the family,
+including the existing
+`extension-lifecycle/extension-lifecycle-contracts.ts`.
+`desktop-extension.ts` and `external-skill-import.ts`
+import nothing. `extension-lifecycle-contracts.ts` imports
+nothing. No extension module imports `index.ts` or another
+workspace package.
+
+| From                     | Kind          | To                                                     |
+| ------------------------ | ------------- | ------------------------------------------------------ |
+| `extension-lifecycle.ts` | `export *`    | `extension-lifecycle/extension-lifecycle-contracts.ts` |
+| `extension-lifecycle.ts` | `export *`    | `extension-update.ts`                                  |
+| `extension-lifecycle.ts` | `export *`    | `extension-sandbox.ts`                                 |
+| `extension-sandbox.ts`   | `import type` | `extension-lifecycle/extension-lifecycle-contracts.ts` |
+| `extension-update.ts`    | `import type` | `extension-lifecycle/extension-lifecycle-contracts.ts` |
+
+Existing tests already lock the public extension contracts
+through `@intentloom/protocol`, including
+`tests/extension-sandbox.test.ts`,
+`tests/extension-update.test.ts`,
+`tests/extension-inspection.test.ts`,
+`tests/extension-resolution.test.ts`,
+`tests/extension-removal.test.ts`,
+`tests/extension-health.test.ts`,
+`tests/extension-schema.test.ts`,
+`tests/desktop-extension-host.test.ts`,
+`tests/external-skill-import.test.ts`, and the protocol
+security characterization tests. Topology still requires
+32 export keys, `export interface NeutronSubagentTaskRecord`,
+and `export * from "./workspace-daemon-request.js"`, and
+still forbids `index.ts` imports from `"./neutron/`. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. L5 Stage B moved
+`extension-lifecycle.ts` into
+`packages/protocol/src/extension-lifecycle/` with `git mv`,
+beside the existing
+`extension-lifecycle/extension-lifecycle-contracts.ts`, and
+moved `extension-sandbox.ts`, `extension-update.ts`,
+`desktop-extension.ts`, and `external-skill-import.ts` into
+`packages/protocol/src/extension/`. It retargeted the
+incoming re-exports in `index.ts` to
+`./extension/desktop-extension.js`,
+`./extension/external-skill-import.js`, and
+`./extension-lifecycle/extension-lifecycle.js`, retargeted
+the outgoing `extension-lifecycle.ts` specifiers to
+`./extension-lifecycle-contracts.js`,
+`../extension/extension-update.js`, and
+`../extension/extension-sandbox.js`, retargeted the
+`extension-sandbox.ts` and `extension-update.ts` contracts
+specifiers to
+`../extension-lifecycle/extension-lifecycle-contracts.js`,
+and removed the five `loose-file` rows. No
+`extension/index.ts` or `extension-lifecycle/index.ts` was
+added. Function bodies, validation, serialization, public
+contracts, and dependencies stay. Family file sizes stay.
+The staged and pull-request quality checks keep the
+production-rename baseline inheritance from L2. The protocol
+root now holds 27 tracked TypeScript files besides
+`index.ts`, and 27 protocol `loose-file` exceptions remain.
+The 32-key export map and frozen Neutron topology stay. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+extension and security protocol tests passed. `pnpm verify`
+passed: 516 files, 4068 tests, 3 skipped. L5 is on
+[PR #787](https://github.com/vitala89/Intentloom/pull/787)
+and awaits independent review. Layout slices L6–L7 have
 not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from

@@ -104,10 +104,12 @@ Approved Apply extraction merged as
 [PR #784](https://github.com/vitala89/Intentloom/pull/784)
 (`1cab08f6`). L3 inception layout merged as
 [PR #785](https://github.com/vitala89/Intentloom/pull/785)
-(`afaffea0`). L4 harness layout is on
+(`afaffea0`). L4 harness layout merged as
 [PR #786](https://github.com/vitala89/Intentloom/pull/786)
+(`4a4a62a9`). L5 extension layout is on
+[PR #787](https://github.com/vitala89/Intentloom/pull/787)
 and awaits independent review.
-Layout slices L5–L7, P3 through P6, Undo U4,
+Layout slices L6–L7, P3 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do
