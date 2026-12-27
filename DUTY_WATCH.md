@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-final-layout`.
+- **Branch / PR:** `refactor/protocol-final-layout`,
+  [PR #789](https://github.com/vitala89/Intentloom/pull/789).
 - **Objective:** Move the ten remaining protocol root
   singleton modules into their section 4 directories after
   Verify Main on `655486b6`, and update `./approved-apply`.
@@ -87,8 +88,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Owner merges only. Do not
   declare P2 complete before Owner Merge and Verify Main.
   Independent review pending. Do not start P3.
-- **Next first action:** Independent review of the L7 pull
-  request. Do not merge or start P3.
+- **Next first action:** Independent review of
+  [PR #789](https://github.com/vitala89/Intentloom/pull/789).
+  Do not merge or start P3.
 
 ### 2026-12-27, P2.L6 protocol workspace layout
 

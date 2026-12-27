@@ -1055,7 +1055,9 @@ complete:
 | PR-08 | `pnpm verify` passed. No new dependency. P3–P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted. |
 | PR-09 | `package.json` `exports` equals section 6, including `./approved-apply`.                            |
 
-L7 awaits independent review. Do not declare P2 complete
+L7 is on
+[PR #789](https://github.com/vitala89/Intentloom/pull/789) and awaits
+independent review. Do not declare P2 complete
 before Owner Merge and Verify Main.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from

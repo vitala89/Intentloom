@@ -121,8 +121,9 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L7 Protocol Final Layout awaits independent
-   review.** Ten remaining singleton modules now live in
+1. **P2.L7 Protocol Final Layout is on
+   [PR #789](https://github.com/vitala89/Intentloom/pull/789) and awaits
+   independent review.** Ten remaining singleton modules now live in
    their section 4 context directories. `./approved-apply`
    points at `./src/approved-apply/approved-apply.ts`.
    The protocol root holds the six section 4 files besides
