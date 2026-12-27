@@ -2,7 +2,7 @@ import type { HarnessRiskLevel } from "./harness-voting.js";
 import type {
   HarnessTerminalStatus,
   HarnessScenario,
-} from "./harness/harness-contracts.js";
+} from "./harness-contracts.js";
 
 export type HarnessScenarioCategory =
   "positive" | "negative" | "adversarial" | "regression";
