@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-27, P2.L5 protocol extension layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-extension-layout`.
+- **Objective:** Move the five protocol root extension
+  modules into `extension-lifecycle/` and `extension/` after
+  Verify Main on `4a4a62a9`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded five root extension files.
+  Incoming edges were three barrel re-exports. Stage B used
+  `git mv`, retargeted those edges and the contracts
+  specifiers, and removed 5 `loose-file` rows. Root
+  TypeScript files besides `index.ts` went from 32 to 27.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  topology and extension/security tests; `pnpm verify`
+  516/4068 passed, 3 skipped; `pnpm docs:build`;
+  `pnpm verify:staged`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  L6. Independent review pending.
+- **Next first action:** Independent review of the L5 pull
+  request. Do not merge or start L6–L7.
+
 ### 2026-12-27, P2.L4 protocol harness layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -315,31 +341,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #780](https://github.com/vitala89/Intentloom/pull/780).
   Do not merge or start R3.
-
-### 2026-12-25, P2.R1 application protocol import retarget
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-application-import-retarget`,
-  [PR #779](https://github.com/vitala89/Intentloom/pull/779).
-- **Objective:** Retarget application relative imports into
-  `packages/protocol/src` to Revision 4 section 6 package
-  specifiers after Verify Main on `86eaadfe`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded 259 relative sites in 121 files
-  to 29 protocol targets. Stage B replaced those specifiers
-  only. Imported symbols and type-only imports stay. The
-  32-key export map and frozen Neutron invariants stay.
-  Validator relative imports into protocol remain for R3.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm verify` 515/4058 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  R2–R4 or layout slices. Automatic Compatibility did not
-  start.
-- **Next first action:** Independent review of
-  [PR #779](https://github.com/vitala89/Intentloom/pull/779).
-  Do not merge or start R2.

@@ -679,8 +679,42 @@ remeasured barrel remains 126/136.
 `workspace-daemon-request.ts` remains 373/377.
 `cyclesForRoot` is empty with re-exports disabled and
 enabled. `collectDependencyReport` records zero protocol
-cycles and zero protocol layer violations. Layout slices
-L5–L7 have not started.
+cycles and zero protocol layer violations. L5 Stage B moved
+`extension-lifecycle.ts` into
+`packages/protocol/src/extension-lifecycle/` with `git mv`,
+beside the existing
+`extension-lifecycle/extension-lifecycle-contracts.ts`, and
+moved `extension-sandbox.ts`, `extension-update.ts`,
+`desktop-extension.ts`, and `external-skill-import.ts` into
+`packages/protocol/src/extension/`. It retargeted the
+incoming re-exports in `index.ts` to
+`./extension/desktop-extension.js`,
+`./extension/external-skill-import.js`, and
+`./extension-lifecycle/extension-lifecycle.js`, retargeted
+the outgoing `extension-lifecycle.ts` specifiers to
+`./extension-lifecycle-contracts.js`,
+`../extension/extension-update.js`, and
+`../extension/extension-sandbox.js`, retargeted the
+`extension-sandbox.ts` and `extension-update.ts` contracts
+specifiers to
+`../extension-lifecycle/extension-lifecycle-contracts.js`,
+and removed the five `loose-file` rows. No
+`extension/index.ts` or `extension-lifecycle/index.ts` was
+added. Function bodies, validation, serialization, public
+contracts, and dependencies stay. Family file sizes stay.
+The staged and pull-request quality checks keep the
+production-rename baseline inheritance from L2. The protocol
+root now holds 27 tracked TypeScript files besides
+`index.ts`, and 27 protocol `loose-file` exceptions remain.
+The 32-key export map and frozen Neutron topology stay. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+extension and security protocol tests passed. `pnpm verify`
+passed: 516 files, 4068 tests, 3 skipped. L5 awaits
+independent review. Layout slices L6–L7 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
