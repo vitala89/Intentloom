@@ -68,7 +68,7 @@ const packageExports = {
     "./src/neutron/mutation/verification/neutron-mutation-verification-retry-result.ts",
   "./neutron-mutation-verification-retry-rpc":
     "./src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.ts",
-  "./approved-apply": "./src/approved-apply.ts",
+  "./approved-apply": "./src/approved-apply/approved-apply.ts",
   "./jsonrpc": "./src/jsonrpc.ts",
   "./protocol-validation-error": "./src/protocol-validation-error.ts",
 } as const;

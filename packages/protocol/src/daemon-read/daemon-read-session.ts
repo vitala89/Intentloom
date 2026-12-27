@@ -1,7 +1,7 @@
 import type {
   ApprovedApplyExecutionResult,
   ApprovedApplyRequest,
-} from "../approved-apply.js";
+} from "../approved-apply/approved-apply.js";
 import type { AgentSessionItem } from "../agent-session/agent-session-item.js";
 import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
 import {

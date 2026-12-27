@@ -1,6 +1,6 @@
-import type { ApprovedApplyRequest } from "../approved-apply.js";
-import type { DaemonInfoRequest } from "../daemon.js";
-import type { ProjectDiffRequest } from "../diff.js";
+import type { ApprovedApplyRequest } from "../approved-apply/approved-apply.js";
+import type { DaemonInfoRequest } from "../daemon/daemon.js";
+import type { ProjectDiffRequest } from "../diff/diff.js";
 import {
   validateEngineeringConformanceReport,
   validateEngineeringWorkflowPolicy,
@@ -51,7 +51,7 @@ import {
   WORKFLOW_VARIANT_SUMMARY_METHOD,
 } from "../jsonrpc.js";
 import type { RequestId } from "../jsonrpc.js";
-import { projectHealthParams } from "../project-health-params.js";
+import { projectHealthParams } from "../project-health/project-health-params.js";
 import { ProtocolValidationError } from "../protocol-validation-error.js";
 import {
   isObject,

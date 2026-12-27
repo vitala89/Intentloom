@@ -1,4 +1,4 @@
-import type { ApprovedApplyPlan } from "../../approved-apply.js";
+import type { ApprovedApplyPlan } from "../../approved-apply/approved-apply.js";
 import type { NeutronMutationApproval } from "./approval/neutron-mutation-approval.js";
 import type { NeutronSessionState } from "../runtime/neutron-runtime.js";
 import type { NeutronMutationClass } from "./neutron-mutation-contracts.js";

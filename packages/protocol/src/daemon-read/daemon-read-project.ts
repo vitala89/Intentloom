@@ -1,6 +1,6 @@
 import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
 import { DOCTOR_METHOD, INSPECT_METHOD, PROTOCOL_VERSION } from "../jsonrpc.js";
-import { projectHealthParams } from "../project-health-params.js";
+import { projectHealthParams } from "../project-health/project-health-params.js";
 import { ProtocolValidationError } from "../protocol-validation-error.js";
 import {
   isObject,

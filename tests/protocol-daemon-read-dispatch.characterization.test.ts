@@ -84,7 +84,7 @@ const packageExports = {
     "./src/neutron/mutation/verification/neutron-mutation-verification-retry-result.ts",
   "./neutron-mutation-verification-retry-rpc":
     "./src/neutron/mutation/verification/neutron-mutation-verification-retry-rpc.ts",
-  "./approved-apply": "./src/approved-apply.ts",
+  "./approved-apply": "./src/approved-apply/approved-apply.ts",
   "./jsonrpc": "./src/jsonrpc.ts",
   "./protocol-validation-error": "./src/protocol-validation-error.ts",
 } as const;
@@ -95,7 +95,7 @@ const parsePath =
   "packages/protocol/src/daemon-read/daemon-read-dispatch-parse.ts";
 
 const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
-const dispatchMetrics = { effectiveCodeLines: 206, physicalLines: 212 };
+const dispatchMetrics = { effectiveCodeLines: 209, physicalLines: 215 };
 const parseMetrics = { effectiveCodeLines: 325, physicalLines: 332 };
 
 const baselineExportNames = JSON.parse(

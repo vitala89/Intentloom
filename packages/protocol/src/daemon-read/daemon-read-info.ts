@@ -6,13 +6,13 @@ import type {
   DaemonInfoResponse,
   DaemonInfoResult,
   DaemonLimits,
-} from "../daemon.js";
+} from "../daemon/daemon.js";
 import type {
   ProjectDiffChange,
   ProjectDiffRequest,
   ProjectDiffResponse,
   ProjectDiffResult,
-} from "../diff.js";
+} from "../diff/diff.js";
 import type { RequestId } from "../jsonrpc.js";
 import {
   DAEMON_INFO_METHOD,

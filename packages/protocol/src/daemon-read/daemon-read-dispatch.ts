@@ -1,5 +1,8 @@
-import type { DaemonInfoRequest, DaemonInfoResponse } from "../daemon.js";
-import type { ProjectDiffRequest, ProjectDiffResponse } from "../diff.js";
+import type {
+  DaemonInfoRequest,
+  DaemonInfoResponse,
+} from "../daemon/daemon.js";
+import type { ProjectDiffRequest, ProjectDiffResponse } from "../diff/diff.js";
 import type {
   QualityCatalogRequest,
   QualityCatalogResponse,
