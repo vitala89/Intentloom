@@ -3,7 +3,7 @@ import type {
   ExternalQualityPackSourceKind,
 } from "./external-pack-import.js";
 import { ProtocolValidationError } from "../protocol-validation-error.js";
-import { isObject } from "../workspace-daemon-request-helpers.js";
+import { isObject } from "../workspace/workspace-daemon-request-helpers.js";
 
 export type ExternalSpecializedPackPreviewStatus =
   "ready-for-review" | "rejected";

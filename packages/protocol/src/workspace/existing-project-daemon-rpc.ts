@@ -1,10 +1,10 @@
 import {
   PROTOCOL_VERSION,
   EXISTING_PROJECT_WORKSPACE_PREPARE_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
 import type { ExistingProjectScanScope } from "./existing-project-workspace.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 
 export type ExistingProjectViewmodelPayload = Readonly<Record<string, unknown>>;
 

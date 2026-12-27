@@ -5,7 +5,7 @@ import {
 } from "../jsonrpc.js";
 import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
 import { ProtocolValidationError } from "../protocol-validation-error.js";
-import { stringValue } from "../workspace-daemon-request-helpers.js";
+import { stringValue } from "../workspace/workspace-daemon-request-helpers.js";
 import { ADOPTION_PREVIEW_IDENTITY_PATTERN } from "./adoption-plan.js";
 import { parseSelectedAdoptionDecisions } from "./adoption-decision-parse.js";
 import type { SelectedAdoptionDecision } from "./adoption-decision.js";

@@ -94,7 +94,7 @@ import type {
 import {
   parseWorkspaceSliceDaemonRequest,
   type WorkspaceSliceDaemonRequest,
-} from "./workspace-slice-daemon-parse.js";
+} from "./workspace/workspace-slice-daemon-parse.js";
 import type { SpecializedPacksChecksResponse } from "./engineering-quality/specialized-daemon-rpc.js";
 import { ProtocolValidationError } from "./protocol-validation-error.js";
 import {
@@ -103,7 +103,7 @@ import {
   parseFoundationAnswer,
   positiveInteger,
   stringValue,
-} from "./workspace-daemon-request-helpers.js";
+} from "./workspace/workspace-daemon-request-helpers.js";
 
 export type WorkspaceDaemonRequest =
   | SpecializedPacksChecksRequest
@@ -145,8 +145,8 @@ export * from "./foundation/foundation-discovery.js";
 export * from "./foundation/foundation-blueprint.js";
 export * from "./foundation/foundation-scaffold.js";
 export * from "./foundation/foundation-scaffold-daemon-rpc.js";
-export * from "./existing-project-workspace.js";
-export * from "./existing-project-daemon-rpc.js";
+export * from "./workspace/existing-project-workspace.js";
+export * from "./workspace/existing-project-daemon-rpc.js";
 export * from "./adoption/adoption-plan.js";
 export * from "./adoption/adoption-plan-daemon-rpc.js";
 export * from "./adoption/adoption-decision.js";
@@ -161,12 +161,12 @@ export * from "./adoption/adoption-approval-daemon-rpc.js";
 export * from "./adoption/adoption-apply.js";
 export * from "./adoption/adoption-apply-parse.js";
 export * from "./adoption/adoption-apply-daemon-rpc.js";
-export * from "./feature-intent-workspace.js";
-export * from "./feature-intent-daemon-rpc.js";
-export * from "./bounded-execution-workspace.js";
-export * from "./bounded-execution-daemon-rpc.js";
-export * from "./continuous-loop-workspace.js";
-export * from "./continuous-loop-daemon-rpc.js";
+export * from "./workspace/feature-intent-workspace.js";
+export * from "./workspace/feature-intent-daemon-rpc.js";
+export * from "./workspace/bounded-execution-workspace.js";
+export * from "./workspace/bounded-execution-daemon-rpc.js";
+export * from "./workspace/continuous-loop-workspace.js";
+export * from "./workspace/continuous-loop-daemon-rpc.js";
 export * from "./neutron/session/neutron-session-rpc.js";
 export * from "./neutron/graph/neutron-graph-rpc.js";
 export * from "./neutron/mutation/review/neutron-mutation-review-rpc.js";
@@ -176,9 +176,9 @@ export * from "./neutron/mutation/status/neutron-mutation-status-rpc.js";
 export * from "./neutron/mutation/status/neutron-mutation-status-result.js";
 export * from "./neutron/mutation/verification/neutron-mutation-verification-retry-rpc.js";
 export * from "./neutron/mutation/verification/neutron-mutation-verification-retry-result.js";
-export * from "./workspace-slice-daemon-parse.js";
+export * from "./workspace/workspace-slice-daemon-parse.js";
 export { ProtocolValidationError } from "./protocol-validation-error.js";
-export { WORKSPACE_DAEMON_REQUEST_METHODS } from "./workspace-daemon-methods.js";
+export { WORKSPACE_DAEMON_REQUEST_METHODS } from "./workspace/workspace-daemon-methods.js";
 
 export function parseWorkspaceDaemonRequest(
   value: Record<string, unknown>,

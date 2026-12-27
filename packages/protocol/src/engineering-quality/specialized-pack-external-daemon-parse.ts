@@ -5,7 +5,7 @@ import type {
 } from "./external-pack-import.js";
 import { QUALITY_PACK_ACTIVATION_SCHEMA_URN } from "./external-pack-import.js";
 import { ProtocolValidationError } from "../protocol-validation-error.js";
-import { isObject } from "../workspace-daemon-request-helpers.js";
+import { isObject } from "../workspace/workspace-daemon-request-helpers.js";
 
 const MAX_PAYLOAD = 2_000_000;
 const DIGEST = /^sha256:[a-f0-9]{64}$/u;

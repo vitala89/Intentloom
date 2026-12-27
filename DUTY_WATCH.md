@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-27, P2.L6 protocol workspace layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-workspace-layout`.
+- **Objective:** Move the eleven protocol root workspace
+  modules into `packages/protocol/src/workspace/` after
+  Verify Main on `e7b6aaa5`, leaving
+  `workspace-daemon-request.ts` at the root.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded eleven root workspace files.
+  Incoming edges included workspace-request re-exports,
+  Adoption helper imports, and daemon-read imports of the
+  root request union. Stage B used `git mv`, retargeted
+  those edges, and removed 11 `loose-file` rows. Root
+  TypeScript files besides `index.ts` went from 27 to 16.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  topology and workspace/adoption/bounded-execution/
+  continuous-loop tests; `pnpm verify` 516/4068 passed,
+  3 skipped; `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  L7. Independent review pending.
+- **Next first action:** Independent review of the L6 pull
+  request. Do not merge or start L7.
+
 ### 2026-12-27, P2.L5 protocol extension layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -311,35 +340,6 @@ month, newest first. They are history, not current authority.
   4060 passed, 3 skipped; `git diff --check`.
 - **Not completed / risks:** Owner merges only. Do not start
   R3–R4 or layout slices.
-- **Next first action:** Independent review of
-  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
-  Do not merge or start R3.
-
-### 2026-12-25, P2.R2 validator protocol import retarget
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-validator-import-retarget`,
-  [PR #780](https://github.com/vitala89/Intentloom/pull/780).
-- **Objective:** Retarget validator relative imports into
-  `packages/protocol/src` to Revision 4 section 6 package
-  specifiers after Verify Main on `220e71bf`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded 41 relative sites in 23 files
-  to 15 protocol targets. Stage B replaced those specifiers
-  only. Imported symbols and type-only imports stay. The
-  Neutron topology test accepts the protocol package
-  subpaths. The 32-key export map and frozen Neutron
-  invariants stay.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm verify` 515/4058 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  R3–R4 or layout slices. Automatic Compatibility did not
-  start.
 - **Next first action:** Independent review of
   [PR #780](https://github.com/vitala89/Intentloom/pull/780).
   Do not merge or start R3.

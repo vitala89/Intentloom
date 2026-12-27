@@ -121,18 +121,14 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L5 Protocol Extension Layout is on
-   [PR #787](https://github.com/vitala89/Intentloom/pull/787) and awaits
-   independent review.** `extension-lifecycle.ts` now lives in
-   `packages/protocol/src/extension-lifecycle/`, beside
-   `extension-lifecycle-contracts.ts`. `extension-sandbox.ts`,
-   `extension-update.ts`, `desktop-extension.ts`, and
-   `external-skill-import.ts` now live in
-   `packages/protocol/src/extension/`. Quality checks keep the
-   production-rename baseline inheritance from L2. L4
-   merged as
-   [PR #786](https://github.com/vitala89/Intentloom/pull/786) on
-   `4a4a62a9`. Verify Main on that SHA succeeded for CodeQL,
+1. **P2.L6 Protocol Workspace Layout awaits independent
+   review.** Eleven root workspace modules now live in
+   `packages/protocol/src/workspace/`.
+   `workspace-daemon-request.ts` stays at the protocol
+   root. Quality checks keep the production-rename
+   baseline inheritance from L2. L5 merged as
+   [PR #787](https://github.com/vitala89/Intentloom/pull/787) on
+   `e7b6aaa5`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, Desktop Rust, and local
    `pnpm verify`. Automatic Compatibility did not start and is
    not treated as passed.
@@ -148,8 +144,8 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently verified.
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   Do not start L6–L7, P3 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge L5 from this
+   Do not start L7, P3 through P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge L6 from this
    agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the

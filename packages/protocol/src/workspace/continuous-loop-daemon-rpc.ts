@@ -2,9 +2,9 @@ import {
   PROTOCOL_VERSION,
   CONTINUOUS_LOOP_WORKSPACE_PREPARE_METHOD,
   CONTINUOUS_LOOP_WORKSPACE_EXECUTE_METHOD,
-} from "./jsonrpc.js";
-import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "./jsonrpc.js";
-import { ProtocolValidationError } from "./protocol-validation-error.js";
+} from "../jsonrpc.js";
+import type { JsonRpcRequest, JsonRpcSuccess, RequestId } from "../jsonrpc.js";
+import { ProtocolValidationError } from "../protocol-validation-error.js";
 import type {
   ContinuousLoopChangeKind,
   ContinuousLoopSnapshot,

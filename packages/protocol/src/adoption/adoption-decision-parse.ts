@@ -4,7 +4,10 @@ import {
   MAX_ADOPTION_PLAN_ENTRIES,
   parseAdoptionPreviewItem,
 } from "./adoption-plan.js";
-import { isObject, stringValue } from "../workspace-daemon-request-helpers.js";
+import {
+  isObject,
+  stringValue,
+} from "../workspace/workspace-daemon-request-helpers.js";
 import {
   ADOPTION_DECISION_INVALID_REASONS,
   ADOPTION_DECISION_KINDS,
