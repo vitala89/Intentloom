@@ -561,8 +561,32 @@ remeasured barrel remains 126/136.
 `workspace-daemon-request.ts` remains 373/377.
 `cyclesForRoot` is empty with re-exports disabled and
 enabled. `collectDependencyReport` records zero protocol
-cycles and zero protocol layer violations. Layout slices
-L4–L7 have not started.
+cycles and zero protocol layer violations. L4 Stage B moved
+those seven files into `packages/protocol/src/harness/`
+with `git mv`, beside the existing
+`harness/harness-contracts.ts`. It retargeted the incoming
+re-exports in `index.ts` to `./harness/harness.js` and
+`./harness/harness-adoption-gate.js`, retargeted the
+Foundation consumer to `../harness/harness-agent.js`,
+retargeted the outgoing `harness-contracts.ts` specifiers
+to `./harness-contracts.js`, and removed the seven
+`loose-file` rows. Intra-family `./harness-*.js` specifiers
+stay. No `harness/index.ts` was added. Function bodies,
+validation, serialization, public contracts, and
+dependencies stay. Family file sizes stay. The staged and
+pull-request quality checks keep the production-rename
+baseline inheritance from L2. The protocol root now holds
+32 tracked TypeScript files besides `index.ts`, and 32
+protocol `loose-file` exceptions remain. The 32-key export
+map and frozen Neutron topology stay. The remeasured barrel
+remains 126/136. `workspace-daemon-request.ts` remains
+373/377. `foundation-discovery.ts` remains 52/62.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+harness and foundation protocol tests passed. `pnpm verify`
+passed: 516 files, 4068 tests, 3 skipped. L4 awaits
+independent review. Layout slices L5–L7 have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).

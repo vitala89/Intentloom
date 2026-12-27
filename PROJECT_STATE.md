@@ -121,14 +121,14 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P2.L3 Protocol Inception Layout is on
-   [PR #785](https://github.com/vitala89/Intentloom/pull/785) and awaits
-   independent review.** Three root `inception*` files now live in
-   `packages/protocol/src/inception/`. Quality checks keep
-   the production-rename baseline inheritance from L2. L2
+1. **P2.L4 Protocol Harness Layout awaits independent
+   review.** Seven root `harness*.ts` files now live in
+   `packages/protocol/src/harness/`, beside
+   `harness-contracts.ts`. Quality checks keep the
+   production-rename baseline inheritance from L2. L3
    merged as
-   [PR #784](https://github.com/vitala89/Intentloom/pull/784) on
-   `1cab08f6`. Verify Main on that SHA succeeded for CodeQL,
+   [PR #785](https://github.com/vitala89/Intentloom/pull/785) on
+   `afaffea0`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, Desktop Rust, and local
    `pnpm verify`. Automatic Compatibility did not start and is
    not treated as passed.
@@ -144,8 +144,8 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently verified.
    Protocol Revision 4 remains the P2 design
    ([PR #727](https://github.com/vitala89/Intentloom/pull/727)).
-   Do not start L4–L7, P3 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge L3 from this
+   Do not start L5–L7, P3 through P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge L4 from this
    agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
