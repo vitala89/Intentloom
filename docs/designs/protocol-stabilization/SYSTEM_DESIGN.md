@@ -467,9 +467,127 @@ and enabled. `collectDependencyReport` records zero
 protocol cycles and zero protocol layer violations.
 Topology and the inception and foundation protocol tests
 passed. `pnpm verify` passed: 516 files, 4068 tests, 3
-skipped. L3 is on
-[PR #785](https://github.com/vitala89/Intentloom/pull/785)
-and awaits independent review. Layout slices L4–L7 have
+skipped. L3 merged as
+[PR #785](https://github.com/vitala89/Intentloom/pull/785) on
+`afaffea043f0ce8a21ce40eedb6903c824ae1ef3`. Verify Main on
+that SHA succeeded for CodeQL, Ubuntu Node 22, Documentation,
+Desktop Rust, and local `pnpm verify`. Automatic
+Compatibility did not start. The Owner authorized P2.L4 after
+that verification.
+
+L4 Stage A on `afaffea0` recorded the protocol root
+`harness*.ts` files. Local `pnpm verify` on that SHA passed:
+516 files, 4068 tests, 3 skipped. Hosted CI on `main` passed:
+CI run
+[52129427784](https://github.com/vitala89/Intentloom/actions/runs/52129427784),
+CodeQL run
+[52129427798](https://github.com/vitala89/Intentloom/actions/runs/52129427798),
+Documentation run
+[52129427886](https://github.com/vitala89/Intentloom/actions/runs/52129427886),
+and Desktop Rust run
+[52129427848](https://github.com/vitala89/Intentloom/actions/runs/52129427848).
+Section 4 names the root `harness*.ts` files, beside the
+existing `harness/harness-contracts.ts`. The tree on this SHA
+contains those seven root files. The protocol `loose-file`
+list also names those seven. L4 moves every existing root
+`harness*.ts` file. The protocol root holds 39 tracked
+TypeScript files besides `index.ts`. All 39 are on the
+`loose-file` list, including these seven:
+
+| File                       | Effective / physical |
+| -------------------------- | -------------------: |
+| `harness.ts`               |                6 / 6 |
+| `harness-adoption-gate.ts` |              22 / 25 |
+| `harness-agent.ts`         |              66 / 77 |
+| `harness-benchmark.ts`     |              61 / 78 |
+| `harness-scenarios.ts`     |              34 / 38 |
+| `harness-surfaces.ts`      |              29 / 31 |
+| `harness-voting.ts`        |              67 / 76 |
+
+`harness/harness-contracts.ts` already lives in `harness/`
+at 94/104 and stays there. No family file is over the 250-line
+preference. None has a quality-exception entry. L4 does not
+grow these files.
+
+No relative import from outside `packages/protocol/src`
+targets these files. Application, daemon, Desktop, and tests
+import the public names from `@intentloom/protocol`.
+`index.ts` re-exports `harness.ts` and
+`harness-adoption-gate.ts` and keeps
+`export * from "./workspace-daemon-request.js"`. Incoming
+protocol source edges:
+
+| Consumer                             | Kind          | Target                     |
+| ------------------------------------ | ------------- | -------------------------- |
+| `index.ts`                           | `export *`    | `harness.ts`               |
+| `index.ts`                           | `export *`    | `harness-adoption-gate.ts` |
+| `foundation/foundation-discovery.ts` | `import type` | `harness-agent.ts`         |
+
+Outgoing edges from the seven files stay inside the family,
+including the existing `harness/harness-contracts.ts`.
+`harness-agent.ts`, `harness-benchmark.ts`, and
+`harness-voting.ts` import nothing. No harness module imports
+`index.ts` or another workspace package.
+
+| From                       | Kind          | To                                                  |
+| -------------------------- | ------------- | --------------------------------------------------- |
+| `harness.ts`               | `export *`    | `harness/harness-contracts.ts`                      |
+| `harness.ts`               | `export *`    | `harness-agent.ts`                                  |
+| `harness.ts`               | `export *`    | `harness-voting.ts`                                 |
+| `harness.ts`               | `export *`    | `harness-scenarios.ts`                              |
+| `harness.ts`               | `export *`    | `harness-surfaces.ts`                               |
+| `harness.ts`               | `export *`    | `harness-benchmark.ts`                              |
+| `harness-adoption-gate.ts` | `import type` | `harness/harness-contracts.ts`                      |
+| `harness-scenarios.ts`     | `import type` | `harness-voting.ts`, `harness/harness-contracts.ts` |
+| `harness-surfaces.ts`      | `import type` | `harness/harness-contracts.ts`                      |
+
+Existing tests already lock the public harness contracts
+through `@intentloom/protocol`, including
+`tests/harness-protocol.test.ts`,
+`tests/harness-agent.test.ts`,
+`tests/harness-voting.test.ts`,
+`tests/harness-scenarios.test.ts`,
+`tests/harness-surfaces.test.ts`,
+`tests/harness-adoption-gate.test.ts`,
+`tests/harness-benchmark.test.ts`,
+`tests/harness-runner.test.ts`,
+`tests/cli-harness.test.ts`,
+`tests/mcp-harness-surfaces.test.ts`, and
+`tests/foundation-discovery.test.ts`. Topology still requires
+32 export keys, `export interface NeutronSubagentTaskRecord`,
+and `export * from "./workspace-daemon-request.js"`, and
+still forbids `index.ts` imports from `"./neutron/`. The
+remeasured barrel remains 126/136.
+`workspace-daemon-request.ts` remains 373/377.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. L4 Stage B moved
+those seven files into `packages/protocol/src/harness/`
+with `git mv`, beside the existing
+`harness/harness-contracts.ts`. It retargeted the incoming
+re-exports in `index.ts` to `./harness/harness.js` and
+`./harness/harness-adoption-gate.js`, retargeted the
+Foundation consumer to `../harness/harness-agent.js`,
+retargeted the outgoing `harness-contracts.ts` specifiers
+to `./harness-contracts.js`, and removed the seven
+`loose-file` rows. Intra-family `./harness-*.js` specifiers
+stay. No `harness/index.ts` was added. Function bodies,
+validation, serialization, public contracts, and
+dependencies stay. Family file sizes stay. The staged and
+pull-request quality checks keep the production-rename
+baseline inheritance from L2. The protocol root now holds
+32 tracked TypeScript files besides `index.ts`, and 32
+protocol `loose-file` exceptions remain. The 32-key export
+map and frozen Neutron topology stay. The remeasured barrel
+remains 126/136. `workspace-daemon-request.ts` remains
+373/377. `foundation-discovery.ts` remains 52/62.
+`cyclesForRoot` is empty with re-exports disabled and
+enabled. `collectDependencyReport` records zero protocol
+cycles and zero protocol layer violations. Topology and the
+harness and foundation protocol tests passed. `pnpm verify`
+passed: 516 files, 4068 tests, 3 skipped. L4 is on
+[PR #786](https://github.com/vitala89/Intentloom/pull/786)
+and awaits independent review. Layout slices L5–L7 have
 not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from

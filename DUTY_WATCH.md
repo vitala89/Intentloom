@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-27, P2.L4 protocol harness layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/protocol-harness-layout`,
+  [PR #786](https://github.com/vitala89/Intentloom/pull/786).
+- **Objective:** Move the protocol root `harness*.ts` files
+  into `packages/protocol/src/harness/` after Verify Main
+  on `afaffea0`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, Desktop Rust, and local `pnpm verify` on
+  `main`. Stage A recorded seven root `harness*.ts` files.
+  Incoming edges were two barrel re-exports and one
+  Foundation type import. Stage B used `git mv`, retargeted
+  those edges and the `harness-contracts.ts` specifiers,
+  and removed 7 `loose-file` rows. Root TypeScript files
+  besides `index.ts` went from 39 to 32.
+- **Validation:** `cyclesForRoot` both modes empty;
+  `collectDependencyReport` zero protocol cycles/layers;
+  topology and harness/foundation tests; `pnpm verify`
+  516/4068 passed, 3 skipped; `pnpm docs:build`;
+  `pnpm verify:staged`; `git diff --check`.
+- **Not completed / risks:** Owner merges only. Do not start
+  L5. Independent review pending.
+- **Next first action:** Independent review of
+  [PR #786](https://github.com/vitala89/Intentloom/pull/786).
+  Do not merge or start L5–L7.
+
 ### 2026-12-27, P2.L3 protocol inception layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -314,31 +343,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #779](https://github.com/vitala89/Intentloom/pull/779).
   Do not merge or start R2.
-
-### 2026-12-25, P2.S1 protocol package export map
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `cursor/protocol-package-export-map-996c`,
-  [PR #778](https://github.com/vitala89/Intentloom/pull/778).
-- **Objective:** Set the Revision 4 section 6 protocol
-  export map after Verify Main on `491bf600`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Added the 32-key map, preserved the eight existing
-  keys and targets, and kept `./approved-apply` on
-  `./src/approved-apply.ts`. Updated topology
-  `PACKAGE_EXPORTS` and characterization assertions.
-  All 32 targets exist and resolve. The 514 public runtime
-  names stay. No source files moved.
-- **Validation:** Topology and characterization suites;
-  `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm verify` 515/4058 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  R1. Automatic Compatibility did not start.
-- **Next first action:** Independent review of
-  [PR #778](https://github.com/vitala89/Intentloom/pull/778).
-  Do not merge or start R1.
