@@ -444,8 +444,31 @@ remeasured barrel remains 126/136.
 `workspace-daemon-request.ts` remains 373/377.
 `cyclesForRoot` is empty with re-exports disabled and
 enabled. `collectDependencyReport` records zero protocol
-cycles and zero protocol layer violations. L3 Stage B has
-not started. Layout slices L4–L7 have not started.
+cycles and zero protocol layer violations. L3 Stage B moved
+those three files into `packages/protocol/src/inception/`
+with `git mv`, retargeted the incoming re-exports and
+imports in `index.ts` and `workspace-daemon-request.ts`,
+retargeted the Foundation consumers to
+`../inception/inception.js`, retargeted the outgoing
+`jsonrpc.ts` edges to `../jsonrpc.js`, and removed the
+three `loose-file` rows. Intra-family `./inception.js`
+specifiers stay. No `inception/index.ts` was added.
+Function bodies, validation, serialization, public
+contracts, and dependencies stay.
+`inception-daemon-rpc.ts` remains 254/285. The staged and
+pull-request quality checks keep the production-rename
+baseline inheritance from L2. The protocol root now holds
+39 tracked TypeScript files besides `index.ts`, and 39
+protocol `loose-file` exceptions remain. The 32-key export
+map and frozen Neutron topology stay. The remeasured barrel
+remains 126/136. `workspace-daemon-request.ts` remains
+373/377. `cyclesForRoot` is empty with re-exports disabled
+and enabled. `collectDependencyReport` records zero
+protocol cycles and zero protocol layer violations.
+Topology and the inception and foundation protocol tests
+passed. `pnpm verify` passed: 516 files, 4068 tests, 3
+skipped. L3 awaits independent review. Layout slices L4–L7
+have not started.
 After every Stage B the implementation pull request verifies the real
 tree with `cyclesForRoot` and `collectDependencyReport` from
 [`scripts/check-dependencies.mjs`](../../../scripts/check-dependencies.mjs).
