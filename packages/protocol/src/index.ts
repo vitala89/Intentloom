@@ -39,15 +39,15 @@ export { QUALITY_REMEDIATION_PLAN_SCHEMA_URN, QUALITY_ORGANIZATION_CATALOG_SCHEM
 
 export * from "./jsonrpc.js";
 export * from "./daemon.js";
-export * from "./desktop-extension.js";
+export * from "./extension/desktop-extension.js";
 export * from "./diff.js";
 export * from "./inception/inception.js";
 export * from "./workspace-daemon-request.js";
 export * from "./harness/harness.js";
 export * from "./task-routing.js";
-export * from "./external-skill-import.js";
+export * from "./extension/external-skill-import.js";
 export * from "./harness/harness-adoption-gate.js";
-export * from "./extension-lifecycle.js";
+export * from "./extension-lifecycle/extension-lifecycle.js";
 export * from "./knowledge-provider.js";
 export * from "./approved-apply.js";
 export * from "./model-adapter.js";
