@@ -110,8 +110,8 @@ Approved Apply extraction merged as
 [PR #787](https://github.com/vitala89/Intentloom/pull/787)
 (`e7b6aaa5`). L6 workspace layout merged as
 [PR #788](https://github.com/vitala89/Intentloom/pull/788)
-(`655486b6`). L7 final layout awaits independent review.
-P3 through P6, Undo U4,
+(`655486b6`). L7 final layout merged as [PR #789](https://github.com/vitala89/Intentloom/pull/789).
+P2 is complete. P3 design is in review. P3 implementation, P4 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do

@@ -2,7 +2,7 @@
 
 [Packages stabilization index](README.md)
 
-**Present state (2026-12-25):** P1 is complete. P1A through P1K.17 have
+**Present state (2026-12-28):** P1 is complete. P1A through P1K.17 have
 merged. The final implementation is
 [PR #725](https://github.com/vitala89/Intentloom/pull/725) at `843a063`.
 The gate audit is
@@ -84,8 +84,8 @@ Approved Apply extraction merged as
 [PR #787](https://github.com/vitala89/Intentloom/pull/787)
 (`e7b6aaa5`). L6 workspace layout merged as
 [PR #788](https://github.com/vitala89/Intentloom/pull/788)
-(`655486b6`). L7 final layout awaits independent review.
-P3 through P6, Undo U4,
+(`655486b6`). L7 final layout merged as [PR #789](https://github.com/vitala89/Intentloom/pull/789).
+P2 is complete. P3 design is in review. P3 implementation, P4 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -419,8 +419,8 @@ Approved Apply extraction merged as
 [PR #787](https://github.com/vitala89/Intentloom/pull/787)
 (`e7b6aaa5`). L6 workspace layout merged as
 [PR #788](https://github.com/vitala89/Intentloom/pull/788)
-(`655486b6`). L7 final layout awaits independent review.
-P3 through P6, Undo U4,
+(`655486b6`). L7 final layout merged as [PR #789](https://github.com/vitala89/Intentloom/pull/789).
+P2 is complete. P3 design is in review. P3 implementation, P4 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
