@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3.B2 validator factory and semantic extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/validator-factory-semantic-extraction`.
+- **Objective:** Extract `createArtifactValidator` and the
+  nine named semantic checks after Verify Main on `c0732f0f`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust on `main`. Governance
+  passed on PR #792. Stage A locked accepted documents,
+  semantic codes, messages, field paths, order, policy,
+  lifecycle, and fail-closed skill references. Stage B
+  extracted the factory and semantic modules and kept the
+  229-name root re-export. Barrel went from 613/629 to
+  235/250. The barrel quality exception is removed.
+- **Validation:** focused characterization, semantic,
+  parser, skill, topology, and quality-baseline tests
+  passed; `cyclesForRoot` both modes empty; `pnpm verify`
+  523/4088 passed, 3 skipped; `pnpm verify:staged`;
+  `pnpm docs:build`; `git diff --check`. Factory 117/120.
+  Semantic leaf 345/355. `validateArtifact` is 76 lines.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start B3. Diagnostics remain on
+  the barrel until B3.
+- **Next first action:** Independent review of the B2
+  pull request. Do not merge or start B3.
+
 ### 2026-12-28, P3.B1 validator schema-catalog extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -311,32 +339,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #785](https://github.com/vitala89/Intentloom/pull/785).
   Do not merge or start L4–L7.
-
-### 2026-12-26, P2.L2 quality-gate rename inheritance
-
-- **Status:** partial. Review finding addressed on the L2
-  branch. Independent review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-foundation-layout`,
-  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
-- **Objective:** Restrict quality-baseline inheritance to
-  genuine renames of governed production sources. Keep the
-  Foundation layout. Do not start L3.
-- **Completed:** `scripts/previous-source-path.mjs` now
-  records only production-to-production Git renames. Copies
-  and non-production sources no longer inherit a baseline.
-  Foundation layout files stay. Quality limits and
-  exceptions stay.
-- **Validation:** Regression tests cover unchanged oversized
-  production renames, oversized growth, non-production
-  moves, and copies on staged and pull-request gates.
-  `pnpm verify` 516/4068 passed, 3 skipped;
-  `pnpm verify:staged`; `git diff --check`;
-  `validate-diff` against `332072cb`. Exact-head hosted
-  CI on `3e6edf70`, including Desktop SEA macOS, is
-  recorded on the pull request.
-- **Not completed / risks:** Owner merges only. Do not start
-  L3. Independent review pending.
-- **Next first action:** Independent review of
-  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
-  Do not merge or start L3–L7.
