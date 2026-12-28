@@ -86,8 +86,8 @@ Approved Apply extraction merged as
 [PR #788](https://github.com/vitala89/Intentloom/pull/788)
 (`655486b6`). L7 final layout merged as [PR #789](https://github.com/vitala89/Intentloom/pull/789).
 P2 is complete. P3 design merged as PR #790. P3.B0 merged as PR #791.
-P3.B1 merged as PR #792. P3.B2 awaits independent review.
-B3 and later P3 slices, P4 through P6, Undo U4,
+P3.B1 merged as PR #792. P3.B2 merged as PR #793. P3.B3 awaits
+independent review. S1 and later P3 slices, P4 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -423,8 +423,8 @@ Approved Apply extraction merged as
 [PR #788](https://github.com/vitala89/Intentloom/pull/788)
 (`655486b6`). L7 final layout merged as [PR #789](https://github.com/vitala89/Intentloom/pull/789).
 P2 is complete. P3 design merged as PR #790. P3.B0 merged as PR #791.
-P3.B1 merged as PR #792. P3.B2 awaits independent review.
-B3 and later P3 slices, P4 through P6, Undo U4,
+P3.B1 merged as PR #792. P3.B2 merged as PR #793. P3.B3 awaits
+independent review. S1 and later P3 slices, P4 through P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
