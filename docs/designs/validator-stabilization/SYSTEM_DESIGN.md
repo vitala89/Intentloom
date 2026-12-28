@@ -20,7 +20,7 @@ separate design pull request because the work changes the public module
 layout and the package export map. Validation results, diagnostic codes,
 error messages, rejection precedence, and public export names do not
 change.
-[Architecture](../../architecture/ARCHITECTURE.md#validator-neutron-layout)
+[Architecture](../../architecture/ARCHITECTURE.md#agent-and-neutron-boundary)
 keeps Neutron's validator tree as R4C. Names follow
 [Naming conventions](../../governance/NAMING_CONVENTIONS.md) and
 [Domain modeling](../../governance/DOMAIN_MODELING.md). Budgets are
@@ -29,7 +29,13 @@ sections 3 to 5. The program row is
 [P3](../../architecture/packages-stabilization/ratchets-and-completion.md#13-other-packages-not-modified-in-p1a).
 
 P2 protocol stabilization is recorded separately. This design does not
-reopen P2 slices.
+reopen P2 slices. P2 closure evidence stays in the
+[protocol design](../protocol-stabilization/SYSTEM_DESIGN.md). On
+`main` at `3a2a2e4a`, Verify Main passed CodeQL, Ubuntu Node 22,
+Documentation, Desktop Rust, and local `pnpm verify`. Automatic
+Compatibility did not start and is not treated as passed. Desktop SEA
+macOS on [PR #789](https://github.com/vitala89/Intentloom/pull/789)
+cancelled with `runner_id` 0 and is not treated as passed.
 
 ## 1. Problem, scope, and acceptance
 
@@ -286,9 +292,11 @@ Artifact `validate()` checks run in this order:
 `missing-source-attribution`, `stale-generated-checksum`.
 
 `createArtifactValidator` fails closed on a missing or invalid schema
-catalog: `schema-catalog-missing`, `schema-catalog-invalid`, or
-`schema-reference-not-local`. Schema `$ref` values that are not local
-are rejected before compile.
+catalog. A missing, unreadable, or invalid schema file currently
+throws `schema-catalog-invalid`. A non-local `$ref` throws
+`schema-reference-not-local`. `schema-catalog-missing` is declared on
+`SchemaCatalogError` and is not thrown on this baseline. Schema `$ref`
+values that are not local are rejected before compile.
 
 ## 4. Domain ownership and source layout
 
@@ -424,18 +432,106 @@ flowchart BT
 ```
 
 Application currently imports
-`neutron/runtime/neutron-runtime-helpers.ts`. That module is private
-R4C implementation. R1 retargets that consumer onto the public Neutron
-runtime or mutation subpath that already exposes the needed validator,
-or onto a same-package public helper already re-exported by the root.
-It does not add a `./neutron-runtime-helpers` key.
+`neutron/runtime/neutron-runtime-helpers.ts` from
+`packages/application/src/neutron/tools/neutron-tool-authorization.ts`.
+That module is private R4C implementation. R1 replaces those four
+imports. It does not add a `./neutron-runtime-helpers` key and does
+not re-export the private helpers from `./neutron-runtime`.
+
+### Exact replacement for the four private helper imports
+
+Measured on this design branch by importing the live package
+surfaces:
+
+| Symbol      | Used for                                                                | Public availability                                                                                                                                   | Exact R1 replacement                                                    |
+| ----------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `isObject`  | Reject a non-object invocation with `tool invocation must be an object` | Function on `@intentloom/validator` and `@intentloom/validator/engineering-assessment`. Undefined on `./neutron-runtime` and `./engineering-quality`. | Import `isObject` from `@intentloom/validator/engineering-assessment`.  |
+| `nonEmpty`  | Require a non-empty string field                                        | Undefined on the root, `./neutron-runtime`, `./engineering-assessment`, and `./engineering-quality`.                                                  | Copy the current helper body into a private application module.         |
+| `finiteInt` | Require a non-negative integer `timeoutMs`                              | Same: undefined on those four public surfaces.                                                                                                        | Copy the current helper body into that same private application module. |
+| `oneOf`     | Require `toolName` to be one of `NEUTRON_READ_ONLY_TOOLS`               | Same: undefined on those four public surfaces.                                                                                                        | Copy the current helper body into that same private application module. |
+
+`neutron-runtime-helpers.ts` re-exports `isObject` from
+`engineering-assessment/common.ts`. Runtime identity checks on this
+branch show that the helper `isObject`, the assessment `isObject`, the
+assessment-subpath `isObject`, and the root `isObject` are the same
+function. The current predicate is
+`typeof value === "object" && value !== null && !Array.isArray(value)`.
+Objects return `true`. Arrays, `null`, `undefined`, and strings return
+`false`.
+
+The three unpublished helpers keep these current bodies and messages.
+R1 copies the bodies. It does not rewrite the checks.
+
+```ts
+export function nonEmpty(value: unknown, field: string): string {
+  if (typeof value !== "string" || value.length === 0) {
+    throw new Error(`${field} must be a non-empty string`);
+  }
+  return value;
+}
+
+export function finiteInt(value: unknown, field: string): number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+    throw new Error(`${field} must be a non-negative integer`);
+  }
+  return value;
+}
+
+export function oneOf<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  field: string,
+): T {
+  if (!allowed.includes(value as T)) {
+    throw new Error(`${field} must be one of ${allowed.join(", ")}`);
+  }
+  return value as T;
+}
+```
+
+Current edge results that R1 must keep: `nonEmpty(" ", field)` returns
+`" "`; `finiteInt(0, field)` returns `0`; `oneOf` rejects a non-member
+and a non-string with the same `must be one of` message. Whitespace-only
+strings stay accepted because the current helper checks only type and
+length.
+
+R1 Stage B creates
+`packages/application/src/neutron/tools/neutron-tool-invocation-parse.ts`.
+The name matches the existing `neutron-tool-*` siblings. That file owns
+the private `nonEmpty`, `finiteInt`, and `oneOf` copies above. Forecast:
+about 28 effective and 32 physical lines; largest function `oneOf` 8.
+The new file imports nothing from `packages/validator/src/index.ts` and
+nothing from the private Neutron helper module.
+`neutron-tool-authorization.ts` then imports `isObject` from
+`@intentloom/validator/engineering-assessment` and the three local
+helpers from the new application module.
+
+`validateNeutronToolInvocationRecord` keeps this order: `isObject`, then
+`invocationId`, `toolName`, `root`, `sessionId`, `argumentsJson`, and
+`timeoutMs`. `routeNeutronToolInvocation` still parses first. A parse
+throw still becomes a malformed-invocation failure and still does not
+dispatch. After a successful parse, authorization stays: cancel, session
+binding, lifecycle, deadline, argument size, read-only tool, and
+capabilities. A parse or authorization failure still throws inside the
+authorizer and still fails closed at the router.
+
+R1 Stage A keeps
+`tests/neutron-tool-router.characterization.test.ts` executable,
+including `rejects a malformed invocation envelope` and
+`rejects an unknown tool without dispatch`. Stage A also locks the
+invocation rejection messages for a non-object value, an empty string
+field, a negative `timeoutMs`, and a `toolName` outside
+`NEUTRON_READ_ONLY_TOOLS`.
+
+Publishing `nonEmpty`, `finiteInt`, or `oneOf` would change the
+229-name root export set and the R4C private-helper rule. Copying
+`isObject` into application would duplicate a public function that is
+already the same implementation. Both alternatives are rejected.
 
 Tests that import `index.ts` by relative path move to
-`@intentloom/validator`. Tests that import `markdown-links.ts` keep a
-filesystem assertion or import through the artifact-validation module
-only if that module already exports `findMarkdownLinkTargets`. The
-helper stays unpublished. The checker-execution test moves to
-`@intentloom/validator/engineering-quality`.
+`@intentloom/validator`. The checker-execution test moves to
+`@intentloom/validator/engineering-quality`. Markdown-link tests stay
+behavioral; see B0 below.
 
 ## 6. Public subpaths
 
@@ -528,26 +624,30 @@ new root file.
 
 Shared Stage A for a retarget slice: `pnpm typecheck` on the
 baseline. Stage B: replace relative `packages/validator/src` imports
-with the subpath specifier. No other edit.
+with the subpath specifier. R1 also performs the four helper
+replacements in section 5. `markdown-links.ts` stays unpublished, so
+R2 leaves `tests/markdown-link-targets.test.ts` on a relative import
+of the B0 module path and keeps every behavioral assertion. No other
+edit.
 
 Every slice runs `cyclesForRoot` (import-only and re-export-inclusive)
 and `collectDependencyReport` after Stage B. Any validator SCC or
 layer violation blocks the merge.
 
-| Slice | Work                                                                      | Depends on |
-| ----- | ------------------------------------------------------------------------- | ---------- |
-| B0    | Extract parse helpers and `markdown-links.ts` into `artifact-validation/` | —          |
-| B1    | Extract schema-catalog load, `SchemaCatalogError`, and structural mapping | B0         |
-| B2    | Split `createArtifactValidator` semantic checks in current order          | B0, B1     |
-| B3    | Extract remaining `index.ts` diagnostics and capability grant             | B0, B2     |
-| S1    | Set `exports` to the section 6 map and update topology                    | B3         |
-| R1    | Retarget application relative imports, including the private helper       | S1         |
-| R2    | Retarget test relative imports                                            | S1         |
-| L1    | Move foundation and related contract modules                              | R1, R2     |
-| L2    | Move inception modules                                                    | L1         |
-| L3    | Move harness modules                                                      | L2         |
-| L4    | Move extension modules                                                    | L3         |
-| L5    | Move remaining singleton root modules and drop loose-file rows            | L4         |
+| Slice | Work                                                                              | Depends on |
+| ----- | --------------------------------------------------------------------------------- | ---------- |
+| B0    | Extract parse helpers, issue helpers, and `markdown-links.ts`                     | —          |
+| B1    | Extract schema-catalog load, `SchemaCatalogError`, and structural mapping         | B0         |
+| B2    | Split `createArtifactValidator` semantic checks in current order                  | B0, B1     |
+| B3    | Extract remaining `index.ts` diagnostics and capability grant                     | B0, B2     |
+| S1    | Set `exports` to the section 6 map and update topology                            | B3         |
+| R1    | Retarget application relative imports and replace the four private helper imports | S1         |
+| R2    | Retarget test relative imports                                                    | S1         |
+| L1    | Move foundation and related contract modules                                      | R1, R2     |
+| L2    | Move inception modules                                                            | L1         |
+| L3    | Move harness modules                                                              | L2         |
+| L4    | Move extension modules                                                            | L3         |
+| L5    | Move remaining singleton root modules and drop loose-file rows                    | L4         |
 
 Order: B0 to B3, then S1, R1, R2, L1 to L5.
 
@@ -555,6 +655,137 @@ B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
 orchestrator must still be split by named semantic checks so no
 resulting function exceeds 80 lines. The leaf files stay under 400 / 700. Check order in section 3 stays.
+
+No B0–B3 destination file imports `packages/validator/src/index.ts`.
+The barrel re-exports those leaves. A leaf that imported the barrel
+would recreate a cycle and fail VR-05.
+
+### B0 destinations
+
+| Destination                                        | Ownership                                                                                                | Depends on                         | Forecast effective / physical | Largest function                  |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------- | --------------------------------- |
+| `artifact-validation/artifact-validation-issue.ts` | `issue`, `invalidResult`                                                                                 | `artifact-validation-contracts.ts` | 35 / 42                       | `invalidResult` 16                |
+| `artifact-validation/artifact-validation-parse.ts` | `ParserFailure`, `documentDepth`, `parseYaml`, `skillParts`, `safeParse`, document size and depth limits | `yaml`, contracts                  | 80 / 95                       | `safeParse` 17                    |
+| `artifact-validation/markdown-links.ts`            | `findMarkdownLinkTargets`, moved from root `markdown-links.ts`                                           | none                               | 34 / 63                       | `findMarkdownLinkTargets` 33 / 43 |
+
+Measured current sizes used for those forecasts: `issue` 7,
+`invalidResult` 16, `safeParse` 17, `documentDepth` 13, `parseYaml` 16,
+`skillParts` 5, and `markdown-links.ts` 34 effective / 63 physical.
+
+B0 edges: parse imports contracts and `yaml`; issue imports contracts;
+markdown-links imports nothing. None of the three leaves imports
+`index.ts`. `index.ts` imports the three leaves and keeps the public
+functions. `invalidResult` currently reads `schemaIds`, which stay in
+`index.ts` until B1. B0 therefore passes the already computed
+`schemaId` into private `invalidResult`. The public
+`ArtifactValidationResult.schemaId` value stays
+`schemaIds[input.artifactType]`. The issue leaf does not import the
+barrel to read `schemaIds`.
+
+B0 Stage A keeps `tests/markdown-link-targets.test.ts` as an executable
+behavioral suite. Stage B updates the test import and the `index.ts`
+import to the moved module. The suite keeps:
+
+- all fourteen reference-regex equivalence cases, including empty,
+  whitespace-only, titled, adjacent, nested-looking, and unterminated
+  links;
+- the CodeQL `js/polynomial-redos` attack shape
+  `"](" + "](!".repeat(50_000)`, expecting `[]` in under 1,000 ms;
+- the no-closing-paren shape `"[x](" + " ".repeat(200_000)`, expecting
+  `[]` in under 1,000 ms.
+
+Do not replace those assertions with a filesystem existence check.
+Do not run the polynomial reference regex on the pathological inputs.
+
+B0 also characterizes parse failures: `document-too-large`,
+`json-malformed`, `yaml-malformed`, `yaml-duplicate-key`,
+`yaml-unsafe-tag`, `skill-frontmatter-malformed`, `document-cycle`,
+and `document-too-deep`.
+
+### B1 destinations
+
+| Destination                                                 | Ownership                                                                            | Depends on                                                       | Forecast effective / physical | Largest function |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------- | ---------------- |
+| `artifact-validation/artifact-validation-schema-catalog.ts` | `SchemaCatalogError`, schema ids and files, catalog load, `fieldPath`, `schemaIssue` | `ajv`, `node:fs/promises`, `node:path`, issue helpers, contracts | 130 / 150                     | catalog load 36  |
+
+B1 edges: schema-catalog imports issue helpers and contracts. It does
+not import `index.ts`. `index.ts` re-exports `SchemaCatalogError` and
+calls the catalog loader from `createArtifactValidator`.
+
+B1 Stage A fixtures: missing schema file currently
+`schema-catalog-invalid`, invalid JSON schema `schema-catalog-invalid`,
+non-local `$ref` `schema-reference-not-local`, then Ajv structural
+mapping for `additionalProperties`, `required`, `type`, and other
+keywords. Error sort order stays `fieldPath:keyword`. Stage A records
+that `schema-catalog-missing` is declared and unused. B1 does not start
+throwing that unused code.
+
+### B2 destinations
+
+| Destination                                           | Ownership                              | Depends on                                        | Forecast effective / physical | Largest function                    |
+| ----------------------------------------------------- | -------------------------------------- | ------------------------------------------------- | ----------------------------- | ----------------------------------- |
+| `artifact-validation/artifact-validation-factory.ts`  | `createArtifactValidator` orchestrator | parse, issue, schema-catalog, semantic, contracts | 110 / 125                     | `validate` about 74 after the split |
+| `artifact-validation/artifact-validation-semantic.ts` | named semantic checks in current order | parse, issue, markdown-links, contracts           | 290 / 310                     | `validateAgentSkillSemantics` 66    |
+
+B2 edges: factory imports parse, issue, schema-catalog, and semantic.
+Semantic imports `skillParts` from parse, `findMarkdownLinkTargets`
+from `markdown-links.ts`, and the issue helpers. Neither file imports
+`index.ts`. Agent-skill semantics currently call both of those B0
+leaves; omitting either edge would send the extracted module back to
+the barrel or change skill-reference collection.
+
+Named semantic functions, in the current call order. The numbers are
+the current `index.ts` block sizes that Stage A measures:
+
+1. `validateAifConfigSemantics` (43)
+2. `validateMetadataDestinationSemantics` (24)
+3. `validateManifestDuplicateSemantics` (18)
+4. `validateContextPackSemantics` (17)
+5. `validateLifecycleTransitionSemantics` (59)
+6. `validateFeatureBriefReferenceSemantics` (12)
+7. `validateRelatedFeatureSemantics` (21)
+8. `validateRelatedFilesSemantics` (17)
+9. `validateAgentSkillSemantics` (66 effective / 67 physical)
+
+The current `validate` method is 352 effective lines. Removing those
+nine blocks leaves about 74 lines in the orchestrator, which is inside
+the 80-line function budget.
+
+B2 Stage A fixtures: one accepted document per artifact type, then one
+rejected document per semantic code in section 3, including
+`profile-unsupported`, `adapter-capability-unsupported`,
+`workflow-unsupported`, `metadata-duplicate-destination`,
+`manifest-duplicate-adapter`, `manifest-duplicate-source`,
+`context-path-set-overlap`, `lifecycle-transition-invalid`,
+`feature-reference-missing`, `related-file-missing`,
+`skill-directory-name-mismatch`, the aif-catalog section and
+non-trigger codes, and `skill-reference-escape`. Existing
+`tests/schema-validation.test.ts`, `tests/semantic-validation.test.ts`,
+and `tests/parser-security.test.ts` count when they already lock the
+same code and message.
+
+### B3 destinations
+
+| Destination                                              | Ownership                                                                                                                                                                                                                        | Depends on                                | Forecast effective / physical | Largest function      |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------------- | --------------------- |
+| `artifact-validation/artifact-validation-diagnostics.ts` | `ArtifactValidationError`, `validateSkillSet`, `Diagnostic`, `validateSkillDocuments`, `validateConfigDocument`, `validateGeneratedFiles`, `validateManifest`, `validateCanonicalReferences`, `validateExtensionCapabilityGrant` | factory, issue, core, protocol, contracts | 220 / 250                     | `validateSkillSet` 38 |
+
+Measured current sizes: `ArtifactValidationError` 8, `validateSkillSet`
+38, `validateSkillDocuments` 26, `validateConfigDocument` 13,
+`validateGeneratedFiles` 37, `validateManifest` 16,
+`validateCanonicalReferences` 14, `validateExtensionCapabilityGrant` 35.
+
+B3 edges: diagnostics imports the factory, issue helpers, contracts,
+`@intentloom/core`, and `@intentloom/protocol`. It does not import
+parse helpers or `index.ts`. After B3, `index.ts` is a re-export barrel
+plus the remaining star exports.
+
+B3 Stage A fixtures: `tests/validator.test.ts` cases for duplicate and
+malformed skills, invalid config, conflicting destinations, and broken
+canonical references; generated-file order `path-traversal`,
+`conflicting-destination`, `missing-source-attribution`,
+`stale-generated-checksum`; capability-grant cases for undeclared
+filesystem, process, and network grants.
 
 L5 leaves the four section 4 root files besides `index.ts`. Because
 that count is at most eight, L5 removes every validator `loose-file`
@@ -572,17 +803,20 @@ flowchart LR
 
 ## 9. Alternatives
 
-| Option                                                      | Result                                                                                        |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Add subpaths and leave `index.ts` in place                  | Relative imports can move, and the barrel stays at 787 lines. Rejected. VR-01 fails.          |
-| Thin the barrel and leave the 41 loose root files           | Meets the line budget and misses the source layout. Rejected. VR-02 fails.                    |
-| Publish `neutron-runtime-helpers` as a subpath              | Widens the public surface and breaks the private-helper topology rule. Rejected.              |
-| Move Neutron files into new directories                     | Breaks the R4C allowlists. Rejected.                                                          |
-| Drop currently public helper names                          | Changes the export-name set. Rejected. VR-01 fails.                                           |
-| Give every extracted module a package subpath               | Unnecessary public surface. Rejected. Only uncovered public relative-import targets get keys. |
-| Split every residual function over 80 lines in this program | Larger than the barrel gate and touches frozen Neutron validators. Deferred.                  |
-| Keep `createArtifactValidator` as one extracted function    | The leaf would ship a 395-line function. Rejected.                                            |
-| This sequence                                               | Barrel split first, then export map, retarget, and layout. Proposed.                          |
+| Option                                                                  | Result                                                                                        |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Add subpaths and leave `index.ts` in place                              | Relative imports can move, and the barrel stays at 787 lines. Rejected. VR-01 fails.          |
+| Thin the barrel and leave the 41 loose root files                       | Meets the line budget and misses the source layout. Rejected. VR-02 fails.                    |
+| Publish `neutron-runtime-helpers` as a subpath                          | Widens the public surface and breaks the private-helper topology rule. Rejected.              |
+| Move Neutron files into new directories                                 | Breaks the R4C allowlists. Rejected.                                                          |
+| Re-export `nonEmpty`, `finiteInt`, and `oneOf` from `./neutron-runtime` | Changes the public Neutron surface and the 229-name set. Rejected. VR-01 and R4C fail.        |
+| Import the private helper from application after R1                     | Leaves a relative import into validator `src`. Rejected. VR-07 fails.                         |
+| Replace markdown-link tests with a filesystem assertion                 | Drops the ReDoS and equivalence checks. Rejected.                                             |
+| Drop currently public helper names                                      | Changes the export-name set. Rejected. VR-01 fails.                                           |
+| Give every extracted module a package subpath                           | Unnecessary public surface. Rejected. Only uncovered public relative-import targets get keys. |
+| Split every residual function over 80 lines in this program             | Larger than the barrel gate and touches frozen Neutron validators. Deferred.                  |
+| Keep `createArtifactValidator` as one extracted function                | The leaf would ship a 395-line function. Rejected.                                            |
+| This sequence                                                           | Barrel split first, then export map, retarget, and layout. Proposed.                          |
 
 ## 10. Security, validation semantics, and accessibility
 
@@ -625,12 +859,21 @@ Stage A characterization, added only after this design is approved:
   message, and order;
 - generated-file diagnostic order;
 - schema catalog error codes;
-- Neutron topology, unchanged until S1 updates `PACKAGE_EXPORTS`.
+- Neutron topology, unchanged until S1 updates `PACKAGE_EXPORTS`;
+- `tests/markdown-link-targets.test.ts` fourteen equivalence cases and
+  both ReDoS timing checks, kept executable through B0 and later
+  layout; B0 does not replace those assertions with a filesystem
+  existence check;
+- `tests/neutron-tool-router.characterization.test.ts` fail-closed
+  malformed-invocation and authorization cases, kept executable
+  through R1, plus the invocation helper messages named in section 5.
 
 Existing tests count when they already lock the same message:
 `tests/validator.test.ts`, `tests/schema-catalog.test.ts`,
 `tests/schema-validation.test.ts`, `tests/semantic-validation.test.ts`,
-`tests/parser-security.test.ts`, and the Neutron validator suites.
+`tests/parser-security.test.ts`, `tests/markdown-link-targets.test.ts`,
+`tests/neutron-tool-router.characterization.test.ts`, and the Neutron
+validator suites.
 
 ## 12. SWOT, RACI, RAID, and Owner decision
 
@@ -683,15 +926,15 @@ Status: open until P3 completes.
 ```
 
 ```text
-Risk: Application keeps importing neutron-runtime-helpers after R1.
-Cause: The helper is private and currently has one application consumer.
-Potential impact: VR-07 fails, or a new public helper key appears.
-Likelihood: medium if R1 treats the helper as a subpath target.
-Severity: medium
-Mitigation: Retarget to an existing public Neutron validator. Do not add a key.
+Risk: Application keeps importing neutron-runtime-helpers after R1, or R1 changes helper messages.
+Cause: The helper is private. Only `isObject` is publicly exported.
+Potential impact: VR-07 fails, a new public helper key appears, or tool authorization accepts a payload it used to reject.
+Likelihood: medium if R1 treats the helper as a subpath target or rewrites a copied check.
+Severity: high
+Mitigation: Import public `isObject` from `./engineering-assessment`. Copy `nonEmpty`, `finiteInt`, and `oneOf` with the current bodies. Keep the router characterization tests.
 Contingency: Revert R1.
 Responsible: Independent reviewer.
-Trigger: A new validator export key or a remaining relative helper import.
+Trigger: A new validator export key, a remaining relative helper import, or a changed invocation rejection.
 Status: open until R1 merges.
 ```
 

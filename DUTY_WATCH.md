@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3A validator design revision
+
+- **Status:** partial. Design revision on branch; independent
+  review pending. No merge from this agent. No P3
+  implementation.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p3-validator-stabilization-design`,
+  [PR #790](https://github.com/vitala89/Intentloom/pull/790).
+- **Objective:** Revise the P3 design for the four private
+  helper imports, markdown-link tests, and B0–B3 ownership.
+- **Completed:** Live imports show `isObject` on the root and
+  `./engineering-assessment`, and show `nonEmpty`,
+  `finiteInt`, and `oneOf` unpublished. R1 copies those three
+  bodies into `neutron-tool-invocation-parse.ts`. B0 keeps
+  the fourteen markdown-link cases and both ReDoS checks.
+  B0–B3 name files, symbols, edges, forecasts, and fixtures.
+  No extracted leaf imports the barrel. P2 evidence still
+  records the cancelled macOS SEA job as not passed.
+- **Validation:** helper identity and rejection messages
+  checked; missing schema throws `schema-catalog-invalid`;
+  `pnpm docs:build`; `pnpm verify` 516/4068 passed, 3 skipped
+  after two timeout flakes passed on isolated rerun.
+- **Not completed / risks:** Independent review and Owner
+  approval pending. Do not implement P3.
+- **Next first action:** Independent architectural review
+  of [PR #790](https://github.com/vitala89/Intentloom/pull/790).
+  Do not merge or start B0.
+
 ### 2026-12-28, P3A validator stabilization design
 
 - **Status:** partial. Design on branch; independent review
@@ -316,32 +344,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #783](https://github.com/vitala89/Intentloom/pull/783).
   Do not merge or start L2–L7.
-
-### 2026-12-26, P2.R4 CLI and daemon protocol import retarget
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-cli-daemon-import-retarget`,
-  [PR #782](https://github.com/vitala89/Intentloom/pull/782).
-- **Objective:** Retarget CLI and daemon relative imports into
-  `packages/protocol/src` to Revision 4 section 6 package
-  specifiers after Verify Main on `8dd0372f`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and local `pnpm verify` on `main`. Desktop
-  Rust did not start on that tests-only merge. Stage A
-  recorded 3 relative sites in 3 files, all targeting
-  `index.ts`, mapped to `@intentloom/protocol`. Stage B
-  replaced those specifiers only. Imported symbols,
-  type-only imports, and existing tests stay. The 32-key
-  export map and frozen Neutron invariants stay.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm verify` 515/4060 passed, 3 skipped;
-  `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  layout slices. Automatic Compatibility did not start.
-- **Next first action:** Independent review of
-  [PR #782](https://github.com/vitala89/Intentloom/pull/782).
-  Do not merge or start L1–L7.
