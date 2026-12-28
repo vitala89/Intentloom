@@ -84,7 +84,7 @@ describe("Approved Apply dispatcher structure", () => {
       "./generated-file/generated-file-synchronization.js",
       "./generated-file/transaction-contracts.js",
       "./host-file-system.js",
-      "../../validator/src/neutron/mutation/neutron-mutation-path-set.js",
+      "@intentloom/validator/neutron-mutation-path-set",
       "./approved-apply-baseline.js",
     ]);
     expect(relativeSpecifiers(sample, true)).toEqual([
