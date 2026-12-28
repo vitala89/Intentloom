@@ -132,16 +132,18 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3.B1 Validator schema-catalog extraction awaits independent
-   review.** Schema catalog loading, `SchemaCatalogError`, and
-   structural mapping now live in
-   `packages/validator/src/artifact-validation/artifact-validation-schema-catalog.ts`.
-   The 229-name root export set stays. The approved design is
+1. **P3.B2 Validator factory and semantic extraction awaits independent
+   review.** `createArtifactValidator` now lives in
+   `packages/validator/src/artifact-validation/artifact-validation-factory.ts`.
+   The nine named semantic checks live in
+   `artifact-validation-semantic.ts`. The 229-name root export set stays.
+   The barrel is 235/250, within 400/700, and the quality exception is
+   removed. The approved design is
    [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
-   B0 merged as [PR #791](https://github.com/vitala89/Intentloom/pull/791)
-   on `beb0ff56`. Verify Main on that SHA succeeded for CodeQL,
+   B1 merged as [PR #792](https://github.com/vitala89/Intentloom/pull/792)
+   on `c0732f0f`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Governance
-   ran on the B0 pull request. Automatic Compatibility did not
+   ran on the B1 pull request. Automatic Compatibility did not
    start and is not treated as passed. Desktop SEA macOS on the
    L7 pull request cancelled with `runner_id` 0 and is not
    treated as passed.
@@ -153,8 +155,8 @@ before a new release or implementation milestone is declared complete.
    Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
    analyses. Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently verified.
-   Do not start B2, P4 through P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks. Do not merge B1 from this agent.
+   Do not start B3, P4 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge B2 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

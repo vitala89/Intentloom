@@ -5,21 +5,25 @@ import {
   cyclesForRoot,
   loadTrackedSources,
 } from "../scripts/check-dependencies.mjs";
-import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
+import {
+  HARD_EFFECTIVE_CODE_LINES,
+  PHYSICAL_SAFETY_LINES,
+  measureProductionSource,
+} from "../scripts/production-file-metrics.mjs";
 import { grandfatheredBaselines } from "../scripts/quality-exceptions.mjs";
 
 const indexPath = "packages/validator/src/index.ts";
 const validatorRoot = "packages/validator/src";
-const barrelBaseline = grandfatheredBaselines.find(
-  (entry: { path: string }) => entry.path === indexPath,
-);
 const extractedModules = [
   "packages/validator/src/artifact-validation/artifact-validation-issue.ts",
   "packages/validator/src/artifact-validation/artifact-validation-parse.ts",
   "packages/validator/src/artifact-validation/artifact-validation-schema-catalog.ts",
+  "packages/validator/src/artifact-validation/artifact-validation-factory.ts",
+  "packages/validator/src/artifact-validation/artifact-validation-semantic.ts",
   "packages/validator/src/artifact-validation/markdown-links.ts",
 ] as const;
 const privateHelpers = [
+  "collectArtifactSemanticErrors",
   "documentDepth",
   "fieldPath",
   "findMarkdownLinkTargets",
@@ -34,6 +38,15 @@ const privateHelpers = [
   "schemaIssue",
   "schemaVersion",
   "skillParts",
+  "validateAgentSkillSemantics",
+  "validateAifConfigSemantics",
+  "validateContextPackSemantics",
+  "validateFeatureBriefReferenceSemantics",
+  "validateLifecycleTransitionSemantics",
+  "validateManifestDuplicateSemantics",
+  "validateMetadataDestinationSemantics",
+  "validateRelatedFeatureSemantics",
+  "validateRelatedFilesSemantics",
 ] as const;
 const packageExports = {
   ".": "./src/index.ts",
@@ -63,14 +76,16 @@ const baselineExportNames = JSON.parse(
 describe("validator root export surface", () => {
   it("locks the 229-name baseline, package exports, and private helpers", async () => {
     const source = readFileSync(indexPath, "utf8");
-    expect(barrelBaseline).toBeDefined();
-    if (!barrelBaseline) {
-      throw new Error("validator barrel quality baseline is missing");
-    }
-    expect(measureProductionSource(source, indexPath)).toMatchObject({
-      effectiveCodeLines: barrelBaseline.effectiveCodeLines,
-      physicalLines: barrelBaseline.physicalLines,
-    });
+    const metrics = measureProductionSource(source, indexPath);
+    expect(metrics.effectiveCodeLines).toBeLessThanOrEqual(
+      HARD_EFFECTIVE_CODE_LINES,
+    );
+    expect(metrics.physicalLines).toBeLessThanOrEqual(PHYSICAL_SAFETY_LINES);
+    expect(
+      grandfatheredBaselines.some(
+        (entry: { path: string }) => entry.path === indexPath,
+      ),
+    ).toBe(false);
 
     const packageJson = JSON.parse(
       readFileSync("packages/validator/package.json", "utf8"),
@@ -78,18 +93,11 @@ describe("validator root export surface", () => {
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./markdown-links");
     expect(source).toContain(
-      'from "./artifact-validation/artifact-validation-issue.js"',
-    );
-    expect(source).toContain(
-      'from "./artifact-validation/artifact-validation-parse.js"',
-    );
-    expect(source).toContain(
-      'from "./artifact-validation/artifact-validation-schema-catalog.js"',
+      'export { createArtifactValidator } from "./artifact-validation/artifact-validation-factory.js"',
     );
     expect(source).toContain(
       'export { SchemaCatalogError } from "./artifact-validation/artifact-validation-schema-catalog.js"',
     );
-    expect(source).toContain('from "./artifact-validation/markdown-links.js"');
     for (const modulePath of extractedModules) {
       const moduleSource = readFileSync(modulePath, "utf8");
       expect(moduleSource).not.toMatch(/from ["']\.\.\/index\.js["']/u);
