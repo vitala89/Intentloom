@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-barrel-extraction`.
+- **Branch / PR:** `refactor/validator-barrel-extraction`,
+  [PR #791](https://github.com/vitala89/Intentloom/pull/791).
 - **Objective:** Extract parse helpers, issue helpers, and
   `markdown-links.ts` from the validator barrel after Verify
   Main on `65b65216`.
@@ -80,8 +81,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Independent review and Owner merge
   pending. Do not start B1. Barrel remains over 400/700.
-- **Next first action:** Independent review of the B0 pull
-  request. Do not merge or start B1.
+- **Next first action:** Independent review of
+  [PR #791](https://github.com/vitala89/Intentloom/pull/791).
+  Do not merge or start B1.
 
 ### 2026-12-28, P3A validator design revision
 
