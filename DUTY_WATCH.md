@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/application-import-retargeting`.
+- **Branch / PR:** `refactor/application-import-retargeting`,
+  [PR #796](https://github.com/vitala89/Intentloom/pull/796).
 - **Objective:** Retarget Application relative validator
   imports and replace the four private helper imports after
   Verify Main on `8ab315cc`.
@@ -88,8 +89,9 @@ month, newest first. They are history, not current authority.
   `git diff --check`.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start R2.
-- **Next first action:** Independent review of this
-  pull request. Do not merge or start R2.
+- **Next first action:** Independent review of
+  [PR #796](https://github.com/vitala89/Intentloom/pull/796).
+  Do not merge or start R2.
 
 ### 2026-12-28, P3.S1 validator public package subpaths
 
