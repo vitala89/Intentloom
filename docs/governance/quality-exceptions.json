@@ -14,8 +14,8 @@
     },
     {
       "path": "packages/validator/src/index.ts",
-      "effectiveCodeLines": 711,
-      "physicalLines": 730
+      "effectiveCodeLines": 613,
+      "physicalLines": 629
     },
     {
       "path": "packages/evidence-analysis/src/index.ts",

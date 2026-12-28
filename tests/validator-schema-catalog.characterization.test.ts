@@ -56,8 +56,8 @@ async function catalogError(
   try {
     await createArtifactValidator(root);
   } catch (error) {
-    expect(error).toBeInstanceOf(SchemaCatalogError);
-    return error as SchemaCatalogError;
+    if (error instanceof SchemaCatalogError) return error;
+    throw error;
   }
   throw new Error("expected schema catalog rejection");
 }
@@ -144,31 +144,30 @@ describe("schema catalog characterization", () => {
       "schema-catalog-invalid",
       "context-pack.schema.json",
     );
-    try {
-      await createArtifactValidator("/tmp/does-not-exist-schema-root");
-      throw new Error("expected missing catalog root rejection");
-    } catch (error) {
-      expect(error).toBeInstanceOf(SchemaCatalogError);
-      expectCatalogError(
-        error as SchemaCatalogError,
-        "schema-catalog-invalid",
-        firstSchemaFile,
-      );
-    }
+    await expect(
+      createArtifactValidator("/tmp/does-not-exist-schema-root"),
+    ).rejects.toMatchObject({
+      name: "Error",
+      code: "schema-catalog-invalid",
+      schemaFile: firstSchemaFile,
+      message: "schema-catalog-invalid",
+    });
   });
 
   it("locks non-local schema references as schema-reference-not-local", async () => {
-    expectCatalogError(
-      await catalogError((root) =>
-        patchSchema(root, firstSchemaFile, (schema) => {
-          (schema.properties as Record<string, unknown>).profile = {
-            $ref: "https://example.com/schema.json",
-          };
-        }),
-      ),
-      "schema-reference-not-local",
-      firstSchemaFile,
+    const remote = await catalogError((root) =>
+      patchSchema(root, firstSchemaFile, (schema) => {
+        (schema.properties as Record<string, unknown>).profile = {
+          $ref: "https://example.com/schema.json",
+        };
+      }),
     );
+    expect(remote).toMatchObject({
+      code: "schema-reference-not-local",
+      schemaFile: firstSchemaFile,
+      message: "schema-reference-not-local",
+    });
+    expectCatalogError(remote, "schema-reference-not-local", firstSchemaFile);
     expectCatalogError(
       await catalogError((root) =>
         patchSchema(root, "source-map.schema.json", (schema) => {

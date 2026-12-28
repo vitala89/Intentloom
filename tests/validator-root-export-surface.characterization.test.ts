@@ -6,23 +6,33 @@ import {
   loadTrackedSources,
 } from "../scripts/check-dependencies.mjs";
 import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
+import { grandfatheredBaselines } from "../scripts/quality-exceptions.mjs";
 
 const indexPath = "packages/validator/src/index.ts";
 const validatorRoot = "packages/validator/src";
-const barrelMetrics = { effectiveCodeLines: 711, physicalLines: 730 };
+const barrelBaseline = grandfatheredBaselines.find(
+  (entry: { path: string }) => entry.path === indexPath,
+);
 const extractedModules = [
   "packages/validator/src/artifact-validation/artifact-validation-issue.ts",
   "packages/validator/src/artifact-validation/artifact-validation-parse.ts",
+  "packages/validator/src/artifact-validation/artifact-validation-schema-catalog.ts",
   "packages/validator/src/artifact-validation/markdown-links.ts",
 ] as const;
 const privateHelpers = [
   "documentDepth",
+  "fieldPath",
   "findMarkdownLinkTargets",
   "invalidResult",
   "issue",
+  "loadSchemaCatalog",
   "parseYaml",
   "ParserFailure",
   "safeParse",
+  "schemaFiles",
+  "schemaIds",
+  "schemaIssue",
+  "schemaVersion",
   "skillParts",
 ] as const;
 const packageExports = {
@@ -53,9 +63,14 @@ const baselineExportNames = JSON.parse(
 describe("validator root export surface", () => {
   it("locks the 229-name baseline, package exports, and private helpers", async () => {
     const source = readFileSync(indexPath, "utf8");
-    expect(measureProductionSource(source, indexPath)).toMatchObject(
-      barrelMetrics,
-    );
+    expect(barrelBaseline).toBeDefined();
+    if (!barrelBaseline) {
+      throw new Error("validator barrel quality baseline is missing");
+    }
+    expect(measureProductionSource(source, indexPath)).toMatchObject({
+      effectiveCodeLines: barrelBaseline.effectiveCodeLines,
+      physicalLines: barrelBaseline.physicalLines,
+    });
 
     const packageJson = JSON.parse(
       readFileSync("packages/validator/package.json", "utf8"),
@@ -67,6 +82,12 @@ describe("validator root export surface", () => {
     );
     expect(source).toContain(
       'from "./artifact-validation/artifact-validation-parse.js"',
+    );
+    expect(source).toContain(
+      'from "./artifact-validation/artifact-validation-schema-catalog.js"',
+    );
+    expect(source).toContain(
+      'export { SchemaCatalogError } from "./artifact-validation/artifact-validation-schema-catalog.js"',
     );
     expect(source).toContain('from "./artifact-validation/markdown-links.js"');
     for (const modulePath of extractedModules) {
