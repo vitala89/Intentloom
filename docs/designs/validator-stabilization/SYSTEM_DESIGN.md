@@ -655,6 +655,55 @@ layer violation blocks the merge.
 
 Order: B0 to B3, then S1, R1, R2, L1 to L5.
 
+L1 Stage A on `c04b2117` recorded the twelve foundation and related
+contract modules before any production move. The validator root holds
+40 tracked TypeScript files besides `index.ts`. All 40 are on the
+`loose-file` list, including these twelve:
+
+| File                                | Effective / physical |
+| ----------------------------------- | -------------------: |
+| `foundation-base.ts`                |            187 / 196 |
+| `foundation-blueprint-contracts.ts` |            174 / 182 |
+| `foundation-contracts.ts`           |            207 / 217 |
+| `foundation-discovery-contracts.ts` |            229 / 238 |
+| `foundation-entity-validators.ts`   |            215 / 232 |
+| `foundation-scaffold-contracts.ts`  |            264 / 275 |
+| `foundation-validation-helpers.ts`  |              21 / 24 |
+| `foundation.ts`                     |              10 / 10 |
+| `existing-project-contracts.ts`     |            109 / 116 |
+| `feature-intent-contracts.ts`       |            138 / 146 |
+| `bounded-execution-contracts.ts`    |            143 / 153 |
+| `continuous-loop-contracts.ts`      |            125 / 134 |
+
+Incoming edges: `inception.ts` re-exports `./foundation.js`.
+`foundation.ts` star-exports the other eleven modules. No relative
+import from outside `packages/validator/src` targets these files.
+Outgoing edges that leave the family: `foundation-blueprint-contracts.ts`
+imports `./inception-base.js`, `foundation-scaffold-contracts.ts`
+imports `./inception-scaffold.js`, and
+`foundation-discovery-contracts.ts` imports `./harness-agent.js`.
+Root export names stay 229. Package export keys stay 22.
+`cyclesForRoot` on `packages/validator/src` is empty in both modes.
+`pnpm deps:check` reports 0 layer violations.
+
+Existing tests already lock the public contracts through
+`@intentloom/validator`, including
+`tests/validator-root-export-surface.characterization.test.ts`,
+`tests/validator-neutron.topology.test.ts`,
+`tests/inception-contracts.test.ts`,
+`tests/foundation-session-urns.test.ts`,
+`tests/foundation-blueprint.test.ts`,
+`tests/foundation-discovery.test.ts`,
+`tests/foundation-scaffold.test.ts`,
+`tests/existing-project-workspace.test.ts`,
+`tests/feature-intent-workspace.test.ts`,
+`tests/bounded-execution-workspace.test.ts`,
+`tests/continuous-loop-workspace.test.ts`,
+`tests/parser-security.test.ts`, and
+`tests/markdown-link-targets.test.ts`. On this baseline,
+`pnpm typecheck` passed and those 14 files passed 105 tests.
+L1 Stage B has not started.
+
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
 orchestrator must still be split by named semantic checks so no
