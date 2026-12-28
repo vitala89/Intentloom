@@ -20,7 +20,7 @@ import {
 import {
   validateScaffoldPlan,
   validateScaffoldResult,
-} from "./inception-scaffold.js";
+} from "../inception-scaffold.js";
 
 function assertSchemaVersion(
   value: unknown,
