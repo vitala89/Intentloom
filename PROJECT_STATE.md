@@ -101,6 +101,12 @@ history.
   [PR #789](https://github.com/vitala89/Intentloom/pull/789) landed as
   `3a2a2e4a`. PR-01 through PR-09 hold on that SHA. See the
   [protocol stabilization design](docs/designs/protocol-stabilization/SYSTEM_DESIGN.md).
+- **Packages stabilization P3:** design merged as
+  [PR #790](https://github.com/vitala89/Intentloom/pull/790) on
+  `65b65216`. B0 barrel extraction merged as
+  [PR #791](https://github.com/vitala89/Intentloom/pull/791) on
+  `beb0ff56`. See the
+  [validator stabilization design](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
 before a new release or implementation milestone is declared complete.
@@ -126,18 +132,19 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3.B0 Validator barrel extraction awaits independent
-   review.** Parse, issue, and markdown-link modules now live
-   under `packages/validator/src/artifact-validation/`. The
-   229-name root export set stays. The approved design is
-   [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md),
-   merged as [PR #790](https://github.com/vitala89/Intentloom/pull/790)
-   on `65b65216`. Verify Main on that SHA succeeded for CodeQL,
-   Ubuntu Node 22, Documentation, and local `pnpm verify`.
-   Desktop Rust did not start on that docs-only merge.
-   Automatic Compatibility did not start and is not treated as
-   passed. Desktop SEA macOS on the L7 pull request cancelled
-   with `runner_id` 0 and is not treated as passed.
+1. **P3.B1 Validator schema-catalog extraction awaits independent
+   review.** Schema catalog loading, `SchemaCatalogError`, and
+   structural mapping now live in
+   `packages/validator/src/artifact-validation/artifact-validation-schema-catalog.ts`.
+   The 229-name root export set stays. The approved design is
+   [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
+   B0 merged as [PR #791](https://github.com/vitala89/Intentloom/pull/791)
+   on `beb0ff56`. Verify Main on that SHA succeeded for CodeQL,
+   Ubuntu Node 22, Documentation, and Desktop Rust. Governance
+   ran on the B0 pull request. Automatic Compatibility did not
+   start and is not treated as passed. Desktop SEA macOS on the
+   L7 pull request cancelled with `runner_id` 0 and is not
+   treated as passed.
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate. Hosted
@@ -146,8 +153,8 @@ before a new release or implementation milestone is declared complete.
    Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
    analyses. Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently verified.
-   Do not start B1, P4 through P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks. Do not merge B0 from this agent.
+   Do not start B2, P4 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge B1 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

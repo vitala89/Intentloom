@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3.B1 validator schema-catalog extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/validator-schema-catalog-extraction`,
+  [PR #792](https://github.com/vitala89/Intentloom/pull/792).
+- **Objective:** Extract schema-catalog load, `SchemaCatalogError`,
+  and structural mapping after Verify Main on `beb0ff56`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust on `main`. Governance
+  passed on PR #791. Stage A locked catalog codes, messages,
+  filenames, precedence, Ajv mapping, pointer escaping, and
+  unused `schema-catalog-missing`. Stage B extracted
+  `artifact-validation-schema-catalog.ts` and kept the root
+  re-export. Barrel went from 711/730 to 613/629. The
+  characterization test now reads the quality baseline.
+- **Validation:** focused characterization, schema, parser,
+  topology, and quality-baseline tests passed;
+  `cyclesForRoot` both modes empty; `pnpm verify` 520/4081
+  passed, 3 skipped; `pnpm verify:staged`; `pnpm docs:build`;
+  `git diff --check`. Catalog leaf is 117/122.
+- **Not completed / risks:** Independent review and Owner merge
+  pending. Do not start B2. Barrel remains over 400/700.
+  `createArtifactValidator` remains over 80 lines until B2.
+- **Next first action:** Independent review of
+  [PR #792](https://github.com/vitala89/Intentloom/pull/792).
+  Do not merge or start B2.
+
 ### 2026-12-28, P3.B0 validator barrel extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -308,37 +337,6 @@ month, newest first. They are history, not current authority.
   recorded on the pull request.
 - **Not completed / risks:** Owner merges only. Do not start
   L3. Independent review pending.
-- **Next first action:** Independent review of
-  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
-  Do not merge or start L3–L7.
-
-### 2026-12-26, P2.L2 protocol foundation layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-foundation-layout`,
-  [PR #784](https://github.com/vitala89/Intentloom/pull/784).
-- **Objective:** Move the protocol root `foundation-*` files into
-  `packages/protocol/src/foundation/` after Verify Main on
-  `332072cb`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded seven `foundation-*` files; section
-  4 named eight. Incoming edges were 7 re-exports plus
-  daemon-rpc and scaffold-parse imports. Stage B used
-  `git mv`, retargeted those edges and outgoing root
-  specifiers, removed 7 `loose-file` rows, and relocated the
-  473/525 quality exception. Root TypeScript files besides
-  `index.ts` went from 49 to 42. Quality checks now follow
-  Git renames. No barrel was added. The 32-key export map
-  and frozen Neutron invariants stay.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  `pnpm verify` 516/4062 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  L3. Automatic Compatibility did not start.
 - **Next first action:** Independent review of
   [PR #784](https://github.com/vitala89/Intentloom/pull/784).
   Do not merge or start L3–L7.
