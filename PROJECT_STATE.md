@@ -109,7 +109,9 @@ history.
   [PR #792](https://github.com/vitala89/Intentloom/pull/792) on
   `c0732f0f`. B2 factory and semantic extraction merged as
   [PR #793](https://github.com/vitala89/Intentloom/pull/793) on
-  `cfa0cfaa`. See the
+  `cfa0cfaa`. B3 diagnostics extraction merged as
+  [PR #794](https://github.com/vitala89/Intentloom/pull/794) on
+  `8ecb24f3`. See the
   [validator stabilization design](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
@@ -136,17 +138,17 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3.B3 Validator diagnostics extraction awaits independent
-   review.** Remaining barrel diagnostics and the capability-grant
-   check now live in
-   `packages/validator/src/artifact-validation/artifact-validation-diagnostics.ts`.
-   `packages/validator/src/index.ts` is a re-export barrel at 29/29.
-   The 229-name root export set stays. The approved design is
+1. **P3.S1 Validator public package subpaths awaits independent
+   review.** `packages/validator/package.json` now publishes the
+   approved 22-key export map. The original ten keys and targets stay.
+   The twelve new keys are Neutron mutation subpaths. The 229-name
+   root export set stays. Private helpers and extracted
+   artifact-validation modules stay unpublished. The approved design is
    [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
-   B2 merged as [PR #793](https://github.com/vitala89/Intentloom/pull/793)
-   on `cfa0cfaa`. Verify Main on that SHA succeeded for CodeQL,
+   B3 merged as [PR #794](https://github.com/vitala89/Intentloom/pull/794)
+   on `8ecb24f3`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Governance
-   ran on the B2 pull request. Automatic Compatibility did not
+   ran on the B3 pull request. Automatic Compatibility did not
    start and is not treated as passed. Desktop SEA macOS on the
    L7 pull request cancelled with `runner_id` 0 and is not
    treated as passed.
@@ -158,8 +160,8 @@ before a new release or implementation milestone is declared complete.
    Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
    analyses. Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently verified.
-   Do not start S1, P4 through P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks. Do not merge B3 from this agent.
+   Do not start R1, R2, P4 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge S1 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

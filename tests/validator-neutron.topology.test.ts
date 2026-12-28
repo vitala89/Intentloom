@@ -76,6 +76,30 @@ const PACKAGE_EXPORTS: Readonly<Record<string, string>> = {
     "./src/neutron/runtime/neutron-runtime-context-request.ts",
   "./engineering-assessment": "./src/engineering-assessment.ts",
   "./engineering-quality": "./src/engineering-quality.ts",
+  "./neutron-mutation-canonical":
+    "./src/neutron/mutation/neutron-mutation-canonical.ts",
+  "./neutron-mutation-digest":
+    "./src/neutron/mutation/neutron-mutation-digest.ts",
+  "./neutron-mutation-path-set":
+    "./src/neutron/mutation/neutron-mutation-path-set.ts",
+  "./neutron-mutation-transaction-record":
+    "./src/neutron/mutation/neutron-mutation-transaction-record.ts",
+  "./neutron-mutation-proposal-candidate":
+    "./src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.ts",
+  "./neutron-mutation-review-artifact":
+    "./src/neutron/mutation/review/neutron-mutation-review-artifact.ts",
+  "./neutron-mutation-review-digest":
+    "./src/neutron/mutation/review/neutron-mutation-review-digest.ts",
+  "./neutron-mutation-approval":
+    "./src/neutron/mutation/approval/neutron-mutation-approval.ts",
+  "./neutron-mutation-approval-intent":
+    "./src/neutron/mutation/approval/neutron-mutation-approval-intent.ts",
+  "./neutron-mutation-apply":
+    "./src/neutron/mutation/apply/neutron-mutation-apply.ts",
+  "./neutron-mutation-verification":
+    "./src/neutron/mutation/verification/neutron-mutation-verification.ts",
+  "./neutron-mutation-verification-digest":
+    "./src/neutron/mutation/verification/neutron-mutation-verification-digest.ts",
 };
 const EXPORT_SYMBOLS: Readonly<Record<string, string>> = {
   "./neutron-runtime": "validateNeutronRuntimeSession",
@@ -84,6 +108,22 @@ const EXPORT_SYMBOLS: Readonly<Record<string, string>> = {
   "./neutron-graph": "validateNeutronGraphSnapshot",
   "./neutron-runtime-ollama-capability": "NeutronN2Error",
   "./neutron-runtime-context-request": "validateAssembleNeutronContextRequest",
+  "./neutron-mutation-canonical": "canonicalNeutronMutationJson",
+  "./neutron-mutation-digest": "digestNeutronMutationProposal",
+  "./neutron-mutation-path-set": "exactNeutronMutationPathSetsEqual",
+  "./neutron-mutation-transaction-record":
+    "validateNeutronMutationDurableTransactionRecord",
+  "./neutron-mutation-proposal-candidate":
+    "parseNeutronMutationProposalCandidate",
+  "./neutron-mutation-review-artifact": "validateNeutronMutationReviewArtifact",
+  "./neutron-mutation-review-digest": "digestNeutronMutationReviewArtifact",
+  "./neutron-mutation-approval": "validateNeutronMutationApproval",
+  "./neutron-mutation-approval-intent": "validateNeutronMutationApprovalIntent",
+  "./neutron-mutation-apply": "validateNeutronMutationApplyResult",
+  "./neutron-mutation-verification":
+    "validateNeutronMutationVerificationEvidence",
+  "./neutron-mutation-verification-digest":
+    "digestNeutronMutationVerificationEvidence",
 };
 const ALLOWED_PACKAGE_SPECIFIERS = new Set([
   "@intentloom/core",

@@ -62,6 +62,74 @@ const packageExports = {
     "./src/neutron/runtime/neutron-runtime-context-request.ts",
   "./engineering-assessment": "./src/engineering-assessment.ts",
   "./engineering-quality": "./src/engineering-quality.ts",
+  "./neutron-mutation-canonical":
+    "./src/neutron/mutation/neutron-mutation-canonical.ts",
+  "./neutron-mutation-digest":
+    "./src/neutron/mutation/neutron-mutation-digest.ts",
+  "./neutron-mutation-path-set":
+    "./src/neutron/mutation/neutron-mutation-path-set.ts",
+  "./neutron-mutation-transaction-record":
+    "./src/neutron/mutation/neutron-mutation-transaction-record.ts",
+  "./neutron-mutation-proposal-candidate":
+    "./src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.ts",
+  "./neutron-mutation-review-artifact":
+    "./src/neutron/mutation/review/neutron-mutation-review-artifact.ts",
+  "./neutron-mutation-review-digest":
+    "./src/neutron/mutation/review/neutron-mutation-review-digest.ts",
+  "./neutron-mutation-approval":
+    "./src/neutron/mutation/approval/neutron-mutation-approval.ts",
+  "./neutron-mutation-approval-intent":
+    "./src/neutron/mutation/approval/neutron-mutation-approval-intent.ts",
+  "./neutron-mutation-apply":
+    "./src/neutron/mutation/apply/neutron-mutation-apply.ts",
+  "./neutron-mutation-verification":
+    "./src/neutron/mutation/verification/neutron-mutation-verification.ts",
+  "./neutron-mutation-verification-digest":
+    "./src/neutron/mutation/verification/neutron-mutation-verification-digest.ts",
+} as const;
+const unpublishedExportKeys = [
+  "./markdown-links",
+  "./neutron-runtime-helpers",
+  "./checker-execution",
+  "./artifact-validation-diagnostics",
+  "./artifact-validation-factory",
+  "./artifact-validation-semantic",
+] as const;
+const unpublishedSpecifiers = [
+  "@intentloom/validator/markdown-links",
+  "@intentloom/validator/neutron-runtime-helpers",
+  "@intentloom/validator/checker-execution",
+  "@intentloom/validator/artifact-validation-diagnostics",
+  "@intentloom/validator/artifact-validation-factory",
+  "@intentloom/validator/artifact-validation-semantic",
+] as const;
+const publicSubpathSymbols = {
+  ".": "createArtifactValidator",
+  "./model-adapter": "validateModelAdapterConfig",
+  "./neutron-runtime": "validateNeutronRuntimeSession",
+  "./neutron-mutation": "validateNeutronMutationProposal",
+  "./neutron-session": "validateNeutronSessionViewmodel",
+  "./neutron-graph": "validateNeutronGraphSnapshot",
+  "./neutron-runtime-ollama-capability": "NeutronN2Error",
+  "./neutron-runtime-context-request": "validateAssembleNeutronContextRequest",
+  "./engineering-assessment": "isObject",
+  "./engineering-quality": "validateCheckerExecutionRequest",
+  "./neutron-mutation-canonical": "canonicalNeutronMutationJson",
+  "./neutron-mutation-digest": "digestNeutronMutationProposal",
+  "./neutron-mutation-path-set": "exactNeutronMutationPathSetsEqual",
+  "./neutron-mutation-transaction-record":
+    "validateNeutronMutationDurableTransactionRecord",
+  "./neutron-mutation-proposal-candidate":
+    "parseNeutronMutationProposalCandidate",
+  "./neutron-mutation-review-artifact": "validateNeutronMutationReviewArtifact",
+  "./neutron-mutation-review-digest": "digestNeutronMutationReviewArtifact",
+  "./neutron-mutation-approval": "validateNeutronMutationApproval",
+  "./neutron-mutation-approval-intent": "validateNeutronMutationApprovalIntent",
+  "./neutron-mutation-apply": "validateNeutronMutationApplyResult",
+  "./neutron-mutation-verification":
+    "validateNeutronMutationVerificationEvidence",
+  "./neutron-mutation-verification-digest":
+    "digestNeutronMutationVerificationEvidence",
 } as const;
 
 const baselineExportNames = JSON.parse(
@@ -92,7 +160,10 @@ describe("validator root export surface", () => {
       readFileSync("packages/validator/package.json", "utf8"),
     ) as { exports: Record<string, string> };
     expect(packageJson.exports).toEqual(packageExports);
-    expect(packageJson.exports).not.toHaveProperty("./markdown-links");
+    expect(Object.keys(packageJson.exports)).toHaveLength(22);
+    for (const key of unpublishedExportKeys) {
+      expect(packageJson.exports).not.toHaveProperty(key);
+    }
     expect(source).toContain(
       'export { createArtifactValidator } from "./artifact-validation/artifact-validation-factory.js"',
     );
@@ -117,6 +188,41 @@ describe("validator root export surface", () => {
     for (const helper of privateHelpers) {
       expect(names).not.toContain(helper);
     }
+  });
+
+  it("resolves every package subpath to its public symbol", async () => {
+    expect(Object.keys(publicSubpathSymbols)).toEqual(
+      Object.keys(packageExports),
+    );
+    for (const [subpath, symbol] of Object.entries(publicSubpathSymbols)) {
+      const specifier =
+        subpath === "."
+          ? "@intentloom/validator"
+          : `@intentloom/validator/${subpath.slice(2)}`;
+      const moduleExports = (await import(specifier)) as Record<
+        string,
+        unknown
+      >;
+      expect(Object.hasOwn(moduleExports, symbol)).toBe(true);
+    }
+    await expect(import(unpublishedSpecifiers[0])).rejects.toThrow(
+      /Cannot find package/,
+    );
+    await expect(import(unpublishedSpecifiers[1])).rejects.toThrow(
+      /Cannot find package/,
+    );
+    await expect(import(unpublishedSpecifiers[2])).rejects.toThrow(
+      /Cannot find package/,
+    );
+    await expect(import(unpublishedSpecifiers[3])).rejects.toThrow(
+      /Cannot find package/,
+    );
+    await expect(import(unpublishedSpecifiers[4])).rejects.toThrow(
+      /Cannot find package/,
+    );
+    await expect(import(unpublishedSpecifiers[5])).rejects.toThrow(
+      /Cannot find package/,
+    );
   });
 
   it("records zero validator SCCs and layer violations on the live tree", () => {

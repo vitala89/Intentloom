@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3.S1 validator public package subpaths
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `feat/validator-public-package-subpaths`.
+- **Objective:** Publish the approved 22-key validator export
+  map after Verify Main on `8ecb24f3`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust on `main`. Governance
+  passed on PR #794. Kept the original ten export keys and
+  targets. Added only the twelve approved Neutron mutation
+  subpaths. Root export names stayed 229. Private helpers
+  and extracted artifact-validation modules stay unpublished.
+- **Validation:** characterization, topology, and workspace
+  alias tests passed. All 22 subpaths resolved to their
+  public symbols. Unpublished helpers were rejected.
+  `cyclesForRoot` both modes empty; `pnpm deps:check`
+  passed. `pnpm verify` 526/4103 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`. Export keys
+  went from 10 to 22. Root names stayed 229.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start R1 or R2. Consumer imports
+  stay on relative paths until those slices.
+- **Next first action:** Independent review of the S1 pull
+  request. Do not merge or start R1 or R2.
+
 ### 2026-12-28, P3.B3 validator diagnostics extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -313,32 +340,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #787](https://github.com/vitala89/Intentloom/pull/787).
   Do not merge or start L6–L7.
-
-### 2026-12-27, P2.L4 protocol harness layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-harness-layout`,
-  [PR #786](https://github.com/vitala89/Intentloom/pull/786).
-- **Objective:** Move the protocol root `harness*.ts` files
-  into `packages/protocol/src/harness/` after Verify Main
-  on `afaffea0`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded seven root `harness*.ts` files.
-  Incoming edges were two barrel re-exports and one
-  Foundation type import. Stage B used `git mv`, retargeted
-  those edges and the `harness-contracts.ts` specifiers,
-  and removed 7 `loose-file` rows. Root TypeScript files
-  besides `index.ts` went from 39 to 32.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  topology and harness/foundation tests; `pnpm verify`
-  516/4068 passed, 3 skipped; `pnpm docs:build`;
-  `pnpm verify:staged`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  L5. Independent review pending.
-- **Next first action:** Independent review of
-  [PR #786](https://github.com/vitala89/Intentloom/pull/786).
-  Do not merge or start L5–L7.
