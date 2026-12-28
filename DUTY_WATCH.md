@@ -58,6 +58,37 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3.B3 validator diagnostics extraction
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/validator-artifact-diagnostics`,
+  [PR #794](https://github.com/vitala89/Intentloom/pull/794).
+- **Objective:** Extract remaining barrel diagnostics and the
+  capability-grant check after Verify Main on `cfa0cfaa`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust on `main`. Governance
+  passed on PR #793. Stage A locked diagnostic codes,
+  messages, paths, result shapes, and order. Stage B moved
+  those functions into `artifact-validation-diagnostics.ts`
+  and turned `index.ts` into a re-export barrel at 29/29.
+  The 229-name root export set stays. `validateSkillSet`
+  still takes the injected validator.
+- **Validation:** focused characterization, capability-grant,
+  security, and topology tests passed; `cyclesForRoot` both
+  modes empty; `pnpm verify` 526/4102 passed, 3 skipped;
+  `pnpm verify:staged`; `pnpm docs:build`; `git diff --check`.
+  Diagnostics leaf is 218/231. Largest function is
+  `validateExtensionCapabilityGrant` at 52 physical lines.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start S1. Malformed percent-encoding
+  such as `references/%zz.md` stays accepted and is a
+  separate security follow-up.
+- **Next first action:** Independent review of
+  [PR #794](https://github.com/vitala89/Intentloom/pull/794).
+  Do not merge or start S1.
+
 ### 2026-12-28, P3.B2 validator factory and semantic extraction
 
 - **Status:** partial. Implementation on branch; independent
@@ -311,33 +342,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #786](https://github.com/vitala89/Intentloom/pull/786).
   Do not merge or start L5–L7.
-
-### 2026-12-27, P2.L3 protocol inception layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-inception-layout`,
-  [PR #785](https://github.com/vitala89/Intentloom/pull/785).
-- **Objective:** Move the protocol root `inception*` files into
-  `packages/protocol/src/inception/` after Verify Main on
-  `1cab08f6`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded three `inception*` files.
-  Incoming edges were the barrel re-export, workspace
-  request imports and re-exports, and two Foundation type
-  imports. Stage B used `git mv`, retargeted those edges
-  and the outgoing `jsonrpc.ts` specifiers, and removed 3
-  `loose-file` rows. Root TypeScript files besides
-  `index.ts` went from 42 to 39.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  topology and inception/foundation tests; `pnpm verify`
-  516/4068 passed, 3 skipped; `pnpm docs:build`;
-  `pnpm verify:staged`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  L4. Independent review pending.
-- **Next first action:** Independent review of
-  [PR #785](https://github.com/vitala89/Intentloom/pull/785).
-  Do not merge or start L4–L7.
