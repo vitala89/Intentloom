@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-schema-catalog-extraction`.
+- **Branch / PR:** `refactor/validator-schema-catalog-extraction`,
+  [PR #792](https://github.com/vitala89/Intentloom/pull/792).
 - **Objective:** Extract schema-catalog load, `SchemaCatalogError`,
   and structural mapping after Verify Main on `beb0ff56`.
 - **Completed:** Confirmed CodeQL, Ubuntu Node 22,
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner merge
   pending. Do not start B2. Barrel remains over 400/700.
   `createArtifactValidator` remains over 80 lines until B2.
-- **Next first action:** Independent review of the B1 pull
-  request. Do not merge or start B2.
+- **Next first action:** Independent review of
+  [PR #792](https://github.com/vitala89/Intentloom/pull/792).
+  Do not merge or start B2.
 
 ### 2026-12-28, P3.B0 validator barrel extraction
 
