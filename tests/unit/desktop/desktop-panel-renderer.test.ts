@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   validateDesktopPanelContribution,
   validateDesktopRendererContribution,
-} from "../../../packages/validator/src/index.js";
+} from "@intentloom/validator";
 import { DesktopPanelRegistry } from "../../../apps/desktop/src/app/contributions/panel-registry.js";
 
 describe("Desktop Renderer & Extension Panel Placement", () => {

@@ -17,7 +17,7 @@ import {
   NEUTRON_RUNTIME_SESSION_SCHEMA_URN,
   type NeutronRuntimeSession,
 } from "@intentloom/protocol/neutron-runtime";
-import { validateNeutronRuntimeSession } from "../packages/validator/src/neutron/runtime/neutron-runtime.js";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
 import {
   digestNeutronMutationApproval,
   digestNeutronMutationProposal,
@@ -26,7 +26,7 @@ import {
   validateNeutronMutationPreflightRequest,
   validateNeutronMutationPreflightResult,
   validateNeutronMutationProposal,
-} from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/validator/neutron-mutation";
 
 function loadJson(name: string): unknown {
   return JSON.parse(

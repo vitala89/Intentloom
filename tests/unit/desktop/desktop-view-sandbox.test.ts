@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDesktopViewContribution } from "../../../packages/validator/src/index.js";
+import { validateDesktopViewContribution } from "@intentloom/validator";
 import {
   createInitMessage,
   isViewSandboxMessage,

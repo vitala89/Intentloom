@@ -6,7 +6,7 @@ import {
 } from "../packages/application/src/neutron/mutation/review/neutron-mutation-review-project.js";
 import { neutronMutationReviewLeakKeys } from "../packages/application/src/neutron/mutation/review/neutron-mutation-review-leak.js";
 import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutron/neutron-session-fingerprint.js";
-import { digestGeneratedFileContent } from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
+import { digestGeneratedFileContent } from "@intentloom/validator/neutron-mutation";
 import { NEUTRON_READ_ONLY_TOOLS } from "@intentloom/protocol/neutron-runtime";
 import {
   REVIEW_GRAPH_ID,

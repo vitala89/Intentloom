@@ -4,7 +4,7 @@ import type { ModelTurnRequest } from "@intentloom/protocol/model-adapter";
 import {
   validateModelAdapterConfig,
   validateModelTurnRequest,
-} from "../packages/validator/src/model-adapter.js";
+} from "@intentloom/validator/model-adapter";
 
 describe("DeterministicTestModelAdapter", () => {
   it("provides valid deterministic model capabilities", () => {

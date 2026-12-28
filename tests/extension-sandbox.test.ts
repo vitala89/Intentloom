@@ -6,7 +6,7 @@ import type {
 import {
   validateExtensionSandboxEvaluation,
   validateExtensionSandboxPolicy,
-} from "../packages/validator/src/index.js";
+} from "@intentloom/validator";
 import { evaluateExtensionSandboxPolicy } from "../packages/application/src/index.js";
 
 const baseManifest: ExtensionManifest = {

@@ -3,7 +3,7 @@ import { assessProject } from "../packages/application/src/engineering-assessmen
 import {
   validateMonorepoCIAssessmentResult,
   validatePerformanceBaselineEvidence,
-} from "../packages/validator/src/engineering-assessment.js";
+} from "@intentloom/validator/engineering-assessment";
 
 describe("Engineering Assessment Performance Baseline & Monorepo CI Integration", () => {
   it("validates PerformanceBaselineEvidence structures", () => {

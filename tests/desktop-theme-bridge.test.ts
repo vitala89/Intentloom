@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDesktopThemeContribution } from "../packages/validator/src/index.js";
+import { validateDesktopThemeContribution } from "@intentloom/validator";
 import type { DesktopThemeContribution } from "@intentloom/protocol";
 
 describe("Desktop Theme Contribution & Bridge", () => {

@@ -3,7 +3,7 @@ import {
   executeProjectPinnedEslint,
   prepareProjectPinnedEslint,
 } from "../packages/application/src/engineering-quality/checker-execution.js";
-import { validateCheckerExecutionRequest } from "../packages/validator/src/engineering-quality/checker-execution.js";
+import { validateCheckerExecutionRequest } from "@intentloom/validator/engineering-quality";
 
 describe("Bounded engineering quality checker execution", () => {
   it("previews and executes a project-pinned ESLint check through report ingestion", async () => {

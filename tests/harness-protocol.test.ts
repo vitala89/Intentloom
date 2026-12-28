@@ -5,7 +5,7 @@ import {
   validateHarnessExecutionRequest,
   validateHarnessScenario,
   validateHarnessScorecard,
-} from "../packages/validator/src/index.js";
+} from "@intentloom/validator";
 
 describe("Harness protocol and validation", () => {
   const validCapabilities = {

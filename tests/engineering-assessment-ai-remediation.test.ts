@@ -4,7 +4,7 @@ import {
   validateAIEngineeringAssessmentResult,
   validateRemediationRoadmap,
   validateTargetStateOption,
-} from "../packages/validator/src/engineering-assessment.js";
+} from "@intentloom/validator/engineering-assessment";
 
 describe("Engineering Assessment AI Engineering Controls & Remediation Roadmap", () => {
   it("validates AIEngineeringAssessmentResult structures", () => {

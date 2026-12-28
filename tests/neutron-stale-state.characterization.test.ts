@@ -17,7 +17,7 @@ import {
   snapshotNeutronProfile,
 } from "../packages/application/src/neutron/neutron-scheduler.js";
 import type { ModelAdapter } from "../packages/application/src/model-adapter.js";
-import { validateModelAdapterCapabilities } from "../packages/validator/src/model-adapter.js";
+import { validateModelAdapterCapabilities } from "@intentloom/validator/model-adapter";
 import type {
   ModelTurnRequest,
   ModelTurnResult,

@@ -27,8 +27,8 @@ import {
   digestNeutronMutationProposal,
   expectedNeutronMutationApprovalToken,
   materializeNeutronMutationReviewArtifact,
-} from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
-import { validateNeutronRuntimeSession } from "../packages/validator/src/neutron/runtime/neutron-runtime.js";
+} from "@intentloom/validator/neutron-mutation";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
 
 const NOW = 1_750_000_000_000;
 const CONTENT_A = "export const a = 1;\n";

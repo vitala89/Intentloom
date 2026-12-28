@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDesktopSettingsContribution } from "../../../packages/validator/src/index.js";
+import { validateDesktopSettingsContribution } from "@intentloom/validator";
 import { ExtensionSettingsStore } from "../../../apps/desktop/src/app/contributions/extension-settings.js";
 
 describe("Desktop Provider UI & Extension Settings", () => {

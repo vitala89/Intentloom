@@ -17,7 +17,7 @@ import {
 } from "@intentloom/protocol";
 import type { ModelAdapter } from "../packages/application/src/model-adapter.js";
 import { createNeutronSessionRuntime } from "../packages/application/src/neutron/session/neutron-session-runtime.js";
-import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
+import { NeutronN2Error } from "@intentloom/validator/neutron-runtime-ollama-capability";
 import { startLocalDaemon } from "../packages/daemon/src/index.js";
 import { bindNeutronSessionHandlers } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutron/neutron-session-fingerprint.js";

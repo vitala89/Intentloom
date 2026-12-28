@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { validateDesktopCommandContribution } from "../../../packages/validator/src/index.js";
+import { validateDesktopCommandContribution } from "@intentloom/validator";
 import { DesktopCommandRegistry } from "../../../apps/desktop/src/app/contributions/command-registry.js";
 import type { DesktopCommandContribution } from "@intentloom/protocol";
 
