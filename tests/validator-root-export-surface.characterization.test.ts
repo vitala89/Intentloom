@@ -1,0 +1,93 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  collectDependencyReport,
+  cyclesForRoot,
+  loadTrackedSources,
+} from "../scripts/check-dependencies.mjs";
+import { measureProductionSource } from "../scripts/production-file-metrics.mjs";
+
+const indexPath = "packages/validator/src/index.ts";
+const validatorRoot = "packages/validator/src";
+const barrelMetrics = { effectiveCodeLines: 787, physicalLines: 815 };
+const privateHelpers = [
+  "documentDepth",
+  "findMarkdownLinkTargets",
+  "invalidResult",
+  "issue",
+  "parseYaml",
+  "ParserFailure",
+  "safeParse",
+  "skillParts",
+] as const;
+const packageExports = {
+  ".": "./src/index.ts",
+  "./model-adapter": "./src/model-adapter.ts",
+  "./neutron-runtime": "./src/neutron/runtime/neutron-runtime.ts",
+  "./neutron-mutation": "./src/neutron/mutation/neutron-mutation.ts",
+  "./neutron-session": "./src/neutron/session/neutron-session-rpc.ts",
+  "./neutron-graph": "./src/neutron/graph/neutron-graph.ts",
+  "./neutron-runtime-ollama-capability":
+    "./src/neutron/runtime/neutron-runtime-ollama-capability.ts",
+  "./neutron-runtime-context-request":
+    "./src/neutron/runtime/neutron-runtime-context-request.ts",
+  "./engineering-assessment": "./src/engineering-assessment.ts",
+  "./engineering-quality": "./src/engineering-quality.ts",
+} as const;
+
+const baselineExportNames = JSON.parse(
+  readFileSync(
+    new URL(
+      "./fixtures/validator-root-public-export-names.json",
+      import.meta.url,
+    ),
+    "utf8",
+  ),
+) as string[];
+
+describe("validator root export surface", () => {
+  it("locks the 229-name baseline, package exports, and private helpers", async () => {
+    const source = readFileSync(indexPath, "utf8");
+    expect(measureProductionSource(source, indexPath)).toMatchObject(
+      barrelMetrics,
+    );
+
+    const packageJson = JSON.parse(
+      readFileSync("packages/validator/package.json", "utf8"),
+    ) as { exports: Record<string, string> };
+    expect(packageJson.exports).toEqual(packageExports);
+    expect(packageJson.exports).not.toHaveProperty("./markdown-links");
+
+    const validator = await import("@intentloom/validator");
+    const names = Object.keys(validator).toSorted();
+    expect(names).toEqual(baselineExportNames);
+    expect(names).toHaveLength(229);
+    for (const helper of privateHelpers) {
+      expect(names).not.toContain(helper);
+    }
+  });
+
+  it("records zero validator SCCs and layer violations on the live tree", () => {
+    const sources = loadTrackedSources();
+    expect(
+      cyclesForRoot(sources, validatorRoot, { includeReexports: false }),
+    ).toEqual([]);
+    expect(
+      cyclesForRoot(sources, validatorRoot, { includeReexports: true }),
+    ).toEqual([]);
+
+    const report = collectDependencyReport(sources);
+    expect(
+      report.cycles.filter(
+        (cycle: { root: string; files: string[] }) =>
+          cycle.root === validatorRoot ||
+          cycle.files.some((file) => file.includes("packages/validator/")),
+      ),
+    ).toEqual([]);
+    expect(
+      report.layerViolations.filter((violation: string) =>
+        violation.includes("validator"),
+      ),
+    ).toEqual([]);
+  });
+});
