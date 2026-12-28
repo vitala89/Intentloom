@@ -113,7 +113,9 @@ history.
   [PR #794](https://github.com/vitala89/Intentloom/pull/794) on
   `8ecb24f3`. S1 public package subpaths merged as
   [PR #795](https://github.com/vitala89/Intentloom/pull/795) on
-  `8ab315cc`. See the
+  `8ab315cc`. R1 application import retargeting merged as
+  [PR #796](https://github.com/vitala89/Intentloom/pull/796) on
+  `b73a5fc6`. See the
   [validator stabilization design](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
@@ -140,20 +142,20 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3.R1 Application import retargeting awaits independent
-   review.** Application now imports approved
-   `@intentloom/validator` package subpaths. `isObject` comes
-   from `@intentloom/validator/engineering-assessment`.
-   `nonEmpty`, `finiteInt`, and `oneOf` are private copies in
-   `neutron-tool-invocation-parse.ts`. Application relative
-   imports into validator `src` are gone. Test consumers stay
-   on relative paths until R2. The 229-name root export set
-   and 22 package export keys stay. The approved design is
+1. **P3.R2 Test import retargeting awaits independent
+   review.** Tests now import approved `@intentloom/validator`
+   package subpaths. Relative root imports use
+   `@intentloom/validator`. Checker-execution uses
+   `@intentloom/validator/engineering-quality`. The private
+   relative import in `tests/markdown-link-targets.test.ts`
+   stays. Cross-package relative imports into public validator
+   modules are gone. The 229-name root export set and 22
+   package export keys stay. The approved design is
    [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
-   S1 merged as [PR #795](https://github.com/vitala89/Intentloom/pull/795)
-   on `8ab315cc`. Verify Main on that SHA succeeded for CodeQL,
+   R1 merged as [PR #796](https://github.com/vitala89/Intentloom/pull/796)
+   on `b73a5fc6`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Governance
-   ran on the S1 pull request. Automatic Compatibility did not
+   ran on the R1 pull request. Automatic Compatibility did not
    start and is not treated as passed. Desktop SEA macOS on the
    L7 pull request cancelled with `runner_id` 0 and is not
    treated as passed.
@@ -165,8 +167,8 @@ before a new release or implementation milestone is declared complete.
    Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
    analyses. Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently verified.
-   Do not start R2, P4 through P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks. Do not merge R1 from this agent.
+   Do not start L1, P4 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge R2 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
