@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findMarkdownLinkTargets } from "../packages/validator/src/markdown-links.js";
+import { findMarkdownLinkTargets } from "../packages/validator/src/artifact-validation/markdown-links.js";
 
 // Reference implementation being replaced: /\]\(([^)\s]+)(?:\s[^)]*)?\)/gu.
 // Kept here only to prove behavioral equivalence on well-formed input; it is

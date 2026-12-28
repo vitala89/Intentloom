@@ -144,7 +144,6 @@
     "packages/validator/src/inception-scaffold.ts",
     "packages/validator/src/inception.ts",
     "packages/validator/src/knowledge-provider.ts",
-    "packages/validator/src/markdown-links.ts",
     "packages/validator/src/model-adapter.ts",
     "packages/validator/src/nx-graph-entry.ts",
     "packages/validator/src/task-routing.ts"

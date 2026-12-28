@@ -9,7 +9,12 @@ import { measureProductionSource } from "../scripts/production-file-metrics.mjs"
 
 const indexPath = "packages/validator/src/index.ts";
 const validatorRoot = "packages/validator/src";
-const barrelMetrics = { effectiveCodeLines: 787, physicalLines: 815 };
+const barrelMetrics = { effectiveCodeLines: 711, physicalLines: 730 };
+const extractedModules = [
+  "packages/validator/src/artifact-validation/artifact-validation-issue.ts",
+  "packages/validator/src/artifact-validation/artifact-validation-parse.ts",
+  "packages/validator/src/artifact-validation/markdown-links.ts",
+] as const;
 const privateHelpers = [
   "documentDepth",
   "findMarkdownLinkTargets",
@@ -57,6 +62,18 @@ describe("validator root export surface", () => {
     ) as { exports: Record<string, string> };
     expect(packageJson.exports).toEqual(packageExports);
     expect(packageJson.exports).not.toHaveProperty("./markdown-links");
+    expect(source).toContain(
+      'from "./artifact-validation/artifact-validation-issue.js"',
+    );
+    expect(source).toContain(
+      'from "./artifact-validation/artifact-validation-parse.js"',
+    );
+    expect(source).toContain('from "./artifact-validation/markdown-links.js"');
+    for (const modulePath of extractedModules) {
+      const moduleSource = readFileSync(modulePath, "utf8");
+      expect(moduleSource).not.toMatch(/from ["']\.\.\/index\.js["']/u);
+      expect(moduleSource).not.toMatch(/from ["']\.\.\/index\.ts["']/u);
+    }
 
     const validator = await import("@intentloom/validator");
     const names = Object.keys(validator).toSorted();

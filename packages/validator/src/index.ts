@@ -2,8 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
 import { type ValidateFunction } from "ajv/dist/2020.js";
-import { parseDocument } from "yaml";
-import { findMarkdownLinkTargets } from "./markdown-links.js";
+import { findMarkdownLinkTargets } from "./artifact-validation/markdown-links.js";
 import {
   checksum,
   normalizeOutputPath,
@@ -13,13 +12,20 @@ import { parseSkill, type GeneratedFile } from "@intentloom/core";
 
 import type {
   ArtifactType,
-  ArtifactValidationInput,
   ArtifactValidationIssue,
-  ArtifactValidationResult,
   ArtifactValidator,
   ArtifactValidatorPolicy,
   SkillSetValidationResult,
 } from "./artifact-validation/artifact-validation-contracts.js";
+import {
+  invalidResult,
+  issue,
+} from "./artifact-validation/artifact-validation-issue.js";
+import {
+  ParserFailure,
+  safeParse,
+  skillParts,
+} from "./artifact-validation/artifact-validation-parse.js";
 
 export type * from "./artifact-validation/artifact-validation-contracts.js";
 
@@ -70,98 +76,6 @@ const schemaFiles: Record<ArtifactType, string> = {
   "extension-manifest": "extension-manifest.schema.json",
   "extension-lock": "extension-lock.schema.json",
 };
-const maximumDocumentBytes = 1024 * 1024;
-const maximumDocumentDepth = 64;
-
-class ParserFailure extends Error {
-  readonly code: string;
-
-  constructor(code: string) {
-    super(code);
-    this.code = code;
-  }
-}
-
-function issue(
-  code: string,
-  message: string,
-  path = "",
-): ArtifactValidationIssue {
-  return { code, message, fieldPath: path };
-}
-
-function invalidResult(
-  input: ArtifactValidationInput,
-  version: string | null,
-  errors: readonly ArtifactValidationIssue[],
-): ArtifactValidationResult {
-  return {
-    status: "invalid",
-    artifactType: input.artifactType,
-    schemaId: schemaIds[input.artifactType],
-    schemaVersion: version,
-    documentPath: input.documentPath,
-    structuralErrors: errors,
-    semanticErrors: [],
-    warnings: [],
-  };
-}
-
-function documentDepth(value: unknown, seen = new WeakSet<object>()): number {
-  if (typeof value !== "object" || value === null) return 0;
-  if (seen.has(value)) throw new ParserFailure("document-cycle");
-  seen.add(value);
-  const children = Array.isArray(value)
-    ? value
-    : Object.values(value as Record<string, unknown>);
-  let depth = 1;
-  for (const child of children)
-    depth = Math.max(depth, 1 + documentDepth(child, seen));
-  seen.delete(value);
-  return depth;
-}
-
-function parseYaml(source: string): unknown {
-  const document = parseDocument(source, {
-    prettyErrors: false,
-    schema: "core",
-    strict: true,
-    uniqueKeys: true,
-  });
-  const problem = [...document.errors, ...document.warnings][0];
-  if (problem) {
-    const code = String(problem.code);
-    if (code === "DUPLICATE_KEY") throw new ParserFailure("yaml-duplicate-key");
-    if (code.includes("TAG")) throw new ParserFailure("yaml-unsafe-tag");
-    throw new ParserFailure("yaml-malformed");
-  }
-  return document.toJS({ maxAliasCount: 50 }) as unknown;
-}
-
-function skillParts(source: string): { frontmatter: unknown; body: string } {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/u.exec(source);
-  if (!match) throw new ParserFailure("skill-frontmatter-malformed");
-  return { frontmatter: parseYaml(match[1]!), body: match[2]! };
-}
-
-function safeParse(input: ArtifactValidationInput): unknown {
-  if (Buffer.byteLength(input.source, "utf8") > maximumDocumentBytes)
-    throw new ParserFailure("document-too-large");
-  const source = input.source.replace(/^\uFEFF/u, "");
-  let value: unknown;
-  if (input.format === "json") {
-    try {
-      value = JSON.parse(source) as unknown;
-    } catch {
-      throw new ParserFailure("json-malformed");
-    }
-  } else if (input.format === "skill") value = skillParts(source).frontmatter;
-  else value = parseYaml(source);
-  if (documentDepth(value) > maximumDocumentDepth)
-    throw new ParserFailure("document-too-deep");
-  return value;
-}
-
 function fieldPath(error: ErrorObject): string {
   if (error.keyword === "additionalProperties") {
     const property = error.params.additionalProperty;
@@ -246,7 +160,7 @@ export async function createArtifactValidator(
             : input.format === "json"
               ? "json-malformed"
               : "yaml-malformed";
-        return invalidResult(input, null, [
+        return invalidResult(input, schemaIds[input.artifactType], null, [
           issue(code, "document could not be parsed safely"),
         ]);
       }
@@ -255,7 +169,7 @@ export async function createArtifactValidator(
         document === null ||
         Array.isArray(document)
       )
-        return invalidResult(input, null, [
+        return invalidResult(input, schemaIds[input.artifactType], null, [
           issue("document-object-required", "document must be an object"),
         ]);
       const declaredVersion = (document as Record<string, unknown>)
@@ -267,7 +181,7 @@ export async function createArtifactValidator(
           ? schemaVersion
           : declaredVersion;
       if (typeof version !== "string")
-        return invalidResult(input, null, [
+        return invalidResult(input, schemaIds[input.artifactType], null, [
           issue(
             "schema-version-missing",
             "required schema version is missing",
@@ -275,7 +189,7 @@ export async function createArtifactValidator(
           ),
         ]);
       if (version !== schemaVersion)
-        return invalidResult(input, version, [
+        return invalidResult(input, schemaIds[input.artifactType], version, [
           issue(
             "schema-version-unsupported",
             "schema version is not supported",
@@ -287,6 +201,7 @@ export async function createArtifactValidator(
       if (!valid)
         return invalidResult(
           input,
+          schemaIds[input.artifactType],
           version,
           [...(validateSchema.errors ?? [])]
             .sort((left, right) =>
