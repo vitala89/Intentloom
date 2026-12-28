@@ -8,8 +8,8 @@ import {
   digestNeutronMutationProposal,
   materializeNeutronMutationReviewArtifact,
   validateNeutronMutationProposal,
-} from "../../../../validator/src/neutron/mutation/neutron-mutation.js";
-import { canonicalizeNeutronMutationPaths } from "../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
+} from "@intentloom/validator/neutron-mutation";
+import { canonicalizeNeutronMutationPaths } from "@intentloom/validator/neutron-mutation-canonical";
 import {
   assertNeutronGraphMutationMaterializationCurrent,
   neutronGraphMutationProjectStateDigest,

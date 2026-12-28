@@ -1,7 +1,7 @@
 import { NEUTRON_HIDDEN_GENERATED_METADATA_PATHS } from "@intentloom/protocol/neutron-mutation-verification";
 import type { NeutronMutationWriteSetVerification } from "@intentloom/protocol/neutron-mutation-verification";
-import { canonicalizeNeutronMutationPaths } from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
+import { canonicalizeNeutronMutationPaths } from "@intentloom/validator/neutron-mutation-canonical";
+import { exactNeutronMutationPathSetsEqual } from "@intentloom/validator/neutron-mutation-path-set";
 import type { FileSystem } from "../../../index.js";
 
 export async function verifyNeutronMutationWriteSet(input: {

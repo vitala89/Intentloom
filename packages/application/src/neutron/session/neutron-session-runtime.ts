@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NEUTRON_RUNTIME_SESSION_SCHEMA_URN } from "@intentloom/protocol/neutron-runtime";
-import { validateNeutronRuntimeSession } from "../../../../validator/src/neutron/runtime/neutron-runtime.js";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
 import { nodeFileSystem } from "../../index.js";
 import {
   neutronBindingError,

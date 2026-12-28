@@ -8,7 +8,7 @@ import type { NeutronTaskNode } from "@intentloom/protocol/neutron-runtime";
 import {
   digestNeutronMutationProposal,
   validateNeutronMutationProposal,
-} from "../../../../validator/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/validator/neutron-mutation";
 import type { StoredNeutronSession } from "./neutron-session-turn.js";
 
 export const NEUTRON_STRUCTURED_MUTATION_PROPOSAL_PREFIX =

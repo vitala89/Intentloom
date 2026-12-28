@@ -7,12 +7,12 @@ import {
   canonicalNeutronMutationJson,
   canonicalizeNeutronMutationPaths,
   neutronMutationContentDigest,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
+} from "@intentloom/validator/neutron-mutation-canonical";
 import {
   digestNeutronMutationApproval,
   expectedNeutronMutationApprovalToken,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation-digest.js";
-import { validateNeutronMutationApproval } from "../../../../../validator/src/neutron/mutation/approval/neutron-mutation-approval.js";
+} from "@intentloom/validator/neutron-mutation-digest";
+import { validateNeutronMutationApproval } from "@intentloom/validator/neutron-mutation-approval";
 import type { NeutronGraphMutationReviewBundle } from "../review/neutron-graph-mutation-store.js";
 import {
   NEUTRON_MUTATION_APPROVAL_MAX_LIFETIME_MS,

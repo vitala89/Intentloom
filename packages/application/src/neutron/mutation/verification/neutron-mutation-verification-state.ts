@@ -1,6 +1,6 @@
-import { neutronMutationContentDigest } from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { canonicalNeutronMutationJson } from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { digestGeneratedFileContent } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-digest.js";
+import { neutronMutationContentDigest } from "@intentloom/validator/neutron-mutation-canonical";
+import { canonicalNeutronMutationJson } from "@intentloom/validator/neutron-mutation-canonical";
+import { digestGeneratedFileContent } from "@intentloom/validator/neutron-mutation-review-digest";
 import { NEUTRON_HIDDEN_GENERATED_METADATA_PATHS } from "@intentloom/protocol/neutron-mutation-verification";
 import { fingerprintNeutronProjectRoot } from "../../neutron-session-fingerprint.js";
 import type { FileSystem } from "../../../index.js";

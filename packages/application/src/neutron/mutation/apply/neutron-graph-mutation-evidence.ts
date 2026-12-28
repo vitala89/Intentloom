@@ -9,8 +9,8 @@ import {
 import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-mutation";
 import type { NeutronMutationReviewArtifact } from "@intentloom/protocol/neutron-mutation-review-artifact";
 import type { NeutronMutationApplyResult } from "@intentloom/protocol/neutron-mutation-apply";
-import { canonicalNeutronMutationJson } from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { neutronMutationContentDigest } from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
+import { canonicalNeutronMutationJson } from "@intentloom/validator/neutron-mutation-canonical";
+import { neutronMutationContentDigest } from "@intentloom/validator/neutron-mutation-canonical";
 
 export function buildNeutronGraphMutationProposalEvidence(input: {
   readonly proposal: NeutronMutationProposal;

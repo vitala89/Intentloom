@@ -1,6 +1,6 @@
 import type { NeutronMutationReviewFileBinding } from "@intentloom/protocol/neutron-mutation-review-artifact";
 import type { NeutronMutationByteCheck } from "@intentloom/protocol/neutron-mutation-verification";
-import { digestGeneratedFileContent } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-digest.js";
+import { digestGeneratedFileContent } from "@intentloom/validator/neutron-mutation-review-digest";
 import type { FileSystem } from "../../../index.js";
 
 export async function verifyNeutronMutationCommittedBytes(input: {

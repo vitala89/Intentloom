@@ -1,6 +1,6 @@
 import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
 import type { NeutronTaskGraph } from "@intentloom/protocol/neutron-runtime";
-import { parseNeutronMutationProposalCandidateOutput } from "../../../../validator/src/neutron/mutation/proposal/neutron-mutation-proposal-candidate.js";
+import { parseNeutronMutationProposalCandidateOutput } from "@intentloom/validator/neutron-mutation-proposal-candidate";
 import type { NeutronMutationProposalCandidate } from "@intentloom/protocol/neutron-mutation-proposal-candidate";
 import { neutronGraphMutationMaterializationIsCurrent } from "../mutation/review/neutron-graph-mutation-current.js";
 import {

@@ -1,7 +1,7 @@
 import type { ApprovedApplyRollbackFile } from "@intentloom/protocol/approved-apply";
 import type { NeutronMutationApplyFailureCode } from "@intentloom/protocol/neutron-mutation-apply";
-import { compareNeutronMutationPaths } from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
+import { compareNeutronMutationPaths } from "@intentloom/validator/neutron-mutation-canonical";
+import { exactNeutronMutationPathSetsEqual } from "@intentloom/validator/neutron-mutation-path-set";
 import {
   ApplyBlockedBeforeWrite,
   assertApprovedApplyBaselineCurrent,

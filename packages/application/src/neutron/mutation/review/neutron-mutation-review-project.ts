@@ -13,7 +13,7 @@ import type { NeutronMutationProposal } from "@intentloom/protocol/neutron-mutat
 import {
   validateNeutronMutationReviewGetResult,
   validateNeutronMutationReviewListResult,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/validator/neutron-mutation";
 import { verifyMutationPayloadAgainstReviewArtifact } from "./neutron-mutation-review-payload.js";
 import type { FileSystem } from "../../../index.js";
 import type { NeutronGraphMutationPayloadStore } from "./neutron-graph-mutation-store.js";

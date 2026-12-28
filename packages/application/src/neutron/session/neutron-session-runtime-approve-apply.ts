@@ -1,5 +1,5 @@
 import type { NeutronMutationApproveAndApplyResult } from "@intentloom/protocol/neutron-mutation-approve-apply-result";
-import { validateNeutronMutationApprovalIntent } from "../../../../validator/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
+import { validateNeutronMutationApprovalIntent } from "@intentloom/validator/neutron-mutation-approval-intent";
 import type { FileSystem } from "../../index.js";
 import { approveAndApplyNeutronGraphMutation } from "../mutation/approval/neutron-mutation-approve-apply.js";
 import { rejectedApproveAndApplyResult } from "../mutation/approval/neutron-mutation-approve-apply-public.js";

@@ -7,14 +7,10 @@ import {
   type NeutronSessionState,
   type NeutronToolInvocation,
 } from "@intentloom/protocol/neutron-runtime";
-import { NEUTRON_N2_MAX_BODY_BYTES } from "../../../../validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
-import { validateNeutronRuntimeSession } from "../../../../validator/src/neutron/runtime/neutron-runtime.js";
-import {
-  finiteInt,
-  isObject,
-  nonEmpty,
-  oneOf,
-} from "../../../../validator/src/neutron/runtime/neutron-runtime-helpers.js";
+import { isObject } from "@intentloom/validator/engineering-assessment";
+import { NEUTRON_N2_MAX_BODY_BYTES } from "@intentloom/validator/neutron-runtime-ollama-capability";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
+import { finiteInt, nonEmpty, oneOf } from "./neutron-tool-invocation-parse.js";
 import { NeutronToolRouterError, auditFields } from "./neutron-tool-errors.js";
 import type { NeutronToolDefinition } from "./neutron-tool-registry.js";
 

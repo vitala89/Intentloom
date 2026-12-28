@@ -9,8 +9,8 @@ import {
   type NeutronMutationVerificationStatus,
   type NeutronMutationWriteSetVerification,
 } from "@intentloom/protocol/neutron-mutation-verification";
-import { digestNeutronMutationVerificationEvidence } from "../../../../../validator/src/neutron/mutation/verification/neutron-mutation-verification-digest.js";
-import { validateNeutronMutationVerificationEvidence } from "../../../../../validator/src/neutron/mutation/verification/neutron-mutation-verification.js";
+import { digestNeutronMutationVerificationEvidence } from "@intentloom/validator/neutron-mutation-verification-digest";
+import { validateNeutronMutationVerificationEvidence } from "@intentloom/validator/neutron-mutation-verification";
 
 export interface NeutronMutationVerificationFacts {
   readonly transactionId: string;

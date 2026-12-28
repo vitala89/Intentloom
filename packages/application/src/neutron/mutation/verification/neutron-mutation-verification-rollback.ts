@@ -1,6 +1,6 @@
 import type { ApprovedApplyRollbackFile } from "@intentloom/protocol/approved-apply";
 import type { NeutronMutationRollbackProjection } from "@intentloom/protocol/neutron-mutation-verification";
-import { digestGeneratedFileContent } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-digest.js";
+import { digestGeneratedFileContent } from "@intentloom/validator/neutron-mutation-review-digest";
 
 export function projectNeutronMutationRollbackEvidence(input: {
   readonly attempted: boolean;

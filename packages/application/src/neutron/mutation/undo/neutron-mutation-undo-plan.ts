@@ -2,8 +2,8 @@ import {
   canonicalNeutronMutationJson,
   compareNeutronMutationPaths,
   neutronMutationContentDigest,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
+} from "@intentloom/validator/neutron-mutation-canonical";
+import { exactNeutronMutationPathSetsEqual } from "@intentloom/validator/neutron-mutation-path-set";
 import type { NeutronMutationUndoPathProjection } from "@intentloom/protocol/neutron-mutation-undo-result";
 import type { NeutronMutationTransactionRecord } from "../apply/neutron-mutation-apply-store.js";
 import {
