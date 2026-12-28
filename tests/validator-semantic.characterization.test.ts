@@ -273,22 +273,23 @@ describe("artifact semantic characterization", () => {
   });
 
   it("locks metadata, manifest, and context-pack semantic rejections", () => {
-    expectSemantic(
-      validateJson("manifest-lock", {
-        ...manifest,
-        generated: [
-          { path: "AGENTS.md", checksum },
-          { path: "agents.md", checksum },
-        ],
-      }),
-      [
-        {
-          code: "metadata-duplicate-destination",
-          message: "metadata destinations must be unique after normalization",
-          fieldPath: "",
-        },
+    const duplicateDestination = validateJson("manifest-lock", {
+      ...manifest,
+      generated: [
+        { path: "AGENTS.md", checksum },
+        { path: "agents.md", checksum },
       ],
+    });
+    expect(duplicateDestination.semanticErrors[0]?.code).toBe(
+      "metadata-duplicate-destination",
     );
+    expectSemantic(duplicateDestination, [
+      {
+        code: "metadata-duplicate-destination",
+        message: "metadata destinations must be unique after normalization",
+        fieldPath: "",
+      },
+    ]);
     expectSemantic(
       validateJson("source-map", {
         ...sourceMap,

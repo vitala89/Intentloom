@@ -13,11 +13,6 @@
       "physicalLines": 1050
     },
     {
-      "path": "packages/validator/src/index.ts",
-      "effectiveCodeLines": 613,
-      "physicalLines": 629
-    },
-    {
       "path": "packages/evidence-analysis/src/index.ts",
       "effectiveCodeLines": 739,
       "physicalLines": 777
@@ -62,28 +57,6 @@
       "expires": "2026-08-31"
     },
     {
-      "path": "packages/validator/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 807,
-      "headLines": 900,
-      "reason": "PR #160 adds extension capability and document validators to the existing public validator barrel; extract the extension validator boundary before the next validator feature.",
-      "owner": "Validator maintainers",
-      "scope": "PR #160",
-      "reviewTrigger": "Extract extension validation from index.ts before the next behavior change touching this file.",
-      "expires": "2026-08-31"
-    },
-    {
-      "path": "packages/validator/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 877,
-      "headLines": 881,
-      "reason": "Fixes CodeQL alert #1 (js/polynomial-redos). A first attempt narrowed the reference regex's ambiguous \\s+ to \\s, but CodeQL still flagged it: the real driver is the unbounded [^)\\s]+ backtracking fully on unterminated input, repeated at every subsequent `](` occurrence during the global scan. Replaced the regex with findMarkdownLinkTargets, a manual forward-scanning helper in a new markdown-links.ts module, imported here. Extracting extension validation from this file (per the still-open PR #160 exception above) remains the real decomposition follow-up.",
-      "owner": "Validator maintainers",
-      "scope": "CodeQL alert #1 polynomial-redos fix",
-      "reviewTrigger": "Extract extension validation from index.ts before the next behavior change touching this file.",
-      "expires": "2026-09-15"
-    },
-    {
       "path": "packages/protocol/src/index.ts",
       "rule": "existing-oversized-growth",
       "baseLines": 4433,
@@ -95,17 +68,6 @@
       "expires": "2026-09-15"
     },
     {
-      "path": "packages/validator/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 881,
-      "headLines": 882,
-      "reason": "Phase I1 Inception validator re-export added to validator barrel file.",
-      "owner": "Validator maintainers",
-      "scope": "Project Inception Phase I1",
-      "reviewTrigger": "Decompose validator index barrel into domain sub-barrels before next feature.",
-      "expires": "2026-09-15"
-    },
-    {
       "path": "packages/protocol/src/index.ts",
       "rule": "existing-oversized-growth",
       "baseLines": 4424,
@@ -114,28 +76,6 @@
       "owner": "Protocol maintainers",
       "scope": "Phase E7 Knowledge-Provider Boundary",
       "reviewTrigger": "Decompose protocol index barrel into domain sub-barrels before next feature.",
-      "expires": "2026-09-30"
-    },
-    {
-      "path": "packages/validator/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 870,
-      "headLines": 871,
-      "reason": "Phase E7 knowledge-provider validator re-export added to validator barrel file.",
-      "owner": "Validator maintainers",
-      "scope": "Phase E7 Knowledge-Provider Boundary",
-      "reviewTrigger": "Decompose validator index barrel into domain sub-barrels before next feature.",
-      "expires": "2026-09-30"
-    },
-    {
-      "path": "packages/validator/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 871,
-      "headLines": 874,
-      "reason": "Adopting oxlint fixed a no-useless-constructor and a no-shadow finding in this file: ParserFailure's parameter-property constructor (a redundant super call) became an explicit readonly field assigned in the constructor body, and the shadowed fieldPath parameter in issue() was renamed to path. Both are correctness/clarity fixes that add a few lines; no behavior changed.",
-      "owner": "Validator maintainers",
-      "scope": "oxlint adoption - no-useless-constructor and no-shadow fixes",
-      "reviewTrigger": "Extract extension validation from index.ts before the next behavior change touching this file.",
       "expires": "2026-09-30"
     },
     {
@@ -172,17 +112,6 @@
       "expires": "2026-09-30"
     },
     {
-      "path": "packages/validator/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 874,
-      "headLines": 875,
-      "reason": "Approved Apply runtime validator re-exports added to validator barrel file.",
-      "owner": "Validator maintainers",
-      "scope": "Approved Apply Validator Schemas",
-      "reviewTrigger": "Decompose validator index barrel into domain sub-barrels before next feature.",
-      "expires": "2026-09-30"
-    },
-    {
       "path": "packages/protocol/src/index.ts",
       "rule": "existing-oversized-growth",
       "baseLines": 4468,
@@ -191,17 +120,6 @@
       "owner": "Protocol maintainers",
       "scope": "Engineering Assessment & Quality Packs Roadmap",
       "reviewTrigger": "Decompose protocol index barrel before next feature.",
-      "expires": "2026-10-31"
-    },
-    {
-      "path": "packages/validator/src/index.ts",
-      "rule": "existing-oversized-growth",
-      "baseLines": 875,
-      "headLines": 878,
-      "reason": "Engineering Assessment and Quality Packs re-exports added to validator barrel file.",
-      "owner": "Validator maintainers",
-      "scope": "Engineering Assessment & Quality Packs Roadmap",
-      "reviewTrigger": "Decompose validator index barrel before next feature.",
       "expires": "2026-10-31"
     },
     {
