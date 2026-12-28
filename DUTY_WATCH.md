@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `feat/validator-public-package-subpaths`.
+- **Branch / PR:** `feat/validator-public-package-subpaths`,
+  [PR #795](https://github.com/vitala89/Intentloom/pull/795).
 - **Objective:** Publish the approved 22-key validator export
   map after Verify Main on `8ecb24f3`.
 - **Completed:** Confirmed CodeQL, Ubuntu Node 22,
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start R1 or R2. Consumer imports
   stay on relative paths until those slices.
-- **Next first action:** Independent review of the S1 pull
-  request. Do not merge or start R1 or R2.
+- **Next first action:** Independent review of
+  [PR #795](https://github.com/vitala89/Intentloom/pull/795).
+  Do not merge or start R1 or R2.
 
 ### 2026-12-28, P3.B3 validator diagnostics extraction
 
