@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/test-import-retargeting`.
+- **Branch / PR:** `refactor/test-import-retargeting`,
+  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
 - **Objective:** Retarget test relative validator imports to
   approved package subpaths after Verify Main on `b73a5fc6`.
 - **Completed:** Confirmed CodeQL, Ubuntu Node 22,
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build`; `git diff --check`.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start L1.
-- **Next first action:** Independent review of the R2 pull
-  request. Do not merge or start L1.
+- **Next first action:** Independent review of
+  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
+  Do not merge or start L1.
 
 ### 2026-12-28, P3.R1 application import retargeting
 
