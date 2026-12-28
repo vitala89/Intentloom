@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-artifact-diagnostics`.
+- **Branch / PR:** `refactor/validator-artifact-diagnostics`,
+  [PR #794](https://github.com/vitala89/Intentloom/pull/794).
 - **Objective:** Extract remaining barrel diagnostics and the
   capability-grant check after Verify Main on `cfa0cfaa`.
 - **Completed:** Confirmed CodeQL, Ubuntu Node 22,
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start S1. Malformed percent-encoding
   such as `references/%zz.md` stays accepted and is a
   separate security follow-up.
-- **Next first action:** Independent review of the B3 pull
-  request. Do not merge or start S1.
+- **Next first action:** Independent review of
+  [PR #794](https://github.com/vitala89/Intentloom/pull/794).
+  Do not merge or start S1.
 
 ### 2026-12-28, P3.B2 validator factory and semantic extraction
 
