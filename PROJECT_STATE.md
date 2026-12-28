@@ -126,13 +126,15 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3A Validator Architecture Stabilization design awaits
-   independent review.** The proposed design is
-   [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
-   P2 is complete on `3a2a2e4a` after
-   [PR #789](https://github.com/vitala89/Intentloom/pull/789).
-   Verify Main on that SHA succeeded for CodeQL, Ubuntu Node 22,
-   Documentation, Desktop Rust, and local `pnpm verify`.
+1. **P3.B0 Validator barrel extraction awaits independent
+   review.** Parse, issue, and markdown-link modules now live
+   under `packages/validator/src/artifact-validation/`. The
+   229-name root export set stays. The approved design is
+   [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md),
+   merged as [PR #790](https://github.com/vitala89/Intentloom/pull/790)
+   on `65b65216`. Verify Main on that SHA succeeded for CodeQL,
+   Ubuntu Node 22, Documentation, and local `pnpm verify`.
+   Desktop Rust did not start on that docs-only merge.
    Automatic Compatibility did not start and is not treated as
    passed. Desktop SEA macOS on the L7 pull request cancelled
    with `runner_id` 0 and is not treated as passed.
@@ -144,9 +146,8 @@ before a new release or implementation milestone is declared complete.
    Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
    analyses. Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently verified.
-   Do not start P3 implementation, P4 through P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge this design
-   from this agent.
+   Do not start B1, P4 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge B0 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

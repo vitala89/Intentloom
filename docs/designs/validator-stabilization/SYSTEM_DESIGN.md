@@ -1,8 +1,8 @@
 # Validator package stabilization
 
-**Status.** Proposed. Design-only. This pull request does not implement
-P3. Independent architectural review and Project Owner approval are
-required before any production change.
+**Status.** Accepted. Merged as
+[PR #790](https://github.com/vitala89/Intentloom/pull/790) on
+`65b65216`. B0 implementation is a separate pull request.
 
 **Baseline.** `main` at `3a2a2e4a76e8fd718c645f90472cae53a5862627`
 (2026-12-27, Europe/Berlin), the squash of
