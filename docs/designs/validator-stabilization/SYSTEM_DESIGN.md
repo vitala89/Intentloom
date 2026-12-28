@@ -1,8 +1,8 @@
 # Validator package stabilization
 
-**Status.** Proposed. Design-only. This pull request does not implement
-P3. Independent architectural review and Project Owner approval are
-required before any production change.
+**Status.** Accepted. Merged as
+[PR #790](https://github.com/vitala89/Intentloom/pull/790) on
+`65b65216`. B0 implementation is a separate pull request.
 
 **Baseline.** `main` at `3a2a2e4a76e8fd718c645f90472cae53a5862627`
 (2026-12-27, Europe/Berlin), the squash of
@@ -597,6 +597,10 @@ points at a directory or a new barrel. No key for
 - **Consumers.** Application, CLI, daemon, and tests keep compiling
   against the root barrel. After R1 and R2, relative imports into
   validator `src` are gone except for intra-package edges.
+  `tests/markdown-link-targets.test.ts` may keep a private relative
+  import of the unpublished `artifact-validation/markdown-links.ts`
+  module. That test-only import is not a public subpath, is not
+  re-exported from the root barrel, and is not a consumer API.
 
 ## 8. Slices
 
