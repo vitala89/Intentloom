@@ -20,6 +20,7 @@ const extractedModules = [
   "packages/validator/src/artifact-validation/artifact-validation-schema-catalog.ts",
   "packages/validator/src/artifact-validation/artifact-validation-factory.ts",
   "packages/validator/src/artifact-validation/artifact-validation-semantic.ts",
+  "packages/validator/src/artifact-validation/artifact-validation-diagnostics.ts",
   "packages/validator/src/artifact-validation/markdown-links.ts",
 ] as const;
 const privateHelpers = [
@@ -98,6 +99,11 @@ describe("validator root export surface", () => {
     expect(source).toContain(
       'export { SchemaCatalogError } from "./artifact-validation/artifact-validation-schema-catalog.js"',
     );
+    expect(source).toContain(
+      'from "./artifact-validation/artifact-validation-diagnostics.js"',
+    );
+    expect(source).not.toMatch(/\bfunction validateSkillSet\b/u);
+    expect(source).not.toMatch(/\bclass ArtifactValidationError\b/u);
     for (const modulePath of extractedModules) {
       const moduleSource = readFileSync(modulePath, "utf8");
       expect(moduleSource).not.toMatch(/from ["']\.\.\/index\.js["']/u);
