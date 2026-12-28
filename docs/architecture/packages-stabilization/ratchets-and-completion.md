@@ -113,9 +113,9 @@ Approved Apply extraction merged as
 (`655486b6`). L7 final layout merged as [PR #789](https://github.com/vitala89/Intentloom/pull/789).
 P2 is complete. P3 design merged as PR #790. P3.B0 merged as PR #791.
 P3.B1 merged as PR #792. P3.B2 merged as PR #793. P3.B3 merged as
-PR #794. P3.S1 public package subpaths await independent review.
-R1 and later P3 slices, P4 through P6, Undo U4, Desktop Undo U5,
-and AFS-6 stay unstarted.
+PR #794. P3.S1 merged as PR #795. P3.R1 application import
+retargeting awaits independent review. R2 and later P3 slices,
+P4 through P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do
 
