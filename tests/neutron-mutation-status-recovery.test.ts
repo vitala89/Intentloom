@@ -34,8 +34,8 @@ import {
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
 } from "@intentloom/protocol/neutron-mutation-approval-intent";
 import { NEUTRON_MUTATION_APPLY_RESULT_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-apply";
-import { canonicalNeutronMutationJson } from "../packages/validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { expectedNeutronMutationApprovalToken } from "../packages/validator/src/neutron/mutation/neutron-mutation-digest.js";
+import { canonicalNeutronMutationJson } from "@intentloom/validator/neutron-mutation-canonical";
+import { expectedNeutronMutationApprovalToken } from "@intentloom/validator/neutron-mutation-digest";
 import { neutronSessionCapabilities as daemonCapabilities } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 import { bindNeutronSessionHandlers as bindDaemonHandlers } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 import {

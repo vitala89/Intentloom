@@ -3,7 +3,7 @@ import { assessProject } from "../packages/application/src/engineering-assessmen
 import {
   validateCheckerAdapterDiagnostics,
   validateQualityPackReference,
-} from "../packages/validator/src/engineering-assessment.js";
+} from "@intentloom/validator/engineering-assessment";
 
 describe("Engineering Assessment Quality Packs, Checker Adapters & Graph Providers", () => {
   it("validates QualityPackReference structures", () => {

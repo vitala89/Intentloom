@@ -22,8 +22,8 @@ import {
   NEUTRON_MUTATION_APPROVAL_INTENT_ACTION,
   NEUTRON_MUTATION_APPROVAL_INTENT_SCHEMA_URN,
 } from "@intentloom/protocol/neutron-mutation-approval-intent";
-import { expectedNeutronMutationApprovalToken } from "../packages/validator/src/neutron/mutation/neutron-mutation-digest.js";
-import { validateNeutronRuntimeSession } from "../packages/validator/src/neutron/runtime/neutron-runtime.js";
+import { expectedNeutronMutationApprovalToken } from "@intentloom/validator/neutron-mutation-digest";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
 import { readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";

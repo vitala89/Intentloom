@@ -6,7 +6,7 @@ import {
 import {
   parseNeutronMutationProposalCandidate,
   parseNeutronMutationProposalCandidateOutput,
-} from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/validator/neutron-mutation";
 import { slice5Candidate } from "./neutron-mutation-proposal-support.js";
 
 const FORBIDDEN = [

@@ -6,8 +6,8 @@ import {
 } from "../packages/application/src/index.js";
 import { runNeutronN2ReadOnlyLoop } from "../packages/application/src/neutron/neutron-read-only-loop.js";
 import { OllamaModelAdapter } from "../packages/application/src/ollama-model-adapter.js";
-import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
-import { discloseNeutronN2Network } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
+import { NeutronN2Error } from "@intentloom/validator/neutron-runtime-ollama-capability";
+import { discloseNeutronN2Network } from "@intentloom/validator/neutron-runtime-ollama-capability";
 
 describe("Neutron Ollama adapter", () => {
   it("refuses a non-loopback base URL", () => {

@@ -26,7 +26,7 @@ import {
   digestNeutronMutationApproval,
   digestNeutronMutationProposal,
   expectedNeutronMutationApprovalToken,
-} from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/validator/neutron-mutation";
 
 function loadRequest(): NeutronMutationPreflightRequest {
   return structuredClone(

@@ -10,8 +10,8 @@ import {
   isNeutronSchedulerStatePath,
 } from "../packages/application/src/neutron/neutron-scheduler.js";
 import type { ModelAdapter } from "../packages/application/src/model-adapter.js";
-import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
-import { validateModelAdapterCapabilities } from "../packages/validator/src/model-adapter.js";
+import { NeutronN2Error } from "@intentloom/validator/neutron-runtime-ollama-capability";
+import { validateModelAdapterCapabilities } from "@intentloom/validator/model-adapter";
 import type {
   ModelTurnRequest,
   ModelTurnResult,

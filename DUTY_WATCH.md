@@ -58,6 +58,37 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3.R2 test import retargeting
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/test-import-retargeting`,
+  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
+- **Objective:** Retarget test relative validator imports to
+  approved package subpaths after Verify Main on `b73a5fc6`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust on `main`. Governance
+  passed on PR #796. Stage A inventoried 71 live relative
+  sites in 49 files to 13 targets and ran `pnpm typecheck`.
+  Markdown-link tests stayed executable: 14 equivalence
+  cases and both ReDoS checks. Stage B retargeted 70 public
+  sites. Root imports use `@intentloom/validator`.
+  Checker-execution uses
+  `@intentloom/validator/engineering-quality`. The private
+  `markdown-links` import stays. Live relative imports went
+  from 71 to 1. Root names stayed 229. Export keys stayed 22.
+- **Validation:** affected tests 53/488 passed; markdown
+  16 passed; export-surface, topology, and dependency tests
+  passed. `cyclesForRoot` both modes empty; `pnpm deps:check`
+  passed. `pnpm verify` 527/4112 passed, 3 skipped;
+  `pnpm docs:build`; `git diff --check`.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start L1.
+- **Next first action:** Independent review of
+  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
+  Do not merge or start L1.
+
 ### 2026-12-28, P3.R1 application import retargeting
 
 - **Status:** partial. Implementation on branch; independent
@@ -320,32 +351,3 @@ month, newest first. They are history, not current authority.
   Independent review pending. Do not start P3.
 - **Next first action:** Independent review of the L7 pull
   request. Do not merge or start P3.
-
-### 2026-12-27, P2.L6 protocol workspace layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-workspace-layout`.
-- **Objective:** Move the eleven protocol root workspace
-  modules into `packages/protocol/src/workspace/` after
-  Verify Main on `e7b6aaa5`, leaving
-  `workspace-daemon-request.ts` at the root.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded eleven root workspace files.
-  Incoming edges included workspace-request re-exports,
-  Adoption helper imports, and daemon-read imports of the
-  root request union. Stage B used `git mv`, retargeted
-  those edges, and removed 11 `loose-file` rows. Root
-  TypeScript files besides `index.ts` went from 27 to 16.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  topology and workspace/adoption/bounded-execution/
-  continuous-loop tests; `pnpm verify` 516/4068 passed,
-  3 skipped; `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  L7. Independent review pending.
-- **Next first action:** Independent review of the L6 pull
-  request. Do not merge or start L7.

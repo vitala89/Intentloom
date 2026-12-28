@@ -20,7 +20,7 @@ import { fingerprintNeutronProjectRoot } from "../packages/application/src/neutr
 import { startLocalDaemon } from "../packages/daemon/src/index.js";
 import { bindNeutronSessionHandlers } from "../packages/daemon/src/neutron/session/neutron-session-handlers.js";
 import { NEUTRON_STRUCTURED_MUTATION_PROPOSAL_PREFIX } from "../packages/application/src/neutron/session/neutron-session-mutation-proposal.js";
-import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
+import { NeutronN2Error } from "@intentloom/validator/neutron-runtime-ollama-capability";
 
 const daemons: { close(): Promise<void> }[] = [];
 

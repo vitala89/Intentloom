@@ -31,9 +31,9 @@ import {
 } from "../packages/application/src/neutron/neutron-scheduler.js";
 import type { NeutronGraphMutationReviewBundle } from "../packages/application/src/neutron/mutation/review/neutron-graph-mutation-store.js";
 import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
-import { validateNeutronMutationApprovalIntent } from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
-import { expectedNeutronMutationApprovalToken } from "../packages/validator/src/neutron/mutation/neutron-mutation-digest.js";
-import { validateNeutronRuntimeSession } from "../packages/validator/src/neutron/runtime/neutron-runtime.js";
+import { validateNeutronMutationApprovalIntent } from "@intentloom/validator/neutron-mutation";
+import { expectedNeutronMutationApprovalToken } from "@intentloom/validator/neutron-mutation-digest";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
 import {
   REVIEW_GRAPH_ID,
   SLICE5_CONTENT_A,

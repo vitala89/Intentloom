@@ -48,8 +48,8 @@ import {
 } from "@intentloom/protocol/neutron-mutation-approval-intent";
 import { NEUTRON_MUTATION_UNDO_INTENT_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-undo";
 import { NEUTRON_MUTATION_VERIFICATION_RETRY_SCHEMA_URN } from "@intentloom/protocol/neutron-mutation-verification-retry-rpc";
-import { compareNeutronMutationPaths } from "../packages/validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { digestGeneratedFileContent } from "../packages/validator/src/neutron/mutation/review/neutron-mutation-review-digest.js";
+import { compareNeutronMutationPaths } from "@intentloom/validator/neutron-mutation-canonical";
+import { digestGeneratedFileContent } from "@intentloom/validator/neutron-mutation-review-digest";
 import { listRegisteredNeutronTools } from "../packages/application/src/neutron/tools/neutron-tool-registry.js";
 import {
   REVIEW_GRAPH_ID,

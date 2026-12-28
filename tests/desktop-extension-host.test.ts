@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDesktopExtensionContribution } from "../packages/validator/src/index.js";
+import { validateDesktopExtensionContribution } from "@intentloom/validator";
 import type { DesktopExtensionContribution } from "@intentloom/protocol";
 
 describe("Desktop Extension Host API validation", () => {

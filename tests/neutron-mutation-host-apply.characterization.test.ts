@@ -31,9 +31,9 @@ import { NEUTRON_READ_ONLY_TOOLS } from "@intentloom/protocol/neutron-runtime";
 import {
   digestNeutronMutationApproval,
   expectedNeutronMutationApprovalToken,
-} from "../packages/validator/src/neutron/mutation/neutron-mutation.js";
-import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
-import { validateModelAdapterCapabilities } from "../packages/validator/src/model-adapter.js";
+} from "@intentloom/validator/neutron-mutation";
+import { NeutronN2Error } from "@intentloom/validator/neutron-runtime-ollama-capability";
+import { validateModelAdapterCapabilities } from "@intentloom/validator/model-adapter";
 import type {
   ModelTurnRequest,
   ModelTurnResult,

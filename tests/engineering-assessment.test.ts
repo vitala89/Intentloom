@@ -16,7 +16,7 @@ import {
   validateAssessmentFindingProjection,
   validateAssessmentReportModel,
   validateTechnicalDebtMap,
-} from "../packages/validator/src/engineering-assessment.js";
+} from "@intentloom/validator/engineering-assessment";
 
 describe("Engineering Assessment Envelope Protocol & Validator", () => {
   const validEvidenceRef: AssessmentEvidenceReference = {

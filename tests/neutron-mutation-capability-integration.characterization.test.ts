@@ -17,8 +17,8 @@ import type {
   ModelTurnRequest,
   ModelTurnResult,
 } from "@intentloom/protocol/model-adapter";
-import { NeutronN2Error } from "../packages/validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
-import { validateModelAdapterCapabilities } from "../packages/validator/src/model-adapter.js";
+import { NeutronN2Error } from "@intentloom/validator/neutron-runtime-ollama-capability";
+import { validateModelAdapterCapabilities } from "@intentloom/validator/model-adapter";
 import {
   slice5CandidateOutput,
   slice5Caps,
