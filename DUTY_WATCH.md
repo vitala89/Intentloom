@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-factory-semantic-extraction`.
+- **Branch / PR:** `refactor/validator-factory-semantic-extraction`,
+  [PR #793](https://github.com/vitala89/Intentloom/pull/793).
 - **Objective:** Extract `createArtifactValidator` and the
   nine named semantic checks after Verify Main on `c0732f0f`.
 - **Completed:** Confirmed CodeQL, Ubuntu Node 22,
@@ -83,8 +84,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start B3. Diagnostics remain on
   the barrel until B3.
-- **Next first action:** Independent review of the B2
-  pull request. Do not merge or start B3.
+- **Next first action:** Independent review of
+  [PR #793](https://github.com/vitala89/Intentloom/pull/793).
+  Do not merge or start B3.
 
 ### 2026-12-28, P3.B1 validator schema-catalog extraction
 
