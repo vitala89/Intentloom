@@ -58,6 +58,38 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-29, P3.L1 foundation module layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/validator-foundation-layout`,
+  [PR #798](https://github.com/vitala89/Intentloom/pull/798).
+- **Objective:** Move the twelve foundation and related
+  contract modules into section 4 directories after
+  Verify Main on `c04b2117`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22, and
+  Documentation on `main`. Governance passed on PR #797.
+  Desktop Rust did not run on that SHA. After review,
+  Stage A was reproduced on `c04b2117` and committed
+  before the production move. It recorded 12 root
+  modules, one incoming re-export from `inception.ts`,
+  and the internal foundation edges. Stage B used
+  `git mv`, retargeted those edges, and removed the
+  twelve corresponding `loose-file` rows. Root
+  TypeScript files besides `index.ts` went from 40 to 28. Root names stayed 229. Export keys stayed 22.
+- **Validation:** typecheck; contract, export-surface,
+  topology, and dependency tests passed. `cyclesForRoot`
+  both modes empty; `pnpm deps:check` passed.
+  `pnpm verify` 527/4112 passed, 3 skipped;
+  `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start L2.
+- **Next first action:** Independent review of
+  [PR #798](https://github.com/vitala89/Intentloom/pull/798).
+  Do not merge or start L2.
+
 ### 2026-12-28, P3.R2 test import retargeting
 
 - **Status:** partial. Implementation on branch; independent
@@ -319,35 +351,3 @@ month, newest first. They are history, not current authority.
   approval pending. Do not implement P3.
 - **Next first action:** Independent architectural review
   of the P3A design pull request. Do not merge or start B0.
-
-### 2026-12-27, P2.L7 protocol final layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-final-layout`.
-- **Objective:** Move the ten remaining protocol root
-  singleton modules into their section 4 directories after
-  Verify Main on `655486b6`, and update `./approved-apply`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded ten root singleton files.
-  Incoming edges included six barrel re-exports, daemon-read
-  imports, and one Neutron mutation type import. Stage B
-  used `git mv`, retargeted those edges, updated the
-  `./approved-apply` export target, and removed the protocol
-  root `loose-file` rows after the root dropped to six
-  files. Root TypeScript files besides `index.ts` went
-  from 16 to 6.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  topology, Approved Apply, security, and daemon-read
-  tests; `pnpm verify` 516/4068 passed, 3 skipped;
-  `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`. Branch audit evidence for PR-01
-  through PR-09 is in the protocol design record.
-- **Not completed / risks:** Owner merges only. Do not
-  declare P2 complete before Owner Merge and Verify Main.
-  Independent review pending. Do not start P3.
-- **Next first action:** Independent review of the L7 pull
-  request. Do not merge or start P3.
