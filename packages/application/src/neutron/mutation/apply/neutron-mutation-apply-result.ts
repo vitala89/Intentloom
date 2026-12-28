@@ -5,7 +5,7 @@ import {
   type NeutronMutationApplyStatus,
 } from "@intentloom/protocol/neutron-mutation-apply";
 import type { NeutronMutationVerificationEvidence } from "@intentloom/protocol/neutron-mutation-verification";
-import { validateNeutronMutationApplyResult } from "../../../../../validator/src/neutron/mutation/apply/neutron-mutation-apply.js";
+import { validateNeutronMutationApplyResult } from "@intentloom/validator/neutron-mutation-apply";
 
 export function buildNeutronMutationApplyResult(input: {
   readonly transactionId: string;

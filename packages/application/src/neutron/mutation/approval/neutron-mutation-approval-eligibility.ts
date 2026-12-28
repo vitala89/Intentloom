@@ -2,9 +2,9 @@ import { NEUTRON_MUTATION_CLASS } from "@intentloom/protocol/neutron-mutation";
 import type { NeutronMutationReviewOutcome } from "@intentloom/protocol/neutron-mutation-review-view";
 import type { NeutronMutationApprovalIntent } from "@intentloom/protocol/neutron-mutation-approval-intent";
 import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
-import { digestNeutronMutationProposal } from "../../../../../validator/src/neutron/mutation/neutron-mutation-digest.js";
-import { assertCanonicalContentBoundPlanDigest } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-artifact.js";
-import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
+import { digestNeutronMutationProposal } from "@intentloom/validator/neutron-mutation-digest";
+import { assertCanonicalContentBoundPlanDigest } from "@intentloom/validator/neutron-mutation-review-artifact";
+import { exactNeutronMutationPathSetsEqual } from "@intentloom/validator/neutron-mutation-path-set";
 import {
   bindNeutronMutationReviewBundle,
   bindNeutronMutationReviewSession,

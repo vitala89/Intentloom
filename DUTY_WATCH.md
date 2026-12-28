@@ -58,6 +58,41 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-28, P3.R1 application import retargeting
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/application-import-retargeting`,
+  [PR #796](https://github.com/vitala89/Intentloom/pull/796).
+- **Objective:** Retarget Application relative validator
+  imports and replace the four private helper imports after
+  Verify Main on `8ab315cc`.
+- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust on `main`. Governance
+  passed on PR #795. Stage A inventoried 73 relative sites
+  in 51 files and locked invocation parse messages,
+  precedence, whitespace-only strings, timeoutMs 0, and
+  fail-closed router behavior. Stage B retargeted those
+  imports to approved package subpaths. `isObject` now
+  comes from `@intentloom/validator/engineering-assessment`.
+  `nonEmpty`, `finiteInt`, and `oneOf` are private copies
+  in `neutron-tool-invocation-parse.ts`. Application
+  relative imports into validator `src` went from 73 to 0.
+  Root names stayed 229. Export keys stayed 22. Test
+  consumers stay on relative paths.
+- **Validation:** characterization, router, authorization,
+  topology, and export-surface tests passed.
+  `cyclesForRoot` both modes empty; `pnpm deps:check`
+  passed. `pnpm verify` 527/4112 passed, 3 skipped;
+  `pnpm docs:build`; `pnpm verify:staged`;
+  `git diff --check`.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start R2.
+- **Next first action:** Independent review of
+  [PR #796](https://github.com/vitala89/Intentloom/pull/796).
+  Do not merge or start R2.
+
 ### 2026-12-28, P3.S1 validator public package subpaths
 
 - **Status:** partial. Implementation on branch; independent
@@ -314,31 +349,3 @@ month, newest first. They are history, not current authority.
   L7. Independent review pending.
 - **Next first action:** Independent review of the L6 pull
   request. Do not merge or start L7.
-
-### 2026-12-27, P2.L5 protocol extension layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/protocol-extension-layout`,
-  [PR #787](https://github.com/vitala89/Intentloom/pull/787).
-- **Objective:** Move the five protocol root extension
-  modules into `extension-lifecycle/` and `extension/` after
-  Verify Main on `4a4a62a9`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, Desktop Rust, and local `pnpm verify` on
-  `main`. Stage A recorded five root extension files.
-  Incoming edges were three barrel re-exports. Stage B used
-  `git mv`, retargeted those edges and the contracts
-  specifiers, and removed 5 `loose-file` rows. Root
-  TypeScript files besides `index.ts` went from 32 to 27.
-- **Validation:** `cyclesForRoot` both modes empty;
-  `collectDependencyReport` zero protocol cycles/layers;
-  topology and extension/security tests; `pnpm verify`
-  516/4068 passed, 3 skipped; `pnpm docs:build`;
-  `pnpm verify:staged`; `git diff --check`.
-- **Not completed / risks:** Owner merges only. Do not start
-  L6. Independent review pending.
-- **Next first action:** Independent review of
-  [PR #787](https://github.com/vitala89/Intentloom/pull/787).
-  Do not merge or start L6–L7.

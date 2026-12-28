@@ -3,7 +3,7 @@ import {
   type NeutronMutationPreflightRejectionReason,
   type NeutronMutationPreflightResult,
 } from "@intentloom/protocol/neutron-mutation";
-import { validateNeutronMutationPreflightResult } from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
+import { validateNeutronMutationPreflightResult } from "@intentloom/validator/neutron-mutation";
 
 export interface NeutronMutationPreflightDiagnostics {
   readonly affectedPaths: readonly string[];

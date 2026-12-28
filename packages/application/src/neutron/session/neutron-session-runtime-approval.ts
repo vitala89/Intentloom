@@ -1,7 +1,7 @@
 import type { IssueNeutronMutationApprovalResult } from "../mutation/approval/neutron-mutation-approval-issue.js";
 import { issueNeutronMutationApprovalFromIntent } from "../mutation/approval/neutron-mutation-approval-issue.js";
 import type { NeutronMutationApprovalIntent } from "@intentloom/protocol/neutron-mutation-approval-intent";
-import { validateNeutronMutationApprovalIntent } from "../../../../validator/src/neutron/mutation/approval/neutron-mutation-approval-intent.js";
+import { validateNeutronMutationApprovalIntent } from "@intentloom/validator/neutron-mutation-approval-intent";
 import type { StoredNeutronSession } from "./neutron-session-turn.js";
 import type {
   NeutronGraphStaleBaseline,

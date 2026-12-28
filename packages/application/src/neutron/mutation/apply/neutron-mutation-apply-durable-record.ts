@@ -5,7 +5,7 @@ import type { NeutronMutationUndoRestorationClaim } from "@intentloom/protocol/n
 import {
   digestNeutronMutationTransactionRecord,
   validateNeutronMutationDurableTransactionRecord,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation-transaction-record.js";
+} from "@intentloom/validator/neutron-mutation-transaction-record";
 import type { NeutronMutationTransactionRecord } from "./neutron-mutation-apply-store.js";
 
 export function durableApprovalRecordPath(

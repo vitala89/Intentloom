@@ -6,7 +6,7 @@ import {
   NEUTRON_MUTATION_REVIEW_MAX_FILE_CONTENT_BYTES,
 } from "@intentloom/protocol/neutron-mutation-review-artifact";
 import type { NeutronMutationReviewFileView } from "@intentloom/protocol/neutron-mutation-review-view";
-import { digestGeneratedFileContent } from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
+import { digestGeneratedFileContent } from "@intentloom/validator/neutron-mutation";
 import { isSecretLikeRelativePath } from "../../context/neutron-context-secret-paths.js";
 import {
   assertNeutronMutationPathContained,

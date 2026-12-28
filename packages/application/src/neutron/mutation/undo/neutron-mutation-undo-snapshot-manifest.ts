@@ -6,8 +6,8 @@ import type { NeutronMutationUndoRestorationClaim } from "@intentloom/protocol/n
 import {
   canonicalNeutronMutationJson,
   compareNeutronMutationPaths,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
-import { digestGeneratedFileContent } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-digest.js";
+} from "@intentloom/validator/neutron-mutation-canonical";
+import { digestGeneratedFileContent } from "@intentloom/validator/neutron-mutation-review-digest";
 
 export const NEUTRON_MUTATION_UNDO_SNAPSHOT_SCHEMA_URN =
   "urn:intentloom:schema:neutron-mutation-undo-snapshot:1" as const;

@@ -5,9 +5,9 @@ import type {
   NeutronMutationProposal,
 } from "@intentloom/protocol/neutron-mutation";
 import type { NeutronMutationReviewArtifact } from "@intentloom/protocol/neutron-mutation-review-artifact";
-import { validateNeutronMutationApproval } from "../../../../../validator/src/neutron/mutation/approval/neutron-mutation-approval.js";
-import { validateNeutronMutationProposal } from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
-import { validateNeutronMutationReviewArtifact } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-artifact.js";
+import { validateNeutronMutationApproval } from "@intentloom/validator/neutron-mutation-approval";
+import { validateNeutronMutationProposal } from "@intentloom/validator/neutron-mutation";
+import { validateNeutronMutationReviewArtifact } from "@intentloom/validator/neutron-mutation-review-artifact";
 import type { NeutronMutationAuthorizationInput } from "./neutron-mutation-authorization.js";
 
 const FORBIDDEN_ENVELOPE_KEYS = [

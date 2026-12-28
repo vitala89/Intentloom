@@ -4,7 +4,7 @@ import {
   type NeutronSessionState,
 } from "@intentloom/protocol/neutron-runtime";
 import type { NeutronSessionViewmodel } from "@intentloom/protocol/neutron-session";
-import { validateNeutronN2AdapterCapability } from "../../../../validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
+import { validateNeutronN2AdapterCapability } from "@intentloom/validator/neutron-runtime-ollama-capability";
 import type { ModelAdapter } from "../../model-adapter.js";
 import { NeutronSessionOperationError } from "./neutron-session-errors.js";
 import { resolveNeutronSessionMutationProposal } from "./neutron-session-mutation-proposal.js";

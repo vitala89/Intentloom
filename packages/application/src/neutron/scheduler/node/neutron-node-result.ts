@@ -8,7 +8,7 @@ import {
   type NeutronTaskState,
   type NeutronUsageBudget,
 } from "@intentloom/protocol/neutron-runtime";
-import { validateNeutronSubagentResult } from "../../../../../validator/src/neutron/runtime/neutron-runtime.js";
+import { validateNeutronSubagentResult } from "@intentloom/validator/neutron-runtime";
 import { applyNeutronTaskStateTransition } from "../neutron-scheduler-transitions.js";
 import type { NeutronN2LoopResult } from "../../neutron-read-only-loop.js";
 

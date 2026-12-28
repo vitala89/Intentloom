@@ -7,7 +7,7 @@ import type { NeutronMutationReviewArtifact } from "@intentloom/protocol/neutron
 import {
   digestGeneratedFileContent,
   exactNeutronMutationPathSetsEqual,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/validator/neutron-mutation";
 
 export const MUTATION_PAYLOAD_VERIFICATION_CODES = [
   "artifact-digest-mismatch",

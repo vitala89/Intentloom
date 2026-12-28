@@ -3,7 +3,7 @@ import type { NeutronMutationProposalCandidateFile } from "@intentloom/protocol/
 import {
   canonicalNeutronMutationJson,
   neutronMutationContentDigest,
-} from "../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
+} from "@intentloom/validator/neutron-mutation-canonical";
 
 export function generatedFilesFromCandidate(
   files: readonly NeutronMutationProposalCandidateFile[],

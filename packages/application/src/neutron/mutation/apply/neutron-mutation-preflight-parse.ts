@@ -3,8 +3,8 @@ import type {
   NeutronMutationPreflightRequest,
 } from "@intentloom/protocol/neutron-mutation";
 import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
-import { validateNeutronRuntimeSession } from "../../../../../validator/src/neutron/runtime/neutron-runtime.js";
-import { validateNeutronMutationPreflightRequest } from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
+import { validateNeutronMutationPreflightRequest } from "@intentloom/validator/neutron-mutation";
 import {
   buildNeutronMutationPreflightOutcome,
   type NeutronMutationPreflightOutcome,

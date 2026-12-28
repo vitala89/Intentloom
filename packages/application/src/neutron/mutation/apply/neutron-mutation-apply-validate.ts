@@ -7,8 +7,8 @@ import type {
 } from "@intentloom/protocol/neutron-mutation";
 import type { NeutronMutationReviewArtifact } from "@intentloom/protocol/neutron-mutation-review-artifact";
 import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
-import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
-import { assertCanonicalContentBoundPlanDigest } from "../../../../../validator/src/neutron/mutation/review/neutron-mutation-review-artifact.js";
+import { exactNeutronMutationPathSetsEqual } from "@intentloom/validator/neutron-mutation-path-set";
+import { assertCanonicalContentBoundPlanDigest } from "@intentloom/validator/neutron-mutation-review-artifact";
 import {
   resolveNeutronMutationAuthorization,
   type NeutronMutationAuthorizationInput,

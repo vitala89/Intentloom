@@ -1,6 +1,6 @@
 import type { NeutronMutationUndoPathProjection } from "@intentloom/protocol/neutron-mutation-undo-result";
 import type { NeutronMutationTransactionRecord } from "../apply/neutron-mutation-apply-store.js";
-import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
+import { exactNeutronMutationPathSetsEqual } from "@intentloom/validator/neutron-mutation-path-set";
 import {
   snapshotContentDigest,
   type NeutronMutationUndoSnapshotManifest,

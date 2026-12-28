@@ -8,12 +8,12 @@ import {
   NEUTRON_N2_MAX_BODY_BYTES,
   NeutronN2Error,
   parseNeutronN2BaseUrl,
-} from "../../validator/src/neutron/runtime/neutron-runtime-ollama-capability.js";
+} from "@intentloom/validator/neutron-runtime-ollama-capability";
 import {
   validateModelAdapterCapabilities,
   validateModelTurnRequest,
   validateModelTurnResult,
-} from "../../validator/src/model-adapter.js";
+} from "@intentloom/validator/model-adapter";
 import type { ModelAdapter } from "./model-adapter.js";
 
 export interface OllamaModelAdapterOptions {

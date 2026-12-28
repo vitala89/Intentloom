@@ -7,7 +7,7 @@ import {
   validateModelAdapterCapabilities,
   validateModelTurnRequest,
   validateModelTurnResult,
-} from "../../validator/src/model-adapter.js";
+} from "@intentloom/validator/model-adapter";
 
 export interface ModelAdapter {
   getCapabilities(): ModelAdapterCapabilities;

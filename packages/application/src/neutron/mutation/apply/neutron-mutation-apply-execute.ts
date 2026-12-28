@@ -2,7 +2,7 @@ import type { GeneratedFile } from "@intentloom/core";
 import type { ApprovedApplyPlan } from "@intentloom/protocol/approved-apply";
 import type { ApprovedApplyRollbackFile } from "@intentloom/protocol/approved-apply";
 import { NEUTRON_MUTATION_INNER_APPLY_APPROVAL } from "@intentloom/protocol/neutron-mutation";
-import { exactNeutronMutationPathSetsEqual } from "../../../../../validator/src/neutron/mutation/neutron-mutation-path-set.js";
+import { exactNeutronMutationPathSetsEqual } from "@intentloom/validator/neutron-mutation-path-set";
 import { executeApprovedApplyPlan } from "../../../approved-apply-engine.js";
 import { GENERATED_FILE_SYNC_DECLARED_PATHS_ONLY } from "../../../generated-file-sync-declared.js";
 import type { FileSystem, TransactionStage } from "../../../index.js";

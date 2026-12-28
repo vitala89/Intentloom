@@ -5,7 +5,7 @@ import {
   type NeutronToolInvocation,
 } from "@intentloom/protocol/neutron-runtime";
 import type { AgentRoleCapabilities } from "@intentloom/protocol";
-import { validateNeutronToolEnvelope } from "../../../../validator/src/neutron/runtime/neutron-runtime.js";
+import { validateNeutronToolEnvelope } from "@intentloom/validator/neutron-runtime";
 import {
   authorizeNeutronToolInvocation,
   validateNeutronToolInvocationRecord,

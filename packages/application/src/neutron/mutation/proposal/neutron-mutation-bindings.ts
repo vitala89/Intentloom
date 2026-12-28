@@ -10,7 +10,7 @@ import { NEUTRON_SESSION_STATES } from "@intentloom/protocol/neutron-runtime";
 import {
   digestNeutronMutationProposal,
   expectedNeutronMutationApprovalToken,
-} from "../../../../../validator/src/neutron/mutation/neutron-mutation.js";
+} from "@intentloom/validator/neutron-mutation";
 import {
   canonicalizeNeutronMutationRoot,
   type NeutronMutationPathFilesystem,

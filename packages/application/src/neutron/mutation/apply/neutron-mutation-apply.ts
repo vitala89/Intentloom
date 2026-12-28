@@ -1,6 +1,6 @@
 import type { NeutronMutationApplyResult } from "@intentloom/protocol/neutron-mutation-apply";
 import type { NeutronRuntimeSession } from "@intentloom/protocol/neutron-runtime";
-import { validateNeutronRuntimeSession } from "../../../../../validator/src/neutron/runtime/neutron-runtime.js";
+import { validateNeutronRuntimeSession } from "@intentloom/validator/neutron-runtime";
 import { createPersistentNeutronMutationApprovalStore } from "./neutron-mutation-apply-durable-store.js";
 import {
   parseNeutronMutationApplyEnvelope,

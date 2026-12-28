@@ -3,7 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { checksum } from "@intentloom/core";
 import type { NeutronMutationTransactionState } from "@intentloom/protocol/neutron-mutation-apply";
-import { canonicalNeutronMutationJson } from "../../../../../validator/src/neutron/mutation/neutron-mutation-canonical.js";
+import { canonicalNeutronMutationJson } from "@intentloom/validator/neutron-mutation-canonical";
 import {
   acquireDirectoryGate,
   exclusiveCreateUtf8File,
