@@ -12,11 +12,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const validatorDist = join(
   repoRoot,
-  "packages/validator/dist/harness-benchmark.js",
+  "packages/validator/dist/harness/harness-benchmark.js",
 );
 const validatorSource = join(
   repoRoot,
-  "packages/validator/src/harness-benchmark.ts",
+  "packages/validator/src/harness/harness-benchmark.ts",
 );
 const formatterDist = join(
   repoRoot,
