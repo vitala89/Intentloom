@@ -10,7 +10,7 @@ import {
   type NeutronMutationProposal,
 } from "@intentloom/protocol/neutron-mutation";
 import { NEUTRON_SESSION_STATES } from "@intentloom/protocol/neutron-runtime";
-import { validateApprovedApplyPlan } from "../../approved-apply.js";
+import { validateApprovedApplyPlan } from "../../approved-apply/approved-apply.js";
 import { validateNeutronMutationApproval } from "./approval/neutron-mutation-approval.js";
 import {
   assertNeutronMutationDigest,

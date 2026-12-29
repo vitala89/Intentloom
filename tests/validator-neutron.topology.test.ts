@@ -549,7 +549,7 @@ function isAllowedOutside(specifier: string, resolved: string | null): boolean {
   const target = repoRelative(resolved);
   if (target.startsWith("packages/protocol/")) return true;
   return (
-    target === "packages/validator/src/approved-apply.ts" ||
+    target === "packages/validator/src/approved-apply/approved-apply.ts" ||
     target === "packages/validator/src/engineering-assessment/common.ts"
   );
 }
