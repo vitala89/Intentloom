@@ -91,8 +91,8 @@ PR #794. P3.S1 merged as PR #795. P3.R1 merged as PR #796. P3.R2 merged as PR #7
 P3.L1 foundation layout merged as PR #798. P3.L2 inception layout
 merged as PR #799. P3.L3 harness layout
 merged as PR #800. P3.L4 extension layout
-awaits independent review. L5
-and later P3 slices, P4 through P6, Undo U4, Desktop Undo U5,
+merged as PR #801. P3.L5 singleton layout
+awaits independent review. P4 through P6, Undo U4, Desktop Undo U5,
 and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -433,8 +433,8 @@ PR #794. P3.S1 merged as PR #795. P3.R1 merged as PR #796. P3.R2 merged as PR #7
 P3.L1 foundation layout merged as PR #798. P3.L2 inception layout
 merged as PR #799. P3.L3 harness layout
 merged as PR #800. P3.L4 extension layout
-awaits independent review. L5
-and later P3 slices, P4 through P6, Undo U4, Desktop Undo U5,
+merged as PR #801. P3.L5 singleton layout
+awaits independent review. P4 through P6, Undo U4, Desktop Undo U5,
 and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink

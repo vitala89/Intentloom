@@ -963,8 +963,38 @@ Existing tests already lock the public contracts through
 `tests/validator-artifact-parse.characterization.test.ts`.
 On this baseline, `pnpm typecheck` passed and those 14 files
 passed 138 tests. The markdown-link suite still holds the 14
-equivalence cases and both ReDoS tests. L5 Stage B has not
-started.
+equivalence cases and both ReDoS tests.
+
+L5 Stage B moved the six singleton modules into
+`packages/validator/src/approved-apply/`,
+`knowledge-provider/`, `task-routing/`, `curated-catalog/`,
+`graph-provider/`, and `nx-graph/` with `git mv`.
+`approved-apply.ts`, `knowledge-provider.ts`, and
+`task-routing.ts` are byte-identical to the Stage A sources.
+The three entry files retargeted their engineering-quality
+re-exports. The root barrel, Neutron mutation import, and
+topology outside-target path were retargeted. All ten remaining
+validator `loose-file` rows were removed. Unrelated
+`dumping-ground` rows stay. Root TypeScript files besides
+`index.ts` went from 10 to 4 and are exactly the section 4
+files. Root names stayed 229. Export keys stayed 22. Neutron
+R4C directory lists, mutation-stage files, cross-subfeature
+edges, mutation-stage edges, private helper names, and export
+keys stayed. `index.ts` measures 29 / 29.
+
+L5 VR evidence on this branch: VR-01 barrel 29 / 29 and 229
+names; VR-02 four section 4 root files and no new exception;
+VR-03 topology test passed after the approved-apply path
+retarget, with frozen Neutron invariants unchanged; VR-04 no
+new `index.ts`; VR-05 `cyclesForRoot` empty in both modes and
+`collectDependencyReport` recorded 0 validator layer
+violations; VR-06 parse, security, and markdown-link fixtures
+unchanged, including 14 equivalence cases and both ReDoS tests;
+VR-07 remaining relative validator `src` import is the private
+markdown-links helper; VR-08 `pnpm verify` passed 527 files
+and 4112 tests, 3 skipped, with no new dependency and P4
+unstarted; VR-09 the 22-key export map equals section 6. P3 is
+not complete until Owner merge and Verify Main.
 
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
