@@ -14,7 +14,7 @@ import {
 import {
   validateBlueprintApproval,
   validateProjectBlueprint,
-} from "../inception-base.js";
+} from "../inception/inception-base.js";
 
 const TIERS = new Set(["minimal", "recommended", "extensible"]);
 const COMPLEXITIES = new Set(["low", "medium", "high"]);
