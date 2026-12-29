@@ -893,6 +893,109 @@ to 10. Root names stayed 229. Export keys stayed 22. Neutron R4C
 topology stayed frozen. `inspectExtensionManifestDocument` stayed
 the deferred 114-line residual.
 
+L4 merged as
+[PR #801](https://github.com/vitala89/Intentloom/pull/801) on
+`3b57cfb2`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, and Desktop Rust. Governance and
+Desktop SEA Ubuntu, macOS, and Windows succeeded on the L4 pull
+request. Automatic Compatibility did not start and is not
+treated as passed.
+
+L5 Stage A on `3b57cfb2` recorded the six remaining singleton
+root modules before any production move. The validator root
+holds 10 tracked TypeScript files besides `index.ts`. All 10
+remain on the `loose-file` list, including the four section 4
+root files that stay:
+
+| File                           | Effective / physical |
+| ------------------------------ | -------------------: |
+| `approved-apply.ts`            |            207 / 223 |
+| `knowledge-provider.ts`        |            213 / 236 |
+| `task-routing.ts`              |            115 / 124 |
+| `curated-catalog-entry.ts`     |                1 / 1 |
+| `graph-provider-entry.ts`      |                1 / 1 |
+| `nx-graph-entry.ts`            |                1 / 1 |
+| `model-adapter.ts`             |            268 / 282 |
+| `engineering-assessment.ts`    |                1 / 1 |
+| `engineering-quality.ts`       |                1 / 1 |
+| `engineering-quality-entry.ts` |                1 / 1 |
+
+Incoming edges: `index.ts` re-exports `./task-routing.js`,
+`./knowledge-provider.js`, and `./approved-apply.js`.
+`neutron/mutation/neutron-mutation.ts` imports
+`../../approved-apply.js`.
+`tests/validator-neutron.topology.test.ts` names
+`packages/validator/src/approved-apply.ts` as the recorded
+outside Neutron target. `curated-catalog-entry.ts`,
+`graph-provider-entry.ts`, and `nx-graph-entry.ts` have no
+incoming validator source edge. No relative import from
+outside `packages/validator/src` targets these files.
+Outgoing edges that leave the family: `approved-apply.ts`,
+`knowledge-provider.ts`, and `task-routing.ts` import
+`@intentloom/protocol`. `curated-catalog-entry.ts` star-exports
+`./engineering-quality/curated-catalog.js`.
+`graph-provider-entry.ts` star-exports
+`./engineering-quality/graph-provider.js`. `nx-graph-entry.ts`
+star-exports `./engineering-quality/nx-graph.js`. Package
+export keys stay 22 and do not name these files. Root export
+names stay 229. `index.ts` measures 29 / 29. `cyclesForRoot`
+on `packages/validator/src` is empty in both modes.
+`pnpm deps:check` reports 0 layer violations. Unrelated
+naming exceptions stay: validator `dumping-ground` rows for
+`engineering-assessment/common.ts` and
+`engineering-quality/common.ts`.
+
+Existing tests already lock the public contracts through
+`@intentloom/validator`, including
+`tests/task-routing.test.ts`,
+`tests/knowledge-provider.test.ts`,
+`tests/engineering-quality-curated-catalog.test.ts`,
+`tests/engineering-quality-graph-provider.test.ts`,
+`tests/engineering-quality-nx-graph.test.ts`,
+`tests/approved-apply-gate.test.ts`,
+`tests/approved-apply-engine.test.ts`,
+`tests/neutron-mutation-contracts.test.ts`,
+`tests/neutron-mutation-preflight.test.ts`,
+`tests/validator-root-export-surface.characterization.test.ts`,
+`tests/validator-neutron.topology.test.ts`,
+`tests/parser-security.test.ts`,
+`tests/markdown-link-targets.test.ts`, and
+`tests/validator-artifact-parse.characterization.test.ts`.
+On this baseline, `pnpm typecheck` passed and those 14 files
+passed 138 tests. The markdown-link suite still holds the 14
+equivalence cases and both ReDoS tests.
+
+L5 Stage B moved the six singleton modules into
+`packages/validator/src/approved-apply/`,
+`knowledge-provider/`, `task-routing/`, `curated-catalog/`,
+`graph-provider/`, and `nx-graph/` with `git mv`.
+`approved-apply.ts`, `knowledge-provider.ts`, and
+`task-routing.ts` are byte-identical to the Stage A sources.
+The three entry files retargeted their engineering-quality
+re-exports. The root barrel, Neutron mutation import, and
+topology outside-target path were retargeted. All ten remaining
+validator `loose-file` rows were removed. Unrelated
+`dumping-ground` rows stay. Root TypeScript files besides
+`index.ts` went from 10 to 4 and are exactly the section 4
+files. Root names stayed 229. Export keys stayed 22. Neutron
+R4C directory lists, mutation-stage files, cross-subfeature
+edges, mutation-stage edges, private helper names, and export
+keys stayed. `index.ts` measures 29 / 29.
+
+L5 VR evidence on this branch: VR-01 barrel 29 / 29 and 229
+names; VR-02 four section 4 root files and no new exception;
+VR-03 topology test passed after the approved-apply path
+retarget, with frozen Neutron invariants unchanged; VR-04 no
+new `index.ts`; VR-05 `cyclesForRoot` empty in both modes and
+`collectDependencyReport` recorded 0 validator layer
+violations; VR-06 parse, security, and markdown-link fixtures
+unchanged, including 14 equivalence cases and both ReDoS tests;
+VR-07 remaining relative validator `src` import is the private
+markdown-links helper; VR-08 `pnpm verify` passed 527 files
+and 4112 tests, 3 skipped, with no new dependency and P4
+unstarted; VR-09 the 22-key export map equals section 6. P3 is
+not complete until Owner merge and Verify Main.
+
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
 orchestrator must still be split by named semantic checks so no

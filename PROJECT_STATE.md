@@ -123,7 +123,9 @@ history.
   [PR #799](https://github.com/vitala89/Intentloom/pull/799) on
   `bc614c90`. L3 harness module layout merged as
   [PR #800](https://github.com/vitala89/Intentloom/pull/800) on
-  `487bcfa0`. See the
+  `487bcfa0`. L4 extension module layout merged as
+  [PR #801](https://github.com/vitala89/Intentloom/pull/801) on
+  `3b57cfb2`. See the
   [validator stabilization design](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
@@ -150,30 +152,31 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3.L4 Extension module layout awaits independent
-   review.** Eight extension modules moved to
-   `extension/`. Root TypeScript files besides `index.ts`
-   went from 18 to 10. The 229-name root export set and 22
-   package export keys stay. Neutron R4C topology stays
-   frozen. The approved design is
+1. **P3.L5 Singleton module layout awaits independent
+   review.** Six singleton modules moved into their section 4
+   directories. Root TypeScript files besides `index.ts` went
+   from 10 to 4. Validator `loose-file` exceptions are gone.
+   The 229-name root export set and 22 package export keys
+   stay. Neutron R4C topology stays frozen. The approved
+   design is
    [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
-   L3 merged as [PR #800](https://github.com/vitala89/Intentloom/pull/800)
-   on `487bcfa0`. Verify Main on that SHA succeeded for
+   L4 merged as [PR #801](https://github.com/vitala89/Intentloom/pull/801)
+   on `3b57cfb2`. Verify Main on that SHA succeeded for
    CodeQL, Ubuntu Node 22, Documentation, and Desktop
    Rust. Automatic Compatibility did not start and is not
-   treated as passed. Desktop SEA macOS on the L3 pull
-   request cancelled with `runner_id` 0 and is not treated
-   as passed. L5 has not started.
-   The Owner stopped the CI-O7 staged migration on 2026-12-25.
-   Full Compatibility stays available by manual dispatch. Local
-   `pnpm verify` on `pre-push` remains the complete gate. Hosted
-   development CI is one Ubuntu Node 22 job plus Governance, CodeQL,
-   and existing security protections. Do not start later CI-O7 stages.
-   Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
-   analyses. Actual publication stays prohibited until exact-SHA
-   pre-release enforcement is implemented and independently verified.
-   Do not start L5, P4 through P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks. Do not merge L4 from this agent.
+   treated as passed. P3 is not complete until Owner merge
+   and Verify Main. The Owner stopped the CI-O7 staged
+   migration on 2026-12-25. Full Compatibility stays
+   available by manual dispatch. Local `pnpm verify` on
+   `pre-push` remains the complete gate. Hosted development
+   CI is one Ubuntu Node 22 job plus Governance, CodeQL,
+   and existing security protections. Do not start later
+   CI-O7 stages. Protect main requires `Ubuntu Node 22`,
+   Governance, and both CodeQL analyses. Actual publication
+   stays prohibited until exact-SHA pre-release enforcement
+   is implemented and independently verified. Do not start
+   P4 through P6, Undo U4, Desktop Undo U5, or AFS-6 until
+   the Owner asks. Do not merge L5 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).

@@ -58,6 +58,38 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-29, P3.L5 singleton module layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/validator-singleton-layout`,
+  [PR #802](https://github.com/vitala89/Intentloom/pull/802).
+- **Objective:** Move the six remaining singleton root
+  modules and drop every validator `loose-file` row after
+  Verify Main on `3b57cfb2`.
+- **Completed:** Confirmed PR #801 merged as `3b57cfb2`
+  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Stage A recorded the
+  six root modules and their edges. Stage B used
+  `git mv`, retargeted those edges, and removed all ten
+  remaining validator `loose-file` rows. Root TypeScript
+  files besides `index.ts` went from 10 to 4. Root names
+  stayed 229. Export keys stayed 22. Barrel is 29 / 29.
+- **Validation:** typecheck; task-routing,
+  knowledge-provider, curated-catalog, graph-provider,
+  nx-graph, approved-apply, Neutron mutation,
+  export-surface, topology, parser-security, and
+  markdown-link tests passed. `cyclesForRoot` both modes
+  empty; dependency check passed. `pnpm verify` 527/4112
+  passed, 3 skipped; `pnpm docs:build`,
+  `pnpm verify:staged`, and `git diff --check` passed.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. P3 is not complete. Do not start P4.
+- **Next first action:** Independent review of
+  [PR #802](https://github.com/vitala89/Intentloom/pull/802).
+  Do not merge or start P4.
+
 ### 2026-12-29, P3.L4 extension module layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -326,33 +358,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #794](https://github.com/vitala89/Intentloom/pull/794).
   Do not merge or start S1.
-
-### 2026-12-28, P3.B2 validator factory and semantic extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-factory-semantic-extraction`,
-  [PR #793](https://github.com/vitala89/Intentloom/pull/793).
-- **Objective:** Extract `createArtifactValidator` and the
-  nine named semantic checks after Verify Main on `c0732f0f`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust on `main`. Governance
-  passed on PR #792. Stage A locked accepted documents,
-  semantic codes, messages, field paths, order, policy,
-  lifecycle, and fail-closed skill references. Stage B
-  extracted the factory and semantic modules and kept the
-  229-name root re-export. Barrel went from 613/629 to
-  235/250. The barrel quality exception is removed.
-- **Validation:** focused characterization, semantic,
-  parser, skill, topology, and quality-baseline tests
-  passed; `cyclesForRoot` both modes empty; `pnpm verify`
-  523/4088 passed, 3 skipped; `pnpm verify:staged`;
-  `pnpm docs:build`; `git diff --check`. Factory 117/120.
-  Semantic leaf 345/355. `validateArtifact` is 76 lines.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start B3. Diagnostics remain on
-  the barrel until B3.
-- **Next first action:** Independent review of
-  [PR #793](https://github.com/vitala89/Intentloom/pull/793).
-  Do not merge or start B3.
