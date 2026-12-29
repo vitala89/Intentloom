@@ -813,6 +813,86 @@ removed. Root TypeScript files besides `index.ts` went from 24 to 18. Root names
 topology stayed frozen. `validateHarnessBenchmarkResult` stayed
 the deferred 88-line residual.
 
+L3 merged as
+[PR #800](https://github.com/vitala89/Intentloom/pull/800) on
+`487bcfa0`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, and Desktop Rust. Automatic Compatibility
+did not start and is not treated as passed. Desktop SEA macOS and
+both macOS harness benchmark jobs on the L3 pull request cancelled
+with `runner_id` 0 and are not treated as passed.
+
+L4 Stage A on `487bcfa0` recorded the eight extension modules
+before any production move. The validator root holds 18 tracked
+TypeScript files besides `index.ts`. The eight extension files
+remain on the `loose-file` list:
+
+| File                         | Effective / physical |
+| ---------------------------- | -------------------: |
+| `desktop-extension.ts`       |            281 / 289 |
+| `extension-inspection.ts`    |            342 / 385 |
+| `extension-resolution.ts`    |            170 / 191 |
+| `extension-sandbox.ts`       |            135 / 142 |
+| `extension-update-review.ts` |            190 / 199 |
+| `extension-update.ts`        |              76 / 80 |
+| `extension.ts`               |              28 / 30 |
+| `external-skill-import.ts`   |            155 / 165 |
+
+Incoming edges: `index.ts` re-exports `./extension.js`,
+`./desktop-extension.js`, `./external-skill-import.js`,
+`./extension-inspection.js`, and `./extension-resolution.js`.
+`extension-inspection.ts` imports `./extension.js` and star-exports
+`./extension-sandbox.js`. `extension-resolution.ts` imports
+`./extension-inspection.js` and star-exports `./extension-update.js`.
+`extension-update.ts` imports `./extension-inspection.js` and
+`./extension-update-review.js`. `extension-update-review.ts`
+imports `./extension-inspection.js`. No relative import from
+outside `packages/validator/src` targets these files. Outgoing
+edges that leave the family: `extension.ts` and
+`extension-inspection.ts` import
+`./artifact-validation/artifact-validation-contracts.js`.
+`extension-inspection.ts`, `extension-resolution.ts`,
+`extension-sandbox.ts`, `extension-update-review.ts`,
+`extension-update.ts`, and `external-skill-import.ts` import
+`@intentloom/protocol`. `desktop-extension.ts` and `extension.ts`
+have no protocol import. Package export keys stay
+22 and do not name these files. Root export names stay 229.
+`cyclesForRoot` on `packages/validator/src` is empty in both
+modes. `pnpm deps:check` reports 0 layer violations.
+
+Existing tests already lock the public contracts through
+`@intentloom/validator`, including
+`tests/extension-inspection.test.ts`,
+`tests/extension-resolution.test.ts`,
+`tests/extension-sandbox.test.ts`,
+`tests/extension-schema.test.ts`,
+`tests/extension-update.test.ts`,
+`tests/extension-health.test.ts`,
+`tests/extension-removal.test.ts`,
+`tests/desktop-extension-host.test.ts`,
+`tests/unit/desktop/desktop-extension-settings.test.ts`,
+`tests/external-skill-import.test.ts`,
+`tests/validator-root-export-surface.characterization.test.ts`,
+`tests/validator-neutron.topology.test.ts`,
+`tests/parser-security.test.ts`, and
+`tests/markdown-link-targets.test.ts`. On this baseline,
+`pnpm typecheck` passed and those 14 files passed 100 tests.
+`tests/validator-capability-grant.characterization.test.ts`
+passed 4 tests. The
+markdown-link suite still holds the 14 equivalence cases and
+both ReDoS tests. `inspectExtensionManifestDocument` remains
+the deferred 114-line residual named in section 3.
+
+L4 Stage B moved the eight extension modules into
+`packages/validator/src/extension/` with `git mv`. Six of the
+moved files are byte-identical to the Stage A sources.
+`extension.ts` and `extension-inspection.ts` retargeted their
+artifact-validation contract imports. The root barrel was
+retargeted. The eight corresponding `loose-file` rows were
+removed. Root TypeScript files besides `index.ts` went from 18
+to 10. Root names stayed 229. Export keys stayed 22. Neutron R4C
+topology stayed frozen. `inspectExtensionManifestDocument` stayed
+the deferred 114-line residual.
+
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
 orchestrator must still be split by named semantic checks so no
