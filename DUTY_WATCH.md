@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-extension-layout`.
+- **Branch / PR:** `refactor/validator-extension-layout`,
+  [PR #801](https://github.com/vitala89/Intentloom/pull/801).
 - **Objective:** Move the eight extension modules into
   `extension/` after Verify Main on `487bcfa0`.
 - **Completed:** Confirmed PR #800 merged as `487bcfa0`
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
   `pnpm verify:staged`, and `git diff --check` passed.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start L5.
-- **Next first action:** Independent review of the L4
-  pull request. Do not merge or start L5.
+- **Next first action:** Independent review of
+  [PR #801](https://github.com/vitala89/Intentloom/pull/801).
+  Do not merge or start L5.
 
 ### 2026-12-29, P3.L3 harness module layout
 
