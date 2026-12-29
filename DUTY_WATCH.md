@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-singleton-layout`.
+- **Branch / PR:** `refactor/validator-singleton-layout`,
+  [PR #802](https://github.com/vitala89/Intentloom/pull/802).
 - **Objective:** Move the six remaining singleton root
   modules and drop every validator `loose-file` row after
   Verify Main on `3b57cfb2`.
@@ -85,8 +86,9 @@ month, newest first. They are history, not current authority.
   `pnpm verify:staged`, and `git diff --check` passed.
 - **Not completed / risks:** Independent review and Owner
   merge pending. P3 is not complete. Do not start P4.
-- **Next first action:** Independent review of the L5
-  implementation pull request. Do not merge or start P4.
+- **Next first action:** Independent review of
+  [PR #802](https://github.com/vitala89/Intentloom/pull/802).
+  Do not merge or start P4.
 
 ### 2026-12-29, P3.L4 extension module layout
 
