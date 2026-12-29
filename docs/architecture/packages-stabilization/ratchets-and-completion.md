@@ -117,8 +117,10 @@ PR #794. P3.S1 merged as PR #795. P3.R1 merged as PR #796. P3.R2 merged as PR #7
 P3.L2 inception layout merged as PR #799.
 P3.L3 harness layout merged as PR #800.
 P3.L4 extension layout merged as PR #801.
-P3.L5 singleton layout awaits independent review. P4 through
-P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted.
+P3.L5 singleton layout merged as PR #802. The P3 gate
+audit is recorded against `72366ccd` and awaits
+independent review. P4 through P6, Undo U4, Desktop Undo
+U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do
 

@@ -2,7 +2,8 @@
 
 **Status.** Accepted. Merged as
 [PR #790](https://github.com/vitala89/Intentloom/pull/790) on
-`65b65216`. B0 implementation is a separate pull request.
+`65b65216`. Implementation slices B0 through L5 are merged.
+The P3 gate audit is [section 15](#15-p3-gate--final-stabilization-audit).
 
 **Baseline.** `main` at `3a2a2e4a76e8fd718c645f90472cae53a5862627`
 (2026-12-27, Europe/Berlin), the squash of
@@ -993,8 +994,9 @@ unchanged, including 14 equivalence cases and both ReDoS tests;
 VR-07 remaining relative validator `src` import is the private
 markdown-links helper; VR-08 `pnpm verify` passed 527 files
 and 4112 tests, 3 skipped, with no new dependency and P4
-unstarted; VR-09 the 22-key export map equals section 6. P3 is
-not complete until Owner merge and Verify Main.
+unstarted; VR-09 the 22-key export map equals section 6. L5 merged as
+[PR #802](https://github.com/vitala89/Intentloom/pull/802) on
+`72366ccd`. The P3 gate is [section 15](#15-p3-gate--final-stabilization-audit).
 
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
@@ -1267,7 +1269,7 @@ Mitigation: Characterize before the split. Keep the section 3 order.
 Contingency: Revert the slice.
 Responsible: Independent reviewer.
 Trigger: A Stage A fixture changes code, message, or order.
-Status: open until P3 completes.
+Status: closed by the P3 gate on `72366ccd`.
 ```
 
 ```text
@@ -1280,7 +1282,7 @@ Mitigation: Import public `isObject` from `./engineering-assessment`. Copy `nonE
 Contingency: Revert R1.
 Responsible: Independent reviewer.
 Trigger: A new validator export key, a remaining relative helper import, or a changed invocation rejection.
-Status: open until R1 merges.
+Status: closed. R1 merged as PR #796. The P3 gate rechecked VR-07 on `72366ccd`.
 ```
 
 Issue: none open against this validator baseline.
@@ -1311,8 +1313,14 @@ P3 is complete when VR-01 through VR-09 hold on `main`, the
 `index.ts` quality exception is gone, the validator `loose-file`
 exceptions are gone, the final barrel is at or below 400 / 700 on a
 fresh `measureProductionSource` reading, and `DUTY_WATCH.md` records
-the implementation handoff. Until then, `PROJECT_STATE.md` says this
-design is in review.
+the implementation handoff.
+
+**P3 gate (2026-12-29):** those criteria hold on `main`
+`72366ccd3c579f69ed7113f7ce5109817e2c5f38` after
+[PR #802](https://github.com/vitala89/Intentloom/pull/802). The
+evidence matrix is [section 15](#15-p3-gate--final-stabilization-audit).
+The audit pull request still awaits independent review and Owner
+merge.
 
 ## 14. What this pull request does not do
 
@@ -1320,3 +1328,94 @@ This pull request records the P3 design and the P2 gate evidence. It
 does not move source, add a subpath, add production tests, add a
 runtime dependency, start B0, or merge itself. Implementation waits
 for independent architectural review and Project Owner approval.
+
+## 15. P3 gate — final stabilization audit
+
+Status: **PASS** on the measured criteria. Audited on 2026-12-29
+against remote `main`
+`72366ccd3c579f69ed7113f7ce5109817e2c5f38` (merge of
+[PR #802](https://github.com/vitala89/Intentloom/pull/802)). This
+section is documentation only. It does not start P4 through P6,
+Undo U4, Desktop Undo U5, AFS-6, Meridian, or a release. The audit
+pull request awaits independent review and Owner merge. This agent
+does not merge it.
+
+### 15.1 Preflight
+
+| Gate                                    | Result                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Remote `main` SHA                       | PASS — `72366ccd3c579f69ed7113f7ce5109817e2c5f38`                                                                                                                                                                                                                                                                                                                          |
+| Clean working tree                      | PASS — empty `git status --porcelain` at audit start                                                                                                                                                                                                                                                                                                                       |
+| Final implementation                    | PASS — PR #802 merged 2026-12-29T14:10:26Z                                                                                                                                                                                                                                                                                                                                 |
+| Hosted CI on merge commit               | PASS — CI [52538167297](https://github.com/vitala89/Intentloom/actions/runs/52538167297), Documentation [52538167237](https://github.com/vitala89/Intentloom/actions/runs/52538167237), Desktop Rust [52538167207](https://github.com/vitala89/Intentloom/actions/runs/52538167207), CodeQL [52538167466](https://github.com/vitala89/Intentloom/actions/runs/52538167466) |
+| PR #802 pre-merge checks                | PASS — Ubuntu Node 22, Governance, both CodeQL analyses, Desktop Rust, and Desktop SEA Ubuntu, macOS, and Windows succeeded on head `ec76c939`                                                                                                                                                                                                                             |
+| Automatic Compatibility on merge commit | NOT RUN — no Compatibility run exists for `72366ccd`. The cancelled 2026-12-25 run is not treated as passed                                                                                                                                                                                                                                                                |
+| Governance on merge commit              | NOT RUN — Governance runs on pull requests. It passed on PR #802                                                                                                                                                                                                                                                                                                           |
+| Desktop SEA on merge commit             | NOT RUN — Desktop SEA ran on the pull request and passed, including macOS                                                                                                                                                                                                                                                                                                  |
+| Manual Compatibility dispatch           | NOT RUN                                                                                                                                                                                                                                                                                                                                                                    |
+
+Hosted Ubuntu Node 22 on `main` ran frozen install, typecheck, and
+`pnpm test:smoke`. It is not the full local `pnpm verify` gate.
+
+Local environment: Node v22.23.2, pnpm 10.12.4.
+
+### 15.2 VR-01 through VR-09
+
+| ID    | Verdict | Evidence on `72366ccd`                                                                                                                                                                                                                                                                                                                                              |
+| ----- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| VR-01 | PASS    | `measureProductionSource` on `packages/validator/src/index.ts` reports 29 effective and 29 physical lines. Runtime `Object.keys` equal the 229-name fixture in `tests/fixtures/validator-root-public-export-names.json`. `tests/validator-root-export-surface.characterization.test.ts` passed.                                                                     |
+| VR-02 | PASS    | Tracked root TypeScript files besides `index.ts` are exactly `model-adapter.ts`, `engineering-assessment.ts`, `engineering-quality.ts`, and `engineering-quality-entry.ts`. Validator `loose-file` rows: none. `docs/governance/quality-exceptions.json` has no validator path. No new file-name or quality exception was added.                                    |
+| VR-03 | PASS    | `tests/validator-neutron.topology.test.ts` passed. Frozen R4C directory lists, mutation-stage files, cross-subfeature edges, mutation-stage edges, private helper names, and export keys stayed. The export-map assertion equals section 6.                                                                                                                         |
+| VR-04 | PASS    | There is no `packages/validator/src/neutron/index.ts`. The only context barrels are `engineering-assessment/index.ts` and `engineering-quality/index.ts`.                                                                                                                                                                                                           |
+| VR-05 | PASS    | `cyclesForRoot` on `packages/validator/src` is empty with and without re-exports. `collectDependencyReport` reports 0 layer violations. `pnpm deps:check` passed with 1 grandfathered application cycle and 0 layer violations. `docs/governance/dependency-exceptions.json` has no validator entry. Extracted artifact-validation leaves do not import `index.ts`. |
+| VR-06 | PASS    | Parse, schema-catalog, schema-mapping, semantic, skill-semantics, lifecycle, generated-files, diagnostics, capability-grant, `tests/validator.test.ts`, parser-security, and markdown-link suites passed. The markdown-link suite still holds the 14 equivalence cases and both ReDoS tests. `pnpm verify` passed 527 files, 4112 tests, 3 skipped.                 |
+| VR-07 | PASS    | A scan of `packages/`, `apps/`, `scripts/`, and `tests/` found no remaining external relative import into a public validator `src` module. The only remaining external relative import is the private helper `tests/markdown-link-targets.test.ts` → `artifact-validation/markdown-links.ts`, which section 7 keeps.                                                |
+| VR-08 | PASS    | `pnpm verify` passed on `72366ccd`: typecheck, lint (warnings only), `deps:check`, format check, 527/4112 tests with 3 skipped, build, and `git diff --check`. Validator dependencies stay `@intentloom/core`, `@intentloom/protocol`, `ajv`, and `yaml`. Undo U4, Desktop Undo U5, P4 through P6, and AFS-6 stay unstarted.                                        |
+| VR-09 | PASS    | `packages/validator/package.json` `exports` equals the exact 22-key map in section 6. Neutron targets stay.                                                                                                                                                                                                                                                         |
+
+User-requested checks that map onto those criteria:
+
+| Check                                                                | Verdict | Evidence                                                                                  |
+| -------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| Barrel metrics 29/29                                                 | PASS    | `measureProductionSource` → 29 / 29                                                       |
+| Exactly four approved root files besides `index.ts`                  | PASS    | section 4 list above                                                                      |
+| Exact 229-name runtime export set                                    | PASS    | characterization test and fixture                                                         |
+| Exact 22-key package export map                                      | PASS    | `package.json` equals section 6                                                           |
+| Zero Validator loose-file exceptions                                 | PASS    | `file-name-exceptions.json`                                                               |
+| No Validator barrel quality exception                                | PASS    | `quality-exceptions.json`                                                                 |
+| Frozen Neutron R4C invariants                                        | PASS    | topology test                                                                             |
+| Zero validator cycles and layer violations                           | PASS    | `cyclesForRoot` and `collectDependencyReport`                                             |
+| Preserved validation semantics and characterization tests            | PASS    | focused suites and `pnpm verify`                                                          |
+| No remaining external relative imports into public Validator modules | PASS    | scan; private markdown-links helper remains                                               |
+| `pnpm verify`                                                        | PASS    | 527 files, 4112 passed, 3 skipped                                                         |
+| `pnpm docs:build`                                                    | PASS    | VitePress build completed                                                                 |
+| `git diff --check`                                                   | PASS    | clean on the audited tree                                                                 |
+| Architecture checks                                                  | PASS    | `pnpm deps:check`, `node scripts/check-file-names.mjs`, topology and export-surface tests |
+| Security checks                                                      | PASS    | parser-security, markdown-link ReDoS, skill-semantics, and CodeQL on `72366ccd`           |
+
+### 15.3 Accepted residuals
+
+These stay outside the P3 barrel gate:
+
+- Neutron validators over 80 lines, inside the frozen tree.
+- Engineering-quality and engineering-assessment functions over 80 lines.
+- `inspectExtensionManifestDocument` at 114 lines.
+- `validateHarnessBenchmarkResult` at 88 lines.
+- The two existing engineering context barrels.
+- `engineering-assessment/common.ts` and `engineering-quality/common.ts`, which remain `dumping-ground` exceptions.
+- The test-only relative import of private `artifact-validation/markdown-links.ts`.
+- `model-adapter.ts` at 268 / 282, under the hard 400 / 700 limits and over the 250-line preference.
+
+### 15.4 Security follow-ups
+
+`aif-security-review` for this audit: the change is documentation only. No trust boundary, validator, or parser moved.
+
+Accepted security follow-up, unchanged by P3:
+
+- Agent-skill validation currently accepts malformed percent-encoding such as `references/%zz.md`. `tests/validator-skill-semantics.characterization.test.ts` locks that current behavior. Encoded traversal `references/%2e%2e/secret.md` still fails closed.
+
+Documented earlier residuals that this gate does not close: Desktop adoption crash-safe recovery, external-editor TOCTOU, leftover daemon processes, spawn races, symlink following, and caller-supplied task-id traversal.
+
+### 15.5 What this gate does not do
+
+This audit does not start P4 through P6, Undo U4, Desktop Undo U5, AFS-6, Meridian, or a release. It does not treat skipped Compatibility as passed. Independent review and Owner merge remain.

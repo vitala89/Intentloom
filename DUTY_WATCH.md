@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-29, P3 final gate validator audit
+
+- **Status:** partial. Audit recorded on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p3-validator-final-audit`.
+- **Objective:** Audit VR-01 through VR-09 on merged `main`
+  `72366ccd` after PR #802, and record the P3 gate.
+- **Completed:** Confirmed PR #802 merged as `72366ccd`
+  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Remeasured barrel
+  29 / 29, four section 4 root files, 229 names, 22 export
+  keys, zero validator loose-file and barrel quality
+  exceptions, frozen Neutron R4C, zero validator cycles
+  and layer violations, and no remaining external relative
+  import into a public validator module. Evidence is
+  [section 15](docs/designs/validator-stabilization/SYSTEM_DESIGN.md#15-p3-gate--final-stabilization-audit).
+- **Validation:** focused characterization, topology,
+  parser-security, and markdown-link tests passed.
+  `pnpm verify` 527/4112 passed, 3 skipped; `pnpm docs:build`
+  and `git diff --check` passed. Automatic Compatibility
+  did not start and is not treated as passed.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Residuals and the `%zz.md` follow-up stay
+  in section 15. Do not start P4.
+- **Next first action:** Independent review of this audit
+  pull request. Do not merge or start P4.
+
 ### 2026-12-29, P3.L5 singleton module layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -327,34 +355,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #795](https://github.com/vitala89/Intentloom/pull/795).
   Do not merge or start R1 or R2.
-
-### 2026-12-28, P3.B3 validator diagnostics extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-artifact-diagnostics`,
-  [PR #794](https://github.com/vitala89/Intentloom/pull/794).
-- **Objective:** Extract remaining barrel diagnostics and the
-  capability-grant check after Verify Main on `cfa0cfaa`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust on `main`. Governance
-  passed on PR #793. Stage A locked diagnostic codes,
-  messages, paths, result shapes, and order. Stage B moved
-  those functions into `artifact-validation-diagnostics.ts`
-  and turned `index.ts` into a re-export barrel at 29/29.
-  The 229-name root export set stays. `validateSkillSet`
-  still takes the injected validator.
-- **Validation:** focused characterization, capability-grant,
-  security, and topology tests passed; `cyclesForRoot` both
-  modes empty; `pnpm verify` 526/4102 passed, 3 skipped;
-  `pnpm verify:staged`; `pnpm docs:build`; `git diff --check`.
-  Diagnostics leaf is 218/231. Largest function is
-  `validateExtensionCapabilityGrant` at 52 physical lines.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start S1. Malformed percent-encoding
-  such as `references/%zz.md` stays accepted and is a
-  separate security follow-up.
-- **Next first action:** Independent review of
-  [PR #794](https://github.com/vitala89/Intentloom/pull/794).
-  Do not merge or start S1.
