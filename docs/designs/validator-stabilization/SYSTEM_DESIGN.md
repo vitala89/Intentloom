@@ -747,7 +747,71 @@ Existing tests already lock the public contracts through
 `tests/markdown-link-targets.test.ts`. On this baseline,
 `pnpm typecheck` passed and those 15 files passed 91 tests.
 The markdown-link suite still holds the 14 equivalence cases and
-both ReDoS tests. L2 Stage B has not started.
+both ReDoS tests. L2 merged as
+[PR #799](https://github.com/vitala89/Intentloom/pull/799) on
+`bc614c90`. Verify Main on that SHA succeeded for CodeQL, Ubuntu
+Node 22, Documentation, and Desktop Rust. Automatic Compatibility
+did not start and is not treated as passed. Desktop SEA macOS on
+the L2 pull request cancelled and is not treated as passed.
+
+L3 Stage A on `bc614c90` recorded the six harness modules before
+any production move. The validator root holds 24 tracked TypeScript
+files besides `index.ts`. The six harness files remain on the
+`loose-file` list:
+
+| File                       | Effective / physical |
+| -------------------------- | -------------------: |
+| `harness-adoption-gate.ts` |            120 / 128 |
+| `harness-agent.ts`         |            173 / 183 |
+| `harness-benchmark.ts`     |            200 / 220 |
+| `harness-scenarios.ts`     |            118 / 127 |
+| `harness-voting.ts`        |            215 / 226 |
+| `harness.ts`               |            209 / 225 |
+
+Incoming edges: `index.ts` re-exports `./harness.js`,
+`./harness-scenarios.js`, and `./harness-adoption-gate.js`.
+`harness.ts` star-exports `./harness-agent.js`,
+`./harness-voting.js`, and `./harness-benchmark.js`.
+`harness-scenarios.ts` and `harness-adoption-gate.ts` import
+`./harness.js`. `foundation/foundation-discovery-contracts.ts`
+imports `../harness-agent.js`.
+`scripts/harness-benchmark-report.mjs` loads
+`packages/validator/src/harness-benchmark.ts` and the matching
+`dist` path. No relative import from outside
+`packages/validator/src` targets these files. Outgoing edges that
+leave the family import `@intentloom/protocol` only.
+Root export names stay 229. Package export keys stay 22.
+`cyclesForRoot` on `packages/validator/src` is empty in both modes.
+`pnpm deps:check` reports 0 layer violations.
+
+Existing tests already lock the public contracts through
+`@intentloom/validator`, including
+`tests/harness-protocol.test.ts`,
+`tests/harness-agent.test.ts`,
+`tests/harness-voting.test.ts`,
+`tests/harness-scenarios.test.ts`,
+`tests/harness-benchmark.test.ts`,
+`tests/harness-adoption-gate.test.ts`,
+`tests/harness-evidence-contract.characterization.test.ts`,
+`tests/harness-benchmark-report.test.ts`,
+`tests/foundation-discovery.test.ts`,
+`tests/validator-root-export-surface.characterization.test.ts`,
+`tests/validator-neutron.topology.test.ts`,
+`tests/parser-security.test.ts`, and
+`tests/markdown-link-targets.test.ts`. On this baseline,
+`pnpm typecheck` passed and those 13 files passed 114 tests.
+The markdown-link suite still holds the 14 equivalence cases and
+both ReDoS tests. `validateHarnessBenchmarkResult` remains the
+88-line residual named in section 3.
+
+L3 Stage B moved the six harness modules into
+`packages/validator/src/harness/` with `git mv`. The moved files
+are byte-identical to the Stage A sources. The root barrel,
+Foundation discovery import, and harness benchmark report paths
+were retargeted. The six corresponding `loose-file` rows were
+removed. Root TypeScript files besides `index.ts` went from 24 to 18. Root names stayed 229. Export keys stayed 22. Neutron R4C
+topology stayed frozen. `validateHarnessBenchmarkResult` stayed
+the deferred 88-line residual.
 
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining

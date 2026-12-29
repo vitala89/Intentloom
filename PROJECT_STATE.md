@@ -119,7 +119,9 @@ history.
   [PR #797](https://github.com/vitala89/Intentloom/pull/797) on
   `c04b2117`. L1 foundation module layout merged as
   [PR #798](https://github.com/vitala89/Intentloom/pull/798) on
-  `20f3f4bd`. See the
+  `20f3f4bd`. L2 inception module layout merged as
+  [PR #799](https://github.com/vitala89/Intentloom/pull/799) on
+  `bc614c90`. See the
   [validator stabilization design](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
@@ -146,20 +148,20 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3.L2 Inception module layout awaits independent
-   review.** Four `inception*.ts` modules moved to
-   `inception/`. Root TypeScript files besides `index.ts`
-   went from 28 to 24. The 229-name root export set and 22
+1. **P3.L3 Harness module layout awaits independent
+   review.** Six `harness*.ts` modules moved to
+   `harness/`. Root TypeScript files besides `index.ts`
+   went from 24 to 18. The 229-name root export set and 22
    package export keys stay. Neutron R4C topology stays
    frozen. The approved design is
    [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
-   L1 merged as [PR #798](https://github.com/vitala89/Intentloom/pull/798)
-   on `20f3f4bd`. Verify Main on that SHA succeeded for
+   L2 merged as [PR #799](https://github.com/vitala89/Intentloom/pull/799)
+   on `bc614c90`. Verify Main on that SHA succeeded for
    CodeQL, Ubuntu Node 22, Documentation, and Desktop
    Rust. Automatic Compatibility did not start and is not
-   treated as passed. Desktop SEA macOS on the L1 pull
+   treated as passed. Desktop SEA macOS on the L2 pull
    request cancelled with `runner_id` 0 and is not treated
-   as passed. L3 has not started.
+   as passed. L4 has not started.
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate. Hosted
@@ -168,8 +170,8 @@ before a new release or implementation milestone is declared complete.
    Protect main requires `Ubuntu Node 22`, Governance, and both CodeQL
    analyses. Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently verified.
-   Do not start L2, P4 through P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks. Do not merge L1 from this agent.
+   Do not start L4, P4 through P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge L3 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
