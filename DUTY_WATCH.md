@@ -63,7 +63,7 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-harness-layout`.
+- **Branch / PR:** `cursor/validator-harness-layout-8008`.
 - **Objective:** Move the six harness modules into
   `harness/` after Verify Main on `bc614c90`.
 - **Completed:** Confirmed PR #799 merged as `bc614c90`
