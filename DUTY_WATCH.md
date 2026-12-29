@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `cursor/validator-harness-layout-8008`.
+- **Branch / PR:** `cursor/validator-harness-layout-8008`,
+  [PR #800](https://github.com/vitala89/Intentloom/pull/800).
 - **Objective:** Move the six harness modules into
   `harness/` after Verify Main on `bc614c90`.
 - **Completed:** Confirmed PR #799 merged as `bc614c90`
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
   `git diff --check` passed.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start L4.
-- **Next first action:** Independent review of the L3
-  pull request. Do not merge or start L4.
+- **Next first action:** Independent review of
+  [PR #800](https://github.com/vitala89/Intentloom/pull/800).
+  Do not merge or start L4.
 
 ### 2026-12-29, P3.L2 inception module layout
 
