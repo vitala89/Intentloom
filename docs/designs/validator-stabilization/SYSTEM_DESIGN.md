@@ -676,7 +676,7 @@ contract modules before any production move. The validator root holds
 | `continuous-loop-contracts.ts`      |            125 / 134 |
 
 Incoming edges: `inception.ts` re-exports `./foundation.js`.
-`foundation.ts` star-exports the other eleven modules. No relative
+`foundation.ts` star-exports the other ten modules. No relative
 import from outside `packages/validator/src` targets these files.
 Outgoing edges that leave the family: `foundation-blueprint-contracts.ts`
 imports `./inception-base.js`, `foundation-scaffold-contracts.ts`
@@ -703,6 +703,51 @@ Existing tests already lock the public contracts through
 `tests/markdown-link-targets.test.ts`. On this baseline,
 `pnpm typecheck` passed and those 14 files passed 105 tests.
 L1 Stage B has not started.
+
+L2 Stage A on `20f3f4bd` recorded the four inception modules before
+any production move. The validator root holds 28 tracked TypeScript
+files besides `index.ts`. The four inception files remain on the
+`loose-file` list:
+
+| File                     | Effective / physical |
+| ------------------------ | -------------------: |
+| `inception-base.ts`      |            194 / 202 |
+| `inception-contracts.ts` |            164 / 173 |
+| `inception-scaffold.ts`  |            202 / 214 |
+| `inception.ts`           |                4 / 4 |
+
+Incoming edges: `index.ts` re-exports `./inception.js`.
+`inception.ts` star-exports `./inception-base.js`,
+`./inception-scaffold.js`, `./inception-contracts.js`, and
+`./foundation/foundation.js`. `inception-contracts.ts` and
+`inception-scaffold.ts` import `./inception-base.js`.
+`foundation/foundation-blueprint-contracts.ts` imports
+`../inception-base.js`. `foundation/foundation-scaffold-contracts.ts`
+imports `../inception-scaffold.js`. No relative import from outside
+`packages/validator/src` targets these files. Root export names stay 229. Package export keys stay 22. `cyclesForRoot` on
+`packages/validator/src` is empty in both modes. `pnpm deps:check`
+reports 0 layer violations.
+
+Existing tests already lock the public contracts through
+`@intentloom/validator`, including
+`tests/inception-contracts.test.ts`,
+`tests/inception-session-urns.test.ts`,
+`tests/inception-discovery.test.ts`,
+`tests/inception-blueprint.test.ts`,
+`tests/inception-approval.test.ts`,
+`tests/inception-flow.test.ts`,
+`tests/inception-templates.test.ts`,
+`tests/inception-scaffold-planner.test.ts`,
+`tests/inception-scaffold-apply.test.ts`,
+`tests/foundation-blueprint.test.ts`,
+`tests/foundation-scaffold.test.ts`,
+`tests/validator-root-export-surface.characterization.test.ts`,
+`tests/validator-neutron.topology.test.ts`,
+`tests/parser-security.test.ts`, and
+`tests/markdown-link-targets.test.ts`. On this baseline,
+`pnpm typecheck` passed and those 15 files passed 91 tests.
+The markdown-link suite still holds the 14 equivalence cases and
+both ReDoS tests. L2 Stage B has not started.
 
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining

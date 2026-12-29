@@ -117,7 +117,9 @@ history.
   [PR #796](https://github.com/vitala89/Intentloom/pull/796) on
   `b73a5fc6`. R2 test import retargeting merged as
   [PR #797](https://github.com/vitala89/Intentloom/pull/797) on
-  `c04b2117`. See the
+  `c04b2117`. L1 foundation module layout merged as
+  [PR #798](https://github.com/vitala89/Intentloom/pull/798) on
+  `20f3f4bd`. See the
   [validator stabilization design](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
 
 These statements must be revalidated against code, tags, CI, and Git history
@@ -144,23 +146,20 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3.L1 Foundation module layout awaits independent
-   review.** Eight `foundation*.ts` modules moved to
-   `foundation/`. The existing-project, feature-intent,
-   bounded-execution, and continuous-loop contract modules
-   moved to matching context directories. Root TypeScript
-   files besides `index.ts` went from 40 to 28. The 229-name
-   root export set and 22 package export keys stay. Neutron
-   R4C topology stays frozen. The approved design is
+1. **P3.L2 Inception module layout awaits independent
+   review.** Four `inception*.ts` modules moved to
+   `inception/`. Root TypeScript files besides `index.ts`
+   went from 28 to 24. The 229-name root export set and 22
+   package export keys stay. Neutron R4C topology stays
+   frozen. The approved design is
    [validator stabilization](docs/designs/validator-stabilization/SYSTEM_DESIGN.md).
-   R2 merged as [PR #797](https://github.com/vitala89/Intentloom/pull/797)
-   on `c04b2117`. Verify Main on that SHA succeeded for CodeQL,
-   Ubuntu Node 22, and Documentation. Desktop Rust did not
-   run because R2 did not change those paths. Governance ran
-   on the R2 pull request. Automatic Compatibility did not
-   start and is not treated as passed. Desktop SEA macOS on the
-   L7 pull request cancelled with `runner_id` 0 and is not
-   treated as passed.
+   L1 merged as [PR #798](https://github.com/vitala89/Intentloom/pull/798)
+   on `20f3f4bd`. Verify Main on that SHA succeeded for
+   CodeQL, Ubuntu Node 22, Documentation, and Desktop
+   Rust. Automatic Compatibility did not start and is not
+   treated as passed. Desktop SEA macOS on the L1 pull
+   request cancelled with `runner_id` 0 and is not treated
+   as passed. L3 has not started.
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate. Hosted

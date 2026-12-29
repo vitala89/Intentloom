@@ -16,7 +16,7 @@ export * from "./extension.js";
 export * from "./desktop-extension.js";
 export * from "./harness.js";
 export * from "./harness-scenarios.js";
-export * from "./inception.js";
+export * from "./inception/inception.js";
 export * from "./task-routing.js";
 export * from "./external-skill-import.js";
 export * from "./harness-adoption-gate.js";

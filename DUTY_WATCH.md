@@ -58,6 +58,59 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-29, P3.L2 inception module layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p3-l1-merge-handoff`,
+  [PR #799](https://github.com/vitala89/Intentloom/pull/799).
+- **Objective:** Move the four inception modules into
+  `inception/` after Verify Main on `20f3f4bd`.
+- **Completed:** Confirmed PR #798 merged as `20f3f4bd`
+  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Stage A recorded the
+  four root modules and their edges. Stage B used
+  `git mv`, retargeted those edges, and removed the four
+  corresponding `loose-file` rows. Root TypeScript files
+  besides `index.ts` went from 28 to 24. Root names
+  stayed 229. Export keys stayed 22.
+- **Validation:** typecheck; inception, foundation,
+  export-surface, topology, parser-security, and
+  markdown-link tests passed. `cyclesForRoot` both modes
+  empty; `pnpm deps:check` passed. `pnpm verify`,
+  `pnpm docs:build`, `pnpm verify:staged`, and
+  `git diff --check` passed.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start L3.
+- **Next first action:** Independent review of
+  [PR #799](https://github.com/vitala89/Intentloom/pull/799).
+  Do not merge or start L3.
+
+### 2026-12-29, P3.L1 foundation layout merged
+
+- **Status:** complete. Owner merged
+  [PR #798](https://github.com/vitala89/Intentloom/pull/798)
+  as `20f3f4bd`. This agent did not merge.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p3-l1-merge-handoff`.
+- **Objective:** Record the L1 merge and Verify Main on
+  `main` at `20f3f4bd`. Do not start L2.
+- **Completed:** Confirmed the merge and that the twelve
+  foundation and related contract modules are in their
+  section 4 directories on `main`. Root TypeScript files
+  besides `index.ts` remain 28. Root names stay 229.
+  Export keys stay 22.
+- **Validation:** Verify Main on `20f3f4bd` succeeded for
+  CodeQL, Ubuntu Node 22, Documentation, and Desktop
+  Rust. Automatic Compatibility did not start. Desktop
+  SEA macOS on the L1 pull request cancelled with
+  `runner_id` 0 and is not treated as passed.
+- **Not completed / risks:** L2 is not started. Do not
+  start L2 until the Owner authorizes it.
+- **Next first action:** Wait for Owner authorization of
+  P3.L2. Do not start L2 from this handoff.
+
 ### 2026-12-29, P3.L1 foundation module layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -301,53 +354,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #791](https://github.com/vitala89/Intentloom/pull/791).
   Do not merge or start B1.
-
-### 2026-12-28, P3A validator design revision
-
-- **Status:** partial. Design revision on branch; independent
-  review pending. No merge from this agent. No P3
-  implementation.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p3-validator-stabilization-design`,
-  [PR #790](https://github.com/vitala89/Intentloom/pull/790).
-- **Objective:** Revise the P3 design for the four private
-  helper imports, markdown-link tests, and B0–B3 ownership.
-- **Completed:** Live imports show `isObject` on the root and
-  `./engineering-assessment`, and show `nonEmpty`,
-  `finiteInt`, and `oneOf` unpublished. R1 copies those three
-  bodies into `neutron-tool-invocation-parse.ts`. B0 keeps
-  the fourteen markdown-link cases and both ReDoS checks.
-  B0–B3 name files, symbols, edges, forecasts, and fixtures.
-  No extracted leaf imports the barrel. P2 evidence still
-  records the cancelled macOS SEA job as not passed.
-- **Validation:** helper identity and rejection messages
-  checked; missing schema throws `schema-catalog-invalid`;
-  `pnpm docs:build`; `pnpm verify` 516/4068 passed, 3 skipped
-  after two timeout flakes passed on isolated rerun.
-- **Not completed / risks:** Independent review and Owner
-  approval pending. Do not implement P3.
-- **Next first action:** Independent architectural review
-  of [PR #790](https://github.com/vitala89/Intentloom/pull/790).
-  Do not merge or start B0.
-
-### 2026-12-28, P3A validator stabilization design
-
-- **Status:** partial. Design on branch; independent review
-  pending. No merge from this agent. No P3 implementation.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p3-validator-stabilization-design`.
-- **Objective:** Close P2 on `3a2a2e4a` after PR #789, then
-  write the P3 validator stabilization design.
-- **Completed:** Confirmed main SHA, hosted Verify Main
-  checks, and PR-01 through PR-09. Recorded P2 complete.
-  Desktop SEA Ubuntu and Windows passed on the L7 pull
-  request. macOS SEA cancelled with `runner_id` 0 and is
-  not treated as passed. Audited `packages/validator` and
-  wrote the proposed design.
-- **Validation:** `pnpm verify` 516/4068 passed, 3 skipped
-  on a clean rerun after one unreproduced adoption-test
-  failure; `cyclesForRoot` empty; barrel 126/136.
-- **Not completed / risks:** Independent review and Owner
-  approval pending. Do not implement P3.
-- **Next first action:** Independent architectural review
-  of the P3A design pull request. Do not merge or start B0.

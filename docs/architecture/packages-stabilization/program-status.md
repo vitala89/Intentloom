@@ -88,7 +88,8 @@ Approved Apply extraction merged as
 P2 is complete. P3 design merged as PR #790. P3.B0 merged as PR #791.
 P3.B1 merged as PR #792. P3.B2 merged as PR #793. P3.B3 merged as
 PR #794. P3.S1 merged as PR #795. P3.R1 merged as PR #796. P3.R2 merged as PR #797.
-P3.L1 foundation layout awaits independent review. L2
+P3.L1 foundation layout merged as PR #798. P3.L2 inception layout
+awaits independent review. L3
 and later P3 slices, P4 through P6, Undo U4, Desktop Undo U5,
 and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
@@ -427,7 +428,8 @@ Approved Apply extraction merged as
 P2 is complete. P3 design merged as PR #790. P3.B0 merged as PR #791.
 P3.B1 merged as PR #792. P3.B2 merged as PR #793. P3.B3 merged as
 PR #794. P3.S1 merged as PR #795. P3.R1 merged as PR #796. P3.R2 merged as PR #797.
-P3.L1 foundation layout awaits independent review. L2
+P3.L1 foundation layout merged as PR #798. P3.L2 inception layout
+awaits independent review. L3
 and later P3 slices, P4 through P6, Undo U4, Desktop Undo U5,
 and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
