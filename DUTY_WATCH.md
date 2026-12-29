@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-29, P3.L3 harness module layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/validator-harness-layout`.
+- **Objective:** Move the six harness modules into
+  `harness/` after Verify Main on `bc614c90`.
+- **Completed:** Confirmed PR #799 merged as `bc614c90`
+  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Stage A recorded the
+  six root modules and their edges. Stage B used
+  `git mv`, retargeted those edges, and removed the six
+  corresponding `loose-file` rows. Root TypeScript files
+  besides `index.ts` went from 24 to 18. Root names
+  stayed 229. Export keys stayed 22.
+- **Validation:** typecheck; harness, foundation,
+  export-surface, topology, parser-security, and
+  markdown-link tests passed. `cyclesForRoot` both modes
+  empty; `pnpm deps:check` passed. `pnpm verify`,
+  `pnpm docs:build`, `pnpm verify:staged`, and
+  `git diff --check` passed.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start L4.
+- **Next first action:** Independent review of the L3
+  pull request. Do not merge or start L4.
+
 ### 2026-12-29, P3.L2 inception module layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -327,30 +354,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #792](https://github.com/vitala89/Intentloom/pull/792).
   Do not merge or start B2.
-
-### 2026-12-28, P3.B0 validator barrel extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-barrel-extraction`,
-  [PR #791](https://github.com/vitala89/Intentloom/pull/791).
-- **Objective:** Extract parse helpers, issue helpers, and
-  `markdown-links.ts` from the validator barrel after Verify
-  Main on `65b65216`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and local `pnpm verify` on `main`. Desktop
-  Rust did not start on the docs-only design merge. Stage A
-  locked the 229-name barrel, parser codes, messages, and
-  precedence. Stage B extracted the three modules, passed
-  `schemaId` into `invalidResult`, and retargeted the markdown
-  test import. Barrel went from 787/815 to 711/730.
-- **Validation:** focused characterization, parser, markdown,
-  and topology tests passed; `cyclesForRoot` both modes empty;
-  `pnpm verify` 518/4074 passed, 3 skipped; `pnpm verify:staged`;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Independent review and Owner merge
-  pending. Do not start B1. Barrel remains over 400/700.
-- **Next first action:** Independent review of
-  [PR #791](https://github.com/vitala89/Intentloom/pull/791).
-  Do not merge or start B1.

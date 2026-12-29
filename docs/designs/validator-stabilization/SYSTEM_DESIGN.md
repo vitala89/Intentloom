@@ -802,7 +802,16 @@ Existing tests already lock the public contracts through
 `pnpm typecheck` passed and those 13 files passed 114 tests.
 The markdown-link suite still holds the 14 equivalence cases and
 both ReDoS tests. `validateHarnessBenchmarkResult` remains the
-88-line residual named in section 3. L3 Stage B has not started.
+88-line residual named in section 3.
+
+L3 Stage B moved the six harness modules into
+`packages/validator/src/harness/` with `git mv`. The moved files
+are byte-identical to the Stage A sources. The root barrel,
+Foundation discovery import, and harness benchmark report paths
+were retargeted. The six corresponding `loose-file` rows were
+removed. Root TypeScript files besides `index.ts` went from 24 to 18. Root names stayed 229. Export keys stayed 22. Neutron R4C
+topology stayed frozen. `validateHarnessBenchmarkResult` stayed
+the deferred 88-line residual.
 
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
