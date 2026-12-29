@@ -1410,9 +1410,39 @@ These stay outside the P3 barrel gate:
 
 `aif-security-review` for this audit: the change is documentation only. No trust boundary, validator, or parser moved.
 
-Accepted security follow-up, unchanged by P3:
+Accepted security follow-ups, unchanged by P3:
 
 - Agent-skill validation currently accepts malformed percent-encoding such as `references/%zz.md`. `tests/validator-skill-semantics.characterization.test.ts` locks that current behavior. Encoded traversal `references/%2e%2e/secret.md` still fails closed.
+- Approved Apply `planDigest` residual, previously recorded on [PR #802](https://github.com/vitala89/Intentloom/pull/802). This documentation recheck reads the current production sources that still match `72366ccd`. It does not change those sources and does not claim a verified vulnerability.
+
+The PR #802 note records that Approved Apply `planDigest` is still any non-empty string. That statement describes the generic Approved Apply validator. Neutron digest enforcement is a separate, later check.
+
+Validator-level Approved Apply checks:
+
+- `validateApprovedApplyPlan` and `validateApprovedApplyRollbackEvidence` in `packages/validator/src/approved-apply/approved-apply.ts` require `planDigest` to be a string whose `trim()` is non-empty. The rejection is `planDigest must be a non-empty string`. These functions do not require `sha256:<64 lowercase hex>` and do not recompute a digest from file bytes.
+- `validateApprovedApplyRequest` calls `validateApprovedApplyPlan` and adds no digest-format check.
+- A local reproduction against the public validator accepted `planDigest` values `sha256:plan1` and `not-a-digest` on both the plan and rollback-evidence validators, and rejected `" "`. That temporary check was not committed.
+
+Downstream generic Approved Apply enforcement:
+
+- `evaluateApprovedApplyPlan` in `packages/application/src/approved-apply-gate.ts` uses the validated request. It checks expiry, optional `projectStateDigest` equality, and `atomic-commit-approval`. It does not inspect `planDigest` format or content binding.
+- `executeApprovedApplyPlan` in `packages/application/src/approved-apply-engine.ts` copies the caller `planDigest` into rollback evidence. It does not recompute that digest.
+- `tests/approved-apply-dispatcher-security.characterization.test.ts` still rejects a blank `planDigest`. `tests/neutron-mutation-apply.test.ts` still applies a declared-path plan whose `planDigest` is `sha256:plan1` through `executeApprovedApplyPlan`.
+
+Neutron validator checks, which wrap the same Approved Apply plan:
+
+- `validateNeutronMutationProposal` in `packages/validator/src/neutron/mutation/neutron-mutation.ts` first calls `validateApprovedApplyPlan`, then `assertNeutronMutationDigest(plan.planDigest, "plan.planDigest")`.
+- `assertNeutronMutationDigest` in `packages/validator/src/neutron/mutation/neutron-mutation-canonical.ts` requires `NEUTRON_CONTENT_DIGEST_PATTERN` (`/^sha256:[a-f0-9]{64}$/u`). The rejection is `plan.planDigest must be sha256:<64 lowercase hex characters>`.
+- The same local reproduction accepted the frozen fixture digest and rejected `sha256:plan1` and `not-a-digest` on `validateNeutronMutationProposal`.
+- This Neutron proposal check is a format check. It does not recompute `planDigest` from file bytes.
+
+Neutron downstream digest enforcement:
+
+- `digestContentBoundApplyPlan` in `packages/validator/src/neutron/mutation/review/neutron-mutation-review-digest.ts` computes the canonical plan digest from `projectStateDigest`, `targetRoot`, and file content bindings.
+- `assertCanonicalContentBoundPlanDigest` throws `planDigest does not match content-bound file digests` when the supplied value differs. Neutron approval eligibility uses it in `planDigestAligns`. Neutron apply validation maps a mismatch to `plan-digest-mismatch`. Review-artifact digesting also requires the content-bound plan digest.
+- `tests/neutron-mutation-review-artifact.test.ts` rejects an opaque well-formed caller digest that does not match the file bindings.
+
+Residual: the generic Approved Apply validator still accepts any non-empty `planDigest`. Neutron mutation proposal validation adds the sha256 format check. Content-bound enforcement lives on Neutron review, approval, and apply paths that have file bindings. The 2026-09 Slice 3 security-review note that no content-bound Approved Apply digest exists is stale for those Neutron paths. This record is a documented residual, not a verified exploit.
 
 Documented earlier residuals that this gate does not close: Desktop adoption crash-safe recovery, external-editor TOCTOU, leftover daemon processes, spawn races, symlink following, and caller-supplied task-id traversal.
 

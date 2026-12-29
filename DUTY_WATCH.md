@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-29, P3 gate Approved Apply planDigest residual
+
+- **Status:** partial. Documentation update on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p3-validator-final-audit`,
+  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
+- **Objective:** Record the PR #802 Approved Apply `planDigest`
+  residual in validator stabilization section 15.4, and distinguish
+  validator-level checks from downstream digest enforcement.
+- **Completed:** Rechecked current production sources that still
+  match `72366ccd`. Generic Approved Apply validators require only
+  a non-empty `planDigest`. Neutron proposal validation then
+  requires `sha256:<64 lowercase hex>`. Neutron approval and apply
+  recompute a content-bound digest. No production code changed.
+  The residual is recorded as a follow-up, not a verified
+  vulnerability. Evidence is
+  [section 15.4](docs/designs/validator-stabilization/SYSTEM_DESIGN.md#154-security-follow-ups).
+- **Validation:** focused Approved Apply and Neutron digest tests
+  passed, 63 tests in 7 files. `pnpm docs:build` and
+  documentation-boundaries passed. `pnpm verify` 527/4112 passed,
+  3 skipped; `git diff --check`.
+- **Not completed / risks:** Independent review and Owner merge
+  pending. Production digest behavior is unchanged. Do not start P4.
+- **Next first action:** Independent review of
+  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
+  Do not merge or start P4.
+
 ### 2026-12-29, P3 final gate validator audit
 
 - **Status:** partial. Audit recorded on branch; independent
@@ -328,32 +356,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #796](https://github.com/vitala89/Intentloom/pull/796).
   Do not merge or start R2.
-
-### 2026-12-28, P3.S1 validator public package subpaths
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `feat/validator-public-package-subpaths`,
-  [PR #795](https://github.com/vitala89/Intentloom/pull/795).
-- **Objective:** Publish the approved 22-key validator export
-  map after Verify Main on `8ecb24f3`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust on `main`. Governance
-  passed on PR #794. Kept the original ten export keys and
-  targets. Added only the twelve approved Neutron mutation
-  subpaths. Root export names stayed 229. Private helpers
-  and extracted artifact-validation modules stay unpublished.
-- **Validation:** characterization, topology, and workspace
-  alias tests passed. All 22 subpaths resolved to their
-  public symbols. Unpublished helpers were rejected.
-  `cyclesForRoot` both modes empty; `pnpm deps:check`
-  passed. `pnpm verify` 526/4103 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`. Export keys
-  went from 10 to 22. Root names stayed 229.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start R1 or R2. Consumer imports
-  stay on relative paths until those slices.
-- **Next first action:** Independent review of
-  [PR #795](https://github.com/vitala89/Intentloom/pull/795).
-  Do not merge or start R1 or R2.

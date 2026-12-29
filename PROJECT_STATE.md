@@ -230,8 +230,9 @@ before a new release or implementation milestone is declared complete.
   TOCTOU, leftover daemon processes after some recovery paths, and documented
   spawn races.
 - Agent-skill validation currently accepts malformed percent-encoding such as
-  `references/%zz.md`. B3 records this as a separate security follow-up and
-  does not change that behavior.
+  `references/%zz.md`. Encoded traversal still fails closed.
+- Generic Approved Apply `planDigest` remains any non-empty string. Neutron
+  adds format and content-bound checks. Not a verified vulnerability.
 
 ## State update rules
 
