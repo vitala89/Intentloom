@@ -163,8 +163,9 @@ before a new release or implementation milestone is declared complete.
    Verify Main on that SHA succeeded for CodeQL, Ubuntu
    Node 22, Documentation, and Desktop Rust. Automatic
    Compatibility did not start and is not treated as
-   passed. This audit pull request does not complete P3
-   until Owner merge. The Owner stopped the CI-O7 staged
+   passed. [PR #803](https://github.com/vitala89/Intentloom/pull/803)
+   records the audit and does not complete P3 until
+   Owner merge. The Owner stopped the CI-O7 staged
    migration on 2026-12-25. Full Compatibility stays
    available by manual dispatch. Local `pnpm verify` on
    `pre-push` remains the complete gate. Hosted development

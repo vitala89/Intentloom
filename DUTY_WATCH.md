@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Audit recorded on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p3-validator-final-audit`.
+- **Branch / PR:** `docs/p3-validator-final-audit`,
+  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
 - **Objective:** Audit VR-01 through VR-09 on merged `main`
   `72366ccd` after PR #802, and record the P3 gate.
 - **Completed:** Confirmed PR #802 merged as `72366ccd`
@@ -83,8 +84,9 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Residuals and the `%zz.md` follow-up stay
   in section 15. Do not start P4.
-- **Next first action:** Independent review of this audit
-  pull request. Do not merge or start P4.
+- **Next first action:** Independent review of
+  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
+  Do not merge or start P4.
 
 ### 2026-12-29, P3.L5 singleton module layout
 
