@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-29, P3.L4 extension module layout
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/validator-extension-layout`.
+- **Objective:** Move the eight extension modules into
+  `extension/` after Verify Main on `487bcfa0`.
+- **Completed:** Confirmed PR #800 merged as `487bcfa0`
+  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Stage A recorded the
+  eight root modules and their edges. Stage B used
+  `git mv`, retargeted those edges, and removed the eight
+  corresponding `loose-file` rows. Root TypeScript files
+  besides `index.ts` went from 18 to 10. Root names
+  stayed 229. Export keys stayed 22.
+- **Validation:** typecheck; extension, sandbox, update,
+  external-skill-import, export-surface, topology,
+  parser-security, and markdown-link tests passed.
+  `cyclesForRoot` both modes empty; `pnpm deps:check`
+  passed. `pnpm verify`, `pnpm docs:build`,
+  `pnpm verify:staged`, and `git diff --check` passed.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start L5.
+- **Next first action:** Independent review of the L4
+  pull request. Do not merge or start L5.
+
 ### 2026-12-29, P3.L3 harness module layout
 
 - **Status:** partial. Implementation on branch; independent
@@ -327,32 +354,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #793](https://github.com/vitala89/Intentloom/pull/793).
   Do not merge or start B3.
-
-### 2026-12-28, P3.B1 validator schema-catalog extraction
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-schema-catalog-extraction`,
-  [PR #792](https://github.com/vitala89/Intentloom/pull/792).
-- **Objective:** Extract schema-catalog load, `SchemaCatalogError`,
-  and structural mapping after Verify Main on `beb0ff56`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust on `main`. Governance
-  passed on PR #791. Stage A locked catalog codes, messages,
-  filenames, precedence, Ajv mapping, pointer escaping, and
-  unused `schema-catalog-missing`. Stage B extracted
-  `artifact-validation-schema-catalog.ts` and kept the root
-  re-export. Barrel went from 711/730 to 613/629. The
-  characterization test now reads the quality baseline.
-- **Validation:** focused characterization, schema, parser,
-  topology, and quality-baseline tests passed;
-  `cyclesForRoot` both modes empty; `pnpm verify` 520/4081
-  passed, 3 skipped; `pnpm verify:staged`; `pnpm docs:build`;
-  `git diff --check`. Catalog leaf is 117/122.
-- **Not completed / risks:** Independent review and Owner merge
-  pending. Do not start B2. Barrel remains over 400/700.
-  `createArtifactValidator` remains over 80 lines until B2.
-- **Next first action:** Independent review of
-  [PR #792](https://github.com/vitala89/Intentloom/pull/792).
-  Do not merge or start B2.

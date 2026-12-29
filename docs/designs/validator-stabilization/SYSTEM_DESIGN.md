@@ -880,8 +880,18 @@ Existing tests already lock the public contracts through
 passed 4 tests. The
 markdown-link suite still holds the 14 equivalence cases and
 both ReDoS tests. `inspectExtensionManifestDocument` remains
-the deferred 114-line residual named in section 3. L4 Stage B
-has not started.
+the deferred 114-line residual named in section 3.
+
+L4 Stage B moved the eight extension modules into
+`packages/validator/src/extension/` with `git mv`. Six of the
+moved files are byte-identical to the Stage A sources.
+`extension.ts` and `extension-inspection.ts` retargeted their
+artifact-validation contract imports. The root barrel was
+retargeted. The eight corresponding `loose-file` rows were
+removed. Root TypeScript files besides `index.ts` went from 18
+to 10. Root names stayed 229. Export keys stayed 22. Neutron R4C
+topology stayed frozen. `inspectExtensionManifestDocument` stayed
+the deferred 114-line residual.
 
 B2 forecast: `createArtifactValidator` is 395 effective lines today.
 After B0 and B1 remove parse and schema-catalog work, the remaining
