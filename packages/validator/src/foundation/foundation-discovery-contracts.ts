@@ -13,7 +13,7 @@ import {
   FOUNDATION_DISCOVERY_TURN_SCHEMA_URN,
 } from "@intentloom/protocol";
 import { validateFoundationQuestion } from "./foundation-base.js";
-import { validateHarnessAgentDataPolicy } from "./harness-agent.js";
+import { validateHarnessAgentDataPolicy } from "../harness-agent.js";
 
 function assertSchemaVersion(
   value: unknown,
