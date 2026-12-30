@@ -74,10 +74,10 @@ month, newest first. They are history, not current authority.
   Daemon and temporary directory cleanup stay in the test.
   No production code changed.
 - **Validation:** Focused packed-process tests passed, 4
-  tests. Standard `pnpm verify` on exact HEAD `c5f3c067`
-  passed: 532 files, 4137 tests, 3 skipped. Two earlier
-  schema-hook failures on that SHA are not treated as
-  passed. See section 15.3.
+  tests. Standard `pnpm verify` on exact HEAD `c63cebf9`
+  passed: 532 files, 4137 tests, 3 skipped. Earlier
+  schema-hook and unit-timeout failures on this branch
+  are not treated as passed. See section 15.3.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C1.
 - **Next first action:** Independent review of

@@ -723,28 +723,30 @@ newline added by the process adapter.
 Environment: Linux cloud VM, Node v22.23.4, pnpm 10.12.4. Working tree
 is the C0 branch based on `58dd242f`.
 
-| Check                                                       | Result                                                                                                                                                               |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| New characterization and packed-process tests               | PASS. First isolated run: 5 files, 24 tests. Later focused run: 15 files, 216 passed, 2 skipped                                                                      |
-| Existing doctor, daemon, packed, schema, architecture tests | PASS in the focused run above. Isolated schema later failed some retries when `pnpm build` exceeded the 10s hook, then passed 16 tests                               |
-| `pnpm deps:check`                                           | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                                      |
-| Architecture tests                                          | PASS                                                                                                                                                                 |
-| `pnpm docs:build`                                           | PASS                                                                                                                                                                 |
-| Documentation-boundary tests                                | PASS                                                                                                                                                                 |
-| `pnpm format:check`                                         | PASS inside `pnpm verify`                                                                                                                                            |
-| Standard `pnpm verify`                                      | PASS on `f84046fd` and exact HEAD `c5f3c067`: 532 files passed, 4137 tests passed, 3 skipped. Two earlier `c5f3c067` schema-hook failures are not treated as passed. |
-| Isolated reruns of the unrelated unit failures              | PASS for `existing-project-adoption-apply-immediate-stale.test.ts` and `evidence-checker.test.ts`                                                                    |
-| `pnpm verify:staged`                                        | PASS. Commit hooks checked the staged test and documentation files                                                                                                   |
-| `git diff --check`                                          | PASS                                                                                                                                                                 |
+| Check                                                       | Result                                                                                                                                                                              |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New characterization and packed-process tests               | PASS. First isolated run: 5 files, 24 tests. Later focused run: 15 files, 216 passed, 2 skipped                                                                                     |
+| Existing doctor, daemon, packed, schema, architecture tests | PASS in the focused run above. Isolated schema later failed some retries when `pnpm build` exceeded the 10s hook, then passed 16 tests                                              |
+| `pnpm deps:check`                                           | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                                                     |
+| Architecture tests                                          | PASS                                                                                                                                                                                |
+| `pnpm docs:build`                                           | PASS                                                                                                                                                                                |
+| Documentation-boundary tests                                | PASS                                                                                                                                                                                |
+| `pnpm format:check`                                         | PASS inside `pnpm verify`                                                                                                                                                           |
+| Standard `pnpm verify`                                      | PASS on `f84046fd`, `c5f3c067`, and exact HEAD `c63cebf9`: 532 files passed, 4137 tests passed, 3 skipped. Earlier schema-hook and unit-timeout failures are not treated as passed. |
+| Isolated reruns of the unrelated unit failures              | PASS for `existing-project-adoption-apply-immediate-stale.test.ts` and `evidence-checker.test.ts`                                                                                   |
+| `pnpm verify:staged`                                        | PASS. Commit hooks checked the staged test and documentation files                                                                                                                  |
+| `git diff --check`                                          | PASS                                                                                                                                                                                |
 
 Failed earlier `pnpm verify` runs are not treated as passed. C0 does not
 raise timeouts. After the packed live-daemon correction, standard
-`pnpm verify` passed on `f84046fd3616cd18373063c0f33b2112ace0b4e2`
-and on exact HEAD `c5f3c067bceee108007b58e77cfbb4799ade41c4`:
-532 files passed, 4137 tests passed, 3 skipped. Two earlier
-`c5f3c067` runs failed only because `tests/cli-schema.process.test.ts`
-missed its 10s hook; those runs are not treated as passed. Isolated
-schema and packed-contract reruns passed 20 tests.
+`pnpm verify` passed on `f84046fd3616cd18373063c0f33b2112ace0b4e2`,
+`c5f3c067bceee108007b58e77cfbb4799ade41c4`, and exact HEAD
+`c63cebf9ccaab31667e1513f73e27f7106552626`: 532 files passed, 4137
+tests passed, 3 skipped. Earlier runs on `c5f3c067` and `c63cebf9`
+failed from the 10s schema hook or unrelated 15s unit timeouts; those
+runs are not treated as passed. Isolated packed-contract and unit
+reruns passed. Isolated schema still failed some retries when
+`pnpm build` exceeded the 10s hook.
 
 ### 15.4 What C0 does not do
 
