@@ -993,14 +993,14 @@ Compatibility did not start and is not treated as passed.
 
 The same physical-span scan used in section 2 remeasured the
 implementation base. `runCli` was 113 lines, above the 80-line hard
-limit. After the split it is 43 lines with cyclomatic complexity 9.
-Every new or changed dispatch function is within the 80-line hard
-limit. `runCli` remains 3 lines above the preferred 40-line target so
-the mixed await sequence stays visible in one function.
+limit. After the split and the await-boundary correction it is 39
+lines with cyclomatic complexity 9. Every new or changed dispatch
+function is within the 80-line hard limit and the preferred 40-line
+target.
 
 | Function                          | Before span | After span | After complexity |
 | --------------------------------- | ----------: | ---------: | ---------------: |
-| `runCli`                          |         113 |         43 |                9 |
+| `runCli`                          |         113 |         39 |                9 |
 | `resolveCliHelpOrVersion`         |           — |         19 |                7 |
 | `mapCliDispatchError`             |           — |         28 |                4 |
 | `routeHarnessOrEvidenceCommand`   |           — |         17 |                3 |
@@ -1012,10 +1012,10 @@ the mixed await sequence stays visible in one function.
 
 | File                                   | Before                | After                 |
 | -------------------------------------- | --------------------- | --------------------- |
-| `dispatch/dispatch-command.ts`         | 159 / 162             | 202 / 210             |
+| `dispatch/dispatch-command.ts`         | 159 / 162             | 198 / 206             |
 | `dispatch/dispatch-help.ts`            | —                     | 22 / 23               |
 | `dispatch/dispatch-error.ts`           | —                     | 35 / 36               |
-| CLI `src` files / effective / physical | 111 / 10,724 / 11,367 | 113 / 10,824 / 11,474 |
+| CLI `src` files / effective / physical | 111 / 10,724 / 11,367 | 113 / 10,820 / 11,470 |
 
 CLI functions above 80 lines went from 22 to 21. No new quality
 exception was added. `dispatch-command.ts` stays the only dispatch
@@ -1027,18 +1027,24 @@ import boundary.
 - `resolveCliHelpOrVersion` keeps `--version` ahead of help, including
   `--version` anywhere in argv.
 - Command routing stays in `dispatch-command.ts` and keeps the previous
-  branch order. Harness still injects `fileSystem ?? nodeFileSystem`.
-  Evidence still receives only argv and IO. Timeline still receives
-  `{}` dependencies.
+  branch order. Route helpers return `undefined` synchronously when
+  the command does not match, so a later command is invoked in the
+  same turn as the original dispatcher. Harness still injects
+  `fileSystem ?? nodeFileSystem`. Evidence still receives only argv
+  and IO. Timeline still receives `{}` dependencies.
 - `clean`, `inspect`, `timeline`, `conformance`, `doctor`, and `ui`
-  stay unawaited. Later commands stay awaited. Doctor schema-catalog
-  failures therefore remain on stdout, while awaited commands still
-  map the same failure to stderr through `mapCliDispatchError`.
+  stay unawaited. Later commands stay awaited. A synchronous throw
+  from a matched route is mapped to exit 2. An awaited rejection is
+  mapped. An unawaited rejection remains unmapped.
+- Doctor handles `SchemaCatalogError` internally and writes that
+  failure to stdout. That stdout channel is doctor-owned behavior. It
+  does not by itself prove dispatch await equivalence.
 - Schema, project-validation, and generic error mapping keep the same
   stderr or doctor-owned channels, JSON bytes, and exit codes 3 or 2.
 - `tests/cli-dispatch.characterization.test.ts` locks version/help
-  precedence, plan and doctor routing, awaited schema mapping, and
-  the doctor schema channel.
+  precedence, plan and doctor routing, awaited schema mapping, the
+  doctor schema channel, invocation timing, synchronous throws, and
+  awaited versus unawaited rejections.
 
 ### 19.3 Remaining C4 functions
 
@@ -1071,22 +1077,23 @@ are not approved exceptions:
 
 ### 19.4 Validation on this C4.1 branch
 
-Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Exact SHA
-`5d55f31e558e9671b562f078e07624b09298dfb1` on
-`refactor/p4-cli-dispatch`, based on `2cf781b3`.
+Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Correction
+SHA `2ff797473b9157b0907394569d87142f4381dce0` on
+`refactor/p4-cli-dispatch`, based on `2cf781b3`. Earlier split
+evidence on `5d55f31e` is superseded by this correction.
 
 | Check                                                     | Result                                                      |
 | --------------------------------------------------------- | ----------------------------------------------------------- |
-| Dispatch characterization                                 | PASS. Baseline 8 tests, then unchanged after the split      |
+| Dispatch characterization                                 | PASS. Timing test fails on the pre-correction await groups  |
 | C0 usage, doctor output, and daemon characterization      | PASS unchanged                                              |
 | Packed doctor, schema, adapter, and live-daemon contracts | PASS                                                        |
 | Packed npm and pnpm installation                          | PASS. `tests/package-publish-readiness.test.ts`             |
 | Architecture checks                                       | PASS, including CLI import-boundary tests                   |
 | `pnpm deps:check`                                         | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                    | PASS on `5d55f31e`: 534 files, 4151 tests passed, 3 skipped |
-| `pnpm docs:build`                                         | PASS on `5d55f31e`                                          |
-| `pnpm verify:staged`                                      | PASS. Commit hooks checked 4 staged files                   |
-| `git diff --check`                                        | PASS on `5d55f31e`                                          |
+| Standard `pnpm verify`                                    | PASS on `2ff79747`: 534 files, 4157 tests passed, 3 skipped |
+| `pnpm docs:build`                                         | PASS on `2ff79747`                                          |
+| `pnpm verify:staged`                                      | PASS. Commit hooks checked 2 staged files                   |
+| `git diff --check`                                        | PASS on `2ff79747`                                          |
 
 ### 19.5 What C4.1 does not do
 
