@@ -74,10 +74,10 @@ month, newest first. They are history, not current authority.
   exception for every remaining function above 80 lines.
   No production code changed.
 - **Validation:** Standard `pnpm verify` passed on a
-  fresh Linux Node 22 VM and on Darwin Node 22 for
-  `1f6b393c`: 527 files, 4112 passed, 3 skipped, schema
-  16 passed. The design VM still timed out under the
-  full suite. See the design section 11.
+  fresh Linux Node 22 VM for `1f6b393c` and `f23fa2b8`,
+  and on Darwin Node 22 for `1f6b393c`: 527 files, 4112
+  passed, 3 skipped, schema 16 passed. The design VM
+  still timed out under the full suite. See section 11.
 - **Not completed / risks:** Independent review and Owner
   approval pending. Do not start C0.
 - **Next first action:** Independent architectural review
