@@ -6,9 +6,9 @@ import type {
 import {
   checkExtensionHealth,
   createMemoryFileSystem,
-  doctorExitCode,
   doctorProject,
 } from "@intentloom/application";
+import { doctorExitCode } from "../packages/cli/src/commands/doctor/doctor-exit-code.js";
 
 const root = "/project";
 const lockfilePath = `${root}/.aif/extension-lock.json`;

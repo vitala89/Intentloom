@@ -163,27 +163,6 @@ function checkProcessAccess(tokens, report) {
   }
 }
 
-function legacyDoctorSymbol(path, tokens, index) {
-  if (tokens[index].text !== "doctorExitCode") return false;
-  const before = tokens[index - 1]?.kind;
-  const after = tokens[index + 1]?.kind;
-  if (
-    path ===
-    applicationRoot + "project-lifecycle/project-lifecycle-contracts.ts"
-  ) {
-    return before === Kind.FunctionKeyword && after === Kind.OpenParenToken;
-  }
-  return (
-    path === applicationRoot + "index.ts" &&
-    tokens[index - 2]?.kind === Kind.ExportKeyword &&
-    before === Kind.OpenBraceToken &&
-    after === Kind.CloseBraceToken &&
-    tokens[index + 2]?.kind === Kind.FromKeyword &&
-    tokens[index + 3]?.text ===
-      "./project-lifecycle/project-lifecycle-contracts.js"
-  );
-}
-
 function legacyGraphifyCapture(path, tokens, start, end) {
   if (path !== applicationRoot + "graphify-adapter.ts") return false;
   const declaration =
@@ -267,12 +246,8 @@ export function checkApplicationTerminalBoundary(path, tokens, violations) {
   ) {
     report("CLI or terminal adapter filename");
   }
-  for (const [index, token] of tokens.entries()) {
-    if (
-      token.kind === Kind.Identifier &&
-      CLI_SYMBOL.test(token.text) &&
-      !legacyDoctorSymbol(path, tokens, index)
-    )
+  for (const token of tokens) {
+    if (token.kind === Kind.Identifier && CLI_SYMBOL.test(token.text))
       report(`terminal symbol "${token.text}"`);
   }
   checkProcessAccess(tokens, report);

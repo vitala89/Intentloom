@@ -241,8 +241,8 @@ describe("Semantic ranking structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 346,
-      physicalLines: 347,
+      effectiveCodeLines: 345,
+      physicalLines: 346,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1388);
     expect(indexMetrics.physicalLines).toBeLessThan(1483);

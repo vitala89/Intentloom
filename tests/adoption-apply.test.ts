@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   adoptProject,
   createMemoryFileSystem,
-  doctorExitCode,
   doctorProject,
 } from "../packages/application/src/index.js";
+import { doctorExitCode } from "../packages/cli/src/commands/doctor/doctor-exit-code.js";
 
 const options = {
   root: "/project",

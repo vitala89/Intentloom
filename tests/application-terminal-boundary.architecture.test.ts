@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectDependencyReport } from "../scripts/check-dependencies.mjs";
 
@@ -136,5 +138,36 @@ describe("application terminal boundary", () => {
         `${root}/index.ts`,
       ),
     ).toEqual([expect.stringContaining('terminal symbol "doctorExitCode"')]);
+  });
+
+  it("rejects a remaining doctorExitCode mapping in application", () => {
+    expect(
+      violations(
+        'export function doctorExitCode(report) { return report.findings.some((finding) => finding.severity === "error") ? 3 : 0; }',
+        `${root}/project-lifecycle/project-lifecycle-contracts.ts`,
+      ),
+    ).toEqual([expect.stringContaining('terminal symbol "doctorExitCode"')]);
+    expect(
+      violations(
+        'export { doctorExitCode } from "./project-lifecycle/project-lifecycle-contracts.js";',
+        `${root}/index.ts`,
+      ),
+    ).toEqual([expect.stringContaining('terminal symbol "doctorExitCode"')]);
+  });
+
+  it("keeps doctorExitCode out of live application source", () => {
+    const files: string[] = [];
+    const walk = (directory: string) => {
+      for (const entry of readdirSync(directory, { withFileTypes: true })) {
+        const path = join(directory, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name.endsWith(".ts")) files.push(path);
+      }
+    };
+    walk(root);
+    expect(files.length).toBeGreaterThan(0);
+    for (const path of files) {
+      expect(readFileSync(path, "utf8")).not.toContain("doctorExitCode");
+    }
   });
 });

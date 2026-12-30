@@ -129,7 +129,6 @@ export * from "./approved-apply-gate.js";
 export * from "./approved-apply-engine.js";
 export type { Change, ChangeKind, Plan } from "./project-change.js";
 export { ArtifactValidationFailure } from "./artifact-validation-failure.js";
-export { doctorExitCode } from "./project-lifecycle/project-lifecycle-contracts.js";
 export type {
   DoctorCategory,
   DoctorError,

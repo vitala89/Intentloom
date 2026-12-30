@@ -270,8 +270,8 @@ describe("Existing project adoption structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 346,
-      physicalLines: 347,
+      effectiveCodeLines: 345,
+      physicalLines: 346,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(2561);
     expect(indexMetrics.physicalLines).toBeLessThan(2736);

@@ -13,7 +13,7 @@ const indexPath = "packages/application/src/index.ts";
 const sourceRoot = "packages/application/src";
 
 const importDeclarationCount = 0;
-const barrelMetrics = { effectiveCodeLines: 346, physicalLines: 347 };
+const barrelMetrics = { effectiveCodeLines: 345, physicalLines: 346 };
 
 const neutronCycle = [
   "neutron/mutation/apply/neutron-mutation-apply-durable-record.ts",
@@ -76,7 +76,6 @@ const runtimeModuleRequests = [
   "./approved-apply-gate.js",
   "./approved-apply-engine.js",
   "./artifact-validation-failure.js",
-  "./project-lifecycle/project-lifecycle-contracts.js",
   "./project-lifecycle/project-root.js",
   "./project-profile-detection.js",
   "./project-scan-exclusions.js",
@@ -287,7 +286,6 @@ const explicitExportNames = [
   "value diffProject",
   "value discoverSkills",
   "value dismissSecurityFinding",
-  "value doctorExitCode",
   "value doctorProject",
   "value engineeringProfiles",
   "value evaluateProjectEngineeringConformance",
@@ -623,7 +621,7 @@ describe("application barrel export surface", () => {
     );
     expect(surface.imports).toHaveLength(importDeclarationCount);
     expect(surface.implementations).toEqual([]);
-    expect(surface.explicit).toHaveLength(258);
+    expect(surface.explicit).toHaveLength(257);
     expect(classifiedNames(surface)).toEqual(explicitExportNames);
     expect(surface.stars).toEqual(starSpecifiers);
     expect(surface.runtime).toEqual(runtimeModuleRequests);
@@ -651,7 +649,7 @@ describe("application barrel export surface", () => {
   it("keeps each explicit value export identical to its owner", async () => {
     const surface = readBarrelSurface(readFileSync(indexPath, "utf8"));
     const bindings = valueBindings(surface);
-    expect(bindings).toHaveLength(140);
+    expect(bindings).toHaveLength(139);
     const barrel = application as Record<string, unknown>;
     for (const binding of bindings) {
       const owner = await loadOwner(binding.spec);

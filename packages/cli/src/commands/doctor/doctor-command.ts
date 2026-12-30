@@ -5,12 +5,12 @@ import { requestDaemonDoctor } from "@intentloom/daemon";
 import { createDoctorRequest } from "@intentloom/protocol";
 import {
   detectProjectProfiles,
-  doctorExitCode,
   doctorProject,
   ignoredScanPath,
   nodeFileSystem,
   type FileSystem,
 } from "@intentloom/application";
+import { doctorExitCode } from "./doctor-exit-code.js";
 import {
   createCliArtifactValidator,
   parseAdapters,
