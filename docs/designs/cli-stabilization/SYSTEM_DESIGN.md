@@ -692,7 +692,7 @@ not start and is not treated as passed.
 | Doctor JSON keys and pretty print   | Finding codes and exit codes in doctor and packed adoption tests           | Top-level key order `changes`, `diagnostics`, `findings`, `errors` and finding key order                  |
 | Human doctor output                 | Healthy output contains `installation-healthy`                             | Exact healthy and unhealthy human lines for a temp fixture                                                |
 | `doctorExitCode` 0 or 3             | Diagnostics, adoption, and specialized-pack tests                          | Severity table: empty, info, warning map to 0; any error maps to 3                                        |
-| Direct versus daemon doctor         | `tests/daemon.test.ts` JSON equivalence                                    | Daemon JSON key order `protocolVersion`, `findings`, `diagnostics`, `exitCode`                            |
+| Direct versus daemon doctor         | `tests/daemon.test.ts` JSON equivalence                                    | Packed live-daemon JSON equivalence, exit codes, stdout, stderr, and unchanged files                      |
 | Daemon opt-in and token file        | Paired flags, missing token, short token, auth failure                     | Raw `--daemon-token` rejected; token-file alone rejected; empty token file too short; token bytes omitted |
 | No daemon start or mutation         | Doctor dry-run and packed doctor snapshot tests                            | Absent daemon fails with `daemon connection failed` and creates no endpoint                               |
 | Schema and malformed argv           | `tests/cli-schema.process.test.ts`; doctor unknown option                  | Missing `--root` value exits 2 before the operation                                                       |
@@ -708,10 +708,9 @@ newline added by the process adapter.
   tests remain the route evidence.
 - Direct human doctor includes remediation. Daemon human doctor omits
   it. ADR-0010 equivalence stays on the content-safe JSON fields.
-- Packed live-daemon success is not added here. The packed process
-  timeout stays at the existing 5s Linux budget. In-process daemon
-  doctor covers success and equivalence; packed coverage keeps the
-  absent-daemon failure and the no-start guarantee.
+- Packed live-daemon success uses asynchronous CLI execution so an
+  in-process daemon can answer. The packed process timeout stays at
+  the existing 5s Linux budget.
 - Existing missing-token tests still match `ENOENT` or `no such file`
   rather than one host-specific message.
 - `tests/cli-schema.process.test.ts` rebuilds in `beforeAll` with a
@@ -724,23 +723,24 @@ newline added by the process adapter.
 Environment: Linux cloud VM, Node v22.23.4, pnpm 10.12.4. Working tree
 is the C0 branch based on `58dd242f`.
 
-| Check                                                       | Result                                                                                                                                                                                                                                                                                                        |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| New characterization and packed-process tests               | PASS. First isolated run: 5 files, 24 tests. Later focused run: 15 files, 216 passed, 2 skipped                                                                                                                                                                                                               |
-| Existing doctor, daemon, packed, schema, architecture tests | PASS in the focused run above. Isolated schema later failed some retries when `pnpm build` exceeded the 10s hook, then passed 16 tests                                                                                                                                                                        |
-| `pnpm deps:check`                                           | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                                                                                                                                                                               |
-| Architecture tests                                          | PASS                                                                                                                                                                                                                                                                                                          |
-| `pnpm docs:build`                                           | PASS                                                                                                                                                                                                                                                                                                          |
-| Documentation-boundary tests                                | PASS                                                                                                                                                                                                                                                                                                          |
-| `pnpm format:check`                                         | PASS inside `pnpm verify`                                                                                                                                                                                                                                                                                     |
-| Standard `pnpm verify`                                      | Earlier runs on this VM FAIL from timeouts, including two pre-push attempts at 2 failed files, 4119 passed, 19 skipped. The passing gate is the later pre-push `pnpm verify` on `6a00135ead0f2e999a54abb66656d68c70ee2d7d`: 532 files passed, 4136 tests passed, 3 skipped. Schema tests executed in that run |
-| Isolated reruns of the unrelated unit failures              | PASS for `existing-project-adoption-apply-immediate-stale.test.ts` and `evidence-checker.test.ts`                                                                                                                                                                                                             |
-| `pnpm verify:staged`                                        | PASS. Commit hooks checked the staged test and documentation files                                                                                                                                                                                                                                            |
-| `git diff --check`                                          | PASS                                                                                                                                                                                                                                                                                                          |
+| Check                                                       | Result                                                                                                                                                             |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| New characterization and packed-process tests               | PASS. First isolated run: 5 files, 24 tests. Later focused run: 15 files, 216 passed, 2 skipped                                                                    |
+| Existing doctor, daemon, packed, schema, architecture tests | PASS in the focused run above. Isolated schema later failed some retries when `pnpm build` exceeded the 10s hook, then passed 16 tests                             |
+| `pnpm deps:check`                                           | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                                    |
+| Architecture tests                                          | PASS                                                                                                                                                               |
+| `pnpm docs:build`                                           | PASS                                                                                                                                                               |
+| Documentation-boundary tests                                | PASS                                                                                                                                                               |
+| `pnpm format:check`                                         | PASS inside `pnpm verify`                                                                                                                                          |
+| Standard `pnpm verify`                                      | PASS on `f84046fd3616cd18373063c0f33b2112ace0b4e2`: 532 files passed, 4137 tests passed, 3 skipped. Earlier timeout failures on this VM are not treated as passed. |
+| Isolated reruns of the unrelated unit failures              | PASS for `existing-project-adoption-apply-immediate-stale.test.ts` and `evidence-checker.test.ts`                                                                  |
+| `pnpm verify:staged`                                        | PASS. Commit hooks checked the staged test and documentation files                                                                                                 |
+| `git diff --check`                                          | PASS                                                                                                                                                               |
 
 Failed earlier `pnpm verify` runs are not treated as passed. C0 does not
-raise timeouts. The passing pre-push gate is the required standard run
-for `6a00135e`.
+raise timeouts. After the packed live-daemon correction, standard
+`pnpm verify` passed on `f84046fd3616cd18373063c0f33b2112ace0b4e2`:
+532 files passed, 4137 tests passed, 3 skipped.
 
 ### 15.4 What C0 does not do
 

@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4.C0 packed live-daemon correction
+
+- **Status:** partial. Review correction on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `test/p4-cli-characterization`,
+  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
+- **Objective:** Add packed live-daemon doctor success
+  characterization before C1. Keep existing timeout budgets.
+- **Completed:** Packed authenticated daemon doctor now runs
+  through the installed CLI with asynchronous subprocess
+  execution. The test checks JSON equivalence, exit codes,
+  stdout, stderr, unchanged files, and token omission.
+  Daemon and temporary directory cleanup stay in the test.
+  No production code changed.
+- **Validation:** Focused packed-process tests passed, 4
+  tests. Standard `pnpm verify` on `f84046fd` passed: 532
+  files, 4137 tests, 3 skipped. See section 15.3.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C1.
+- **Next first action:** Independent review of
+  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
+  Do not merge or start C1.
+
 ### 2026-12-30, P4.C0 CLI behavior characterization
 
 - **Status:** partial. Characterization on branch; independent
@@ -312,27 +336,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #799](https://github.com/vitala89/Intentloom/pull/799).
   Do not merge or start L3.
-
-### 2026-12-29, P3.L1 foundation layout merged
-
-- **Status:** complete. Owner merged
-  [PR #798](https://github.com/vitala89/Intentloom/pull/798)
-  as `20f3f4bd`. This agent did not merge.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p3-l1-merge-handoff`.
-- **Objective:** Record the L1 merge and Verify Main on
-  `main` at `20f3f4bd`. Do not start L2.
-- **Completed:** Confirmed the merge and that the twelve
-  foundation and related contract modules are in their
-  section 4 directories on `main`. Root TypeScript files
-  besides `index.ts` remain 28. Root names stay 229.
-  Export keys stay 22.
-- **Validation:** Verify Main on `20f3f4bd` succeeded for
-  CodeQL, Ubuntu Node 22, Documentation, and Desktop
-  Rust. Automatic Compatibility did not start. Desktop
-  SEA macOS on the L1 pull request cancelled with
-  `runner_id` 0 and is not treated as passed.
-- **Not completed / risks:** L2 is not started. Do not
-  start L2 until the Owner authorizes it.
-- **Next first action:** Wait for Owner authorization of
-  P3.L2. Do not start L2 from this handoff.
