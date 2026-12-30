@@ -73,6 +73,7 @@ describe("Vitest project classification", () => {
     expect(projects.process).toEqual([
       "tests/adapter-packed.process.test.ts",
       "tests/adoption-doctor-packed.process.test.ts",
+      "tests/cli-contracts.process.test.ts",
       "tests/cli-schema.process.test.ts",
       "tests/cli-sync.process.test.ts",
       "tests/daemon-bin.test.ts",
