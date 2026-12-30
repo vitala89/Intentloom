@@ -98,9 +98,11 @@ on `61860ad0`. P3 is complete. The P4 CLI design merged as
 [PR #804](https://github.com/vitala89/Intentloom/pull/804)
 on `58dd242f`. C0 merged as
 [PR #805](https://github.com/vitala89/Intentloom/pull/805) on
-`edfb9802`. C1 evidence is recorded in
-[CLI stabilization §16](../../designs/cli-stabilization/SYSTEM_DESIGN.md#16-c1-dependency-boundary-evidence).
-C2–C5, P5, P6,
+`edfb9802`. C1 merged as
+[PR #806](https://github.com/vitala89/Intentloom/pull/806) on
+`28025c20`. C2 evidence is recorded in
+[CLI stabilization §17](../../designs/cli-stabilization/SYSTEM_DESIGN.md#17-c2-doctor-exit-code-ownership-evidence).
+C3–C5, P5, P6,
 Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -445,7 +447,8 @@ merged as PR #801. P3.L5 singleton layout
 merged as PR #802. The P3 gate audit merged as
 PR #803 on `61860ad0`. P3 is complete. The P4 CLI design
 merged as PR #804 on `58dd242f`. C0 merged as PR #805
-on `edfb9802`. C1 is in review. C2–C5, P5, P6, Undo U4,
+on `edfb9802`. C1 merged as PR #806 on `28025c20`. C2 is
+in review. C3–C5, P5, P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink

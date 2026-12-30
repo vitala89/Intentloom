@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  doctorExitCode,
-  type DoctorPlan,
-} from "../packages/application/src/index.js";
+import type { DoctorPlan } from "../packages/application/src/index.js";
+import { doctorExitCode } from "../packages/cli/src/commands/doctor/doctor-exit-code.js";
 
 function report(
   severities: ReadonlyArray<"error" | "warning" | "info">,

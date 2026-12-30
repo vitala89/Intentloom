@@ -46,12 +46,6 @@ export interface DoctorError extends DoctorFinding {
   readonly fieldPath: "/";
 }
 
-export function doctorExitCode(report: DoctorPlan): 0 | 3 {
-  return report.findings.some((finding) => finding.severity === "error")
-    ? 3
-    : 0;
-}
-
 export interface ProjectMapping {
   readonly source: string;
   readonly destination: string;

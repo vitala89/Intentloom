@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { resolve } from "node:path";
 import {
   createMemoryFileSystem,
-  doctorExitCode,
   doctorProject,
   initProject,
 } from "../packages/application/src/index.js";
+import { doctorExitCode } from "../packages/cli/src/commands/doctor/doctor-exit-code.js";
 import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
 
 const options = {

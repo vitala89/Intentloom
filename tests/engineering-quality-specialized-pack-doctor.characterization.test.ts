@@ -3,7 +3,6 @@ import type { ExtensionLockEntry } from "@intentloom/protocol";
 import {
   checkExtensionHealth,
   createMemoryFileSystem,
-  doctorExitCode,
   doctorProject,
   initProject,
   SPECIALIZED_PACK_INTEGRITY_INVALID,
@@ -11,6 +10,7 @@ import {
   SPECIALIZED_PACK_PIN_INVALID,
   SPECIALIZED_PACK_TRUST_INVALID,
 } from "@intentloom/application";
+import { doctorExitCode } from "../packages/cli/src/commands/doctor/doctor-exit-code.js";
 import {
   activatedPack,
   adoptedProject,

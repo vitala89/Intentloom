@@ -256,8 +256,8 @@ describe("Task checkpoint store structure", () => {
 
     const indexMetrics = measureProductionSource(indexSource, indexPath);
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 346,
-      physicalLines: 347,
+      effectiveCodeLines: 345,
+      physicalLines: 346,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(1507);
     expect(indexMetrics.physicalLines).toBeLessThan(1642);

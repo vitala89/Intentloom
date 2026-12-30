@@ -136,7 +136,7 @@ describe("Project lifecycle structure", () => {
     expect(application.ArtifactValidationFailure).toBe(
       ArtifactValidationFailure,
     );
-    expect(typeof application.doctorExitCode).toBe("function");
+    expect("doctorExitCode" in application).toBe(false);
     expect(typeof application.initProject).toBe("function");
     expect(typeof application.syncProject).toBe("function");
     expect(typeof application.diffProject).toBe("function");
@@ -220,8 +220,8 @@ describe("Project lifecycle structure", () => {
       `${sourceRoot}/index.ts`,
     );
     expect(indexMetrics).toMatchObject({
-      effectiveCodeLines: 346,
-      physicalLines: 347,
+      effectiveCodeLines: 345,
+      physicalLines: 346,
     });
     expect(indexMetrics.effectiveCodeLines).toBeLessThan(3760);
     expect(indexMetrics.physicalLines).toBeLessThan(3956);

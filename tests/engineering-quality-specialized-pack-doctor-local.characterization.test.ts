@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   computeExternalSpecializedPackDigest,
-  doctorExitCode,
   doctorProject,
 } from "@intentloom/application";
+import { doctorExitCode } from "../packages/cli/src/commands/doctor/doctor-exit-code.js";
 import {
   SPECIALIZED_PACK_LOCK_INVALID,
   SPECIALIZED_PACK_MANIFEST_DIGEST_MISMATCH,
