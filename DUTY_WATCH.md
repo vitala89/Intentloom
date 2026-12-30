@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4.C4.2 doctor command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-doctor-decomposition`.
+- **Objective:** Split `validateProjectSkills` and
+  `runDoctorCommand` under the approved P4.C4 design.
+- **Completed:** Confirmed PR #809 merged as `3f82f5ae`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized skill
+  discovery, ownership filtering, profile and adapter
+  precedence, and doctor error mapping, then extracted
+  those responsibilities. Remaining C4 functions stay
+  scheduled. Evidence is
+  [CLI stabilization §20](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#20-c42-doctor-command-decomposition-evidence).
+- **Validation:** Doctor, daemon, skill-validation,
+  packed-process, and dispatch characterization passed.
+  Architecture checks and `pnpm deps:check` passed.
+  Standard `pnpm verify` passed: 535 files, 4167 tests,
+  3 skipped. `pnpm docs:build` passed. See section 20.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of the C4.2
+  pull request. Do not merge or start the next C4 family.
+
 ### 2026-12-30, P4.C4.1 dispatch await correction
 
 - **Status:** partial. Correction on branch; independent
@@ -288,31 +314,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent architectural review
   of [PR #804](https://github.com/vitala89/Intentloom/pull/804).
   Do not merge or start C0.
-
-### 2026-12-29, P3 gate Approved Apply planDigest residual
-
-- **Status:** partial. Documentation update on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p3-validator-final-audit`,
-  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
-- **Objective:** Record the PR #802 Approved Apply `planDigest`
-  residual in validator stabilization section 15.4, and distinguish
-  validator-level checks from downstream digest enforcement.
-- **Completed:** Rechecked current production sources that still
-  match `72366ccd`. Generic Approved Apply validators require only
-  a non-empty `planDigest`. Neutron proposal validation then
-  requires `sha256:<64 lowercase hex>`. Neutron approval and apply
-  recompute a content-bound digest. No production code changed.
-  The residual is recorded as a follow-up, not a verified
-  vulnerability. Evidence is
-  [section 15.4](docs/designs/validator-stabilization/SYSTEM_DESIGN.md#154-security-follow-ups).
-- **Validation:** focused Approved Apply and Neutron digest tests
-  passed, 63 tests in 7 files. `pnpm docs:build` and
-  documentation-boundaries passed. `pnpm verify` 527/4112 passed,
-  3 skipped; `git diff --check`.
-- **Not completed / risks:** Independent review and Owner merge
-  pending. Production digest behavior is unchanged. Do not start P4.
-- **Next first action:** Independent review of
-  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
-  Do not merge or start P4.

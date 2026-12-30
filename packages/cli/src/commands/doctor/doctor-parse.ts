@@ -1,6 +1,6 @@
 import { cwd } from "node:process";
 
-interface DoctorArguments {
+export interface DoctorArguments {
   readonly root: string;
   readonly profile?: string;
   readonly adapters?: string;
