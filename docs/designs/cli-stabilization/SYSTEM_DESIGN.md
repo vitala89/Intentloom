@@ -67,17 +67,17 @@ problems are narrower:
 - `docs/governance/quality-exceptions.json` still names the deleted
   `packages/cli/src/command.ts`.
 
-| ID    | Acceptance criterion                                                                                                                                                                                                                                             |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CR-01 | Packed `intentloom` keeps the current binary name, `dist/intentloom.cjs` entry, catalog and profile assets, command routes, flags, defaults, stdout, stderr, JSON field order, and exit codes. Characterization from section 11 matches the baseline.            |
-| CR-02 | CLI source layout stays the AFS-7 shape: three root files (`bin.ts`, `cli-entry.ts`, `index.ts`), command directories under `commands/`, and no new context barrel. No slice adds a CLI `loose-file` or naming exception.                                        |
-| CR-03 | `pnpm deps:check` reports no CLI cycle and no new layer violation. Application, daemon, MCP, and Desktop still do not import CLI source. The one remaining CLI relative import into another package is either removed or recorded as an Owner-accepted residual. |
-| CR-04 | Application keeps structured operations, view models, and document formatters. Process rendering, usage text, and CLI exit mapping stay in the CLI, except residuals the Owner explicitly keeps. The application terminal-boundary check stays clean.            |
-| CR-05 | The public `intentloom` package still exports only `./package.json`. No programmatic CLI API is added. Internal test imports may keep relative paths into `packages/cli/src`.                                                                                    |
-| CR-06 | Direct doctor and opt-in daemon doctor keep ADR-0010 behavior: explicit endpoint and token file, no token flag, no daemon start, and matching content-safe findings and exit codes.                                                                              |
-| CR-07 | Each implementation slice that touches a function above 80 lines extracts at least one named behavior or records a concrete residual. No CLI production file exceeds 400 effective lines or 700 physical lines. No new quality-exception baseline is added.      |
-| CR-08 | `pnpm verify` passes on each implementation pull request. P5, P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted. No new runtime dependency is added beyond a workspace package the CLI already imports.                                                     |
-| CR-09 | JSON and human doctor output, unknown-command usage on stderr with exit 2, `--version` `1.0.2` with exit 0, and `--help` with exit 0 stay as measured on this baseline.                                                                                          |
+| ID    | Acceptance criterion                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CR-01 | Packed `intentloom` keeps the current binary name, `dist/intentloom.cjs` entry, catalog and profile assets, command routes, flags, defaults, stdout, stderr, JSON field order, and exit codes. Characterization from section 11 matches the baseline.                                                                                                                                                                                                                                                                                             |
+| CR-02 | CLI source layout keeps the AFS-7 command and context directories, a deepest depth of three, and no new context barrel. Required root files are `bin.ts` and `cli-entry.ts`. `index.ts` may remain while the internal application star facade is needed. C3 may delete that unused facade. Two remaining root files still meet the naming limit of eight tracked root files besides `index.ts`. No slice adds a CLI `loose-file` or naming exception.                                                                                             |
+| CR-03 | `pnpm deps:check` reports no CLI cycle and no new layer violation. Application, daemon, MCP, and Desktop still do not import CLI source. The one remaining CLI relative import into another package is either removed or recorded as an Owner-accepted residual.                                                                                                                                                                                                                                                                                  |
+| CR-04 | Application keeps structured operations, view models, and document formatters. Process rendering, usage text, and CLI exit mapping stay in the CLI, except residuals the Owner explicitly keeps. The application terminal-boundary check stays clean.                                                                                                                                                                                                                                                                                             |
+| CR-05 | The public `intentloom` package still exports only `./package.json`. No programmatic CLI API is added. Internal test imports may keep relative paths into `packages/cli/src`.                                                                                                                                                                                                                                                                                                                                                                     |
+| CR-06 | Direct doctor and opt-in daemon doctor keep ADR-0010 behavior: explicit endpoint and token file, no token flag, no daemon start, and matching content-safe findings and exit codes.                                                                                                                                                                                                                                                                                                                                                               |
+| CR-07 | C4 splits every CLI function whose measured line count is above the 80-line hard limit, or the Owner records an explicit exception for that function that meets every field in [Code quality standards](../../governance/CODE_QUALITY_STANDARDS.md) section 7. A residual note without that Owner-approved exception is not sufficient. No CLI production file exceeds 400 effective lines or 700 physical lines. C5 may remove the stale `command.ts` exception record. Any other new exception needs that same Owner-approved section 7 record. |
+| CR-08 | `pnpm verify` passes on each implementation pull request. P5, P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted. C1 may add `@intentloom/core` and `@intentloom/daemon` only as CLI workspace `devDependencies`. The published package keeps no runtime `dependencies` field. Standalone npm installation continues to run the bundled CLI.                                                                                                                                                                                                  |
+| CR-09 | JSON and human doctor output, unknown-command usage on stderr with exit 2, `--version` `1.0.2` with exit 0, and `--help` with exit 0 stay as measured on this baseline.                                                                                                                                                                                                                                                                                                                                                                           |
 
 ### Non-goals
 
@@ -144,7 +144,12 @@ Largest files:
 A physical-span scan from each `function` or exported arrow start to its
 closing brace found 22 functions above 80 lines and 43 above 40 lines.
 The scan includes comments and blank lines inside the span. It is a
-review inventory, not a second budget checker.
+review inventory, not a second budget checker. C4 remeasures each
+function on the implementation base against the 80-line hard limit.
+A function that remains above that limit needs an Owner-approved
+exception under
+[Code quality standards](../../governance/CODE_QUALITY_STANDARDS.md)
+section 7, with every required field recorded.
 
 | Span | Function                       | File                                                    |
 | ---: | ------------------------------ | ------------------------------------------------------- |
@@ -200,9 +205,13 @@ application subpaths. One relative cross-package import remains:
 
 `packages/cli/package.json` declares workspace `devDependencies` on
 application, protocol, validator, and the three evidence packages. It
-does not declare `@intentloom/core` or `@intentloom/daemon`. The public
-`exports` map is only `./package.json`. The packed binary is
-`dist/intentloom.cjs`, bundled from `src/bin.ts`.
+does not declare `@intentloom/core` or `@intentloom/daemon`, although
+CLI source already imports both. The manifest has no `dependencies`
+field. The public `exports` map is only `./package.json`. The packed
+`files` list is the bundled `dist/intentloom.cjs`, `dist/catalog`,
+`dist/profiles`, `README.md`, and `LICENSE`. Standalone npm
+installation runs that bundled binary and does not resolve private
+workspace packages.
 
 ### Consumers
 
@@ -280,17 +289,19 @@ flowchart TD
 The proposed shape keeps the current process flow. It changes ownership
 only where current evidence shows a leftover:
 
-1. Keep AFS-7 directories and the three-file root.
+1. Keep AFS-7 directories. Root files stay `bin.ts` and `cli-entry.ts`.
+   `index.ts` remains only while the unused facade is still imported.
 2. Keep structured view models and document formatters in application.
 3. Keep CLI as the owner of argv, human and JSON process output, and
    exit codes.
 4. Replace the daemon relative import with the existing
-   `@intentloom/daemon` client export, and declare the workspace
-   packages the CLI already imports.
+   `@intentloom/daemon` client export, and declare `@intentloom/core`
+   and `@intentloom/daemon` as CLI workspace `devDependencies` only.
 5. Treat `doctorExitCode` as the remaining rendering-ownership decision
    in section 5.
-6. Keep the compatibility facade until tests no longer need it, unless
-   the Owner chooses an earlier retarget.
+6. Retarget the remaining facade consumers, then delete
+   `packages/cli/src/index.ts` in C3 if nothing else imports it. CR-02
+   allows that deletion.
 
 No new package, renderer framework, or command registry is proposed.
 The current `if (args[0] === ...)` dispatch is the existing contract.
@@ -301,17 +312,17 @@ ADR-0007 assigns JSON and human rendering, and exit-code mapping, to
 the CLI. AFS-4 moved the command adapters. The remaining candidates
 are listed with the consumer evidence.
 
-| Candidate                                                                       | Current owner | Consumers                                    | Recommendation                                                                             |
-| ------------------------------------------------------------------------------- | ------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Command adapters and terminal text moved by AFS-4                               | CLI           | CLI and tests                                | Keep in CLI                                                                                |
-| Structured view models                                                          | Application   | CLI, daemon, MCP, Desktop                    | Keep in application                                                                        |
-| `renderAssessmentReport`                                                        | Application   | assessment tests; document export            | Keep in application. It renders a report document, not process argv.                       |
-| `renderEngineeringQualityPullRequestEvidence`                                   | Application   | quality task tests                           | Keep in application. Same reason.                                                          |
-| `formatScaffoldPlanDryRun`                                                      | Application   | foundation and inception planners            | Keep in application. Callers use it as plan text, not CLI I/O.                             |
-| `formatNeutronContextPrompt` and `formatExtensionLockfile`                      | Application   | Neutron and lockfile writers                 | Keep in application. These are stored or prompt documents.                                 |
-| Nested `exitCode` on existing-project doctor summary and security policy result | Application   | structured results already excluded by AFS-4 | Keep. They are result fields, not process mapping.                                         |
-| `doctorExitCode`                                                                | Application   | CLI doctor command and several tests         | Move to CLI if the Owner accepts OD-1. The only production caller is `doctor-command.ts`.  |
-| CLI `index.ts` star re-export                                                   | CLI facade    | `tests/fixtures/cli-fault-runner.ts`         | Keep until that fixture imports application types directly, unless the Owner chooses OD-3. |
+| Candidate                                                                       | Current owner | Consumers                                                     | Recommendation                                                                             |
+| ------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Command adapters and terminal text moved by AFS-4                               | CLI           | CLI and tests                                                 | Keep in CLI                                                                                |
+| Structured view models                                                          | Application   | CLI, daemon, MCP, Desktop                                     | Keep in application                                                                        |
+| `renderAssessmentReport`                                                        | Application   | assessment tests; document export                             | Keep in application. It renders a report document, not process argv.                       |
+| `renderEngineeringQualityPullRequestEvidence`                                   | Application   | quality task tests                                            | Keep in application. Same reason.                                                          |
+| `formatScaffoldPlanDryRun`                                                      | Application   | foundation and inception planners                             | Keep in application. Callers use it as plan text, not CLI I/O.                             |
+| `formatNeutronContextPrompt` and `formatExtensionLockfile`                      | Application   | Neutron and lockfile writers                                  | Keep in application. These are stored or prompt documents.                                 |
+| Nested `exitCode` on existing-project doctor summary and security policy result | Application   | structured results already excluded by AFS-4                  | Keep. They are result fields, not process mapping.                                         |
+| `doctorExitCode`                                                                | Application   | CLI doctor command and several tests                          | Move to CLI if the Owner accepts OD-1. The only production caller is `doctor-command.ts`.  |
+| CLI `index.ts` star re-export                                                   | CLI facade    | `tests/fixtures/cli-fault-runner.ts`; two tests name the path | Delete in C3 after those consumers no longer import the facade. CR-02 allows the deletion. |
 
 ### Alternatives considered
 
@@ -372,7 +383,10 @@ Public contracts that must not change without a new ADR:
 
 - Package name `intentloom`, binary `intentloom`, Node `>=22`.
 - `exports["./package.json"]` only.
+- No published runtime `dependencies`. Workspace packages used at
+  build time stay in `devDependencies`.
 - Bundled `dist/intentloom.cjs` plus `dist/catalog` and `dist/profiles`.
+  Standalone npm installation runs that bundle.
 - `CliExitCode = 0 | 2 | 3 | 4 | 5` at the dispatch boundary.
 - `--json` object shapes already asserted by CLI tests.
 - Daemon doctor wire contract from ADR-0008 and ADR-0010.
@@ -407,15 +421,15 @@ other consumers.
 Each slice is a separate implementation pull request after this design
 is approved and merged. Recheck measurements on the implementation base.
 
-| Slice | Change                                                                                                                                                                                     | Depends on        |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
-| C0    | Add characterization for packed help, version, unknown command, doctor JSON and human output, daemon-doctor opt-in failures, and the current `doctorExitCode` mapping. No production move. | Design approval   |
-| C1    | Declare `@intentloom/core` and `@intentloom/daemon` as CLI workspace dependencies. Import `requestDaemonDoctor` from `@intentloom/daemon`. Keep ADR-0010 flags and failures.               | C0, OD-2          |
-| C2    | Move `doctorExitCode` to a CLI module. Keep the same `0 \| 3` rule. Retarget the CLI doctor command and tests. Remove the application export if no remaining consumer needs it.            | C0, OD-1          |
-| C3    | Point `cli-fault-runner.ts` at application types. Keep or delete the CLI star facade according to OD-3.                                                                                    | C0, OD-3          |
-| C4    | Split functions above 80 lines, starting with `runCli`, `runDoctorCommand`, `parseWorkspaceFlags`, and the largest command runners. Preserve branch order and output bytes.                | C0                |
-| C5    | Remove the stale `packages/cli/src/command.ts` quality-exception record if the checker still loads it. Do not add a new baseline.                                                          | Design approval   |
-| G     | Re-measure CR-01 through CR-09 on the final implementation SHA.                                                                                                                            | C0–C5 as approved |
+| Slice | Change                                                                                                                                                                                                                                                                                                                                                                                                         | Depends on        |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| C0    | Add characterization for packed help, version, unknown command, doctor JSON and human output, daemon-doctor opt-in failures, and the current `doctorExitCode` mapping. No production move.                                                                                                                                                                                                                     | Design approval   |
+| C1    | Add `@intentloom/core` and `@intentloom/daemon` as `devDependencies` with `workspace:*` in `packages/cli/package.json`. Do not add a `dependencies` field. Keep published `files` limited to the bundled CLI, catalog, profiles, README, and LICENSE. Import `requestDaemonDoctor` from `@intentloom/daemon`. Keep ADR-0010 flags and failures. Standalone npm installation must still run the bundled binary. | C0, OD-2          |
+| C2    | Move `doctorExitCode` to a CLI module. Keep the same `0 \| 3` rule. Retarget the CLI doctor command and tests. Remove the application export if no remaining consumer needs it.                                                                                                                                                                                                                                | C0, OD-1          |
+| C3    | Point `cli-fault-runner.ts` at application types. Update `tests/desktop-workflow-trigger-coverage.test.ts` and `tests/compatibility-event-class.test.ts` if they still name `packages/cli/src/index.ts`. Delete the unused facade. CR-02 allows that deletion.                                                                                                                                                 | C0, OD-3          |
+| C4    | Remeasure function sizes on the implementation base. Split every function above 80 lines, starting with `runCli`, `runDoctorCommand`, `parseWorkspaceFlags`, and the largest command runners. Preserve branch order and output bytes. Any function still above 80 lines needs an Owner-approved section 7 exception before the slice can merge.                                                                | C0                |
+| C5    | Remove the stale `packages/cli/src/command.ts` quality-exception record if the checker still loads it. Add a new exception only when the Owner approves a section 7 record for a remaining over-limit function.                                                                                                                                                                                                | Design approval   |
+| G     | Re-measure CR-01 through CR-09 on the final implementation SHA.                                                                                                                                                                                                                                                                                                                                                | C0–C5 as approved |
 
 C4 may land as several pull requests, one command family at a time.
 Do not mix a behavior change into a split. If the Owner rejects OD-1,
@@ -463,20 +477,37 @@ Failure cases that characterization must keep:
 Baseline runs on this design branch, Node v24.24.0, pnpm 10.12.4,
 after `pnpm build`:
 
-| Check                                                                        | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm deps:check`                                                            | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Application terminal-boundary architecture tests                             | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Dependency architecture tests                                                | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `tests/cli-doctor.test.ts`                                                   | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Quality and specialized-pack CLI presentation characterization               | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `tests/cli-mcp-evidence-equivalence.test.ts`                                 | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `tests/cli-sync.process.test.ts`                                             | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `tests/adoption-doctor-packed.process.test.ts`                               | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `tests/adapter-packed.process.test.ts`                                       | PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Packed `intentloom --version` / `--help` / unknown command / `doctor --json` | PASS as recorded in section 9                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `tests/cli-schema.process.test.ts`                                           | FAIL in this environment. `beforeAll` runs `pnpm build` and the hook timed out at 10s. The 16 tests were skipped. This is not treated as a product assertion failure. Implementation must re-run it on the implementation base.                                                                                                                                                                                                                                                                                                                                                        |
-| Full `pnpm verify`                                                           | FAIL on this VM. Two default-timeout runs failed with 15s unit timeouts and a 10s `cli-schema.process.test.ts` rebuild hook. `pnpm build` measured 10–11s here. A diagnostic suite with 60s test and hook timeouts passed 526 files and 4096 tests; the schema file still used its 10s hook and skipped 16 tests. Direct built-CLI schema cases returned exit 3, JSON `artifact-validation-failed`, and usage exit 2. `pnpm typecheck`, `lint`, `deps:check`, `format:check`, `build`, `docs:build`, documentation-boundary tests, markdown-link tests, and `git diff --check` passed. |
+| Check                                                                        | Result                                                                                                                                                                                        |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm deps:check`                                                            | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                                                               |
+| Application terminal-boundary architecture tests                             | PASS                                                                                                                                                                                          |
+| Dependency architecture tests                                                | PASS                                                                                                                                                                                          |
+| `tests/cli-doctor.test.ts`                                                   | PASS                                                                                                                                                                                          |
+| Quality and specialized-pack CLI presentation characterization               | PASS                                                                                                                                                                                          |
+| `tests/cli-mcp-evidence-equivalence.test.ts`                                 | PASS                                                                                                                                                                                          |
+| `tests/cli-sync.process.test.ts`                                             | PASS                                                                                                                                                                                          |
+| `tests/adoption-doctor-packed.process.test.ts`                               | PASS                                                                                                                                                                                          |
+| `tests/adapter-packed.process.test.ts`                                       | PASS                                                                                                                                                                                          |
+| Packed `intentloom --version` / `--help` / unknown command / `doctor --json` | PASS as recorded in section 9                                                                                                                                                                 |
+| `tests/cli-schema.process.test.ts`                                           | Later suitable-environment `pnpm verify` executed all 16 tests and passed. See the correction verification below.                                                                             |
+| Full `pnpm verify`                                                           | The required gate is a standard `pnpm verify` with default timeouts. Diagnostic 60s timeout overrides from the first design session are not that gate. See the correction verification below. |
+
+### Correction verification
+
+The first design session recorded a failed local `pnpm verify` on the
+design VM. Review asked for a successful standard run, including
+`tests/cli-schema.process.test.ts`. Diagnostic timeout overrides do not
+replace that gate.
+
+| Environment                                              | SHA                                           | Command                | Result                                                                                                                                                                                                                                                              |
+| -------------------------------------------------------- | --------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design VM, Linux 4 CPU, Node v24.24.0, pnpm 10.12.4      | working tree of this correction before commit | standard `pnpm verify` | FAIL twice. 525 files passed, 2 failed. `tests/existing-project-adoption-apply-immediate-stale.test.ts` timed out at 15s. `tests/cli-schema.process.test.ts` hook timed out at 10s and skipped 16 tests. Isolated default-timeout reruns of those two files passed. |
+| Fresh Linux cloud VM, 4 CPU, Node v22.23.4, pnpm 10.12.4 | `1f6b393cd2b2be63c796ec55e11bc13a6f2e4f3e`    | standard `pnpm verify` | PASS. 527 files passed. 4112 tests passed, 3 skipped. `tests/cli-schema.process.test.ts` executed 16 tests and passed. No timeout overrides.                                                                                                                        |
+| Darwin 10 CPU, Node v22.23.2, pnpm 10.12.4               | `1f6b393cd2b2be63c796ec55e11bc13a6f2e4f3e`    | standard `pnpm verify` | PASS. 527 files passed. 4112 tests passed, 3 skipped. `tests/cli-schema.process.test.ts` executed 16 tests and passed. No timeout overrides.                                                                                                                        |
+
+This documentation correction does not change production code, test
+timeouts, CI policy, or security boundaries. Implementation pull
+requests still re-run `pnpm verify` on their own SHA.
 
 Implementation characterization, before production moves:
 
@@ -519,9 +550,11 @@ directories.
 
 **Threats.** Moving `doctorExitCode` without characterization can change
 doctor exit 3. Retargeting the daemon import can break packed doctor
-mode if the bundle entry changes. A function split that reorders parser
-branches can change usage errors. Treating historical P1A counts as
-current would hide the real remaining work.
+mode if the bundle entry changes. Declaring workspace packages as
+published runtime dependencies would break standalone npm installation.
+A function split that reorders parser branches can change usage errors.
+Treating historical P1A counts as current would hide the real remaining
+work.
 
 **Decision requested.** Approve this design so later implementation
 pull requests may start at C0. This pull request still does not
@@ -535,13 +568,13 @@ implement.
 
 ### Unresolved Owner decisions
 
-| ID   | Decision                                                                                                                 | Recommended answer                                                                                                                           |
-| ---- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| OD-1 | Move `doctorExitCode` from application to CLI?                                                                           | Yes. ADR-0007 assigns exit mapping to the CLI, and the only production caller is the doctor command.                                         |
-| OD-2 | Replace the daemon relative import with `@intentloom/daemon` and declare the workspace packages the CLI already imports? | Yes. Keep ADR-0010 behavior. Do not add a new third-party dependency.                                                                        |
-| OD-3 | Keep `packages/cli/src/index.ts` as an application star facade?                                                          | Keep it until `cli-fault-runner.ts` imports application types directly, then delete the facade in the same slice if nothing else imports it. |
-| OD-4 | Split every function above 80 lines in P4, or record residuals?                                                          | Split the dispatch, doctor, shared workspace parser, and command runners first. Record any function the Owner wants left intact.             |
-| OD-5 | Retarget CLI application imports from the root barrel to existing application subpaths?                                  | No for P4. The CLI already uses the public application barrel. Subpath retargeting is a separate consumer change.                            |
+| ID   | Decision                                                                                                                 | Recommended answer                                                                                                                                                                                                              |
+| ---- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OD-1 | Move `doctorExitCode` from application to CLI?                                                                           | Yes. ADR-0007 assigns exit mapping to the CLI, and the only production caller is the doctor command.                                                                                                                            |
+| OD-2 | Replace the daemon relative import with `@intentloom/daemon` and declare the workspace packages the CLI already imports? | Yes. Add `@intentloom/core` and `@intentloom/daemon` as CLI workspace `devDependencies` only. Keep the bundled standalone CLI and ADR-0010 behavior. Do not add a published runtime dependency or a new third-party dependency. |
+| OD-3 | Keep `packages/cli/src/index.ts` as an application star facade?                                                          | Delete the unused facade in C3 after `cli-fault-runner.ts` and the tests that name the path no longer import it. CR-02 allows that deletion. Keep `index.ts` only while a remaining consumer still imports it.                  |
+| OD-4 | Split every function above 80 lines in P4, or leave some functions intact?                                               | Split every function above 80 lines. Leave a function intact only with an Owner-approved exception that records every section 7 field.                                                                                          |
+| OD-5 | Retarget CLI application imports from the root barrel to existing application subpaths?                                  | No for P4. The CLI already uses the public application barrel. Subpath retargeting is a separate consumer change.                                                                                                               |
 
 | Deliverable                     | Responsible     | Accountable   | Consulted            | Informed    |
 | ------------------------------- | --------------- | ------------- | -------------------- | ----------- |
@@ -566,15 +599,15 @@ Status: open until C2 or an Owner residual.
 ```
 
 ```text
-Risk: Daemon doctor packed mode breaks when the relative import is retargeted.
-Cause: The CLI bundle currently reaches daemon source by relative path.
-Potential impact: Opt-in daemon doctor fails to start the client or changes error text.
-Likelihood: medium if the package export and bundle entry are not characterized.
+Risk: Daemon doctor packed mode breaks when the relative import is retargeted, or standalone npm installation starts resolving workspace packages.
+Cause: The CLI bundle currently reaches daemon source by relative path. C1 adds workspace manifest entries.
+Potential impact: Opt-in daemon doctor fails to start the client or changes error text. A published runtime dependency would make `npm install intentloom` resolve unpublished workspace packages.
+Likelihood: medium if the package export, bundle entry, and `devDependencies` placement are not characterized.
 Severity: high
-Mitigation: C0 covers daemon-doctor success and failure. C1 changes only the import specifier and manifest.
+Mitigation: C0 covers daemon-doctor success and failure. C1 adds only workspace `devDependencies` and the import specifier. Packed and standalone npm checks stay on the bundled binary.
 Contingency: Revert C1.
 Responsible: Independent reviewer.
-Trigger: Daemon doctor characterization changes stdout, stderr, or exit code.
+Trigger: Daemon doctor characterization changes stdout, stderr, or exit code, or a packed install requires a workspace package.
 Status: open until C1 or an Owner residual.
 ```
 
@@ -592,8 +625,9 @@ Status: open until C4.
 ```
 
 Issue: `tests/cli-schema.process.test.ts` rebuilds in `beforeAll` with a
-10s hook timeout. In this environment that hook timed out. Record the
-re-run on the implementation base. Do not weaken the test.
+10s hook timeout. A slow design VM can miss that hook. The suitable
+environments in section 11 executed the 16 schema tests under the
+standard gate. Do not weaken the test.
 
 Assumption: AFS-4 and AFS-7 remain accepted and are not reopened by P4.
 

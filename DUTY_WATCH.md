@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4 design review corrections
+
+- **Status:** partial. Design corrections on branch;
+  independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p4-cli-stabilization-design`,
+  [PR #804](https://github.com/vitala89/Intentloom/pull/804).
+- **Objective:** Correct the P4 design after independent
+  review. Keep the pull request documentation-only.
+- **Completed:** CR-02 now allows deleting the unused
+  `index.ts` facade. C1 adds `@intentloom/core` and
+  `@intentloom/daemon` as workspace `devDependencies`
+  only. CR-07 and C4 require an Owner-approved section 7
+  exception for every remaining function above 80 lines.
+  No production code changed.
+- **Validation:** Standard `pnpm verify` passed on a
+  fresh Linux Node 22 VM and on Darwin Node 22 for
+  `1f6b393c`: 527 files, 4112 passed, 3 skipped, schema
+  16 passed. The design VM still timed out under the
+  full suite. See the design section 11.
+- **Not completed / risks:** Independent review and Owner
+  approval pending. Do not start C0.
+- **Next first action:** Independent architectural review
+  of [PR #804](https://github.com/vitala89/Intentloom/pull/804).
+  Do not merge or start C0.
+
 ### 2026-12-30, P4 CLI stabilization design
 
 - **Status:** partial. Design on branch; independent review
@@ -316,34 +342,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #798](https://github.com/vitala89/Intentloom/pull/798).
   Do not merge or start L2.
-
-### 2026-12-28, P3.R2 test import retargeting
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/test-import-retargeting`,
-  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
-- **Objective:** Retarget test relative validator imports to
-  approved package subpaths after Verify Main on `b73a5fc6`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust on `main`. Governance
-  passed on PR #796. Stage A inventoried 71 live relative
-  sites in 49 files to 13 targets and ran `pnpm typecheck`.
-  Markdown-link tests stayed executable: 14 equivalence
-  cases and both ReDoS checks. Stage B retargeted 70 public
-  sites. Root imports use `@intentloom/validator`.
-  Checker-execution uses
-  `@intentloom/validator/engineering-quality`. The private
-  `markdown-links` import stays. Live relative imports went
-  from 71 to 1. Root names stayed 229. Export keys stayed 22.
-- **Validation:** affected tests 53/488 passed; markdown
-  16 passed; export-surface, topology, and dependency tests
-  passed. `cyclesForRoot` both modes empty; `pnpm deps:check`
-  passed. `pnpm verify` 527/4112 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start L1.
-- **Next first action:** Independent review of
-  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
-  Do not merge or start L1.

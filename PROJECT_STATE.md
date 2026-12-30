@@ -157,7 +157,7 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4 CLI stabilization design awaits independent review.**
+1. **P4 CLI design corrections await independent review.**
    P3 is complete. [PR #803](https://github.com/vitala89/Intentloom/pull/803)
    merged as `61860ad0`. The P4 design is
    [CLI stabilization](docs/designs/cli-stabilization/SYSTEM_DESIGN.md).
