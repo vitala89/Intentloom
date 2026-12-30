@@ -58,6 +58,57 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4.C4.1 dispatch await correction
+
+- **Status:** partial. Correction on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-dispatch`,
+  [PR #809](https://github.com/vitala89/Intentloom/pull/809).
+- **Objective:** Remove unmatched route-group awaits and
+  lock original throw and rejection behavior.
+- **Completed:** Route helpers now return synchronously
+  when unmatched. `runCli` awaits only a matched awaited
+  route. Characterization covers invocation timing,
+  synchronous throws, and awaited versus unawaited
+  rejections. Doctor stdout is recorded as doctor-owned
+  handling, not await-equivalence proof. Evidence is
+  [CLI stabilization §19](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#19-c41-cli-dispatch-decomposition-evidence).
+- **Validation:** The timing test failed on the previous
+  await groups and passed after the correction. Exact-SHA
+  `pnpm verify` on `2ff79747` passed: 534 files, 4157
+  tests, 3 skipped. See section 19.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4.2.
+- **Next first action:** Independent review of PR #809.
+  Do not merge or start the next C4 family.
+
+### 2026-12-30, P4.C4.1 CLI dispatch decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-dispatch`.
+- **Objective:** Split `runCli` under the approved P4.C4
+  design while preserving dispatch behavior.
+- **Completed:** Confirmed PR #808 merged as `2cf781b3`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized help,
+  version, routing, and schema-error mapping, then
+  extracted those responsibilities from `runCli`. Remaining
+  C4 functions stay scheduled. Evidence is
+  [CLI stabilization §19](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#19-c41-cli-dispatch-decomposition-evidence).
+- **Validation:** Dispatch characterization, packed CLI
+  and schema tests, architecture checks, and
+  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
+  `5d55f31e` passed: 534 files, 4151 tests, 3 skipped.
+  See section 19.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Twenty-one CLI functions remain above 80
+  lines. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of the C4.1
+  pull request. Do not merge or start the next C4 family.
+
 ### 2026-12-30, P4.C3 CLI compatibility facade removal
 
 - **Status:** partial. Implementation on branch; independent
@@ -264,66 +315,4 @@ month, newest first. They are history, not current authority.
   pending. Production digest behavior is unchanged. Do not start P4.
 - **Next first action:** Independent review of
   [PR #803](https://github.com/vitala89/Intentloom/pull/803).
-  Do not merge or start P4.
-
-### 2026-12-29, P3 final gate validator audit
-
-- **Status:** partial. Audit recorded on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p3-validator-final-audit`,
-  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
-- **Objective:** Audit VR-01 through VR-09 on merged `main`
-  `72366ccd` after PR #802, and record the P3 gate.
-- **Completed:** Confirmed PR #802 merged as `72366ccd`
-  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Remeasured barrel
-  29 / 29, four section 4 root files, 229 names, 22 export
-  keys, zero validator loose-file and barrel quality
-  exceptions, frozen Neutron R4C, zero validator cycles
-  and layer violations, and no remaining external relative
-  import into a public validator module. Evidence is
-  [section 15](docs/designs/validator-stabilization/SYSTEM_DESIGN.md#15-p3-gate--final-stabilization-audit).
-- **Validation:** focused characterization, topology,
-  parser-security, and markdown-link tests passed.
-  `pnpm verify` 527/4112 passed, 3 skipped; `pnpm docs:build`
-  and `git diff --check` passed. Automatic Compatibility
-  did not start and is not treated as passed.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Residuals and the `%zz.md` follow-up stay
-  in section 15. Do not start P4.
-- **Next first action:** Independent review of
-  [PR #803](https://github.com/vitala89/Intentloom/pull/803).
-  Do not merge or start P4.
-
-### 2026-12-29, P3.L5 singleton module layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-singleton-layout`,
-  [PR #802](https://github.com/vitala89/Intentloom/pull/802).
-- **Objective:** Move the six remaining singleton root
-  modules and drop every validator `loose-file` row after
-  Verify Main on `3b57cfb2`.
-- **Completed:** Confirmed PR #801 merged as `3b57cfb2`
-  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Stage A recorded the
-  six root modules and their edges. Stage B used
-  `git mv`, retargeted those edges, and removed all ten
-  remaining validator `loose-file` rows. Root TypeScript
-  files besides `index.ts` went from 10 to 4. Root names
-  stayed 229. Export keys stayed 22. Barrel is 29 / 29.
-- **Validation:** typecheck; task-routing,
-  knowledge-provider, curated-catalog, graph-provider,
-  nx-graph, approved-apply, Neutron mutation,
-  export-surface, topology, parser-security, and
-  markdown-link tests passed. `cyclesForRoot` both modes
-  empty; dependency check passed. `pnpm verify` 527/4112
-  passed, 3 skipped; `pnpm docs:build`,
-  `pnpm verify:staged`, and `git diff --check` passed.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. P3 is not complete. Do not start P4.
-- **Next first action:** Independent review of
-  [PR #802](https://github.com/vitala89/Intentloom/pull/802).
   Do not merge or start P4.

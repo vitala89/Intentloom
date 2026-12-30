@@ -82,6 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
+- **Packages stabilization P4:** C0–C3 merged; C3 is [PR #808](https://github.com/vitala89/Intentloom/pull/808) on `2cf781b3`.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
   Neutron); mutation slices 1 to 5.1; Desktop mutation host flow D1 to D5 and
@@ -157,14 +158,14 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4.C3 CLI compatibility facade removal awaits independent review.**
-   P3 is complete. C2 merged as
-   [PR #807](https://github.com/vitala89/Intentloom/pull/807) on
-   `25a958c9`. Verify Main on that SHA succeeded for CodeQL,
+1. **P4.C4.1 CLI dispatch decomposition awaits independent review.**
+   P3 is complete. C3 merged as
+   [PR #808](https://github.com/vitala89/Intentloom/pull/808) on
+   `2cf781b3`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Automatic
    Compatibility did not start and is not treated as passed.
-   C3 evidence is
-   [CLI stabilization §18](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#18-c3-compatibility-facade-removal-evidence).
+   C4.1 evidence is
+   [CLI stabilization §19](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#19-c41-cli-dispatch-decomposition-evidence).
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate.
@@ -174,16 +175,15 @@ before a new release or implementation milestone is declared complete.
    `Ubuntu Node 22`, Governance, and both CodeQL analyses.
    Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently
-   verified. Do not start C4–C5, P5, P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge C3
-   from this agent.
+   verified. Do not start remaining C4 families, C5, P5, P6,
+   Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
+   Do not merge C4.1 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **P4 C4–C5** wait for independent review and Owner merge of C3.
-   Do not start them from this file.
+4. **Remaining P4 C4 families and C5** wait for C4.1 review and Owner merge.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.
