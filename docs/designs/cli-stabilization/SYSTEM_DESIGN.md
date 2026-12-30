@@ -791,22 +791,21 @@ start and is not treated as passed.
 
 ### 16.2 Validation on this C1 branch
 
-Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Working
-tree is the C1 branch based on `edfb9802`.
+Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Exact SHA
+`91b70dfbe1ed4ee4b5c6f01655f3d6b5f792d220` on
+`refactor/p4-cli-dependency-boundaries`, based on `edfb9802`.
 
-| Check                            | Result                                                            |
-| -------------------------------- | ----------------------------------------------------------------- |
-| C0 characterization tests        | PASS unchanged                                                    |
-| Packed live-daemon contracts     | PASS. `tests/cli-contracts.process.test.ts`                       |
-| Packed npm and pnpm installation | PASS. `tests/package-publish-readiness.test.ts`                   |
-| Architecture ratchet             | PASS. 4 tests                                                     |
-| `pnpm deps:check`                | PASS. 1 grandfathered cycle, 0 layer violations                   |
-| Standard `pnpm verify`           | PASS on the working tree: 533 files, 4141 tests passed, 3 skipped |
-| `pnpm docs:build`                | PASS                                                              |
-| `pnpm verify:staged`             | PASS after the staged files are present                           |
-| `git diff --check`               | PASS                                                              |
-
-Exact-SHA evidence is recorded after the implementation commit.
+| Check                            | Result                                                      |
+| -------------------------------- | ----------------------------------------------------------- |
+| C0 characterization tests        | PASS unchanged                                              |
+| Packed live-daemon contracts     | PASS. `tests/cli-contracts.process.test.ts`                 |
+| Packed npm and pnpm installation | PASS. `tests/package-publish-readiness.test.ts`             |
+| Architecture ratchet             | PASS. 4 tests                                               |
+| `pnpm deps:check`                | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`           | PASS on `91b70dfb`: 533 files, 4141 tests passed, 3 skipped |
+| `pnpm docs:build`                | PASS on `91b70dfb`                                          |
+| `pnpm verify:staged`             | PASS. Commit hooks checked 14 staged files                  |
+| `git diff --check`               | PASS on `91b70dfb`                                          |
 
 ### 16.3 What C1 does not do
 

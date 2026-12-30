@@ -76,8 +76,9 @@ month, newest first. They are history, not current authority.
   [CLI stabilization §16](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#16-c1-dependency-boundary-evidence).
 - **Validation:** C0 characterization, packed contracts,
   packed installation, architecture ratchet, and
-  `pnpm deps:check` passed. Working-tree `pnpm verify`
-  passed: 533 files, 4141 tests, 3 skipped. See section 16.
+  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
+  `91b70dfb` passed: 533 files, 4141 tests, 3 skipped.
+  See section 16.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C2–C5.
 - **Next first action:** Independent review of the C1 pull
