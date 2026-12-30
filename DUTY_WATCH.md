@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4.C1 CLI dependency boundaries
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-dependency-boundaries`.
+- **Objective:** Declare CLI workspace dependencies and
+  remove the relative daemon source import.
+- **Completed:** Confirmed PR #805 merged as `edfb9802`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22, and
+  Documentation. Added `@intentloom/core` and
+  `@intentloom/daemon` as CLI `devDependencies`. Retargeted
+  `requestDaemonDoctor` to `@intentloom/daemon`. Added a
+  ratchet against CLI relative daemon source imports.
+  Evidence is
+  [CLI stabilization §16](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#16-c1-dependency-boundary-evidence).
+- **Validation:** C0 characterization, packed contracts,
+  packed installation, architecture ratchet, and
+  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
+  `91b70dfb` passed: 533 files, 4141 tests, 3 skipped.
+  See section 16.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C2–C5.
+- **Next first action:** Independent review of the C1 pull
+  request. Do not merge or start C2.
+
 ### 2026-12-30, P4.C0 packed live-daemon correction
 
 - **Status:** partial. Review correction on branch; independent
@@ -309,32 +335,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #800](https://github.com/vitala89/Intentloom/pull/800).
   Do not merge or start L4.
-
-### 2026-12-29, P3.L2 inception module layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p3-l1-merge-handoff`,
-  [PR #799](https://github.com/vitala89/Intentloom/pull/799).
-- **Objective:** Move the four inception modules into
-  `inception/` after Verify Main on `20f3f4bd`.
-- **Completed:** Confirmed PR #798 merged as `20f3f4bd`
-  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Stage A recorded the
-  four root modules and their edges. Stage B used
-  `git mv`, retargeted those edges, and removed the four
-  corresponding `loose-file` rows. Root TypeScript files
-  besides `index.ts` went from 28 to 24. Root names
-  stayed 229. Export keys stayed 22.
-- **Validation:** typecheck; inception, foundation,
-  export-surface, topology, parser-security, and
-  markdown-link tests passed. `cyclesForRoot` both modes
-  empty; `pnpm deps:check` passed. `pnpm verify`,
-  `pnpm docs:build`, `pnpm verify:staged`, and
-  `git diff --check` passed.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start L3.
-- **Next first action:** Independent review of
-  [PR #799](https://github.com/vitala89/Intentloom/pull/799).
-  Do not merge or start L3.

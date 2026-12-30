@@ -120,8 +120,8 @@ P3.L4 extension layout merged as PR #801.
 P3.L5 singleton layout merged as PR #802. The P3 gate
 audit merged as PR #803 on `61860ad0`. P3 is complete.
 The P4 CLI design merged as PR #804 on `58dd242f`. C0
-characterization is in review. C1–C5, P5, P6, Undo U4,
-Desktop Undo U5, and AFS-6 stay unstarted.
+merged as PR #805 on `edfb9802`. C1 is in review. C2–C5,
+P5, P6, Undo U4, Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do
 
