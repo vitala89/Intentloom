@@ -74,10 +74,9 @@ month, newest first. They are history, not current authority.
   Evidence is
   [CLI stabilization §15](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#15-c0-characterization-evidence).
 - **Validation:** Focused characterization tests passed.
-  `pnpm deps:check`, docs build, and architecture tests
-  passed. Standard `pnpm verify` failed on this VM from
-  timeouts. Isolated schema later failed: build 11962ms
-  against the 10s hook. See section 15.3.
+  Pre-push `pnpm verify` on `6a00135e` passed: 532 files,
+  4136 tests, 3 skipped. Earlier timeout failures on this
+  VM are not treated as passed. See section 15.3.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C1–C5.
 - **Next first action:** Independent review of the C0 pull
