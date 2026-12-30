@@ -49,33 +49,29 @@ export async function runCli(
     return helpOrVersion;
   }
   try {
-    const prefix = await routeHarnessOrEvidenceCommand(args, dependencies, io);
+    const prefix = routeHarnessOrEvidenceCommand(args, dependencies, io);
     if (prefix !== undefined) {
-      return prefix;
+      return await prefix;
     }
     const inspection = routeUnawaitedInspectionCommand(args, dependencies, io);
     if (inspection !== undefined) {
       return inspection;
     }
-    const workspace = await routeWorkspaceSessionCommand(
-      args,
-      dependencies,
-      io,
-    );
+    const workspace = routeWorkspaceSessionCommand(args, dependencies, io);
     if (workspace !== undefined) {
-      return workspace;
+      return await workspace;
     }
-    const mutation = await routeProjectMutationCommand(args, dependencies, io);
+    const mutation = routeProjectMutationCommand(args, dependencies, io);
     if (mutation !== undefined) {
-      return mutation;
+      return await mutation;
     }
-    const learning = await routeLearningWorkflowCommand(args, dependencies, io);
+    const learning = routeLearningWorkflowCommand(args, dependencies, io);
     if (learning !== undefined) {
-      return learning;
+      return await learning;
     }
-    const delegation = await routeDelegationCommand(args, dependencies, io);
+    const delegation = routeDelegationCommand(args, dependencies, io);
     if (delegation !== undefined) {
-      return delegation;
+      return await delegation;
     }
     throw new CliUsageError(usage);
   } catch (error) {
@@ -83,20 +79,20 @@ export async function runCli(
   }
 }
 
-async function routeHarnessOrEvidenceCommand(
+function routeHarnessOrEvidenceCommand(
   args: readonly string[],
   dependencies: CliDependencies,
   io: CliIo,
-): Promise<CliExitCode | undefined> {
+): Promise<CliExitCode> | undefined {
   if (args[0] === "harness") {
-    return await runHarnessCommand(
+    return runHarnessCommand(
       args,
       { fileSystem: dependencies.fileSystem ?? nodeFileSystem },
       io,
     );
   }
   if (args[0] === "evidence") {
-    return await runEvidenceCommand(args, io);
+    return runEvidenceCommand(args, io);
   }
   return undefined;
 }
@@ -127,84 +123,84 @@ function routeUnawaitedInspectionCommand(
   return undefined;
 }
 
-async function routeWorkspaceSessionCommand(
+function routeWorkspaceSessionCommand(
   args: readonly string[],
   dependencies: CliDependencies,
   io: CliIo,
-): Promise<CliExitCode | undefined> {
+): Promise<CliExitCode> | undefined {
   if (args[0] === "workspace") {
-    return await runWorkspaceCommand(args, dependencies, io);
+    return runWorkspaceCommand(args, dependencies, io);
   }
   if (args[0] === "neutron") {
-    return await runNeutronCommand(args, dependencies, io);
+    return runNeutronCommand(args, dependencies, io);
   }
   if (args[0] === "memory") {
-    return await runMemoryCommand(args, dependencies, io);
+    return runMemoryCommand(args, dependencies, io);
   }
   if (args[0] === "session") {
-    return await runSessionCommand(args, dependencies, io);
+    return runSessionCommand(args, dependencies, io);
   }
   if (args[0] === "security") {
-    return await runSecurityCommand(args, dependencies, io);
+    return runSecurityCommand(args, dependencies, io);
   }
   return undefined;
 }
 
-async function routeProjectMutationCommand(
+function routeProjectMutationCommand(
   args: readonly string[],
   dependencies: CliDependencies,
   io: CliIo,
-): Promise<CliExitCode | undefined> {
-  if (args[0] === "diff") return await runDiffCommand(args, dependencies, io);
-  if (args[0] === "plan") return await runPlanCommand(args, dependencies, io);
-  if (args[0] === "init") return await runInitCommand(args, dependencies, io);
-  if (args[0] === "sync") return await runSyncCommand(args, dependencies, io);
+): Promise<CliExitCode> | undefined {
+  if (args[0] === "diff") return runDiffCommand(args, dependencies, io);
+  if (args[0] === "plan") return runPlanCommand(args, dependencies, io);
+  if (args[0] === "init") return runInitCommand(args, dependencies, io);
+  if (args[0] === "sync") return runSyncCommand(args, dependencies, io);
   if (args[0] === "adopt") {
-    return await runAdoptCommand(args, dependencies, io);
+    return runAdoptCommand(args, dependencies, io);
   }
   return undefined;
 }
 
-async function routeLearningWorkflowCommand(
+function routeLearningWorkflowCommand(
   args: readonly string[],
   dependencies: CliDependencies,
   io: CliIo,
-): Promise<CliExitCode | undefined> {
+): Promise<CliExitCode> | undefined {
   if (args[0] === "update") {
-    return await runUpdateCommand(args, dependencies, io);
+    return runUpdateCommand(args, dependencies, io);
   }
   if (args[0] === "summary") {
-    return await runSummaryCommand(args, dependencies, io);
+    return runSummaryCommand(args, dependencies, io);
   }
   if (args[0] === "skill") {
-    return await runSkillCommand(args, dependencies, io);
+    return runSkillCommand(args, dependencies, io);
   }
   if (args[0] === "proposal") {
-    return await runProposalCommand(args, dependencies, io);
+    return runProposalCommand(args, dependencies, io);
   }
   if (args[0] === "evaluate") {
-    return await runEvaluateCommand(args, dependencies, io);
+    return runEvaluateCommand(args, dependencies, io);
   }
   return undefined;
 }
 
-async function routeDelegationCommand(
+function routeDelegationCommand(
   args: readonly string[],
   dependencies: CliDependencies,
   io: CliIo,
-): Promise<CliExitCode | undefined> {
+): Promise<CliExitCode> | undefined {
   if (args[0] === "checkpoint") {
-    return await runCheckpointCommand(args, dependencies, io);
+    return runCheckpointCommand(args, dependencies, io);
   }
   if (args[0] === "profile") {
-    return await runProfileCommand(args, dependencies, io);
+    return runProfileCommand(args, dependencies, io);
   }
   if (args[0] === "delegate") {
-    return await runDelegateCommand(args, dependencies, io);
+    return runDelegateCommand(args, dependencies, io);
   }
-  if (args[0] === "rank") return await runRankCommand(args, dependencies, io);
+  if (args[0] === "rank") return runRankCommand(args, dependencies, io);
   if (args[0] === "context") {
-    return await runContextCommand(args, dependencies, io);
+    return runContextCommand(args, dependencies, io);
   }
   return undefined;
 }

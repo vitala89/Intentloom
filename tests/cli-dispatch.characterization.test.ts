@@ -2,9 +2,18 @@ import { readFileSync } from "node:fs";
 import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { INTENTLOOM_VERSION } from "@intentloom/core";
+import { runDoctorCommand } from "../packages/cli/src/commands/doctor/doctor-command.js";
+import { runPlanCommand } from "../packages/cli/src/commands/plan/plan-command.js";
 import { runCli } from "../packages/cli/src/dispatch/dispatch-command.js";
+
+vi.mock(import("../packages/cli/src/commands/doctor/doctor-command.js"), {
+  spy: true,
+});
+vi.mock(import("../packages/cli/src/commands/plan/plan-command.js"), {
+  spy: true,
+});
 
 const catalogRoot = resolve("catalog");
 const usage = readFileSync(
@@ -46,6 +55,11 @@ async function brokenCatalogRoot(): Promise<string> {
 }
 
 describe("CLI dispatch characterization", () => {
+  afterEach(() => {
+    vi.mocked(runDoctorCommand).mockReset();
+    vi.mocked(runPlanCommand).mockReset();
+  });
+
   it.each([
     { args: ["--version", "--help"] },
     { args: ["--help", "--version"] },
@@ -126,5 +140,65 @@ describe("CLI dispatch characterization", () => {
       "Intentloom schema catalog validation failed: aif-config.schema.json [schema-catalog-invalid]",
     ]);
     expect(result.stderr).toEqual([]);
+  });
+
+  it("maps a synchronous unknown-command throw to usage and exit 2", async () => {
+    const result = await invoke(["not-a-command"]);
+    expect(result.exitCode).toBe(2);
+    expect(result.stdout).toEqual([]);
+    expect(result.stderr).toEqual([frozenUsage]);
+  });
+
+  it("maps an awaited harness parser rejection to stderr and exit 2", async () => {
+    const result = await invoke(["harness"]);
+    expect(result.exitCode).toBe(2);
+    expect(result.stdout).toEqual([]);
+    expect(result.stderr.join("\n")).toContain(
+      "Usage: intentloom harness <inspect|replay>",
+    );
+  });
+
+  it("invokes a later awaited command before the next microtask", async () => {
+    let invoked = false;
+    vi.mocked(runPlanCommand).mockImplementation(async () => {
+      invoked = true;
+      return 0;
+    });
+    const pending = runCli(
+      ["plan", "--task", "dispatch-timing"],
+      { catalogRoot },
+      { stdout: () => undefined, stderr: () => undefined },
+    );
+    expect(invoked).toBe(true);
+    await expect(pending).resolves.toBe(0);
+  });
+
+  it("maps a synchronous throw from a matched route to exit 2", async () => {
+    vi.mocked(runDoctorCommand).mockImplementation(() => {
+      throw new Error("doctor sync throw");
+    });
+    const result = await invoke(["doctor", "--root", "."]);
+    expect(result.exitCode).toBe(2);
+    expect(result.stdout).toEqual([]);
+    expect(result.stderr).toEqual(["doctor sync throw"]);
+  });
+
+  it("maps an awaited plan rejection to stderr and exit 2", async () => {
+    vi.mocked(runPlanCommand).mockRejectedValue(new Error("plan rejected"));
+    const result = await invoke(["plan", "--task", "dispatch-reject"]);
+    expect(result.exitCode).toBe(2);
+    expect(result.stdout).toEqual([]);
+    expect(result.stderr).toEqual(["plan rejected"]);
+  });
+
+  it("leaves an unawaited doctor rejection unmapped", async () => {
+    vi.mocked(runDoctorCommand).mockRejectedValue(new Error("doctor rejected"));
+    await expect(
+      runCli(
+        ["doctor", "--root", "."],
+        { catalogRoot },
+        { stdout: () => undefined, stderr: () => undefined },
+      ),
+    ).rejects.toThrow("doctor rejected");
   });
 });
