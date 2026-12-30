@@ -107,7 +107,7 @@ const coverageFixtures: CoverageFixture[] = [
   },
   {
     name: "cli-only",
-    paths: ["packages/cli/src/index.ts"],
+    paths: ["packages/cli/src/bin.ts"],
     native: { sea: true, rust: true, dependencyReview: false },
   },
   {

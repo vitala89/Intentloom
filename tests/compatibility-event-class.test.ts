@@ -80,7 +80,7 @@ describe("CI-O7 shadow event classes", () => {
       ["pnpm-lock.yaml"],
       ["apps/desktop/src/App.tsx"],
       ["docs/README.md", "tests/example.test.ts"],
-      ["docs/README.md", "packages/cli/src/index.ts"],
+      ["docs/README.md", "packages/cli/src/bin.ts"],
     ];
     for (const paths of cases) {
       const result = decision({ paths });
