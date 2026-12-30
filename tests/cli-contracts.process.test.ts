@@ -1,13 +1,30 @@
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdtemp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import {
+  chmod,
+  mkdtemp,
+  mkdir,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
+import { promisify } from "node:util";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { INTENTLOOM_VERSION } from "@intentloom/core";
+import {
+  doctorProject,
+  initProject,
+  nodeFileSystem,
+} from "../packages/application/src/index.js";
+import { startLocalDaemon } from "../packages/daemon/src/index.js";
+import { createDoctorRequest } from "@intentloom/protocol";
 import { resolvePackedCliEntry, runPackedCli } from "./helpers/packed-cli.js";
 
+const execute = promisify(execFile);
 const repositoryRoot = resolve(".");
 const windows = process.platform === "win32";
 const processTestTimeout = windows ? 15_000 : 5_000;
@@ -23,6 +40,69 @@ let runtime: string;
 
 function aif(args: string[]) {
   return runPackedCli(packedCliEntry, args, runtime);
+}
+
+async function aifAsync(args: string[]) {
+  try {
+    const result = await execute(process.execPath, [packedCliEntry, ...args], {
+      cwd: runtime,
+      encoding: "utf8",
+    });
+    return { status: 0, stdout: result.stdout, stderr: result.stderr };
+  } catch (error) {
+    const failure = error as {
+      code?: number | string;
+      stdout?: string;
+      stderr?: string;
+    };
+    return {
+      status: typeof failure.code === "number" ? failure.code : 1,
+      stdout: failure.stdout ?? "",
+      stderr: failure.stderr ?? "",
+    };
+  }
+}
+
+async function snapshot(root: string) {
+  const entries = (await readdir(root, { recursive: true })).sort();
+  return Promise.all(
+    entries.map(async (entry) => {
+      try {
+        return [entry, await readFile(join(root, entry), "utf8")] as const;
+      } catch {
+        return [entry, null] as const;
+      }
+    }),
+  );
+}
+
+async function applicationDoctor(
+  doctorRequest: ReturnType<typeof createDoctorRequest>,
+) {
+  const report = await doctorProject(
+    {
+      root: doctorRequest.params.root,
+      profile: doctorRequest.params.profile,
+      adapters: doctorRequest.params.adapters as ["codex"],
+      catalogRoot: resolve("catalog"),
+    },
+    nodeFileSystem,
+  );
+  return {
+    findings: report.findings.map(
+      ({ code, severity, category, path, message }) => ({
+        code,
+        severity,
+        category,
+        path,
+        message,
+      }),
+    ),
+    diagnostics: report.diagnostics,
+    exitCode: report.findings.some((finding) => finding.severity === "error")
+      ? (3 as const)
+      : (0 as const),
+  };
 }
 
 function localTestEndpoint(parent: string, suffix: string): string {
@@ -116,6 +196,102 @@ describe("packed CLI process contracts", () => {
         "errors",
       ]);
       expect(await readdir(root, { recursive: true })).toEqual(before);
+    },
+    processTestTimeout,
+  );
+
+  it(
+    "keeps packed live-daemon doctor equivalent and content-safe",
+    async () => {
+      const root = join(packRoot, "live-daemon-doctor");
+      const tokenFile = join(packRoot, "live-daemon-token");
+      const token = "p".repeat(32);
+      await mkdir(root);
+      await writeFile(tokenFile, token, { mode: 0o600 });
+      await chmod(tokenFile, 0o600);
+      await initProject(
+        {
+          root,
+          profile: "generic",
+          adapters: ["codex"],
+          catalogRoot: resolve("catalog"),
+        },
+        nodeFileSystem,
+      );
+      const before = await snapshot(root);
+      const endpoint = localTestEndpoint(packRoot, "live");
+      const daemon = await startLocalDaemon({
+        endpoint,
+        sessionToken: token,
+        doctor: applicationDoctor,
+      });
+      try {
+        const direct = await aifAsync(["doctor", "--root", root, "--json"]);
+        const remote = await aifAsync([
+          "doctor",
+          "--root",
+          root,
+          "--json",
+          "--daemon-endpoint",
+          endpoint,
+          "--daemon-token-file",
+          tokenFile,
+        ]);
+        const human = await aifAsync([
+          "doctor",
+          "--root",
+          root,
+          "--daemon-endpoint",
+          endpoint,
+          "--daemon-token-file",
+          tokenFile,
+        ]);
+
+        expect(direct.status).toBe(0);
+        expect(remote.status).toBe(direct.status);
+        expect(human.status).toBe(direct.status);
+        expect(direct.stderr).toBe("");
+        expect(remote.stderr).toBe("");
+        expect(human.stderr).toBe("");
+        expect(direct.stdout).not.toContain(token);
+        expect(remote.stdout).not.toContain(token);
+        expect(human.stdout).not.toContain(token);
+        expect(direct.stderr).not.toContain(token);
+        expect(remote.stderr).not.toContain(token);
+
+        const directResult = JSON.parse(direct.stdout) as {
+          findings: Array<Record<string, unknown>>;
+          diagnostics: unknown;
+        };
+        const daemonResult = JSON.parse(remote.stdout) as Record<
+          string,
+          unknown
+        >;
+        expect(Object.keys(daemonResult)).toEqual([
+          "protocolVersion",
+          "findings",
+          "diagnostics",
+          "exitCode",
+        ]);
+        expect(daemonResult).toEqual({
+          protocolVersion: 1,
+          findings: directResult.findings.map(
+            ({ code, severity, category, path, message }) => ({
+              code,
+              severity,
+              category,
+              path,
+              message,
+            }),
+          ),
+          diagnostics: directResult.diagnostics,
+          exitCode: direct.status,
+        });
+        expect(human.stdout).toContain("installation-healthy");
+        expect(await snapshot(root)).toEqual(before);
+      } finally {
+        await daemon.close();
+      }
     },
     processTestTimeout,
   );
