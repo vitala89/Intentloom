@@ -136,6 +136,12 @@ importers:
       '@intentloom/application':
         specifier: workspace:*
         version: link:../application
+      '@intentloom/core':
+        specifier: workspace:*
+        version: link:../core
+      '@intentloom/daemon':
+        specifier: workspace:*
+        version: link:../daemon
       '@intentloom/evidence-analysis':
         specifier: workspace:*
         version: link:../evidence-analysis

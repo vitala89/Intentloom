@@ -333,6 +333,19 @@ function cliCommandContext(path) {
   return /^commands\/([^/]+)\//.exec(path)?.[1];
 }
 
+function checkCliDaemonSourceImport(fromFile, specifier, violations) {
+  if (!fromFile.startsWith(CLI_SOURCE) || !specifier.startsWith(".")) return;
+  const target = posix.normalize(
+    posix.join(posix.dirname(fromFile), specifier),
+  );
+  if (
+    target === "packages/daemon/src" ||
+    target.startsWith("packages/daemon/src/")
+  ) {
+    violations.add(`cli-daemon-source-import: ${fromFile} -> ${specifier}`);
+  }
+}
+
 function checkCliImport(fromFile, specifier, sources, violations) {
   if (!fromFile.startsWith(CLI_SOURCE)) return;
   const resolved = resolveRelativeInMap(fromFile, specifier, sources);
@@ -384,6 +397,7 @@ export function collectDependencyReport(input) {
   for (const [path, parsed] of parsedByFile.entries()) {
     for (const specifier of [...parsed.imports, ...parsed.reexports]) {
       checkSpecifierLayers(path, specifier, violations);
+      checkCliDaemonSourceImport(path, specifier, violations);
       checkCliImport(path, specifier, sources, violations);
     }
   }

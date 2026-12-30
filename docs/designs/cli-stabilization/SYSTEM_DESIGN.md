@@ -2,9 +2,11 @@
 
 **Status.** Design merged as
 [PR #804](https://github.com/vitala89/Intentloom/pull/804) on
-`58dd242f5f769a68d42142eb67aaa8108d1e097c`. The Owner authorized C0
-characterization under this design. C1 through C5, P5, P6, Undo U4,
-Desktop Undo U5, AFS-6, and a release stay unstarted.
+`58dd242f5f769a68d42142eb67aaa8108d1e097c`. C0 merged as
+[PR #805](https://github.com/vitala89/Intentloom/pull/805) on
+`edfb9802f314f407122ff71425bce389019da810`. The Owner authorized C1.
+C2 through C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
+release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
 (2026-12-30, Europe/Berlin), the squash of
@@ -752,3 +754,61 @@ reruns passed. Isolated schema still failed some retries when
 
 C0 does not start C1 through C5, move `doctorExitCode`, retarget the
 daemon import, delete the CLI facade, split functions, or complete P4.
+
+## 16. C1 dependency-boundary evidence
+
+C1 declares the workspace packages the CLI already imports and
+replaces the remaining relative daemon source import. It does not
+move `doctorExitCode`, delete the CLI facade, split functions, add a
+runtime `dependencies` field, change CI, or complete P4. Baseline is
+`main` `edfb9802f314f407122ff71425bce389019da810`, the merge of
+PR #805.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52808233581](https://github.com/vitala89/Intentloom/actions/runs/52808233581)),
+Documentation
+([52808233514](https://github.com/vitala89/Intentloom/actions/runs/52808233514)),
+and CodeQL
+([52808233414](https://github.com/vitala89/Intentloom/actions/runs/52808233414)).
+Governance runs on pull requests, not on the merge commit. Desktop
+Rust did not run on that test merge. Automatic Compatibility did not
+start and is not treated as passed.
+
+### 16.1 Change summary
+
+- `packages/cli/package.json` adds `@intentloom/core` and
+  `@intentloom/daemon` as `devDependencies` with `workspace:*`.
+- The lockfile importer `packages/cli` gains only those two workspace
+  links.
+- `doctor-command.ts` imports `requestDaemonDoctor` from
+  `@intentloom/daemon`.
+- `pnpm deps:check` fails a CLI relative import into
+  `packages/daemon/src`. The architecture test is
+  `tests/cli-daemon-import.architecture.test.ts`.
+- Published `files`, `exports`, binary, and the bundled
+  `dist/intentloom.cjs` stay unchanged. The packed manifest still has
+  no runtime `dependencies` field.
+
+### 16.2 Validation on this C1 branch
+
+Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Working
+tree is the C1 branch based on `edfb9802`.
+
+| Check                            | Result                                                            |
+| -------------------------------- | ----------------------------------------------------------------- |
+| C0 characterization tests        | PASS unchanged                                                    |
+| Packed live-daemon contracts     | PASS. `tests/cli-contracts.process.test.ts`                       |
+| Packed npm and pnpm installation | PASS. `tests/package-publish-readiness.test.ts`                   |
+| Architecture ratchet             | PASS. 4 tests                                                     |
+| `pnpm deps:check`                | PASS. 1 grandfathered cycle, 0 layer violations                   |
+| Standard `pnpm verify`           | PASS on the working tree: 533 files, 4141 tests passed, 3 skipped |
+| `pnpm docs:build`                | PASS                                                              |
+| `pnpm verify:staged`             | PASS after the staged files are present                           |
+| `git diff --check`               | PASS                                                              |
+
+Exact-SHA evidence is recorded after the implementation commit.
+
+### 16.3 What C1 does not do
+
+C1 does not start C2 through C5, move `doctorExitCode`, delete the
+CLI facade, split functions, publish, or complete P4.

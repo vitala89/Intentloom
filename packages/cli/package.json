@@ -32,6 +32,8 @@
   "type": "module",
   "devDependencies": {
     "@intentloom/application": "workspace:*",
+    "@intentloom/core": "workspace:*",
+    "@intentloom/daemon": "workspace:*",
     "@intentloom/evidence-analysis": "workspace:*",
     "@intentloom/evidence-git": "workspace:*",
     "@intentloom/evidence-provider": "workspace:*",
