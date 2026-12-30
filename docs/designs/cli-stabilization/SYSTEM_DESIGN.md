@@ -1226,11 +1226,10 @@ Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
 | Packed doctor, schema, and live-daemon contracts             | PASS                                                        |
 | Architecture checks                                          | PASS, including CLI daemon import-boundary tests            |
 | `pnpm deps:check`                                            | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                       | PASS: 535 files, 4167 tests passed, 3 skipped               |
+| Standard `pnpm verify`                                       | PASS on `0fe63e44`: 535 files, 4167 tests passed, 3 skipped |
 | `pnpm docs:build`                                            | PASS                                                        |
-| `git diff --check`                                           | PASS                                                        |
-
-Exact-SHA `pnpm verify` is recorded after the implementation commit.
+| `pnpm verify:staged`                                         | PASS. Commit hooks checked 18 staged files                  |
+| `git diff --check`                                           | PASS on `0fe63e44`                                          |
 
 ### 20.5 What C4.2 does not do
 

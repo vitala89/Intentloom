@@ -77,8 +77,9 @@ month, newest first. They are history, not current authority.
 - **Validation:** Doctor, daemon, skill-validation,
   packed-process, and dispatch characterization passed.
   Architecture checks and `pnpm deps:check` passed.
-  Standard `pnpm verify` passed: 535 files, 4167 tests,
-  3 skipped. `pnpm docs:build` passed. See section 20.
+  Exact-SHA `pnpm verify` on `0fe63e44` passed: 535 files,
+  4167 tests, 3 skipped. `pnpm docs:build` passed. See
+  section 20.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of the C4.2
