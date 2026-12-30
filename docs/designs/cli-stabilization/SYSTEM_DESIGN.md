@@ -8,9 +8,11 @@
 [PR #806](https://github.com/vitala89/Intentloom/pull/806) on
 `28025c206221577124d4444ea7820fca2f3ccd4e`. C2 merged as
 [PR #807](https://github.com/vitala89/Intentloom/pull/807) on
-`25a958c9f4132373c1c8e47dc2ef17e9edeaf87c`. The Owner authorized C3.
-C4 through C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
-release stay unstarted.
+`25a958c9f4132373c1c8e47dc2ef17e9edeaf87c`. C3 merged as
+[PR #808](https://github.com/vitala89/Intentloom/pull/808) on
+`2cf781b3d9de0c337ea9e3a6a3c4e04b6df48722`. The Owner authorized
+C4.1. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
+Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
 (2026-12-30, Europe/Berlin), the squash of
@@ -968,3 +970,125 @@ attempt is not treated as passed.
 
 C3 does not start C4 or C5, split functions, change CI policy,
 publish, or complete P4.
+
+## 19. C4.1 CLI dispatch decomposition evidence
+
+C4.1 splits `runCli` in `packages/cli/src/dispatch/dispatch-command.ts`.
+It does not refactor other command families, start C5, change CI, or
+complete P4. Baseline is `main`
+`2cf781b3d9de0c337ea9e3a6a3c4e04b6df48722`, the merge of PR #808.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52837404806](https://github.com/vitala89/Intentloom/actions/runs/52837404806)),
+Documentation
+([52837404765](https://github.com/vitala89/Intentloom/actions/runs/52837404765)),
+CodeQL
+([52837404675](https://github.com/vitala89/Intentloom/actions/runs/52837404675)),
+and Desktop Rust
+([52837404858](https://github.com/vitala89/Intentloom/actions/runs/52837404858)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 19.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runCli` was 113 lines, above the 80-line hard
+limit. After the split it is 43 lines with cyclomatic complexity 9.
+Every new or changed dispatch function is within the 80-line hard
+limit. `runCli` remains 3 lines above the preferred 40-line target so
+the mixed await sequence stays visible in one function.
+
+| Function                          | Before span | After span | After complexity |
+| --------------------------------- | ----------: | ---------: | ---------------: |
+| `runCli`                          |         113 |         43 |                9 |
+| `resolveCliHelpOrVersion`         |           — |         19 |                7 |
+| `mapCliDispatchError`             |           — |         28 |                4 |
+| `routeHarnessOrEvidenceCommand`   |           — |         17 |                3 |
+| `routeUnawaitedInspectionCommand` |           — |         25 |                7 |
+| `routeWorkspaceSessionCommand`    |           — |         22 |                6 |
+| `routeProjectMutationCommand`     |           — |         14 |                6 |
+| `routeLearningWorkflowCommand`    |           — |         22 |                6 |
+| `routeDelegationCommand`          |           — |         20 |                6 |
+
+| File                                   | Before                | After                 |
+| -------------------------------------- | --------------------- | --------------------- |
+| `dispatch/dispatch-command.ts`         | 159 / 162             | 202 / 210             |
+| `dispatch/dispatch-help.ts`            | —                     | 22 / 23               |
+| `dispatch/dispatch-error.ts`           | —                     | 35 / 36               |
+| CLI `src` files / effective / physical | 111 / 10,724 / 11,367 | 113 / 10,824 / 11,474 |
+
+CLI functions above 80 lines went from 22 to 21. No new quality
+exception was added. `dispatch-command.ts` stays the only dispatch
+module that imports command entry files, matching the existing CLI
+import boundary.
+
+### 19.2 Change summary
+
+- `resolveCliHelpOrVersion` keeps `--version` ahead of help, including
+  `--version` anywhere in argv.
+- Command routing stays in `dispatch-command.ts` and keeps the previous
+  branch order. Harness still injects `fileSystem ?? nodeFileSystem`.
+  Evidence still receives only argv and IO. Timeline still receives
+  `{}` dependencies.
+- `clean`, `inspect`, `timeline`, `conformance`, `doctor`, and `ui`
+  stay unawaited. Later commands stay awaited. Doctor schema-catalog
+  failures therefore remain on stdout, while awaited commands still
+  map the same failure to stderr through `mapCliDispatchError`.
+- Schema, project-validation, and generic error mapping keep the same
+  stderr or doctor-owned channels, JSON bytes, and exit codes 3 or 2.
+- `tests/cli-dispatch.characterization.test.ts` locks version/help
+  precedence, plan and doctor routing, awaited schema mapping, and
+  the doctor schema channel.
+
+### 19.3 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                       | File                                                    |
+| ---: | ------------------------------ | ------------------------------------------------------- |
+|  194 | `runMemoryCommand`             | `commands/memory/memory-command.ts`                     |
+|  169 | `runSecurityOperationsCommand` | `commands/security/security-operations-command.ts`      |
+|  159 | `runWorkspaceCommand`          | `commands/workspace/workspace-command.ts`               |
+|  153 | `runProposalCommand`           | `commands/proposal/proposal-command.ts`                 |
+|  141 | `parseWorkspaceFlags`          | `arguments/arguments-workspace-flags.ts`                |
+|  137 | `runSessionCommand`            | `commands/session/session-command.ts`                   |
+|  131 | `runSecurityFindingsCommand`   | `commands/security/security-findings-command.ts`        |
+|  124 | `runAdoptCommand`              | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`        | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`           | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`             | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`          | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`            | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`         | `commands/checkpoint/checkpoint-command.ts`             |
+|   98 | `validateProjectSkills`        | `commands/doctor/doctor-command.ts`                     |
+|   94 | `runDoctorCommand`             | `commands/doctor/doctor-command.ts`                     |
+|   92 | `parseSpecializedPacksFlags`   | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`       | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze`   | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`       | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`               | `commands/rank/rank-command.ts`                         |
+
+### 19.4 Validation on this C4.1 branch
+
+Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Exact SHA
+`5d55f31e558e9671b562f078e07624b09298dfb1` on
+`refactor/p4-cli-dispatch`, based on `2cf781b3`.
+
+| Check                                                     | Result                                                      |
+| --------------------------------------------------------- | ----------------------------------------------------------- |
+| Dispatch characterization                                 | PASS. Baseline 8 tests, then unchanged after the split      |
+| C0 usage, doctor output, and daemon characterization      | PASS unchanged                                              |
+| Packed doctor, schema, adapter, and live-daemon contracts | PASS                                                        |
+| Packed npm and pnpm installation                          | PASS. `tests/package-publish-readiness.test.ts`             |
+| Architecture checks                                       | PASS, including CLI import-boundary tests                   |
+| `pnpm deps:check`                                         | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                    | PASS on `5d55f31e`: 534 files, 4151 tests passed, 3 skipped |
+| `pnpm docs:build`                                         | PASS on `5d55f31e`                                          |
+| `pnpm verify:staged`                                      | PASS. Commit hooks checked 4 staged files                   |
+| `git diff --check`                                        | PASS on `5d55f31e`                                          |
+
+### 19.5 What C4.1 does not do
+
+C4.1 does not split the remaining 21 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
