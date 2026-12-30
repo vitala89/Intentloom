@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Design on branch; independent review
   pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p4-cli-stabilization-design`.
+- **Branch / PR:** `docs/p4-cli-stabilization-design`,
+  [PR #804](https://github.com/vitala89/Intentloom/pull/804).
 - **Objective:** Record P3 completion and prepare the P4
   CLI stabilization design only.
 - **Completed:** Confirmed PR #803 merged as `61860ad0`.
@@ -80,7 +81,8 @@ month, newest first. They are history, not current authority.
 - **Not completed / risks:** Independent review and Owner
   approval pending. Do not start P4 implementation.
 - **Next first action:** Independent architectural review
-  of the P4 design. Do not merge or start C0.
+  of [PR #804](https://github.com/vitala89/Intentloom/pull/804).
+  Do not merge or start C0.
 
 ### 2026-12-29, P3 gate Approved Apply planDigest residual
 
