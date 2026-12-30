@@ -10,8 +10,10 @@
 [PR #807](https://github.com/vitala89/Intentloom/pull/807) on
 `25a958c9f4132373c1c8e47dc2ef17e9edeaf87c`. C3 merged as
 [PR #808](https://github.com/vitala89/Intentloom/pull/808) on
-`2cf781b3d9de0c337ea9e3a6a3c4e04b6df48722`. The Owner authorized
-C4.1. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
+`2cf781b3d9de0c337ea9e3a6a3c4e04b6df48722`. C4.1 merged as
+[PR #809](https://github.com/vitala89/Intentloom/pull/809) on
+`3f82f5aea4080753da07a5dc71472e839841e944`. The Owner authorized
+C4.2. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
 Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
@@ -1098,4 +1100,138 @@ evidence on `5d55f31e` is superseded by this correction.
 ### 19.5 What C4.1 does not do
 
 C4.1 does not split the remaining 21 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 20. C4.2 doctor command decomposition evidence
+
+C4.2 splits `validateProjectSkills` and `runDoctorCommand` in
+`packages/cli/src/commands/doctor/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `3f82f5aea4080753da07a5dc71472e839841e944`, the merge of
+PR #809.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52852818390](https://github.com/vitala89/Intentloom/actions/runs/52852818390)),
+Documentation
+([52852818430](https://github.com/vitala89/Intentloom/actions/runs/52852818430)),
+CodeQL
+([52852818460](https://github.com/vitala89/Intentloom/actions/runs/52852818460)),
+and Desktop Rust
+([52852818557](https://github.com/vitala89/Intentloom/actions/runs/52852818557)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 20.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `validateProjectSkills` was 98 lines and
+`runDoctorCommand` was 94 lines, both above the 80-line hard limit.
+After the split, `runDoctorCommand` is 20 lines with cyclomatic
+complexity 3, and `validateProjectSkills` is 24 lines with
+complexity 2. Every new or changed doctor function is within the
+80-line hard limit. `parseDoctorArguments` stays 48 lines and is
+unchanged C4 work outside this family.
+
+| Function                       | Before span | After span | After complexity |
+| ------------------------------ | ----------: | ---------: | ---------------: |
+| `validateProjectSkills`        |          98 |         24 |                2 |
+| `runDoctorCommand`             |          94 |         20 |                3 |
+| `normalizeDoctorScanEntries`   |           — |         12 |                2 |
+| `readOwnedGeneratedSkillPaths` |           — |         19 |                6 |
+| `discoverDoctorSkillDocuments` |           — |         22 |                4 |
+| `validatePlanningArtifacts`    |           — |         20 |                4 |
+| `resolveDoctorCommandContext`  |           — |         32 |                8 |
+| `runDaemonDoctorCommand`       |           — |         20 |                2 |
+| `runDirectDoctorCommand`       |           — |         25 |                2 |
+| `writeDoctorCommandError`      |           — |         21 |                4 |
+
+| File                                            | Before                | After                 |
+| ----------------------------------------------- | --------------------- | --------------------- |
+| `commands/doctor/doctor-command.ts`             | 229 / 236             | 30 / 31               |
+| `commands/doctor/doctor-skill-discovery.ts`     | —                     | 71 / 76               |
+| `commands/doctor/doctor-artifact-validation.ts` | —                     | 93 / 97               |
+| `commands/doctor/doctor-configuration.ts`       | —                     | 89 / 94               |
+| `commands/doctor/doctor-daemon-command.ts`      | —                     | 27 / 28               |
+| `commands/doctor/doctor-direct-command.ts`      | —                     | 35 / 36               |
+| `commands/doctor/doctor-error.ts`               | —                     | 24 / 25               |
+| `commands/doctor/doctor-contracts.ts`           | —                     | 10 / 13               |
+| CLI `src` files / effective / physical          | 113 / 10,820 / 11,470 | 120 / 10,970 / 11,634 |
+
+CLI functions above 80 lines went from 21 to 19. No new quality
+exception was added. No context barrel was added.
+
+### 20.2 Change summary
+
+- Skill discovery keeps backslash normalization, root-prefix stripping,
+  ignored-scan filtering, and sorted entry order.
+- Ownership filtering still validates `skills/**/SKILL.md` and
+  `aif-owned-generated` source-map skills. Project-owned provider
+  skills stay out of skill-set validation. Malformed source-map JSON
+  is still ignored here because metadata validation reports it
+  separately.
+- Planning-artifact validation keeps the previous filename patterns
+  and document order after skill-set validation.
+- Configuration resolution keeps metadata validation before skill
+  validation, skips stored config when `aif-config` is invalid, and
+  keeps profile and adapter precedence: explicit flags, then stored
+  config, then detection or `codex`.
+- Direct doctor still calls `doctorProject` with `dryRun: true` and
+  maps exit codes through `doctorExitCode`. Daemon doctor still
+  requires the paired endpoint and token file, reads the token from
+  that file, and returns the wire `exitCode`.
+- Schema catalog failures stay on doctor stdout with exit 3. Other
+  errors stay on stderr with exit 2. ADR-0010 opt-in, token secrecy,
+  and read-only behavior stay unchanged.
+- `tests/cli-doctor-command.characterization.test.ts` locks skill
+  discovery, ownership filtering, ignored paths, profile and adapter
+  precedence, invalid-config fallback, JSON schema-catalog bytes, and
+  listing-failure mapping.
+
+### 20.3 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                       | File                                                    |
+| ---: | ------------------------------ | ------------------------------------------------------- |
+|  194 | `runMemoryCommand`             | `commands/memory/memory-command.ts`                     |
+|  169 | `runSecurityOperationsCommand` | `commands/security/security-operations-command.ts`      |
+|  159 | `runWorkspaceCommand`          | `commands/workspace/workspace-command.ts`               |
+|  153 | `runProposalCommand`           | `commands/proposal/proposal-command.ts`                 |
+|  141 | `parseWorkspaceFlags`          | `arguments/arguments-workspace-flags.ts`                |
+|  137 | `runSessionCommand`            | `commands/session/session-command.ts`                   |
+|  131 | `runSecurityFindingsCommand`   | `commands/security/security-findings-command.ts`        |
+|  124 | `runAdoptCommand`              | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`        | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`           | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`             | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`          | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`            | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`         | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags`   | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`       | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze`   | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`       | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`               | `commands/rank/rank-command.ts`                         |
+
+### 20.4 Validation on this C4.2 branch
+
+Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
+`refactor/p4-cli-doctor-decomposition`, based on `3f82f5ae`.
+
+| Check                                                        | Result                                                      |
+| ------------------------------------------------------------ | ----------------------------------------------------------- |
+| Doctor command characterization                              | PASS on the unmodified baseline, then unchanged after split |
+| C0–C4.1 doctor, daemon, usage, and dispatch characterization | PASS unchanged                                              |
+| Packed doctor, schema, and live-daemon contracts             | PASS                                                        |
+| Architecture checks                                          | PASS, including CLI daemon import-boundary tests            |
+| `pnpm deps:check`                                            | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                       | PASS on `0fe63e44`: 535 files, 4167 tests passed, 3 skipped |
+| `pnpm docs:build`                                            | PASS                                                        |
+| `pnpm verify:staged`                                         | PASS. Commit hooks checked 18 staged files                  |
+| `git diff --check`                                           | PASS on `0fe63e44`                                          |
+
+### 20.5 What C4.2 does not do
+
+C4.2 does not split the remaining 19 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
