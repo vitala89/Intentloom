@@ -94,10 +94,11 @@ merged as PR #800. P3.L4 extension layout
 merged as PR #801. P3.L5 singleton layout
 merged as PR #802. The P3 gate audit merged as
 [PR #803](https://github.com/vitala89/Intentloom/pull/803)
-on `61860ad0`. P3 is complete. The P4 CLI design is
-proposed in
-[CLI stabilization](../../designs/cli-stabilization/SYSTEM_DESIGN.md)
-and awaits independent review. P4 implementation, P5, P6,
+on `61860ad0`. P3 is complete. The P4 CLI design merged as
+[PR #804](https://github.com/vitala89/Intentloom/pull/804)
+on `58dd242f`. C0 characterization is recorded in
+[CLI stabilization §15](../../designs/cli-stabilization/SYSTEM_DESIGN.md#15-c0-characterization-evidence).
+C1–C5, P5, P6,
 Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -441,8 +442,8 @@ merged as PR #800. P3.L4 extension layout
 merged as PR #801. P3.L5 singleton layout
 merged as PR #802. The P3 gate audit merged as
 PR #803 on `61860ad0`. P3 is complete. The P4 CLI design
-is proposed and awaits independent review. P4
-implementation, P5, P6, Undo U4, Desktop Undo U5,
+merged as PR #804 on `58dd242f`. C0 characterization is
+in review. C1–C5, P5, P6, Undo U4, Desktop Undo U5,
 and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.
 Documented security limitations from earlier slices (including symlink
