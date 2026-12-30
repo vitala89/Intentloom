@@ -1319,8 +1319,9 @@ the implementation handoff.
 `72366ccd3c579f69ed7113f7ce5109817e2c5f38` after
 [PR #802](https://github.com/vitala89/Intentloom/pull/802). The
 evidence matrix is [section 15](#15-p3-gate--final-stabilization-audit).
-The audit pull request still awaits independent review and Owner
-merge.
+The audit merged as
+[PR #803](https://github.com/vitala89/Intentloom/pull/803) on
+`61860ad0`. P3 is complete.
 
 ## 14. What this pull request does not do
 
@@ -1337,8 +1338,8 @@ against remote `main`
 [PR #802](https://github.com/vitala89/Intentloom/pull/802)). This
 section is documentation only. It does not start P4 through P6,
 Undo U4, Desktop Undo U5, AFS-6, Meridian, or a release. The audit
-pull request awaits independent review and Owner merge. This agent
-does not merge it.
+merged as [PR #803](https://github.com/vitala89/Intentloom/pull/803)
+on `61860ad0`. P3 is complete.
 
 ### 15.1 Preflight
 
@@ -1448,4 +1449,4 @@ Documented earlier residuals that this gate does not close: Desktop adoption cra
 
 ### 15.5 What this gate does not do
 
-This audit does not start P4 through P6, Undo U4, Desktop Undo U5, AFS-6, Meridian, or a release. It does not treat skipped Compatibility as passed. Independent review and Owner merge remain.
+This audit does not start P4 through P6, Undo U4, Desktop Undo U5, AFS-6, Meridian, or a release. It does not treat skipped Compatibility as passed. The audit merged as [PR #803](https://github.com/vitala89/Intentloom/pull/803). P3 is complete.

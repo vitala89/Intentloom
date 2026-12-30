@@ -58,6 +58,58 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4 design review corrections
+
+- **Status:** partial. Design corrections on branch;
+  independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p4-cli-stabilization-design`,
+  [PR #804](https://github.com/vitala89/Intentloom/pull/804).
+- **Objective:** Correct the P4 design after independent
+  review. Keep the pull request documentation-only.
+- **Completed:** CR-02 now allows deleting the unused
+  `index.ts` facade. C1 adds `@intentloom/core` and
+  `@intentloom/daemon` as workspace `devDependencies`
+  only. CR-07 and C4 require an Owner-approved section 7
+  exception for every remaining function above 80 lines.
+  No production code changed.
+- **Validation:** Standard `pnpm verify` passed on a
+  fresh Linux Node 22 VM for `1f6b393c` and `f23fa2b8`,
+  and on Darwin Node 22 for `1f6b393c`: 527 files, 4112
+  passed, 3 skipped, schema 16 passed. The design VM
+  still timed out under the full suite. See section 11.
+- **Not completed / risks:** Independent review and Owner
+  approval pending. Do not start C0.
+- **Next first action:** Independent architectural review
+  of [PR #804](https://github.com/vitala89/Intentloom/pull/804).
+  Do not merge or start C0.
+
+### 2026-12-30, P4 CLI stabilization design
+
+- **Status:** partial. Design on branch; independent review
+  pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `docs/p4-cli-stabilization-design`,
+  [PR #804](https://github.com/vitala89/Intentloom/pull/804).
+- **Objective:** Record P3 completion and prepare the P4
+  CLI stabilization design only.
+- **Completed:** Confirmed PR #803 merged as `61860ad0`.
+  Remeasured CLI at 111 files, 10,719 / 11,363, three root
+  files, zero CLI cycles, one daemon relative import, and
+  leftover `doctorExitCode`. Design is
+  [CLI stabilization](docs/designs/cli-stabilization/SYSTEM_DESIGN.md).
+  No production code changed.
+- **Validation:** docs build, boundary, and markdown-link
+  tests passed. `pnpm verify` failed on this VM from 15s
+  unit timeouts and the 10s schema rebuild hook. A 60s
+  diagnostic suite passed 526 files; schema cases were
+  checked on the built CLI. See the design section 11.
+- **Not completed / risks:** Independent review and Owner
+  approval pending. Do not start P4 implementation.
+- **Next first action:** Independent architectural review
+  of [PR #804](https://github.com/vitala89/Intentloom/pull/804).
+  Do not merge or start C0.
+
 ### 2026-12-29, P3 gate Approved Apply planDigest residual
 
 - **Status:** partial. Documentation update on branch; independent
@@ -290,69 +342,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #798](https://github.com/vitala89/Intentloom/pull/798).
   Do not merge or start L2.
-
-### 2026-12-28, P3.R2 test import retargeting
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/test-import-retargeting`,
-  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
-- **Objective:** Retarget test relative validator imports to
-  approved package subpaths after Verify Main on `b73a5fc6`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust on `main`. Governance
-  passed on PR #796. Stage A inventoried 71 live relative
-  sites in 49 files to 13 targets and ran `pnpm typecheck`.
-  Markdown-link tests stayed executable: 14 equivalence
-  cases and both ReDoS checks. Stage B retargeted 70 public
-  sites. Root imports use `@intentloom/validator`.
-  Checker-execution uses
-  `@intentloom/validator/engineering-quality`. The private
-  `markdown-links` import stays. Live relative imports went
-  from 71 to 1. Root names stayed 229. Export keys stayed 22.
-- **Validation:** affected tests 53/488 passed; markdown
-  16 passed; export-surface, topology, and dependency tests
-  passed. `cyclesForRoot` both modes empty; `pnpm deps:check`
-  passed. `pnpm verify` 527/4112 passed, 3 skipped;
-  `pnpm docs:build`; `git diff --check`.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start L1.
-- **Next first action:** Independent review of
-  [PR #797](https://github.com/vitala89/Intentloom/pull/797).
-  Do not merge or start L1.
-
-### 2026-12-28, P3.R1 application import retargeting
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/application-import-retargeting`,
-  [PR #796](https://github.com/vitala89/Intentloom/pull/796).
-- **Objective:** Retarget Application relative validator
-  imports and replace the four private helper imports after
-  Verify Main on `8ab315cc`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust on `main`. Governance
-  passed on PR #795. Stage A inventoried 73 relative sites
-  in 51 files and locked invocation parse messages,
-  precedence, whitespace-only strings, timeoutMs 0, and
-  fail-closed router behavior. Stage B retargeted those
-  imports to approved package subpaths. `isObject` now
-  comes from `@intentloom/validator/engineering-assessment`.
-  `nonEmpty`, `finiteInt`, and `oneOf` are private copies
-  in `neutron-tool-invocation-parse.ts`. Application
-  relative imports into validator `src` went from 73 to 0.
-  Root names stayed 229. Export keys stayed 22. Test
-  consumers stay on relative paths.
-- **Validation:** characterization, router, authorization,
-  topology, and export-surface tests passed.
-  `cyclesForRoot` both modes empty; `pnpm deps:check`
-  passed. `pnpm verify` 527/4112 passed, 3 skipped;
-  `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start R2.
-- **Next first action:** Independent review of
-  [PR #796](https://github.com/vitala89/Intentloom/pull/796).
-  Do not merge or start R2.

@@ -40,7 +40,8 @@ It is history, not current authority.
 
 - [Architecture](architecture/ARCHITECTURE.md) — current structure and ownership.
 - [Packages stabilization](architecture/packages-stabilization/README.md) — phase index for the packages program.
-- [Validator stabilization design](designs/validator-stabilization/SYSTEM_DESIGN.md) — accepted P3 design. The gate audit is recorded against `72366ccd` and awaits review.
+- [Validator stabilization design](designs/validator-stabilization/SYSTEM_DESIGN.md) — accepted P3 design. The gate audit merged in PR #803. P3 is complete.
+- [CLI stabilization design](designs/cli-stabilization/SYSTEM_DESIGN.md) — proposed P4 design. Implementation waits for independent review and Owner approval.
 - [Governance](governance/) — principles, domain language, quality, and agent workflow.
 - [Decisions](decisions/) — accepted ADRs. Historical decisions stay historical.
 - [Roadmap](../ROADMAP.md) and [docs/roadmap/](roadmap/) — current planning. Active plans stay here.

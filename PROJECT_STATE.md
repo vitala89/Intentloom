@@ -1,6 +1,6 @@
 # Intentloom Project State
 
-Last verified: 2026-12-29.
+Last verified: 2026-12-30.
 
 This file is a snapshot of the present state. It is not a log. Session detail
 belongs in [`DUTY_WATCH.md`](DUTY_WATCH.md), pull requests, and design
@@ -37,7 +37,7 @@ coding agents on purpose without instructions, rules, or architecture
 guidance, to observe how agents behave on their own. The current phase tests
 the same agents under written rules, Design First, file and function budgets,
 and the Duty Watch handoff. The packages stabilization program (P1 to P6) fixes the mistakes from the
-first phase and is part of that experiment. P1 and P2 are complete.
+first phase and is part of that experiment. P1, P2, and P3 are complete.
 
 Desktop is in development. The current screens are first sketches that check
 how individual parts work. The final UI and UX design and the design system
@@ -127,7 +127,9 @@ history.
   [PR #801](https://github.com/vitala89/Intentloom/pull/801) on
   `3b57cfb2`. L5 singleton module layout merged as
   [PR #802](https://github.com/vitala89/Intentloom/pull/802) on
-  `72366ccd`. VR-01 through VR-09 hold on that SHA. See the
+  `72366ccd`. VR-01 through VR-09 hold on that SHA. The gate audit
+  merged as [PR #803](https://github.com/vitala89/Intentloom/pull/803)
+  on `61860ad0`. See the
   [validator stabilization design](docs/designs/validator-stabilization/SYSTEM_DESIGN.md)
   gate in section 15.
 
@@ -155,19 +157,16 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P3 final gate audit awaits independent review.**
-   L5 merged as [PR #802](https://github.com/vitala89/Intentloom/pull/802)
-   on `72366ccd`. VR-01 through VR-09 hold on that SHA.
-   The evidence matrix is
-   [validator stabilization §15](docs/designs/validator-stabilization/SYSTEM_DESIGN.md#15-p3-gate--final-stabilization-audit).
-   Verify Main on that SHA succeeded for CodeQL, Ubuntu
-   Node 22, Documentation, and Desktop Rust. Automatic
-   Compatibility did not start and is not treated as
-   passed. [PR #803](https://github.com/vitala89/Intentloom/pull/803)
-   records the audit and does not complete P3 until
-   Owner merge. The Owner stopped the CI-O7 staged
-   migration on 2026-12-25. Full Compatibility stays
-   available by manual dispatch. Local `pnpm verify` on
+1. **P4 CLI design corrections await independent review.**
+   P3 is complete. [PR #803](https://github.com/vitala89/Intentloom/pull/803)
+   merged as `61860ad0`. The P4 design is
+   [CLI stabilization](docs/designs/cli-stabilization/SYSTEM_DESIGN.md).
+   Verify Main on `61860ad0` succeeded for CodeQL, Ubuntu
+   Node 22, and Documentation. Automatic Compatibility did
+   not start and is not treated as passed. Desktop Rust did
+   not run on that docs-only merge. The Owner stopped the
+   CI-O7 staged migration on 2026-12-25. Full Compatibility
+   stays available by manual dispatch. Local `pnpm verify` on
    `pre-push` remains the complete gate. Hosted development
    CI is one Ubuntu Node 22 job plus Governance, CodeQL,
    and existing security protections. Do not start later
@@ -175,15 +174,16 @@ before a new release or implementation milestone is declared complete.
    Governance, and both CodeQL analyses. Actual publication
    stays prohibited until exact-SHA pre-release enforcement
    is implemented and independently verified. Do not start
-   P4 through P6, Undo U4, Desktop Undo U5, or AFS-6 until
-   the Owner asks. Do not merge this audit from this agent.
+   P4 implementation, P5, P6, Undo U4, Desktop Undo U5, or
+   AFS-6 until the Owner asks. Do not merge this design
+   from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **P4** may receive a separate maintainer brief. Do not start it from this
-   file.
+4. **P4 implementation** waits for independent review and Owner approval of
+   the CLI stabilization design. Do not start it from this file.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.
