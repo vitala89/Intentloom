@@ -1,9 +1,10 @@
 # CLI package stabilization
 
-**Status.** Proposed for independent architectural review and Project
-Owner approval. This pull request is documentation only. It does not
-start P4 implementation, P5, P6, Undo U4, Desktop Undo U5, AFS-6, or a
-release.
+**Status.** Design merged as
+[PR #804](https://github.com/vitala89/Intentloom/pull/804) on
+`58dd242f5f769a68d42142eb67aaa8108d1e097c`. The Owner authorized C0
+characterization under this design. C1 through C5, P5, P6, Undo U4,
+Desktop Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
 (2026-12-30, Europe/Berlin), the squash of
@@ -663,3 +664,85 @@ P3 completion in the present-state records. It does not move source,
 add production tests, add a dependency, start C0, change CI policy, or
 merge itself. Implementation waits for independent architectural review
 and Project Owner approval.
+
+## 15. C0 characterization evidence
+
+C0 locks current CLI behavior with tests and documentation only. It
+does not change production code, package dependencies, public APIs,
+timeouts, or CI. Baseline is `main`
+`58dd242f5f769a68d42142eb67aaa8108d1e097c`, the merge of PR #804.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52665300898](https://github.com/vitala89/Intentloom/actions/runs/52665300898)),
+Documentation
+([52665300871](https://github.com/vitala89/Intentloom/actions/runs/52665300871)),
+and CodeQL
+([52665300818](https://github.com/vitala89/Intentloom/actions/runs/52665300818)).
+Governance runs on pull requests, not on the merge commit. Desktop
+Rust did not run on that docs-only merge. Automatic Compatibility did
+not start and is not treated as passed.
+
+### 15.1 Coverage matrix
+
+| Contract                            | Existing evidence                                                          | C0 addition                                                                                               |
+| ----------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Packed `--help`, `help`, empty argv | Packed help exit 0 in publish-readiness; built help exit 0 in sync process | Exact frozen usage stdout, empty stderr, exit 0                                                           |
+| Packed `--version`                  | Trimmed `1.0.2` in packed adoption, adapter, publish, and sync tests       | Exact `1.0.2\n` stdout, empty stderr, exit 0                                                              |
+| Unknown command                     | Family unknown-command exit 2                                              | Packed and in-process usage on stderr, empty stdout, exit 2                                               |
+| Doctor JSON keys and pretty print   | Finding codes and exit codes in doctor and packed adoption tests           | Top-level key order `changes`, `diagnostics`, `findings`, `errors` and finding key order                  |
+| Human doctor output                 | Healthy output contains `installation-healthy`                             | Exact healthy and unhealthy human lines for a temp fixture                                                |
+| `doctorExitCode` 0 or 3             | Diagnostics, adoption, and specialized-pack tests                          | Severity table: empty, info, warning map to 0; any error maps to 3                                        |
+| Direct versus daemon doctor         | `tests/daemon.test.ts` JSON equivalence                                    | Daemon JSON key order `protocolVersion`, `findings`, `diagnostics`, `exitCode`                            |
+| Daemon opt-in and token file        | Paired flags, missing token, short token, auth failure                     | Raw `--daemon-token` rejected; token-file alone rejected; empty token file too short; token bytes omitted |
+| No daemon start or mutation         | Doctor dry-run and packed doctor snapshot tests                            | Absent daemon fails with `daemon connection failed` and creates no endpoint                               |
+| Schema and malformed argv           | `tests/cli-schema.process.test.ts`; doctor unknown option                  | Missing `--root` value exits 2 before the operation                                                       |
+
+The frozen usage bytes live in
+`tests/fixtures/cli/dispatch-usage.txt`. Packed process help and
+unknown-command stderr must match that fixture, including the trailing
+newline added by the process adapter.
+
+### 15.2 Residual gaps
+
+- C0 does not recharacterize every command route. Existing command
+  tests remain the route evidence.
+- Direct human doctor includes remediation. Daemon human doctor omits
+  it. ADR-0010 equivalence stays on the content-safe JSON fields.
+- Packed live-daemon success is not added here. The packed process
+  timeout stays at the existing 5s Linux budget. In-process daemon
+  doctor covers success and equivalence; packed coverage keeps the
+  absent-daemon failure and the no-start guarantee.
+- Existing missing-token tests still match `ENOENT` or `no such file`
+  rather than one host-specific message.
+- `tests/cli-schema.process.test.ts` rebuilds in `beforeAll` with a
+  10s hook timeout. A loaded full-suite run can skip those 16 tests.
+  An isolated default-timeout rerun is required before treating them
+  as passed. C0 does not change that timeout.
+
+### 15.3 Validation on this C0 branch
+
+Environment: Linux cloud VM, Node v22.23.4, pnpm 10.12.4. Working tree
+is the C0 branch based on `58dd242f`.
+
+| Check                                                       | Result                                                                                                                                                                                                                                                                                                               |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New characterization and packed-process tests               | PASS. 24 tests in the first isolated run; later focused run 15 files, 216 passed, 2 skipped                                                                                                                                                                                                                          |
+| Existing doctor, daemon, packed, schema, architecture tests | PASS in the focused run above. Isolated schema later FAIL: hook timed out at 10s while `pnpm build` measured 11962ms                                                                                                                                                                                                 |
+| `pnpm deps:check`                                           | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                                                                                                                                                                                      |
+| Architecture tests                                          | PASS                                                                                                                                                                                                                                                                                                                 |
+| `pnpm docs:build`                                           | PASS                                                                                                                                                                                                                                                                                                                 |
+| Documentation-boundary tests                                | PASS                                                                                                                                                                                                                                                                                                                 |
+| `pnpm format:check`                                         | PASS inside `pnpm verify`                                                                                                                                                                                                                                                                                            |
+| Standard `pnpm verify`                                      | FAIL three times on this VM. First: 4 failed files, 4112 passed, 23 skipped. Second: 5 failed files, 4115 passed, 19 skipped. Third: 3 failed files, 4116 passed, 19 skipped. Failures were 15s unit timeouts, the 10s schema hook, one packed daemon test later removed, and one evidence-checker cancellation race |
+| Isolated reruns of the unrelated unit failures              | PASS for `existing-project-adoption-apply-immediate-stale.test.ts` and `evidence-checker.test.ts`                                                                                                                                                                                                                    |
+| `pnpm verify:staged`                                        | PASS for tracked file names. Staged quality ran on 0 files before commit                                                                                                                                                                                                                                             |
+| `git diff --check`                                          | PASS                                                                                                                                                                                                                                                                                                                 |
+
+The failed `pnpm verify` runs are not treated as passed. C0 does not
+raise timeouts. A later suitable environment must rerun the standard
+gate, including the 16 schema tests.
+
+### 15.4 What C0 does not do
+
+C0 does not start C1 through C5, move `doctorExitCode`, retarget the
+daemon import, delete the CLI facade, split functions, or complete P4.

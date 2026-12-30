@@ -58,6 +58,31 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4.C0 CLI behavior characterization
+
+- **Status:** partial. Characterization on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `test/p4-cli-characterization`.
+- **Objective:** Lock current CLI behavior with characterization
+  tests before any P4 production refactor.
+- **Completed:** Confirmed PR #804 merged as `58dd242f`.
+  Verify Main on that SHA succeeded for CodeQL, Ubuntu
+  Node 22, and Documentation. Added missing help, version,
+  unknown-command, doctor output, `doctorExitCode`, and
+  daemon opt-in characterization. No production code changed.
+  Evidence is
+  [CLI stabilization §15](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#15-c0-characterization-evidence).
+- **Validation:** Focused characterization tests passed.
+  `pnpm deps:check`, docs build, and architecture tests
+  passed. Standard `pnpm verify` failed on this VM from
+  timeouts. Isolated schema later failed: build 11962ms
+  against the 10s hook. See section 15.3.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C1–C5.
+- **Next first action:** Independent review of the C0 pull
+  request. Do not merge or start C1.
+
 ### 2026-12-30, P4 design review corrections
 
 - **Status:** partial. Design corrections on branch;
@@ -310,35 +335,3 @@ month, newest first. They are history, not current authority.
   start L2 until the Owner authorizes it.
 - **Next first action:** Wait for Owner authorization of
   P3.L2. Do not start L2 from this handoff.
-
-### 2026-12-29, P3.L1 foundation module layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-foundation-layout`,
-  [PR #798](https://github.com/vitala89/Intentloom/pull/798).
-- **Objective:** Move the twelve foundation and related
-  contract modules into section 4 directories after
-  Verify Main on `c04b2117`.
-- **Completed:** Confirmed CodeQL, Ubuntu Node 22, and
-  Documentation on `main`. Governance passed on PR #797.
-  Desktop Rust did not run on that SHA. After review,
-  Stage A was reproduced on `c04b2117` and committed
-  before the production move. It recorded 12 root
-  modules, one incoming re-export from `inception.ts`,
-  and the internal foundation edges. Stage B used
-  `git mv`, retargeted those edges, and removed the
-  twelve corresponding `loose-file` rows. Root
-  TypeScript files besides `index.ts` went from 40 to 28. Root names stayed 229. Export keys stayed 22.
-- **Validation:** typecheck; contract, export-surface,
-  topology, and dependency tests passed. `cyclesForRoot`
-  both modes empty; `pnpm deps:check` passed.
-  `pnpm verify` 527/4112 passed, 3 skipped;
-  `pnpm docs:build`; `pnpm verify:staged`;
-  `git diff --check`.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start L2.
-- **Next first action:** Independent review of
-  [PR #798](https://github.com/vitala89/Intentloom/pull/798).
-  Do not merge or start L2.

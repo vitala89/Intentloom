@@ -157,33 +157,33 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4 CLI design corrections await independent review.**
-   P3 is complete. [PR #803](https://github.com/vitala89/Intentloom/pull/803)
-   merged as `61860ad0`. The P4 design is
-   [CLI stabilization](docs/designs/cli-stabilization/SYSTEM_DESIGN.md).
-   Verify Main on `61860ad0` succeeded for CodeQL, Ubuntu
-   Node 22, and Documentation. Automatic Compatibility did
-   not start and is not treated as passed. Desktop Rust did
-   not run on that docs-only merge. The Owner stopped the
-   CI-O7 staged migration on 2026-12-25. Full Compatibility
-   stays available by manual dispatch. Local `pnpm verify` on
-   `pre-push` remains the complete gate. Hosted development
-   CI is one Ubuntu Node 22 job plus Governance, CodeQL,
-   and existing security protections. Do not start later
-   CI-O7 stages. Protect main requires `Ubuntu Node 22`,
-   Governance, and both CodeQL analyses. Actual publication
-   stays prohibited until exact-SHA pre-release enforcement
-   is implemented and independently verified. Do not start
-   P4 implementation, P5, P6, Undo U4, Desktop Undo U5, or
-   AFS-6 until the Owner asks. Do not merge this design
+1. **P4.C0 CLI characterization awaits independent review.**
+   P3 is complete. The P4 design merged as
+   [PR #804](https://github.com/vitala89/Intentloom/pull/804) on
+   `58dd242f`. Verify Main on that SHA succeeded for CodeQL,
+   Ubuntu Node 22, and Documentation. Automatic Compatibility
+   did not start and is not treated as passed. Desktop Rust
+   did not run on that docs-only merge. C0 evidence is
+   [CLI stabilization §15](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#15-c0-characterization-evidence).
+   The Owner stopped the CI-O7 staged migration on 2026-12-25.
+   Full Compatibility stays available by manual dispatch. Local
+   `pnpm verify` on `pre-push` remains the complete gate.
+   Hosted development CI is one Ubuntu Node 22 job plus
+   Governance, CodeQL, and existing security protections. Do
+   not start later CI-O7 stages. Protect main requires
+   `Ubuntu Node 22`, Governance, and both CodeQL analyses.
+   Actual publication stays prohibited until exact-SHA
+   pre-release enforcement is implemented and independently
+   verified. Do not start C1–C5, P5, P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge C0
    from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **P4 implementation** waits for independent review and Owner approval of
-   the CLI stabilization design. Do not start it from this file.
+4. **P4 C1–C5** wait for independent review and Owner merge of C0.
+   Do not start them from this file.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.
