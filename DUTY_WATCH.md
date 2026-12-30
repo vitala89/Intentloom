@@ -58,6 +58,30 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4.C2 doctor exit-code ownership
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-doctor-exit-code`.
+- **Objective:** Move `doctorExitCode` from application into
+  the CLI doctor context with the same `0 | 3` mapping.
+- **Completed:** Confirmed PR #806 merged as `28025c20`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Moved the function to
+  `commands/doctor/doctor-exit-code.ts`, retargeted CLI and
+  test imports, removed the application export, and removed
+  the obsolete terminal-boundary exception. Evidence is
+  [CLI stabilization §17](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#17-c2-doctor-exit-code-ownership-evidence).
+- **Validation:** C0 characterization assertions, packed
+  doctor, architecture checks, and `pnpm deps:check`
+  passed. Exact-SHA `pnpm verify` on `0ab2d902` passed:
+  533 files, 4143 tests, 3 skipped. See section 17.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C3–C5.
+- **Next first action:** Independent review of the C2 pull
+  request. Do not merge or start C3.
+
 ### 2026-12-30, P4.C1 CLI dependency boundaries
 
 - **Status:** partial. Implementation on branch; independent
@@ -306,32 +330,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #801](https://github.com/vitala89/Intentloom/pull/801).
   Do not merge or start L5.
-
-### 2026-12-29, P3.L3 harness module layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `cursor/validator-harness-layout-8008`,
-  [PR #800](https://github.com/vitala89/Intentloom/pull/800).
-- **Objective:** Move the six harness modules into
-  `harness/` after Verify Main on `bc614c90`.
-- **Completed:** Confirmed PR #799 merged as `bc614c90`
-  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Stage A recorded the
-  six root modules and their edges. Stage B used
-  `git mv`, retargeted those edges, and removed the six
-  corresponding `loose-file` rows. Root TypeScript files
-  besides `index.ts` went from 24 to 18. Root names
-  stayed 229. Export keys stayed 22.
-- **Validation:** typecheck; harness, foundation,
-  export-surface, topology, parser-security, and
-  markdown-link tests passed. `cyclesForRoot` both modes
-  empty; `pnpm deps:check` passed. `pnpm verify`,
-  `pnpm docs:build`, `pnpm verify:staged`, and
-  `git diff --check` passed.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start L4.
-- **Next first action:** Independent review of
-  [PR #800](https://github.com/vitala89/Intentloom/pull/800).
-  Do not merge or start L4.

@@ -4,8 +4,10 @@
 [PR #804](https://github.com/vitala89/Intentloom/pull/804) on
 `58dd242f5f769a68d42142eb67aaa8108d1e097c`. C0 merged as
 [PR #805](https://github.com/vitala89/Intentloom/pull/805) on
-`edfb9802f314f407122ff71425bce389019da810`. The Owner authorized C1.
-C2 through C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
+`edfb9802f314f407122ff71425bce389019da810`. C1 merged as
+[PR #806](https://github.com/vitala89/Intentloom/pull/806) on
+`28025c206221577124d4444ea7820fca2f3ccd4e`. The Owner authorized C2.
+C3 through C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
 release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
@@ -811,3 +813,79 @@ Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Exact SHA
 
 C1 does not start C2 through C5, move `doctorExitCode`, delete the
 CLI facade, split functions, publish, or complete P4.
+
+## 17. C2 doctor exit-code ownership evidence
+
+C2 moves `doctorExitCode` from application into the CLI doctor
+context. It keeps the same `0 | 3` mapping, retargets CLI and test
+imports, removes the application export, and removes the obsolete
+application terminal-boundary exception. It does not delete the CLI
+facade, split functions, change daemon doctor wire mapping, change CI,
+or complete P4. Baseline is `main`
+`28025c206221577124d4444ea7820fca2f3ccd4e`, the merge of PR #806.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52814744504](https://github.com/vitala89/Intentloom/actions/runs/52814744504)),
+Documentation
+([52814744587](https://github.com/vitala89/Intentloom/actions/runs/52814744587)),
+CodeQL
+([52814744683](https://github.com/vitala89/Intentloom/actions/runs/52814744683)),
+and Desktop Rust
+([52814744725](https://github.com/vitala89/Intentloom/actions/runs/52814744725)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 17.1 Consumer inventory
+
+| Consumer                                             | Previous import               | C2 action                                        |
+| ---------------------------------------------------- | ----------------------------- | ------------------------------------------------ |
+| `packages/cli/src/commands/doctor/doctor-command.ts` | `@intentloom/application`     | Import `./doctor-exit-code.js`                   |
+| `tests/doctor-exit-code.characterization.test.ts`    | application barrel            | Retarget to the CLI module; assertions unchanged |
+| `tests/doctor-diagnostics.test.ts`                   | application barrel            | Retarget import                                  |
+| `tests/adoption-apply.test.ts`                       | application barrel            | Retarget import                                  |
+| `tests/adoption-fixtures.test.ts`                    | application barrel            | Retarget import                                  |
+| `tests/extension-health.test.ts`                     | `@intentloom/application`     | Retarget import                                  |
+| specialized-pack doctor characterization tests       | `@intentloom/application`     | Retarget import                                  |
+| Application barrel and lifecycle contracts           | declaration and re-export     | Remove the function and export                   |
+| Terminal-boundary checker                            | allowlisted application sites | Remove the exception                             |
+| Daemon doctor handlers                               | inline `0 \| 3` mapping       | Unchanged                                        |
+
+No remaining production consumer needs the application export.
+Daemon, MCP, and Desktop do not import `doctorExitCode`. Application
+does not import CLI source.
+
+### 17.2 Change summary
+
+- New CLI module
+  `packages/cli/src/commands/doctor/doctor-exit-code.ts` owns
+  `doctorExitCode`. The mapping remains: any `error` finding returns
+  `3`; otherwise `0`.
+- Application `src/index.ts` is now 345 / 346 after removing the
+  export. Lifecycle contracts keep `DoctorPlan` and related types.
+- CLI source is 112 files, 10,725 effective lines, and 11,370
+  physical lines. The new module is 6 / 7.
+- Architecture tests now reject a remaining application
+  `doctorExitCode` declaration or barrel re-export.
+
+### 17.3 Validation on this C2 branch
+
+Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Exact SHA
+`0ab2d9028c518f7077dc76860ad738647ae28677` on
+`refactor/p4-cli-doctor-exit-code`, based on `28025c20`.
+
+| Check                                   | Result                                                      |
+| --------------------------------------- | ----------------------------------------------------------- |
+| C0 characterization assertions          | PASS unchanged                                              |
+| Packed doctor and live-daemon contracts | PASS                                                        |
+| Packed npm and pnpm installation        | PASS                                                        |
+| Architecture ratchet                    | PASS, including the new application rejection tests         |
+| `pnpm deps:check`                       | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                  | PASS on `0ab2d902`: 533 files, 4143 tests passed, 3 skipped |
+| `pnpm docs:build`                       | PASS on `0ab2d902`                                          |
+| `pnpm verify:staged`                    | PASS. Commit hooks checked 32 staged files                  |
+| `git diff --check`                      | PASS on `0ab2d902`                                          |
+
+### 17.4 What C2 does not do
+
+C2 does not start C3 through C5, delete the CLI facade, split
+functions, publish, or complete P4.
