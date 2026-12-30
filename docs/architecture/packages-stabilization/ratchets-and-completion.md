@@ -121,7 +121,8 @@ P3.L5 singleton layout merged as PR #802. The P3 gate
 audit merged as PR #803 on `61860ad0`. P3 is complete.
 The P4 CLI design merged as PR #804 on `58dd242f`. C0
 merged as PR #805 on `edfb9802`. C1 merged as PR #806 on
-`28025c20`. C2 is in review. C3–C5, P5, P6, Undo U4,
+`28025c20`. C2 merged as PR #807 on `25a958c9`. C3 is in
+review. C4–C5, P5, P6, Undo U4,
 Desktop Undo U5, and AFS-6 stay unstarted.
 
 ## 15. What this PR does not do

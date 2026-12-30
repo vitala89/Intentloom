@@ -1,6 +1,9 @@
 import { resolve } from "node:path";
 import { runCli } from "../../packages/cli/src/dispatch/dispatch-command.js";
-import type { TransactionStage } from "../../packages/cli/src/index.js";
+import type {
+  TransactionOptions,
+  TransactionStage,
+} from "../../packages/application/src/generated-file/transaction-contracts.js";
 
 const failAt = process.env.AIF_TEST_FAIL_AT as TransactionStage | undefined;
 const rollbackFailPaths = (process.env.AIF_TEST_ROLLBACK_PATHS ?? "")
@@ -12,9 +15,7 @@ const corruptAfterFinalization =
         root,
         fileSystem,
       }: Parameters<
-        NonNullable<
-          import("../../packages/cli/src/index.js").TransactionOptions["corruptAfterFinalization"]
-        >
+        NonNullable<TransactionOptions["corruptAfterFinalization"]>
       >[0]) => {
         await fileSystem.write(
           resolve(root, ".aif/manifest.lock.json"),

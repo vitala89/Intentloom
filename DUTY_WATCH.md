@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-30, P4.C3 CLI compatibility facade removal
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-remove-compatibility-facade`.
+- **Objective:** Retarget remaining facade consumers and
+  delete the unused CLI compatibility facade.
+- **Completed:** Confirmed PR #807 merged as `25a958c9`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Retargeted
+  `cli-fault-runner.ts` to application transaction types,
+  updated the two path fixtures, and deleted
+  `packages/cli/src/index.ts`. Remaining CLI root files
+  are `bin.ts` and `cli-entry.ts`. Evidence is
+  [CLI stabilization §18](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#18-c3-compatibility-facade-removal-evidence).
+- **Validation:** C0 characterization, transaction
+  rollback, packed-process, architecture checks, and
+  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
+  `0b280fe1` passed: 533 files, 4143 tests, 3 skipped.
+  See section 18.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4–C5.
+- **Next first action:** Independent review of the C3
+  pull request. Do not merge or start C4.
+
 ### 2026-12-30, P4.C2 doctor exit-code ownership
 
 - **Status:** partial. Implementation on branch; independent
@@ -301,32 +327,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #802](https://github.com/vitala89/Intentloom/pull/802).
   Do not merge or start P4.
-
-### 2026-12-29, P3.L4 extension module layout
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/validator-extension-layout`,
-  [PR #801](https://github.com/vitala89/Intentloom/pull/801).
-- **Objective:** Move the eight extension modules into
-  `extension/` after Verify Main on `487bcfa0`.
-- **Completed:** Confirmed PR #800 merged as `487bcfa0`
-  and Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Stage A recorded the
-  eight root modules and their edges. Stage B used
-  `git mv`, retargeted those edges, and removed the eight
-  corresponding `loose-file` rows. Root TypeScript files
-  besides `index.ts` went from 18 to 10. Root names
-  stayed 229. Export keys stayed 22.
-- **Validation:** typecheck; extension, sandbox, update,
-  external-skill-import, export-surface, topology,
-  parser-security, and markdown-link tests passed.
-  `cyclesForRoot` both modes empty; `pnpm deps:check`
-  passed. `pnpm verify`, `pnpm docs:build`,
-  `pnpm verify:staged`, and `git diff --check` passed.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start L5.
-- **Next first action:** Independent review of
-  [PR #801](https://github.com/vitala89/Intentloom/pull/801).
-  Do not merge or start L5.

@@ -157,14 +157,14 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4.C2 doctor exit-code ownership awaits independent review.**
-   P3 is complete. C1 merged as
-   [PR #806](https://github.com/vitala89/Intentloom/pull/806) on
-   `28025c20`. Verify Main on that SHA succeeded for CodeQL,
+1. **P4.C3 CLI compatibility facade removal awaits independent review.**
+   P3 is complete. C2 merged as
+   [PR #807](https://github.com/vitala89/Intentloom/pull/807) on
+   `25a958c9`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Automatic
    Compatibility did not start and is not treated as passed.
-   C2 evidence is
-   [CLI stabilization §17](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#17-c2-doctor-exit-code-ownership-evidence).
+   C3 evidence is
+   [CLI stabilization §18](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#18-c3-compatibility-facade-removal-evidence).
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate.
@@ -174,15 +174,15 @@ before a new release or implementation milestone is declared complete.
    `Ubuntu Node 22`, Governance, and both CodeQL analyses.
    Actual publication stays prohibited until exact-SHA
    pre-release enforcement is implemented and independently
-   verified. Do not start C3–C5, P5, P6, Undo U4, Desktop
-   Undo U5, or AFS-6 until the Owner asks. Do not merge C2
+   verified. Do not start C4–C5, P5, P6, Undo U4, Desktop
+   Undo U5, or AFS-6 until the Owner asks. Do not merge C3
    from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **P4 C3–C5** wait for independent review and Owner merge of C2.
+4. **P4 C4–C5** wait for independent review and Owner merge of C3.
    Do not start them from this file.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
