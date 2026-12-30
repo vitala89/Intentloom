@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Characterization on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `test/p4-cli-characterization`.
+- **Branch / PR:** `test/p4-cli-characterization`,
+  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
 - **Objective:** Lock current CLI behavior with characterization
   tests before any P4 production refactor.
 - **Completed:** Confirmed PR #804 merged as `58dd242f`.
@@ -79,8 +80,9 @@ month, newest first. They are history, not current authority.
   VM are not treated as passed. See section 15.3.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C1–C5.
-- **Next first action:** Independent review of the C0 pull
-  request. Do not merge or start C1.
+- **Next first action:** Independent review of
+  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
+  Do not merge or start C1.
 
 ### 2026-12-30, P4 design review corrections
 
