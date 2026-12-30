@@ -6,8 +6,10 @@
 [PR #805](https://github.com/vitala89/Intentloom/pull/805) on
 `edfb9802f314f407122ff71425bce389019da810`. C1 merged as
 [PR #806](https://github.com/vitala89/Intentloom/pull/806) on
-`28025c206221577124d4444ea7820fca2f3ccd4e`. The Owner authorized C2.
-C3 through C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
+`28025c206221577124d4444ea7820fca2f3ccd4e`. C2 merged as
+[PR #807](https://github.com/vitala89/Intentloom/pull/807) on
+`25a958c9f4132373c1c8e47dc2ef17e9edeaf87c`. The Owner authorized C3.
+C4 through C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
 release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
@@ -889,3 +891,80 @@ Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Exact SHA
 
 C2 does not start C3 through C5, delete the CLI facade, split
 functions, publish, or complete P4.
+
+## 18. C3 compatibility facade removal evidence
+
+C3 retargets the remaining facade consumers and deletes
+`packages/cli/src/index.ts`. It does not add a replacement barrel,
+change the packed CLI binary or package exports, split functions,
+change CI, or complete P4. Baseline is `main`
+`25a958c9f4132373c1c8e47dc2ef17e9edeaf87c`, the merge of PR #807.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52819291290](https://github.com/vitala89/Intentloom/actions/runs/52819291290)),
+Documentation
+([52819291470](https://github.com/vitala89/Intentloom/actions/runs/52819291470)),
+CodeQL
+([52819291248](https://github.com/vitala89/Intentloom/actions/runs/52819291248)),
+and Desktop Rust
+([52819291557](https://github.com/vitala89/Intentloom/actions/runs/52819291557)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 18.1 Consumer inventory
+
+| Consumer                                          | Previous reference                                            | C3 action                                                                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `tests/fixtures/cli-fault-runner.ts`              | type import and dynamic import of `packages/cli/src/index.js` | Import `TransactionStage` and `TransactionOptions` from `packages/application/src/generated-file/transaction-contracts.ts` |
+| `tests/desktop-workflow-trigger-coverage.test.ts` | `cli-only` path `packages/cli/src/index.ts`                   | Retarget to remaining root file `packages/cli/src/bin.ts`; native assertions unchanged                                     |
+| `tests/compatibility-event-class.test.ts`         | mixed docs and `packages/cli/src/index.ts`                    | Retarget to `packages/cli/src/bin.ts`; fail-closed assertions unchanged                                                    |
+| Packed CLI                                        | `bin.intentloom` → `dist/intentloom.cjs`                      | Unchanged. Build entry remains `packages/cli/src/bin.ts`                                                                   |
+| Application, daemon, MCP, Desktop                 | Do not import the CLI facade                                  | Unchanged                                                                                                                  |
+
+Inventory of `packages/cli/src/index.ts`, `packages/cli/src/index.js`,
+and `cli/src/index` found no remaining live import, type import, or
+dynamic import after the retarget. Historical design and baseline
+records still name the deleted facade as earlier evidence.
+
+### 18.2 Change summary
+
+- `packages/cli/src/index.ts` is deleted. No replacement barrel.
+- CLI root files are `bin.ts` and `cli-entry.ts`. That satisfies CR-02:
+  AFS-7 command and context directories stay, the deepest directory
+  below `src/` stays within three, and no new context barrel or naming
+  exception is added.
+- CLI source is 111 files, 10,724 effective lines, and 11,367
+  physical lines.
+- Public `exports` remain only `./package.json`. Packed `files`,
+  binary name, and bundled `dist/intentloom.cjs` stay unchanged.
+- Application still does not import CLI source.
+
+### 18.3 Validation on this C3 branch
+
+Environment: Linux cloud VM, Node v24.24.0, pnpm 10.12.4. Exact SHA
+`0b280fe11ef74fe6ca4b94a2c76b15aee4398e86` on
+`refactor/p4-cli-remove-compatibility-facade`, based on `25a958c9`.
+
+| Check                                                     | Result                                                      |
+| --------------------------------------------------------- | ----------------------------------------------------------- |
+| C0 characterization assertions                            | PASS unchanged                                              |
+| Transaction rollback process tests                        | PASS. `tests/cli-sync.process.test.ts`                      |
+| Packed doctor, schema, adapter, and live-daemon contracts | PASS                                                        |
+| Packed npm and pnpm installation                          | PASS. `tests/package-publish-readiness.test.ts`             |
+| Path-fixture architecture and compatibility tests         | PASS                                                        |
+| Architecture checks                                       | PASS, including daemon-import and terminal-boundary tests   |
+| `pnpm deps:check`                                         | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                    | PASS on `0b280fe1`: 533 files, 4143 tests passed, 3 skipped |
+| `pnpm docs:build`                                         | PASS on `0b280fe1`                                          |
+| `pnpm verify:staged`                                      | PASS. Commit hooks checked 3 staged files                   |
+| `git diff --check`                                        | PASS on `0b280fe1`                                          |
+
+The first packed-process attempt failed because this VM checkout had
+not reinstalled workspace links after C1 added `@intentloom/core`.
+`pnpm install --frozen-lockfile` restored those links. The failed
+attempt is not treated as passed.
+
+### 18.4 What C3 does not do
+
+C3 does not start C4 or C5, split functions, change CI policy,
+publish, or complete P4.
