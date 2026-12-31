@@ -16,8 +16,10 @@
 [PR #810](https://github.com/vitala89/Intentloom/pull/810) on
 `c550abd93cc27fba2311a2d1de61dcace2c11063`. C4.3 merged as
 [PR #811](https://github.com/vitala89/Intentloom/pull/811) on
-`2fefbe88ac4529d124800450c0ee92bf35176c73`. The Owner authorized
-C4.4. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
+`2fefbe88ac4529d124800450c0ee92bf35176c73`. C4.4 merged as
+[PR #812](https://github.com/vitala89/Intentloom/pull/812) on
+`65a7947d2bdc0929959c6c924cf3fc676046ade5`. The Owner authorized
+C4.5. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
 Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
@@ -1508,4 +1510,170 @@ Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
 ### 22.5 What C4.4 does not do
 
 C4.4 does not split the remaining 17 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 23. C4.5 security command decomposition evidence
+
+C4.5 splits `runSecurityOperationsCommand` and
+`runSecurityFindingsCommand` in
+`packages/cli/src/commands/security/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `65a7947d2bdc0929959c6c924cf3fc676046ade5`, the merge of
+PR #812.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52876423904](https://github.com/vitala89/Intentloom/actions/runs/52876423904)),
+Documentation
+([52876423800](https://github.com/vitala89/Intentloom/actions/runs/52876423800)),
+CodeQL
+([52876423722](https://github.com/vitala89/Intentloom/actions/runs/52876423722)),
+and Desktop Rust
+([52876423739](https://github.com/vitala89/Intentloom/actions/runs/52876423739)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 23.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runSecurityOperationsCommand` was 169 lines
+with cyclomatic complexity 36, and `runSecurityFindingsCommand` was
+131 lines with complexity 35, both above the 80-line hard limit.
+After the split, those routers are 14 and 15 lines with complexity 7. Every new or changed security-command function is within the
+80-line hard limit. `runSecurityAcceptRiskCommand` is complexity 12,
+above the preferred 10 and below the review threshold 15.
+`parseSecurityArguments` stays 56 lines and is unchanged C4 work
+outside this family.
+
+| Function                              | Before span | After span | After complexity |
+| ------------------------------------- | ----------: | ---------: | ---------------: |
+| `runSecurityOperationsCommand`        |         169 |         14 |                7 |
+| `runSecurityFindingsCommand`          |         131 |         15 |                7 |
+| `runSecurityScanCommand`              |           — |         31 |                4 |
+| `runSecurityBaselineCommand`          |           — |         37 |                8 |
+| `runSecurityPolicyCommand`            |           — |         18 |                3 |
+| `runSecuritySandboxCommand`           |           — |         10 |                7 |
+| `runSecuritySandboxPolicyCommand`     |           — |         27 |                3 |
+| `runSecuritySandboxEvaluationCommand` |           — |         26 |                6 |
+| `runSecurityAuditCommand`             |           — |         30 |                5 |
+| `runSecurityImportCommand`            |           — |         28 |                4 |
+| `runSecurityCoverageCommand`          |           — |         22 |                4 |
+| `runSecurityDismissCommand`           |           — |         25 |                9 |
+| `runSecurityAcceptRiskCommand`        |           — |         26 |               12 |
+| `runSecurityListCommand`              |           — |         32 |                4 |
+
+| File                                                       | Before                | After                 |
+| ---------------------------------------------------------- | --------------------- | --------------------- |
+| `commands/security/security-operations-command.ts`         | 186 / 196             | 22 / 26               |
+| `commands/security/security-findings-command.ts`           | 149 / 159             | 24 / 28               |
+| `commands/security/security-contracts.ts`                  | 3 / 5                 | 14 / 17               |
+| `commands/security/security-scan-command.ts`               | —                     | 38 / 40               |
+| `commands/security/security-baseline-command.ts`           | —                     | 45 / 46               |
+| `commands/security/security-policy-command.ts`             | —                     | 23 / 24               |
+| `commands/security/security-sandbox-command.ts`            | —                     | 16 / 17               |
+| `commands/security/security-sandbox-policy-command.ts`     | —                     | 32 / 33               |
+| `commands/security/security-sandbox-evaluation-command.ts` | —                     | 31 / 32               |
+| `commands/security/security-audit-command.ts`              | —                     | 35 / 36               |
+| `commands/security/security-import-command.ts`             | —                     | 35 / 36               |
+| `commands/security/security-coverage-command.ts`           | —                     | 27 / 28               |
+| `commands/security/security-dismiss-command.ts`            | —                     | 31 / 32               |
+| `commands/security/security-accept-risk-command.ts`        | —                     | 32 / 33               |
+| `commands/security/security-list-command.ts`               | —                     | 39 / 42               |
+| CLI `src` files / effective / physical                     | 133 / 11,285 / 11,987 | 145 / 11,391 / 12,097 |
+
+CLI functions above 80 lines went from 17 to 15. No new quality
+exception was added. No context barrel was added.
+
+### 23.2 Change summary
+
+- Command routing, parse-then-catalog validation order, and
+  findings-versus-operations dispatch stay the same.
+- After catalog validation, filesystem is resolved before root,
+  matching the original initialization order.
+- Findings and operations routers return the matched handler
+  without awaiting an unmatched route.
+  `tests/cli-security-route-timing.characterization.test.ts` locks
+  that list and scan start in the same turn after catalog
+  validation.
+- SARIF import still requires `--file`, then `resolveWithin(root,
+filePath)`, then existence, read, and application import.
+- Baseline `update` still wins over check. Bare baseline remains
+  check. Check still returns the application `exitCode`.
+- Sandbox `policy` and `check` stay aliases. `validate` and `eval`
+  stay aliases and still default `--path` to `src/app.ts`.
+  `security sandbox --root PATH` and unknown sandbox actions still
+  exit 0 with empty stdout.
+- Audit and `verify` stay aliases. Exit 0 still requires health
+  score at least 80 and no failed invariant.
+- Dismiss and accept-risk still prefer `--id`, still fall back to a
+  non-flag `args[2]`, and still apply the existing default reason
+  and approver. The parser still rejects a bare positional finding
+  ID.
+- List still casts `--severity` and `--state` without enum
+  validation.
+- JSON output remains `JSON.stringify(..., null, 2)`. Human text
+  bytes for the characterized routes stay unchanged.
+- `tests/cli-security-operations.characterization.test.ts` and
+  `tests/cli-security-findings.characterization.test.ts` lock exact
+  human bytes, pretty JSON, aliases, defaults, and failure paths.
+
+### 23.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: SARIF import still confines `--file` with
+  `resolveWithin` before any read. Traversal still fails closed
+  with `path escapes the supplied root`.
+- Application and Core stay the owners of finding storage, baseline
+  updates, dismissal, risk acceptance, sandbox evaluation, and
+  continuous audit. The CLI still renders and maps exit codes.
+- No permission, policy, or public-contract change.
+- Residual: the existing sandbox `--root` silent-success quirk,
+  unknown sandbox action success, and unvalidated list filters
+  remain as characterized compatibility behavior.
+
+### 23.4 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  159 | `runWorkspaceCommand`        | `commands/workspace/workspace-command.ts`               |
+|  153 | `runProposalCommand`         | `commands/proposal/proposal-command.ts`                 |
+|  137 | `runSessionCommand`          | `commands/session/session-command.ts`                   |
+|  124 | `runAdoptCommand`            | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`      | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`         | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`           | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 23.5 Validation on this C4.5 branch
+
+Environment: macOS arm64, Node v22.23.4, pnpm 10.12.4. Branch
+`refactor/p4-cli-security-decomposition`, based on `65a7947d`.
+Implementation SHA `d8900e512677c7c8b5ca7579ec6abdd1a4be305e`.
+Evidence SHA `9aec3fd6704816e6b0c703855bcaf1b230d2e4aa`.
+
+| Check                                                 | Result                                                                                  |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Security command characterization                     | PASS on the unmodified baseline, then unchanged after split                             |
+| Security route timing                                 | PASS                                                                                    |
+| Security lifecycle, SARIF, CLI, and adapter structure | PASS                                                                                    |
+| Architecture checks                                   | PASS                                                                                    |
+| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations                                         |
+| Standard `pnpm verify`                                | PASS on `d8900e51`, `9aec3fd6`, and `8270fc83`: 542 files, 4246 tests passed, 3 skipped |
+| `pnpm docs:build`                                     | PASS on `d8900e51`, `9aec3fd6`, and `8270fc83`                                          |
+| `pnpm verify:staged`                                  | PASS. Commit hooks checked 3, 16, 7, then 2 staged files                                |
+| `git diff --check`                                    | PASS on `d8900e51`, `9aec3fd6`, and `8270fc83`                                          |
+
+### 23.6 What C4.5 does not do
+
+C4.5 does not split the remaining 15 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.

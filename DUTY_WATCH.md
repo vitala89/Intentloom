@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, P4.C4.5 security command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-security-decomposition`,
+  [PR #813](https://github.com/vitala89/Intentloom/pull/813).
+- **Objective:** Split `runSecurityOperationsCommand` and
+  `runSecurityFindingsCommand` under the approved P4.C4 design.
+- **Completed:** Confirmed PR #812 merged as `65a7947d`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized routing,
+  aliases, defaults, SARIF `resolveWithin` containment,
+  baseline, dismissal, risk acceptance, sandbox quirks, and
+  unmatched-route timing, then extracted focused handlers.
+  Remaining C4 functions stay scheduled. Evidence is
+  [CLI stabilization §23](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#23-c45-security-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Security lifecycle, CLI, and
+  architecture checks passed. Exact-SHA `pnpm verify` on
+  `d8900e51`, `9aec3fd6`, and `8270fc83` passed: 542 files,
+  4246 tests, 3 skipped. `pnpm docs:build` passed. See
+  section 23.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of the C4.5
+  pull request. Do not merge or start the next C4 family.
+
 ### 2026-12-31, P4.C4.4 memory await-boundary correction
 
 - **Status:** partial. Correction on branch; independent
@@ -299,29 +327,3 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start C2–C5.
 - **Next first action:** Independent review of the C1 pull
   request. Do not merge or start C2.
-
-### 2026-12-30, P4.C0 packed live-daemon correction
-
-- **Status:** partial. Review correction on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `test/p4-cli-characterization`,
-  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
-- **Objective:** Add packed live-daemon doctor success
-  characterization before C1. Keep existing timeout budgets.
-- **Completed:** Packed authenticated daemon doctor now runs
-  through the installed CLI with asynchronous subprocess
-  execution. The test checks JSON equivalence, exit codes,
-  stdout, stderr, unchanged files, and token omission.
-  Daemon and temporary directory cleanup stay in the test.
-  No production code changed.
-- **Validation:** Focused packed-process tests passed, 4
-  tests. Standard `pnpm verify` on exact HEAD `c63cebf9`
-  passed: 532 files, 4137 tests, 3 skipped. Earlier
-  schema-hook and unit-timeout failures on this branch
-  are not treated as passed. See section 15.3.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start C1.
-- **Next first action:** Independent review of
-  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
-  Do not merge or start C1.
