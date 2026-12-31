@@ -58,6 +58,29 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, Skill Mutation Plan Integrity evaluation-gate test
+
+- **Status:** partial. Review follow-up on branch;
+  independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `fix/skill-mutation-plan-integrity`,
+  [PR #817](https://github.com/vitala89/Intentloom/pull/817).
+- **Objective:** Add the remaining evaluation-gate
+  regression test. No production behavior change.
+- **Completed:** A valid-checksum approve or activate
+  plan is now rejected when the latest evaluation is
+  failed or unsafe. The test asserts zero writes, zero
+  directory creation, and unchanged proposal state.
+  Evidence is
+  [section 14](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md#14-implementation-evidence).
+- **Validation:** Focused integrity tests passed.
+  `pnpm verify` passed: 550 files, 4270 tests, 3 skipped.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start P4.C4.8 or merge.
+- **Next first action:** Independent review of
+  [PR #817](https://github.com/vitala89/Intentloom/pull/817).
+  Do not merge.
+
 ### 2026-12-31, Skill Mutation Plan Integrity implementation
 
 - **Status:** partial. Implementation on branch;
@@ -309,33 +332,4 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of
   [PR #811](https://github.com/vitala89/Intentloom/pull/811).
-  Do not merge or start the next C4 family.
-
-### 2026-12-30, P4.C4.2 doctor command decomposition
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-doctor-decomposition`,
-  [PR #810](https://github.com/vitala89/Intentloom/pull/810).
-- **Objective:** Split `validateProjectSkills` and
-  `runDoctorCommand` under the approved P4.C4 design.
-- **Completed:** Confirmed PR #809 merged as `3f82f5ae`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Characterized skill
-  discovery, ownership filtering, profile and adapter
-  precedence, and doctor error mapping, then extracted
-  those responsibilities. Remaining C4 functions stay
-  scheduled. Evidence is
-  [CLI stabilization §20](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#20-c42-doctor-command-decomposition-evidence).
-- **Validation:** Doctor, daemon, skill-validation,
-  packed-process, and dispatch characterization passed.
-  Architecture checks and `pnpm deps:check` passed.
-  Exact-SHA `pnpm verify` on `0fe63e44` passed: 535 files,
-  4167 tests, 3 skipped. `pnpm docs:build` passed. See
-  section 20.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of
-  [PR #810](https://github.com/vitala89/Intentloom/pull/810).
   Do not merge or start the next C4 family.

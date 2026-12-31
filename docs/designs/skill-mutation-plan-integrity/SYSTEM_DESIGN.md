@@ -567,7 +567,9 @@ Characterization tests that previously accepted checksum
 `"not-recomputed"` or `"tampered"`, and Protocol acceptance of
 `not-a-state`, now expect rejection. Negative tests assert zero file
 writes and zero directory creation. A legacy prepared-plan fixture
-records an independently computed checksum.
+records an independently computed checksum. A valid-checksum approve
+or activate plan is also rejected when the latest evaluation is failed
+or unsafe, with unchanged proposal state.
 
 SMPI-AC-01 through SMPI-AC-07 hold on this implementation branch.
 SMPI-AC-08 applied to the design pull request.
@@ -580,3 +582,5 @@ P4.C4.8 is not started.
 
 Local validation after the implementation: `pnpm verify` passed:
 550 files, 4269 tests, 3 skipped. `pnpm docs:build` passed.
+After the evaluation-gate regression test, `pnpm verify` passed:
+550 files, 4270 tests, 3 skipped.
