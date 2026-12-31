@@ -363,4 +363,64 @@ describe("Skill mutation plan integrity", () => {
       (await getSkillProposal("alpha", { root: "/project" }, fs))?.state,
     ).toBe("proposed");
   });
+
+  it("rejects approve and activate when a valid-checksum plan meets a failed or unsafe evaluation", async () => {
+    const cases = [
+      {
+        action: "approve" as const,
+        outcome: "ambiguous" as const,
+        passed: false,
+        securityPass: true,
+      },
+      {
+        action: "activate" as const,
+        outcome: "ambiguous" as const,
+        passed: false,
+        securityPass: true,
+      },
+      {
+        action: "approve" as const,
+        outcome: "unsafe" as const,
+        passed: false,
+        securityPass: false,
+      },
+      {
+        action: "activate" as const,
+        outcome: "unsafe" as const,
+        passed: false,
+        securityPass: false,
+      },
+    ];
+
+    for (const testCase of cases) {
+      const fs = createMemoryFileSystem();
+      await seedProposal(fs);
+      storeEvaluation(
+        fs,
+        evaluationRecord(`eval-${testCase.action}-${testCase.outcome}`, {
+          outcome: testCase.outcome,
+          passed: testCase.passed,
+          securityPass: testCase.securityPass,
+        }),
+      );
+      const plan = await prepareSkillMutationPlan(
+        {
+          root: "/project",
+          action: testCase.action,
+          proposalId: "alpha",
+          approvalEvidence: "Reviewed",
+        },
+        fs,
+      );
+      expect(plan.checksum).toBe(independentChecksum(plan));
+      await expectRejectedWithoutSideEffects(
+        plan,
+        fs,
+        `Activation blocked: skill proposal alpha evaluation outcome is ${testCase.outcome}`,
+      );
+      expect(
+        (await getSkillProposal("alpha", { root: "/project" }, fs))?.state,
+      ).toBe("proposed");
+    }
+  });
 });
