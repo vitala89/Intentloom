@@ -196,7 +196,7 @@ describe("Security adapter structure", () => {
     }
 
     const securityCommand = readFileSync(
-      "packages/cli/src/commands/security/security-operations-command.ts",
+      "packages/cli/src/commands/security/security-scan-command.ts",
       "utf8",
     );
     expect(securityCommand).toContain('from "@intentloom/application"');
