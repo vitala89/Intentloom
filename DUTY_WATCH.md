@@ -78,8 +78,8 @@ month, newest first. They are history, not current authority.
   correction and passed after it. Memory, CLI, and
   dispatch characterization passed. Exact-SHA
   `pnpm verify` on `290fdf82` passed: 539 files, 4231
-  tests, 3 skipped. `pnpm docs:build` passed. See
-  section 22.
+  tests, 3 skipped. The same gate passed on docs HEAD
+  `2e288bc3`. `pnpm docs:build` passed. See section 22.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of

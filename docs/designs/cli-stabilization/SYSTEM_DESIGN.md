@@ -1493,17 +1493,17 @@ are not approved exceptions:
 Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
 `refactor/p4-cli-memory-decomposition`, based on `2fefbe88`.
 
-| Check                                                    | Result                                                      |
-| -------------------------------------------------------- | ----------------------------------------------------------- |
-| Memory command characterization                          | PASS on the unmodified baseline, then unchanged after split |
-| Memory route timing                                      | PASS. Timing test fails on the pre-correction await groups  |
-| Memory lifecycle, privacy, import/export, index, and CLI | PASS unchanged                                              |
-| Architecture checks                                      | PASS                                                        |
-| `pnpm deps:check`                                        | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                   | PASS on `290fdf82`: 539 files, 4231 tests passed, 3 skipped |
-| `pnpm docs:build`                                        | PASS                                                        |
-| `pnpm verify:staged`                                     | PASS. Commit hooks checked 2 staged files                   |
-| `git diff --check`                                       | PASS on `290fdf82`                                          |
+| Check                                                    | Result                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Memory command characterization                          | PASS on the unmodified baseline, then unchanged after split                |
+| Memory route timing                                      | PASS. Timing test fails on the pre-correction await groups                 |
+| Memory lifecycle, privacy, import/export, index, and CLI | PASS unchanged                                                             |
+| Architecture checks                                      | PASS                                                                       |
+| `pnpm deps:check`                                        | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                   | PASS on `290fdf82` and `2e288bc3`: 539 files, 4231 tests passed, 3 skipped |
+| `pnpm docs:build`                                        | PASS                                                                       |
+| `pnpm verify:staged`                                     | PASS. Commit hooks checked 2 staged files                                  |
+| `git diff --check`                                       | PASS on `290fdf82` and `2e288bc3`                                          |
 
 ### 22.5 What C4.4 does not do
 
