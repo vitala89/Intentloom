@@ -160,10 +160,12 @@ before a new release or implementation milestone is declared complete.
 
 1. **Skill Mutation Plan Integrity implementation awaits independent review.**
    Design merged as [PR #816](https://github.com/vitala89/Intentloom/pull/816)
-   on `93cd6517`. The implementation keeps schema v1 and the current
-   checksum payload, rejects unknown `targetState` in Protocol, and
-   verifies checksum and action-to-state mapping in Application
-   before any write. Evidence is
+   on `93cd6517`. Implementation is
+   [PR #817](https://github.com/vitala89/Intentloom/pull/817). It keeps
+   schema v1 and the current checksum payload, rejects unknown
+   `targetState` in Protocol, and verifies checksum and
+   action-to-state mapping in Application before any write. Evidence
+   is
    [section 14](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md#14-implementation-evidence).
    CI-O7 stays stopped. Do not start P4.C4.8, remaining C4 families,
    C5, P5, P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner

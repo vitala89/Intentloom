@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch;
   independent review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/skill-mutation-plan-integrity`.
+- **Branch / PR:** `fix/skill-mutation-plan-integrity`,
+  [PR #817](https://github.com/vitala89/Intentloom/pull/817).
 - **Objective:** Implement the approved Skill Mutation
   Plan Integrity design from PR #816.
 - **Completed:** Confirmed `main` at `93cd6517` after
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
   authentication. Replay, delimiter ambiguity, and
   mutation-log atomicity stay residual. Do not start
   P4.C4.8 or merge.
-- **Next first action:** Independent review of the
-  implementation pull request. Do not merge.
+- **Next first action:** Independent review of
+  [PR #817](https://github.com/vitala89/Intentloom/pull/817).
+  Do not merge.
 
 ### 2026-12-31, Skill Mutation Plan Integrity review corrections
 
