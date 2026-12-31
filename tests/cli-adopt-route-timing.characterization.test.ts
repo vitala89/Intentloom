@@ -149,4 +149,55 @@ describe("adopt route timing characterization", () => {
     ).resolves.toBe(0);
     expect(adopted).toBe(true);
   });
+
+  it("starts apply in the same turn after the plan file is read", async () => {
+    const fileSystem = createMemoryFileSystem({
+      "/project/DUTY_WATCH.md": "duty watch log",
+    });
+    const plan = await planProjectAdoption({ root: "/project" }, fileSystem);
+    const planText = stableStringify(plan);
+    fileSystem.files.set("/project/plan.json", planText);
+
+    let release!: () => void;
+    const gate = new Promise<void>((resolveGate) => {
+      release = resolveGate;
+    });
+    let notifyReadEntered!: () => void;
+    const readEntered = new Promise<void>((resolveEntered) => {
+      notifyReadEntered = resolveEntered;
+    });
+    const originalRead = fileSystem.read.bind(fileSystem);
+    fileSystem.read = async (path: string) => {
+      if (path.endsWith("plan.json")) {
+        notifyReadEntered();
+        await gate;
+        return planText;
+      }
+      return originalRead(path);
+    };
+
+    let applyStarted = false;
+    vi.mocked(applyProjectAdoption).mockImplementation(async () => {
+      applyStarted = true;
+      return {
+        status: "success",
+        appliedOperations: [],
+        createdFiles: [],
+        updatedFiles: [],
+      };
+    });
+
+    const pending = runAdoptCommand(
+      ["adopt", "--apply", "plan.json", "--root", "/project"],
+      { catalogRoot, fileSystem },
+      io,
+    );
+    await readEntered;
+    expect(applyStarted).toBe(false);
+    release();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(applyStarted).toBe(true);
+    await expect(pending).resolves.toBe(0);
+  });
 });

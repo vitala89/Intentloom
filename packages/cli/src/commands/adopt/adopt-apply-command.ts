@@ -19,8 +19,16 @@ export async function runAdoptApplyCommand(
     io.stderr(`Adoption plan file not found: ${planFile}\n`);
     return 3;
   }
-  const plan = await readAdoptionPlan(planPath, fileSystem, io);
-  if (plan === undefined) return 3;
+  const rawPlan = await fileSystem.read(planPath);
+  let plan: AdoptionPlan;
+  try {
+    plan = parseAdoptionPlan(rawPlan);
+  } catch (err) {
+    io.stderr(
+      `Invalid adoption plan file: ${err instanceof Error ? err.message : String(err)}\n`,
+    );
+    return 3;
+  }
   const applyResult = await applyProjectAdoption(
     {
       root,
@@ -47,20 +55,4 @@ export async function runAdoptApplyCommand(
     return 4;
   }
   return 0;
-}
-
-async function readAdoptionPlan(
-  planPath: string,
-  fileSystem: AdoptCommandContext["fileSystem"],
-  io: AdoptCommandContext["io"],
-): Promise<AdoptionPlan | undefined> {
-  const rawPlan = await fileSystem.read(planPath);
-  try {
-    return parseAdoptionPlan(rawPlan);
-  } catch (err) {
-    io.stderr(
-      `Invalid adoption plan file: ${err instanceof Error ? err.message : String(err)}\n`,
-    );
-    return undefined;
-  }
 }
