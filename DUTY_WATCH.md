@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, P4.C4.7 proposal command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-proposal-decomposition`.
+- **Objective:** Split `runProposalCommand` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #814 merged as `c4bde45d`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized routing,
+  defaults, approval, containment, checksum field rules,
+  and unmatched-route timing, then extracted focused
+  handlers. Remaining C4 functions stay scheduled.
+  Evidence is
+  [CLI stabilization §25](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#25-c47-proposal-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Proposal lifecycle, CLI,
+  and architecture checks passed. Exact-SHA `pnpm verify`
+  on `4f0191a1` passed: 549 files, 4262 tests, 3 skipped.
+  `pnpm docs:build` passed. See section 25.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of the C4.7
+  pull request. Do not merge or start the next C4 family.
+
 ### 2026-12-31, P4.C4.6 workspace command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -304,27 +330,3 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start C4–C5.
 - **Next first action:** Independent review of the C3
   pull request. Do not merge or start C4.
-
-### 2026-12-30, P4.C2 doctor exit-code ownership
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-doctor-exit-code`.
-- **Objective:** Move `doctorExitCode` from application into
-  the CLI doctor context with the same `0 | 3` mapping.
-- **Completed:** Confirmed PR #806 merged as `28025c20`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Moved the function to
-  `commands/doctor/doctor-exit-code.ts`, retargeted CLI and
-  test imports, removed the application export, and removed
-  the obsolete terminal-boundary exception. Evidence is
-  [CLI stabilization §17](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#17-c2-doctor-exit-code-ownership-evidence).
-- **Validation:** C0 characterization assertions, packed
-  doctor, architecture checks, and `pnpm deps:check`
-  passed. Exact-SHA `pnpm verify` on `0ab2d902` passed:
-  533 files, 4143 tests, 3 skipped. See section 17.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start C3–C5.
-- **Next first action:** Independent review of the C2 pull
-  request. Do not merge or start C3.

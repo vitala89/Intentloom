@@ -20,9 +20,13 @@
 [PR #812](https://github.com/vitala89/Intentloom/pull/812) on
 `65a7947d2bdc0929959c6c924cf3fc676046ade5`. C4.5 merged as
 [PR #813](https://github.com/vitala89/Intentloom/pull/813) on
-`1fdfa2a43dcb9095b8292a582374d53d026eda3a`. C4.6 is
-[PR #814](https://github.com/vitala89/Intentloom/pull/814). Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
-Undo U5, AFS-6, and a release stay unstarted.
+`1fdfa2a43dcb9095b8292a582374d53d026eda3a`. C4.6 merged as
+[PR #814](https://github.com/vitala89/Intentloom/pull/814) on
+`c4bde45d322a4743db6bad70d60fd230a184b8cd`. C4.7 is the
+proposal command decomposition on
+`refactor/p4-cli-proposal-decomposition`. Remaining C4 command
+families, C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
+release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
 (2026-12-30, Europe/Berlin), the squash of
@@ -1830,4 +1834,149 @@ Evidence SHA `7cdb22ae86101c065c2128881f0bb445530a8788`.
 ### 24.6 What C4.6 does not do
 
 C4.6 does not split the remaining 14 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 25. C4.7 proposal command decomposition evidence
+
+C4.7 splits `runProposalCommand` in
+`packages/cli/src/commands/proposal/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `c4bde45d322a4743db6bad70d60fd230a184b8cd`, the merge of
+PR #814.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52894397583](https://github.com/vitala89/Intentloom/actions/runs/52894397583)),
+Documentation
+([52894397543](https://github.com/vitala89/Intentloom/actions/runs/52894397543)),
+CodeQL
+([52894397605](https://github.com/vitala89/Intentloom/actions/runs/52894397605)),
+and Desktop Rust
+([52894397619](https://github.com/vitala89/Intentloom/actions/runs/52894397619)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 25.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runProposalCommand` was 153 lines with
+cyclomatic complexity 44, above the 80-line hard limit. After the
+split, `runProposalCommand` is 29 lines with complexity 11, above
+the preferred 10 and below the review threshold 15. Every new or
+changed proposal-command function is within the 80-line hard
+limit. `runProposalPlanCommand` is complexity 10.
+`parseProposalArguments` stays 53 lines and is unchanged.
+
+| Function                    | Before span | After span | After complexity |
+| --------------------------- | ----------: | ---------: | ---------------: |
+| `runProposalCommand`        |         153 |         29 |               11 |
+| `runProposalListCommand`    |           — |         27 |                4 |
+| `runProposalGetCommand`     |           — |         18 |                6 |
+| `runProposalCreateCommand`  |           — |         28 |                5 |
+| `runProposalApproveCommand` |           — |         24 |                6 |
+| `runProposalPlanCommand`    |           — |         33 |               10 |
+| `runProposalApplyCommand`   |           — |         23 |                8 |
+
+| File                                            | Before                | After                 |
+| ----------------------------------------------- | --------------------- | --------------------- |
+| `commands/proposal/proposal-command.ts`         | 176 / 181             | 45 / 48               |
+| `commands/proposal/proposal-contracts.ts`       | —                     | 18 / 22               |
+| `commands/proposal/proposal-list-command.ts`    | —                     | 36 / 37               |
+| `commands/proposal/proposal-get-command.ts`     | —                     | 24 / 25               |
+| `commands/proposal/proposal-create-command.ts`  | —                     | 35 / 36               |
+| `commands/proposal/proposal-approve-command.ts` | —                     | 30 / 31               |
+| `commands/proposal/proposal-plan-command.ts`    | —                     | 40 / 41               |
+| `commands/proposal/proposal-apply-command.ts`   | —                     | 30 / 31               |
+| CLI `src` files / effective / physical          | 153 / 11,477 / 12,192 | 160 / 11,559 / 12,282 |
+
+CLI functions above 80 lines went from 14 to 13. No new quality
+exception was added. No context barrel was added.
+
+### 25.2 Change summary
+
+- Command routing, parser validation, and filesystem-then-root
+  initialization stay the same.
+- The proposal router returns the matched handler without awaiting
+  an unmatched route.
+  `tests/cli-proposal-route-timing.characterization.test.ts` locks
+  that list and apply start in the same turn.
+- `--json-input` still wins over `--file`. Plan `--id` still wins
+  over `--proposal-id`. Apply `--plan-file` still wins over
+  `--file`. Missing `--id` still falls back to `args[2]`.
+- Create, plan output, and apply still resolve input and output
+  paths with `resolveWithin`.
+- Approve still requires `--evidence` and still forwards that
+  evidence to application. Evaluation remains an application gate.
+- Apply still validates the mutation-plan schema, including a
+  non-empty checksum field. Application still owns the state
+  change.
+- JSON output remains `JSON.stringify(..., null, 2)`. Plan output
+  keeps the trailing newline. Human text bytes for the
+  characterized routes stay unchanged.
+- Characterization tests lock exact human bytes, pretty JSON,
+  defaults, flag precedence, approval, containment, and failure
+  paths.
+
+### 25.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: list, get, create, approve, plan, and apply still
+  run through application operations. The CLI still renders and
+  maps exit codes.
+- Approve still requires human approval evidence through
+  `--evidence`. Apply still reads a contained plan file and still
+  asks application to apply it.
+- Create, plan, and apply still reject paths that escape `--root`.
+- No permission, policy, parser, public-contract, or authorization
+  boundary change.
+- Residual: apply still accepts a plan whose checksum field is
+  present but not recomputed, matching characterized application
+  behavior. Missing `--id` still falls back to `args[2]`, so
+  `proposal get --root <path>` looks up the identifier `--root`.
+  `--json-input` still skips `--file` containment because the file
+  is not read.
+
+### 25.4 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  137 | `runSessionCommand`          | `commands/session/session-command.ts`                   |
+|  124 | `runAdoptCommand`            | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`      | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`         | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`           | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 25.5 Validation on this C4.7 branch
+
+Environment: macOS arm64, Node v22.23.4, pnpm 10.12.4. Branch
+`refactor/p4-cli-proposal-decomposition`, based on `c4bde45d`.
+Characterization SHA `c59f8971417588aba719da5f8bf251b3912b2942`.
+Implementation SHA `4f0191a1d1a5d94986d26a95bffcd19c62a3a5cf`.
+
+| Check                                                 | Result                                                      |
+| ----------------------------------------------------- | ----------------------------------------------------------- |
+| Proposal command characterization                     | PASS on the unmodified baseline, then unchanged after split |
+| Proposal route timing                                 | PASS                                                        |
+| Proposal lifecycle, approval, mutation, and CLI tests | PASS                                                        |
+| Architecture checks                                   | PASS                                                        |
+| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                | PASS on `4f0191a1`: 549 files, 4262 tests passed, 3 skipped |
+| `pnpm docs:build`                                     | PASS                                                        |
+| `pnpm verify:staged`                                  | PASS. Commit hooks checked 4, then 8 staged files           |
+| `git diff --check`                                    | PASS                                                        |
+
+### 25.6 What C4.7 does not do
+
+C4.7 does not split the remaining 13 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
