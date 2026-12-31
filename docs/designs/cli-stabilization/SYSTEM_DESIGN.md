@@ -1963,18 +1963,19 @@ Environment: macOS arm64, Node v22.23.4, pnpm 10.12.4. Branch
 `refactor/p4-cli-proposal-decomposition`, based on `c4bde45d`.
 Characterization SHA `c59f8971417588aba719da5f8bf251b3912b2942`.
 Implementation SHA `4f0191a1d1a5d94986d26a95bffcd19c62a3a5cf`.
+Evidence SHA `2672ca579b007becdf29f230408082aa1e0bcd08`.
 
-| Check                                                 | Result                                                      |
-| ----------------------------------------------------- | ----------------------------------------------------------- |
-| Proposal command characterization                     | PASS on the unmodified baseline, then unchanged after split |
-| Proposal route timing                                 | PASS                                                        |
-| Proposal lifecycle, approval, mutation, and CLI tests | PASS                                                        |
-| Architecture checks                                   | PASS                                                        |
-| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                | PASS on `4f0191a1`: 549 files, 4262 tests passed, 3 skipped |
-| `pnpm docs:build`                                     | PASS                                                        |
-| `pnpm verify:staged`                                  | PASS. Commit hooks checked 4, then 8 staged files           |
-| `git diff --check`                                    | PASS                                                        |
+| Check                                                 | Result                                                                     |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| Proposal command characterization                     | PASS on the unmodified baseline, then unchanged after split                |
+| Proposal route timing                                 | PASS                                                                       |
+| Proposal lifecycle, approval, mutation, and CLI tests | PASS                                                                       |
+| Architecture checks                                   | PASS                                                                       |
+| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                | PASS on `4f0191a1` and `2672ca57`: 549 files, 4262 tests passed, 3 skipped |
+| `pnpm docs:build`                                     | PASS on `4f0191a1` and `2672ca57`                                          |
+| `pnpm verify:staged`                                  | PASS. Commit hooks checked 4, 8, then 7 staged files                       |
+| `git diff --check`                                    | PASS on `4f0191a1` and `2672ca57`                                          |
 
 ### 25.6 What C4.7 does not do
 
