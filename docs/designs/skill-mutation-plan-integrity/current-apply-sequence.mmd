@@ -11,5 +11,7 @@ sequenceDiagram
   Note over Apply: checksum is not recomputed
   Note over Apply: action and targetState may disagree
   Apply->>Mutate: mutate using action or targetState
+  Mutate->>FS: read proposal and evaluations
+  Note over Mutate: approval and evaluation gates run before any proposal write
   Mutate->>FS: write proposal JSON
   Apply->>FS: write mutation log

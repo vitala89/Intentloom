@@ -114,6 +114,8 @@ sequenceDiagram
   Note over Apply: checksum is not recomputed
   Note over Apply: action and targetState may disagree
   Apply->>Mutate: mutate using action or targetState
+  Mutate->>FS: read proposal and evaluations
+  Note over Mutate: approval and evaluation gates run before any proposal write
   Mutate->>FS: write proposal JSON
   Apply->>FS: write mutation log
 ```
@@ -150,25 +152,31 @@ before `getSkillProposal`, `rollbackSkill`,
 `updateSkillProposalState`, `mkdir`, or any write:
 
 1. Recompute the SHA-256 hex digest from the validated plan fields
-   using the same payload as prepare.
+   by calling the same checksum function that prepare uses.
 2. Reject a mismatch. Recommended error:
-   `skill mutation plan checksum mismatch`.
+   `skill mutation plan checksum mismatch`. Changing
+   `approvalEvidence` without updating `checksum` is a covered-field
+   edit and must fail this check.
 3. Require the action map: `approve` to `approved`, `activate` to
    `active`, `deprecate` to `deprecated`, and `rollback` to
    `rolled-back`.
 4. Reject any other pair. Recommended error:
    `skill mutation plan action ${action} does not match targetState ${targetState}`.
 5. Only then run the existing mutation functions and their gates.
+   Those gates still execute before any proposal write.
 
-Prepare keeps generating the same checksum. Prepare does not write.
+Prepare and apply must share one Application checksum function, for
+example `computeSkillMutationPlanChecksum` in
+`skill-mutation-checksum.ts`. Prepare calls it to fill `checksum`.
+Apply calls it to recompute and compare. Neither path may inline a
+second payload or digest implementation. Prepare does not write.
 
 CLI keeps reading the plan file, then calling Application. CLI does
 not grow a second checksum implementation.
 
-If `skill-mutation.ts` would exceed the 250-line preference after the
-gate is added, extract checksum generation and verification into
-`skill-mutation-checksum.ts` in the same implementation change. Do
-not grow `packages/application/src/index.ts`.
+Keep the shared function out of `packages/application/src/index.ts`
+unless a later consumer requires a public export. Do not grow that
+barrel for this change.
 
 Editable sources:
 [`proposed-apply-sequence.mmd`](proposed-apply-sequence.mmd) and
@@ -187,16 +195,17 @@ sequenceDiagram
   Apply->>Protocol: shape and SkillProposalState membership
   alt unknown targetState or other shape failure
     Protocol-->>Apply: ProtocolValidationError
-    Apply-->>CLI: reject, zero Application writes
+    Apply-->>CLI: reject, zero writes and no directory create
   else shape accepted
-    Apply->>Integrity: recompute SHA-256 and compare
+    Apply->>Integrity: shared checksum function, then compare
     Integrity->>Integrity: require action to targetState map
     alt checksum mismatch or action mismatch
-      Integrity-->>CLI: reject, zero Application writes
+      Integrity-->>CLI: reject, zero writes and no directory create
     else integrity holds
       Apply->>Mutate: existing approval and evaluation gates
+      Mutate->>FS: read proposal and evaluations
       alt gate fails
-        Mutate-->>CLI: reject, proposal unchanged
+        Mutate-->>CLI: reject, proposal unchanged, no writes
       else gate passes
         Mutate->>FS: write proposal JSON
         Apply->>FS: write mutation log
@@ -209,17 +218,18 @@ sequenceDiagram
 flowchart TB
   operator["Human operator"]
   cli["CLI proposal plan and apply"]
-  protocol["Protocol shape validation"]
   application["Application mutation owner"]
-  checksum["SHA-256 checksum integrity"]
+  protocol["Protocol shape validation"]
+  checksum["Shared SHA-256 checksum function"]
   gates["approvalEvidence and evaluation gates"]
   store[".aif/memory proposal and mutation files"]
   operator -->|"prepare plan, review, apply"| cli
-  cli --> protocol
+  cli -->|"CLI to Application"| application
+  application -->|"Application to Protocol"| protocol
   protocol -->|"legal fields only, no crypto"| application
   application --> checksum
   checksum -->|"integrity, not authentication"| gates
-  gates -->|"human approval still required"| store
+  gates -->|"gates run before proposal write"| store
   attacker["Caller who can edit a plan file"] -.->|"tamper fields or checksum"| cli
 ```
 
@@ -236,20 +246,44 @@ proof of who prepared the plan.
 
 Human approval remains `approvalEvidence` plus the evaluation gate
 on approve and activate. A matching checksum does not replace those
-gates. A valid `approvalEvidence` string on a tampered plan must
-still fail integrity before those gates run.
+gates. Those gates still run before any proposal write.
+
+`approvalEvidence` is a covered checksum field. If a caller changes
+`approvalEvidence` and leaves `checksum` unchanged, apply must fail
+integrity verification before the gates run. Replay prevention is
+out of scope: an intact previously prepared plan can still be
+applied later if its covered fields and checksum remain unchanged
+and the existing gates pass.
 
 Uncovered fields: `schemaVersion` and `createdAt`. Changing only
 those fields does not fail the current checksum. Protocol still
 requires `schemaVersion` `"1"` and a non-empty `createdAt`.
 
 Delimiter ambiguity: the payload joins fields with `:`.
-`proposalId` and `approvalEvidence` may contain `:`. Two different
-field tuples can therefore produce the same payload string. Example
-shape: `proposalId` `foo` with evidence `bar:baz` versus
-`proposalId` `foo:bar` with evidence `baz`, when the other covered
-fields match. Verification reconstructs the payload from the
-validated fields; it does not parse the digest back into fields.
+`planId`, `proposalId`, and `approvalEvidence` may contain `:`.
+`action` and, after protocol membership, `targetState` do not.
+Because `targetState` sits between `proposalId` and
+`approvalEvidence`, a colon that moves only from evidence into
+`proposalId` does not collide. A real collision keeps a legal
+`targetState` token in place and shifts surrounding text across
+that token.
+
+Verified colliding pair, with the other covered fields held at
+`planId` `plan-1`, `action` `deprecate`, and `targetState`
+`deprecated`:
+
+- `proposalId` `alpha`, `approvalEvidence` `x:deprecated:y`
+- `proposalId` `alpha:deprecated:x`, `approvalEvidence` `y`
+
+Both produce
+`plan-1:deprecate:alpha:deprecated:x:deprecated:y`.
+`planId` can collide the same way:
+`plan-skill:deprecate:alpha` with `proposalId` `beta` versus
+`plan-skill` with `proposalId` `alpha:deprecate:beta`.
+
+Verification rebuilds the payload from the validated fields of the
+plan under test. It does not parse a digest back into fields. The
+residual is that two different legal tuples can share one digest.
 This design keeps that residual because changing the encoding would
 invalidate existing prepared plans. A later schema version may adopt
 an unambiguous encoding if the Owner asks.
@@ -288,42 +322,45 @@ repository does not treat a plan file as authenticated.
 
 Threats in scope:
 
-| ID  | Threat                                                                   | Current result                              | Proposed result                                      |
-| --- | ------------------------------------------------------------------------ | ------------------------------------------- | ---------------------------------------------------- |
-| T1  | Replace `checksum` with another non-empty string                         | Apply succeeds                              | Reject before writes                                 |
-| T2  | Change `targetState` or `action` and leave the old checksum              | Apply can mutate to the new target          | Reject on checksum or action mismatch                |
-| T3  | Pair `approve` with `deprecated` and recompute a matching checksum       | Apply deprecates                            | Reject on action mismatch even if the digest matches |
-| T4  | Supply `targetState` `not-a-state`                                       | Protocol accepts the string                 | Protocol rejects                                     |
-| T5  | Replay a prepared plan after approval evidence was removed from the file | Apply uses plan evidence and existing gates | Unchanged gates; integrity still required            |
-| T6  | Treat a matching checksum as approval                                    | Gates still run today after mutation starts | Gates still run, and only after integrity            |
+| ID  | Threat                                                             | Current result                        | Proposed result                                            |
+| --- | ------------------------------------------------------------------ | ------------------------------------- | ---------------------------------------------------------- |
+| T1  | Replace `checksum` with another non-empty string                   | Apply succeeds                        | Reject before writes                                       |
+| T2  | Change `targetState` or `action` and leave the old checksum        | Apply can mutate to the new target    | Reject on checksum or action mismatch                      |
+| T3  | Pair `approve` with `deprecated` and recompute a matching checksum | Apply deprecates                      | Reject on action mismatch even if the digest matches       |
+| T4  | Supply `targetState` `not-a-state`                                 | Protocol accepts the string           | Protocol rejects                                           |
+| T5  | Change plan `approvalEvidence` and leave `checksum` unchanged      | Apply can use the new evidence string | Integrity fails before gates or writes                     |
+| T6  | Treat a matching checksum as approval                              | Gates run before the proposal write   | Gates still run before the proposal write, after integrity |
 
 Out of scope residuals:
 
 - Mutation-log write failure after the proposal file is already
   updated.
 - Checksum delimiter ambiguity and uncovered `createdAt`.
+- Replay of an intact previously prepared plan whose covered fields
+  and checksum are unchanged.
 - Direct `updateSkillProposalState` and `rollbackSkill` callers that
   do not go through a mutation plan.
 - Generic Approved Apply `planDigest` remaining any non-empty string.
 
-`aif-security-review` for this design: the material finding is T1–T4.
-Mitigation is fail-closed integrity in Application plus protocol
-state membership. Residual risk is that a local writer can forge a
-new consistent plan; human gates and filesystem permissions remain
-the authorization controls.
+`aif-security-review` for this design: the material findings are
+T1–T5. Mitigation is fail-closed integrity in Application plus
+protocol state membership. Residual risk is that a local writer can
+forge a new consistent plan, and that an intact prepared plan can be
+replayed; human gates and filesystem permissions remain the
+authorization controls.
 
 ## 7. Acceptance criteria
 
-| ID         | Criterion                                                                                                                                                      |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SMPI-AC-01 | Apply recomputes the current SHA-256 payload and rejects a mismatch before any proposal write, mutation-log write, or mutations-directory create.              |
-| SMPI-AC-02 | Apply rejects an action/`targetState` pair that is not the prepare map, even when the checksum matches the tampered fields.                                    |
-| SMPI-AC-03 | Protocol rejects a `targetState` that is not a `SkillProposalState` and still has no cryptographic dependency.                                                 |
-| SMPI-AC-04 | A plan produced by current prepare, with unchanged covered fields, still applies when the existing approval and evaluation gates pass.                         |
-| SMPI-AC-05 | Approve and activate still require non-empty `approvalEvidence` and, unless bypassed, a passing latest evaluation. Checksum success does not skip those gates. |
-| SMPI-AC-06 | Negative tests cover tampered checksum, tampered covered field, action/state mismatch, unknown `targetState`, and assert zero Application writes.              |
-| SMPI-AC-07 | Prepare remains read-only and keeps the current checksum payload.                                                                                              |
-| SMPI-AC-08 | This design PR contains no production implementation. Implementation waits for independent review and Owner approval.                                          |
+| ID         | Criterion                                                                                                                                                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SMPI-AC-01 | Apply recomputes the current SHA-256 payload through the shared checksum function and rejects a mismatch before any proposal write, mutation-log write, or mutations-directory create.                               |
+| SMPI-AC-02 | Apply rejects an action/`targetState` pair that is not the prepare map, even when the checksum matches the tampered fields.                                                                                          |
+| SMPI-AC-03 | Protocol rejects a `targetState` that is not a `SkillProposalState` and still has no cryptographic dependency.                                                                                                       |
+| SMPI-AC-04 | A plan produced by current prepare, with unchanged covered fields, still applies when the existing approval and evaluation gates pass.                                                                               |
+| SMPI-AC-05 | Approve and activate still require non-empty `approvalEvidence` and, unless bypassed, a passing latest evaluation. Those gates run before any proposal write. Checksum success does not skip them.                   |
+| SMPI-AC-06 | Negative tests cover tampered checksum, changed `approvalEvidence` with a stale checksum, action/state mismatch, and unknown `targetState`. Each rejected plan asserts zero file writes and zero directory creation. |
+| SMPI-AC-07 | Prepare remains read-only, keeps the current checksum payload, and uses the same checksum function as apply.                                                                                                         |
+| SMPI-AC-08 | This design PR contains no production implementation. Implementation waits for independent review and Owner approval.                                                                                                |
 
 ## 8. Test strategy
 
@@ -349,17 +386,24 @@ Implementation tests, after approval:
   pass; checksum remains a non-empty string check only.
 - Application: prepared plans still apply; tampered checksum, altered
   `proposalId`/`action`/`targetState`/`approvalEvidence`/`id`, and
-  action/state mismatch reject with no writes.
+  action/state mismatch reject with no writes and no directory
+  creation. Changing `approvalEvidence` without updating `checksum`
+  is included in that set.
 - Gates: matching checksum with missing evidence or failed evaluation
-  still blocks approve/activate and leaves proposal state unchanged.
+  still blocks approve/activate before any proposal write and leaves
+  proposal state unchanged.
 - CLI: tampered plan apply exits non-zero and does not change
   proposal state. Missing checksum keeps the current protocol error.
 - Compatibility: prepare checksum fixture remains
-  `planId:action:proposalId:targetState:evidence`.
+  `planId:action:proposalId:targetState:evidence`. Prepare and apply
+  tests must call or observe the shared checksum function, not two
+  copied digest implementations.
+- Replay of an intact prepared plan is not a required rejection.
 
 Do not use snapshots as the only evidence for these security cases.
-Keep filesystem writes observable through the existing memory
-`FileSystem`.
+Keep filesystem writes and `mkdir` calls observable through the
+existing memory `FileSystem`. A rejected plan must not create
+`.aif/memory/mutations/`.
 
 Validation commands for the later implementation: focused Vitest
 files above, then `pnpm verify`. This design PR runs documentation
@@ -373,8 +417,9 @@ wants more than one PR:
 
 1. Protocol `targetState` membership and characterization updates
    for unknown states.
-2. Application integrity gate, checksum helper extraction if the
-   file budget requires it, and Application negative tests.
+2. Shared Application checksum function used by prepare and apply,
+   the integrity gate, and Application negative tests that assert
+   zero writes and zero directory creation.
 3. CLI characterization updates for tampered apply, plus remaining
    gate and compatibility tests.
 

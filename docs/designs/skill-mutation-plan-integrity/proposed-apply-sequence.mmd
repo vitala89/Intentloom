@@ -10,16 +10,17 @@ sequenceDiagram
   Apply->>Protocol: shape and SkillProposalState membership
   alt unknown targetState or other shape failure
     Protocol-->>Apply: ProtocolValidationError
-    Apply-->>CLI: reject, zero Application writes
+    Apply-->>CLI: reject, zero writes and no directory create
   else shape accepted
-    Apply->>Integrity: recompute SHA-256 and compare
+    Apply->>Integrity: shared checksum function, then compare
     Integrity->>Integrity: require action to targetState map
     alt checksum mismatch or action mismatch
-      Integrity-->>CLI: reject, zero Application writes
+      Integrity-->>CLI: reject, zero writes and no directory create
     else integrity holds
       Apply->>Mutate: existing approval and evaluation gates
+      Mutate->>FS: read proposal and evaluations
       alt gate fails
-        Mutate-->>CLI: reject, proposal unchanged
+        Mutate-->>CLI: reject, proposal unchanged, no writes
       else gate passes
         Mutate->>FS: write proposal JSON
         Apply->>FS: write mutation log
