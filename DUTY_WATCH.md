@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-adopt-decomposition`.
+- **Branch / PR:** `refactor/p4-cli-adopt-decomposition`,
+  [PR #819](https://github.com/vitala89/Intentloom/pull/819).
 - **Objective:** Split `runAdoptCommand` under the
   approved P4.C4 design.
 - **Completed:** Confirmed PR #818 merged as `c27a6e29`.
@@ -81,8 +82,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build` passed. See section 27.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of the C4.9
-  pull request. Do not merge or start the next C4 family.
+- **Next first action:** Independent review of
+  [PR #819](https://github.com/vitala89/Intentloom/pull/819).
+  Do not merge or start the next C4 family.
 
 ### 2026-12-31, P4.C4.8 session command decomposition
 

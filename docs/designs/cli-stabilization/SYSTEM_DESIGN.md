@@ -26,7 +26,8 @@
 [PR #815](https://github.com/vitala89/Intentloom/pull/815) on
 `42a6f5341301343c9932e0e3e64d6dad3c86686a`. C4.8 merged as
 [PR #818](https://github.com/vitala89/Intentloom/pull/818) on
-`c27a6e29f523ad97a910538d243d937fd968fb89`. C4.9 awaits
+`c27a6e29f523ad97a910538d243d937fd968fb89`. C4.9 is
+[PR #819](https://github.com/vitala89/Intentloom/pull/819) and awaits
 independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
