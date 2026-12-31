@@ -2277,18 +2277,19 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-adopt-decomposition`, based on `c27a6e29`.
 Characterization SHA `99833605265a953771898f6affdd5f028af4776e`.
 Implementation SHA `b04e645276ea123cfeb5abbb310757b4416556ec`.
+Evidence SHA `fab5aba1a281083342bacfc7f75f5d380e9fe016`.
 
-| Check                                                   | Result                                                      |
-| ------------------------------------------------------- | ----------------------------------------------------------- |
-| Adopt command characterization                          | PASS on the unmodified baseline, then unchanged after split |
-| Adopt route timing                                      | PASS                                                        |
-| Adoption, packed CLI, rollback, failure-path, CLI tests | PASS                                                        |
-| Architecture checks                                     | PASS                                                        |
-| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                  | PASS on `b04e6452`: 558 files, 4294 tests passed, 3 skipped |
-| `pnpm docs:build`                                       | PASS on `b04e6452`                                          |
-| `pnpm verify:staged`                                    | PASS. Commit hooks checked 4, then 5 staged files           |
-| `git diff --check`                                      | PASS on `b04e6452`                                          |
+| Check                                                   | Result                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Adopt command characterization                          | PASS on the unmodified baseline, then unchanged after split                |
+| Adopt route timing                                      | PASS                                                                       |
+| Adoption, packed CLI, rollback, failure-path, CLI tests | PASS                                                                       |
+| Architecture checks                                     | PASS                                                                       |
+| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                  | PASS on `b04e6452` and `fab5aba1`: 558 files, 4294 tests passed, 3 skipped |
+| `pnpm docs:build`                                       | PASS on `b04e6452` and `fab5aba1`                                          |
+| `pnpm verify:staged`                                    | PASS. Commit hooks checked 4, 5, then 5 staged files                       |
+| `git diff --check`                                      | PASS on `b04e6452` and `fab5aba1`                                          |
 
 ### 27.7 What C4.9 does not do
 
