@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-memory-decomposition`.
+- **Branch / PR:** `refactor/p4-cli-memory-decomposition`,
+  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
 - **Objective:** Split `runMemoryCommand` under the
   approved P4.C4 design.
 - **Completed:** Confirmed PR #811 merged as `2fefbe88`.
@@ -83,8 +84,9 @@ month, newest first. They are history, not current authority.
   section 22.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of the C4.4
-  pull request. Do not merge or start the next C4 family.
+- **Next first action:** Independent review of
+  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
+  Do not merge or start the next C4 family.
 
 ### 2026-12-31, P4.C4.3 workspace flag parser decomposition
 
