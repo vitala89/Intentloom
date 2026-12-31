@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-session-decomposition`.
+- **Branch / PR:** `refactor/p4-cli-session-decomposition`,
+  [PR #818](https://github.com/vitala89/Intentloom/pull/818).
 - **Objective:** Split `runSessionCommand` under the
   approved P4.C4 design.
 - **Completed:** Confirmed PR #817 merged as `f67798f1`.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
   `pnpm docs:build` passed. See section 26.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of the C4.8
-  pull request. Do not merge or start the next C4 family.
+- **Next first action:** Independent review of
+  [PR #818](https://github.com/vitala89/Intentloom/pull/818).
+  Do not merge or start the next C4 family.
 
 ### 2026-12-31, Skill Mutation Plan Integrity evaluation-gate test
 

@@ -24,8 +24,9 @@
 [PR #814](https://github.com/vitala89/Intentloom/pull/814) on
 `c4bde45d322a4743db6bad70d60fd230a184b8cd`. C4.7 merged as
 [PR #815](https://github.com/vitala89/Intentloom/pull/815) on
-`42a6f5341301343c9932e0e3e64d6dad3c86686a`. C4.8 is implemented on
-`refactor/p4-cli-session-decomposition` and awaits independent review.
+`42a6f5341301343c9932e0e3e64d6dad3c86686a`. C4.8 is
+[PR #818](https://github.com/vitala89/Intentloom/pull/818) and awaits
+independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
