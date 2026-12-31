@@ -199,8 +199,12 @@ describe("proposal command failure characterization", () => {
       fs,
     );
     const plan = JSON.parse(await fs.read(join(root, "plan.json"))) as {
+      id: string;
       checksum: string;
     };
+    const proposalBefore = await fs.read(
+      join(root, ".aif/memory/proposals/prop-cli-parity.json"),
+    );
     await fs.write(
       join(root, "tampered.json"),
       `${JSON.stringify({ ...plan, checksum: "tampered" }, null, 2)}\n`,
@@ -211,11 +215,18 @@ describe("proposal command failure characterization", () => {
         fs,
       ),
     ).toEqual({
-      exitCode: 0,
-      stdout:
-        "Applied skill mutation plan: proposal [prop-cli-parity] state is now deprecated",
-      stderr: "",
+      exitCode: 2,
+      stdout: "",
+      stderr: "skill mutation plan checksum mismatch",
     });
+    expect(
+      await fs.read(join(root, ".aif/memory/proposals/prop-cli-parity.json")),
+    ).toBe(proposalBefore);
+    expect(
+      [...fs.files.keys()].some((path) =>
+        path.includes("/.aif/memory/mutations/"),
+      ),
+    ).toBe(false);
 
     const missingRoot = "/project/proposal-missing-checksum";
     const missingFs = createMemoryFileSystem();

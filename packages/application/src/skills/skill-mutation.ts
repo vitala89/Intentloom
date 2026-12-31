@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { dirname } from "node:path";
 import {
   validateSkillMutationPlan,
@@ -10,7 +9,24 @@ import {
 import { nodeFileSystem, type FileSystem } from "../host-file-system.js";
 import { inside } from "../project-path.js";
 import { listSkillEvaluations } from "./skill-evaluation.js";
+import { computeSkillMutationPlanChecksum } from "./skill-mutation-checksum.js";
 import { getSkillProposal } from "./skill-proposal-store.js";
+
+const skillMutationTargetStateByAction = {
+  approve: "approved",
+  activate: "active",
+  deprecate: "deprecated",
+  rollback: "rolled-back",
+} as const satisfies Record<SkillMutationPlan["action"], SkillProposalState>;
+
+function requireSkillMutationPlanIntegrity(plan: SkillMutationPlan): void {
+  if (plan.checksum !== computeSkillMutationPlanChecksum(plan))
+    throw new Error("skill mutation plan checksum mismatch");
+  if (plan.targetState !== skillMutationTargetStateByAction[plan.action])
+    throw new Error(
+      `skill mutation plan action ${plan.action} does not match targetState ${plan.targetState}`,
+    );
+}
 
 export async function updateSkillProposalState(
   id: string,
@@ -131,13 +147,8 @@ export async function prepareSkillMutationPlan(
   }
 
   const planId = `plan-skill-${options.proposalId}-${Date.now()}`;
-  const checksumPayload = `${planId}:${options.action}:${options.proposalId}:${targetState}:${options.approvalEvidence ?? ""}`;
-  const checksumDigest = createHash("sha256")
-    .update(checksumPayload)
-    .digest("hex");
-
-  return validateSkillMutationPlan({
-    schemaVersion: "1",
+  const unsignedPlan = {
+    schemaVersion: "1" as const,
     id: planId,
     action: options.action,
     proposalId: options.proposalId,
@@ -145,8 +156,12 @@ export async function prepareSkillMutationPlan(
     ...(options.approvalEvidence !== undefined
       ? { approvalEvidence: options.approvalEvidence }
       : {}),
-    checksum: checksumDigest,
     createdAt: new Date().toISOString(),
+  };
+
+  return validateSkillMutationPlan({
+    ...unsignedPlan,
+    checksum: computeSkillMutationPlanChecksum(unsignedPlan),
   });
 }
 
@@ -156,6 +171,7 @@ export async function applySkillMutationPlan(
   fs: FileSystem = nodeFileSystem,
 ): Promise<SkillProposal> {
   const mutationPlan = validateSkillMutationPlan(planInput);
+  requireSkillMutationPlanIntegrity(mutationPlan);
 
   let result: SkillProposal;
   if (mutationPlan.action === "rollback") {

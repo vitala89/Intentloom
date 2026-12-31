@@ -1,0 +1,14 @@
+{
+  "plan": {
+    "schemaVersion": "1",
+    "id": "plan-legacy-1",
+    "action": "deprecate",
+    "proposalId": "alpha",
+    "targetState": "deprecated",
+    "approvalEvidence": "Reviewed",
+    "checksum": "5e29984317957c78d97bd0c2687dc087ab489fdf74d91a1bbe137a70932c7e5e",
+    "createdAt": "2026-07-26T00:00:00.000Z"
+  },
+  "payload": "plan-legacy-1:deprecate:alpha:deprecated:Reviewed",
+  "expectedChecksum": "5e29984317957c78d97bd0c2687dc087ab489fdf74d91a1bbe137a70932c7e5e"
+}
