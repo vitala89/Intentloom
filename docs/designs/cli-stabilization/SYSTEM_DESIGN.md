@@ -18,8 +18,10 @@
 [PR #811](https://github.com/vitala89/Intentloom/pull/811) on
 `2fefbe88ac4529d124800450c0ee92bf35176c73`. C4.4 merged as
 [PR #812](https://github.com/vitala89/Intentloom/pull/812) on
-`65a7947d2bdc0929959c6c924cf3fc676046ade5`. The Owner authorized
-C4.5. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
+`65a7947d2bdc0929959c6c924cf3fc676046ade5`. C4.5 merged as
+[PR #813](https://github.com/vitala89/Intentloom/pull/813) on
+`1fdfa2a43dcb9095b8292a582374d53d026eda3a`. The Owner authorized
+C4.6. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
 Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
@@ -1676,4 +1678,155 @@ Evidence SHA `9aec3fd6704816e6b0c703855bcaf1b230d2e4aa`.
 ### 23.6 What C4.5 does not do
 
 C4.5 does not split the remaining 15 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 24. C4.6 workspace command decomposition evidence
+
+C4.6 splits `runWorkspaceCommand` in
+`packages/cli/src/commands/workspace/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `1fdfa2a43dcb9095b8292a582374d53d026eda3a`, the merge of
+PR #813.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52880935084](https://github.com/vitala89/Intentloom/actions/runs/52880935084)),
+Documentation
+([52880935333](https://github.com/vitala89/Intentloom/actions/runs/52880935333)),
+CodeQL
+([52880935190](https://github.com/vitala89/Intentloom/actions/runs/52880935190)),
+and Desktop Rust
+([52880935133](https://github.com/vitala89/Intentloom/actions/runs/52880935133)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 24.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runWorkspaceCommand` was 159 lines with
+cyclomatic complexity 51, above the 80-line hard limit. After the
+split, `runWorkspaceCommand` is 31 lines with complexity 14, above
+the preferred 10 and below the review threshold 15. Every new or
+changed workspace-command function is within the 80-line hard
+limit. `runWorkspaceApplyCommand` is complexity 11, above the
+preferred 10 and below the review threshold 15.
+`parseWorkspaceArguments` stays 52 lines and is unchanged.
+
+| Function                     | Before span | After span | After complexity |
+| ---------------------------- | ----------: | ---------: | ---------------: |
+| `runWorkspaceCommand`        |         159 |         31 |               14 |
+| `runWorkspaceStartCommand`   |           — |         16 |                4 |
+| `runWorkspaceGetCommand`     |           — |         29 |                6 |
+| `runWorkspaceAppendCommand`  |           — |         19 |                6 |
+| `runWorkspaceListCommand`    |           — |         19 |                2 |
+| `runWorkspacePromoteCommand` |           — |         23 |                7 |
+| `runWorkspaceReviewCommand`  |           — |         28 |                8 |
+| `runWorkspaceApplyCommand`   |           — |         29 |               11 |
+
+| File                                              | Before                | After                 |
+| ------------------------------------------------- | --------------------- | --------------------- |
+| `commands/workspace/workspace-command.ts`         | 182 / 187             | 48 / 51               |
+| `commands/workspace/workspace-contracts.ts`       | —                     | 19 / 23               |
+| `commands/workspace/workspace-start-command.ts`   | —                     | 24 / 25               |
+| `commands/workspace/workspace-get-command.ts`     | —                     | 34 / 35               |
+| `commands/workspace/workspace-append-command.ts`  | —                     | 24 / 25               |
+| `commands/workspace/workspace-list-command.ts`    | —                     | 24 / 25               |
+| `commands/workspace/workspace-promote-command.ts` | —                     | 28 / 29               |
+| `commands/workspace/workspace-review-command.ts`  | —                     | 33 / 34               |
+| `commands/workspace/workspace-apply-command.ts`   | —                     | 34 / 35               |
+| CLI `src` files / effective / physical            | 145 / 11,391 / 12,097 | 153 / 11,477 / 12,192 |
+
+CLI functions above 80 lines went from 15 to 14. No new quality
+exception was added. No context barrel was added.
+
+### 24.2 Change summary
+
+- Command routing, parse-then-catalog validation order, and
+  filesystem-then-root initialization stay the same.
+- The workspace router returns the matched handler without awaiting
+  an unmatched route.
+  `tests/cli-workspace-route-timing.characterization.test.ts` locks
+  that list and apply start in the same turn after catalog
+  validation.
+- Defaults stay `--project-id project-local`, `--mode discuss`,
+  empty conversation and proposal identifiers, empty append content,
+  empty `--approved-by`, and dry-run off unless `--dry-run` is set.
+- Get still writes missing-conversation JSON to stdout and text
+  errors to stderr, both with exit 3. A missing `--conversation-id`
+  still looks up the empty identifier.
+- Promote still omits `proposalId` when `--proposal-id` is absent
+  and still prints `default` in that human path.
+- Review still forwards `--policy` when present, still maps
+  `readyToApply` to exit 0 or 3, and still prints sandbox
+  `ALLOWED` or `BLOCKED`.
+- Apply still requires `--approved-by`, still forwards `--plan-file`
+  and `--dry-run`, and still returns exit 3 when
+  `transactionOutcome.status` is `failed`.
+- JSON output remains `JSON.stringify(..., null, 2)`. Human text
+  bytes for the characterized routes stay unchanged.
+- `tests/cli-workspace-command.characterization.test.ts` and
+  `tests/cli-workspace-failure.characterization.test.ts` lock exact
+  human bytes, pretty JSON, defaults, parser-before-catalog order,
+  approval, sandbox review, dry-run apply, and failure paths.
+
+### 24.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: conversation, proposal, review, and apply still
+  run through application operations. The CLI still renders and
+  maps exit codes.
+- Apply still requires human approval evidence through
+  `--approved-by`. Review still evaluates sandbox policy before
+  reporting readiness. Dry-run still stays a non-mutating apply.
+- Append still relies on application secret redaction. The CLI does
+  not add a second redaction path.
+- No permission, policy, parser, public-contract, or authorization
+  boundary change.
+- Residual: missing identifiers still default to empty strings, and
+  review of a missing proposal file still synthesizes a dry-run
+  adoption proposal, matching characterized compatibility behavior.
+
+### 24.4 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  153 | `runProposalCommand`         | `commands/proposal/proposal-command.ts`                 |
+|  137 | `runSessionCommand`          | `commands/session/session-command.ts`                   |
+|  124 | `runAdoptCommand`            | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`      | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`         | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`           | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 24.5 Validation on this C4.6 branch
+
+Environment: macOS arm64, Node v22.23.4, pnpm 10.12.4. Branch
+`refactor/p4-cli-workspace-decomposition`, based on `1fdfa2a4`.
+Implementation SHA `63114001ae34fbc35ae5b052c1e584bf37a2957a`.
+
+| Check                                                 | Result                                                      |
+| ----------------------------------------------------- | ----------------------------------------------------------- |
+| Workspace command characterization                    | PASS on the unmodified baseline, then unchanged after split |
+| Workspace route timing                                | PASS                                                        |
+| Workspace lifecycle, approval, sandbox, and CLI tests | PASS                                                        |
+| Architecture checks                                   | PASS                                                        |
+| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                | PASS on `63114001`: 545 files, 4255 tests passed, 3 skipped |
+| `pnpm docs:build`                                     | PASS on `63114001`                                          |
+| `pnpm verify:staged`                                  | PASS. Commit hooks checked 3, then 9 staged files           |
+| `git diff --check`                                    | PASS on `63114001`                                          |
+
+### 24.6 What C4.6 does not do
+
+C4.6 does not split the remaining 14 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
