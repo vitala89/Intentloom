@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, Skill Mutation Plan Integrity implementation
+
+- **Status:** partial. Implementation on branch;
+  independent review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `fix/skill-mutation-plan-integrity`.
+- **Objective:** Implement the approved Skill Mutation
+  Plan Integrity design from PR #816.
+- **Completed:** Confirmed `main` at `93cd6517` after
+  PR #816. Verify Main succeeded for Ubuntu Node 22,
+  Documentation, and CodeQL. Protocol now rejects unknown
+  `targetState`. Application prepare and apply share one
+  checksum function and reject checksum or action-map
+  mismatches before writes. Evidence is
+  [section 14](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md#14-implementation-evidence).
+- **Validation:** Baseline characterization passed on
+  unmodified `93cd6517`. `pnpm verify` passed: 550 files,
+  4269 tests, 3 skipped. `pnpm docs:build` passed. See
+  section 14.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Checksum remains integrity, not
+  authentication. Replay, delimiter ambiguity, and
+  mutation-log atomicity stay residual. Do not start
+  P4.C4.8 or merge.
+- **Next first action:** Independent review of the
+  implementation pull request. Do not merge.
+
 ### 2026-12-31, Skill Mutation Plan Integrity review corrections
 
 - **Status:** partial. Design corrections on branch;
@@ -309,29 +336,4 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of
   [PR #810](https://github.com/vitala89/Intentloom/pull/810).
-  Do not merge or start the next C4 family.
-
-### 2026-12-30, P4.C4.1 dispatch await correction
-
-- **Status:** partial. Correction on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-dispatch`,
-  [PR #809](https://github.com/vitala89/Intentloom/pull/809).
-- **Objective:** Remove unmatched route-group awaits and
-  lock original throw and rejection behavior.
-- **Completed:** Route helpers now return synchronously
-  when unmatched. `runCli` awaits only a matched awaited
-  route. Characterization covers invocation timing,
-  synchronous throws, and awaited versus unawaited
-  rejections. Doctor stdout is recorded as doctor-owned
-  handling, not await-equivalence proof. Evidence is
-  [CLI stabilization §19](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#19-c41-cli-dispatch-decomposition-evidence).
-- **Validation:** The timing test failed on the previous
-  await groups and passed after the correction. Exact-SHA
-  `pnpm verify` on `2ff79747` passed: 534 files, 4157
-  tests, 3 skipped. See section 19.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start C4.2.
-- **Next first action:** Independent review of PR #809.
   Do not merge or start the next C4 family.

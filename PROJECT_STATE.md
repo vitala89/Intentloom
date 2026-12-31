@@ -158,16 +158,16 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **Skill Mutation Plan Integrity design awaits independent review.**
-   Design-only. No production implementation. C4.7 merged as
-   [PR #815](https://github.com/vitala89/Intentloom/pull/815) on
-   `42a6f534`. Verify Main succeeded for CodeQL, Ubuntu Node 22,
-   Documentation, and Desktop Rust. The proposed contract is
-   [Skill Mutation Plan Integrity](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md).
-   Current apply still accepts a tampered checksum. CI-O7 stays
-   stopped. Do not start P4.C4.8, remaining C4 families, C5, P5,
-   P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
-   Do not merge this design from the preparing agent.
+1. **Skill Mutation Plan Integrity implementation awaits independent review.**
+   Design merged as [PR #816](https://github.com/vitala89/Intentloom/pull/816)
+   on `93cd6517`. The implementation keeps schema v1 and the current
+   checksum payload, rejects unknown `targetState` in Protocol, and
+   verifies checksum and action-to-state mapping in Application
+   before any write. Evidence is
+   [section 14](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md#14-implementation-evidence).
+   CI-O7 stays stopped. Do not start P4.C4.8, remaining C4 families,
+   C5, P5, P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner
+   asks. Do not merge from the preparing agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
@@ -223,8 +223,10 @@ before a new release or implementation milestone is declared complete.
   `references/%zz.md`. Encoded traversal still fails closed.
 - Generic Approved Apply `planDigest` remains any non-empty string. Neutron
   adds format and content-bound checks. Not a verified vulnerability.
-- Skill mutation apply accepts a checksum without recomputing it and
-  does not require `targetState` to match the action.
+- Skill mutation checksum integrity is not authentication. A local
+  writer can still forge a new consistent plan. Replay of an intact
+  prepared plan, delimiter ambiguity, uncovered `createdAt`, and
+  mutation-log atomicity remain documented residuals.
 
 ## State update rules
 

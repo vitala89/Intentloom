@@ -42,7 +42,7 @@ It is history, not current authority.
 - [Packages stabilization](architecture/packages-stabilization/README.md) — phase index for the packages program.
 - [Validator stabilization design](designs/validator-stabilization/SYSTEM_DESIGN.md) — accepted P3 design. The gate audit merged in PR #803. P3 is complete.
 - [CLI stabilization design](designs/cli-stabilization/SYSTEM_DESIGN.md) — merged P4 design. C4.7 merged in PR #815. Remaining C4 families and C5 wait for Owner instruction.
-- [Skill Mutation Plan Integrity](designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md) — proposed design. Independent review and Owner approval pending. No implementation.
+- [Skill Mutation Plan Integrity](designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md) — approved design merged in PR #816. Implementation evidence is in section 14.
 - [Governance](governance/) — principles, domain language, quality, and agent workflow.
 - [Decisions](decisions/) — accepted ADRs. Historical decisions stay historical.
 - [Roadmap](../ROADMAP.md) and [docs/roadmap/](roadmap/) — current planning. Active plans stay here.
