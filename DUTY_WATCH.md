@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Design on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `design/skill-mutation-plan-integrity`.
+- **Branch / PR:** `design/skill-mutation-plan-integrity`,
+  [PR #816](https://github.com/vitala89/Intentloom/pull/816).
 - **Objective:** Prepare a Design First contract for skill
   mutation plan integrity. No production implementation.
 - **Completed:** Confirmed `main` at `42a6f534` after
