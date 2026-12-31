@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2027-01-01, P4.C4.9 adopt apply timing correction
+
+- **Status:** partial. Correction on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-adopt-decomposition`,
+  [PR #819](https://github.com/vitala89/Intentloom/pull/819).
+- **Objective:** Restore original apply sequencing after
+  the plan file is read.
+- **Completed:** Removed the extra `readAdoptionPlan`
+  async boundary. Apply now reads, parses, and calls
+  `applyProjectAdoption` in the original order. A timing
+  characterization failed on the previous helper and
+  passed on the `c27a6e29` baseline and the correction.
+  Evidence is
+  [CLI stabilization §27](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#27-c49-adopt-command-decomposition-evidence).
+- **Validation:** The timing test failed before the
+  correction and passed after it. Adopt characterization,
+  packed CLI, rollback, and architecture checks passed.
+  Exact-SHA `pnpm verify` on `fd198a11` passed: 558
+  files, 4295 tests, 3 skipped. `pnpm docs:build`
+  passed. See section 27.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4.10 or C5.
+- **Next first action:** Independent review of
+  [PR #819](https://github.com/vitala89/Intentloom/pull/819).
+  Do not merge or start the next C4 family.
+
 ### 2026-12-31, P4.C4.9 adopt command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -304,31 +332,3 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of the C4.5
   pull request. Do not merge or start the next C4 family.
-
-### 2026-12-31, P4.C4.4 memory await-boundary correction
-
-- **Status:** partial. Correction on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-memory-decomposition`,
-  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
-- **Objective:** Remove unmatched memory route-group
-  awaits and restore original post-catalog order.
-- **Completed:** Procedural and lifecycle helpers now
-  return synchronously when unmatched. After catalog
-  validation, filesystem is resolved before root.
-  `runMemoryCommand` awaits only a matched route. Timing
-  characterization fails on the previous unmatched
-  awaits. Evidence is
-  [CLI stabilization §22](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#22-c44-memory-command-decomposition-evidence).
-- **Validation:** The timing test failed before the
-  correction and passed after it. Memory, CLI, and
-  dispatch characterization passed. Exact-SHA
-  `pnpm verify` on `290fdf82` passed: 539 files, 4231
-  tests, 3 skipped. The same gate passed on docs HEAD
-  `2e288bc3`. `pnpm docs:build` passed. See section 22.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of
-  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
-  Do not merge or start the next C4 family.

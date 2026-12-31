@@ -2175,10 +2175,9 @@ limit. `parseAdoptArguments` stays 46 lines and is unchanged.
 | ------------------------- | ----------: | ---------: | ---------------: |
 | `runAdoptCommand`         |         124 |         32 |                8 |
 | `runAdoptPlanCommand`     |           — |         19 |                5 |
-| `runAdoptApplyCommand`    |           — |         39 |                8 |
+| `runAdoptApplyCommand`    |           — |         47 |                9 |
 | `runAdoptStandardCommand` |           — |         37 |                2 |
 | `planFailsStrictMode`     |           — |          9 |                3 |
-| `readAdoptionPlan`        |           — |         15 |                3 |
 | `adoptStandardExitCode`   |           — |         13 |               10 |
 
 | File                                       | Before                | After                 |
@@ -2186,9 +2185,9 @@ limit. `parseAdoptArguments` stays 46 lines and is unchanged.
 | `commands/adopt/adopt-command.ts`          | 155 / 162             | 46 / 49               |
 | `commands/adopt/adopt-contracts.ts`        | —                     | 26 / 30               |
 | `commands/adopt/adopt-plan-command.ts`     | —                     | 36 / 38               |
-| `commands/adopt/adopt-apply-command.ts`    | —                     | 64 / 66               |
+| `commands/adopt/adopt-apply-command.ts`    | —                     | 57 / 58               |
 | `commands/adopt/adopt-standard-command.ts` | —                     | 57 / 59               |
-| CLI `src` files / effective / physical     | 167 / 11,640 / 12,370 | 171 / 11,714 / 12,450 |
+| CLI `src` files / effective / physical     | 167 / 11,640 / 12,370 | 171 / 11,707 / 12,442 |
 
 CLI functions above 80 lines went from 12 to 11. No new quality
 exception was added. No context barrel was added.
@@ -2209,6 +2208,8 @@ exception was added. No context barrel was added.
 - Plan `--output` still writes the rendered text without a
   trailing newline and still rejects paths that escape `--root`.
   Apply still resolves the plan file through `resolveWithin`.
+  After the plan file is read, parse and `applyProjectAdoption`
+  still run in the same turn as the original implementation.
 - Strict plan mode still prints the plan and exits 3 when
   automatic apply is disallowed or findings are ambiguous or
   conflicting. Apply dry-run still reports `no-op` without writes.
@@ -2221,7 +2222,8 @@ exception was added. No context barrel was added.
   printing malformed config contents.
 - Characterization tests lock exact human bytes, JSON contracts,
   branch precedence, path containment, stale-plan handling,
-  rollback outcomes, and catalog-before-operation timing.
+  rollback outcomes, catalog-before-operation timing, and
+  apply start in the same turn after the plan file is read.
 
 ### 27.3 Security review
 
@@ -2279,18 +2281,19 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 Characterization SHA `99833605265a953771898f6affdd5f028af4776e`.
 Implementation SHA `b04e645276ea123cfeb5abbb310757b4416556ec`.
 Evidence SHA `fab5aba1a281083342bacfc7f75f5d380e9fe016`.
+Correction SHA `fd198a11b2be2dffa21bdd038008a584bddeb6b4`.
 
-| Check                                                   | Result                                                                     |
-| ------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Adopt command characterization                          | PASS on the unmodified baseline, then unchanged after split                |
-| Adopt route timing                                      | PASS                                                                       |
-| Adoption, packed CLI, rollback, failure-path, CLI tests | PASS                                                                       |
-| Architecture checks                                     | PASS                                                                       |
-| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations                            |
-| Standard `pnpm verify`                                  | PASS on `b04e6452` and `fab5aba1`: 558 files, 4294 tests passed, 3 skipped |
-| `pnpm docs:build`                                       | PASS on `b04e6452` and `fab5aba1`                                          |
-| `pnpm verify:staged`                                    | PASS. Commit hooks checked 4, 5, then 5 staged files                       |
-| `git diff --check`                                      | PASS on `b04e6452` and `fab5aba1`                                          |
+| Check                                                   | Result                                                                                       |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Adopt command characterization                          | PASS on the unmodified baseline, then unchanged after split                                  |
+| Adopt route timing                                      | PASS. Apply-read timing failed on the extra helper, then passed on `c27a6e29` and `fd198a11` |
+| Adoption, packed CLI, rollback, failure-path, CLI tests | PASS                                                                                         |
+| Architecture checks                                     | PASS                                                                                         |
+| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations                                              |
+| Standard `pnpm verify`                                  | PASS on `b04e6452`, `fab5aba1`, and `fd198a11`: 558 files, 4295 tests passed, 3 skipped      |
+| `pnpm docs:build`                                       | PASS on `b04e6452`, `fab5aba1`, and `fd198a11`                                               |
+| `pnpm verify:staged`                                    | PASS. Commit hooks checked 4, 5, then 5 staged files                                         |
+| `git diff --check`                                      | PASS on `b04e6452`, `fab5aba1`, and `fd198a11`                                               |
 
 ### 27.7 What C4.9 does not do
 
