@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.4 merged; C4.4 is [PR #812](https://github.com/vitala89/Intentloom/pull/812) on `65a7947d`.
+- **Packages stabilization P4:** C0–C4.5 merged; C4.5 is [PR #813](https://github.com/vitala89/Intentloom/pull/813) on `1fdfa2a4`.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
   Neutron); mutation slices 1 to 5.1; Desktop mutation host flow D1 to D5 and
@@ -158,14 +158,14 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4.C4.5 security command decomposition awaits independent review.**
-   P3 is complete. C4.4 merged as
-   [PR #812](https://github.com/vitala89/Intentloom/pull/812) on
-   `65a7947d`. Verify Main on that SHA succeeded for CodeQL,
+1. **P4.C4.6 workspace command decomposition awaits independent review.**
+   P3 is complete. C4.5 merged as
+   [PR #813](https://github.com/vitala89/Intentloom/pull/813) on
+   `1fdfa2a4`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Automatic
    Compatibility did not start and is not treated as passed.
-   C4.5 is [PR #813](https://github.com/vitala89/Intentloom/pull/813).
-   Evidence is [CLI stabilization §23](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#23-c45-security-command-decomposition-evidence).
+   C4.6 is [PR #814](https://github.com/vitala89/Intentloom/pull/814).
+   Evidence is [CLI stabilization §24](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#24-c46-workspace-command-decomposition-evidence).
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate.
@@ -177,13 +177,13 @@ before a new release or implementation milestone is declared complete.
    pre-release enforcement is implemented and independently
    verified. Do not start remaining C4 families, C5, P5, P6,
    Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
-   Do not merge C4.5 from this agent.
+   Do not merge C4.6 from this agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **Remaining P4 C4 families and C5** wait for C4.5 review and Owner merge.
+4. **Remaining P4 C4 families and C5** wait for C4.6 review and Owner merge.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.

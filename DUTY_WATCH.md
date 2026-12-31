@@ -58,6 +58,33 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, P4.C4.6 workspace command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-workspace-decomposition`,
+  [PR #814](https://github.com/vitala89/Intentloom/pull/814).
+- **Objective:** Split `runWorkspaceCommand` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #813 merged as `1fdfa2a4`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized routing,
+  defaults, approval, sandbox review, dry-run apply,
+  transaction failure, and unmatched-route timing, then
+  extracted focused handlers. Remaining C4 functions stay
+  scheduled. Evidence is
+  [CLI stabilization §24](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#24-c46-workspace-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Workspace lifecycle, CLI,
+  and architecture checks passed. Exact-SHA `pnpm verify`
+  on `63114001` and `7cdb22ae` passed: 545 files, 4255
+  tests, 3 skipped. `pnpm docs:build` passed. See section 24.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of the C4.6
+  pull request. Do not merge or start the next C4 family.
+
 ### 2026-12-31, P4.C4.5 security command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -301,29 +328,3 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start C3–C5.
 - **Next first action:** Independent review of the C2 pull
   request. Do not merge or start C3.
-
-### 2026-12-30, P4.C1 CLI dependency boundaries
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-dependency-boundaries`.
-- **Objective:** Declare CLI workspace dependencies and
-  remove the relative daemon source import.
-- **Completed:** Confirmed PR #805 merged as `edfb9802`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22, and
-  Documentation. Added `@intentloom/core` and
-  `@intentloom/daemon` as CLI `devDependencies`. Retargeted
-  `requestDaemonDoctor` to `@intentloom/daemon`. Added a
-  ratchet against CLI relative daemon source imports.
-  Evidence is
-  [CLI stabilization §16](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#16-c1-dependency-boundary-evidence).
-- **Validation:** C0 characterization, packed contracts,
-  packed installation, architecture ratchet, and
-  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
-  `91b70dfb` passed: 533 files, 4141 tests, 3 skipped.
-  See section 16.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start C2–C5.
-- **Next first action:** Independent review of the C1 pull
-  request. Do not merge or start C2.
