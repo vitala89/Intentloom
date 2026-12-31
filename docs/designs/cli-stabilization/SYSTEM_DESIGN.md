@@ -12,8 +12,10 @@
 [PR #808](https://github.com/vitala89/Intentloom/pull/808) on
 `2cf781b3d9de0c337ea9e3a6a3c4e04b6df48722`. C4.1 merged as
 [PR #809](https://github.com/vitala89/Intentloom/pull/809) on
-`3f82f5aea4080753da07a5dc71472e839841e944`. The Owner authorized
-C4.2. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
+`3f82f5aea4080753da07a5dc71472e839841e944`. C4.2 merged as
+[PR #810](https://github.com/vitala89/Intentloom/pull/810) on
+`c550abd93cc27fba2311a2d1de61dcace2c11063`. The Owner authorized
+C4.3. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
 Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
@@ -1234,4 +1236,134 @@ Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
 ### 20.5 What C4.2 does not do
 
 C4.2 does not split the remaining 19 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 21. C4.3 workspace flag parser decomposition evidence
+
+C4.3 splits `parseWorkspaceFlags` in
+`packages/cli/src/arguments/`. It does not refactor other command
+families, start C5, change CI, or complete P4. Baseline is `main`
+`c550abd93cc27fba2311a2d1de61dcace2c11063`, the merge of PR #810.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52859293444](https://github.com/vitala89/Intentloom/actions/runs/52859293444)),
+Documentation
+([52859293495](https://github.com/vitala89/Intentloom/actions/runs/52859293495)),
+CodeQL
+([52859293502](https://github.com/vitala89/Intentloom/actions/runs/52859293502)),
+and Desktop Rust
+([52859293568](https://github.com/vitala89/Intentloom/actions/runs/52859293568)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 21.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `parseWorkspaceFlags` was 141 lines with
+cyclomatic complexity 65, above the 80-line hard limit. After the
+split, `parseWorkspaceFlags` is 15 lines with complexity 3. Every
+new or changed workspace-flag function is within the 80-line hard
+limit, the preferred 40-line target, and complexity 10.
+
+| Function                           | Before span | After span | After complexity |
+| ---------------------------------- | ----------: | ---------: | ---------------: |
+| `parseWorkspaceFlags`              |         141 |         15 |                3 |
+| `parseAnswerJson`                  |           7 |          7 |                2 |
+| `parseBlueprintTierFlag`           |          16 |         16 |                4 |
+| `createWorkspaceFlagParseState`    |           — |         19 |                1 |
+| `applyWorkspaceBooleanFlag`        |           — |         20 |                5 |
+| `applyWorkspaceIdentityFlag`       |           — |         14 |                3 |
+| `applyWorkspaceConstraintFlag`     |           — |         24 |                6 |
+| `parseWorkspaceEffort`             |           — |          6 |                4 |
+| `parseWorkspaceTurnIndex`          |           — |          7 |                3 |
+| `applyWorkspaceEffortFlag`         |           — |         10 |                2 |
+| `applyWorkspaceTurnIndexFlag`      |           — |         10 |                2 |
+| `applyWorkspaceTierFlag`           |           — |         17 |                4 |
+| `isIdentityFlag`                   |           — |          3 |                1 |
+| `readWorkspaceFlagValue`           |           — |         12 |                4 |
+| `consumeWorkspaceValueFlag`        |           — |         15 |                4 |
+| `optionalWorkspaceIdentityFlags`   |           — |         14 |                7 |
+| `optionalWorkspaceConstraintFlags` |           — |         15 |                8 |
+| `assembleParsedWorkspaceFlags`     |           — |         10 |                1 |
+
+| File                                                | Before                | After                 |
+| --------------------------------------------------- | --------------------- | --------------------- |
+| `arguments/arguments-workspace-flags.ts`            | 179 / 184             | 27 / 31               |
+| `arguments/arguments-workspace-flags-contracts.ts`  | —                     | 55 / 58               |
+| `arguments/arguments-workspace-boolean-parse.ts`    | —                     | 21 / 22               |
+| `arguments/arguments-workspace-identity-parse.ts`   | —                     | 29 / 33               |
+| `arguments/arguments-workspace-constraint-parse.ts` | —                     | 79 / 85               |
+| `arguments/arguments-workspace-value-parse.ts`      | —                     | 45 / 48               |
+| `arguments/arguments-workspace-result.ts`           | —                     | 43 / 46               |
+| `arguments/arguments-workspace-tier-parse.ts`       | —                     | 17 / 18               |
+| CLI `src` files / effective / physical              | 120 / 10,970 / 11,634 | 127 / 11,107 / 11,791 |
+
+CLI functions above 80 lines went from 19 to 18. No new quality
+exception was added. No context barrel was added.
+
+### 21.2 Change summary
+
+- Supported flags, defaults, duplicate detection, and validation
+  precedence stay the same: unknown option, then missing value, then
+  duplicate, then constrained-value checks.
+- Exact error messages stay unchanged, including usage prefixes from
+  foundation and inception commands.
+- `--turn-index` still uses `Number.parseInt(value, 10)` and still
+  accepts values such as `10abc`, `1.9`, `+3`, `08`, and `0x10`.
+- Optional result fields stay omitted when unset, and returned
+  property order stays `json`, `pendingOnly`, then the previous
+  optional keys.
+- `parseAnswerJson` still returns `JSON.parse` output and still maps
+  invalid JSON to `--json-input must be valid JSON`.
+- `tests/cli-workspace-flags.characterization.test.ts` locks defaults,
+  supported flags, property order, duplicates, missing values,
+  precedence, `Number.parseInt` edge cases, JSON parsing, and
+  foundation or inception command error bytes.
+
+### 21.3 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                       | File                                                    |
+| ---: | ------------------------------ | ------------------------------------------------------- |
+|  194 | `runMemoryCommand`             | `commands/memory/memory-command.ts`                     |
+|  169 | `runSecurityOperationsCommand` | `commands/security/security-operations-command.ts`      |
+|  159 | `runWorkspaceCommand`          | `commands/workspace/workspace-command.ts`               |
+|  153 | `runProposalCommand`           | `commands/proposal/proposal-command.ts`                 |
+|  137 | `runSessionCommand`            | `commands/session/session-command.ts`                   |
+|  131 | `runSecurityFindingsCommand`   | `commands/security/security-findings-command.ts`        |
+|  124 | `runAdoptCommand`              | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`        | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`           | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`             | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`          | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`            | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`         | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags`   | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`       | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze`   | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`       | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`               | `commands/rank/rank-command.ts`                         |
+
+### 21.4 Validation on this C4.3 branch
+
+Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
+`refactor/p4-cli-workspace-flags`, based on `c550abd9`.
+
+| Check                                                       | Result                                                      |
+| ----------------------------------------------------------- | ----------------------------------------------------------- |
+| Workspace flag parser characterization                      | PASS on the unmodified baseline, then unchanged after split |
+| Foundation, inception, and workspace presentation tests     | PASS unchanged                                              |
+| Packed foundation, inception, schema, and CLI process tests | PASS                                                        |
+| Architecture checks                                         | PASS                                                        |
+| `pnpm deps:check`                                           | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                      | PASS on `3b96e8f7`: 536 files, 4221 tests passed, 3 skipped |
+| `pnpm docs:build`                                           | PASS                                                        |
+| `pnpm verify:staged`                                        | PASS. Commit hooks checked 9 staged files                   |
+| `git diff --check`                                          | PASS on `3b96e8f7`                                          |
+
+### 21.5 What C4.3 does not do
+
+C4.3 does not split the remaining 18 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.

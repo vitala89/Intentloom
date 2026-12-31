@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, P4.C4.3 workspace flag parser decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-workspace-flags`,
+  [PR #811](https://github.com/vitala89/Intentloom/pull/811).
+- **Objective:** Split `parseWorkspaceFlags` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #810 merged as `c550abd9`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized flags,
+  defaults, duplicates, precedence, `Number.parseInt`
+  edge cases, property order, and JSON parsing, then
+  extracted those responsibilities. Remaining C4
+  functions stay scheduled. Evidence is
+  [CLI stabilization §21](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#21-c43-workspace-flag-parser-decomposition-evidence).
+- **Validation:** Parser characterization, foundation,
+  inception, packed CLI, and architecture checks passed.
+  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
+  `3b96e8f7` passed: 536 files, 4221 tests, 3 skipped.
+  `pnpm docs:build` passed. See section 21.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of
+  [PR #811](https://github.com/vitala89/Intentloom/pull/811).
+  Do not merge or start the next C4 family.
+
 ### 2026-12-30, P4.C4.2 doctor command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -288,32 +316,6 @@ month, newest first. They are history, not current authority.
   still timed out under the full suite. See section 11.
 - **Not completed / risks:** Independent review and Owner
   approval pending. Do not start C0.
-- **Next first action:** Independent architectural review
-  of [PR #804](https://github.com/vitala89/Intentloom/pull/804).
-  Do not merge or start C0.
-
-### 2026-12-30, P4 CLI stabilization design
-
-- **Status:** partial. Design on branch; independent review
-  pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `docs/p4-cli-stabilization-design`,
-  [PR #804](https://github.com/vitala89/Intentloom/pull/804).
-- **Objective:** Record P3 completion and prepare the P4
-  CLI stabilization design only.
-- **Completed:** Confirmed PR #803 merged as `61860ad0`.
-  Remeasured CLI at 111 files, 10,719 / 11,363, three root
-  files, zero CLI cycles, one daemon relative import, and
-  leftover `doctorExitCode`. Design is
-  [CLI stabilization](docs/designs/cli-stabilization/SYSTEM_DESIGN.md).
-  No production code changed.
-- **Validation:** docs build, boundary, and markdown-link
-  tests passed. `pnpm verify` failed on this VM from 15s
-  unit timeouts and the 10s schema rebuild hook. A 60s
-  diagnostic suite passed 526 files; schema cases were
-  checked on the built CLI. See the design section 11.
-- **Not completed / risks:** Independent review and Owner
-  approval pending. Do not start P4 implementation.
 - **Next first action:** Independent architectural review
   of [PR #804](https://github.com/vitala89/Intentloom/pull/804).
   Do not merge or start C0.
