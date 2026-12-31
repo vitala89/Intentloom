@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-proposal-decomposition`.
+- **Branch / PR:** `refactor/p4-cli-proposal-decomposition`,
+  [PR #815](https://github.com/vitala89/Intentloom/pull/815).
 - **Objective:** Split `runProposalCommand` under the
   approved P4.C4 design.
 - **Completed:** Confirmed PR #814 merged as `c4bde45d`.
@@ -77,12 +78,14 @@ month, newest first. They are history, not current authority.
 - **Validation:** Characterization passed on the unmodified
   baseline and after the split. Proposal lifecycle, CLI,
   and architecture checks passed. Exact-SHA `pnpm verify`
-  on `4f0191a1` and `2672ca57` passed: 549 files, 4262
-  tests, 3 skipped. `pnpm docs:build` passed. See section 25.
+  on `4f0191a1`, `2672ca57`, and `253704cc` passed: 549
+  files, 4262 tests, 3 skipped. `pnpm docs:build` passed.
+  See section 25.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of the C4.7
-  pull request. Do not merge or start the next C4 family.
+- **Next first action:** Independent review of
+  [PR #815](https://github.com/vitala89/Intentloom/pull/815).
+  Do not merge or start the next C4 family.
 
 ### 2026-12-31, P4.C4.6 workspace command decomposition
 

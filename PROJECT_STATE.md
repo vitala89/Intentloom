@@ -164,7 +164,7 @@ before a new release or implementation milestone is declared complete.
    `c4bde45d`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Automatic
    Compatibility did not start and is not treated as passed.
-   C4.7 is on `refactor/p4-cli-proposal-decomposition`.
+   C4.7 is [PR #815](https://github.com/vitala89/Intentloom/pull/815).
    Evidence is [CLI stabilization §25](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#25-c47-proposal-command-decomposition-evidence).
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
