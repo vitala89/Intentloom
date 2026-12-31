@@ -14,8 +14,10 @@
 [PR #809](https://github.com/vitala89/Intentloom/pull/809) on
 `3f82f5aea4080753da07a5dc71472e839841e944`. C4.2 merged as
 [PR #810](https://github.com/vitala89/Intentloom/pull/810) on
-`c550abd93cc27fba2311a2d1de61dcace2c11063`. The Owner authorized
-C4.3. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
+`c550abd93cc27fba2311a2d1de61dcace2c11063`. C4.3 merged as
+[PR #811](https://github.com/vitala89/Intentloom/pull/811) on
+`2fefbe88ac4529d124800450c0ee92bf35176c73`. The Owner authorized
+C4.4. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
 Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
@@ -1366,4 +1368,144 @@ Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
 ### 21.5 What C4.3 does not do
 
 C4.3 does not split the remaining 18 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 22. C4.4 memory command decomposition evidence
+
+C4.4 splits `runMemoryCommand` in
+`packages/cli/src/commands/memory/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `2fefbe88ac4529d124800450c0ee92bf35176c73`, the merge of
+PR #811.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([52868181436](https://github.com/vitala89/Intentloom/actions/runs/52868181436)),
+Documentation
+([52868181432](https://github.com/vitala89/Intentloom/actions/runs/52868181432)),
+CodeQL
+([52868181499](https://github.com/vitala89/Intentloom/actions/runs/52868181499)),
+and Desktop Rust
+([52868181431](https://github.com/vitala89/Intentloom/actions/runs/52868181431)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 22.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runMemoryCommand` was 194 lines with
+cyclomatic complexity 25, above the 80-line hard limit. After the
+split and the await-boundary correction, `runMemoryCommand` is 22
+lines with complexity 3. Every new or changed memory-command
+function is within the 80-line hard limit, the preferred 40-line
+target, and complexity 10. `parseMemoryArguments` stays 50 lines
+and is unchanged C4 work outside this family.
+
+| Function                         | Before span | After span | After complexity |
+| -------------------------------- | ----------: | ---------: | ---------------: |
+| `runMemoryCommand`               |         194 |         22 |                3 |
+| `routeProceduralMemoryCommand`   |           — |          9 |                3 |
+| `routeLifecycleMemoryCommand`    |           — |         11 |                6 |
+| `routeScopedMemoryCommand`       |           — |         11 |                5 |
+| `runMemorySummaryCommand`        |           — |         14 |                1 |
+| `runMemoryInspectCommand`        |           — |         14 |                1 |
+| `formatMemoryInspectText`        |           — |         16 |                1 |
+| `resolveMemoryItemId`            |           — |          5 |                1 |
+| `runMemoryListCommand`           |           — |         19 |                1 |
+| `runMemoryReviewCommand`         |           — |         18 |                3 |
+| `runMemoryProposeCommand`        |           — |         18 |                2 |
+| `runMemoryAcceptCommand`         |           — |         23 |                2 |
+| `runMemoryForgetCommand`         |           — |         17 |                2 |
+| `runMemoryExportCommand`         |           — |         13 |                2 |
+| `runMemoryImportCommand`         |           — |         21 |                2 |
+| `runMemorySearchOrRenderCommand` |           — |         14 |                3 |
+| `runMemorySearchCommand`         |           — |         18 |                1 |
+| `runMemoryRenderCommand`         |           — |         20 |                2 |
+| `runMemoryIndexCommand`          |           — |         25 |                3 |
+
+| File                                           | Before                | After                 |
+| ---------------------------------------------- | --------------------- | --------------------- |
+| `commands/memory/memory-command.ts`            | 225 / 230             | 83 / 87               |
+| `commands/memory/memory-contracts.ts`          | —                     | 18 / 22               |
+| `commands/memory/memory-procedural-command.ts` | —                     | 52 / 55               |
+| `commands/memory/memory-lifecycle-command.ts`  | —                     | 112 / 118             |
+| `commands/memory/memory-transfer-command.ts`   | —                     | 43 / 45               |
+| `commands/memory/memory-query-command.ts`      | —                     | 61 / 64               |
+| `commands/memory/memory-index-command.ts`      | —                     | 34 / 35               |
+| CLI `src` files / effective / physical         | 127 / 11,107 / 11,791 | 133 / 11,285 / 11,987 |
+
+CLI functions above 80 lines went from 18 to 17. No new quality
+exception was added. No context barrel was added.
+
+### 22.2 Change summary
+
+- Command routing, parse-then-catalog validation order, and
+  required-flag checks after catalog bootstrap stay the same.
+- After catalog validation, filesystem is resolved before root,
+  matching the original initialization order.
+- Procedural and lifecycle route helpers return `undefined`
+  synchronously when unmatched, so a later memory route starts in
+  the same turn as the original dispatcher. `runMemoryCommand`
+  awaits only a matched route.
+- `tests/cli-memory-route-timing.characterization.test.ts` fails
+  when unmatched route groups add extra microtasks.
+- `--id` still wins over `args[2]`. When `--id` is absent, review,
+  accept, and forget still fall back to `args[2]`, including the
+  existing `--root` token case.
+- Accept still requires `--id`, `--approved-by`, and `--evidence`.
+- Export and search still print JSON regardless of `--json`.
+- Search and render still require `--project-id` and `--query`
+  before render checks `--target`.
+- Index `--clear` still wins over a missing or present
+  `--project-id`.
+- Review of a missing item still returns silent exit 3.
+- Forget still redacts content. List still prints classification.
+- `tests/cli-memory-command.characterization.test.ts` and
+  `tests/cli-memory-query.characterization.test.ts` lock exact
+  procedural, lifecycle, query, index, and validation-order bytes.
+
+### 22.3 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                       | File                                                    |
+| ---: | ------------------------------ | ------------------------------------------------------- |
+|  169 | `runSecurityOperationsCommand` | `commands/security/security-operations-command.ts`      |
+|  159 | `runWorkspaceCommand`          | `commands/workspace/workspace-command.ts`               |
+|  153 | `runProposalCommand`           | `commands/proposal/proposal-command.ts`                 |
+|  137 | `runSessionCommand`            | `commands/session/session-command.ts`                   |
+|  131 | `runSecurityFindingsCommand`   | `commands/security/security-findings-command.ts`        |
+|  124 | `runAdoptCommand`              | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`        | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`           | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`             | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`          | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`            | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`         | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags`   | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`       | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze`   | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`       | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`               | `commands/rank/rank-command.ts`                         |
+
+### 22.4 Validation on this C4.4 branch
+
+Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
+`refactor/p4-cli-memory-decomposition`, based on `2fefbe88`.
+
+| Check                                                    | Result                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Memory command characterization                          | PASS on the unmodified baseline, then unchanged after split                |
+| Memory route timing                                      | PASS. Timing test fails on the pre-correction await groups                 |
+| Memory lifecycle, privacy, import/export, index, and CLI | PASS unchanged                                                             |
+| Architecture checks                                      | PASS                                                                       |
+| `pnpm deps:check`                                        | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                   | PASS on `290fdf82` and `2e288bc3`: 539 files, 4231 tests passed, 3 skipped |
+| `pnpm docs:build`                                        | PASS                                                                       |
+| `pnpm verify:staged`                                     | PASS. Commit hooks checked 2 staged files                                  |
+| `git diff --check`                                       | PASS on `290fdf82` and `2e288bc3`                                          |
+
+### 22.5 What C4.4 does not do
+
+C4.4 does not split the remaining 17 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
