@@ -1813,18 +1813,19 @@ are not approved exceptions:
 Environment: macOS arm64, Node v22.23.4, pnpm 10.12.4. Branch
 `refactor/p4-cli-workspace-decomposition`, based on `1fdfa2a4`.
 Implementation SHA `63114001ae34fbc35ae5b052c1e584bf37a2957a`.
+Evidence SHA `7cdb22ae86101c065c2128881f0bb445530a8788`.
 
-| Check                                                 | Result                                                      |
-| ----------------------------------------------------- | ----------------------------------------------------------- |
-| Workspace command characterization                    | PASS on the unmodified baseline, then unchanged after split |
-| Workspace route timing                                | PASS                                                        |
-| Workspace lifecycle, approval, sandbox, and CLI tests | PASS                                                        |
-| Architecture checks                                   | PASS                                                        |
-| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                | PASS on `63114001`: 545 files, 4255 tests passed, 3 skipped |
-| `pnpm docs:build`                                     | PASS on `63114001`                                          |
-| `pnpm verify:staged`                                  | PASS. Commit hooks checked 3, then 9 staged files           |
-| `git diff --check`                                    | PASS on `63114001`                                          |
+| Check                                                 | Result                                                                     |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| Workspace command characterization                    | PASS on the unmodified baseline, then unchanged after split                |
+| Workspace route timing                                | PASS                                                                       |
+| Workspace lifecycle, approval, sandbox, and CLI tests | PASS                                                                       |
+| Architecture checks                                   | PASS                                                                       |
+| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                | PASS on `63114001` and `7cdb22ae`: 545 files, 4255 tests passed, 3 skipped |
+| `pnpm docs:build`                                     | PASS on `63114001` and `7cdb22ae`                                          |
+| `pnpm verify:staged`                                  | PASS. Commit hooks checked 3, 9, then 7 staged files                       |
+| `git diff --check`                                    | PASS on `63114001` and `7cdb22ae`                                          |
 
 ### 24.6 What C4.6 does not do
 

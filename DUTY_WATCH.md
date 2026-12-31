@@ -77,8 +77,8 @@ month, newest first. They are history, not current authority.
 - **Validation:** Characterization passed on the unmodified
   baseline and after the split. Workspace lifecycle, CLI,
   and architecture checks passed. Exact-SHA `pnpm verify`
-  on `63114001` passed: 545 files, 4255 tests, 3 skipped.
-  `pnpm docs:build` passed. See section 24.
+  on `63114001` and `7cdb22ae` passed: 545 files, 4255
+  tests, 3 skipped. `pnpm docs:build` passed. See section 24.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of the C4.6
