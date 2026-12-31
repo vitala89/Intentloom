@@ -1394,45 +1394,44 @@ Compatibility did not start and is not treated as passed.
 The same physical-span scan used in section 2 remeasured the
 implementation base. `runMemoryCommand` was 194 lines with
 cyclomatic complexity 25, above the 80-line hard limit. After the
-split, `runMemoryCommand` is 16 lines with complexity 1. Every new
-or changed memory-command function is within the 80-line hard
-limit, the preferred 40-line target, and complexity 10.
-`parseMemoryArguments` stays 50 lines and is unchanged C4 work
-outside this family.
+split and the await-boundary correction, `runMemoryCommand` is 22
+lines with complexity 3. Every new or changed memory-command
+function is within the 80-line hard limit, the preferred 40-line
+target, and complexity 10. `parseMemoryArguments` stays 50 lines
+and is unchanged C4 work outside this family.
 
-| Function                          | Before span | After span | After complexity |
-| --------------------------------- | ----------: | ---------: | ---------------: |
-| `runMemoryCommand`                |         194 |         16 |                1 |
-| `dispatchMemoryCommand`           |           — |          9 |                3 |
-| `dispatchProceduralMemoryCommand` |           — |          9 |                3 |
-| `dispatchLifecycleMemoryCommand`  |           — |         11 |                6 |
-| `dispatchScopedMemoryCommand`     |           — |         11 |                5 |
-| `runMemorySummaryCommand`         |           — |         14 |                1 |
-| `runMemoryInspectCommand`         |           — |         14 |                1 |
-| `formatMemoryInspectText`         |           — |         16 |                1 |
-| `resolveMemoryItemId`             |           — |          5 |                1 |
-| `runMemoryListCommand`            |           — |         19 |                1 |
-| `runMemoryReviewCommand`          |           — |         18 |                3 |
-| `runMemoryProposeCommand`         |           — |         18 |                2 |
-| `runMemoryAcceptCommand`          |           — |         23 |                2 |
-| `runMemoryForgetCommand`          |           — |         17 |                2 |
-| `runMemoryExportCommand`          |           — |         13 |                2 |
-| `runMemoryImportCommand`          |           — |         21 |                2 |
-| `runMemorySearchOrRenderCommand`  |           — |         14 |                3 |
-| `runMemorySearchCommand`          |           — |         18 |                1 |
-| `runMemoryRenderCommand`          |           — |         20 |                2 |
-| `runMemoryIndexCommand`           |           — |         25 |                3 |
+| Function                         | Before span | After span | After complexity |
+| -------------------------------- | ----------: | ---------: | ---------------: |
+| `runMemoryCommand`               |         194 |         22 |                3 |
+| `routeProceduralMemoryCommand`   |           — |          9 |                3 |
+| `routeLifecycleMemoryCommand`    |           — |         11 |                6 |
+| `routeScopedMemoryCommand`       |           — |         11 |                5 |
+| `runMemorySummaryCommand`        |           — |         14 |                1 |
+| `runMemoryInspectCommand`        |           — |         14 |                1 |
+| `formatMemoryInspectText`        |           — |         16 |                1 |
+| `resolveMemoryItemId`            |           — |          5 |                1 |
+| `runMemoryListCommand`           |           — |         19 |                1 |
+| `runMemoryReviewCommand`         |           — |         18 |                3 |
+| `runMemoryProposeCommand`        |           — |         18 |                2 |
+| `runMemoryAcceptCommand`         |           — |         23 |                2 |
+| `runMemoryForgetCommand`         |           — |         17 |                2 |
+| `runMemoryExportCommand`         |           — |         13 |                2 |
+| `runMemoryImportCommand`         |           — |         21 |                2 |
+| `runMemorySearchOrRenderCommand` |           — |         14 |                3 |
+| `runMemorySearchCommand`         |           — |         18 |                1 |
+| `runMemoryRenderCommand`         |           — |         20 |                2 |
+| `runMemoryIndexCommand`          |           — |         25 |                3 |
 
 | File                                           | Before                | After                 |
 | ---------------------------------------------- | --------------------- | --------------------- |
-| `commands/memory/memory-command.ts`            | 225 / 230             | 86 / 91               |
+| `commands/memory/memory-command.ts`            | 225 / 230             | 83 / 87               |
 | `commands/memory/memory-contracts.ts`          | —                     | 18 / 22               |
 | `commands/memory/memory-procedural-command.ts` | —                     | 52 / 55               |
 | `commands/memory/memory-lifecycle-command.ts`  | —                     | 112 / 118             |
 | `commands/memory/memory-transfer-command.ts`   | —                     | 43 / 45               |
 | `commands/memory/memory-query-command.ts`      | —                     | 61 / 64               |
 | `commands/memory/memory-index-command.ts`      | —                     | 34 / 35               |
-| CLI `src` files / effective / physical         | 127 / 11,107 / 11,791 | 133 / 11,288 / 11,991 |
+| CLI `src` files / effective / physical         | 127 / 11,107 / 11,791 | 133 / 11,285 / 11,987 |
 
 CLI functions above 80 lines went from 18 to 17. No new quality
 exception was added. No context barrel was added.
@@ -1441,6 +1440,14 @@ exception was added. No context barrel was added.
 
 - Command routing, parse-then-catalog validation order, and
   required-flag checks after catalog bootstrap stay the same.
+- After catalog validation, filesystem is resolved before root,
+  matching the original initialization order.
+- Procedural and lifecycle route helpers return `undefined`
+  synchronously when unmatched, so a later memory route starts in
+  the same turn as the original dispatcher. `runMemoryCommand`
+  awaits only a matched route.
+- `tests/cli-memory-route-timing.characterization.test.ts` fails
+  when unmatched route groups add extra microtasks.
 - `--id` still wins over `args[2]`. When `--id` is absent, review,
   accept, and forget still fall back to `args[2]`, including the
   existing `--root` token case.
@@ -1489,13 +1496,14 @@ Environment: macOS arm64, Node v22.23.2, pnpm 10.12.4. Branch
 | Check                                                    | Result                                                      |
 | -------------------------------------------------------- | ----------------------------------------------------------- |
 | Memory command characterization                          | PASS on the unmodified baseline, then unchanged after split |
+| Memory route timing                                      | PASS. Timing test fails on the pre-correction await groups  |
 | Memory lifecycle, privacy, import/export, index, and CLI | PASS unchanged                                              |
 | Architecture checks                                      | PASS                                                        |
 | `pnpm deps:check`                                        | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                   | PASS on `26780f9a`: 538 files, 4229 tests passed, 3 skipped |
+| Standard `pnpm verify`                                   | PASS on `290fdf82`: 539 files, 4231 tests passed, 3 skipped |
 | `pnpm docs:build`                                        | PASS                                                        |
-| `pnpm verify:staged`                                     | PASS. Commit hooks checked 9 staged files                   |
-| `git diff --check`                                       | PASS on `26780f9a`                                          |
+| `pnpm verify:staged`                                     | PASS. Commit hooks checked 2 staged files                   |
+| `git diff --check`                                       | PASS on `290fdf82`                                          |
 
 ### 22.5 What C4.4 does not do
 

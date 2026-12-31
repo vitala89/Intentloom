@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, P4.C4.4 memory await-boundary correction
+
+- **Status:** partial. Correction on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-memory-decomposition`,
+  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
+- **Objective:** Remove unmatched memory route-group
+  awaits and restore original post-catalog order.
+- **Completed:** Procedural and lifecycle helpers now
+  return synchronously when unmatched. After catalog
+  validation, filesystem is resolved before root.
+  `runMemoryCommand` awaits only a matched route. Timing
+  characterization fails on the previous unmatched
+  awaits. Evidence is
+  [CLI stabilization §22](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#22-c44-memory-command-decomposition-evidence).
+- **Validation:** The timing test failed before the
+  correction and passed after it. Memory, CLI, and
+  dispatch characterization passed. Exact-SHA
+  `pnpm verify` on `290fdf82` passed: 539 files, 4231
+  tests, 3 skipped. `pnpm docs:build` passed. See
+  section 22.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of
+  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
+  Do not merge or start the next C4 family.
+
 ### 2026-12-31, P4.C4.4 memory command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -294,32 +322,6 @@ month, newest first. They are history, not current authority.
   are not treated as passed. See section 15.3.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C1.
-- **Next first action:** Independent review of
-  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
-  Do not merge or start C1.
-
-### 2026-12-30, P4.C0 CLI behavior characterization
-
-- **Status:** partial. Characterization on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `test/p4-cli-characterization`,
-  [PR #805](https://github.com/vitala89/Intentloom/pull/805).
-- **Objective:** Lock current CLI behavior with characterization
-  tests before any P4 production refactor.
-- **Completed:** Confirmed PR #804 merged as `58dd242f`.
-  Verify Main on that SHA succeeded for CodeQL, Ubuntu
-  Node 22, and Documentation. Added missing help, version,
-  unknown-command, doctor output, `doctorExitCode`, and
-  daemon opt-in characterization. No production code changed.
-  Evidence is
-  [CLI stabilization §15](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#15-c0-characterization-evidence).
-- **Validation:** Focused characterization tests passed.
-  Pre-push `pnpm verify` on `6a00135e` passed: 532 files,
-  4136 tests, 3 skipped. Earlier timeout failures on this
-  VM are not treated as passed. See section 15.3.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start C1–C5.
 - **Next first action:** Independent review of
   [PR #805](https://github.com/vitala89/Intentloom/pull/805).
   Do not merge or start C1.
