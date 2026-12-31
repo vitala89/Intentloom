@@ -387,12 +387,6 @@ describe("Skill mutation extraction", () => {
       (await getSkillProposal("alpha", { root: "/project" }, fs))?.state,
     ).toBe("proposed");
 
-    const mismatched = {
-      ...plan,
-      action: "approve" as const,
-      targetState: "deprecated" as const,
-      checksum: "not-recomputed",
-    };
     const writes: string[] = [];
     const recording: FileSystem = {
       ...fs,
@@ -402,27 +396,18 @@ describe("Skill mutation extraction", () => {
       },
     };
     const applied = await applySkillMutationPlan(
-      mismatched,
+      plan,
       { root: "/project" },
       recording,
     );
-    expect(applied.state).toBe("deprecated");
+    expect(applied.state).toBe("approved");
     expect(writes).toEqual([
       projectPath(".aif/memory/proposals/alpha.json"),
       projectPath(`.aif/memory/mutations/${plan.id}.json`),
     ]);
     const logged = await fs.read(writes[1]!);
     expect(logged.endsWith("\n")).toBe(true);
-    expect(JSON.parse(logged)).toEqual({
-      schemaVersion: "1",
-      id: plan.id,
-      action: "approve",
-      proposalId: "alpha",
-      targetState: "deprecated",
-      approvalEvidence: "Reviewed",
-      checksum: "not-recomputed",
-      createdAt: plan.createdAt,
-    });
+    expect(JSON.parse(logged)).toEqual(plan);
   });
 
   it("leaves the updated proposal in place when the mutation log write fails first", async () => {
@@ -459,11 +444,7 @@ describe("Skill mutation extraction", () => {
       fs,
     );
     await expect(
-      applySkillMutationPlan(
-        { ...rollbackPlan, targetState: "active", checksum: "not-recomputed" },
-        { root: "/project" },
-        failing,
-      ),
+      applySkillMutationPlan(rollbackPlan, { root: "/project" }, failing),
     ).rejects.toThrow("mutation log write failed");
     expect(
       (await getSkillProposal("gamma", { root: "/project" }, fs))?.state,

@@ -60,24 +60,29 @@ function requireSkillProposalSchemaVersion(
     );
 }
 
+const skillProposalStates: readonly SkillProposalState[] = [
+  "proposed",
+  "under-review",
+  "approved",
+  "rejected",
+  "active",
+  "deprecated",
+  "archived",
+  "superseded",
+  "rolled-back",
+];
+
+function isSkillProposalState(value: string): value is SkillProposalState {
+  return (skillProposalStates as readonly string[]).includes(value);
+}
+
 function readSkillProposalState(
   value: Record<string, unknown>,
 ): SkillProposalState {
   const state = stringValue(value.state, "state");
-  const validStates: SkillProposalState[] = [
-    "proposed",
-    "under-review",
-    "approved",
-    "rejected",
-    "active",
-    "deprecated",
-    "archived",
-    "superseded",
-    "rolled-back",
-  ];
-  if (!validStates.includes(state as SkillProposalState))
+  if (!isSkillProposalState(state))
     throw new ProtocolValidationError(-32602, `invalid state: ${state}`);
-  return state as SkillProposalState;
+  return state;
 }
 
 function readSkillProposalTrustClass(
@@ -178,13 +183,18 @@ export function validateSkillMutationPlan(value: unknown): SkillMutationPlan {
     throw new ProtocolValidationError(-32602, `invalid action: ${action}`);
 
   const targetState = stringValue(value.targetState, "targetState");
+  if (!isSkillProposalState(targetState))
+    throw new ProtocolValidationError(
+      -32602,
+      `invalid targetState: ${targetState}`,
+    );
 
   return {
     schemaVersion: "1",
     id: stringValue(value.id, "id"),
     action: action as SkillMutationPlan["action"],
     proposalId: stringValue(value.proposalId, "proposalId"),
-    targetState: targetState as SkillProposalState,
+    targetState,
     ...(typeof value.approvalEvidence === "string" &&
     value.approvalEvidence.length > 0
       ? { approvalEvidence: value.approvalEvidence }

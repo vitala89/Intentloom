@@ -12,7 +12,7 @@ const proposalPath = "packages/protocol/src/skill/skill-proposal.ts";
 const evaluationPath = "packages/protocol/src/skill/skill-evaluation.ts";
 const memoryPath = "packages/protocol/src/daemon-read/daemon-read-memory.ts";
 const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
-const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
+const proposalMetrics = { effectiveCodeLines: 189, physicalLines: 205 };
 const evaluationMetrics = { effectiveCodeLines: 112, physicalLines: 123 };
 
 const summaryDefinition = `export interface ProceduralMemorySummary {
@@ -183,11 +183,31 @@ describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () =>
       );
     }
     expect(
-      validateSkillMutationPlan({
-        ...validPlan,
-        targetState: "not-a-state",
-      }).targetState,
-    ).toBe("not-a-state");
+      thrownProtocolError(() =>
+        validateSkillMutationPlan({
+          ...validPlan,
+          targetState: "not-a-state",
+        }),
+      ),
+    ).toEqual({
+      code: -32602,
+      message: "invalid targetState: not-a-state",
+    });
+    for (const targetState of [
+      "proposed",
+      "under-review",
+      "approved",
+      "rejected",
+      "active",
+      "deprecated",
+      "archived",
+      "superseded",
+      "rolled-back",
+    ] as const) {
+      expect(
+        validateSkillMutationPlan({ ...validPlan, targetState }).targetState,
+      ).toBe(targetState);
+    }
     expect(
       validateSkillMutationPlan({
         ...validPlan,
@@ -198,6 +218,9 @@ describe("protocol skill mutation and procedural memory (P2.B16 Stage A)", () =>
       action: "approve",
       targetState: "deprecated",
     });
+    expect(
+      validateSkillMutationPlan({ ...validPlan, checksum: "abc" }).checksum,
+    ).toBe("abc");
 
     expect(thrownProtocolError(() => validateSkillMutationPlan(null))).toEqual({
       code: -32602,

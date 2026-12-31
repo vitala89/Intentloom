@@ -1,9 +1,10 @@
 # Skill Mutation Plan Integrity
 
-Status: **proposed** for independent review and explicit Project Owner
-approval. This document is a Design First review artifact. It does not
-implement the change, authorize production edits, start P4.C4.8, or
-approve itself. A green CI result is not approval.
+Status: **approved** by Owner merge of
+[PR #816](https://github.com/vitala89/Intentloom/pull/816) on
+`93cd651797a6c928a7db6c586fca6767d85573eb`. Implementation evidence
+is in section 14. This document still does not start P4.C4.8. A green
+CI result is not merge approval.
 
 Baseline: `main` at `42a6f5341301343c9932e0e3e64d6dad3c86686a`
 (PR #815, P4.C4.7). Verify Main on that SHA succeeded for Ubuntu
@@ -538,3 +539,48 @@ edit. P4.C4.8 stays unstarted.
 This document does not approve itself. Implementation waits for
 independent review and explicit Project Owner approval. Do not
 merge from the preparing agent.
+
+## 14. Implementation evidence
+
+The design merged as
+[PR #816](https://github.com/vitala89/Intentloom/pull/816) on
+`93cd651797a6c928a7db6c586fca6767d85573eb`. Implementation starts
+from that SHA. Verify Main on that SHA succeeded for Ubuntu Node 22
+([53007196149](https://github.com/vitala89/Intentloom/actions/runs/53007196149)),
+Documentation
+([53007196092](https://github.com/vitala89/Intentloom/actions/runs/53007196092)),
+and CodeQL
+([53007196140](https://github.com/vitala89/Intentloom/actions/runs/53007196140)).
+Desktop Rust and Governance run on pull requests. The design merge
+was documentation only, so Desktop Rust did not run on that commit.
+Automatic Compatibility did not start and is not treated as passed.
+
+| Concern                | Implementation                                                                                                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Protocol `targetState` | `validateSkillMutationPlan` rejects values outside the `SkillProposalState` set with `invalid targetState: ${targetState}` and `-32602`. Protocol still has no `node:crypto` import.                                     |
+| Shared checksum        | `computeSkillMutationPlanChecksum` in `skill-mutation-checksum.ts` is the only digest implementation. Prepare fills `checksum`. Apply recomputes and compares. The function is not exported from the Application barrel. |
+| Integrity gate         | After protocol validation and before proposal read, mutation, `mkdir`, or write, apply rejects a checksum mismatch, then rejects an action/`targetState` pair that is not the prepare map.                               |
+| Compatibility          | Schema version stays `"1"`. The payload stays `planId:action:proposalId:targetState:approvalEvidence`. A prepared plan with unchanged covered fields still applies when the existing gates pass.                         |
+| Gates                  | Approve and activate still require non-empty `approvalEvidence` and, unless bypassed on the direct state update path, a passing latest evaluation. Those gates still run after integrity and before any proposal write.  |
+
+Characterization tests that previously accepted checksum
+`"not-recomputed"` or `"tampered"`, and Protocol acceptance of
+`not-a-state`, now expect rejection. Negative tests assert zero file
+writes and zero directory creation. A legacy prepared-plan fixture
+records an independently computed checksum. A valid-checksum approve
+or activate plan is also rejected when the latest evaluation is failed
+or unsafe, with unchanged proposal state.
+
+SMPI-AC-01 through SMPI-AC-07 hold on this implementation branch.
+SMPI-AC-08 applied to the design pull request.
+
+Residuals stay as designed: checksum delimiter ambiguity, uncovered
+`schemaVersion` and `createdAt`, replay of an intact prepared plan,
+mutation-log write atomicity, direct `updateSkillProposalState` and
+`rollbackSkill` callers, and generic Approved Apply `planDigest`.
+P4.C4.8 is not started.
+
+Local validation after the implementation: `pnpm verify` passed:
+550 files, 4269 tests, 3 skipped. `pnpm docs:build` passed.
+After the evaluation-gate regression test, `pnpm verify` passed:
+550 files, 4270 tests, 3 skipped.

@@ -11,8 +11,7 @@ and evaluation is merged as PR #603
 (`f116d199a0783870806e8c8660d90385c106f8e1`). P1H.3c skill mutation
 and procedural memory is merged as PR #604
 (`911b229af00fcde54d8861af83a56e7e61df0902`). P1H.3 is fully
-implemented. A later proposed design for the checksum and
-`targetState` residuals is
+implemented. The checksum and `targetState` residuals are covered by
 [Skill Mutation Plan Integrity](../../designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md).
 P1H.4 design is merged as PR #605
 (`6a9d0d26015caa857c19d0d22415904d832ad818`). P1H.4a finding store

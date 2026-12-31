@@ -74,7 +74,7 @@ const packageExports = {
 } as const;
 
 const barrelMetrics = { effectiveCodeLines: 126, physicalLines: 136 };
-const proposalMetrics = { effectiveCodeLines: 181, physicalLines: 195 };
+const proposalMetrics = { effectiveCodeLines: 189, physicalLines: 205 };
 
 const baselineExportNames = JSON.parse(
   readFileSync(
