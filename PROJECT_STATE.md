@@ -164,8 +164,8 @@ before a new release or implementation milestone is declared complete.
    `65a7947d`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Automatic
    Compatibility did not start and is not treated as passed.
-   C4.5 evidence is
-   [CLI stabilization §23](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#23-c45-security-command-decomposition-evidence).
+   C4.5 is [PR #813](https://github.com/vitala89/Intentloom/pull/813).
+   Evidence is [CLI stabilization §23](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#23-c45-security-command-decomposition-evidence).
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local
    `pnpm verify` on `pre-push` remains the complete gate.
