@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-workspace-decomposition`.
+- **Branch / PR:** `refactor/p4-cli-workspace-decomposition`,
+  [PR #814](https://github.com/vitala89/Intentloom/pull/814).
 - **Objective:** Split `runWorkspaceCommand` under the
   approved P4.C4 design.
 - **Completed:** Confirmed PR #813 merged as `1fdfa2a4`.

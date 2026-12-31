@@ -20,8 +20,8 @@
 [PR #812](https://github.com/vitala89/Intentloom/pull/812) on
 `65a7947d2bdc0929959c6c924cf3fc676046ade5`. C4.5 merged as
 [PR #813](https://github.com/vitala89/Intentloom/pull/813) on
-`1fdfa2a43dcb9095b8292a582374d53d026eda3a`. The Owner authorized
-C4.6. Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
+`1fdfa2a43dcb9095b8292a582374d53d026eda3a`. C4.6 is
+[PR #814](https://github.com/vitala89/Intentloom/pull/814). Remaining C4 command families, C5, P5, P6, Undo U4, Desktop
 Undo U5, AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`

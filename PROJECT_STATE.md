@@ -164,7 +164,7 @@ before a new release or implementation milestone is declared complete.
    `1fdfa2a4`. Verify Main on that SHA succeeded for CodeQL,
    Ubuntu Node 22, Documentation, and Desktop Rust. Automatic
    Compatibility did not start and is not treated as passed.
-   C4.6 is on `refactor/p4-cli-workspace-decomposition`.
+   C4.6 is [PR #814](https://github.com/vitala89/Intentloom/pull/814).
    Evidence is [CLI stabilization §24](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#24-c46-workspace-command-decomposition-evidence).
    The Owner stopped the CI-O7 staged migration on 2026-12-25.
    Full Compatibility stays available by manual dispatch. Local

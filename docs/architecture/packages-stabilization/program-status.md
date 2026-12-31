@@ -114,7 +114,8 @@ on `58dd242f`. C0 merged as
 [PR #812](https://github.com/vitala89/Intentloom/pull/812) on
 `65a7947d`. C4.5 merged as
 [PR #813](https://github.com/vitala89/Intentloom/pull/813) on
-`1fdfa2a4`. C4.6 evidence is recorded in
+`1fdfa2a4`. C4.6 is
+[PR #814](https://github.com/vitala89/Intentloom/pull/814). Evidence is recorded in
 [CLI stabilization §24](../../designs/cli-stabilization/SYSTEM_DESIGN.md#24-c46-workspace-command-decomposition-evidence).
 Remaining C4 families, C5, P5, P6,
 Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
@@ -467,7 +468,7 @@ merged as PR #807 on `25a958c9`. C3 merged as PR #808 on
 merged as PR #810 on `c550abd9`. C4.3 merged as PR #811 on
 `2fefbe88`. C4.4 merged as PR #812 on
 `65a7947d`. C4.5 merged as PR #813 on
-`1fdfa2a4`. C4.6 is in review.
+`1fdfa2a4`. C4.6 is PR #814 in review.
 Remaining C4 families, C5,
 P5, P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
