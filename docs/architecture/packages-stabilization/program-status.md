@@ -116,10 +116,11 @@ on `58dd242f`. C0 merged as
 [PR #813](https://github.com/vitala89/Intentloom/pull/813) on
 `1fdfa2a4`. C4.6 merged as
 [PR #814](https://github.com/vitala89/Intentloom/pull/814) on
-`c4bde45d`. C4.7 is the proposal command decomposition.
+`c4bde45d`. C4.7 merged as PR #815 on `42a6f534`.
 Evidence is recorded in
 [CLI stabilization §25](../../designs/cli-stabilization/SYSTEM_DESIGN.md#25-c47-proposal-command-decomposition-evidence).
-Remaining C4 families, C5, P5, P6,
+Skill Mutation Plan Integrity design is proposed and is not
+implementation. Remaining C4 families, C5, P5, P6,
 Undo U4, Desktop Undo U5, and AFS-6 have not started. The narrative below is
 chronological history. Sentences such as “P1 is not complete” describe
 the program at that point in the sequence, not the present state.
@@ -471,8 +472,9 @@ merged as PR #810 on `c550abd9`. C4.3 merged as PR #811 on
 `2fefbe88`. C4.4 merged as PR #812 on
 `65a7947d`. C4.5 merged as PR #813 on
 `1fdfa2a4`. C4.6 merged as PR #814 on
-`c4bde45d`. C4.7 is the proposal split in review.
-Remaining C4 families, C5,
+`c4bde45d`. C4.7 merged as PR #815 on
+`42a6f534`. Skill Mutation Plan Integrity design is
+proposed. Remaining C4 families, C5,
 P5, P6, Undo U4,
 Desktop Undo U5, and AFS-6 have not started.
 Neutron's R4A topology stays frozen, and protocol R4B stays with it.

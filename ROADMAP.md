@@ -40,7 +40,9 @@ Architecture stabilization for the current repository is Desktop R1–R3 and
 Backend R4A (application), R4B (protocol), R4C (validator and daemon), and
 R4D (repository and documentation hygiene). R1–R4C and the daemon startup
 signal fix (PR #555) are merged. R4D is the documentation increment in
-progress and does not add a product phase. The next authorized product
+progress and does not add a product phase. Skill Mutation Plan Integrity
+is a proposed Design First contract for skill proposal apply; it is not
+implementation authorization and does not start P4.C4.8. The next authorized product
 increment is Undo U4, independent post-Undo verification, already named in
 [the Neutron runtime roadmap](docs/roadmap/NEUTRON_RUNTIME_ROADMAP.md).
 U4 is not started here. Desktop Undo U5 is not started.

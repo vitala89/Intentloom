@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant CLI as proposal apply
+  participant Apply as applySkillMutationPlan
+  participant Protocol as validateSkillMutationPlan
+  participant Mutate as updateSkillProposalState or rollbackSkill
+  participant FS as FileSystem
+  CLI->>FS: read plan file
+  CLI->>Apply: parsed plan
+  Apply->>Protocol: shape validation
+  Protocol-->>Apply: checksum any non-empty string
+  Note over Apply: checksum is not recomputed
+  Note over Apply: action and targetState may disagree
+  Apply->>Mutate: mutate using action or targetState
+  Mutate->>FS: write proposal JSON
+  Apply->>FS: write mutation log

@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, Skill Mutation Plan Integrity design
+
+- **Status:** partial. Design on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `design/skill-mutation-plan-integrity`.
+- **Objective:** Prepare a Design First contract for skill
+  mutation plan integrity. No production implementation.
+- **Completed:** Confirmed `main` at `42a6f534` after
+  PR #815. Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Inspected
+  `skill-mutation.ts`, `validateSkillMutationPlan`,
+  characterization tests, and P1H.3 residuals. Recorded
+  checksum verification, action-to-state consistency,
+  protocol state membership, compatibility, threat model,
+  slices, and rollback in
+  [SYSTEM_DESIGN.md](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md).
+- **Validation:** Design-only. `pnpm verify` passed: 549
+  files, 4262 tests, 3 skipped. `pnpm docs:build` passed.
+  Production tests were not rewritten.
+- **Not completed / risks:** Independent review and Owner
+  approval pending. Current apply still accepts a tampered
+  checksum. Do not implement, start P4.C4.8, or merge.
+- **Next first action:** Independent review of the design
+  pull request. Do not implement or merge.
+
 ### 2026-12-31, P4.C4.7 proposal command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -307,29 +333,3 @@ month, newest first. They are history, not current authority.
   lines. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of the C4.1
   pull request. Do not merge or start the next C4 family.
-
-### 2026-12-30, P4.C3 CLI compatibility facade removal
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-remove-compatibility-facade`.
-- **Objective:** Retarget remaining facade consumers and
-  delete the unused CLI compatibility facade.
-- **Completed:** Confirmed PR #807 merged as `25a958c9`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Retargeted
-  `cli-fault-runner.ts` to application transaction types,
-  updated the two path fixtures, and deleted
-  `packages/cli/src/index.ts`. Remaining CLI root files
-  are `bin.ts` and `cli-entry.ts`. Evidence is
-  [CLI stabilization §18](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#18-c3-compatibility-facade-removal-evidence).
-- **Validation:** C0 characterization, transaction
-  rollback, packed-process, architecture checks, and
-  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
-  `0b280fe1` passed: 533 files, 4143 tests, 3 skipped.
-  See section 18.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start C4–C5.
-- **Next first action:** Independent review of the C3
-  pull request. Do not merge or start C4.

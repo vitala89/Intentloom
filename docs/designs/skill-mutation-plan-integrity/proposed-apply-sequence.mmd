@@ -1,0 +1,28 @@
+sequenceDiagram
+  participant CLI as proposal apply
+  participant Apply as applySkillMutationPlan
+  participant Protocol as validateSkillMutationPlan
+  participant Integrity as Application integrity gate
+  participant Mutate as updateSkillProposalState or rollbackSkill
+  participant FS as FileSystem
+  CLI->>FS: read plan file
+  CLI->>Apply: parsed plan
+  Apply->>Protocol: shape and SkillProposalState membership
+  alt unknown targetState or other shape failure
+    Protocol-->>Apply: ProtocolValidationError
+    Apply-->>CLI: reject, zero Application writes
+  else shape accepted
+    Apply->>Integrity: recompute SHA-256 and compare
+    Integrity->>Integrity: require action to targetState map
+    alt checksum mismatch or action mismatch
+      Integrity-->>CLI: reject, zero Application writes
+    else integrity holds
+      Apply->>Mutate: existing approval and evaluation gates
+      alt gate fails
+        Mutate-->>CLI: reject, proposal unchanged
+      else gate passes
+        Mutate->>FS: write proposal JSON
+        Apply->>FS: write mutation log
+      end
+    end
+  end
