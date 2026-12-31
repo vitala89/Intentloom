@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, P4.C4.9 adopt command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-adopt-decomposition`.
+- **Objective:** Split `runAdoptCommand` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #818 merged as `c27a6e29`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized plan,
+  apply, and standard adoption, then extracted those
+  responsibilities. Remaining C4 functions stay scheduled.
+  Evidence is
+  [CLI stabilization §27](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#27-c49-adopt-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Adoption, packed CLI,
+  rollback, failure-path, and architecture checks passed.
+  Exact-SHA `pnpm verify` on `b04e6452` passed: 558 files,
+  4294 tests, 3 skipped. `pnpm docs:build` passed. See
+  section 27.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of the C4.9
+  pull request. Do not merge or start the next C4 family.
+
 ### 2026-12-31, P4.C4.8 session command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -299,36 +325,6 @@ month, newest first. They are history, not current authority.
   `pnpm verify` on `290fdf82` passed: 539 files, 4231
   tests, 3 skipped. The same gate passed on docs HEAD
   `2e288bc3`. `pnpm docs:build` passed. See section 22.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of
-  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
-  Do not merge or start the next C4 family.
-
-### 2026-12-31, P4.C4.4 memory command decomposition
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-memory-decomposition`,
-  [PR #812](https://github.com/vitala89/Intentloom/pull/812).
-- **Objective:** Split `runMemoryCommand` under the
-  approved P4.C4 design.
-- **Completed:** Confirmed PR #811 merged as `2fefbe88`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Characterized routing,
-  validation order, `args[2]` fallback, approval and
-  evidence, project scoping, and index `--clear`
-  precedence, then extracted procedural, lifecycle,
-  transfer, query, and index responsibilities. Remaining
-  C4 functions stay scheduled. Evidence is
-  [CLI stabilization §22](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#22-c44-memory-command-decomposition-evidence).
-- **Validation:** Memory characterization, lifecycle,
-  privacy, import/export, index, CLI, and architecture
-  checks passed. `pnpm deps:check` passed. Exact-SHA
-  `pnpm verify` on `26780f9a` passed: 538 files, 4229
-  tests, 3 skipped. `pnpm docs:build` passed. See
-  section 22.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of
