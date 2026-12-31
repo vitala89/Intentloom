@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.6 merged; C4.6 is [PR #814](https://github.com/vitala89/Intentloom/pull/814) on `c4bde45d`.
+- **Packages stabilization P4:** C0–C4.7 merged; C4.7 is [PR #815](https://github.com/vitala89/Intentloom/pull/815) on `42a6f534`.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
   Neutron); mutation slices 1 to 5.1; Desktop mutation host flow D1 to D5 and
@@ -158,32 +158,22 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4.C4.7 proposal command decomposition awaits independent review.**
-   P3 is complete. C4.6 merged as
-   [PR #814](https://github.com/vitala89/Intentloom/pull/814) on
-   `c4bde45d`. Verify Main on that SHA succeeded for CodeQL,
-   Ubuntu Node 22, Documentation, and Desktop Rust. Automatic
-   Compatibility did not start and is not treated as passed.
-   C4.7 is [PR #815](https://github.com/vitala89/Intentloom/pull/815).
-   Evidence is [CLI stabilization §25](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#25-c47-proposal-command-decomposition-evidence).
-   The Owner stopped the CI-O7 staged migration on 2026-12-25.
-   Full Compatibility stays available by manual dispatch. Local
-   `pnpm verify` on `pre-push` remains the complete gate.
-   Hosted development CI is one Ubuntu Node 22 job plus
-   Governance, CodeQL, and existing security protections. Do
-   not start later CI-O7 stages. Protect main requires
-   `Ubuntu Node 22`, Governance, and both CodeQL analyses.
-   Actual publication stays prohibited until exact-SHA
-   pre-release enforcement is implemented and independently
-   verified. Do not start remaining C4 families, C5, P5, P6,
-   Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
-   Do not merge C4.7 from this agent.
+1. **Skill Mutation Plan Integrity design awaits independent review.**
+   Design-only. No production implementation. C4.7 merged as
+   [PR #815](https://github.com/vitala89/Intentloom/pull/815) on
+   `42a6f534`. Verify Main succeeded for CodeQL, Ubuntu Node 22,
+   Documentation, and Desktop Rust. The proposed contract is
+   [Skill Mutation Plan Integrity](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md).
+   Current apply still accepts a tampered checksum. CI-O7 stays
+   stopped. Do not start P4.C4.8, remaining C4 families, C5, P5,
+   P6, Undo U4, Desktop Undo U5, or AFS-6 until the Owner asks.
+   Do not merge this design from the preparing agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
    stays deferred on stable TypeScript 7.1. See the
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **Remaining P4 C4 families and C5** wait for C4.7 review and Owner merge.
+4. **Remaining P4 C4 families and C5** wait for Owner instruction. Do not start P4.C4.8 from this design.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.
@@ -233,6 +223,8 @@ before a new release or implementation milestone is declared complete.
   `references/%zz.md`. Encoded traversal still fails closed.
 - Generic Approved Apply `planDigest` remains any non-empty string. Neutron
   adds format and content-bound checks. Not a verified vulnerability.
+- Skill mutation apply accepts a checksum without recomputing it and
+  does not require `targetState` to match the action.
 
 ## State update rules
 

@@ -1,0 +1,16 @@
+flowchart TB
+  operator["Human operator"]
+  cli["CLI proposal plan and apply"]
+  application["Application mutation owner"]
+  protocol["Protocol shape validation"]
+  checksum["Shared SHA-256 checksum function"]
+  gates["approvalEvidence and evaluation gates"]
+  store[".aif/memory proposal and mutation files"]
+  operator -->|"prepare plan, review, apply"| cli
+  cli -->|"CLI to Application"| application
+  application -->|"Application to Protocol"| protocol
+  protocol -->|"legal fields only, no crypto"| application
+  application --> checksum
+  checksum -->|"integrity, not authentication"| gates
+  gates -->|"gates run before proposal write"| store
+  attacker["Caller who can edit a plan file"] -.->|"tamper fields or checksum"| cli

@@ -22,10 +22,10 @@
 [PR #813](https://github.com/vitala89/Intentloom/pull/813) on
 `1fdfa2a43dcb9095b8292a582374d53d026eda3a`. C4.6 merged as
 [PR #814](https://github.com/vitala89/Intentloom/pull/814) on
-`c4bde45d322a4743db6bad70d60fd230a184b8cd`. C4.7 is the
-proposal command decomposition on
-`refactor/p4-cli-proposal-decomposition`. Remaining C4 command
-families, C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
+`c4bde45d322a4743db6bad70d60fd230a184b8cd`. C4.7 merged as
+[PR #815](https://github.com/vitala89/Intentloom/pull/815) on
+`42a6f5341301343c9932e0e3e64d6dad3c86686a`. Remaining C4 command
+families, including C4.8, C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
 release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
