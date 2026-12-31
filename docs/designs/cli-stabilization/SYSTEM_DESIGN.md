@@ -24,8 +24,10 @@
 [PR #814](https://github.com/vitala89/Intentloom/pull/814) on
 `c4bde45d322a4743db6bad70d60fd230a184b8cd`. C4.7 merged as
 [PR #815](https://github.com/vitala89/Intentloom/pull/815) on
-`42a6f5341301343c9932e0e3e64d6dad3c86686a`. C4.8 is
-[PR #818](https://github.com/vitala89/Intentloom/pull/818) and awaits
+`42a6f5341301343c9932e0e3e64d6dad3c86686a`. C4.8 merged as
+[PR #818](https://github.com/vitala89/Intentloom/pull/818) on
+`c27a6e29f523ad97a910538d243d937fd968fb89`. C4.9 is
+[PR #819](https://github.com/vitala89/Intentloom/pull/819) and awaits
 independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
@@ -2139,4 +2141,161 @@ Evidence SHA `5a3524a30ead5b707ab54a182b2aad89113b3e1a`.
 ### 26.7 What C4.8 does not do
 
 C4.8 does not split the remaining 12 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 27. C4.9 adopt command decomposition evidence
+
+C4.9 splits `runAdoptCommand` in
+`packages/cli/src/commands/adopt/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `c27a6e29f523ad97a910538d243d937fd968fb89`, the merge of
+PR #818.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53044014193](https://github.com/vitala89/Intentloom/actions/runs/53044014193)),
+Documentation
+([53044014270](https://github.com/vitala89/Intentloom/actions/runs/53044014270)),
+CodeQL
+([53044014252](https://github.com/vitala89/Intentloom/actions/runs/53044014252)),
+and Desktop Rust
+([53044014302](https://github.com/vitala89/Intentloom/actions/runs/53044014302)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 27.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runAdoptCommand` was 124 lines with
+cyclomatic complexity 31, above the 80-line hard limit. After the
+split, `runAdoptCommand` is 32 lines with complexity 8. Every new
+or changed adopt-command function is within the 80-line hard
+limit. `parseAdoptArguments` stays 46 lines and is unchanged.
+
+| Function                  | Before span | After span | After complexity |
+| ------------------------- | ----------: | ---------: | ---------------: |
+| `runAdoptCommand`         |         124 |         32 |                8 |
+| `runAdoptPlanCommand`     |           — |         19 |                5 |
+| `runAdoptApplyCommand`    |           — |         47 |                9 |
+| `runAdoptStandardCommand` |           — |         37 |                2 |
+| `planFailsStrictMode`     |           — |          9 |                3 |
+| `adoptStandardExitCode`   |           — |         13 |               10 |
+
+| File                                       | Before                | After                 |
+| ------------------------------------------ | --------------------- | --------------------- |
+| `commands/adopt/adopt-command.ts`          | 155 / 162             | 46 / 49               |
+| `commands/adopt/adopt-contracts.ts`        | —                     | 26 / 30               |
+| `commands/adopt/adopt-plan-command.ts`     | —                     | 36 / 38               |
+| `commands/adopt/adopt-apply-command.ts`    | —                     | 57 / 58               |
+| `commands/adopt/adopt-standard-command.ts` | —                     | 57 / 59               |
+| CLI `src` files / effective / physical     | 167 / 11,640 / 12,370 | 171 / 11,707 / 12,442 |
+
+CLI functions above 80 lines went from 12 to 11. No new quality
+exception was added. No context barrel was added.
+
+### 27.2 Change summary
+
+- Command routing, parser validation, and catalog-then-metadata
+  initialization stay the same. Parser errors still win over a
+  broken schema catalog. Catalog failure still wins over a missing
+  apply plan.
+- `--plan` still wins over `--apply`. Repeated `--apply` still
+  keeps the last value. `--strict` still applies only to the plan
+  branch.
+- Plan JSON remains compact `stableStringify` output with a
+  trailing newline. Apply and standard JSON remain
+  `JSON.stringify(..., null, 2)`. Standard human and JSON output
+  still omit an extra trailing newline.
+- Plan `--output` still writes the rendered text without a
+  trailing newline and still rejects paths that escape `--root`.
+  Apply still resolves the plan file through `resolveWithin`.
+  After the plan file is read, parse and `applyProjectAdoption`
+  still run in the same turn as the original implementation.
+- Strict plan mode still prints the plan and exits 3 when
+  automatic apply is disallowed or findings are ambiguous or
+  conflicting. Apply dry-run still reports `no-op` without writes.
+  Stale hashes still exit 3. Governance apply rollback still
+  exits 4. Standard adoption still maps restored rollback to 4
+  and incomplete rollback to 5, and still honors injected
+  `transactionOptions`.
+- `--plan` still succeeds when project metadata is invalid.
+  Standard adopt still returns the proposal and exits 3 without
+  printing malformed config contents.
+- Characterization tests lock exact human bytes, JSON contracts,
+  branch precedence, path containment, stale-plan handling,
+  rollback outcomes, catalog-before-operation timing, and
+  apply start in the same turn after the plan file is read.
+
+### 27.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: plan, apply, and standard adoption still run
+  through application operations. The CLI still renders and maps
+  exit codes.
+- Apply still requires an explicit plan file. Writes still go
+  through application adoption and transaction boundaries.
+- Plan `--output` and apply plan paths still reject destinations
+  that escape `--root`.
+- Injected filesystem and transaction options stay in force.
+- No permission, policy, parser, public-contract, or authorization
+  boundary change.
+- Residual: `--plan` still succeeds when `.aif/config.yaml` is
+  malformed. Apply `failed` remains mapped to exit 3 even though
+  current `applyProjectAdoption` returns `rolled-back` instead.
+  Path-escape errors still exit 2.
+
+### 27.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- Adoption plans and proposals stay local to the project root.
+  The split does not add collection, retention, telemetry, or a
+  new export destination.
+- Standard adopt still omits malformed config contents from JSON
+  diagnostics.
+- No new personal-data field is introduced.
+
+### 27.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  123 | `parseHarnessArguments`      | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`         | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`           | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 27.6 Validation on this C4.9 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-adopt-decomposition`, based on `c27a6e29`.
+Characterization SHA `99833605265a953771898f6affdd5f028af4776e`.
+Implementation SHA `b04e645276ea123cfeb5abbb310757b4416556ec`.
+Evidence SHA `fab5aba1a281083342bacfc7f75f5d380e9fe016`.
+Correction SHA `fd198a11b2be2dffa21bdd038008a584bddeb6b4`.
+
+| Check                                                   | Result                                                                                       |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Adopt command characterization                          | PASS on the unmodified baseline, then unchanged after split                                  |
+| Adopt route timing                                      | PASS. Apply-read timing failed on the extra helper, then passed on `c27a6e29` and `fd198a11` |
+| Adoption, packed CLI, rollback, failure-path, CLI tests | PASS                                                                                         |
+| Architecture checks                                     | PASS                                                                                         |
+| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations                                              |
+| Standard `pnpm verify`                                  | PASS on `b04e6452`, `fab5aba1`, and `fd198a11`: 558 files, 4295 tests passed, 3 skipped      |
+| `pnpm docs:build`                                       | PASS on `b04e6452`, `fab5aba1`, and `fd198a11`                                               |
+| `pnpm verify:staged`                                    | PASS. Commit hooks checked 4, 5, then 5 staged files                                         |
+| `git diff --check`                                      | PASS on `b04e6452`, `fab5aba1`, and `fd198a11`                                               |
+
+### 27.7 What C4.9 does not do
+
+C4.9 does not split the remaining 11 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
