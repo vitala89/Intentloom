@@ -24,9 +24,11 @@
 [PR #814](https://github.com/vitala89/Intentloom/pull/814) on
 `c4bde45d322a4743db6bad70d60fd230a184b8cd`. C4.7 merged as
 [PR #815](https://github.com/vitala89/Intentloom/pull/815) on
-`42a6f5341301343c9932e0e3e64d6dad3c86686a`. Remaining C4 command
-families, including C4.8, C5, P5, P6, Undo U4, Desktop Undo U5, AFS-6, and a
-release stay unstarted.
+`42a6f5341301343c9932e0e3e64d6dad3c86686a`. C4.8 is
+[PR #818](https://github.com/vitala89/Intentloom/pull/818) and awaits
+independent review.
+Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
+AFS-6, and a release stay unstarted.
 
 **Baseline.** `main` at `61860ad0708d098abecf46119baecd123ef93676`
 (2026-12-30, Europe/Berlin), the squash of
@@ -1980,4 +1982,161 @@ Evidence SHA `2672ca579b007becdf29f230408082aa1e0bcd08`.
 ### 25.6 What C4.7 does not do
 
 C4.7 does not split the remaining 13 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 26. C4.8 session command decomposition evidence
+
+C4.8 splits `runSessionCommand` in
+`packages/cli/src/commands/session/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `f67798f183451a17e0df3b842d696ee7233907aa`, the merge of
+PR #817.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53034414537](https://github.com/vitala89/Intentloom/actions/runs/53034414537)),
+Documentation
+([53034414557](https://github.com/vitala89/Intentloom/actions/runs/53034414557)),
+CodeQL
+([53034414526](https://github.com/vitala89/Intentloom/actions/runs/53034414526)),
+and Desktop Rust
+([53034414550](https://github.com/vitala89/Intentloom/actions/runs/53034414550)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 26.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runSessionCommand` was 137 lines with
+cyclomatic complexity 32, above the 80-line hard limit. After the
+split, `runSessionCommand` is 33 lines with complexity 14, above
+the preferred 10 and below the review threshold 15. Every new or
+changed session-command function is within the 80-line hard
+limit. `parseSessionArguments` stays 52 lines and is unchanged.
+
+| Function                  | Before span | After span | After complexity |
+| ------------------------- | ----------: | ---------: | ---------------: |
+| `runSessionCommand`       |         137 |         33 |               14 |
+| `runSessionStartCommand`  |           — |         23 |                4 |
+| `runSessionCloseCommand`  |           — |         16 |                3 |
+| `runSessionListCommand`   |           — |         24 |                3 |
+| `runSessionGetCommand`    |           — |         27 |                5 |
+| `runSessionDeleteCommand` |           — |         16 |                3 |
+| `runSessionExportCommand` |           — |         27 |                6 |
+
+| File                                         | Before                | After                 |
+| -------------------------------------------- | --------------------- | --------------------- |
+| `commands/session/session-command.ts`        | 161 / 167             | 52 / 55               |
+| `commands/session/session-contracts.ts`      | —                     | 20 / 24               |
+| `commands/session/session-start-command.ts`  | —                     | 28 / 29               |
+| `commands/session/session-close-command.ts`  | —                     | 22 / 23               |
+| `commands/session/session-list-command.ts`   | —                     | 32 / 33               |
+| `commands/session/session-get-command.ts`    | —                     | 33 / 34               |
+| `commands/session/session-delete-command.ts` | —                     | 22 / 23               |
+| `commands/session/session-export-command.ts` | —                     | 33 / 34               |
+| CLI `src` files / effective / physical       | 160 / 11,559 / 12,282 | 167 / 11,640 / 12,370 |
+
+CLI functions above 80 lines went from 13 to 12. No new quality
+exception was added. No context barrel was added.
+
+### 26.2 Change summary
+
+- Command routing, parser validation, and catalog-then-root
+  initialization stay the same. Parser errors still win over a
+  broken schema catalog.
+- The session router returns the matched handler without awaiting
+  an unmatched route.
+  `tests/cli-session-route-timing.characterization.test.ts` locks
+  that list, start, and export start after catalog validation in
+  the same turn.
+- `--id` still wins over `args[2]`. A positional identifier after
+  the subcommand is still rejected as an unexpected argument.
+  Repeated `--id`, `--task`, and `--project-id` still keep the last
+  value. Missing `--id` still does not treat `--root` as a session
+  identifier.
+- Start still defaults `projectId` to `project-local` and
+  `activeTask` to `unspecified-task`. Export still defaults
+  `projectId` to `project-local`.
+- Sessions stay isolated by `--root`. Delete of a missing session
+  still succeeds. Export `--output` and escaping session
+  identifiers still fail closed through application path checks.
+- JSON output remains `JSON.stringify(..., null, 2)`. Human text
+  bytes for the characterized routes stay unchanged.
+- Characterization tests lock exact human bytes, pretty JSON,
+  defaults, flag precedence, isolation, deletion, export
+  containment, and failure paths.
+
+### 26.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: start, close, list, get, delete, and export still
+  run through application operations. The CLI still renders and
+  maps exit codes.
+- Delete still requires an explicit session identifier. Export
+  still asks application to write a contained `--output` path.
+- Session file paths and export targets still reject identifiers
+  and destinations that escape `--root`.
+- No permission, policy, parser, public-contract, or authorization
+  boundary change.
+- Residual: parser still rejects a positional session identifier
+  while missing-ID messages still mention a positional argument.
+  `get` still treats a missing or unreadable session file as not
+  found. Delete of a missing session still succeeds. Application
+  `inside()` still resolves a session identifier such as
+  `../escape` under the project root.
+
+### 26.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- Session records stay local to the project root. The split does
+  not add collection, retention, telemetry, or a new export
+  destination.
+- List, get, and export still print the stored session task and
+  metadata that current tests already characterize.
+- No new personal-data field is introduced.
+
+### 26.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  124 | `runAdoptCommand`            | `commands/adopt/adopt-command.ts`                       |
+|  123 | `parseHarnessArguments`      | `commands/harness/harness-parse.ts`                     |
+|  120 | `parseScaffoldFlags`         | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`           | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 26.6 Validation on this C4.8 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-session-decomposition`, based on `f67798f1`.
+Characterization SHA `9974d274f677ed8b991df2972db605f150e2c17b`.
+Implementation SHA `901df171c29d845dbfe4cd978743f4ef78b4a7b8`.
+Evidence SHA `5a3524a30ead5b707ab54a182b2aad89113b3e1a`.
+
+| Check                                                  | Result                                                                     |
+| ------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Session command characterization                       | PASS on the unmodified baseline, then unchanged after split                |
+| Session route timing                                   | PASS                                                                       |
+| Session lifecycle, export, failure-path, and CLI tests | PASS                                                                       |
+| Architecture checks                                    | PASS                                                                       |
+| `pnpm deps:check`                                      | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                 | PASS on `901df171` and `5a3524a3`: 554 files, 4278 tests passed, 3 skipped |
+| `pnpm docs:build`                                      | PASS on `901df171` and `5a3524a3`                                          |
+| `pnpm verify:staged`                                   | PASS. Commit hooks checked 4, 8, then 7 staged files                       |
+| `git diff --check`                                     | PASS on `901df171` and `5a3524a3`                                          |
+
+### 26.7 What C4.8 does not do
+
+C4.8 does not split the remaining 12 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.

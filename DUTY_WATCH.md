@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2026-12-31, P4.C4.8 session command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-session-decomposition`,
+  [PR #818](https://github.com/vitala89/Intentloom/pull/818).
+- **Objective:** Split `runSessionCommand` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #817 merged as `f67798f1`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized routing,
+  output bytes, identifier precedence, defaults, isolation,
+  deletion, export containment, and unmatched-route timing,
+  then extracted focused handlers. Remaining C4 functions
+  stay scheduled. Evidence is
+  [CLI stabilization §26](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#26-c48-session-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Session lifecycle, export,
+  failure-path, CLI, and architecture checks passed.
+  Exact-SHA `pnpm verify` on `901df171` and `5a3524a3`
+  passed: 554 files, 4278 tests, 3 skipped.
+  `pnpm docs:build` passed. See section 26.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start remaining C4 families or C5.
+- **Next first action:** Independent review of
+  [PR #818](https://github.com/vitala89/Intentloom/pull/818).
+  Do not merge or start the next C4 family.
+
 ### 2026-12-31, Skill Mutation Plan Integrity evaluation-gate test
 
 - **Status:** partial. Review follow-up on branch;
@@ -304,32 +333,4 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of
   [PR #812](https://github.com/vitala89/Intentloom/pull/812).
-  Do not merge or start the next C4 family.
-
-### 2026-12-31, P4.C4.3 workspace flag parser decomposition
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-workspace-flags`,
-  [PR #811](https://github.com/vitala89/Intentloom/pull/811).
-- **Objective:** Split `parseWorkspaceFlags` under the
-  approved P4.C4 design.
-- **Completed:** Confirmed PR #810 merged as `c550abd9`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Characterized flags,
-  defaults, duplicates, precedence, `Number.parseInt`
-  edge cases, property order, and JSON parsing, then
-  extracted those responsibilities. Remaining C4
-  functions stay scheduled. Evidence is
-  [CLI stabilization §21](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#21-c43-workspace-flag-parser-decomposition-evidence).
-- **Validation:** Parser characterization, foundation,
-  inception, packed CLI, and architecture checks passed.
-  `pnpm deps:check` passed. Exact-SHA `pnpm verify` on
-  `3b96e8f7` passed: 536 files, 4221 tests, 3 skipped.
-  `pnpm docs:build` passed. See section 21.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of
-  [PR #811](https://github.com/vitala89/Intentloom/pull/811).
   Do not merge or start the next C4 family.
