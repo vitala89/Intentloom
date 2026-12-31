@@ -1659,18 +1659,19 @@ are not approved exceptions:
 Environment: macOS arm64, Node v22.23.4, pnpm 10.12.4. Branch
 `refactor/p4-cli-security-decomposition`, based on `65a7947d`.
 Implementation SHA `d8900e512677c7c8b5ca7579ec6abdd1a4be305e`.
+Evidence SHA `9aec3fd6704816e6b0c703855bcaf1b230d2e4aa`.
 
-| Check                                                 | Result                                                      |
-| ----------------------------------------------------- | ----------------------------------------------------------- |
-| Security command characterization                     | PASS on the unmodified baseline, then unchanged after split |
-| Security route timing                                 | PASS                                                        |
-| Security lifecycle, SARIF, CLI, and adapter structure | PASS                                                        |
-| Architecture checks                                   | PASS                                                        |
-| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                | PASS on `d8900e51`: 542 files, 4246 tests passed, 3 skipped |
-| `pnpm docs:build`                                     | PASS on `d8900e51`                                          |
-| `pnpm verify:staged`                                  | PASS. Commit hooks checked 3 then 16 staged files           |
-| `git diff --check`                                    | PASS on `d8900e51`                                          |
+| Check                                                 | Result                                                                     |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| Security command characterization                     | PASS on the unmodified baseline, then unchanged after split                |
+| Security route timing                                 | PASS                                                                       |
+| Security lifecycle, SARIF, CLI, and adapter structure | PASS                                                                       |
+| Architecture checks                                   | PASS                                                                       |
+| `pnpm deps:check`                                     | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                | PASS on `d8900e51` and `9aec3fd6`: 542 files, 4246 tests passed, 3 skipped |
+| `pnpm docs:build`                                     | PASS on `d8900e51` and `9aec3fd6`                                          |
+| `pnpm verify:staged`                                  | PASS. Commit hooks checked 3, 16, then 7 staged files                      |
+| `git diff --check`                                    | PASS on `d8900e51` and `9aec3fd6`                                          |
 
 ### 23.6 What C4.5 does not do
 

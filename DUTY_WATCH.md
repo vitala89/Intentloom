@@ -77,8 +77,8 @@ month, newest first. They are history, not current authority.
 - **Validation:** Characterization passed on the unmodified
   baseline and after the split. Security lifecycle, CLI, and
   architecture checks passed. Exact-SHA `pnpm verify` on
-  `d8900e51` passed: 542 files, 4246 tests, 3 skipped.
-  `pnpm docs:build` passed. See section 23.
+  `d8900e51` and `9aec3fd6` passed: 542 files, 4246 tests,
+  3 skipped. `pnpm docs:build` passed. See section 23.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of the C4.5
