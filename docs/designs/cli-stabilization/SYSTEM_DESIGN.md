@@ -2121,18 +2121,19 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-session-decomposition`, based on `f67798f1`.
 Characterization SHA `9974d274f677ed8b991df2972db605f150e2c17b`.
 Implementation SHA `901df171c29d845dbfe4cd978743f4ef78b4a7b8`.
+Evidence SHA `5a3524a30ead5b707ab54a182b2aad89113b3e1a`.
 
-| Check                                                  | Result                                                      |
-| ------------------------------------------------------ | ----------------------------------------------------------- |
-| Session command characterization                       | PASS on the unmodified baseline, then unchanged after split |
-| Session route timing                                   | PASS                                                        |
-| Session lifecycle, export, failure-path, and CLI tests | PASS                                                        |
-| Architecture checks                                    | PASS                                                        |
-| `pnpm deps:check`                                      | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                 | PASS on `901df171`: 554 files, 4278 tests passed, 3 skipped |
-| `pnpm docs:build`                                      | PASS on `901df171`                                          |
-| `pnpm verify:staged`                                   | PASS. Commit hooks checked 4, then 8 staged files           |
-| `git diff --check`                                     | PASS on `901df171`                                          |
+| Check                                                  | Result                                                                     |
+| ------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Session command characterization                       | PASS on the unmodified baseline, then unchanged after split                |
+| Session route timing                                   | PASS                                                                       |
+| Session lifecycle, export, failure-path, and CLI tests | PASS                                                                       |
+| Architecture checks                                    | PASS                                                                       |
+| `pnpm deps:check`                                      | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                 | PASS on `901df171` and `5a3524a3`: 554 files, 4278 tests passed, 3 skipped |
+| `pnpm docs:build`                                      | PASS on `901df171` and `5a3524a3`                                          |
+| `pnpm verify:staged`                                   | PASS. Commit hooks checked 4, 8, then 7 staged files                       |
+| `git diff --check`                                     | PASS on `901df171` and `5a3524a3`                                          |
 
 ### 26.7 What C4.8 does not do
 

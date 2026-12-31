@@ -77,9 +77,9 @@ month, newest first. They are history, not current authority.
 - **Validation:** Characterization passed on the unmodified
   baseline and after the split. Session lifecycle, export,
   failure-path, CLI, and architecture checks passed.
-  Exact-SHA `pnpm verify` on `901df171` passed: 554 files,
-  4278 tests, 3 skipped. `pnpm docs:build` passed. See
-  section 26.
+  Exact-SHA `pnpm verify` on `901df171` and `5a3524a3`
+  passed: 554 files, 4278 tests, 3 skipped.
+  `pnpm docs:build` passed. See section 26.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start remaining C4 families or C5.
 - **Next first action:** Independent review of the C4.8
