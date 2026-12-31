@@ -36,29 +36,25 @@ export async function runMemoryCommand(
 ): Promise<MemoryCliExitCode> {
   const parsed = parseMemoryArguments(args);
   await createCliArtifactValidator(dependencies.catalogRoot);
+  const fileSystem = dependencies.fileSystem ?? nodeFileSystem;
+  const root = parsed.values.get("--root") ?? cwd();
   const runtime: MemoryCommandRuntime = {
     args,
     parsed,
-    root: parsed.values.get("--root") ?? cwd(),
-    fileSystem: dependencies.fileSystem ?? nodeFileSystem,
+    root,
+    fileSystem,
     io,
   };
-  return dispatchMemoryCommand(runtime);
+  const procedural = routeProceduralMemoryCommand(runtime);
+  if (procedural !== undefined) return await procedural;
+  const lifecycle = routeLifecycleMemoryCommand(runtime);
+  if (lifecycle !== undefined) return await lifecycle;
+  return await routeScopedMemoryCommand(runtime);
 }
 
-async function dispatchMemoryCommand(
+function routeProceduralMemoryCommand(
   runtime: MemoryCommandRuntime,
-): Promise<MemoryCliExitCode> {
-  const procedural = await dispatchProceduralMemoryCommand(runtime);
-  if (procedural !== undefined) return procedural;
-  const lifecycle = await dispatchLifecycleMemoryCommand(runtime);
-  if (lifecycle !== undefined) return lifecycle;
-  return dispatchScopedMemoryCommand(runtime);
-}
-
-async function dispatchProceduralMemoryCommand(
-  runtime: MemoryCommandRuntime,
-): Promise<MemoryCliExitCode | undefined> {
+): Promise<MemoryCliExitCode> | undefined {
   if (runtime.parsed.subcommand === "summary")
     return runMemorySummaryCommand(runtime);
   if (runtime.parsed.subcommand === "inspect")
@@ -66,9 +62,9 @@ async function dispatchProceduralMemoryCommand(
   return undefined;
 }
 
-async function dispatchLifecycleMemoryCommand(
+function routeLifecycleMemoryCommand(
   runtime: MemoryCommandRuntime,
-): Promise<MemoryCliExitCode | undefined> {
+): Promise<MemoryCliExitCode> | undefined {
   const subcommand = runtime.parsed.subcommand;
   if (subcommand === "list") return runMemoryListCommand(runtime);
   if (subcommand === "review") return runMemoryReviewCommand(runtime);
@@ -78,7 +74,7 @@ async function dispatchLifecycleMemoryCommand(
   return undefined;
 }
 
-async function dispatchScopedMemoryCommand(
+function routeScopedMemoryCommand(
   runtime: MemoryCommandRuntime,
 ): Promise<MemoryCliExitCode> {
   const subcommand = runtime.parsed.subcommand;
