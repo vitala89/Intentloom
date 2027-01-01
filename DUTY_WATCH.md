@@ -78,7 +78,8 @@ month, newest first. They are history, not current authority.
   state transition, stale-plan, CLI, security, and
   architecture checks passed. Exact-SHA `pnpm verify` on
   `d4dd2a7c` passed: 575 files, 4429 tests, 3 skipped.
-  `pnpm docs:build` passed. See section 33.
+  Exact-SHA `pnpm verify` on `c90ffff6` passed with the same
+  counts. `pnpm docs:build` passed. See section 33.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C4.16 or C5.
 - **Next first action:** Independent review of the C4.15

@@ -3199,15 +3199,16 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-checkpoint-command`, based on `f925b60e`.
 Characterization SHA `95d798e0557d812d230b585529ebfe1080d5f533`.
 Implementation SHA `d4dd2a7c35acd24e763e8f5371acf916659cc0cd`.
+Evidence SHA `c90ffff6eade02e217177880dfad86e1eca8740a`.
 
-| Check                                                                           | Result                                                      |
-| ------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Checkpoint command characterization                                             | PASS on the unmodified baseline, then unchanged after split |
-| Checkpoint lifecycle, state transition, stale-plan, CLI, security, architecture | PASS                                                        |
-| `pnpm deps:check`                                                               | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                                          | PASS on `d4dd2a7c`: 575 files, 4429 tests passed, 3 skipped |
-| `pnpm docs:build`                                                               | PASS on `d4dd2a7c`                                          |
-| `git diff --check`                                                              | PASS on `d4dd2a7c`                                          |
+| Check                                                                           | Result                                                                     |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Checkpoint command characterization                                             | PASS on the unmodified baseline, then unchanged after split                |
+| Checkpoint lifecycle, state transition, stale-plan, CLI, security, architecture | PASS                                                                       |
+| `pnpm deps:check`                                                               | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                                          | PASS on `d4dd2a7c` and `c90ffff6`: 575 files, 4429 tests passed, 3 skipped |
+| `pnpm docs:build`                                                               | PASS on `d4dd2a7c` and `c90ffff6`                                          |
+| `git diff --check`                                                              | PASS on `d4dd2a7c` and `c90ffff6`                                          |
 
 ### 33.7 What C4.15 does not do
 
