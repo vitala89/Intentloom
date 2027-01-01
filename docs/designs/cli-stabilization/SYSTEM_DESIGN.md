@@ -33,7 +33,8 @@
 `d9035a44c0fb9dd22a2625c80ac4fee0698f82a5`. C4.11 merged as
 [PR #821](https://github.com/vitala89/Intentloom/pull/821) on
 `000f14600df966b878d484b54a088aa403e793a2`. C4.12 is the update
-command split on `refactor/p4-cli-update-command` and awaits
+command split in
+[PR #822](https://github.com/vitala89/Intentloom/pull/822) and awaits
 independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.

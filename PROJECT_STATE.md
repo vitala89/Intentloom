@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.11 merged; C4.11 is [PR #821](https://github.com/vitala89/Intentloom/pull/821) on `000f1460`. C4.12 is on `refactor/p4-cli-update-command` and awaits review.
+- **Packages stabilization P4:** C0–C4.11 merged; C4.11 is [PR #821](https://github.com/vitala89/Intentloom/pull/821) on `000f1460`. C4.12 is [PR #822](https://github.com/vitala89/Intentloom/pull/822) and awaits review.
 - **Skill Mutation Plan Integrity:** design [PR #816](https://github.com/vitala89/Intentloom/pull/816) and implementation [PR #817](https://github.com/vitala89/Intentloom/pull/817) merged.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
@@ -160,8 +160,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P4.C4.12 update command decomposition awaits independent review.**
-   Implementation is on
-   `refactor/p4-cli-update-command`.
+   Implementation is
+   [PR #822](https://github.com/vitala89/Intentloom/pull/822).
    Evidence is
    [CLI stabilization §30](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#30-c412-update-command-decomposition-evidence).
    Do not start remaining C4 families, C5, P5, P6, Undo U4, Desktop

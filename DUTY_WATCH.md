@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-update-command`.
+- **Branch / PR:** `refactor/p4-cli-update-command`,
+  [PR #822](https://github.com/vitala89/Intentloom/pull/822).
 - **Objective:** Split `runUpdateCommand` under the
   approved P4.C4 design.
 - **Completed:** Confirmed PR #821 merged as `000f1460`.
@@ -82,8 +83,9 @@ month, newest first. They are history, not current authority.
   section 30.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C4.13 or C5.
-- **Next first action:** Independent review of the C4.12
-  pull request. Do not merge or start the next C4 family.
+- **Next first action:** Independent review of
+  [PR #822](https://github.com/vitala89/Intentloom/pull/822).
+  Do not merge or start the next C4 family.
 
 ### 2027-01-01, P4.C4.11 foundation scaffold parser decomposition
 
