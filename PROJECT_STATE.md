@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.14 merged; C4.14 is [PR #824](https://github.com/vitala89/Intentloom/pull/824) on `f925b60e`. C4.15 is the checkpoint command split and awaits review.
+- **Packages stabilization P4:** C0–C4.14 merged; C4.14 is [PR #824](https://github.com/vitala89/Intentloom/pull/824) on `f925b60e`. C4.15 is [PR #825](https://github.com/vitala89/Intentloom/pull/825) and awaits review.
 - **Skill Mutation Plan Integrity:** design [PR #816](https://github.com/vitala89/Intentloom/pull/816) and implementation [PR #817](https://github.com/vitala89/Intentloom/pull/817) merged.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
@@ -160,6 +160,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P4.C4.15 checkpoint command decomposition awaits independent review.**
+   Implementation is
+   [PR #825](https://github.com/vitala89/Intentloom/pull/825).
    Evidence is
    [CLI stabilization §33](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#33-c415-checkpoint-command-decomposition-evidence).
    Do not start remaining C4 families, C5, P5, P6, Undo U4, Desktop

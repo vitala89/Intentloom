@@ -39,7 +39,9 @@
 `7d1b3160ea39d4c7aa72f6f5f3adb06ba820f367`. C4.14 merged as
 [PR #824](https://github.com/vitala89/Intentloom/pull/824) on
 `f925b60e49b1b496fb3447470a6dfea47506a180`. C4.15 is the checkpoint
-command split and awaits independent review.
+command split in
+[PR #825](https://github.com/vitala89/Intentloom/pull/825) and awaits
+independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
