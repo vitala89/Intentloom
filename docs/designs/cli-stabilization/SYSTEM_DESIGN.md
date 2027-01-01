@@ -30,9 +30,10 @@
 [PR #819](https://github.com/vitala89/Intentloom/pull/819) on
 `43fd8084bbefcd308151e42080563dd5e4b84293`. C4.10 merged as
 [PR #820](https://github.com/vitala89/Intentloom/pull/820) on
-`d9035a44c0fb9dd22a2625c80ac4fee0698f82a5`. C4.11 is the foundation
-scaffold parser split in
-[PR #821](https://github.com/vitala89/Intentloom/pull/821) and awaits
+`d9035a44c0fb9dd22a2625c80ac4fee0698f82a5`. C4.11 merged as
+[PR #821](https://github.com/vitala89/Intentloom/pull/821) on
+`000f14600df966b878d484b54a088aa403e793a2`. C4.12 is the update
+command split on `refactor/p4-cli-update-command` and awaits
 independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
@@ -2599,4 +2600,157 @@ Evidence SHA `94294b9958d76b46b5f8840d83f695a3fb69fcfe`.
 ### 29.7 What C4.11 does not do
 
 C4.11 does not split the remaining 9 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 30. C4.12 update command decomposition evidence
+
+C4.12 splits `runUpdateCommand` in
+`packages/cli/src/commands/update/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `000f14600df966b878d484b54a088aa403e793a2`, the merge of
+PR #821.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53186095937](https://github.com/vitala89/Intentloom/actions/runs/53186095937)),
+Documentation
+([53186096000](https://github.com/vitala89/Intentloom/actions/runs/53186096000)),
+CodeQL
+([53186095921](https://github.com/vitala89/Intentloom/actions/runs/53186095921)),
+and Desktop Rust
+([53186095990](https://github.com/vitala89/Intentloom/actions/runs/53186095990)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 30.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runUpdateCommand` was 114 lines with
+cyclomatic complexity 26, above the 80-line hard limit. After the
+split, `runUpdateCommand` is 29 lines with complexity 7. Every new
+or changed update-command function is within the 80-line hard
+limit. `parseUpdateArguments` stays 50 lines and is unchanged.
+
+| Function                     | Before span | After span | After complexity |
+| ---------------------------- | ----------: | ---------: | ---------------: |
+| `runUpdateCommand`           |         114 |         29 |                7 |
+| `runUpdatePlanCommand`       |           — |         19 |                5 |
+| `runUpdateApplyCommand`      |           — |         47 |                8 |
+| `runUpdateStandardCommand`   |           — |         27 |                3 |
+| `planFailsStrictMode`        |           — |          9 |                3 |
+| `formatUpdateStandardResult` |           — |          7 |                3 |
+| `updateStandardExitCode`     |           — |          3 |                3 |
+
+| File                                         | Before                | After                 |
+| -------------------------------------------- | --------------------- | --------------------- |
+| `commands/update/update-command.ts`          | 145 / 152             | 43 / 46               |
+| `commands/update/update-contracts.ts`        | —                     | 25 / 29               |
+| `commands/update/update-plan-command.ts`     | —                     | 36 / 38               |
+| `commands/update/update-apply-command.ts`    | —                     | 57 / 58               |
+| `commands/update/update-standard-command.ts` | —                     | 45 / 48               |
+| CLI `src` files / effective / physical       | 180 / 11,874 / 12,636 | 184 / 11,935 / 12,703 |
+
+CLI functions above 80 lines went from 9 to 8. No new quality
+exception was added. No context barrel was added.
+
+### 30.2 Change summary
+
+- Command routing, parser validation, and catalog-then-metadata
+  initialization stay the same. Parser errors still win over a
+  broken schema catalog. Catalog failure still wins over a missing
+  apply plan.
+- `--plan` still wins over `--apply`. Repeated `--apply` still
+  keeps the last value. `--strict` still applies only to the plan
+  branch.
+- Plan JSON remains compact `stableStringify` output with a
+  trailing newline. Apply JSON remains `JSON.stringify(..., null, 2)`
+  with a trailing newline. Standard human output remains the
+  `planFeature` JSON string without an extra trailing newline.
+  Standard `--json` still JSON-encodes that string payload.
+- Plan `--output` still writes the rendered text without a
+  trailing newline and still rejects paths that escape `--root`.
+  Apply still resolves the plan file through `resolveWithin`.
+  After the plan file is read, parse and `applyProjectAdoption`
+  still run in the same turn as the original implementation.
+- Strict plan mode still prints the plan and exits 3 when
+  automatic apply is disallowed or findings are ambiguous or
+  conflicting. Apply dry-run still reports `no-op` without writes.
+  Stale hashes still exit 3. Pack-update apply rollback still
+  exits 4. Standard feature planning still maps a conflicted
+  `Plan` to exit 3.
+- `--plan` and standard update still succeed when
+  `.aif/config.yaml` is malformed. Update still ignores injected
+  `transactionOptions`. Invalid `--adapters` still exits 2.
+- Characterization tests lock exact human bytes, JSON contracts,
+  branch precedence, path containment, stale-plan handling,
+  rollback outcomes, catalog-before-operation timing, and
+  apply start in the same turn after the plan file is read.
+
+### 30.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: plan, apply, and standard feature planning still
+  run through application operations. The CLI still renders and
+  maps exit codes.
+- Apply still requires an explicit plan file. Writes still go
+  through application adoption and transaction boundaries.
+- Plan `--output` and apply plan paths still reject destinations
+  that escape `--root`.
+- Injected filesystem stays in force. Injected
+  `transactionOptions` remain unused, matching the previous
+  update command.
+- No permission, policy, parser, public-contract, or authorization
+  boundary change.
+- Residual: `--plan` and standard update still succeed when
+  `.aif/config.yaml` is malformed. Apply `failed` remains mapped
+  to exit 3 even though current `applyProjectAdoption` returns
+  `rolled-back` instead. Path-escape errors still exit 2.
+
+### 30.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- Pack-update plans and feature briefs stay local to the project
+  root. The split does not add collection, retention, telemetry,
+  or a new export destination.
+- Standard update still omits malformed config contents from
+  output. Plan and standard JSON still do not print
+  `private-value` from a malformed config.
+- No new personal-data field is introduced.
+
+### 30.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 30.6 Validation on this C4.12 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-update-command`, based on `000f1460`.
+Characterization SHA `ec9b9136e5fb407df7443e62e7f1795e65784de7`.
+Implementation SHA `9f294b63fec17fa7b6a6b14c7bdce733468f730c`.
+
+| Check                                                   | Result                                                      |
+| ------------------------------------------------------- | ----------------------------------------------------------- |
+| Update command characterization                         | PASS on the unmodified baseline, then unchanged after split |
+| Update, adoption, rollback, CLI, security, architecture | PASS                                                        |
+| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                  | PASS on `9f294b63`: 566 files, 4377 tests passed, 3 skipped |
+| `pnpm docs:build`                                       | PASS on `9f294b63`                                          |
+| `git diff --check`                                      | PASS on `9f294b63`                                          |
+
+### 30.7 What C4.12 does not do
+
+C4.12 does not split the remaining 8 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
