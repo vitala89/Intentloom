@@ -34,10 +34,10 @@
 [PR #821](https://github.com/vitala89/Intentloom/pull/821) on
 `000f14600df966b878d484b54a088aa403e793a2`. C4.12 merged as
 [PR #822](https://github.com/vitala89/Intentloom/pull/822) on
-`cf76cdbe4451551057d6aa1f0384a62f8a989134`. C4.13 is the blueprint
-parser split in
-[PR #823](https://github.com/vitala89/Intentloom/pull/823) and awaits
-independent review.
+`cf76cdbe4451551057d6aa1f0384a62f8a989134`. C4.13 merged as
+[PR #823](https://github.com/vitala89/Intentloom/pull/823) on
+`7d1b3160ea39d4c7aa72f6f5f3adb06ba820f367`. C4.14 is the Neutron
+command split and awaits independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
@@ -2909,4 +2909,148 @@ Evidence SHA `36a56e11480ec4a1203802ae694694ce89094bc6`.
 ### 31.7 What C4.13 does not do
 
 C4.13 does not split the remaining 7 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 32. C4.14 Neutron command decomposition evidence
+
+C4.14 splits `runNeutronCommand` in
+`packages/cli/src/commands/neutron/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `7d1b3160ea39d4c7aa72f6f5f3adb06ba820f367`, the merge of
+PR #823.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53203501409](https://github.com/vitala89/Intentloom/actions/runs/53203501409)),
+Documentation
+([53203501424](https://github.com/vitala89/Intentloom/actions/runs/53203501424)),
+CodeQL
+([53203501259](https://github.com/vitala89/Intentloom/actions/runs/53203501259)),
+and Desktop Rust
+([53203501420](https://github.com/vitala89/Intentloom/actions/runs/53203501420)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 32.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runNeutronCommand` was 102 lines with
+cyclomatic complexity 22, above the 80-line hard limit. After the
+split, `runNeutronCommand` is 28 lines with complexity 8. Every
+new or changed Neutron-command function is within the 80-line hard
+limit, the preferred 40-line target, and complexity 10.
+`parseNeutronArguments` stays 57 lines and is unchanged.
+
+| Function                         | Before span | After span | After complexity |
+| -------------------------------- | ----------: | ---------: | ---------------: |
+| `runNeutronCommand`              |         102 |         28 |                8 |
+| `parseNeutronArguments`          |          57 |         57 |               22 |
+| `runNeutronSyncCommand`          |           — |         20 |                3 |
+| `runNeutronSubagentSpawnCommand` |           — |         27 |                6 |
+| `runNeutronSubagentGetCommand`   |           — |         19 |                6 |
+| `runNeutronSubagentListCommand`  |           — |         26 |                3 |
+
+| File                                                 | Before                | After                 |
+| ---------------------------------------------------- | --------------------- | --------------------- |
+| `commands/neutron/neutron-command.ts`                | 120 / 127             | 41 / 45               |
+| `commands/neutron/neutron-contracts.ts`              | —                     | 17 / 21               |
+| `commands/neutron/neutron-sync-command.ts`           | —                     | 25 / 26               |
+| `commands/neutron/neutron-subagent-spawn-command.ts` | —                     | 35 / 36               |
+| `commands/neutron/neutron-subagent-get-command.ts`   | —                     | 24 / 25               |
+| `commands/neutron/neutron-subagent-list-command.ts`  | —                     | 31 / 32               |
+| `commands/neutron/neutron-parse.ts`                  | 126 / 134             | 126 / 134             |
+| CLI `src` files / effective / physical               | 190 / 12,005 / 12,782 | 195 / 12,058 / 12,840 |
+
+CLI functions above 80 lines went from 7 to 6. No new quality
+exception was added. No context barrel was added.
+
+### 32.2 Change summary
+
+- Command routing, parser validation, and catalog-then-root
+  initialization stay the same. Parser errors still win over a
+  broken schema catalog. Catalog failure still wins over a missing
+  or unknown nested action.
+- Sync still runs before the subagent branch. Nested actions stay
+  `spawn`, `get`, and `list`. A missing or unknown nested action
+  still throws `task identifier is required` and exits 2.
+- Spawn still defaults `--role` to `research` and task input to
+  `General research task`. `--input` still wins over `--content`.
+  `--task-id` still wins over `--id`. Omitted conversation id stays
+  omitted from the application call.
+- Spawn still hard-codes `projectId` to `project-local` and still
+  ignores `--project-id`. `--dry-run` still persists the spawned
+  task.
+- JSON remains `JSON.stringify(..., null, 2)` without a trailing
+  newline. Human sync, spawn, get, and list bytes stay unchanged,
+  including the empty-list line and the missing-task stderr newline.
+- Get of a missing task still exits 3 with empty stdout. Invalid
+  roles still exit 2 with the application message. Tasks stay
+  isolated by `--root`. List still filters by `--conversation-id`.
+- Characterization tests lock exact human bytes, pretty JSON, key
+  order, defaults, identifier and input precedence, isolation,
+  conversation filtering, injected filesystem writes, parser and
+  catalog precedence, and catalog-before-operation sequencing.
+
+### 32.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: the parser still rejects malformed argv before
+  catalog validation or any Neutron operation.
+- Sync, spawn, get, and list still run through application
+  operations. The CLI still renders and maps exit codes.
+- Spawn still does not start autonomous agent execution. It still
+  records a completed application task under the project root.
+- Get and list still read only the selected `--root`. Application
+  path checks still contain task files under that root.
+- No permission, policy, parser, public-contract, or authorization
+  boundary change.
+- Residual: `--dry-run` still does not prevent spawn writes.
+  `--project-id` is still ignored. Get with an omitted identifier
+  still looks up an empty task id and exits 3.
+
+### 32.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- Task records stay local to the project root. The split does not
+  add collection, retention, telemetry, or a new export
+  destination.
+- Get and list still print stored `taskInput` and `resultOutput`.
+  Conversation filtering stays local to `--root`.
+- Injected filesystem stays in force. No new personal-data field
+  is introduced.
+
+### 32.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 32.6 Validation on this C4.14 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-neutron-command`, based on `7d1b3160`.
+Characterization SHA `8902226a7c5fbfdb4422075c4bd0560cca841e45`.
+Implementation SHA `268abb901fa70fd4a9045136d6d5fa3a5a7ce1b4`.
+
+| Check                                                          | Result                                                      |
+| -------------------------------------------------------------- | ----------------------------------------------------------- |
+| Neutron command characterization                               | PASS on the unmodified baseline, then unchanged after split |
+| Neutron, subagent, workspace sync, CLI, security, architecture | PASS                                                        |
+| `pnpm deps:check`                                              | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                         | PASS on `268abb90`: 572 files, 4419 tests passed, 3 skipped |
+| `pnpm docs:build`                                              | PASS on `268abb90`                                          |
+| `git diff --check`                                             | PASS on `268abb90`                                          |
+
+### 32.7 What C4.14 does not do
+
+C4.14 does not split the remaining 6 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.

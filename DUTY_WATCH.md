@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2027-01-01, P4.C4.14 Neutron command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-neutron-command`.
+- **Objective:** Split `runNeutronCommand` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #823 merged as `7d1b3160`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized sync and
+  subagent spawn, get, and list, then separated those four
+  handlers. Remaining C4 functions stay scheduled. Evidence
+  is
+  [CLI stabilization §32](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#32-c414-neutron-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Neutron, subagent, workspace
+  sync, CLI, security, and architecture checks passed.
+  Exact-SHA `pnpm verify` on `268abb90` passed: 572 files,
+  4419 tests, 3 skipped. `pnpm docs:build` passed. See
+  section 32.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4.15 or C5.
+- **Next first action:** Independent review of the C4.14
+  pull request. Do not merge or start the next C4 family.
+
 ### 2027-01-01, P4.C4.13 blueprint parser decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -314,30 +340,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #817](https://github.com/vitala89/Intentloom/pull/817).
   Do not merge.
-
-### 2026-12-31, Skill Mutation Plan Integrity review corrections
-
-- **Status:** partial. Design corrections on branch;
-  independent review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `design/skill-mutation-plan-integrity`,
-  [PR #816](https://github.com/vitala89/Intentloom/pull/816).
-- **Objective:** Address independent review findings on
-  the Skill Mutation Plan Integrity design. No production
-  implementation.
-- **Completed:** Corrected the delimiter-ambiguity example,
-  required integrity failure when `approvalEvidence`
-  changes without a new checksum, recorded that approval
-  and evaluation gates run before proposal writes, aligned
-  the trust-boundary diagram with CLI to Application to
-  Protocol, required a shared checksum function, and
-  required rejected-plan tests to assert zero writes and
-  zero directory creation. Q1-Q4 stay unchanged.
-- **Validation:** See the pull request for `pnpm verify`
-  and `pnpm docs:build` on the correction HEAD.
-- **Not completed / risks:** Independent review and Owner
-  approval pending. Do not implement, start P4.C4.8, or
-  merge.
-- **Next first action:** Independent re-review of
-  [PR #816](https://github.com/vitala89/Intentloom/pull/816).
-  Do not implement or merge.

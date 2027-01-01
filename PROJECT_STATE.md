@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.12 merged; C4.12 is [PR #822](https://github.com/vitala89/Intentloom/pull/822) on `cf76cdbe`. C4.13 is [PR #823](https://github.com/vitala89/Intentloom/pull/823) and awaits review.
+- **Packages stabilization P4:** C0–C4.13 merged; C4.13 is [PR #823](https://github.com/vitala89/Intentloom/pull/823) on `7d1b3160`. C4.14 is the Neutron command split and awaits review.
 - **Skill Mutation Plan Integrity:** design [PR #816](https://github.com/vitala89/Intentloom/pull/816) and implementation [PR #817](https://github.com/vitala89/Intentloom/pull/817) merged.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
@@ -159,11 +159,10 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4.C4.13 blueprint parser decomposition awaits independent review.**
-   Implementation is
-   [PR #823](https://github.com/vitala89/Intentloom/pull/823).
+1. **P4.C4.14 Neutron command decomposition awaits independent review.**
+   Implementation is on `refactor/p4-cli-neutron-command`.
    Evidence is
-   [CLI stabilization §31](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#31-c413-blueprint-parser-decomposition-evidence).
+   [CLI stabilization §32](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#32-c414-neutron-command-decomposition-evidence).
    Do not start remaining C4 families, C5, P5, P6, Undo U4, Desktop
    Undo U5, or AFS-6 until the Owner asks. Do not merge from the
    preparing agent.
@@ -172,7 +171,7 @@ before a new release or implementation milestone is declared complete.
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **Remaining P4 C4 families and C5** wait for Owner instruction. Do not start C4.14 or C5 from this work.
+4. **Remaining P4 C4 families and C5** wait for Owner instruction. Do not start C4.15 or C5 from this work.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.
