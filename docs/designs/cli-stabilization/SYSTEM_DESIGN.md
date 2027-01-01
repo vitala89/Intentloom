@@ -41,8 +41,9 @@
 `f925b60e49b1b496fb3447470a6dfea47506a180`. C4.15 merged as
 [PR #825](https://github.com/vitala89/Intentloom/pull/825) on
 `8f0f7eba91a4635612a91a8b182bff5087bf3281`. C4.16 is the specialized
-packs parser split on `refactor/p4-cli-specialized-packs-parse` and
-awaits independent review.
+packs parser split in
+[PR #826](https://github.com/vitala89/Intentloom/pull/826) and awaits
+independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 

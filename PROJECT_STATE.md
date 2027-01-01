@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.15 merged; C4.15 is [PR #825](https://github.com/vitala89/Intentloom/pull/825) on `8f0f7eba`. C4.16 is the specialized packs parser split and awaits review.
+- **Packages stabilization P4:** C0–C4.15 merged; C4.15 is [PR #825](https://github.com/vitala89/Intentloom/pull/825) on `8f0f7eba`. C4.16 is [PR #826](https://github.com/vitala89/Intentloom/pull/826) and awaits review.
 - **Skill Mutation Plan Integrity:** design [PR #816](https://github.com/vitala89/Intentloom/pull/816) and implementation [PR #817](https://github.com/vitala89/Intentloom/pull/817) merged.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
@@ -160,8 +160,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P4.C4.16 specialized packs parser decomposition awaits independent review.**
-   Implementation is on
-   `refactor/p4-cli-specialized-packs-parse`.
+   Implementation is
+   [PR #826](https://github.com/vitala89/Intentloom/pull/826).
    Evidence is
    [CLI stabilization §34](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#34-c416-specialized-packs-parser-decomposition-evidence).
    Do not start remaining C4 families, C5, P5, P6, Undo U4, Desktop
