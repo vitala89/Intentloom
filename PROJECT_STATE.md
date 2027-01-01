@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.9 merged; C4.9 is [PR #819](https://github.com/vitala89/Intentloom/pull/819) on `43fd8084`. C4.10 harness parser decomposition awaits review.
+- **Packages stabilization P4:** C0–C4.9 merged; C4.9 is [PR #819](https://github.com/vitala89/Intentloom/pull/819) on `43fd8084`. C4.10 is [PR #820](https://github.com/vitala89/Intentloom/pull/820) and awaits review.
 - **Skill Mutation Plan Integrity:** design [PR #816](https://github.com/vitala89/Intentloom/pull/816) and implementation [PR #817](https://github.com/vitala89/Intentloom/pull/817) merged.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
@@ -160,6 +160,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P4.C4.10 harness argument parser decomposition awaits independent review.**
+   Implementation is
+   [PR #820](https://github.com/vitala89/Intentloom/pull/820).
    Evidence is
    [CLI stabilization §28](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#28-c410-harness-argument-parser-decomposition-evidence).
    Do not start remaining C4 families, C5, P5, P6, Undo U4, Desktop
