@@ -58,6 +58,35 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2027-01-01, P4.C4.12 update command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-update-command`,
+  [PR #822](https://github.com/vitala89/Intentloom/pull/822).
+- **Objective:** Split `runUpdateCommand` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #821 merged as `000f1460`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized plan,
+  apply, and standard feature planning, then separated
+  those three branches. Remaining C4 functions stay
+  scheduled. Evidence is
+  [CLI stabilization §30](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#30-c412-update-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Update, adoption, rollback,
+  CLI, security, and architecture checks passed. Exact-SHA
+  `pnpm verify` on `9f294b63` passed: 566 files, 4377 tests,
+  3 skipped. Exact-SHA `pnpm verify` on `76189ce9` passed
+  with the same counts. `pnpm docs:build` passed. See
+  section 30.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4.13 or C5.
+- **Next first action:** Independent review of
+  [PR #822](https://github.com/vitala89/Intentloom/pull/822).
+  Do not merge or start the next C4 family.
+
 ### 2027-01-01, P4.C4.11 foundation scaffold parser decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -308,32 +337,3 @@ month, newest first. They are history, not current authority.
   checksum. Do not implement, start P4.C4.8, or merge.
 - **Next first action:** Independent review of the design
   pull request. Do not implement or merge.
-
-### 2026-12-31, P4.C4.7 proposal command decomposition
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-proposal-decomposition`,
-  [PR #815](https://github.com/vitala89/Intentloom/pull/815).
-- **Objective:** Split `runProposalCommand` under the
-  approved P4.C4 design.
-- **Completed:** Confirmed PR #814 merged as `c4bde45d`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Characterized routing,
-  defaults, approval, containment, checksum field rules,
-  and unmatched-route timing, then extracted focused
-  handlers. Remaining C4 functions stay scheduled.
-  Evidence is
-  [CLI stabilization §25](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#25-c47-proposal-command-decomposition-evidence).
-- **Validation:** Characterization passed on the unmodified
-  baseline and after the split. Proposal lifecycle, CLI,
-  and architecture checks passed. Exact-SHA `pnpm verify`
-  on `4f0191a1`, `2672ca57`, and `253704cc` passed: 549
-  files, 4262 tests, 3 skipped. `pnpm docs:build` passed.
-  See section 25.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of
-  [PR #815](https://github.com/vitala89/Intentloom/pull/815).
-  Do not merge or start the next C4 family.
