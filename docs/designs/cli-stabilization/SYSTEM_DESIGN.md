@@ -37,7 +37,9 @@
 `cf76cdbe4451551057d6aa1f0384a62f8a989134`. C4.13 merged as
 [PR #823](https://github.com/vitala89/Intentloom/pull/823) on
 `7d1b3160ea39d4c7aa72f6f5f3adb06ba820f367`. C4.14 is the Neutron
-command split and awaits independent review.
+command split in
+[PR #824](https://github.com/vitala89/Intentloom/pull/824) and awaits
+independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
