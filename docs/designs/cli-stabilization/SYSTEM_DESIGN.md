@@ -26,9 +26,10 @@
 [PR #815](https://github.com/vitala89/Intentloom/pull/815) on
 `42a6f5341301343c9932e0e3e64d6dad3c86686a`. C4.8 merged as
 [PR #818](https://github.com/vitala89/Intentloom/pull/818) on
-`c27a6e29f523ad97a910538d243d937fd968fb89`. C4.9 is
-[PR #819](https://github.com/vitala89/Intentloom/pull/819) and awaits
-independent review.
+`c27a6e29f523ad97a910538d243d937fd968fb89`. C4.9 merged as
+[PR #819](https://github.com/vitala89/Intentloom/pull/819) on
+`43fd8084bbefcd308151e42080563dd5e4b84293`. C4.10 is the harness
+argument parser split and awaits independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
@@ -2298,4 +2299,153 @@ Correction SHA `fd198a11b2be2dffa21bdd038008a584bddeb6b4`.
 ### 27.7 What C4.9 does not do
 
 C4.9 does not split the remaining 11 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 28. C4.10 harness argument parser decomposition evidence
+
+C4.10 splits `parseHarnessArguments` in
+`packages/cli/src/commands/harness/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `43fd8084bbefcd308151e42080563dd5e4b84293`, the merge of
+PR #819.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53057420802](https://github.com/vitala89/Intentloom/actions/runs/53057420802)),
+Documentation
+([53057420757](https://github.com/vitala89/Intentloom/actions/runs/53057420757)),
+CodeQL
+([53057420759](https://github.com/vitala89/Intentloom/actions/runs/53057420759)),
+and Desktop Rust
+([53057420804](https://github.com/vitala89/Intentloom/actions/runs/53057420804)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 28.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `parseHarnessArguments` was 123 lines with
+cyclomatic complexity 42, above the 80-line hard limit. After the
+split, `parseHarnessArguments` is 7 lines with complexity 1. Every
+new or changed harness-parser function is within the 80-line hard
+limit, the preferred 40-line target, and complexity 10.
+
+| Function                     | Before span | After span | After complexity |
+| ---------------------------- | ----------: | ---------: | ---------------: |
+| `parseHarnessArguments`      |         123 |          7 |                1 |
+| `parseNonNegativeInteger`    |           6 |          6 |                3 |
+| `parseBenchmarkProfile`      |          13 |         13 |                4 |
+| `parseHarnessSubcommand`     |           — |         11 |                4 |
+| `createHarnessParseState`    |           — |         20 |                1 |
+| `scanHarnessArguments`       |           — |         11 |                4 |
+| `applyHarnessJsonFlag`       |           — |          9 |                3 |
+| `readHarnessFlagValue`       |           — |         10 |                4 |
+| `applyHarnessRootFlag`       |           — |          6 |                2 |
+| `applyHarnessFileFlag`       |           — |          7 |                3 |
+| `applyHarnessModeFlag`       |           — |         10 |                5 |
+| `applyHarnessProfileFlag`    |           — |         11 |                3 |
+| `applyHarnessWarmupFlag`     |           — |          8 |                3 |
+| `applyHarnessSamplesFlag`    |           — |         14 |                3 |
+| `applyHarnessOutputFlag`     |           — |          7 |                3 |
+| `consumeHarnessValueFlag`    |           — |         17 |                9 |
+| `assembleBenchmarkArguments` |           — |         19 |                3 |
+| `assembleScorecardArguments` |           — |         16 |                2 |
+| `assembleHarnessArguments`   |           — |          7 |                2 |
+
+| File                                          | Before                | After                 |
+| --------------------------------------------- | --------------------- | --------------------- |
+| `commands/harness/harness-parse.ts`           | 157 / 163             | 14 / 15               |
+| `commands/harness/harness-parse-contracts.ts` | —                     | 64 / 70               |
+| `commands/harness/harness-scan.ts`            | —                     | 16 / 17               |
+| `commands/harness/harness-option-parse.ts`    | —                     | 129 / 142             |
+| `commands/harness/harness-result.ts`          | —                     | 46 / 49               |
+| CLI `src` files / effective / physical        | 171 / 11,707 / 12,442 | 175 / 11,819 / 12,572 |
+
+CLI functions above 80 lines went from 11 to 10. No new quality
+exception was added. No context barrel was added.
+
+### 28.2 Change summary
+
+- Argument scanning, option validation, and result construction are
+  separate. Subcommand rejection still throws the two-line harness
+  usage text.
+- Inspect, replay, and benchmark defaults stay the same: `cwd()`
+  root, `simulate` mode, warmup 3, samples 10, and inspect or replay
+  `profile` `local-repeat`. Benchmark still returns `file: ""` and
+  omits unset `output`.
+- Duplicate detection, missing-value checks, and validation
+  precedence stay the same: `--json` duplicate, then unknown option,
+  then missing value, then subcommand support, duplicate, and
+  constrained-value checks.
+- `--warmup` and `--samples` still use `Number(value)` and still
+  accept `+3`, `08`, `0x10`, `1e2`, `1.0`, a leading space, and an
+  empty string as `0`.
+- `--profile matrix-observation` is still accepted even though usage
+  and the missing-profile error still name only `calibration` and
+  `local-repeat`.
+- Exact error messages stay unchanged. Parser failures still exit 2
+  with the thrown message on stderr.
+- Characterization tests lock defaults, property order, accepted
+  profiles, numeric quirks, duplicates, precedence, exact errors, and
+  CLI exit mapping.
+
+### 28.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: the parser still rejects malformed argv before
+  inspect, replay, or benchmark operations run.
+- Scorecard and benchmark output paths still go through
+  `resolveWithin` in the unchanged command handlers.
+- No permission, policy, public-contract, or authorization boundary
+  change.
+- Residual: usage still omits `matrix-observation`. Empty `--warmup`
+  or `--samples` still parse as `0`. Path-escape errors still exit 2.
+
+### 28.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- The parser does not read scorecards, write files, or export data.
+- Inspect and replay still omit scorecard event payloads.
+- No new personal-data field, collection, retention, or telemetry is
+  introduced.
+
+### 28.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  120 | `parseScaffoldFlags`         | `commands/foundation/foundation-scaffold-parse.ts`      |
+|  114 | `runUpdateCommand`           | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 28.6 Validation on this C4.10 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-harness-parse`, based on `43fd8084`.
+Characterization SHA `3459a7fdf1a75e5880ba597cb0c5b646ea025e7e`.
+Implementation SHA `61ce7b4ae9a0e438c20574630296f5fc3df32bc0`.
+
+| Check                                             | Result                                                      |
+| ------------------------------------------------- | ----------------------------------------------------------- |
+| Harness parser characterization                   | PASS on the unmodified baseline, then unchanged after split |
+| Harness CLI, replay surfaces, and benchmark tests | PASS                                                        |
+| Architecture checks                               | PASS                                                        |
+| `pnpm deps:check`                                 | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                            | PASS on `61ce7b4a`: 560 files, 4337 tests passed, 3 skipped |
+| `pnpm docs:build`                                 | PASS on `61ce7b4a`                                          |
+| `git diff --check`                                | PASS on `61ce7b4a`                                          |
+
+### 28.7 What C4.10 does not do
+
+C4.10 does not split the remaining 10 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
