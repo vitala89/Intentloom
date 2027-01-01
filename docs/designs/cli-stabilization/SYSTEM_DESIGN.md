@@ -3040,15 +3040,16 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-neutron-command`, based on `7d1b3160`.
 Characterization SHA `8902226a7c5fbfdb4422075c4bd0560cca841e45`.
 Implementation SHA `268abb901fa70fd4a9045136d6d5fa3a5a7ce1b4`.
+Evidence SHA `4a7b708ee7367ea8f00483a2f2f932e803cfcbf4`.
 
-| Check                                                          | Result                                                      |
-| -------------------------------------------------------------- | ----------------------------------------------------------- |
-| Neutron command characterization                               | PASS on the unmodified baseline, then unchanged after split |
-| Neutron, subagent, workspace sync, CLI, security, architecture | PASS                                                        |
-| `pnpm deps:check`                                              | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                         | PASS on `268abb90`: 572 files, 4419 tests passed, 3 skipped |
-| `pnpm docs:build`                                              | PASS on `268abb90`                                          |
-| `git diff --check`                                             | PASS on `268abb90`                                          |
+| Check                                                          | Result                                                                     |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Neutron command characterization                               | PASS on the unmodified baseline, then unchanged after split                |
+| Neutron, subagent, workspace sync, CLI, security, architecture | PASS                                                                       |
+| `pnpm deps:check`                                              | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                         | PASS on `268abb90` and `4a7b708e`: 572 files, 4419 tests passed, 3 skipped |
+| `pnpm docs:build`                                              | PASS on `268abb90` and `4a7b708e`                                          |
+| `git diff --check`                                             | PASS on `268abb90` and `4a7b708e`                                          |
 
 ### 32.7 What C4.14 does not do
 

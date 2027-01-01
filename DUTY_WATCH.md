@@ -77,7 +77,8 @@ month, newest first. They are history, not current authority.
   baseline and after the split. Neutron, subagent, workspace
   sync, CLI, security, and architecture checks passed.
   Exact-SHA `pnpm verify` on `268abb90` passed: 572 files,
-  4419 tests, 3 skipped. `pnpm docs:build` passed. See
+  4419 tests, 3 skipped. Exact-SHA `pnpm verify` on `4a7b708e`
+  passed with the same counts. `pnpm docs:build` passed. See
   section 32.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C4.15 or C5.
