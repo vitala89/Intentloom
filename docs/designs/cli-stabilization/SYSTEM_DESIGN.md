@@ -38,10 +38,11 @@
 [PR #823](https://github.com/vitala89/Intentloom/pull/823) on
 `7d1b3160ea39d4c7aa72f6f5f3adb06ba820f367`. C4.14 merged as
 [PR #824](https://github.com/vitala89/Intentloom/pull/824) on
-`f925b60e49b1b496fb3447470a6dfea47506a180`. C4.15 is the checkpoint
-command split in
-[PR #825](https://github.com/vitala89/Intentloom/pull/825) and awaits
-independent review.
+`f925b60e49b1b496fb3447470a6dfea47506a180`. C4.15 merged as
+[PR #825](https://github.com/vitala89/Intentloom/pull/825) on
+`8f0f7eba91a4635612a91a8b182bff5087bf3281`. C4.16 is the specialized
+packs parser split on `refactor/p4-cli-specialized-packs-parse` and
+awaits independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
@@ -3215,4 +3216,153 @@ Evidence SHA `c90ffff6eade02e217177880dfad86e1eca8740a`.
 ### 33.7 What C4.15 does not do
 
 C4.15 does not split the remaining 5 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 34. C4.16 specialized packs parser decomposition evidence
+
+C4.16 splits `parseSpecializedPacksFlags` in
+`packages/cli/src/commands/specialized-packs/`. It does not refactor
+other command families, start C5, change CI, or complete P4. Baseline
+is `main` `8f0f7eba91a4635612a91a8b182bff5087bf3281`, the merge of
+PR #825.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53215799227](https://github.com/vitala89/Intentloom/actions/runs/53215799227)),
+Documentation
+([53215799282](https://github.com/vitala89/Intentloom/actions/runs/53215799282)),
+CodeQL
+([53215799390](https://github.com/vitala89/Intentloom/actions/runs/53215799390)),
+and Desktop Rust
+([53215799311](https://github.com/vitala89/Intentloom/actions/runs/53215799311)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 34.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `parseSpecializedPacksFlags` was 92 lines with
+cyclomatic complexity 28, above the 80-line hard limit. After the
+split, `parseSpecializedPacksFlags` is 8 lines with complexity 1. Every
+new or changed specialized-packs parser function is within the 80-line
+hard limit. `specialized-packs-command.ts` is unchanged.
+
+| Function                              | Before span | After span | After complexity |
+| ------------------------------------- | ----------: | ---------: | ---------------: |
+| `parseSpecializedPacksFlags`          |          92 |          8 |                1 |
+| `isFirstPartySubcommand`              |           8 |          8 |                2 |
+| `isExternalSubcommand`                |           8 |          8 |                2 |
+| `createSpecializedPacksParseState`    |           — |         18 |                1 |
+| `specializedPacksFlagError`           |           — |          6 |                1 |
+| `scanSpecializedPacksFlags`           |           — |         12 |                4 |
+| `applySpecializedPacksJsonFlag`       |           — |         14 |                3 |
+| `readSpecializedPacksFlagValue`       |           — |         12 |                4 |
+| `isSpecializedPacksStringFlag`        |           — |          5 |                1 |
+| `applySpecializedPacksStringFlag`     |           — |          8 |                2 |
+| `consumeSpecializedPacksValueFlag`    |           — |         16 |                4 |
+| `parseSpecializedPacksList`           |           — |          6 |                1 |
+| `assembleParsedSpecializedPacksFlags` |           — |         29 |               11 |
+
+| File                                                              | Before                | After                 |
+| ----------------------------------------------------------------- | --------------------- | --------------------- |
+| `commands/specialized-packs/specialized-packs-parse.ts`           | 140 / 150             | 47 / 53               |
+| `commands/specialized-packs/specialized-packs-parse-contracts.ts` | —                     | 59 / 64               |
+| `commands/specialized-packs/specialized-packs-option-parse.ts`    | —                     | 71 / 77               |
+| `commands/specialized-packs/specialized-packs-scan.ts`            | —                     | 17 / 18               |
+| `commands/specialized-packs/specialized-packs-list-parse.ts`      | —                     | 6 / 6                 |
+| `commands/specialized-packs/specialized-packs-result.ts`          | —                     | 33 / 34               |
+| `commands/specialized-packs/specialized-packs-command.ts`         | 47 / 52               | 47 / 52               |
+| CLI `src` files / effective / physical                            | 203 / 12,178 / 12,969 | 208 / 12,271 / 13,071 |
+
+CLI functions above 80 lines went from 5 to 4. No new quality
+exception was added. No context barrel was added.
+
+### 34.2 Change summary
+
+- Flag scanning, value validation, list normalization, and result
+  construction are separate. First-party subcommands stay `list`,
+  `detect`, `explain`, `compatibility`, and `checks`. External
+  subcommands stay `preview` and `activate`.
+- Empty argv still returns `{ json: false }`. Optional fields stay
+  omitted when unset. Returned property order stays `json`, `root`,
+  `packId`, `packIds`, `manifestFile`, `manifestJson`, `sourceJson`,
+  `approvalFile`, `approvalJson`, `declaredPublisher`,
+  `declaredLicense`.
+- Duplicate `--json` is still rejected. Other value flags still keep
+  last-value-wins. Missing-value checks still run before a later
+  unknown token, and scan order still decides which error wins.
+- `--pack-ids` still splits on commas, trims entries, drops empty
+  entries, and keeps an empty array when the flag is present.
+- Empty and single-dash values stay accepted. Exact error messages
+  stay unchanged, including the caller usage prefix. Parser failures
+  still reject from the CLI instead of mapping to exit 2.
+- The shared parser still accepts external flags on first-party
+  commands and still accepts both manifest flags. Command handlers
+  still enforce manifest exclusivity, required source, publisher,
+  license, root, and approval.
+- Characterization tests lock defaults, property order, list
+  normalization, last-value-wins, duplicate JSON rejection,
+  precedence, exact errors, first-party commands, and external
+  preview or activate input contracts.
+
+### 34.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: the parser still rejects malformed argv before
+  first-party catalog work or external preview and activate.
+- Preview still requires a manifest, source, publisher, and license.
+  Activate still requires those inputs plus `--root` and an approval
+  record. Dual manifest or approval flags still fail closed in the
+  unchanged command handlers.
+- A tampered approval digest still returns `denied` and does not
+  write `.aif/extension-lock.json`. Preview still writes nothing.
+- No permission, policy, public-contract, or authorization boundary
+  change.
+- Residual: parser failures still reject from `runCliEntry`. The
+  shared parser still accepts unused external flags on first-party
+  commands. Parse still accepts both `--manifest-file` and
+  `--manifest-json`.
+
+### 34.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- The parser does not read pack files, write files, or export data.
+- Manifest, source, publisher, license, and approval values stay
+  command-handler inputs. Approval `reviewerId` remains an existing
+  approval-record field.
+- No new personal-data field, collection, retention, or telemetry is
+  introduced.
+
+### 34.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed
+and are not approved exceptions:
+
+| Span | Function                     | File                                     |
+| ---: | ---------------------------- | ---------------------------------------- |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`    |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`  |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts` |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`          |
+
+### 34.6 Validation on this C4.16 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-specialized-packs-parse`, based on `8f0f7eba`.
+Characterization SHA `59f0cdbd8ade6197b6cf26e9e8b6cc822bbbf89d`.
+Implementation SHA `4d236fecd79bbd10334c64fde2cb2ca406f63486`.
+
+| Check                                                                        | Result                                                      |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Specialized packs parser characterization                                    | PASS on the unmodified baseline, then unchanged after split |
+| Specialized pack, external activation, approval, CLI, security, architecture | PASS                                                        |
+| `pnpm deps:check`                                                            | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                                       | PASS on `4d236fec`: 578 files, 4460 tests passed, 3 skipped |
+| `pnpm docs:build`                                                            | PASS on `4d236fec`                                          |
+| `git diff --check`                                                           | PASS on `4d236fec`                                          |
+
+### 34.7 What C4.16 does not do
+
+C4.16 does not split the remaining 4 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
