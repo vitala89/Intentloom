@@ -2583,15 +2583,16 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-scaffold-parse`, based on `d9035a44`.
 Characterization SHA `52c3e4e0f0e36a0637ec03d901a5369f079ccc12`.
 Implementation SHA `57df429a6648d82356737a1dcab906b8cb6ba1c6`.
+Evidence SHA `94294b9958d76b46b5f8840d83f695a3fb69fcfe`.
 
-| Check                                                   | Result                                                      |
-| ------------------------------------------------------- | ----------------------------------------------------------- |
-| Scaffold parser characterization                        | PASS on the unmodified baseline, then unchanged after split |
-| Foundation, scaffold, CLI, security, architecture tests | PASS                                                        |
-| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                  | PASS on `57df429a`: 562 files, 4359 tests passed, 3 skipped |
-| `pnpm docs:build`                                       | PASS on `57df429a`                                          |
-| `git diff --check`                                      | PASS on `57df429a`                                          |
+| Check                                                   | Result                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Scaffold parser characterization                        | PASS on the unmodified baseline, then unchanged after split                |
+| Foundation, scaffold, CLI, security, architecture tests | PASS                                                                       |
+| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                  | PASS on `57df429a` and `94294b99`: 562 files, 4359 tests passed, 3 skipped |
+| `pnpm docs:build`                                       | PASS on `57df429a` and `94294b99`                                          |
+| `git diff --check`                                      | PASS on `57df429a` and `94294b99`                                          |
 
 ### 29.7 What C4.11 does not do
 
