@@ -2893,15 +2893,16 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-blueprint-parse`, based on `cf76cdbe`.
 Characterization SHA `1b8fe6e2585b2f76cefe8afd9aa109966a85b303`.
 Implementation SHA `feb4b297f64fab140846ba11147497b551c2eef6`.
+Evidence SHA `36a56e11480ec4a1203802ae694694ce89094bc6`.
 
-| Check                                                        | Result                                                      |
-| ------------------------------------------------------------ | ----------------------------------------------------------- |
-| Blueprint parser characterization                            | PASS on the unmodified baseline, then unchanged after split |
-| Blueprint, Foundation, CLI, approval, security, architecture | PASS                                                        |
-| `pnpm deps:check`                                            | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                       | PASS on `feb4b297`: 569 files, 4409 tests passed, 3 skipped |
-| `pnpm docs:build`                                            | PASS on `feb4b297`                                          |
-| `git diff --check`                                           | PASS on `feb4b297`                                          |
+| Check                                                        | Result                                                                     |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Blueprint parser characterization                            | PASS on the unmodified baseline, then unchanged after split                |
+| Blueprint, Foundation, CLI, approval, security, architecture | PASS                                                                       |
+| `pnpm deps:check`                                            | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                       | PASS on `feb4b297` and `36a56e11`: 569 files, 4409 tests passed, 3 skipped |
+| `pnpm docs:build`                                            | PASS on `feb4b297` and `36a56e11`                                          |
+| `git diff --check`                                           | PASS on `feb4b297` and `36a56e11`                                          |
 
 ### 31.7 What C4.13 does not do
 
