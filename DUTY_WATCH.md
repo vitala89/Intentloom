@@ -58,6 +58,32 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2027-01-01, P4.C4.15 checkpoint command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-checkpoint-command`.
+- **Objective:** Split `runCheckpointCommand` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #824 merged as `f925b60e`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized create,
+  pause, cancel, redirect, resume, list, and delete, then
+  separated those seven handlers. Remaining C4 functions
+  stay scheduled. Evidence is
+  [CLI stabilization §33](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#33-c415-checkpoint-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Checkpoint lifecycle,
+  state transition, stale-plan, CLI, security, and
+  architecture checks passed. Exact-SHA `pnpm verify` on
+  `d4dd2a7c` passed: 575 files, 4429 tests, 3 skipped.
+  `pnpm docs:build` passed. See section 33.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4.16 or C5.
+- **Next first action:** Independent review of the C4.15
+  pull request. Do not merge or start the next C4 family.
+
 ### 2027-01-01, P4.C4.14 Neutron command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -311,35 +337,6 @@ month, newest first. They are history, not current authority.
   `pnpm verify` passed: 550 files, 4270 tests, 3 skipped.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start P4.C4.8 or merge.
-- **Next first action:** Independent review of
-  [PR #817](https://github.com/vitala89/Intentloom/pull/817).
-  Do not merge.
-
-### 2026-12-31, Skill Mutation Plan Integrity implementation
-
-- **Status:** partial. Implementation on branch;
-  independent review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `fix/skill-mutation-plan-integrity`,
-  [PR #817](https://github.com/vitala89/Intentloom/pull/817).
-- **Objective:** Implement the approved Skill Mutation
-  Plan Integrity design from PR #816.
-- **Completed:** Confirmed `main` at `93cd6517` after
-  PR #816. Verify Main succeeded for Ubuntu Node 22,
-  Documentation, and CodeQL. Protocol now rejects unknown
-  `targetState`. Application prepare and apply share one
-  checksum function and reject checksum or action-map
-  mismatches before writes. Evidence is
-  [section 14](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md#14-implementation-evidence).
-- **Validation:** Baseline characterization passed on
-  unmodified `93cd6517`. `pnpm verify` passed: 550 files,
-  4269 tests, 3 skipped. `pnpm docs:build` passed. See
-  section 14.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Checksum remains integrity, not
-  authentication. Replay, delimiter ambiguity, and
-  mutation-log atomicity stay residual. Do not start
-  P4.C4.8 or merge.
 - **Next first action:** Independent review of
   [PR #817](https://github.com/vitala89/Intentloom/pull/817).
   Do not merge.

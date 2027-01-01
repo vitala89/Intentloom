@@ -36,10 +36,10 @@
 [PR #822](https://github.com/vitala89/Intentloom/pull/822) on
 `cf76cdbe4451551057d6aa1f0384a62f8a989134`. C4.13 merged as
 [PR #823](https://github.com/vitala89/Intentloom/pull/823) on
-`7d1b3160ea39d4c7aa72f6f5f3adb06ba820f367`. C4.14 is the Neutron
-command split in
-[PR #824](https://github.com/vitala89/Intentloom/pull/824) and awaits
-independent review.
+`7d1b3160ea39d4c7aa72f6f5f3adb06ba820f367`. C4.14 merged as
+[PR #824](https://github.com/vitala89/Intentloom/pull/824) on
+`f925b60e49b1b496fb3447470a6dfea47506a180`. C4.15 is the checkpoint
+command split and awaits independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
@@ -3056,4 +3056,160 @@ Evidence SHA `4a7b708ee7367ea8f00483a2f2f932e803cfcbf4`.
 ### 32.7 What C4.14 does not do
 
 C4.14 does not split the remaining 6 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 33. C4.15 checkpoint command decomposition evidence
+
+C4.15 splits `runCheckpointCommand` in
+`packages/cli/src/commands/checkpoint/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `f925b60e49b1b496fb3447470a6dfea47506a180`, the merge of
+PR #824.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53210042838](https://github.com/vitala89/Intentloom/actions/runs/53210042838)),
+Documentation
+([53210042731](https://github.com/vitala89/Intentloom/actions/runs/53210042731)),
+CodeQL
+([53210042793](https://github.com/vitala89/Intentloom/actions/runs/53210042793)),
+and Desktop Rust
+([53210042959](https://github.com/vitala89/Intentloom/actions/runs/53210042959)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 33.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `runCheckpointCommand` was 101 lines with
+cyclomatic complexity 24, above the 80-line hard limit. After the
+split, `runCheckpointCommand` is 31 lines with complexity 8. Every
+new or changed checkpoint-command function is within the 80-line
+hard limit, the preferred 40-line target, and complexity 10.
+`parseCheckpointArguments` stays 53 lines and is unchanged.
+
+| Function                       | Before span | After span | After complexity |
+| ------------------------------ | ----------: | ---------: | ---------------: |
+| `runCheckpointCommand`         |         101 |         31 |                8 |
+| `parseCheckpointArguments`     |          53 |         53 |               16 |
+| `runCheckpointCreateCommand`   |           — |         19 |                4 |
+| `runCheckpointPauseCommand`    |           — |         17 |                3 |
+| `runCheckpointCancelCommand`   |           — |         17 |                3 |
+| `runCheckpointRedirectCommand` |           — |         23 |                4 |
+| `runCheckpointResumeCommand`   |           — |         17 |                3 |
+| `runCheckpointListCommand`     |           — |         22 |                3 |
+| `runCheckpointDeleteCommand`   |           — |         17 |                3 |
+
+| File                                                 | Before                | After                 |
+| ---------------------------------------------------- | --------------------- | --------------------- |
+| `commands/checkpoint/checkpoint-command.ts`          | 122 / 127             | 52 / 55               |
+| `commands/checkpoint/checkpoint-contracts.ts`        | —                     | 17 / 21               |
+| `commands/checkpoint/checkpoint-create-command.ts`   | —                     | 25 / 26               |
+| `commands/checkpoint/checkpoint-pause-command.ts`    | —                     | 23 / 24               |
+| `commands/checkpoint/checkpoint-cancel-command.ts`   | —                     | 23 / 24               |
+| `commands/checkpoint/checkpoint-redirect-command.ts` | —                     | 29 / 30               |
+| `commands/checkpoint/checkpoint-resume-command.ts`   | —                     | 23 / 24               |
+| `commands/checkpoint/checkpoint-list-command.ts`     | —                     | 27 / 28               |
+| `commands/checkpoint/checkpoint-delete-command.ts`   | —                     | 23 / 24               |
+| `commands/checkpoint/checkpoint-parse.ts`            | 131 / 139             | 131 / 139             |
+| CLI `src` files / effective / physical               | 195 / 12,058 / 12,840 | 203 / 12,178 / 12,969 |
+
+CLI functions above 80 lines went from 6 to 5. No new quality
+exception was added. No context barrel was added.
+
+### 33.2 Change summary
+
+- Command routing and parser validation stay the same. Parser
+  errors still win over identifier checks. Checkpoint still does
+  not validate the schema catalog.
+- Subcommand order stays create, pause, cancel, redirect, resume,
+  list, then delete. An unsupported subcommand still throws after
+  parse, which the parser already rejects.
+- Create still prefers `--task-id` over `args[2]`. Pause, cancel,
+  redirect, resume, and delete still prefer `--id` over `args[2]`.
+  List still filters only by `--task-id` and does not use the
+  `args[2]` fallback. Repeated value flags still keep the last
+  value.
+- When `args[2]` is a flag, the fallback still treats that flag
+  token as the identifier. `checkpoint create --root <path>` still
+  creates task `--root`. `checkpoint pause --root <path>` still
+  looks up `--root`.
+- Pretty JSON remains `JSON.stringify(..., null, 2)` without a
+  trailing newline, except delete JSON, which stays compact
+  `{"id":...,"deleted":...}`. Human bytes stay unchanged,
+  including the empty-list empty string and the resume stale-plan
+  count.
+- Redirect still appends `Redirected: <intent>` and a
+  `plan-invalidated-*` entry. Resume still reports
+  `invalidatedCount` from the stored plans. Cancelled resume
+  still exits 2. Missing pause still exits 2. Missing delete
+  still exits 0 with `deleted: false`.
+- Checkpoints stay isolated by `--root`. `--dry-run` still writes.
+  Injected filesystem stays in force. Characterization tests lock
+  exact human bytes, JSON contracts, identifier fallback,
+  isolation, lifecycle transitions, stale-plan counts, and
+  parse-before-operation sequencing.
+
+### 33.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: the parser still rejects malformed argv before
+  any checkpoint operation.
+- Create, pause, cancel, redirect, resume, list, and delete still
+  run through application operations. The CLI still renders and
+  maps exit codes. Lifecycle rules stay in Application.
+- Application `inside()` still contains checkpoint files under
+  `--root`. A checkpoint created under one root is still not
+  found under another root.
+- No permission, policy, parser, public-contract, or
+  authorization boundary change.
+- Residual: the `args[2]` fallback still treats a flag token as
+  an identifier. `--dry-run` still does not prevent writes.
+  Checkpoint still ignores a broken schema catalog. `--task-id`
+  is still ignored by pause, cancel, resume, and delete.
+
+### 33.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- Checkpoint records stay local to the project root. The split
+  does not add collection, retention, telemetry, or a new export
+  destination.
+- List, redirect, and resume still print stored task ids, states,
+  and redirect intent text. Isolation stays local to `--root`.
+- Injected filesystem stays in force. No new personal-data field
+  is introduced.
+
+### 33.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed
+and are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 33.6 Validation on this C4.15 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-checkpoint-command`, based on `f925b60e`.
+Characterization SHA `95d798e0557d812d230b585529ebfe1080d5f533`.
+Implementation SHA `d4dd2a7c35acd24e763e8f5371acf916659cc0cd`.
+
+| Check                                                                           | Result                                                      |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Checkpoint command characterization                                             | PASS on the unmodified baseline, then unchanged after split |
+| Checkpoint lifecycle, state transition, stale-plan, CLI, security, architecture | PASS                                                        |
+| `pnpm deps:check`                                                               | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                                          | PASS on `d4dd2a7c`: 575 files, 4429 tests passed, 3 skipped |
+| `pnpm docs:build`                                                               | PASS on `d4dd2a7c`                                          |
+| `git diff --check`                                                              | PASS on `d4dd2a7c`                                          |
+
+### 33.7 What C4.15 does not do
+
+C4.15 does not split the remaining 5 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
