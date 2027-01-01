@@ -58,6 +58,37 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2027-01-01, P4.C4.13 blueprint parser decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-blueprint-parse`,
+  [PR #823](https://github.com/vitala89/Intentloom/pull/823).
+- **Objective:** Split `parseBlueprintFlags` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #822 merged as `cf76cdbe`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized propose,
+  compare, approve, and revoke, duplicates, precedence,
+  positional tiers, and property order, then separated
+  scanning, tier validation, positional resolution, and
+  result construction. Remaining C4 functions stay
+  scheduled. Evidence is
+  [CLI stabilization §31](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#31-c413-blueprint-parser-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Blueprint, Foundation, CLI,
+  approval, security, and architecture checks passed.
+  Exact-SHA `pnpm verify` on `feb4b297` passed: 569 files,
+  4409 tests, 3 skipped. Exact-SHA `pnpm verify` on `36a56e11`
+  passed with the same counts. `pnpm docs:build` passed. See
+  section 31.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4.14 or C5.
+- **Next first action:** Independent review of
+  [PR #823](https://github.com/vitala89/Intentloom/pull/823).
+  Do not merge or start the next C4 family.
+
 ### 2027-01-01, P4.C4.12 update command decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -310,30 +341,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent re-review of
   [PR #816](https://github.com/vitala89/Intentloom/pull/816).
   Do not implement or merge.
-
-### 2026-12-31, Skill Mutation Plan Integrity design
-
-- **Status:** partial. Design on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `design/skill-mutation-plan-integrity`,
-  [PR #816](https://github.com/vitala89/Intentloom/pull/816).
-- **Objective:** Prepare a Design First contract for skill
-  mutation plan integrity. No production implementation.
-- **Completed:** Confirmed `main` at `42a6f534` after
-  PR #815. Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Inspected
-  `skill-mutation.ts`, `validateSkillMutationPlan`,
-  characterization tests, and P1H.3 residuals. Recorded
-  checksum verification, action-to-state consistency,
-  protocol state membership, compatibility, threat model,
-  slices, and rollback in
-  [SYSTEM_DESIGN.md](docs/designs/skill-mutation-plan-integrity/SYSTEM_DESIGN.md).
-- **Validation:** Design-only. `pnpm verify` passed: 549
-  files, 4262 tests, 3 skipped. `pnpm docs:build` passed.
-  Production tests were not rewritten.
-- **Not completed / risks:** Independent review and Owner
-  approval pending. Current apply still accepts a tampered
-  checksum. Do not implement, start P4.C4.8, or merge.
-- **Next first action:** Independent review of the design
-  pull request. Do not implement or merge.

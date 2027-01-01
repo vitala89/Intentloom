@@ -32,9 +32,11 @@
 [PR #820](https://github.com/vitala89/Intentloom/pull/820) on
 `d9035a44c0fb9dd22a2625c80ac4fee0698f82a5`. C4.11 merged as
 [PR #821](https://github.com/vitala89/Intentloom/pull/821) on
-`000f14600df966b878d484b54a088aa403e793a2`. C4.12 is the update
-command split in
-[PR #822](https://github.com/vitala89/Intentloom/pull/822) and awaits
+`000f14600df966b878d484b54a088aa403e793a2`. C4.12 merged as
+[PR #822](https://github.com/vitala89/Intentloom/pull/822) on
+`cf76cdbe4451551057d6aa1f0384a62f8a989134`. C4.13 is the blueprint
+parser split in
+[PR #823](https://github.com/vitala89/Intentloom/pull/823) and awaits
 independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
@@ -2755,4 +2757,156 @@ Evidence SHA `76189ce9360d23b42d3b2ed6f6028985da0c4220`.
 ### 30.7 What C4.12 does not do
 
 C4.12 does not split the remaining 8 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 31. C4.13 blueprint parser decomposition evidence
+
+C4.13 splits `parseBlueprintFlags` in
+`packages/cli/src/commands/blueprint/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `cf76cdbe4451551057d6aa1f0384a62f8a989134`, the merge of
+PR #822.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53191436566](https://github.com/vitala89/Intentloom/actions/runs/53191436566)),
+Documentation
+([53191436494](https://github.com/vitala89/Intentloom/actions/runs/53191436494)),
+CodeQL
+([53191436419](https://github.com/vitala89/Intentloom/actions/runs/53191436419)),
+and Desktop Rust
+([53191436527](https://github.com/vitala89/Intentloom/actions/runs/53191436527)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 31.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `parseBlueprintFlags` was 114 lines with
+cyclomatic complexity 39, above the 80-line hard limit. After the
+split, `parseBlueprintFlags` is 8 lines with complexity 1. Every
+new or changed blueprint-parser function is within the 80-line hard
+limit, the preferred 40-line target, and complexity 10.
+`parseBlueprintTier` stays 12 lines and keeps the previous
+`parseTier` checks. `blueprint-command.ts` is unchanged.
+
+| Function                           | Before span | After span | After complexity |
+| ---------------------------------- | ----------: | ---------: | ---------------: |
+| `parseBlueprintFlags`              |         114 |          8 |                1 |
+| `isBlueprintSubcommand`            |           8 |          8 |                2 |
+| `parseTier` / `parseBlueprintTier` |          12 |         12 |                4 |
+| `createBlueprintParseState`        |           — |         11 |                1 |
+| `blueprintFlagError`               |           — |          3 |                1 |
+| `scanBlueprintFlags`               |           — |         22 |                6 |
+| `applyBlueprintJsonFlag`           |           — |         11 |                3 |
+| `readBlueprintFlagValue`           |           — |         11 |                4 |
+| `applyBlueprintStringFlag`         |           — |         10 |                2 |
+| `consumeBlueprintValueFlag`        |           — |         30 |                6 |
+| `resolveBlueprintPositionalTiers`  |           — |         12 |                4 |
+| `assembleParsedBlueprintFlags`     |           — |         12 |                6 |
+
+| File                                               | Before                | After                 |
+| -------------------------------------------------- | --------------------- | --------------------- |
+| `commands/blueprint/blueprint-parse.ts`            | 152 / 162             | 28 / 31               |
+| `commands/blueprint/blueprint-parse-contracts.ts`  | —                     | 44 / 51               |
+| `commands/blueprint/blueprint-option-parse.ts`     | —                     | 74 / 79               |
+| `commands/blueprint/blueprint-scan.ts`             | —                     | 30 / 31               |
+| `commands/blueprint/blueprint-tier-parse.ts`       | —                     | 16 / 17               |
+| `commands/blueprint/blueprint-positional-parse.ts` | —                     | 14 / 15               |
+| `commands/blueprint/blueprint-result.ts`           | —                     | 16 / 17               |
+| `commands/blueprint/blueprint-command.ts`          | 65 / 68               | 65 / 68               |
+| CLI `src` files / effective / physical             | 184 / 11,935 / 12,703 | 190 / 12,005 / 12,782 |
+
+CLI functions above 80 lines went from 8 to 7. No new quality
+exception was added. No context barrel was added.
+
+### 31.2 Change summary
+
+- Flag scanning, tier validation, positional argument resolution,
+  and result construction are separate. The four blueprint
+  subcommands stay `propose`, `compare`, `approve`, and `revoke`.
+- Empty argv still returns `{ json: false }`. Optional fields stay
+  omitted when unset. Returned property order stays `json`,
+  `workshopId`, `tier`, `leftTier`, `rightTier`, `approver`.
+- Duplicate detection, missing-value checks, and validation
+  precedence stay the same: scan order, missing value before
+  duplicate, duplicate before tier validation, and unknown option
+  for tokens that start with `--`.
+- Compare still accepts positional tiers only when both
+  `--left-tier` and `--right-tier` are unset and at least two
+  positionals remain. A single positional stays ignored. Extra
+  positionals after the first two stay ignored. Invalid positional
+  names still report `--left-tier` or `--right-tier`.
+- Empty and single-dash identity values stay accepted. Exact error
+  messages stay unchanged, including the blueprint usage prefix.
+  Parser failures still exit 2 with the thrown message on stderr.
+- Propose, compare, approve, and revoke keep the same required
+  fields and human bytes. Approve still requires `--tier` and still
+  defaults an omitted `--approver` to `local-user`. Revoke still
+  requires an existing approval record.
+- Characterization tests lock the four subcommands, defaults,
+  property order, positional compatibility, duplicates, precedence,
+  exact errors, CLI exit mapping, and approval or revocation
+  boundaries.
+
+### 31.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: the parser still rejects malformed argv before
+  propose, compare, approve, or revoke run.
+- Approve still requires an explicit `--tier`. The parser does not
+  grant approval. Application still records the approval.
+- Revoke still fails closed when no approval record exists.
+- No permission, policy, public-contract, or authorization
+  boundary change.
+- Residual: omitted `--approver` still defaults to `local-user`.
+  Unused blueprint flags on propose still succeed. Two unknown
+  positionals are still treated as compare tiers.
+
+### 31.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- The parser does not read workshop records, write files, or export
+  data.
+- `--approver` remains the existing CLI identity flag. JSON and
+  human output stay in the unchanged command handlers.
+- No new personal-data field, collection, retention, or telemetry is
+  introduced.
+
+### 31.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 31.6 Validation on this C4.13 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-blueprint-parse`, based on `cf76cdbe`.
+Characterization SHA `1b8fe6e2585b2f76cefe8afd9aa109966a85b303`.
+Implementation SHA `feb4b297f64fab140846ba11147497b551c2eef6`.
+Evidence SHA `36a56e11480ec4a1203802ae694694ce89094bc6`.
+
+| Check                                                        | Result                                                                     |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Blueprint parser characterization                            | PASS on the unmodified baseline, then unchanged after split                |
+| Blueprint, Foundation, CLI, approval, security, architecture | PASS                                                                       |
+| `pnpm deps:check`                                            | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                       | PASS on `feb4b297` and `36a56e11`: 569 files, 4409 tests passed, 3 skipped |
+| `pnpm docs:build`                                            | PASS on `feb4b297` and `36a56e11`                                          |
+| `git diff --check`                                           | PASS on `feb4b297` and `36a56e11`                                          |
+
+### 31.7 What C4.13 does not do
+
+C4.13 does not split the remaining 7 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
