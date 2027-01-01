@@ -2740,15 +2740,16 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-update-command`, based on `000f1460`.
 Characterization SHA `ec9b9136e5fb407df7443e62e7f1795e65784de7`.
 Implementation SHA `9f294b63fec17fa7b6a6b14c7bdce733468f730c`.
+Evidence SHA `76189ce9360d23b42d3b2ed6f6028985da0c4220`.
 
-| Check                                                   | Result                                                      |
-| ------------------------------------------------------- | ----------------------------------------------------------- |
-| Update command characterization                         | PASS on the unmodified baseline, then unchanged after split |
-| Update, adoption, rollback, CLI, security, architecture | PASS                                                        |
-| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                  | PASS on `9f294b63`: 566 files, 4377 tests passed, 3 skipped |
-| `pnpm docs:build`                                       | PASS on `9f294b63`                                          |
-| `git diff --check`                                      | PASS on `9f294b63`                                          |
+| Check                                                   | Result                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Update command characterization                         | PASS on the unmodified baseline, then unchanged after split                |
+| Update, adoption, rollback, CLI, security, architecture | PASS                                                                       |
+| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                  | PASS on `9f294b63` and `76189ce9`: 566 files, 4377 tests passed, 3 skipped |
+| `pnpm docs:build`                                       | PASS on `9f294b63` and `76189ce9`                                          |
+| `git diff --check`                                      | PASS on `9f294b63` and `76189ce9`                                          |
 
 ### 30.7 What C4.12 does not do
 

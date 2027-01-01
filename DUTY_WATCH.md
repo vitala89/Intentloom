@@ -77,7 +77,9 @@ month, newest first. They are history, not current authority.
   baseline and after the split. Update, adoption, rollback,
   CLI, security, and architecture checks passed. Exact-SHA
   `pnpm verify` on `9f294b63` passed: 566 files, 4377 tests,
-  3 skipped. `pnpm docs:build` passed. See section 30.
+  3 skipped. Exact-SHA `pnpm verify` on `76189ce9` passed
+  with the same counts. `pnpm docs:build` passed. See
+  section 30.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C4.13 or C5.
 - **Next first action:** Independent review of the C4.12
