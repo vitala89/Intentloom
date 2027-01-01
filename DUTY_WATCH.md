@@ -78,7 +78,9 @@ month, newest first. They are history, not current authority.
   baseline and after the split. Harness parser, CLI, replay,
   benchmark, and architecture checks passed. Exact-SHA
   `pnpm verify` on `61ce7b4a` passed: 560 files, 4337 tests,
-  3 skipped. `pnpm docs:build` passed. See section 28.
+  3 skipped. Exact-SHA `pnpm verify` on `64dfeb56` passed
+  with the same counts. `pnpm docs:build` passed. See
+  section 28.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C4.11 or C5.
 - **Next first action:** Independent review of the C4.10

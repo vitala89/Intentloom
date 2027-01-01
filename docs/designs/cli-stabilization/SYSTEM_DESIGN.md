@@ -2434,16 +2434,17 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-harness-parse`, based on `43fd8084`.
 Characterization SHA `3459a7fdf1a75e5880ba597cb0c5b646ea025e7e`.
 Implementation SHA `61ce7b4ae9a0e438c20574630296f5fc3df32bc0`.
+Evidence SHA `64dfeb567c43a62db7a89f72dc40bae408407000`.
 
-| Check                                             | Result                                                      |
-| ------------------------------------------------- | ----------------------------------------------------------- |
-| Harness parser characterization                   | PASS on the unmodified baseline, then unchanged after split |
-| Harness CLI, replay surfaces, and benchmark tests | PASS                                                        |
-| Architecture checks                               | PASS                                                        |
-| `pnpm deps:check`                                 | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                            | PASS on `61ce7b4a`: 560 files, 4337 tests passed, 3 skipped |
-| `pnpm docs:build`                                 | PASS on `61ce7b4a`                                          |
-| `git diff --check`                                | PASS on `61ce7b4a`                                          |
+| Check                                             | Result                                                                     |
+| ------------------------------------------------- | -------------------------------------------------------------------------- |
+| Harness parser characterization                   | PASS on the unmodified baseline, then unchanged after split                |
+| Harness CLI, replay surfaces, and benchmark tests | PASS                                                                       |
+| Architecture checks                               | PASS                                                                       |
+| `pnpm deps:check`                                 | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                            | PASS on `61ce7b4a` and `64dfeb56`: 560 files, 4337 tests passed, 3 skipped |
+| `pnpm docs:build`                                 | PASS on `61ce7b4a` and `64dfeb56`                                          |
+| `git diff --check`                                | PASS on `61ce7b4a` and `64dfeb56`                                          |
 
 ### 28.7 What C4.10 does not do
 
