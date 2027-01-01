@@ -28,8 +28,10 @@
 [PR #818](https://github.com/vitala89/Intentloom/pull/818) on
 `c27a6e29f523ad97a910538d243d937fd968fb89`. C4.9 merged as
 [PR #819](https://github.com/vitala89/Intentloom/pull/819) on
-`43fd8084bbefcd308151e42080563dd5e4b84293`. C4.10 is the harness
-argument parser split and awaits independent review.
+`43fd8084bbefcd308151e42080563dd5e4b84293`. C4.10 merged as
+[PR #820](https://github.com/vitala89/Intentloom/pull/820) on
+`d9035a44c0fb9dd22a2625c80ac4fee0698f82a5`. C4.11 is the foundation
+scaffold parser split and awaits independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
@@ -2449,4 +2451,149 @@ Evidence SHA `64dfeb567c43a62db7a89f72dc40bae408407000`.
 ### 28.7 What C4.10 does not do
 
 C4.10 does not split the remaining 10 functions above 80 lines, start
+C5, change CI policy, publish, or complete P4.
+
+## 29. C4.11 foundation scaffold parser decomposition evidence
+
+C4.11 splits `parseScaffoldFlags` in
+`packages/cli/src/commands/foundation/`. It does not refactor other
+command families, start C5, change CI, or complete P4. Baseline is
+`main` `d9035a44c0fb9dd22a2625c80ac4fee0698f82a5`, the merge of
+PR #820.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53067236505](https://github.com/vitala89/Intentloom/actions/runs/53067236505)),
+Documentation
+([53067236542](https://github.com/vitala89/Intentloom/actions/runs/53067236542)),
+CodeQL
+([53067236582](https://github.com/vitala89/Intentloom/actions/runs/53067236582)),
+and Desktop Rust
+([53067236639](https://github.com/vitala89/Intentloom/actions/runs/53067236639)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 29.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `parseScaffoldFlags` was 120 lines with
+cyclomatic complexity 30, above the 80-line hard limit. After the
+split, `parseScaffoldFlags` is 7 lines with complexity 1. Every
+new or changed scaffold-parser function is within the 80-line hard
+limit. `consumeScaffoldValueFlag` is 40 lines, at the preferred
+target.
+
+| Function                         | Before span | After span | After complexity |
+| -------------------------------- | ----------: | ---------: | ---------------: |
+| `parseScaffoldFlags`             |         120 |          7 |                1 |
+| `isFoundationScaffoldSubcommand` |           8 |          8 |                2 |
+| `createScaffoldParseState`       |           — |         10 |                1 |
+| `scanScaffoldFlags`              |           — |         12 |                4 |
+| `applyScaffoldJsonFlag`          |           — |         11 |                3 |
+| `readScaffoldFlagValue`          |           — |         11 |                4 |
+| `applyScaffoldStringFlag`        |           — |         10 |                2 |
+| `applyScaffoldListFlag`          |           — |         10 |                2 |
+| `parseScaffoldList`              |           — |          6 |                1 |
+| `consumeScaffoldValueFlag`       |           — |         40 |                7 |
+| `assembleParsedScaffoldFlags`    |           — |         16 |                1 |
+| `scaffoldFlagError`              |           — |          3 |                1 |
+
+| File                                                         | Before                | After                 |
+| ------------------------------------------------------------ | --------------------- | --------------------- |
+| `commands/foundation/foundation-scaffold-parse.ts`           | 146 / 153             | 32 / 36               |
+| `commands/foundation/foundation-scaffold-parse-contracts.ts` | —                     | 29 / 32               |
+| `commands/foundation/foundation-scaffold-scan.ts`            | —                     | 17 / 18               |
+| `commands/foundation/foundation-scaffold-option-parse.ts`    | —                     | 97 / 104              |
+| `commands/foundation/foundation-scaffold-list-parse.ts`      | —                     | 6 / 6                 |
+| `commands/foundation/foundation-scaffold-result.ts`          | —                     | 20 / 21               |
+| CLI `src` files / effective / physical                       | 175 / 11,819 / 12,572 | 180 / 11,874 / 12,636 |
+
+CLI functions above 80 lines went from 10 to 9. No new quality
+exception was added. No context barrel was added.
+
+### 29.2 Change summary
+
+- Flag scanning, value validation, list parsing, and result
+  construction are separate. The six scaffold subcommands stay
+  `scaffold-prepare`, `scaffold-get`, `scaffold-compare`,
+  `scaffold-validate`, `scaffold-apply`, and `scaffold-rollback`.
+- Empty argv still returns `{ json: false }`. Optional fields stay
+  omitted when unset. Returned property order stays `json`,
+  `workshopId`, `root`, `planId`, `existingPaths`,
+  `grantedCapabilities`.
+- Duplicate detection, missing-value checks, and validation
+  precedence stay the same: scan order, missing value before
+  duplicate, and unexpected argument for unknown tokens.
+- `--existing-paths` and `--granted-capabilities` still split on
+  commas, trim entries, drop empty entries, and keep an empty
+  array when the flag is present.
+- Empty string values for `--workshop-id`, `--root`, and
+  `--plan-id` stay accepted. Exact error messages stay unchanged,
+  including the scaffold usage prefix. Parser failures still exit 2
+  with the thrown message on stderr.
+- Characterization tests lock the six subcommands, defaults,
+  property order, list normalization, empty values, duplicates,
+  precedence, exact errors, and CLI exit mapping.
+
+### 29.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: the parser still rejects malformed argv before
+  prepare, get, compare, validate, apply, or rollback run.
+- Apply still defaults omitted `--granted-capabilities` in the
+  unchanged command handler, and application still fails closed
+  when a required grant is missing.
+- Rollback, compare, and validate stay behind the same workshop
+  and plan identifiers. No permission, policy, public-contract, or
+  authorization boundary change.
+- Residual: omitted apply grants still default to
+  `filesystem.write` and `scaffold.apply` in the command handler.
+
+### 29.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- The parser does not read workshop records, write files, or export
+  data.
+- Scaffold JSON and human output stay in the unchanged command
+  handlers.
+- No new personal-data field, collection, retention, or telemetry is
+  introduced.
+
+### 29.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed and
+are not approved exceptions:
+
+| Span | Function                     | File                                                    |
+| ---: | ---------------------------- | ------------------------------------------------------- |
+|  114 | `runUpdateCommand`           | `commands/update/update-command.ts`                     |
+|  114 | `parseBlueprintFlags`        | `commands/blueprint/blueprint-parse.ts`                 |
+|  102 | `runNeutronCommand`          | `commands/neutron/neutron-command.ts`                   |
+|  101 | `runCheckpointCommand`       | `commands/checkpoint/checkpoint-command.ts`             |
+|   92 | `parseSpecializedPacksFlags` | `commands/specialized-packs/specialized-packs-parse.ts` |
+|   89 | `parseEvidenceArguments`     | `commands/evidence/evidence-parse.ts`                   |
+|   86 | `runEvidenceImportOrAnalyze` | `commands/evidence/evidence-command.ts`                 |
+|   82 | `runInceptionCliCommand`     | `inception/inception-session-command.ts`                |
+|   81 | `runRankCommand`             | `commands/rank/rank-command.ts`                         |
+
+### 29.6 Validation on this C4.11 branch
+
+Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
+`refactor/p4-cli-scaffold-parse`, based on `d9035a44`.
+Characterization SHA `52c3e4e0f0e36a0637ec03d901a5369f079ccc12`.
+Implementation SHA `57df429a6648d82356737a1dcab906b8cb6ba1c6`.
+
+| Check                                                   | Result                                                      |
+| ------------------------------------------------------- | ----------------------------------------------------------- |
+| Scaffold parser characterization                        | PASS on the unmodified baseline, then unchanged after split |
+| Foundation, scaffold, CLI, security, architecture tests | PASS                                                        |
+| `pnpm deps:check`                                       | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                  | PASS on `57df429a`: 562 files, 4359 tests passed, 3 skipped |
+| `pnpm docs:build`                                       | PASS on `57df429a`                                          |
+| `git diff --check`                                      | PASS on `57df429a`                                          |
+
+### 29.7 What C4.11 does not do
+
+C4.11 does not split the remaining 9 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.

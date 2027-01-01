@@ -58,6 +58,34 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2027-01-01, P4.C4.11 foundation scaffold parser decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-scaffold-parse`.
+- **Objective:** Split `parseScaffoldFlags` under the
+  approved P4.C4 design.
+- **Completed:** Confirmed PR #820 merged as `d9035a44`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized the six
+  scaffold subcommands, duplicates, precedence, list
+  normalization, empty values, and property order, then
+  separated scanning, value validation, list parsing, and
+  result construction. Remaining C4 functions stay
+  scheduled. Evidence is
+  [CLI stabilization §29](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#29-c411-foundation-scaffold-parser-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Foundation, scaffold, CLI,
+  security, and architecture checks passed. Exact-SHA
+  `pnpm verify` on `57df429a` passed: 562 files, 4359
+  tests, 3 skipped. `pnpm docs:build` passed. See
+  section 29.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start C4.12 or C5.
+- **Next first action:** Independent review of the C4.11
+  pull request. Do not merge or start the next C4 family.
+
 ### 2027-01-01, P4.C4.10 harness argument parser decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -307,30 +335,3 @@ month, newest first. They are history, not current authority.
 - **Next first action:** Independent review of
   [PR #815](https://github.com/vitala89/Intentloom/pull/815).
   Do not merge or start the next C4 family.
-
-### 2026-12-31, P4.C4.6 workspace command decomposition
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-workspace-decomposition`,
-  [PR #814](https://github.com/vitala89/Intentloom/pull/814).
-- **Objective:** Split `runWorkspaceCommand` under the
-  approved P4.C4 design.
-- **Completed:** Confirmed PR #813 merged as `1fdfa2a4`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Characterized routing,
-  defaults, approval, sandbox review, dry-run apply,
-  transaction failure, and unmatched-route timing, then
-  extracted focused handlers. Remaining C4 functions stay
-  scheduled. Evidence is
-  [CLI stabilization §24](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#24-c46-workspace-command-decomposition-evidence).
-- **Validation:** Characterization passed on the unmodified
-  baseline and after the split. Workspace lifecycle, CLI,
-  and architecture checks passed. Exact-SHA `pnpm verify`
-  on `63114001` and `7cdb22ae` passed: 545 files, 4255
-  tests, 3 skipped. `pnpm docs:build` passed. See section 24.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of the C4.6
-  pull request. Do not merge or start the next C4 family.
