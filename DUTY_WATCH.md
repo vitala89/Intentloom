@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-blueprint-parse`.
+- **Branch / PR:** `refactor/p4-cli-blueprint-parse`,
+  [PR #823](https://github.com/vitala89/Intentloom/pull/823).
 - **Objective:** Split `parseBlueprintFlags` under the
   approved P4.C4 design.
 - **Completed:** Confirmed PR #822 merged as `cf76cdbe`.
@@ -84,8 +85,9 @@ month, newest first. They are history, not current authority.
   section 31.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C4.14 or C5.
-- **Next first action:** Independent review of the C4.13
-  pull request. Do not merge or start the next C4 family.
+- **Next first action:** Independent review of
+  [PR #823](https://github.com/vitala89/Intentloom/pull/823).
+  Do not merge or start the next C4 family.
 
 ### 2027-01-01, P4.C4.12 update command decomposition
 

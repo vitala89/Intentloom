@@ -35,7 +35,9 @@
 `000f14600df966b878d484b54a088aa403e793a2`. C4.12 merged as
 [PR #822](https://github.com/vitala89/Intentloom/pull/822) on
 `cf76cdbe4451551057d6aa1f0384a62f8a989134`. C4.13 is the blueprint
-parser split and awaits independent review.
+parser split in
+[PR #823](https://github.com/vitala89/Intentloom/pull/823) and awaits
+independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 
