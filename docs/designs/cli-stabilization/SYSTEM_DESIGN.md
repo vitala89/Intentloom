@@ -3352,15 +3352,16 @@ Environment: Linux x86_64, Node v24.24.0, pnpm 10.12.4. Branch
 `refactor/p4-cli-specialized-packs-parse`, based on `8f0f7eba`.
 Characterization SHA `59f0cdbd8ade6197b6cf26e9e8b6cc822bbbf89d`.
 Implementation SHA `4d236fecd79bbd10334c64fde2cb2ca406f63486`.
+Evidence SHA `a500c2d76be80bef3b1eb7cb9a4327c61f27b3dc`.
 
-| Check                                                                        | Result                                                      |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Specialized packs parser characterization                                    | PASS on the unmodified baseline, then unchanged after split |
-| Specialized pack, external activation, approval, CLI, security, architecture | PASS                                                        |
-| `pnpm deps:check`                                                            | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                                       | PASS on `4d236fec`: 578 files, 4460 tests passed, 3 skipped |
-| `pnpm docs:build`                                                            | PASS on `4d236fec`                                          |
-| `git diff --check`                                                           | PASS on `4d236fec`                                          |
+| Check                                                                        | Result                                                                     |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Specialized packs parser characterization                                    | PASS on the unmodified baseline, then unchanged after split                |
+| Specialized pack, external activation, approval, CLI, security, architecture | PASS                                                                       |
+| `pnpm deps:check`                                                            | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                                       | PASS on `4d236fec` and `a500c2d7`: 578 files, 4460 tests passed, 3 skipped |
+| `pnpm docs:build`                                                            | PASS on `4d236fec` and `a500c2d7`                                          |
+| `git diff --check`                                                           | PASS on `4d236fec` and `a500c2d7`                                          |
 
 ### 34.7 What C4.16 does not do
 

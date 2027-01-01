@@ -78,7 +78,7 @@ month, newest first. They are history, not current authority.
   baseline and after the split. Specialized pack, external
   activation, approval, CLI, security, and architecture
   checks passed. Exact-SHA `pnpm verify` on `4d236fec`
-  passed: 578 files, 4460 tests, 3 skipped.
+  and `a500c2d7` passed: 578 files, 4460 tests, 3 skipped.
   `pnpm docs:build` passed. See section 34.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start C4.17 or C5.
