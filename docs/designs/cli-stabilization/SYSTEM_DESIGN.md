@@ -31,7 +31,9 @@
 `43fd8084bbefcd308151e42080563dd5e4b84293`. C4.10 merged as
 [PR #820](https://github.com/vitala89/Intentloom/pull/820) on
 `d9035a44c0fb9dd22a2625c80ac4fee0698f82a5`. C4.11 is the foundation
-scaffold parser split and awaits independent review.
+scaffold parser split in
+[PR #821](https://github.com/vitala89/Intentloom/pull/821) and awaits
+independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
 

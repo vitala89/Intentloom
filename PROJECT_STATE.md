@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.10 merged; C4.10 is [PR #820](https://github.com/vitala89/Intentloom/pull/820) on `d9035a44`. C4.11 is on `refactor/p4-cli-scaffold-parse` and awaits review.
+- **Packages stabilization P4:** C0–C4.10 merged; C4.10 is [PR #820](https://github.com/vitala89/Intentloom/pull/820) on `d9035a44`. C4.11 is [PR #821](https://github.com/vitala89/Intentloom/pull/821) and awaits review.
 - **Skill Mutation Plan Integrity:** design [PR #816](https://github.com/vitala89/Intentloom/pull/816) and implementation [PR #817](https://github.com/vitala89/Intentloom/pull/817) merged.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
@@ -160,7 +160,8 @@ before a new release or implementation milestone is declared complete.
 ## Active focus
 
 1. **P4.C4.11 foundation scaffold parser decomposition awaits independent review.**
-   Implementation is on `refactor/p4-cli-scaffold-parse`.
+   Implementation is
+   [PR #821](https://github.com/vitala89/Intentloom/pull/821).
    Evidence is
    [CLI stabilization §29](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#29-c411-foundation-scaffold-parser-decomposition-evidence).
    Do not start remaining C4 families, C5, P5, P6, Undo U4, Desktop
