@@ -58,6 +58,63 @@ month, newest first. They are history, not current authority.
 
 ## Watch entries
 
+### 2027-01-02, P4.C4.17 evidence export timing correction
+
+- **Status:** partial. Correction on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-evidence-decomposition`,
+  [PR #827](https://github.com/vitala89/Intentloom/pull/827).
+- **Objective:** Restore original export-read sequencing
+  between file reading, parsing, provider import, and Git
+  collection.
+- **Completed:** Removed the extra
+  `readEvidenceExportPayload` async boundary. JSON parse
+  now runs in the command continuation after the file
+  read. Timing characterization failed on `6a58a9e9` and
+  passed on `74fcb7c7` and `4c7579a4`. Evidence is
+  [CLI stabilization §35](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#35-c417-evidence-command-decomposition-evidence).
+- **Validation:** Timing tests cover readable and
+  unreadable exports. Evidence, provider, Git analysis,
+  CLI, security, and architecture checks passed.
+  Exact-SHA `pnpm verify` on `4c7579a4` passed: 584
+  files, 4485 tests, 3 skipped. `pnpm docs:build`
+  passed. See section 35.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start Inception, Rank, C4.18, or
+  C5.
+- **Next first action:** Independent review of
+  [PR #827](https://github.com/vitala89/Intentloom/pull/827).
+  Do not merge or start the next C4 family.
+
+### 2027-01-02, P4.C4.17 evidence command decomposition
+
+- **Status:** partial. Implementation on branch; independent
+  review pending. No merge from this agent.
+- **Agent/tool:** Cursor (Grok Build).
+- **Branch / PR:** `refactor/p4-cli-evidence-decomposition`,
+  [PR #827](https://github.com/vitala89/Intentloom/pull/827).
+- **Objective:** Split `parseEvidenceArguments` and
+  `runEvidenceImportOrAnalyze` under the approved P4.C4 design.
+- **Completed:** Confirmed PR #826 merged as `74fcb7c7`.
+  Verify Main succeeded for CodeQL, Ubuntu Node 22,
+  Documentation, and Desktop Rust. Characterized fetch,
+  import, and analyze, then separated parsing, export
+  reading, and command handlers. Remaining C4 functions
+  stay scheduled. Evidence is
+  [CLI stabilization §35](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#35-c417-evidence-command-decomposition-evidence).
+- **Validation:** Characterization passed on the unmodified
+  baseline and after the split. Evidence, provider, Git
+  analysis, CLI, security, and architecture checks passed.
+  Exact-SHA `pnpm verify` on `68e74a9a`,
+  `31778007`, `1e24b303`, and `c89cd07e` passed: 583
+  files, 4481 tests, 3 skipped. `pnpm docs:build`
+  passed. See section 35.
+- **Not completed / risks:** Independent review and Owner
+  merge pending. Do not start Inception, Rank, or C5.
+- **Next first action:** Independent review of the C4.17
+  pull request. Do not merge or start the next C4 family.
+
 ### 2027-01-02, P4.C4.16 specialized packs parser decomposition
 
 - **Status:** partial. Implementation on branch; independent
@@ -291,61 +348,4 @@ month, newest first. They are history, not current authority.
   merge pending. Do not start C4.10 or C5.
 - **Next first action:** Independent review of
   [PR #819](https://github.com/vitala89/Intentloom/pull/819).
-  Do not merge or start the next C4 family.
-
-### 2026-12-31, P4.C4.9 adopt command decomposition
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-adopt-decomposition`,
-  [PR #819](https://github.com/vitala89/Intentloom/pull/819).
-- **Objective:** Split `runAdoptCommand` under the
-  approved P4.C4 design.
-- **Completed:** Confirmed PR #818 merged as `c27a6e29`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Characterized plan,
-  apply, and standard adoption, then extracted those
-  responsibilities. Remaining C4 functions stay scheduled.
-  Evidence is
-  [CLI stabilization §27](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#27-c49-adopt-command-decomposition-evidence).
-- **Validation:** Characterization passed on the unmodified
-  baseline and after the split. Adoption, packed CLI,
-  rollback, failure-path, and architecture checks passed.
-  Exact-SHA `pnpm verify` on `b04e6452` and `fab5aba1`
-  passed: 558 files, 4294 tests, 3 skipped.
-  `pnpm docs:build` passed. See section 27.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of
-  [PR #819](https://github.com/vitala89/Intentloom/pull/819).
-  Do not merge or start the next C4 family.
-
-### 2026-12-31, P4.C4.8 session command decomposition
-
-- **Status:** partial. Implementation on branch; independent
-  review pending. No merge from this agent.
-- **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-session-decomposition`,
-  [PR #818](https://github.com/vitala89/Intentloom/pull/818).
-- **Objective:** Split `runSessionCommand` under the
-  approved P4.C4 design.
-- **Completed:** Confirmed PR #817 merged as `f67798f1`.
-  Verify Main succeeded for CodeQL, Ubuntu Node 22,
-  Documentation, and Desktop Rust. Characterized routing,
-  output bytes, identifier precedence, defaults, isolation,
-  deletion, export containment, and unmatched-route timing,
-  then extracted focused handlers. Remaining C4 functions
-  stay scheduled. Evidence is
-  [CLI stabilization §26](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#26-c48-session-command-decomposition-evidence).
-- **Validation:** Characterization passed on the unmodified
-  baseline and after the split. Session lifecycle, export,
-  failure-path, CLI, and architecture checks passed.
-  Exact-SHA `pnpm verify` on `901df171` and `5a3524a3`
-  passed: 554 files, 4278 tests, 3 skipped.
-  `pnpm docs:build` passed. See section 26.
-- **Not completed / risks:** Independent review and Owner
-  merge pending. Do not start remaining C4 families or C5.
-- **Next first action:** Independent review of
-  [PR #818](https://github.com/vitala89/Intentloom/pull/818).
   Do not merge or start the next C4 family.
