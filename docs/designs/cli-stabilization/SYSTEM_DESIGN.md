@@ -42,8 +42,8 @@
 [PR #825](https://github.com/vitala89/Intentloom/pull/825) on
 `8f0f7eba91a4635612a91a8b182bff5087bf3281`. C4.16 merged as
 [PR #826](https://github.com/vitala89/Intentloom/pull/826) on
-`74fcb7c71999db79e23adb154aef0fdd359b4ab8`. C4.17 is the evidence
-command split on `refactor/p4-cli-evidence-decomposition` and awaits
+`74fcb7c71999db79e23adb154aef0fdd359b4ab8`. C4.17 is
+[PR #827](https://github.com/vitala89/Intentloom/pull/827) and awaits
 independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
@@ -3515,15 +3515,18 @@ Characterization SHA `a1b21052a4dfaaf9be657057a6c791310b664b57`.
 Implementation SHA `68e74a9a817270d3e84a9b899677e907491d7744`.
 Evidence SHA `31778007e6f55529f13adbc280a863e38124997c`.
 Validation SHA `1e24b3038446099f0a407b3c52d0d0da522050a0`.
+PR SHA `c89cd07ec687059b169ab282629214831c219162`.
+Pull request
+[PR #827](https://github.com/vitala89/Intentloom/pull/827).
 
-| Check                                                         | Result                                                                           |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Evidence parser and command characterization                  | PASS on the unmodified baseline, then unchanged after split                      |
-| Evidence, provider, Git analysis, CLI, security, architecture | PASS                                                                             |
-| `pnpm deps:check`                                             | PASS. 1 grandfathered cycle, 0 layer violations                                  |
-| Standard `pnpm verify`                                        | PASS on `68e74a9a`, `31778007`, and `1e24b303`: 583 files, 4481 tests, 3 skipped |
-| `pnpm docs:build`                                             | PASS on `68e74a9a`, `31778007`, and `1e24b303`                                   |
-| `git diff --check`                                            | PASS on `68e74a9a`, `31778007`, and `1e24b303`                                   |
+| Check                                                         | Result                                                                                       |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Evidence parser and command characterization                  | PASS on the unmodified baseline, then unchanged after split                                  |
+| Evidence, provider, Git analysis, CLI, security, architecture | PASS                                                                                         |
+| `pnpm deps:check`                                             | PASS. 1 grandfathered cycle, 0 layer violations                                              |
+| Standard `pnpm verify`                                        | PASS on `68e74a9a`, `31778007`, `1e24b303`, and `c89cd07e`: 583 files, 4481 tests, 3 skipped |
+| `pnpm docs:build`                                             | PASS on `68e74a9a`, `31778007`, `1e24b303`, and `c89cd07e`                                   |
+| `git diff --check`                                            | PASS on `68e74a9a`, `31778007`, `1e24b303`, and `c89cd07e`                                   |
 
 ### 35.7 What C4.17 does not do
 

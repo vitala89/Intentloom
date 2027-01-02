@@ -63,7 +63,8 @@ month, newest first. They are history, not current authority.
 - **Status:** partial. Implementation on branch; independent
   review pending. No merge from this agent.
 - **Agent/tool:** Cursor (Grok Build).
-- **Branch / PR:** `refactor/p4-cli-evidence-decomposition`.
+- **Branch / PR:** `refactor/p4-cli-evidence-decomposition`,
+  [PR #827](https://github.com/vitala89/Intentloom/pull/827).
 - **Objective:** Split `parseEvidenceArguments` and
   `runEvidenceImportOrAnalyze` under the approved P4.C4 design.
 - **Completed:** Confirmed PR #826 merged as `74fcb7c7`.
@@ -77,9 +78,9 @@ month, newest first. They are history, not current authority.
   baseline and after the split. Evidence, provider, Git
   analysis, CLI, security, and architecture checks passed.
   Exact-SHA `pnpm verify` on `68e74a9a`,
-  `31778007`, and `1e24b303` passed: 583 files, 4481
-  tests, 3 skipped. `pnpm docs:build` passed. See
-  section 35.
+  `31778007`, `1e24b303`, and `c89cd07e` passed: 583
+  files, 4481 tests, 3 skipped. `pnpm docs:build`
+  passed. See section 35.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start Inception, Rank, or C5.
 - **Next first action:** Independent review of the C4.17
