@@ -24,7 +24,7 @@ async function invoke(args: readonly string[]) {
 }
 
 function createFetch() {
-  return vi.fn(async (input: string | URL, init?: RequestInit) => {
+  return vi.fn<typeof fetch>(async (input, init) => {
     const pathname = new URL(input).pathname;
     const body = pathname.endsWith("/actions/runs")
       ? {
