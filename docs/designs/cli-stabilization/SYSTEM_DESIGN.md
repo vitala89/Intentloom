@@ -3513,15 +3513,16 @@ Environment: Darwin arm64, Node v22.23.2, pnpm 10.12.4. Branch
 `refactor/p4-cli-evidence-decomposition`, based on `74fcb7c7`.
 Characterization SHA `a1b21052a4dfaaf9be657057a6c791310b664b57`.
 Implementation SHA `68e74a9a817270d3e84a9b899677e907491d7744`.
+Evidence SHA `31778007e6f55529f13adbc280a863e38124997c`.
 
-| Check                                                         | Result                                                      |
-| ------------------------------------------------------------- | ----------------------------------------------------------- |
-| Evidence parser and command characterization                  | PASS on the unmodified baseline, then unchanged after split |
-| Evidence, provider, Git analysis, CLI, security, architecture | PASS                                                        |
-| `pnpm deps:check`                                             | PASS. 1 grandfathered cycle, 0 layer violations             |
-| Standard `pnpm verify`                                        | PASS on `68e74a9a`: 583 files, 4481 tests passed, 3 skipped |
-| `pnpm docs:build`                                             | PASS on `68e74a9a`                                          |
-| `git diff --check`                                            | PASS on `68e74a9a`                                          |
+| Check                                                         | Result                                                                     |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Evidence parser and command characterization                  | PASS on the unmodified baseline, then unchanged after split                |
+| Evidence, provider, Git analysis, CLI, security, architecture | PASS                                                                       |
+| `pnpm deps:check`                                             | PASS. 1 grandfathered cycle, 0 layer violations                            |
+| Standard `pnpm verify`                                        | PASS on `68e74a9a` and `31778007`: 583 files, 4481 tests passed, 3 skipped |
+| `pnpm docs:build`                                             | PASS on `68e74a9a` and `31778007`                                          |
+| `git diff --check`                                            | PASS on `68e74a9a` and `31778007`                                          |
 
 ### 35.7 What C4.17 does not do
 

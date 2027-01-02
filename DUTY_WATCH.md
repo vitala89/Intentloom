@@ -76,9 +76,9 @@ month, newest first. They are history, not current authority.
 - **Validation:** Characterization passed on the unmodified
   baseline and after the split. Evidence, provider, Git
   analysis, CLI, security, and architecture checks passed.
-  Exact-SHA `pnpm verify` on `68e74a9a` passed: 583 files,
-  4481 tests, 3 skipped. `pnpm docs:build` passed. See
-  section 35.
+  Exact-SHA `pnpm verify` on `68e74a9a`
+  and `31778007` passed: 583 files, 4481 tests, 3 skipped.
+  `pnpm docs:build` passed. See section 35.
 - **Not completed / risks:** Independent review and Owner
   merge pending. Do not start Inception, Rank, or C5.
 - **Next first action:** Independent review of the C4.17
