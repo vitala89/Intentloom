@@ -161,7 +161,8 @@ before a new release or implementation milestone is declared complete.
 
 1. **P4.C4.17 evidence command decomposition awaits independent review.**
    Implementation is
-   [PR #827](https://github.com/vitala89/Intentloom/pull/827).
+   [PR #827](https://github.com/vitala89/Intentloom/pull/827),
+   including the export-read timing correction.
    Evidence is
    [CLI stabilization §35](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#35-c417-evidence-command-decomposition-evidence).
    Do not start Inception, Rank, C5, P5, P6, Undo U4, Desktop

@@ -3395,14 +3395,15 @@ The same physical-span scan used in section 2 remeasured the
 implementation base. `parseEvidenceArguments` was 89 lines with
 cyclomatic complexity 23, and `runEvidenceImportOrAnalyze` was 86
 lines with complexity 6, both above the 80-line hard limit. After
-the split, `parseEvidenceArguments` is 8 lines with complexity 1 and
-`runEvidenceImportOrAnalyze` is 20 lines with complexity 4. Every
-new or changed evidence function is within the 80-line hard limit.
+the split, `parseEvidenceArguments` is 8 lines with complexity 1.
+After the export-timing correction, `runEvidenceImportOrAnalyze` is
+27 lines with complexity 5. Every new or changed evidence function
+is within the 80-line hard limit.
 
 | Function                      | Before span | After span | After complexity |
 | ----------------------------- | ----------: | ---------: | ---------------: |
 | `parseEvidenceArguments`      |          89 |          8 |                1 |
-| `runEvidenceImportOrAnalyze`  |          86 |         20 |                4 |
+| `runEvidenceImportOrAnalyze`  |          86 |         27 |                5 |
 | `runEvidenceCommand`          |          27 |         17 |                3 |
 | `parseEvidenceSubcommand`     |           — |          8 |                2 |
 | `createEvidenceParseState`    |           — |         11 |                1 |
@@ -3415,7 +3416,7 @@ new or changed evidence function is within the 80-line hard limit.
 | `assembleEvidenceArguments`   |           — |         22 |                3 |
 | `requireEvidenceExportFile`   |           — |          8 |                2 |
 | `unreadableEvidenceExport`    |           — |         14 |                1 |
-| `readEvidenceExportPayload`   |           — |          9 |                2 |
+| `readEvidenceExportText`      |           — |          3 |                1 |
 | `writeProviderEvidenceResult` |           — |         12 |                1 |
 | `importEvidenceExport`        |           — |         10 |                1 |
 | `runEvidenceFetch`            |           — |         11 |                1 |
@@ -3424,17 +3425,17 @@ new or changed evidence function is within the 80-line hard limit.
 | File                                            | Before                | After                 |
 | ----------------------------------------------- | --------------------- | --------------------- |
 | `commands/evidence/evidence-parse.ts`           | 97 / 103              | 16 / 18               |
-| `commands/evidence/evidence-command.ts`         | 134 / 145             | 56 / 63               |
+| `commands/evidence/evidence-command.ts`         | 134 / 145             | 61 / 71               |
 | `commands/evidence/evidence-parse-contracts.ts` | —                     | 41 / 46               |
 | `commands/evidence/evidence-option-parse.ts`    | —                     | 90 / 95               |
 | `commands/evidence/evidence-scan.ts`            | —                     | 16 / 17               |
 | `commands/evidence/evidence-result.ts`          | —                     | 26 / 28               |
 | `commands/evidence/evidence-contracts.ts`       | —                     | 5 / 6                 |
-| `commands/evidence/evidence-export-read.ts`     | —                     | 35 / 38               |
+| `commands/evidence/evidence-export-read.ts`     | —                     | 29 / 32               |
 | `commands/evidence/evidence-import-command.ts`  | —                     | 32 / 34               |
 | `commands/evidence/evidence-fetch-command.ts`   | —                     | 18 / 19               |
 | `commands/evidence/evidence-analyze-command.ts` | —                     | 51 / 52               |
-| CLI `src` files / effective / physical          | 208 / 12,271 / 13,071 | 217 / 12,426 / 13,239 |
+| CLI `src` files / effective / physical          | 208 / 12,271 / 13,071 | 217 / 12,425 / 13,241 |
 
 CLI functions above 80 lines went from 4 to 2. No new quality
 exception was added. No context barrel was added.
@@ -3460,13 +3461,22 @@ exception was added. No context barrel was added.
   `export-file-unreadable` with trust
   `provider-supplied-unverified`. Import still exits 3. Analyze still
   continues with that invalid provider result.
+- Export reading returns the file text. JSON parse, the unreadable
+  fallback, provider import, and Git collection stay in the original
+  order after that read. Parser and command failures still map
+  through the existing try/catch boundary.
+- `tests/cli-evidence-export-timing.characterization.test.ts` failed
+  on the extra `readEvidenceExportPayload` helper and passed on
+  `74fcb7c7` and the correction.
 - Fetch still uses an explicit `--token` or environment credentials
   and still omits an empty token so environment credentials can
   apply. Characterization stubs `fetch` and does not make live
   provider requests.
 - Characterization tests lock defaults, property order, duplicate
   handling, exact errors, JSON contracts, exit codes, fallback
-  behavior, credential headers, and token omission from output.
+  behavior, credential headers, token omission from output, and
+  post-read import and Git timing for readable and unreadable
+  exports.
 
 ### 35.3 Security review
 
@@ -3480,7 +3490,9 @@ exception was added. No context barrel was added.
   path with `resolve()`. Unreadable and malformed exports still fail
   closed for import.
 - Analyze still continues after an unreadable export, matching the
-  characterized fallback. No permission, policy, public-contract, or
+  characterized fallback. The timing correction still reads `--file`
+  with `resolve()` and still treats unreadable or malformed exports
+  as invalid. No permission, policy, public-contract, or
   authorization boundary change.
 - Residual: `--file` is still not contained to `--root`. The parser
   still accepts unused flags on each subcommand. An empty `--token`
@@ -3516,17 +3528,19 @@ Implementation SHA `68e74a9a817270d3e84a9b899677e907491d7744`.
 Evidence SHA `31778007e6f55529f13adbc280a863e38124997c`.
 Validation SHA `1e24b3038446099f0a407b3c52d0d0da522050a0`.
 PR SHA `c89cd07ec687059b169ab282629214831c219162`.
+Correction SHA `4c7579a48fcb3d6146031db962ba5d721c3a9d7d`.
 Pull request
 [PR #827](https://github.com/vitala89/Intentloom/pull/827).
 
-| Check                                                         | Result                                                                                       |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Evidence parser and command characterization                  | PASS on the unmodified baseline, then unchanged after split                                  |
-| Evidence, provider, Git analysis, CLI, security, architecture | PASS                                                                                         |
-| `pnpm deps:check`                                             | PASS. 1 grandfathered cycle, 0 layer violations                                              |
-| Standard `pnpm verify`                                        | PASS on `68e74a9a`, `31778007`, `1e24b303`, and `c89cd07e`: 583 files, 4481 tests, 3 skipped |
-| `pnpm docs:build`                                             | PASS on `68e74a9a`, `31778007`, `1e24b303`, and `c89cd07e`                                   |
-| `git diff --check`                                            | PASS on `68e74a9a`, `31778007`, `1e24b303`, and `c89cd07e`                                   |
+| Check                                                         | Result                                                                                                                                                |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Evidence parser and command characterization                  | PASS on the unmodified baseline, then unchanged after split and the timing correction                                                                 |
+| Evidence export timing                                        | FAIL on `6a58a9e9` with the extra helper. PASS on `74fcb7c7` and `4c7579a4`                                                                           |
+| Evidence, provider, Git analysis, CLI, security, architecture | PASS                                                                                                                                                  |
+| `pnpm deps:check`                                             | PASS. 1 grandfathered cycle, 0 layer violations                                                                                                       |
+| Standard `pnpm verify`                                        | PASS on `68e74a9a`, `31778007`, `1e24b303`, and `c89cd07e`: 583 files, 4481 tests, 3 skipped. Correction `4c7579a4`: 584 files, 4485 tests, 3 skipped |
+| `pnpm docs:build`                                             | PASS on `68e74a9a`, `31778007`, `1e24b303`, `c89cd07e`, and `4c7579a4`                                                                                |
+| `git diff --check`                                            | PASS on `68e74a9a`, `31778007`, `1e24b303`, `c89cd07e`, and `4c7579a4`                                                                                |
 
 ### 35.7 What C4.17 does not do
 
