@@ -40,9 +40,10 @@
 [PR #824](https://github.com/vitala89/Intentloom/pull/824) on
 `f925b60e49b1b496fb3447470a6dfea47506a180`. C4.15 merged as
 [PR #825](https://github.com/vitala89/Intentloom/pull/825) on
-`8f0f7eba91a4635612a91a8b182bff5087bf3281`. C4.16 is the specialized
-packs parser split in
-[PR #826](https://github.com/vitala89/Intentloom/pull/826) and awaits
+`8f0f7eba91a4635612a91a8b182bff5087bf3281`. C4.16 merged as
+[PR #826](https://github.com/vitala89/Intentloom/pull/826) on
+`74fcb7c71999db79e23adb154aef0fdd359b4ab8`. C4.17 is the evidence
+command split on `refactor/p4-cli-evidence-decomposition` and awaits
 independent review.
 Remaining C4 command families, C5, P5, P6, Undo U4, Desktop Undo U5,
 AFS-6, and a release stay unstarted.
@@ -3368,3 +3369,161 @@ Evidence SHA `a500c2d76be80bef3b1eb7cb9a4327c61f27b3dc`.
 
 C4.16 does not split the remaining 4 functions above 80 lines, start
 C5, change CI policy, publish, or complete P4.
+
+## 35. C4.17 evidence command decomposition evidence
+
+C4.17 splits `parseEvidenceArguments` and
+`runEvidenceImportOrAnalyze` in `packages/cli/src/commands/evidence/`.
+It does not refactor other command families, start C5, change CI, or
+complete P4. Baseline is `main`
+`74fcb7c71999db79e23adb154aef0fdd359b4ab8`, the merge of PR #826.
+
+Verify Main on that SHA succeeded for Ubuntu Node 22
+([53224583412](https://github.com/vitala89/Intentloom/actions/runs/53224583412)),
+Documentation
+([53224583353](https://github.com/vitala89/Intentloom/actions/runs/53224583353)),
+CodeQL
+([53224583523](https://github.com/vitala89/Intentloom/actions/runs/53224583523)),
+and Desktop Rust
+([53224583454](https://github.com/vitala89/Intentloom/actions/runs/53224583454)).
+Governance runs on pull requests, not on the merge commit. Automatic
+Compatibility did not start and is not treated as passed.
+
+### 35.1 Before and after metrics
+
+The same physical-span scan used in section 2 remeasured the
+implementation base. `parseEvidenceArguments` was 89 lines with
+cyclomatic complexity 23, and `runEvidenceImportOrAnalyze` was 86
+lines with complexity 6, both above the 80-line hard limit. After
+the split, `parseEvidenceArguments` is 8 lines with complexity 1 and
+`runEvidenceImportOrAnalyze` is 20 lines with complexity 4. Every
+new or changed evidence function is within the 80-line hard limit.
+
+| Function                      | Before span | After span | After complexity |
+| ----------------------------- | ----------: | ---------: | ---------------: |
+| `parseEvidenceArguments`      |          89 |          8 |                1 |
+| `runEvidenceImportOrAnalyze`  |          86 |         20 |                4 |
+| `runEvidenceCommand`          |          27 |         17 |                3 |
+| `parseEvidenceSubcommand`     |           — |          8 |                2 |
+| `createEvidenceParseState`    |           — |         11 |                1 |
+| `scanEvidenceFlags`           |           — |         11 |                3 |
+| `applyEvidenceJsonFlag`       |           — |          9 |                3 |
+| `isEvidenceValueFlag`         |           — |         18 |                3 |
+| `readEvidenceFlagValue`       |           — |         11 |                3 |
+| `assignUniqueEvidenceValue`   |           — |          8 |                2 |
+| `consumeEvidenceValueFlag`    |           — |         43 |                9 |
+| `assembleEvidenceArguments`   |           — |         22 |                3 |
+| `requireEvidenceExportFile`   |           — |          8 |                2 |
+| `unreadableEvidenceExport`    |           — |         14 |                1 |
+| `readEvidenceExportPayload`   |           — |          9 |                2 |
+| `writeProviderEvidenceResult` |           — |         12 |                1 |
+| `importEvidenceExport`        |           — |         10 |                1 |
+| `runEvidenceFetch`            |           — |         11 |                1 |
+| `runEvidenceAnalyze`          |           — |         39 |                1 |
+
+| File                                            | Before                | After                 |
+| ----------------------------------------------- | --------------------- | --------------------- |
+| `commands/evidence/evidence-parse.ts`           | 97 / 103              | 16 / 18               |
+| `commands/evidence/evidence-command.ts`         | 134 / 145             | 56 / 63               |
+| `commands/evidence/evidence-parse-contracts.ts` | —                     | 41 / 46               |
+| `commands/evidence/evidence-option-parse.ts`    | —                     | 90 / 95               |
+| `commands/evidence/evidence-scan.ts`            | —                     | 16 / 17               |
+| `commands/evidence/evidence-result.ts`          | —                     | 26 / 28               |
+| `commands/evidence/evidence-contracts.ts`       | —                     | 5 / 6                 |
+| `commands/evidence/evidence-export-read.ts`     | —                     | 35 / 38               |
+| `commands/evidence/evidence-import-command.ts`  | —                     | 32 / 34               |
+| `commands/evidence/evidence-fetch-command.ts`   | —                     | 18 / 19               |
+| `commands/evidence/evidence-analyze-command.ts` | —                     | 51 / 52               |
+| CLI `src` files / effective / physical          | 208 / 12,271 / 13,071 | 217 / 12,426 / 13,239 |
+
+CLI functions above 80 lines went from 4 to 2. No new quality
+exception was added. No context barrel was added.
+
+### 35.2 Change summary
+
+- Flag scanning, value validation, result construction, export
+  reading, fetch, import, and analyze are separate. Subcommands stay
+  `fetch`, `import`, and `analyze`.
+- Default `root` stays `cwd()`, `json` stays false, and unset
+  optional fields stay omitted. Returned property order stays
+  `subcommand`, `provider`, `projectKey`, `root`, `json`, `file`,
+  `caseId`, `token`.
+- `--root` still keeps last-value-wins. Duplicate `--json`,
+  `--provider`, `--project-key`, `--file`, `--case-id`, and `--token`
+  are still rejected. Scan order still decides which parse error
+  wins.
+- Exact error messages stay unchanged, including
+  `evidence <subcommand> requires --file and --project-key`. Parser
+  and command failures still map to stderr and exit 2 through the
+  existing try/catch boundary.
+- Unreadable or malformed exports still become
+  `export-file-unreadable` with trust
+  `provider-supplied-unverified`. Import still exits 3. Analyze still
+  continues with that invalid provider result.
+- Fetch still uses an explicit `--token` or environment credentials
+  and still omits an empty token so environment credentials can
+  apply. Characterization stubs `fetch` and does not make live
+  provider requests.
+- Characterization tests lock defaults, property order, duplicate
+  handling, exact errors, JSON contracts, exit codes, fallback
+  behavior, credential headers, and token omission from output.
+
+### 35.3 Security review
+
+`aif-security-review` of this behavior-preserving CLI split:
+
+- Trust boundary: the parser still rejects malformed argv before
+  fetch, import, or analyze. Provider results stay
+  `provider-supplied-unverified`.
+- Fetch still sends an explicit token or environment credential as a
+  request header. Import and analyze still read the local `--file`
+  path with `resolve()`. Unreadable and malformed exports still fail
+  closed for import.
+- Analyze still continues after an unreadable export, matching the
+  characterized fallback. No permission, policy, public-contract, or
+  authorization boundary change.
+- Residual: `--file` is still not contained to `--root`. The parser
+  still accepts unused flags on each subcommand. An empty `--token`
+  still falls through to environment credentials.
+
+### 35.4 Privacy review
+
+`aif-privacy-review` of this behavior-preserving CLI split:
+
+- Tokens remain command inputs and provider request headers. They
+  are still omitted from stdout and stderr.
+- Local export files are still read only when `--file` is present.
+  Fetch characterization uses mocked responses.
+- No new personal-data field, collection, retention, or telemetry is
+  introduced.
+
+### 35.5 Remaining C4 functions
+
+These functions remain scheduled C4 work. They are not completed
+and are not approved exceptions:
+
+| Span | Function                 | File                                     |
+| ---: | ------------------------ | ---------------------------------------- |
+|   82 | `runInceptionCliCommand` | `inception/inception-session-command.ts` |
+|   81 | `runRankCommand`         | `commands/rank/rank-command.ts`          |
+
+### 35.6 Validation on this C4.17 branch
+
+Environment: Darwin arm64, Node v22.23.2, pnpm 10.12.4. Branch
+`refactor/p4-cli-evidence-decomposition`, based on `74fcb7c7`.
+Characterization SHA `a1b21052a4dfaaf9be657057a6c791310b664b57`.
+Implementation SHA `68e74a9a817270d3e84a9b899677e907491d7744`.
+
+| Check                                                         | Result                                                      |
+| ------------------------------------------------------------- | ----------------------------------------------------------- |
+| Evidence parser and command characterization                  | PASS on the unmodified baseline, then unchanged after split |
+| Evidence, provider, Git analysis, CLI, security, architecture | PASS                                                        |
+| `pnpm deps:check`                                             | PASS. 1 grandfathered cycle, 0 layer violations             |
+| Standard `pnpm verify`                                        | PASS on `68e74a9a`: 583 files, 4481 tests passed, 3 skipped |
+| `pnpm docs:build`                                             | PASS on `68e74a9a`                                          |
+| `git diff --check`                                            | PASS on `68e74a9a`                                          |
+
+### 35.7 What C4.17 does not do
+
+C4.17 does not split the remaining 2 functions above 80 lines, start
+Inception, Rank, C5, change CI policy, publish, or complete P4.

@@ -82,7 +82,7 @@ history.
 - **Desktop Existing-Project Adoption:** complete (PRs #337 to #353).
 - **P3 S8 External Specialized Pack Lifecycle:** complete (PRs #319 to #363).
 - **CLI decomposition:** `command.ts` P4l1 to P4l16 complete (PR #421).
-- **Packages stabilization P4:** C0–C4.15 merged; C4.15 is [PR #825](https://github.com/vitala89/Intentloom/pull/825) on `8f0f7eba`. C4.16 is [PR #826](https://github.com/vitala89/Intentloom/pull/826) and awaits review.
+- **Packages stabilization P4:** C0–C4.16 merged; C4.16 is [PR #826](https://github.com/vitala89/Intentloom/pull/826) on `74fcb7c7`. C4.17 is on `refactor/p4-cli-evidence-decomposition` and awaits review.
 - **Skill Mutation Plan Integrity:** design [PR #816](https://github.com/vitala89/Intentloom/pull/816) and implementation [PR #817](https://github.com/vitala89/Intentloom/pull/817) merged.
 - **Neutron:** N1 to N3 and N5 runtime milestones; N4 router with seven
   read-only tools and no mutation tool; N6 slices 1 to 5 (read-only Desktop
@@ -159,12 +159,12 @@ before a new release or implementation milestone is declared complete.
 
 ## Active focus
 
-1. **P4.C4.16 specialized packs parser decomposition awaits independent review.**
-   Implementation is
-   [PR #826](https://github.com/vitala89/Intentloom/pull/826).
+1. **P4.C4.17 evidence command decomposition awaits independent review.**
+   Implementation is on
+   `refactor/p4-cli-evidence-decomposition`.
    Evidence is
-   [CLI stabilization §34](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#34-c416-specialized-packs-parser-decomposition-evidence).
-   Do not start remaining C4 families, C5, P5, P6, Undo U4, Desktop
+   [CLI stabilization §35](docs/designs/cli-stabilization/SYSTEM_DESIGN.md#35-c417-evidence-command-decomposition-evidence).
+   Do not start Inception, Rank, C5, P5, P6, Undo U4, Desktop
    Undo U5, or AFS-6 until the Owner asks. Do not merge from the
    preparing agent.
 2. **Audit follow-up.** AFS-1 through AFS-5 and AFS-7 are complete. AFS-6
@@ -172,7 +172,7 @@ before a new release or implementation milestone is declared complete.
    [audit follow-up slices](docs/architecture/packages-stabilization/audit-follow-up-slices.md).
 3. **Meridian local traceability:** design merged (PR #660). Independent review
    and Owner approval pending. No implementation.
-4. **Remaining P4 C4 families and C5** wait for Owner instruction. Do not start C4.17 or C5 from this work.
+4. **Remaining P4 C4 families and C5** wait for Owner instruction. Do not start Inception, Rank, or C5 from this work.
 5. Keep bottleneck inference, remote ingestion, model-based judgments, and any
    autonomous mutation behind separate approved specifications and threat
    review.
