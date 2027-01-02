@@ -1,3 +1,4 @@
+import type { ProviderEvidenceResult } from "@intentloom/evidence-provider";
 import {
   parseEvidenceArguments,
   type EvidenceArguments,
@@ -8,7 +9,7 @@ import type {
   EvidenceCliIo,
 } from "./evidence-contracts.js";
 import {
-  readEvidenceExportPayload,
+  readEvidenceExportText,
   requireEvidenceExportFile,
   unreadableEvidenceExport,
 } from "./evidence-export-read.js";
@@ -28,20 +29,27 @@ async function runEvidenceImportOrAnalyze(
   io: EvidenceCliIo,
 ): Promise<EvidenceCliExitCode> {
   const file = requireEvidenceExportFile(parsed);
-  const loaded = await readEvidenceExportPayload(file);
-  if (loaded === undefined) {
-    const result = unreadableEvidenceExport(parsed);
+
+  let payload: unknown;
+  let result: ProviderEvidenceResult;
+  try {
+    payload = JSON.parse(await readEvidenceExportText(file));
+  } catch {
+    result = unreadableEvidenceExport(parsed);
     if (parsed.subcommand === "import") {
       return writeProviderEvidenceResult(parsed, result, io);
     }
-    return await runEvidenceAnalyze(parsed, result, io);
   }
 
-  const result = importEvidenceExport(parsed, loaded.payload);
-  if (parsed.subcommand === "import") {
-    return writeProviderEvidenceResult(parsed, result, io);
+  if (payload !== undefined) {
+    result = importEvidenceExport(parsed, payload);
   }
-  return await runEvidenceAnalyze(parsed, result, io);
+
+  if (parsed.subcommand === "import") {
+    return writeProviderEvidenceResult(parsed, result!, io);
+  }
+
+  return await runEvidenceAnalyze(parsed, result!, io);
 }
 
 export async function runEvidenceCommand(

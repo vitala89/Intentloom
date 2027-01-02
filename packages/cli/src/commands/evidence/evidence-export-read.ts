@@ -27,12 +27,6 @@ export function unreadableEvidenceExport(
   };
 }
 
-export async function readEvidenceExportPayload(
-  file: string,
-): Promise<{ readonly payload: unknown } | undefined> {
-  try {
-    return { payload: JSON.parse(await readFile(resolve(file), "utf8")) };
-  } catch {
-    return undefined;
-  }
+export function readEvidenceExportText(file: string): Promise<string> {
+  return readFile(resolve(file), "utf8");
 }
